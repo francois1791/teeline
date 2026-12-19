@@ -23,7 +23,7 @@ def green_poly(c):
     return [[int(x+22*math.cos(t)),int(y+22*math.sin(t))] for t in np.linspace(0,6.283,20,endpoint=False)],0
 T={'greens':[],'bunkers':[],'holes':{},'tees':[]};info=[]
 G={int(k):tuple(v) for k,v in S['greens'].items()}
-for n,c in ([] if S.get('have_greens') else list(G.items()))+[('x',tuple(c)) for c in S.get('extra',[])]:
+for n,c in ([] if S.get('have_greens') else [(n,c) for n,c in G.items() if n not in S.get('skip_greens',[])])+[('x',tuple(c)) for c in S.get('extra',[])]:
     p,a=green_poly(c);T['greens'].append(p);info.append((n,a))
 print('greens (m², 0 = rond par défaut):',info)
 for n in G: T['holes'][n]=[list(q) for q in S['lines'][str(n)]]+[list(G[n])]
@@ -56,6 +56,7 @@ for p in T['greens']: way(p,{'golf':'green'},True)
 for b in T['bunkers']:
     if len(b)>=3: way(b,{'golf':'bunker'},True)
 for n,l in lines.items():
+    if n in S.get('skip_lines',[]): continue
     way(list(l.coords),{'golf':'hole','ref':str(n),'par':str(PAR[n])},False)
     if PAR[n]>3 and S.get('fairways',True) and (S.get('fairways') is True or n in S.get('fairways',[]) or S.get('fairways',True) is True):
         f=substring(l,min(180,l.length*.3),l.length-60).buffer(30,cap_style=1).simplify(2);way(list(f.exterior.coords)[:-1],{'golf':'fairway'},True)
