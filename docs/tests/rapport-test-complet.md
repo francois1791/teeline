@@ -7,7 +7,7 @@ Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modi
 
 1. **Le jeu lui-même est solide.** Partie complète, reprise après une fermeture brutale, mode avion, compte et suppression du compte : tout marche, sans aucune erreur, même après 300 appuis au hasard.
 2. **Pas encore prêt pour l'App Store : 3 problèmes bloquants**, tous autour de l'app iPhone. La position est demandée deux fois (la 2e en anglais, avec le mot « localhost ») et un refus fige l'écran. Les codes de connexion par e-mail n'arrivent qu'à vous. Les liens « Vos données » ne s'ouvrent pas dans l'app.
-3. **Les distances sont un peu courtes** : jusqu'à 2 m sur un trou de 450 m. La cause est une seule constante ; la correction est simple.
+3. **En partie, le GPS peut tromper le joueur sans le dire** : avec une position approximative, loin du golf ou après un saut du GPS, l'app affiche une distance fausse ou laisse un toucher déplacer la balle.
 4. **Les données des parcours ont des trous** : 9 repères de départ absents au Phare, un green absent à Chiberta, 65 longueurs à plus de 5 % de la carte de score.
 5. Après les 10 corrections de la fin de ce rapport et les essais sur le parcours (liste « À tester par François »), Tee Line peut être envoyé à Apple.
 
@@ -48,7 +48,7 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 | P-01 | Bloquant | App iPhone · position | Ouvrir l'app iPhone, lancer un parcours, accepter la demande d'iOS. Relancer l'app. Puis tout refuser. | Une seule demande, en français. Si refus : un message et un lien vers Réglages. | 2e demande en anglais : « “localhost” would like to use your current location », à chaque lancement. Si refus : « — m · ATTENTE DU GPS » sans fin. | [2e demande](captures/iphone/2-deuxieme-demande-localhost-en-anglais.png), [refus](captures/iphone/3-refus-ecran-attente-du-gps.png) | `index.html` `startGps()` l. 1987 (bêta l. 2201) · dans l'app iPhone, passer par le GPS natif (`@capacitor/geolocation`) ; message de refus + bouton Réglages. |
 | P-02 | Bloquant | Compte · App Store | Espace membre, une adresse hors de l'équipe Supabase, « Recevoir le code ». | Le code arrive en moins d'une minute, pour toute adresse. | Expéditeur de test de Supabase : membres de l'équipe seulement, 2 e-mails par heure (`supabase/LISEZMOI.md`). Non envoyé en vrai (règle du test). | — | Supabase › Authentication › Emails › SMTP Settings : brancher Brevo avec une adresse @teeline.eu ; compte de démonstration pour Apple. |
 | P-03 | Bloquant | App iPhone · confidentialité | App iPhone, Espace membre, « Vos données » ; ou Mon compte, « Confidentialité ». | La politique de confidentialité s'ouvre. | Rien ne se passe. | [lien](captures/iphone/4-lien-vos-donnees-sans-effet.png) | `compte.js` l. 130 et 187 (bêta 131 et 192) · ouvrir `https://teeline.eu/confidentialite.html` avec `@capacitor/browser`, ou ouvrir la page dans l'app sans `target="_blank"`. |
-| P-04 | Important | GPS · distances | Test `03-gps` : un joueur marche sur chaque trou, 5 points par trou, comparés à un calcul géodésique exact. | La distance au drapeau à 1 m près. | 23 mesures sur 270 trop courtes de plus de 1 m. Pire : −2,0 m (Chiberta 12, 448 m). | [mesures](mesures/) `distances-*.json` | `data*.json` : `proj.my` = 110 574, la valeur de l'équateur · une seule fonction de distance juste, utilisée partout. |
+| P-04 | Mineur (pour l'instant) | GPS · distances | Test `03-gps` : un joueur marche sur chaque trou, 5 points par trou, comparés à un calcul géodésique exact. | La distance au drapeau à 1 m près. | 23 mesures sur 270 trop courtes de plus de 1 m. Pire : −2,0 m (Chiberta 12, 448 m). Peu gênant tant que le drapeau du jour n'est pas connu. | [mesures](mesures/) `distances-*.json` | `data*.json` : `proj.my` = 110 574, la valeur de l'équateur · une seule fonction de distance juste, utilisée partout. |
 | P-05 | Important | GPS · partie | En partie : « Position exacte » coupée, ou joueur loin du golf, ou position refusée. | Un message dit pourquoi la distance est fausse. | Aucun message. La balle est posée au départ et l'écran affiche par exemple « 444 m AU DRAPEAU ». | [P-05](captures/problemes/P-05-position-approximative-444m-au-drapeau.png) | l. 1270 (bêta l. 1295) `body.game #gpsPill{display:none!important}` · afficher la raison sous la distance en mode démo. |
 | P-06 | Important | GPS · partie | En partie avec un bon GPS, un seul point arrive hors du golf, puis on touche la carte. | Le point aberrant est ignoré ; la balle ne bouge pas. | Mode démo ; le toucher déplace la balle : 227 m puis 66 m au drapeau. | — | `startGps()` bêta l. 2211 · après un bon point, ignorer les points hors du golf qui ne durent pas. |
 | P-07 | Important | Données | `npm run test:statique` | Un repère par couleur, un drapeau dans un green, longueurs à 5 % de la carte de score. | Phare : 9 repères absents (trous 2, 3, 4, 10, 17). Chiberta 5 : pas de green. 65 longueurs hors tolérance (pire : Impératrice 7 orange, 178 m contre 90 m). | [liste](mesures/longueurs-des-trous.md) | `data*.json` · replacer les repères, sur place avec l'outil de relevé VIP ; garder ce test pour chaque nouveau parcours. |
@@ -93,11 +93,13 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 
 **Comment corriger.** Dans `compte.js` (lignes 130 et 187 ; bêta 131 et 192), quand l'app tourne dans l'iPhone, ouvrir `https://teeline.eu/confidentialite.html` avec le module `@capacitor/browser` (une fenêtre Safari dans l'app). Plus simple : ouvrir la page dans l'app, sans `target="_blank"` ; son bouton ‹ ramène déjà à l'app.
 
-### P-04 · Important · Les distances sont un peu trop courtes
+### P-04 · Mineur pour l'instant · Les distances sont un peu trop courtes
 
 **Ce qui se passe.** Le joueur virtuel a marché sur les 54 trous ; à chaque point, la distance affichée a été comparée à un calcul exact sur la Terre (bibliothèque GeographicLib). 23 mesures sur 270 sont trop courtes de plus de 1 m, toutes dans le même sens. Pire écart : 2,0 m sur 448 m (Chiberta 12). Détail dans « Mesures » plus bas.
 
 **Pourquoi.** Pour passer des coordonnées GPS aux mètres, l'app compte 110 574 m par degré de latitude : c'est la valeur à l'équateur. À Biarritz, c'est 111 103 m. Les distances nord-sud sont donc 0,48 % trop courtes, et les distances est-ouest 0,16 %. À Lille, l'écart serait de 0,6 %. Un golfeur avec un télémètre laser verra la différence.
+
+**Est-ce important ?** Pas aujourd'hui (remarque de François, 19 décembre). Le drapeau de l'app est un point fixe, souvent le milieu du green ; le trou du jour peut être 10 à 15 m devant ou derrière, et le GPS du téléphone est précis à 3 à 5 m. Les 2 m se perdent dans ces écarts. Cela comptera quand l'app connaîtra le drapeau du jour : corriger à ce moment-là.
 
 **Comment corriger.** Ne pas toucher à la carte 3D : elle est juste les points entre eux. Écrire une seule fonction qui convertit un écart de carte en vrais mètres, et l'utiliser pour toutes les distances affichées : au drapeau (`updateDist`, bêta l. 2187), bornes 100/200 m, outil Mesurer, distance de chaque coup (bêta l. 2777), `statistiques.js`, `vip.js` l. 472. Corriger aussi l'outil qui fabrique les données des prochains parcours.
 
@@ -279,13 +281,15 @@ Ce qu'un navigateur ne peut pas vérifier. Chaque point prend quelques minutes s
 1. **P-01** · GPS natif dans l'app iPhone : une seule demande, en français, et un message en cas de refus.
 2. **P-02** · Brancher Brevo et le domaine teeline.eu pour les e-mails ; préparer le compte de démonstration d'Apple.
 3. **P-03** · Liens vers la confidentialité qui s'ouvrent dans l'app iPhone.
-4. **P-04** · Une seule fonction de distance juste, utilisée partout.
-5. **P-05** · En mode démo, dire pourquoi sous la distance.
-6. **P-06** · Ignorer les sauts de GPS hors du golf.
-7. **P-07** · Replacer les 9 repères absents du Phare, le green du trou 5 de Chiberta, puis les longueurs les plus fausses.
-8. **P-08** · Ne plus dessiner la 3D quand rien ne bouge.
-9. **P-09 et P-14** · App iPhone : iPhone seulement, français, chiffrement déclaré, portrait.
-10. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur.
+4. **P-05** · En mode démo, dire pourquoi sous la distance.
+5. **P-06** · Ignorer les sauts de GPS hors du golf.
+6. **P-07** · Replacer les 9 repères absents du Phare, le green du trou 5 de Chiberta, puis les longueurs les plus fausses.
+7. **P-08** · Ne plus dessiner la 3D quand rien ne bouge.
+8. **P-09 et P-14** · App iPhone : iPhone seulement, français, chiffrement déclaré, portrait.
+9. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur.
+10. **P-13** · Fermer côté serveur les fonctions du jeu à plusieurs, tant qu'il est en pause.
+
+La correction des distances (P-04) viendra avec le drapeau du jour.
 
 Après chaque correction, `npm test` dans `tests/` : l'échec attendu correspondant passe au rouge (« expected to fail but passed »). C'est le signe que c'est corrigé : retirer alors sa ligne `test.fail` ou `todo` (voir [`tests/README.md`](../../tests/README.md)).
 
