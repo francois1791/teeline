@@ -32,7 +32,7 @@ Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modi
 
 ## Comment j'ai testé
 
-- **Dans le navigateur, automatiquement.** 52 tests Playwright, à la taille d'un iPhone 15, en français, à l'heure de Paris. Un joueur virtuel marche sur les 4 parcours. Chromium pour tout ; WebKit (Safari) sur votre Mac.
+- **Dans le navigateur, automatiquement.** 52 tests Playwright, à la taille d'un iPhone 15, en français, à l'heure de Paris. Un joueur virtuel marche sur les 4 parcours. Tous ont tourné sous Chromium. Sous WebKit (le moteur de l'iPhone), sur votre Mac, tous sauf les mesures de vitesse, le hors-ligne et les captures : aucun problème propre à Safari.
 - **Base de test.** Une vraie base PostgreSQL en mémoire, construite avec le schéma et toutes les migrations du dépôt, derrière un faux Supabase. Le vrai serveur n'a reçu aucune écriture : je l'ai seulement lu (conseils de sécurité de Supabase).
 - **App iPhone.** Construite et lancée dans le simulateur iPhone de Xcode, sur votre Mac.
 - **Lecture.** Le code, les données des 4 parcours, les règles d'Apple, la page de confidentialité.
@@ -45,9 +45,9 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 
 | N° | Gravité | Zone | Étapes pour reproduire | Résultat attendu | Résultat obtenu | Capture | Piste de correction (fichier · idée) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P-01 | Bloquant | App iPhone · position | Ouvrir l'app iPhone, lancer un parcours, accepter la demande d'iOS. Relancer l'app. Puis tout refuser. | Une seule demande, en français. Si refus : un message et un lien vers Réglages. | 2e demande en anglais : « “localhost” would like to use your current location », à chaque lancement. Si refus : « — m · ATTENTE DU GPS » sans fin. | [simulateur](captures/iphone/) | `index.html` `startGps()` l. 1987 (bêta l. 2201) · dans l'app iPhone, passer par le GPS natif (`@capacitor/geolocation`) ; message de refus + bouton Réglages. |
+| P-01 | Bloquant | App iPhone · position | Ouvrir l'app iPhone, lancer un parcours, accepter la demande d'iOS. Relancer l'app. Puis tout refuser. | Une seule demande, en français. Si refus : un message et un lien vers Réglages. | 2e demande en anglais : « “localhost” would like to use your current location », à chaque lancement. Si refus : « — m · ATTENTE DU GPS » sans fin. | [2e demande](captures/iphone/2-deuxieme-demande-localhost-en-anglais.png), [refus](captures/iphone/3-refus-ecran-attente-du-gps.png) | `index.html` `startGps()` l. 1987 (bêta l. 2201) · dans l'app iPhone, passer par le GPS natif (`@capacitor/geolocation`) ; message de refus + bouton Réglages. |
 | P-02 | Bloquant | Compte · App Store | Espace membre, une adresse hors de l'équipe Supabase, « Recevoir le code ». | Le code arrive en moins d'une minute, pour toute adresse. | Expéditeur de test de Supabase : membres de l'équipe seulement, 2 e-mails par heure (`supabase/LISEZMOI.md`). Non envoyé en vrai (règle du test). | — | Supabase › Authentication › Emails › SMTP Settings : brancher Brevo avec une adresse @teeline.eu ; compte de démonstration pour Apple. |
-| P-03 | Bloquant | App iPhone · confidentialité | App iPhone, Espace membre, « Vos données » ; ou Mon compte, « Confidentialité ». | La politique de confidentialité s'ouvre. | Rien ne se passe. | [simulateur](captures/iphone/) | `compte.js` l. 130 et 187 (bêta 131 et 192) · ouvrir `https://teeline.eu/confidentialite.html` avec `@capacitor/browser`, ou ouvrir la page dans l'app sans `target="_blank"`. |
+| P-03 | Bloquant | App iPhone · confidentialité | App iPhone, Espace membre, « Vos données » ; ou Mon compte, « Confidentialité ». | La politique de confidentialité s'ouvre. | Rien ne se passe. | [lien](captures/iphone/4-lien-vos-donnees-sans-effet.png) | `compte.js` l. 130 et 187 (bêta 131 et 192) · ouvrir `https://teeline.eu/confidentialite.html` avec `@capacitor/browser`, ou ouvrir la page dans l'app sans `target="_blank"`. |
 | P-04 | Important | GPS · distances | Test `03-gps` : un joueur marche sur chaque trou, 5 points par trou, comparés à un calcul géodésique exact. | La distance au drapeau à 1 m près. | 23 mesures sur 270 trop courtes de plus de 1 m. Pire : −2,0 m (Chiberta 12, 448 m). | [mesures](mesures/) `distances-*.json` | `data*.json` : `proj.my` = 110 574, la valeur de l'équateur · une seule fonction de distance juste, utilisée partout. |
 | P-05 | Important | GPS · partie | En partie : « Position exacte » coupée, ou joueur loin du golf, ou position refusée. | Un message dit pourquoi la distance est fausse. | Aucun message. La balle est posée au départ et l'écran affiche par exemple « 444 m AU DRAPEAU ». | [P-05](captures/problemes/P-05-position-approximative-444m-au-drapeau.png) | l. 1270 (bêta l. 1295) `body.game #gpsPill{display:none!important}` · afficher la raison sous la distance en mode démo. |
 | P-06 | Important | GPS · partie | En partie avec un bon GPS, un seul point arrive hors du golf, puis on touche la carte. | Le point aberrant est ignoré ; la balle ne bouge pas. | Mode démo ; le toucher déplace la balle : 227 m puis 66 m au drapeau. | — | `startGps()` bêta l. 2211 · après un bon point, ignorer les points hors du golf qui ne durent pas. |
@@ -192,8 +192,8 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 
 | Zone | Ce qui a été testé | Comment | Résultat |
 | --- | --- | --- | --- |
-| 1. Parcours du joueur | accueil, recherche de parcours, départ 9 ou 18 trous, Repérage, partie de 9 trous jusqu'au score final, carte de score, fin de partie, historique | automatique (Chromium ; WebKit pour l'accueil et les parcours) | bon, sauf P-11, P-12, P-19 |
-| 2. GPS à 1 m près | 270 positions sur les 4 parcours, coup au bon endroit, 1er coup trop près du départ, GPS imprécis, perdu, refusé, loin, qui saute | automatique, calcul exact indépendant | P-04, P-05, P-06 |
+| 1. Parcours du joueur | accueil, recherche de parcours, départ 9 ou 18 trous, Repérage, partie de 9 trous jusqu'au score final, carte de score, fin de partie, historique | automatique (Chromium et WebKit) | bon, sauf P-11, P-12, P-19 |
+| 2. GPS à 1 m près | 270 positions sur les 4 parcours, coup au bon endroit, 1er coup trop près du départ, GPS imprécis, perdu, refusé, loin, qui saute | automatique (Chromium et WebKit), calcul exact indépendant | P-04, P-05, P-06 |
 | 3. Données des parcours | structure, repères, greens, longueurs contre les cartes de score, relief IGN, relief LiDAR | automatique (fichiers) | P-07 |
 | 4. Vitesse et batterie | 4G lente, processeur 4 fois plus lent, images par seconde, mémoire, réseau au repos | automatique (Chromium) et Mac | P-08, P-15 ; vraie batterie : à tester sur iPhone |
 | 5. Hors ligne | app principale après une 1re visite (même un parcours jamais ouvert), rechargement en mode avion en pleine partie, liste hors ligne de la future bascule | automatique | bon |
@@ -202,7 +202,7 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 | 8. App iPhone | construction, simulateur, position, liens, arrière-plan, app tuée et rouverte, Mesurer, paysage, mode sombre | simulateur Xcode sur le Mac, et lecture du projet | P-01, P-03, P-09, P-14 |
 | 9. Sécurité | 11 règles d'accès sur la base de test, suppression de compte, secrets dans tout l'historique Git, clé publique, conseils de Supabase | base de test, et lecture seule du vrai serveur | bon, sauf P-13 et P-21 |
 | 10. App Store et RGPD | règles d'Apple 2.1, 2.3, 4.2, 4.8, 5.1.1, 5.1.5 ; page de confidentialité ; obligations européennes (DSA) | lecture | P-02, P-03, P-09, P-10, P-14 |
-| 11. Robustesse | 300 appuis au hasard, fermeture brutale, appuis répétés, trous changés très vite, partie de 5 heures, changement de fuseau, mode avion, serveur en panne | automatique | bon, sauf P-18 |
+| 11. Robustesse | 300 appuis au hasard, fermeture brutale, appuis répétés, trous changés très vite, partie de 5 heures, changement de fuseau, mode avion, serveur en panne | automatique (Chromium et WebKit) | bon, sauf P-18 |
 
 Pas couvert ici (voir la liste suivante) : un vrai iPhone sur un vrai parcours, la vraie batterie, le soleil, VoiceOver, les e-mails réels.
 
@@ -248,7 +248,8 @@ La machine de test n'a pas de carte graphique : en Repérage et sur l'écran de 
 - **Réseau au repos** : 0 requête en 20 secondes de partie.
 - **Écrans** : rien ne déborde sur les 3 tailles ; « Coup » et la distance restent visibles ; chiffres de la distance à 104 pixels ; 0 texte trop pâle. Captures : `docs/tests/captures/`.
 - **App iPhone (Mac)** : construction en 14 s ; app de 10 Mo, dont 6,1 Mo de fichiers web ; Capacitor 8.7.1 ; `npm audit` : 0 faille connue.
-- **Tests automatiques (dernier lancement complet, 11 minutes)** : base 11 réussis et 1 échec attendu ; fichiers 27 réussis et 10 échecs attendus ; navigateur 52 réussis, dont 10 échecs attendus. Bilan : OK.
+- **Tests automatiques (dernier lancement complet, 11 minutes)** : base 11 réussis et 1 échec attendu ; fichiers 27 réussis et 10 échecs attendus ; Chromium 42 réussis et 10 échecs attendus. Bilan : OK.
+- **Sous WebKit, sur votre Mac (2 min 34 s)** : 29 réussis, 9 échecs attendus, 0 vrai échec ; 14 tests sautés exprès (vitesse, hors ligne et captures se mesurent avec Chromium).
 
 ## App Store Connect : ce qui se remplit hors de l'app
 
@@ -272,7 +273,6 @@ Ce qu'un navigateur ne peut pas vérifier. Chaque point prend quelques minutes s
 9. **Code par e-mail** vers une adresse extérieure (Gmail, Outlook), une fois Brevo branché : délai, dossier indésirables.
 10. **Le parcours du relecteur** : depuis chez vous, loin du golf, ouvrir l'app comme un inconnu, créer un compte, jouer en mode démo, supprimer le compte.
 11. **VoiceOver** : la distance est-elle lue « 444 mètres » ?
-12. **Tests du navigateur sous WebKit** : sur le Mac, `cd tests && npx playwright test --project=webkit`.
 
 ## Les 10 corrections à faire en premier
 
@@ -288,6 +288,20 @@ Ce qu'un navigateur ne peut pas vérifier. Chaque point prend quelques minutes s
 10. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur.
 
 Après chaque correction, `npm test` dans `tests/` : l'échec attendu correspondant passe au rouge (« expected to fail but passed »). C'est le signe que c'est corrigé : retirer alors sa ligne `test.fail` ou `todo` (voir [`tests/README.md`](../../tests/README.md)).
+
+## Annexe : captures du simulateur iPhone
+
+Prises dans le simulateur de Xcode, sur votre Mac, avec l'app iPhone construite depuis `main`.
+
+| Capture | Ce qu'elle montre |
+| --- | --- |
+| [1-premiere-demande-de-position-ios.png](captures/iphone/1-premiere-demande-de-position-ios.png) | La demande d'iOS, en français, à l'ouverture du Phare. |
+| [2-deuxieme-demande-localhost-en-anglais.png](captures/iphone/2-deuxieme-demande-localhost-en-anglais.png) | Juste après, la 2e demande, en anglais, avec « localhost » (P-01). |
+| [3-refus-ecran-attente-du-gps.png](captures/iphone/3-refus-ecran-attente-du-gps.png) | Après un refus : « — m / ATTENTE DU GPS », encore 25 s plus tard. Même écran si la position est coupée dans les Réglages (P-01). |
+| [4-lien-vos-donnees-sans-effet.png](captures/iphone/4-lien-vos-donnees-sans-effet.png) | L'Espace membre et son lien « Vos données » : le toucher ne fait rien (P-03). |
+| [5-paysage-message-vertical.png](captures/iphone/5-paysage-message-vertical.png) | En paysage : « Tournez votre téléphone en vertical pour jouer ». Bon comportement. |
+| [6-relance-demande-localhost-a-nouveau.png](captures/iphone/6-relance-demande-localhost-a-nouveau.png) | À la relance de l'app, la demande « localhost » revient, en pleine partie (P-01). |
+| [7-distance-444-m-pour-445-m-reels.png](captures/iphone/7-distance-444-m-pour-445-m-reels.png) | Départ blanc du trou 1 du Phare : 444 m affichés pour 444,95 m réels (P-04, ici sous 1 m). |
 
 ## Sources
 

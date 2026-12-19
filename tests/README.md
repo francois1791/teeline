@@ -114,7 +114,8 @@ Ajoutés **seulement** dans `tests/package.json`. Le `package.json` de l'app n'a
 
 ## Limites
 
-- **WebKit ne s'installe pas dans le serveur de test en ligne.** Les fichiers 01 et 02 ont tourné sous WebKit sur le Mac
-  (10 réussis, 2 échecs attendus). Les fichiers 03 à 09 n'ont tourné que sous Chromium : lancez `npm run test:webkit` sur le Mac pour les vérifier aussi.
+- **WebKit ne s'installe pas dans le serveur de test en ligne** : il tourne sur le Mac. Le 19 décembre, sous WebKit :
+  29 réussis, 9 échecs attendus, 0 vrai échec, en 2 min 34 s. Les fichiers 06, 07 et 08 (vitesse, hors ligne, captures)
+  se sautent exprès sous WebKit : ils utilisent des outils propres à Chrome.
 - Un navigateur sur ordinateur ne remplace pas un iPhone. Le vrai GPS, la vraie batterie, le soleil, l'app iPhone installée :
   voir la liste « À tester par François » dans le rapport.
