@@ -5,5 +5,9 @@ export const PARCOURS={
   ilbarritz:{nom:'Ilbarritz',par:[4,4,3,3,3,3,4,5,3]},
   chiberta:{nom:'Chiberta',par:[5,4,4,3,5,3,4,3,4,3,4,5,4,3,4,4,4,4]},
   imperatrice:{nom:"L'Impératrice",par:[4,3,3,3,3,3,4,3,3]},
+  arcangues:{nom:'Arcangues',par:[4,5,4,3,4,3,5,4,4,4,3,5,4,3,4,4,4,5]},
+  hossegor:{nom:'Hossegor',par:[5,3,4,5,3,4,4,3,4,4,4,5,4,3,5,4,3,4]},
+  seignosse:{nom:'Seignosse',par:[4,4,4,5,3,4,5,3,4,4,5,3,4,4,4,3,4,5]},
+  moliets:{nom:'Moliets',par:[4,4,5,4,5,3,4,3,4,4,4,3,4,4,5,3,5,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
