@@ -25,9 +25,10 @@ final class Enregistreur: NSObject, ObservableObject {
     @Published var capteurs = "—"
     @Published var message = ""
     @Published var aEnvoyer = 0
+    @Published var bloc = 0          // practice : numéro du bloc de la fiche en cours
 
     // Réglages du prototype.
-    static let seuilG: Double = 6.0          // choc au-dessus de 6 g = swing possible (la marche reste sous 3 g)
+    static let seuilG: Double = 3.0          // practice : on garde tout choc de plus de 3 g (les petites approches sont douces)
     static let avant: TimeInterval = 1.5     // secondes gardées avant le choc
     static let apres: TimeInterval = 0.5     // secondes gardées après le choc
     static let repos: TimeInterval = 3.0     // pas deux candidats en moins de 3 secondes
@@ -111,7 +112,7 @@ final class Enregistreur: NSObject, ObservableObject {
             }
             let d0 = reprise?.startDate ?? Date()
             DispatchQueue.main.async {
-                self.enCours = true; self.demarrage = false; self.debut = d0; self.message = ""
+                self.enCours = true; self.bloc = 0; self.demarrage = false; self.debut = d0; self.message = ""
                 self.gps.desiredAccuracy = kCLLocationAccuracyBest
                 self.gps.activityType = .fitness
                 self.gps.startUpdatingLocation()
@@ -122,6 +123,14 @@ final class Enregistreur: NSObject, ObservableObject {
             demarrage = false
             dire("Séance impossible : \(error.localizedDescription)")
         }
+    }
+
+    /// Practice : marque dans le journal le début du bloc suivant de la fiche.
+    func blocSuivant() {
+        guard enCours else { return }
+        bloc += 1
+        noter("bloc", "\(bloc)")
+        WKInterfaceDevice.current().play(.click)
     }
 
     func arreter() {

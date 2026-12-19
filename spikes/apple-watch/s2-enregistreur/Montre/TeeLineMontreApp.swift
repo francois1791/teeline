@@ -35,6 +35,7 @@ struct EcranEnregistreur: View {
                     Text(enr.message).font(.footnote).foregroundStyle(.secondary)
                 }
                 if enr.enCours {
+                    Button(enr.bloc == 0 ? "Bloc 1" : "Bloc \(enr.bloc) › suivant") { enr.blocSuivant() }.tint(.orange)
                     Button("Arrêter") { confirmer = true }.tint(.red)
                 } else {
                     Button("Démarrer") { enr.demarrer() }.tint(.orange)
