@@ -2295,7 +2295,7 @@ function gameCam(snap){if(mode!=='game'||!G||(VED&&VED.on))return;const h=holeBy
   const Hc=MAINH||innerHeight,[t]=freeH(),avail=Math.max(150,Hc-t),tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const wide=2*FU.uR.value+10,Weff=Math.min(innerWidth,600),aspW=Weff/Hc,distC=wide/2/tf/aspW;
   const tx=Pn[0]-T[0],tz=Pn[1]-T[1],LT=Math.hypot(tx,tz);let ux,uz,dist,cx,cz;
-  if(done){ux=tx/LT;uz=tz/LT;dist=distC;cx=Pn[0];cz=Pn[1];}
+  if(done){ux=tx/LT;uz=tz/LT;dist=Math.max(distC,(LT+60)*Hc/(2*tf*avail));cx=(T[0]+Pn[0])/2;cz=(T[1]+Pn[1])/2;} // trou fini : la caméra recule et montre le trou entier avec ses coups (19 déc., piste A)
   else if(!nearHoleAt(A[0],A[1])){ // ball off the hole: keep the hole's direction and show both the ball and the flag
     ux=tx/LT;uz=tz/LT;const ax=A[0]-Pn[0],az=A[1]-Pn[1],along=Math.abs(ax*ux+az*uz),lat=Math.abs(ax*uz-az*ux);
     dist=Math.max(distC,(lat+70)/2/tf/aspW,(along+90)*Hc/(2*tf*avail));cx=(A[0]+Pn[0])/2;cz=(A[1]+Pn[1])/2;}
@@ -2327,8 +2327,8 @@ function camGlisse(ms){GC.tw=reduce?null:{s:performance.now(),d:ms,t0:GC.tgt.clo
    2. Un temps sur le green. 3. La caméra descend le long du trou jusqu'au départ, à vitesse constante, en plan serré
    (50 m de terrain), en passant des bornes de distance au drapeau : 50, 100, 150, 200 et 300 m.
    On le coupe dans Mon compte (« Survol au début des trous », tee.survol) : on retrouve alors le saut d'avant. */
-const TR={on:false,go:false,M:50/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles en plan serré, avant le zoom de base (× 1,45 = 50 m)
-const SV={fixe:400,rampe:300,v:36,v45:54,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (36 sur les par 3, 54 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
+const TR={on:false,go:false,M:180/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles pendant le survol, avant le zoom de base (× 1,45 = 180 m ; 50 m jusqu'au 19 déc., trop près et trop lent sur iPhone)
+const SV={fixe:400,rampe:300,v:80,v45:110,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (80 sur les par 3, 110 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
 const serreH=()=>{const Hc=MAINH||innerHeight,[t]=freeH();return TR.M*Hc/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(150,Hc-t));}; // hauteur de caméra du plan serré
 function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle (les bornes restent)
@@ -2340,11 +2340,9 @@ function trFondu(now){if(!TR.fd)return;if(TR.fn>0){TR.fn--;TR.f0=now;return;} //
   const u=(now-TR.f0)/TR.fd;if(u>=1){TR.fd=0;TR.f.style.display='none';TR.f.width=TR.f.height=0;}else TR.f.style.opacity=1-u*u*(3-2*u);}
 /* les bornes de distance au drapeau, posées sur la ligne du trou joué (taille fixe à l'écran, comme le drapeau) : pendant le survol puis toute la partie, trou par trou */
 const marqGrp=new THREE.Group();scene.add(marqGrp);const MQ={o:0,c:0};
-const BW=92,BHt=30,BX=6; // une borne : 92 × 30 points à l'écran, le point d'ancrage à 6 points du bord gauche
-function borneTex(D){return canvasTex(q=>{q.scale(4,4);q.lineJoin='miter';
-  q.fillStyle=K.ink;q.beginPath();q.arc(BX,15,3,0,7);q.fill();q.strokeStyle=K.ink;q.lineWidth=1.2;q.beginPath();q.moveTo(BX+3,15);q.lineTo(22,15);q.stroke(); // le point sur la ligne, un trait vers la borne
-  q.fillStyle='rgba(236,228,210,.96)';q.fillRect(22,2,68,26);q.fillStyle=K.ink;q.fillRect(22,2,68,5);q.strokeRect(22.6,2.6,66.8,24.8); // la borne : papier, chapeau d'encre
-  q.font='600 12px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(D+' m',56,17.5);},BW*4,BHt*4);}
+const BW=19,BHt=19,BX=9.5; // une borne : un plot rond de 19 points à l'écran, centré sur la ligne (plot « ton sur ton » choisi par François le 19 déc.)
+function borneTex(D){return canvasTex(q=>{const c=48;q.beginPath();q.arc(c,c,38,0,7);q.fillStyle='#c9d3b0';q.fill();q.lineWidth=3.5;q.strokeStyle='rgba(43,42,38,.55)';q.stroke(); // vert du fairway un peu plus soutenu, bord fin, sans ombre
+  q.font=`600 ${String(D).length>2?27:31}px "IBM Plex Mono", monospace`;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#2b2a26';q.fillText(String(D),c,c+2);},96,96);}
 function borne(pts,P,D){for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dA=Math.hypot(A[0]-P[0],A[1]-P[1]),dB=Math.hypot(B[0]-P[0],B[1]-P[1]);
   if(dA<D&&dB>=D){const ux=B[0]-A[0],uz=B[1]-A[1],fx=A[0]-P[0],fz=A[1]-P[1],a=ux*ux+uz*uz,b=2*(fx*ux+fz*uz),c=fx*fx+fz*fz-D*D,t=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);
     return [A[0]+ux*t,A[1]+uz*t];}}return null;} // le point de la ligne du trou à D mètres du drapeau, à vol d'oiseau
@@ -2376,7 +2374,7 @@ function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre
   const path=new THREE.CatmullRomCurve3([Y(Pn),...mid.map(Y),new THREE.Vector3(E.x,0,E.z)],false,'centripetal'),L=path.getLength(),a0=Math.atan2(Pn[0]-T[0],Pn[1]-T[1]);
   let da=Math.atan2(GC.gu.x,GC.gu.z)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));
   const h0=serreH()*ZDEF,Pg=new THREE.Vector3(Pn[0],y0,Pn[1]),d=Math.hypot(s0.t.x-Pn[0],s0.t.z-Pn[1]);
-  const A=depart?{...s0,d:2200}:{...s0,d:Math.min(2200,Math.max(1400,1100+d*1.6)),hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
+  const A=depart?{...s0,d:2200}:{...s0,d:3200,hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
   Object.assign(TR,{on:true,n:0,mv:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/(h.par>=4?SV.v45:SV.v)*1000))}); // 3. la descente, à vitesse constante (environ 3 s sur un par 3, 8 s sur le par 5 du 1)
   trStep(performance.now());return true;}
 function trStep(now){const w=TR,A=w.A;if(w.n<2){w.n++;w.s=now;} // l'horloge part à la 3e image : la peinture du trou est finie, rien ne saute
