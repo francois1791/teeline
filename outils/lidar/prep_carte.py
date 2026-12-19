@@ -84,12 +84,22 @@ def build(data_path, cid, OUT):
     bld = G.mask([b['p'] for b in D.get('blds', [])], 1.5)
     veg = ndi.binary_opening((G.mnh > 2.2) & ~bld, iterations=1)
     vs = (cv2.GaussianBlur((veg & course).astype(np.float32), (0, 0), 1.0) > .5).astype(np.uint8)
-    cnts, _ = cv2.findContours(vs, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); cvec = []
-    for c in cnts:
-        if cv2.contourArea(c) * px * G.pz < 3: continue
+    # contours extérieurs ET clairières : une clairière entourée d'arbres (un fairway en forêt) est un anneau en sens inverse,
+    # que le remplissage du canvas (règle « non nul ») laisse vide
+    cnts, hier = cv2.findContours(vs, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); cvec = []; canopy = np.zeros((G.GH, G.GW), np.uint8)
+    for c, hr in zip(cnts, hier[0] if hier is not None else []):
+        trou = hr[3] >= 0; ar = cv2.contourArea(c) * px * G.pz
+        if ar < (30 if trou else 3): continue
+        if not trou and cnts[0] is not None: pass
         q = measure.approximate_polygon(c[:, 0, :].astype(float), tolerance=0.6)
-        if len(q) >= 4: cvec.append([[r2(x0 + a * px), r2(z0 + b * G.pz)] for a, b in q[:-1]])
-    W('canopy_vec.json', cvec); canopy = G.mask(cvec); info['feuillages'] = [len(cvec), round(canopy.sum() * px * G.pz / 1e4, 1)]
+        if len(q) < 4: continue
+        q = q[:-1]; sg = sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))
+        if (sg > 0) == trou: q = q[::-1]   # extérieur dans un sens, clairière dans l'autre
+        cvec.append([[r2(x0 + a * px), r2(z0 + b * G.pz)] for a, b in q])
+        cv2.drawContours(canopy, [c], -1, 0 if trou else 255, -1)
+    # les clairières d'un contour écarté (trop petit) n'existent pas : on ne garde un trou que s'il est dans du feuillage
+    canopy = canopy > 0
+    W('canopy_vec.json', cvec); info['feuillages'] = [len(cvec), round(canopy.sum() * px * G.pz / 1e4, 1)]
     # ---- 6. carnet des greens (greenbook.json) ----
     gz3, gx3 = np.gradient(s3, G.pz, px); slope3 = np.hypot(gx3, gz3) * 100; book = []
     for g, (i, a) in enumerate(greens):
