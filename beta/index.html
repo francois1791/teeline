@@ -2340,11 +2340,9 @@ function trFondu(now){if(!TR.fd)return;if(TR.fn>0){TR.fn--;TR.f0=now;return;} //
   const u=(now-TR.f0)/TR.fd;if(u>=1){TR.fd=0;TR.f.style.display='none';TR.f.width=TR.f.height=0;}else TR.f.style.opacity=1-u*u*(3-2*u);}
 /* les bornes de distance au drapeau, posées sur la ligne du trou joué (taille fixe à l'écran, comme le drapeau) : pendant le survol puis toute la partie, trou par trou */
 const marqGrp=new THREE.Group();scene.add(marqGrp);const MQ={o:0,c:0};
-const BW=92,BHt=30,BX=6; // une borne : 92 × 30 points à l'écran, le point d'ancrage à 6 points du bord gauche
-function borneTex(D){return canvasTex(q=>{q.scale(4,4);q.lineJoin='miter';
-  q.fillStyle=K.ink;q.beginPath();q.arc(BX,15,3,0,7);q.fill();q.strokeStyle=K.ink;q.lineWidth=1.2;q.beginPath();q.moveTo(BX+3,15);q.lineTo(22,15);q.stroke(); // le point sur la ligne, un trait vers la borne
-  q.fillStyle='rgba(236,228,210,.96)';q.fillRect(22,2,68,26);q.fillStyle=K.ink;q.fillRect(22,2,68,5);q.strokeRect(22.6,2.6,66.8,24.8); // la borne : papier, chapeau d'encre
-  q.font='600 12px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(D+' m',56,17.5);},BW*4,BHt*4);}
+const BW=19,BHt=19,BX=9.5; // une borne : un plot rond de 19 points à l'écran, centré sur la ligne (plot « ton sur ton » choisi par François le 19 déc.)
+function borneTex(D){return canvasTex(q=>{const c=48;q.beginPath();q.arc(c,c,38,0,7);q.fillStyle='#c9d3b0';q.fill();q.lineWidth=3.5;q.strokeStyle='rgba(43,42,38,.55)';q.stroke(); // vert du fairway un peu plus soutenu, bord fin, sans ombre
+  q.font=`600 ${String(D).length>2?27:31}px "IBM Plex Mono", monospace`;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#2b2a26';q.fillText(String(D),c,c+2);},96,96);}
 function borne(pts,P,D){for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dA=Math.hypot(A[0]-P[0],A[1]-P[1]),dB=Math.hypot(B[0]-P[0],B[1]-P[1]);
   if(dA<D&&dB>=D){const ux=B[0]-A[0],uz=B[1]-A[1],fx=A[0]-P[0],fz=A[1]-P[1],a=ux*ux+uz*uz,b=2*(fx*ux+fz*uz),c=fx*fx+fz*fz-D*D,t=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);
     return [A[0]+ux*t,A[1]+uz*t];}}return null;} // le point de la ligne du trou à D mètres du drapeau, à vol d'oiseau
