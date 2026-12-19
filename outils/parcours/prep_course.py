@@ -32,6 +32,9 @@ CFG = {
          10:(3,16)+Y(160,147,121,121),11:(4,10)+Y(342,330,306,306),12:(3,2)+Y(144,131,121,121),13:(5,6)+Y(504,484,459,459),14:(3,14)+Y(155,148,133,133),15:(4,4)+Y(308,299,283,283),16:(3,12)+Y(205,194,183,183),17:(5,8)+Y(433,422,371,371),18:(3,18)+Y(103,91,85,85)}),
  'pinsolle': dict(osm='pinsolle_trace', rel='303412', src="OSM (© contributeurs OpenStreetMap, ODbL), greens et lignes de jeu tracés d'après la photo aérienne IGN (numérotation déduite de la carte de score) + IGN LiDAR HD + carte de score du Golf de Pinsolle (GolfPass, yards convertis)",
    card={1:(3,3)+Y(148,127,104,83),2:(5,11)+Y(478,449,404,404),3:(4,15)+Y(336,309,277,227),4:(5,7)+Y(497,462,427,395),5:(4,5)+Y(348,320,292,262),6:(4,1)+Y(269,236,218,212),7:(3,17)+Y(125,115,98,89),8:(4,9)+Y(300,281,262,199),9:(4,13)+Y(412,360,308,279)}),
+ 'ileauxcerfs': dict(osm='ileauxcerfs', way='1579864664', relief='maurice', src="OSM (© contributeurs OpenStreetMap, ODbL) + relief : MNT 2021 de la Land Drainage Authority de Maurice (maille 1 m) + carte de score de l'Île aux Cerfs Golf Club (mètres ; pas de repères bleus, les noirs ne sont pas repris)",
+   card={1:(4,3,359,327,222,222),2:(4,8,304,276,223,223),3:(3,12,140,117,94,94),4:(5,10,488,425,397,397),5:(4,9,334,291,223,223),6:(5,6,573,532,490,490),7:(4,14,365,329,297,297),8:(3,18,126,120,66,66),9:(5,4,467,449,370,370),
+         10:(4,7,333,295,271,271),11:(5,2,544,515,470,470),12:(4,5,372,361,303,303),13:(3,11,151,126,94,94),14:(4,17,283,226,187,187),15:(3,13,145,112,96,96),16:(4,15,302,280,229,229),17:(4,16,327,279,213,213),18:(4,1,366,348,304,304)}),
 }
 def run(cid, C=None, osm_path=None, OUT='./new'):
     C = C or CFG[cid]
@@ -135,6 +138,8 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
+    if C.get('relief') == 'maurice' and not os.path.exists(bil):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fetch_maurice; fetch_maurice.grille(S0, W0, N0, E0, DW, DH).tofile(bil)
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)
