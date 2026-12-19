@@ -15,5 +15,7 @@ export const PARCOURS={
   souraide:{nom:'Souraïde',par:[4,5,4,3,4,4,3,4,3,3,4,3,5,3,4,3,5,3]},
   pinsolle:{nom:'Pinsolle',par:[3,5,4,5,4,4,3,4,4]},
   ileauxcerfs:{nom:'Île aux Cerfs',par:[4,4,3,5,4,5,4,3,5,4,5,4,3,4,3,4,4,4]},
+  heritage:{nom:'Heritage',par:[4,5,3,4,4,4,5,3,4,4,4,4,3,5,3,4,4,5]},
+  montchoisy:{nom:'Mont Choisy',par:[4,4,4,3,5,4,5,3,4,4,3,5,4,5,3,4,3,5]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

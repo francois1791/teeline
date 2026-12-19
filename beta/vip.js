@@ -14,7 +14,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a',black:'#2b2a26'};
 const TEEN={white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange',black:'noir'};
-const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json',arcangues:'data-arcangues.json',hossegor:'data-hossegor.json',seignosse:'data-seignosse.json',moliets:'data-moliets.json',airial:'data-airial.json',chantaco:'data-chantaco.json',ileauxcerfs:'data-ileauxcerfs.json',pinsolle:'data-pinsolle.json',souraide:'data-souraide.json',makila:'data-makila.json'};
+const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json',arcangues:'data-arcangues.json',hossegor:'data-hossegor.json',seignosse:'data-seignosse.json',moliets:'data-moliets.json',airial:'data-airial.json',chantaco:'data-chantaco.json',montchoisy:'data-montchoisy.json',heritage:'data-heritage.json',ileauxcerfs:'data-ileauxcerfs.json',pinsolle:'data-pinsolle.json',souraide:'data-souraide.json',makila:'data-makila.json'};
 const DUREE=window.__teeVipDuree||20000, MAXP=8, ALERTE=5;
 const fr=(v,d=1)=>Number(v).toFixed(d).replace('.',',');
 const quoi=r=>r.genre==='drapeau'?'Drapeau du jour':'Départ '+(TEEN[r.couleur]||r.couleur);
