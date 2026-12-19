@@ -1367,7 +1367,7 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 /* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 /* lot 21 · le même bouton sur l'écran de départ, à côté de Repérage */
-html:not(.carteL) #mTop #mSty,body.explore #mTop #mSty{display:none!important}
+html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display:none!important}
 #gMenu.in button:nth-child(7){animation-delay:240ms}
 #stySh{position:fixed;inset:0;z-index:7;background:rgba(43,42,38,.3)!important;display:flex!important;align-items:flex-end!important;justify-content:center}
 #stySh[hidden]{display:none!important}
@@ -1563,7 +1563,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <button id="gMes" aria-label="Mesurer une distance" aria-pressed="false"><svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button>
 <div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div><i id="mesPt"></i></div>
 <div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div><div id="mesDots" hidden></div><div id="mesRow"><div id="mesBig" aria-live="polite">—</div><div id="mesPin"></div></div></div>
-<header id="rpTop" class="tlTop"><button id="rpGrid" class="sq" type="button" aria-label="Tout le parcours" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"/></svg></button><div id="rpTag" class="tlTag" aria-live="polite"><span id="rpTa">Repérage</span><span id="rpTb"></span></div><span class="sp"></span><button id="rpMes" class="sq" type="button" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button id="rpX" class="sq" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header>
+<header id="rpTop" class="tlTop"><button id="rpGrid" class="sq" type="button" aria-label="Tout le parcours" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"/></svg></button><div id="rpTag" class="tlTag" aria-live="polite"><span id="rpTa">Repérage</span><span id="rpTb"></span></div><span class="sp"></span><button id="rpSty" class="sq" type="button" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button id="rpMes" class="sq" type="button" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button id="rpX" class="sq" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header>
 <svg id="mOv" aria-hidden="true"></svg>
 <svg id="rpSvg" aria-hidden="true"><g id="rpOv"></g><g id="rpHo"></g><g id="rpMe"></g></svg>
 <div id="rpNums"></div>
@@ -3282,6 +3282,7 @@ function rpRise(){if(mode!=='explore'||!sel)return;if(MES.on)mesCloseNow();const
   fade(rpHole,false,100);fade(rpHoG,false,100);fade(rpGridB,false,100);tagSwap(0);
   fade(rpTab,true,160,260);fade(rpOvG,true,160,260);fade(rpNums,true,120,300);camTo(rpOvView(),420,EZH,()=>{if(!sel)rpGridB.hidden=true;});}
 rpGridB.onclick=()=>rpRise();
+$i('rpSty').onclick=()=>ouvrirStyles();
 rpMesB.onclick=()=>{if(MES.on)return;if(sel){mesOpen();return;}
   let n=REP||rpCur;if(!n&&player.visible){const [h,d]=nearestHole(P.x,P.z);if(h&&d<80)n=h.n;}rpDive(n||D.holes[0].n,'dive',()=>mesOpen());};
 $i('rpX').onclick=()=>{if(MES.on){mesClose();return;}
