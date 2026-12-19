@@ -30,7 +30,7 @@ final class Enregistreur: NSObject, ObservableObject {
     // Réglages du prototype.
     static let seuilG: Double = 3.0          // practice : on garde tout choc de plus de 3 g (les petites approches sont douces)
     static let avant: TimeInterval = 1.5     // secondes gardées avant le choc
-    static let apres: TimeInterval = 0.5     // secondes gardées après le choc
+    static let apres: TimeInterval = 1.5     // secondes gardées après le choc (la fin du geste comprise)
     static let repos: TimeInterval = 3.0     // pas deux candidats en moins de 3 secondes
     static let pasBatterie: TimeInterval = 300
 
