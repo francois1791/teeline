@@ -874,6 +874,9 @@ body.game #gBot .rem{display:block!important;text-align:left!important;flex:none
 body.game #remV{display:flex!important;align-items:baseline;gap:8px;font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)!important;background:none!important;padding:0!important;transform:none!important;white-space:nowrap}
 body.game #remV .u{font-size:32px;letter-spacing:0;color:var(--mu)}
 body.game #remS{display:block;margin-top:14px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
+/* sans GPS fiable (mode démo) : la raison en rouge ; « · réglages » se touche dans l'app iPhone (zone de toucher agrandie sans bouger la mise en page) */
+body.game #remS.gpsKo{color:var(--ko)!important}
+body.game #remS.gpsReg{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin:4px 0 -10px;-webkit-tap-highlight-color:transparent}
 body.game #gBot #ball,body.game #gBot #nextTee{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))!important;width:auto!important;
   height:64px!important;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;
   display:flex!important;align-items:center;justify-content:center;gap:12px;box-shadow:none!important;overflow:hidden;transform:none!important;opacity:1}
@@ -1469,6 +1472,36 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
  let came=null;try{came=sessionStorage.getItem('tee.veil');sessionStorage.removeItem('tee.veil');}catch(e){}
  if(came){v.classList.add('on','now');addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));}
  addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
+/* GPS : dans l'app iPhone, celui d'iOS (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
+   au lieu de deux dont une en anglais qui parle de « localhost » (test complet, P-01). Ailleurs, celui du navigateur.
+   Les positions ont la même forme des deux côtés (coords.latitude, coords.longitude, coords.accuracy). */
+window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Geolocation;
+ if(!N){const g=navigator.geolocation;return g?{natif:false,suivre:(ok,ko,o)=>g.watchPosition(ok,ko,o),arreter:id=>g.clearWatch(id),une:(ok,ko,o)=>g.getCurrentPosition(ok,ko,o)}:null;}
+ // erreurs du module : OS-PLUG-GLOC-0003 refusée, 0008 restreinte, 0007 localisation coupée dans les réglages, 0010 délai dépassé, autres : indisponible
+ const err=x=>{const c=String(x&&x.code||'');return {code:/-000[378]$/.test(c)?1:/-0010$/.test(c)?3:2,coupee:/-0007$/.test(c)};};
+ // le délai du module ne compte que jusqu'au premier point, vaut 5 s si on n'en donne pas, et une fois dépassé il arrête TOUS les suivis :
+ // on lui donne 2 min (et on relance le suivi s'il l'arrête) ; le délai annoncé au joueur est compté ici, comme dans le navigateur
+ const opt=o=>({enableHighAccuracy:!!(o&&o.enableHighAccuracy),timeout:120000});
+ const permise=()=>Promise.resolve().then(()=>N.checkPermissions()).then(r=>!!r&&r.location==='granted',()=>false);
+ return {natif:true,permise,
+  // suivre : rend une poignée à passer à arreter ; sans aucun point o.timeout ms après l'accord (pas avant), ko({code:3}) une fois
+  suivre:(ok,ko,o)=>{const h={id:null,fin:false,vu:false,t:0};
+   const lance=()=>{if(h.fin)return;h.id=N.watchPosition(opt(o),(p,x)=>{if(h.fin)return;
+     if(x){const e=err(x);if(e.code===3){h.id=null;setTimeout(lance,1000);return;}ko(e);}
+     else if(p){h.vu=true;ok(p);}});};
+   const attente=()=>{h.t=setTimeout(async()=>{if(h.fin||h.vu)return;if(!(await permise())){attente();return;}if(!h.fin&&!h.vu)ko({code:3});},o.timeout);};
+   lance();if(o&&o.timeout)attente();return h;},
+  arreter:h=>{if(!h)return;h.fin=true;clearTimeout(h.t);if(h.id!=null)Promise.resolve().then(()=>N.clearWatch({id:h.id})).catch(()=>{});},
+  une:(ok,ko,o)=>{let fini=false;const fin=f=>v=>{clearTimeout(t);if(!fini){fini=true;f(v);}};
+   const t=o&&o.timeout?setTimeout(()=>fin(ko)({code:3}),o.timeout):0;
+   Promise.resolve().then(()=>N.getCurrentPosition(opt(o))).then(fin(ok),x=>fin(ko)(err(x)));},
+  reglages:()=>{location.href='app-settings:';}};
+})();
+/* App iPhone : pas d'onglets. Un lien « nouvel onglet » vers une page de l'app (Vos données, Confidentialité) ne faisait rien,
+   car iOS ne sait pas ouvrir une adresse capacitor:// (test complet, P-03). On ouvre la page dans l'app ; son bouton ‹ ramène à Tee Line.
+   Les liens vers un site (https) s'ouvrent toujours dans Safari. */
+if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');
+ if(a&&a.protocol===location.protocol&&a.host===location.host){e.preventDefault();location.href=a.href;}},true);
 </script>
 <div id="pick" class="home" hidden><div class="hIn">
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
@@ -1648,8 +1681,10 @@ function pickCourse(){return new Promise(res=>{
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
   const parDistance=()=>ids.filter(i=>dist(i)!=null).sort((x,y)=>dist(x)-dist(y));
   /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil) */
-  (async()=>{try{if(!navigator.geolocation)return;if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
-    navigator.geolocation.getCurrentPosition(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
+  (async()=>{try{const GEO=window.TeeGeo;if(!GEO)return;
+    if(GEO.natif){if(!await GEO.permise())return;}
+    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
+    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
       if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
   /* dernière partie finie (compte connecté) : gardée dans ce téléphone pour s'afficher tout de suite, puis relue sur le serveur */
   const DK='tee.dernier.v1';
@@ -2186,37 +2221,48 @@ function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.que
   el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} mètres`);}
 function updateDist(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
-  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
-  if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
+  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';
+  // en partie sans GPS fiable (mode démo), la raison s'écrit en rouge à la place de « au drapeau » (test complet, P-05) ;
+  // dans l'app iPhone, si la position est refusée, la toucher ouvre les réglages de Tee Line
+  const raison=mode==='game'&&demoOn&&!REV?gpsRaison:'';
+  const sous=(t,ko)=>{remS.textContent=t;remS.classList.toggle('gpsKo',!!ko);const r=!!ko&&gpsReg;remS.classList.toggle('gpsReg',r);if(r)remS.setAttribute('role','button');else remS.removeAttribute('role');};
+  sous(REV?'trou pas fini':raison||(demoOn?'touchez la carte':'attente du GPS'),raison);
+  if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';sous(`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`);updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
   {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);remSp.visible=false;
-   remS.textContent=onHole()?'au drapeau':'hors du golf';}
+   sous(raison||(onHole()?'au drapeau':'hors du golf'),raison);}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));
   distEl.append(d+' m');const sm=document.createElement('small');sm.textContent=`drapeau ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
   updatePlayer();if(mode==='game'){gameCam();drawStrip();}
 }
-let demoOn=false;
-function demo(why){demoOn=true;gpsAcc=null;setStatus('demo','Mode démo',`${why}. Touchez la carte pour placer le joueur.`,'Démo : touchez la carte pour placer la balle');}
+let demoOn=false,gpsRaison='',gpsReg=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
+function demo(why,court,reg){demoOn=true;gpsAcc=null;gpsRaison=court||'GPS indisponible';gpsReg=!!reg;setStatus('demo','Mode démo',`${why}. Touchez la carte pour placer le joueur.`,'Démo : touchez la carte pour placer la balle');if(mode==='game')updateDist();}
 let gpsFix=0; // heure du dernier bon point GPS (0 : aucun encore)
+document.getElementById('remS').addEventListener('click',()=>{if(gpsReg&&demoOn&&window.TeeGeo&&window.TeeGeo.reglages)window.TeeGeo.reglages();});
 function startGps(){
-  if(!('geolocation' in navigator)){demo('Pas de GPS sur cet appareil');return;}
+  const GEO=window.TeeGeo; // GPS d'iOS dans l'app iPhone, du navigateur ailleurs (voir en haut de la page)
+  if(!GEO){demo('Pas de GPS sur cet appareil','pas de GPS');return;}
   setStatus('','Recherche du GPS…','Autorisez la localisation si le téléphone la demande');
-  try{navigator.geolocation.watchPosition(pos=>{
+  const ok=pos=>{
     const {longitude:lon,latitude:lat,accuracy}=pos.coords;
     // « Position exacte » coupée dans les réglages de l'iPhone : le point est à plusieurs centaines de mètres près, inutilisable pour jouer
-    if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;setStatus('demo','Position approximative','Activez « Position exacte » pour Tee Line dans les réglages de l’iPhone.','Activez la position exacte');}return;}
+    if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison='position approximative';gpsReg=false;setStatus('demo','Position approximative','Activez « Position exacte » pour Tee Line dans les réglages de l’iPhone.','Activez la position exacte');if(mode==='game')updateDist();}return;}
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
     const [x,z]=toLocal(lon,lat);
-    if(x<x0||x>x1||z<z0||z>z1){const km=(Math.hypot(x-XC,z-ZC)/1000).toFixed(1);demoOn=true;gpsAcc=null;setStatus('live','GPS actif, hors du golf',`Vous êtes à ${km} km. Touchez la carte pour simuler.`,`GPS à ${km} km du golf : touchez la carte`);return;}
-    gpsFix=Date.now();demoOn=false;gpsAcc=accuracy;setStatus('live','GPS actif',`Précision ± ${Math.round(accuracy)} m`,`GPS ± ${Math.round(accuracy)} m`);placePlayer(x,z,accuracy);
-  },err=>{
+    if(x<x0||x>x1||z<z0||z>z1){const d=Math.hypot(x-XC,z-ZC)/1000,km=d.toFixed(1);demoOn=true;gpsAcc=null;gpsRaison=`hors du golf · ${d<10?km.replace('.',','):Math.round(d)} km`;gpsReg=false;
+      setStatus('live','GPS actif, hors du golf',`Vous êtes à ${km} km. Touchez la carte pour simuler.`,`GPS à ${km} km du golf : touchez la carte`);if(mode==='game')updateDist();return;}
+    gpsFix=Date.now();demoOn=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;setStatus('live','GPS actif',`Précision ± ${Math.round(accuracy)} m`,`GPS ± ${Math.round(accuracy)} m`);placePlayer(x,z,accuracy);
+  };
+  const ko=err=>{
     // signal perdu en cours de route (sous les arbres, téléphone en poche) : on garde la dernière position, sans passer en démo,
     // sinon un simple toucher sur la carte déplacerait la balle
     if(gpsFix&&err.code!==1){gpsAcc=null;setStatus('','Signal GPS perdu','Dernière position gardée','GPS perdu');return;}
-    demo(err.code===1?'Localisation refusée ou bloquée ici':'GPS indisponible');
-  },{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
-  catch(e){demo('GPS bloqué dans cette fenêtre');}
+    if(err.code===1)demo(err.coupee?'Localisation coupée dans les réglages':'Localisation refusée ou bloquée ici',(err.coupee?'localisation coupée':'position refusée')+(GEO.natif?' · réglages':''),GEO.natif);
+    else demo('GPS indisponible','GPS indisponible');
+  };
+  try{GEO.suivre(ok,ko,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
+  catch(e){demo('GPS bloqué dans cette fenêtre','GPS indisponible');}
 }
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 /* carte de partie : glisser (un doigt) ou deux doigts pour déplacer et zoomer ; un appui court reste un appui */

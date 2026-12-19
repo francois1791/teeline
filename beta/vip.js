@@ -294,13 +294,16 @@ function moyenne(fx){let sw=0,x=0,z=0;for(const f of fx){const w=1/Math.max(f.ac
   const rms=Math.sqrt(fx.reduce((t,f)=>t+(f.p[0]-x)**2+(f.p[1]-z)**2,0)/fx.length);const acc=[...fx.map(f=>f.acc)].sort((a,b)=>a-b),med=acc[acc.length>>1];
   return {p:[x,z],prec:Math.round(Math.max(rms,med/2,0.5)*10)/10,nb:fx.length};}
 let watch=null,tick=null;
-function stopGps(){if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;}clearInterval(tick);tick=null;}
-const demoOk=()=>!!window.__teeMock||/^(localhost|127\.|$)/.test(location.hostname)||location.protocol==='file:';
+function stopGps(){if(watch!=null){window.TeeGeo&&window.TeeGeo.arreter(watch);watch=null;}clearInterval(tick);tick=null;}
+// positions simulées : navigateur de test seulement. L'app iPhone est servie depuis « localhost » elle aussi : jamais de simulation dedans.
+const natif=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const demoOk=()=>!natif()&&(!!window.__teeMock||/^(localhost|127\.|$)/.test(location.hostname)||location.protocol==='file:');
 // B2 : la caméra descend sur le repère ; GPS : la mire suit la position moyenne pendant 20 s
 function lancer(){M.fixes=[];M.etat='mesure';M.t0=Date.now();M.msg='';M.res=null;M.demo=false;M.mode='gps';
   const D=H.D;M.vu=false;
   const ajout=(lon,lat,acc)=>{M.fixes.push({p:loc(D,lon,lat),acc:acc||10});};
-  if(navigator.geolocation)watch=navigator.geolocation.watchPosition(p=>{if(p.coords.accuracy<=30)ajout(p.coords.longitude,p.coords.latitude,p.coords.accuracy);},()=>{M.gpsKo=true;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  // GPS d'iOS dans l'app iPhone, du navigateur ailleurs (window.TeeGeo, défini dans index.html)
+  if(window.TeeGeo)watch=window.TeeGeo.suivre(p=>{if(p.coords.accuracy<=30)ajout(p.coords.longitude,p.coords.latitude,p.coords.accuracy);},()=>{M.gpsKo=true;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   else M.gpsKo=true;
   tick=setInterval(()=>{const t=Date.now()-M.t0;
     // GPS refusé (navigateur de test seulement) : positions simulées près du repère
