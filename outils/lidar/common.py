@@ -2,7 +2,7 @@ import json, math, numpy as np, cv2
 from pyproj import Transformer
 L93 = Transformer.from_crs(4326, 2154, always_xy=True)
 class Grid:
-    def __init__(s, data_path, cid, raw='raw'):
+    def __init__(s, data_path, cid, raw='./raw'):
         s.D = D = json.load(open(data_path)); P = D['proj']
         s.x0, s.z0, s.x1, s.z1 = D['ext']; s.WM, s.HM = s.x1 - s.x0, s.z1 - s.z0
         s.GW, s.GH = int(round(s.WM / 0.5)) + 1, int(round(s.HM / 0.5)) + 1
@@ -10,7 +10,7 @@ class Grid:
         M = json.load(open(f'{raw}/{cid}.json')); bb = M['bb']
         gx = np.linspace(s.x0, s.x1, s.GW); gz = np.linspace(s.z0, s.z1, s.GH); s.gx, s.gz = gx, gz
         X, Z = np.meshgrid(gx, gz)
-        E, N = L93.transform(P['lon0'] + X / P['mx'], P['lat0'] - Z / P['my'])
+        E, N = (L93 if M.get('crs', 2154) == 2154 else Transformer.from_crs(4326, M['crs'], always_xy=True)).transform(P['lon0'] + X / P['mx'], P['lat0'] - Z / P['my'])
         mapx = ((E - bb[0]) / 0.5 - 0.5).astype(np.float32); mapy = ((bb[3] - N) / 0.5 - 0.5).astype(np.float32)
         def rd(n):
             a = np.fromfile(f'{raw}/{cid}_{n}.f32', '<f4').reshape(M['H'], M['W']).copy()
