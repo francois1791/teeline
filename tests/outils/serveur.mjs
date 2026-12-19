@@ -5,6 +5,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PORT = +(process.env.TEE_PORT || 8765);
@@ -19,9 +20,14 @@ http.createServer((req, res) => {
   if (!f.startsWith(RACINE) || f.includes(`${path.sep}node_modules${path.sep}`)) { res.writeHead(403).end(); return; }
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404'); return; }
-    // comme GitHub Pages : les fichiers peuvent être gardés 10 minutes par le navigateur
-    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'content-length': st.size, 'cache-control': 'max-age=600' });
+    // comme GitHub Pages : les fichiers peuvent être gardés 10 minutes par le navigateur,
+    // et les fichiers texte (HTML, JS, CSS, JSON, SVG) sont compressés (gzip) pendant le transfert
+    const type = TYPES[path.extname(f)] || 'application/octet-stream';
+    const gz = /text|json|javascript|svg|manifest/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'max-age=600', 'vary': 'Accept-Encoding',
+      ...(gz ? { 'content-encoding': 'gzip' } : { 'content-length': st.size }) });
     if (req.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(f).pipe(res);
+    const flux = fs.createReadStream(f);
+    (gz ? flux.pipe(zlib.createGzip({ level: 6 })) : flux).pipe(res);
   });
 }).listen(PORT, '127.0.0.1', () => console.log(`Tee Line servie sur http://127.0.0.1:${PORT}/`));

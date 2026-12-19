@@ -164,9 +164,12 @@ export async function dansLeTrou(page) {
   await page.mouse.up();
   await expect(page.locator('#nextTee')).toBeVisible();
 }
-// Réouverture de l'app : l'écran du parcours propose « Reprendre » (partie en cours)
+// Réouverture de l'app : l'écran du parcours propose « Reprendre » (partie en cours).
+// Après un simple rechargement de la page, l'app revient directement dans la partie : les deux sont acceptés.
 export async function reprendre(page, texte) {
-  await expect(page.locator('body')).toHaveClass('menu');
+  await expect(page.locator('body')).toHaveClass(/^(menu|game)$/);
+  await page.waitForTimeout(500);
+  if (await page.locator('body').getAttribute('class') === 'game') return;
   if (texte) await expect(page.locator('#menu')).toContainText(texte);
   await expect(page.locator('#resume')).toBeVisible();
   await page.locator('#resume').click();

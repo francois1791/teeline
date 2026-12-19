@@ -1,0 +1,152 @@
+{
+ "accueil · processeur ×1": {
+  "secondes": 2.5,
+  "requetes": 17,
+  "kilo_octets": 368,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/",
+   "20 Ko  /beta/vip.js",
+   "15 Ko  /fonts/IBMPlexSansCondensed-600.woff2",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "7 Ko  /vendor/BufferGeometryUtils.js"
+  ]
+ },
+ "phare · processeur ×1": {
+  "secondes": 16.5,
+  "requetes": 27,
+  "kilo_octets": 2454,
+  "plus_gros": [
+   "1055 Ko  /lidar/phare/dem_mesh.f32",
+   "587 Ko  /lidar/phare/ao.png",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/phare/hachures.json",
+   "135 Ko  /data.json",
+   "107 Ko  /beta/?golf=phare",
+   "52 Ko  /lidar/phare/contours.json",
+   "43 Ko  /lidar/phare/canopy_vec.json"
+  ]
+ },
+ "ilbarritz · processeur ×1": {
+  "secondes": 5.9,
+  "requetes": 18,
+  "kilo_octets": 526,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "162 Ko  /data-ilbarritz.json",
+   "107 Ko  /beta/?golf=ilbarritz",
+   "20 Ko  /beta/vip.js",
+   "11 Ko  /traces/ilbarritz.svg",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2"
+  ]
+ },
+ "chiberta · processeur ×1": {
+  "secondes": 7.4,
+  "requetes": 18,
+  "kilo_octets": 729,
+  "plus_gros": [
+   "360 Ko  /data-chiberta.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/?golf=chiberta",
+   "20 Ko  /beta/vip.js",
+   "16 Ko  /traces/chiberta.svg",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2"
+  ]
+ },
+ "imperatrice · processeur ×1": {
+  "secondes": 5.4,
+  "requetes": 18,
+  "kilo_octets": 432,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/?golf=imperatrice",
+   "70 Ko  /data-imperatrice.json",
+   "20 Ko  /beta/vip.js",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "8 Ko  /traces/imperatrice.svg"
+  ]
+ },
+ "accueil · processeur ×4": {
+  "secondes": 2.6,
+  "requetes": 17,
+  "kilo_octets": 368,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/",
+   "20 Ko  /beta/vip.js",
+   "15 Ko  /fonts/IBMPlexSansCondensed-600.woff2",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "7 Ko  /vendor/BufferGeometryUtils.js"
+  ]
+ },
+ "phare · processeur ×4": {
+  "secondes": 20.1,
+  "requetes": 27,
+  "kilo_octets": 2454,
+  "plus_gros": [
+   "1055 Ko  /lidar/phare/dem_mesh.f32",
+   "587 Ko  /lidar/phare/ao.png",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/phare/hachures.json",
+   "135 Ko  /data.json",
+   "107 Ko  /beta/?golf=phare",
+   "52 Ko  /lidar/phare/contours.json",
+   "43 Ko  /lidar/phare/canopy_vec.json"
+  ]
+ },
+ "ilbarritz · processeur ×4": {
+  "secondes": 8.8,
+  "requetes": 18,
+  "kilo_octets": 526,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "162 Ko  /data-ilbarritz.json",
+   "107 Ko  /beta/?golf=ilbarritz",
+   "20 Ko  /beta/vip.js",
+   "11 Ko  /traces/ilbarritz.svg",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2"
+  ]
+ },
+ "chiberta · processeur ×4": {
+  "secondes": 11.9,
+  "requetes": 18,
+  "kilo_octets": 729,
+  "plus_gros": [
+   "360 Ko  /data-chiberta.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/?golf=chiberta",
+   "20 Ko  /beta/vip.js",
+   "16 Ko  /traces/chiberta.svg",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2"
+  ]
+ },
+ "imperatrice · processeur ×4": {
+  "secondes": 8.4,
+  "requetes": 18,
+  "kilo_octets": 432,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "107 Ko  /beta/?golf=imperatrice",
+   "70 Ko  /data-imperatrice.json",
+   "20 Ko  /beta/vip.js",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "8 Ko  /traces/imperatrice.svg"
+  ]
+ }
+}
