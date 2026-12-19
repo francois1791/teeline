@@ -3,41 +3,9 @@
 // Puis les situations qui cassent les apps : fermeture brutale, appuis répétés, changements de trou rapides,
 // partie de 5 heures, changement de fuseau horaire, perte du réseau.
 import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
-  distanceAffichee, etatPartie, menuPartie, rapide, couperServices, CHEMIN } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre } from '../outils/aide.mjs';
 
 test.use(rapide);
-
-// « Coup » : l'app ignore un 2e appui dans la même seconde, on attend donc un peu plus d'une seconde
-export async function coup(page) {
-  await page.waitForTimeout(1100);
-  await page.locator('#ball').click();
-}
-// Appui long (0,7 s) sur « Coup » = balle dans le trou
-export async function dansLeTrou(page) {
-  const b = await page.locator('#ball').boundingBox();
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-  await page.mouse.down();
-  await page.waitForTimeout(950);
-  await page.mouse.up();
-  await expect(page.locator('#nextTee')).toBeVisible();
-}
-// Réouverture de l'app : l'écran du parcours propose « Reprendre » (partie en cours)
-export async function reprendre(page, texte) {
-  await expect(page.locator('body')).toHaveClass('menu');
-  if (texte) await expect(page.locator('#menu')).toContainText(texte);
-  await expect(page.locator('#resume')).toBeVisible();
-  await page.locator('#resume').click();
-  await expect(page.locator('body')).toHaveClass('game');
-}
-// Joue un trou en 3 coups : 2 balles enregistrées au GPS sur la ligne de jeu, puis dans le trou
-export async function jouerTrou(page, id, n) {
-  const [, p1, p2] = marche(id, n, 4);
-  await gps(page, versLatLon(id, p1));
-  await coup(page);
-  await gps(page, versLatLon(id, p2));
-  await coup(page);
-  await dansLeTrou(page);
-}
 
 test('partie complète de 9 trous à L\'Impératrice : score, carte de score et fin de partie justes', async ({ page, journal }) => {
   const id = 'imperatrice', D = donnees(id);
