@@ -4,16 +4,17 @@ import numpy as np,cv2
 def geo(d):
     W,E,S,N=json.load(open(f'{d}/geo.json'));lat=(S+N)/2
     WP=int(round((E-W)*111320*math.cos(math.radians(lat))/0.5));HP=int(round((N-S)*110574/0.5));return W,E,S,N,WP,HP
-def fetch(d,W,E,S,N):
+def fetch(d,W,E,S,N,src='ign'):
     os.makedirs(d,exist_ok=True);json.dump([W,E,S,N],open(f'{d}/geo.json','w'));W,E,S,N,WP,HP=geo(d)
     im=np.zeros((HP,WP,3),np.uint8);T=1800
     for y in range(0,HP,T):
         for x in range(0,WP,T):
             w=min(T,WP-x);h=min(T,HP-y)
             w0=W+x/WP*(E-W);e0=W+(x+w)/WP*(E-W);n0=N-y/HP*(N-S);s0=N-(y+h)/HP*(N-S)
+            ua=f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox={w0},{s0},{e0},{n0}&bboxSR=4326&imageSR=4326&size={w},{h}&format=jpg&f=image'
             u=f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s0},{w0},{n0},{e0}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg'
             for k in range(4):
-                subprocess.run(['curl','-s','--max-time','90',u,'-o','/tmp/t.jpg']);t=cv2.imread('/tmp/t.jpg')
+                subprocess.run(['curl','-s','--max-time','90',ua if src=='esri' else u,'-o','/tmp/t.jpg']);t=cv2.imread('/tmp/t.jpg')
                 if t is not None and t.shape[:2]==(h,w): break
             im[y:y+h,x:x+w]=t
     cv2.imwrite(f'{d}/all.jpg',im,[cv2.IMWRITE_JPEG_QUALITY,92]);print(WP,HP)
@@ -50,6 +51,6 @@ def view(d,x0,y0,w,h,sc,out,step=100):
     cv2.imwrite(out,o,[cv2.IMWRITE_JPEG_QUALITY,86])
 if __name__=='__main__':
     a=sys.argv
-    if a[1]=='fetch': fetch(a[2],*map(float,a[3:7]))
+    if a[1]=='fetch': fetch(a[2],*map(float,a[3:7]),*(a[7:8]))
     elif a[1]=='osm': osm_over(a[2],a[3])
     else: view(a[2],*map(int,a[3:7]),float(a[7]),a[8],int(a[9]) if len(a)>9 else 100)

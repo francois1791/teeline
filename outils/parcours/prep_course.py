@@ -35,6 +35,8 @@ CFG = {
  'ileauxcerfs': dict(osm='ileauxcerfs', way='1579864664', relief='maurice', src="OSM (© contributeurs OpenStreetMap, ODbL) + relief : MNT 2021 de la Land Drainage Authority de Maurice (maille 1 m) + carte de score de l'Île aux Cerfs Golf Club (mètres ; pas de repères bleus, les noirs ne sont pas repris)",
    card={1:(4,3,359,327,222,222),2:(4,8,304,276,223,223),3:(3,12,140,117,94,94),4:(5,10,488,425,397,397),5:(4,9,334,291,223,223),6:(5,6,573,532,490,490),7:(4,14,365,329,297,297),8:(3,18,126,120,66,66),9:(5,4,467,449,370,370),
          10:(4,7,333,295,271,271),11:(5,2,544,515,470,470),12:(4,5,372,361,303,303),13:(3,11,151,126,94,94),14:(4,17,283,226,187,187),15:(3,13,145,112,96,96),16:(4,15,302,280,229,229),17:(4,16,327,279,213,213),18:(4,1,366,348,304,304)}),
+ 'heritage': dict(osm='heritage_trace', way='171055176', relief='maurice', src="OSM (© contributeurs OpenStreetMap, ODbL), lignes de jeu et numérotation déduites de la carte de score + relief : MNT 2021 de la Land Drainage Authority de Maurice (maille 1 m) + carte de score du Heritage Golf Club, parcours Le Château (GolfPass, yards convertis ; repères blanc, bleu, rouge)",
+   card={1:(4,4,401,386,386,336),2:(5,10,452,422,422,372),3:(3,12,166,156,156,126),4:(4,2,373,353,353,308),5:(4,18,291,269,269,198),6:(4,6,369,348,348,302),7:(5,8,482,470,470,402),8:(3,14,191,176,176,139),9:(4,16,286,270,270,233),10:(4,9,363,329,329,278),11:(4,3,354,331,331,256),12:(4,17,327,304,304,217),13:(3,15,153,143,143,102),14:(5,11,481,459,459,391),15:(3,13,145,130,130,89),16:(4,5,391,343,343,280),17:(4,1,393,367,367,315),18:(5,7,494,469,469,418)}),
 }
 def run(cid, C=None, osm_path=None, OUT='./new'):
     C = C or CFG[cid]

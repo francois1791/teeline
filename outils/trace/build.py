@@ -23,11 +23,11 @@ def green_poly(c):
     return [[int(x+22*math.cos(t)),int(y+22*math.sin(t))] for t in np.linspace(0,6.283,20,endpoint=False)],0
 T={'greens':[],'bunkers':[],'holes':{},'tees':[]};info=[]
 G={int(k):tuple(v) for k,v in S['greens'].items()}
-for n,c in list(G.items())+[('x',tuple(c)) for c in S.get('extra',[])]:
+for n,c in ([] if S.get('have_greens') else list(G.items()))+[('x',tuple(c)) for c in S.get('extra',[])]:
     p,a=green_poly(c);T['greens'].append(p);info.append((n,a))
 print('greens (m², 0 = rond par défaut):',info)
 for n in G: T['holes'][n]=[list(q) for q in S['lines'][str(n)]]+[list(G[n])]
-lines={n:LineString(p) for n,p in T['holes'].items()};gp=[Polygon(p) for p in T['greens']]
+lines={n:LineString(p) for n,p in T['holes'].items()};gp=[Polygon(p) for p in T['greens']] or [Point(c).buffer(20) for c in G.values()]
 if S.get('bunkers'):
     lo=S['bunkers']
     B=((v>lo[0])&(s<lo[1])&(h>lo[2])&(h<lo[3])).astype(np.uint8);B=cv2.morphologyEx(B,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));B=cv2.morphologyEx(B,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
