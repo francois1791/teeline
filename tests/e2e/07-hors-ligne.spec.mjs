@@ -50,7 +50,7 @@ test('bêta, iPhone qui recharge l\'app en mode avion pendant la partie : la par
 
 test('bascule de la bêta : tout ce que la bêta charge est dans la future liste hors ligne (beta/bascule.py)', async ({ page, journal }) => {
   test.setTimeout(240_000);
-  const cache = new Set(JSON.parse(execFileSync('python3', ['-c', `
+  const cache = new Set(JSON.parse(execFileSync('python3', ['-B', '-c', `
 import importlib.util, json
 s = importlib.util.spec_from_file_location('b', ${JSON.stringify(path.join(DEPOT, 'beta', 'bascule.py'))})
 m = importlib.util.module_from_spec(s); s.loader.exec_module(m)

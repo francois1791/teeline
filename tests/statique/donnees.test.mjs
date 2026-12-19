@@ -48,7 +48,7 @@ for (const [id, P] of Object.entries(PARCOURS)) {
     assert.equal(new Set(hcp).size, hcp.length, `handicaps en double : ${hcp}`);
   });
 
-  test(`${id} : chaque trou a une ligne de jeu, et un départ pour chaque couleur proposée dans l'app`, { todo: id === 'phare' ? 'Rapport P-10 : départs bleus et rouges absents sur 5 trous' : false }, () => {
+  test(`${id} : chaque trou a une ligne de jeu, et un départ pour chaque couleur proposée dans l'app`, { todo: id === 'phare' ? 'Rapport P-07 : départs bleus et rouges absents sur 5 trous' : false }, () => {
     const manque = [];
     for (const h of D.holes) {
       assert.ok(h.p?.length >= 2, `trou ${h.n} : ligne de jeu`);
@@ -58,13 +58,13 @@ for (const [id, P] of Object.entries(PARCOURS)) {
     assert.deepEqual(manque, [], `départs absents : ${manque.join(', ')}`);
   });
 
-  test(`${id} : le drapeau de chaque trou est dans un green`, { todo: id === 'chiberta' ? 'Rapport P-11 : drapeau hors green (voir message)' : false }, () => {
+  test(`${id} : le drapeau de chaque trou est dans un green`, { todo: id === 'chiberta' ? 'Rapport P-07 : drapeau hors green (voir message)' : false }, () => {
     const greens = D.areas.filter(a => a.k === 'green').map(a => a.p);
     const hors = D.holes.filter(h => !greens.some(g => dedans(h.p.at(-1), g))).map(h => h.n);
     assert.deepEqual(hors, [], `trous dont le drapeau n'est dans aucun green : ${hors.join(', ')}`);
   });
 
-  test(`${id} : longueur de chaque trou sur la carte = carte de score, à 5 % près`, { todo: 'Rapport P-10 : écarts entre la carte et la carte de score' }, () => {
+  test(`${id} : longueur de chaque trou sur la carte = carte de score, à 5 % près`, { todo: 'Rapport P-07 : écarts entre la carte et la carte de score' }, () => {
     const ecarts = [];
     for (const h of D.holes) for (const [c, m] of Object.entries(h.dist).filter(([c]) => P.couleurs.includes(c))) {
       const t = depart(D, h, c); if (!t || !m) continue;

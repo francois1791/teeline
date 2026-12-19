@@ -26,8 +26,9 @@ export default defineConfig({
     trace: 'off',
   },
   projects: [
+    // Sur un serveur sans carte graphique (Linux), la 3D est calculée par le processeur (SwiftShader) ; sur le Mac, la vraie carte graphique sert.
     { name: 'chromium', use: { ...iphone, browserName: 'chromium', deviceScaleFactor: 1,
-      launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } } },
+      launchOptions: { args: process.platform === 'linux' ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] } } },
     { name: 'webkit', use: { ...IPHONE } },
   ],
   webServer: { command: 'node outils/serveur.mjs', url: `http://127.0.0.1:${PORT}/beta/`, reuseExistingServer: true, timeout: 20_000 },

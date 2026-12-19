@@ -1,0 +1,46 @@
+// Test « singe » : des centaines d'appuis au hasard (toujours la même suite, pour pouvoir rejouer un bug),
+// sur l'accueil, l'écran de départ et la partie. Aucune erreur JavaScript, et la partie reste cohérente.
+import { test, expect, ouvrirParcours, demarrerPartie, rapide, gps, versLatLon, marche, etatPartie, CHEMIN } from '../outils/aide.mjs';
+
+test.use(rapide);
+
+function hasard(graine) { let s = graine >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0) / 4294967296); }
+
+async function retourPartie(page) {
+  for (let essai = 0; essai < 3; essai++) {
+    await page.waitForTimeout(1500); // un geste a pu lancer un changement de page (fondu) : on le laisse finir
+    await page.evaluate(() => sessionStorage.clear()).catch(() => {});
+    try { await page.goto(`${CHEMIN}?golf=phare`); } catch (e) { continue; }
+    await page.waitForFunction(() => /^(menu|game|explore)$/.test(document.body.className) && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
+    if (await page.locator('body').getAttribute('class') === 'game') return;
+    if (await page.locator('#resume').isVisible()) { await page.locator('#resume').click(); return; }
+    if (await page.locator('#start').isVisible()) { await page.locator('#start').click(); return; }
+  }
+}
+
+test('300 appuis au hasard en partie et dans les menus : aucune erreur, partie cohérente', async ({ page, journal }) => {
+  test.setTimeout(480_000);
+  const r = hasard(20261219);
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  const pts = marche('phare', 1, 6);
+  const vp = page.viewportSize();
+  for (let i = 0; i < 300; i++) {
+    if (i % 25 === 0) await gps(page, versLatLon('phare', pts[Math.floor(r() * pts.length)]));
+    const x = Math.floor(r() * vp.width), y = Math.floor(r() * vp.height);
+    if (r() < 0.1) { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up(); }
+    else await page.mouse.click(x, y);
+    if (r() < 0.05) await page.keyboard.press('Escape');
+    // si un geste a quitté la partie (accueil, liste, Repérage…), on y retourne
+    if (i % 40 === 39 && (await page.locator('body').getAttribute('class')) !== 'game') await retourPartie(page);
+  }
+  expect(journal.erreurs, 'erreurs JavaScript').toEqual([]);
+  // la partie enregistrée reste lisible et cohérente : coups comptés = coups enregistrés
+  const G = await etatPartie(page, 'phare');
+  if (G) {
+    for (const [n, sh] of Object.entries(G.shots || {})) {
+      expect(Array.isArray(sh)).toBe(true);
+      if (G.strokes?.[n]) expect(G.strokes[n]).toBeLessThanOrEqual(sh.length);
+    }
+  }
+});

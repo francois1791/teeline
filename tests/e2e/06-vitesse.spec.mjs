@@ -108,8 +108,8 @@ test('batterie : la 3D doit s\'arrêter de dessiner quand rien ne bouge', async 
   res['GPS : demandes de suivi (watchPosition)'] = await page.evaluate(() => window.__teeGps.watch.length);
   noter('images-par-seconde', res);
   console.log(res);
-  // Rapport P-04 : au repos, la partie redessine la 3D environ 15 fois par seconde (boucle d'animation jamais arrêtée)
-  test.fail(true, 'Rapport P-04 : la 3D est redessinée en continu au repos');
+  // Rapport P-08 : au repos, la partie redessine la 3D environ 15 fois par seconde (boucle d'animation jamais arrêtée)
+  test.fail(true, 'Rapport P-08 : la 3D est redessinée en continu au repos');
   expect(res['partie, téléphone posé (GPS immobile)'], 'images par seconde, partie au repos').toBeLessThanOrEqual(1);
 });
 

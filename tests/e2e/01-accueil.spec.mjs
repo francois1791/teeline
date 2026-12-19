@@ -96,14 +96,14 @@ test('sans autorisation de position : l\'accueil propose de choisir le parcours'
 // --- Ce que le cahier des charges prévoit et que le code ne contient pas (encore) ---
 
 test('premier lancement : un carton de bienvenue propose « visite guidée » ou « plus tard »', async ({ page }) => {
-  test.fail(true, 'Rapport P-05 : aucun carton de bienvenue dans le code actuel (main du 19/12).');
+  test.fail(true, 'Rapport P-12 : aucun carton de bienvenue dans le code actuel (main du 19/12).');
   await ouvrirAccueil(page);
   await expect(page.getByText(/visite guidée/i)).toBeVisible({ timeout: 4000 });
   await expect(page.getByText(/plus tard/i)).toBeVisible();
 });
 
 test('le bouton « retour » du navigateur, depuis la liste des parcours, ramène à l\'accueil', async ({ page }) => {
-  test.fail(true, 'Rapport P-09 : la liste ne s\'inscrit pas dans l\'historique ; « retour » quitte Tee Line.');
+  test.fail(true, 'Rapport P-11 : la liste ne s\'inscrit pas dans l\'historique ; « retour » quitte Tee Line.');
   await ouvrirAccueil(page);
   await page.locator('#pickList .hL').nth(2).click();
   await expect(page.locator('#pickAll .hRow').first()).toBeVisible();

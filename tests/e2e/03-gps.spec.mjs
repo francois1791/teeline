@@ -1,6 +1,8 @@
 // GPS simulé : un joueur virtuel marche le long de chaque trou.
 // On compare la distance affichée « AU DRAPEAU » à un calcul indépendant (géodésique WGS84, bibliothèque de C. Karney).
-import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
+import fs from 'node:fs';
+import path from 'node:path';
+import { test, expect, sansErreur, DEPOT, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
   distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices } from '../outils/aide.mjs';
 
 test.use(rapide);
@@ -13,8 +15,8 @@ async function allerAuTrou(page, n) {
   await expect(page.locator('#sheet')).toBeHidden();
 }
 
-// Rapport P-01 : sur ces parcours, au moins un trou est assez long pour que l'écart dépasse 1 m.
-const P01 = new Set(['phare', 'ilbarritz', 'chiberta']);
+// Rapport P-04 : sur ces parcours, au moins un trou est assez long pour que l'écart dépasse 1 m.
+const P04 = new Set(['phare', 'ilbarritz', 'chiberta']);
 
 // Ce que le joueur VOIT : un texte affiché à l'écran (pas seulement présent dans la page)
 const texteVisible = (page, re) => page.getByText(re).filter({ visible: true }).first();
@@ -40,13 +42,15 @@ for (const [id, g] of Object.entries(GOLFS)) {
       }
     }
     await info.attach(`distances-${id}.json`, { body: JSON.stringify(mesures, null, 1), contentType: 'application/json' });
+    fs.mkdirSync(path.join(DEPOT, 'docs', 'tests', 'mesures'), { recursive: true });
+    fs.writeFileSync(path.join(DEPOT, 'docs', 'tests', 'mesures', `distances-${id}.json`), JSON.stringify(mesures, null, 1));
     const pire = mesures.reduce((a, m) => Math.abs(m.ecart) > Math.abs(a.ecart) ? m : a);
     console.log(`${g.nom} : ${mesures.length} mesures, pire écart ${pire.ecart} m (trou ${pire.trou}, ${pire.vrai} m)`);
     sansErreur(journal);
     expect(mesures.length, 'tous les trous ont été parcourus').toBe(g.trous * 5);
-    // Rapport P-01 : l'app compte 110 574 m par degré de latitude (la valeur de l'équateur) au lieu d'environ 111 100 m ici :
+    // Rapport P-04 : l'app compte 110 574 m par degré de latitude (la valeur de l'équateur) au lieu d'environ 111 100 m ici :
     // les distances sont trop courtes de 0,16 à 0,48 %, jusqu'à 1,8 m. Retirer la ligne suivante une fois corrigé.
-    test.fail(P01.has(id), 'Rapport P-01 : écart > 1 m sur les longues distances (constantes de projection)');
+    test.fail(P04.has(id), 'Rapport P-04 : écart > 1 m sur les longues distances (constantes de projection)');
     for (const m of mesures) expect(Math.abs(m.ecart), `trou ${m.trou} à ${m.vrai} m : affiché ${m.affiche} m`).toBeLessThanOrEqual(1);
   });
 }
@@ -86,9 +90,9 @@ test('position approximative (« Position exacte » coupée sur l\'iPhone) : le 
   await demarrerPartie(page);
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/); // rond vide : pas de GPS utilisable
   sansErreur(journal);
-  // Rapport P-02 : le message « Activez la position exacte » existe dans la page mais n'est jamais affiché
+  // Rapport P-05 : le message « Activez la position exacte » existe dans la page mais n'est jamais affiché
   // (la bulle #gpsPill est masquée en partie par la feuille de style). L'écran montre « 444 m AU DRAPEAU » depuis le départ.
-  test.fail(true, 'Rapport P-02 : aucun message visible quand la position est approximative');
+  test.fail(true, 'Rapport P-05 : aucun message visible quand la position est approximative');
   await expect(texteVisible(page, /position exacte/i)).toBeVisible({ timeout: 3000 });
 });
 
@@ -99,7 +103,7 @@ test('joueur loin de tout parcours : pas de distance calculée depuis sa vraie p
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
   expect(await distanceAffichee(page), 'distance depuis une balle posée au départ, pas depuis Paris').toBeLessThan(1000);
   sansErreur(journal);
-  test.fail(true, 'Rapport P-02 : « GPS à 650 km du golf : touchez la carte » n\'est jamais affiché en partie');
+  test.fail(true, 'Rapport P-05 : « GPS à 650 km du golf : touchez la carte » n\'est jamais affiché en partie');
   await expect(texteVisible(page, /km du golf/i)).toBeVisible({ timeout: 3000 });
 });
 
@@ -130,7 +134,7 @@ test('localisation refusée : la partie reste jouable, et le joueur doit savoir 
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
   expect(erreurs).toEqual([]);
   try {
-    test.fail(true, 'Rapport P-02 : « Localisation refusée… touchez la carte » n\'est jamais affiché en partie');
+    test.fail(true, 'Rapport P-05 : « Localisation refusée… touchez la carte » n\'est jamais affiché en partie');
     await expect(texteVisible(page, /démo|touchez la carte|localisation/i)).toBeVisible({ timeout: 3000 });
   } finally { await ctx.close(); }
 });
@@ -145,7 +149,7 @@ test('saut de GPS hors du golf en pleine partie : un toucher sur la carte ne doi
   const vue = page.locator('#view canvas').first();
   const b = await vue.boundingBox();
   await expect(page.locator('#gpsPill')).toContainText(/km du golf/);
-  test.fail(true, 'Rapport P-07 : un point GPS hors du golf remet l\'app en mode démo ; un toucher place alors la balle.');
+  test.fail(true, 'Rapport P-06 : un point GPS hors du golf remet l\'app en mode démo ; un toucher place alors la balle.');
   await vue.click({ position: { x: b.width / 2, y: b.height * 0.3 } });
   await page.waitForTimeout(400);
   await expect(page.locator('#remV')).toHaveAttribute('aria-label', `${d0} mètres`, { timeout: 3000 });

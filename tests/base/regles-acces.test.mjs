@@ -139,8 +139,8 @@ test('« Supprimer mon compte » efface tout ce qui appartient au joueur, et seu
 
 // Le jeu à plusieurs est éteint dans l'app, mais ses fonctions restent appelables sur le serveur.
 // Ce test décrit ce qu'on attend (fonctions fermées tant que le jeu à plusieurs est en pause) :
-// il est marqué « à faire » tant que la correction n'est pas appliquée (rapport, problème P-12).
-test('jeu à plusieurs en pause : ses fonctions ne sont plus appelables', { todo: 'rapport P-12 : révoquer EXECUTE sur creer_salon, rejoindre_salon, publier_etat…' }, async () => {
+// il est marqué « à faire » tant que la correction n'est pas appliquée (rapport, problème P-13).
+test('jeu à plusieurs en pause : ses fonctions ne sont plus appelables', { todo: 'rapport P-13 : révoquer EXECUTE sur creer_salon, rejoindre_salon, publier_etat…' }, async () => {
   await en(db, J.ABO);
   await refuse(db.query(`select * from public.creer_salon('phare',1,'Abo','#e4572e','white')`), /permission denied/);
 });

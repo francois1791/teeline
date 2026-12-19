@@ -80,7 +80,7 @@ test('iPhone : chiffrement déclaré (évite la question à chaque envoi sur App
   assert.ok(cle('ITSAppUsesNonExemptEncryption'), 'ajouter ITSAppUsesNonExemptEncryption = NO');
 });
 
-test('iPhone : app pour iPhone seulement (sinon Apple demande des captures iPad et teste sur iPad)', { todo: 'Rapport P-13 : TARGETED_DEVICE_FAMILY = "1,2"' }, () => {
+test('iPhone : app pour iPhone seulement (sinon Apple demande des captures iPad et teste sur iPad)', { todo: 'Rapport P-09 : TARGETED_DEVICE_FAMILY = "1,2"' }, () => {
   const p = lire('ios/App/App.xcodeproj/project.pbxproj');
   const fam = [...p.matchAll(/TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;/g)].map(m => m[1]);
   assert.ok(fam.length && fam.every(f => f === '1'), `TARGETED_DEVICE_FAMILY : ${fam.join(' / ')}`);
