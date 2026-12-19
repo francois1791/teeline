@@ -2327,8 +2327,8 @@ function camGlisse(ms){GC.tw=reduce?null:{s:performance.now(),d:ms,t0:GC.tgt.clo
    2. Un temps sur le green. 3. La caméra descend le long du trou jusqu'au départ, à vitesse constante, en plan serré
    (50 m de terrain), en passant des bornes de distance au drapeau : 50, 100, 150, 200 et 300 m.
    On le coupe dans Mon compte (« Survol au début des trous », tee.survol) : on retrouve alors le saut d'avant. */
-const TR={on:false,go:false,M:50/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles en plan serré, avant le zoom de base (× 1,45 = 50 m)
-const SV={fixe:400,rampe:300,v:36,v45:54,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (36 sur les par 3, 54 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
+const TR={on:false,go:false,M:180/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles pendant le survol, avant le zoom de base (× 1,45 = 180 m ; 50 m jusqu'au 19 déc., trop près et trop lent sur iPhone)
+const SV={fixe:400,rampe:300,v:80,v45:110,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (80 sur les par 3, 110 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
 const serreH=()=>{const Hc=MAINH||innerHeight,[t]=freeH();return TR.M*Hc/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(150,Hc-t));}; // hauteur de caméra du plan serré
 function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle (les bornes restent)
