@@ -1,0 +1,73 @@
+// PROTOTYPE JETABLE (spike S1) — Tee Line sur Apple Watch.
+// Cible Xcode : « App » seulement.
+// Remplace le contrôleur de Capacitor (dans Main.storyboard) pour :
+//   1. enregistrer le plugin local TeeNatif ;
+//   2. glisser dans la page un petit script « espion » qui regarde la partie en cours
+//      (rangée par l'app dans localStorage, clé « golfPhare.partie.v1 », etc.)
+//      et appelle TeeNatif à chaque changement.
+// Ainsi, AUCUN fichier de la web app n'est modifié pour ce prototype.
+import Capacitor
+import UIKit
+import WebKit
+
+class MonControleur: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(TeeNatifPlugin())
+        // capacitorDidLoad() passe avant le chargement de la page : le script sera présent dès l'ouverture.
+        let script = WKUserScript(source: MonControleur.espion, injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        webView?.configuration.userContentController.addUserScript(script)
+    }
+
+    /// Script injecté. Il ne change rien au jeu : il lit seulement la partie quand l'app l'enregistre.
+    static let espion = #"""
+    (() => {
+      // par de chaque trou (copie de parcours.js au 19/12/2026, prototype seulement)
+      const C = {
+        golfPhare:       {nom: 'Le Phare',       par: [5,3,5,4,3,4,4,3,4,4,4,3,4,3,4,5,3,4]},
+        golfIlbarritz:   {nom: 'Ilbarritz',      par: [4,4,3,3,3,3,4,5,3]},
+        golfChiberta:    {nom: 'Chiberta',       par: [5,4,4,3,5,3,4,3,4,3,4,5,4,3,4,4,4,4]},
+        golfImperatrice: {nom: "L'Impératrice",  par: [4,3,3,3,3,3,4,3,3]},
+      };
+      const journal = [];
+      const log = (m) => { journal.push(new Date().toISOString().slice(11, 19) + ' ' + m); if (journal.length > 50) journal.shift(); console.log('[TeeNatif] ' + m); };
+      window.teeNatifJournal = journal; // à lire dans la console de Safari (Développement › iPhone)
+
+      // trois façons d'appeler le plugin, pour savoir laquelle marche sans build (question du spike)
+      const appel = (methode, opts) => {
+        const cap = window.Capacitor;
+        if (!cap) { log('pas de window.Capacitor'); return Promise.resolve(null); }
+        if (cap.Plugins && cap.Plugins.TeeNatif) return cap.Plugins.TeeNatif[methode](opts).then(r => (log('Plugins.' + methode + ' ' + JSON.stringify(r)), r));
+        if (cap.registerPlugin) { const p = cap.registerPlugin('TeeNatif'); return p[methode](opts).then(r => (log('registerPlugin.' + methode + ' ' + JSON.stringify(r)), r)); }
+        if (cap.nativePromise) return cap.nativePromise('TeeNatif', methode, opts).then(r => (log('nativePromise.' + methode + ' ' + JSON.stringify(r)), r));
+        log('aucune voie pour appeler TeeNatif'); return Promise.resolve(null);
+      };
+
+      let dernier = '';
+      const lire = (cle, valeur) => {
+        const m = /^(golf[A-Za-z]+)\.partie\.v1$/.exec(cle); if (!m || !C[m[1]]) return;
+        const course = C[m[1]], NH = course.par.length;
+        let G = null; try { G = JSON.parse(valeur); } catch (e) {}
+        if (!G) { dernier = ''; appel('liveFin', {immediat: true}); return; }
+        if (G.mj) return; // partie à plusieurs : hors sujet
+        const ordre = Array.from({length: G.nb || NH}, (_, i) => ((G.start || 1) - 1 + i) % NH + 1);
+        const coupsDe = n => (G.shots && G.shots[n] || []).filter(e => (e[2] || '') !== 'd').length;
+        let score = 0, trousJoues = 0;
+        for (const n of ordre) if (G.done && G.done[n]) { trousJoues++; score += coupsDe(n) - course.par[n - 1]; }
+        if (G.fin) {
+          if (dernier !== 'fin:' + G.id) { dernier = 'fin:' + G.id; appel('liveFin', {score, trousJoues}); }
+          return;
+        }
+        const trou = ordre[Math.min(G.i || 0, ordre.length - 1)];
+        const etat = {partie: G.id || 'sans-id', parcours: course.nom, nbTrous: ordre.length,
+                      trou, par: course.par[trou - 1], coups: coupsDe(trou), score, trousJoues};
+        const cle2 = JSON.stringify(etat); if (cle2 === dernier) return; dernier = cle2;
+        appel('liveMaj', etat);
+      };
+
+      const set = Storage.prototype.setItem, rem = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function (k, v) { set.call(this, k, v); try { if (this === window.localStorage) lire(k, v); } catch (e) { log('erreur ' + e.message); } };
+      Storage.prototype.removeItem = function (k) { rem.call(this, k); try { if (this === window.localStorage) lire(k, null); } catch (e) { log('erreur ' + e.message); } };
+      log('espion prêt');
+    })();
+    """#
+}
