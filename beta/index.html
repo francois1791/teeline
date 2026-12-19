@@ -2295,7 +2295,7 @@ function gameCam(snap){if(mode!=='game'||!G||(VED&&VED.on))return;const h=holeBy
   const Hc=MAINH||innerHeight,[t]=freeH(),avail=Math.max(150,Hc-t),tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const wide=2*FU.uR.value+10,Weff=Math.min(innerWidth,600),aspW=Weff/Hc,distC=wide/2/tf/aspW;
   const tx=Pn[0]-T[0],tz=Pn[1]-T[1],LT=Math.hypot(tx,tz);let ux,uz,dist,cx,cz;
-  if(done){ux=tx/LT;uz=tz/LT;dist=distC;cx=Pn[0];cz=Pn[1];}
+  if(done){ux=tx/LT;uz=tz/LT;dist=Math.max(distC,(LT+60)*Hc/(2*tf*avail));cx=(T[0]+Pn[0])/2;cz=(T[1]+Pn[1])/2;} // trou fini : la caméra recule et montre le trou entier avec ses coups (19 déc., piste A)
   else if(!nearHoleAt(A[0],A[1])){ // ball off the hole: keep the hole's direction and show both the ball and the flag
     ux=tx/LT;uz=tz/LT;const ax=A[0]-Pn[0],az=A[1]-Pn[1],along=Math.abs(ax*ux+az*uz),lat=Math.abs(ax*uz-az*ux);
     dist=Math.max(distC,(lat+70)/2/tf/aspW,(along+90)*Hc/(2*tf*avail));cx=(A[0]+Pn[0])/2;cz=(A[1]+Pn[1])/2;}
@@ -2374,7 +2374,7 @@ function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre
   const path=new THREE.CatmullRomCurve3([Y(Pn),...mid.map(Y),new THREE.Vector3(E.x,0,E.z)],false,'centripetal'),L=path.getLength(),a0=Math.atan2(Pn[0]-T[0],Pn[1]-T[1]);
   let da=Math.atan2(GC.gu.x,GC.gu.z)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));
   const h0=serreH()*ZDEF,Pg=new THREE.Vector3(Pn[0],y0,Pn[1]),d=Math.hypot(s0.t.x-Pn[0],s0.t.z-Pn[1]);
-  const A=depart?{...s0,d:2200}:{...s0,d:Math.min(2200,Math.max(1400,1100+d*1.6)),hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
+  const A=depart?{...s0,d:2200}:{...s0,d:3200,hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
   Object.assign(TR,{on:true,n:0,mv:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/(h.par>=4?SV.v45:SV.v)*1000))}); // 3. la descente, à vitesse constante (environ 3 s sur un par 3, 8 s sur le par 5 du 1)
   trStep(performance.now());return true;}
 function trStep(now){const w=TR,A=w.A;if(w.n<2){w.n++;w.s=now;} // l'horloge part à la 3e image : la peinture du trou est finie, rien ne saute
