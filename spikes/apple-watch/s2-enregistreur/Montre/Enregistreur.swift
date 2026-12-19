@@ -54,6 +54,7 @@ final class Enregistreur: NSObject, ObservableObject {
     private var picT: Double = 0, picG: Double = 0, finFenetre: Double = 0, dernierCandidat: Double = -100
     private var nbA = 0, nbM = 0, debutMesure = Date()
     private var nbCandidats = 0
+    private var demarrage = false   // évite deux départs si le bouton est touché deux fois
 
     private static let iso: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]; return f
@@ -74,12 +75,13 @@ final class Enregistreur: NSObject, ObservableObject {
     // MARK: Démarrer, arrêter, reprendre
 
     func demarrer() {
-        guard !enCours else { return }
+        guard !enCours, !demarrage else { return }
+        demarrage = true
         dire("Autorisation…")
         gps.requestWhenInUseAuthorization()
         sante.requestAuthorization(toShare: [HKObjectType.workoutType()], read: nil) { [weak self] ok, err in
             guard let self else { return }
-            guard ok else { self.dire("Santé refusée : \(err?.localizedDescription ?? "?")"); return }
+            guard ok else { self.demarrage = false; self.dire("Santé refusée : \(err?.localizedDescription ?? "?")"); return }
             let f = DateFormatter(); f.dateFormat = "yyyyMMdd-HHmmss"
             let nom = "seance-" + f.string(from: Date())
             self.ouvrirFichiers(nom: nom)
@@ -109,7 +111,7 @@ final class Enregistreur: NSObject, ObservableObject {
             }
             let d0 = reprise?.startDate ?? Date()
             DispatchQueue.main.async {
-                self.enCours = true; self.debut = d0; self.message = ""
+                self.enCours = true; self.demarrage = false; self.debut = d0; self.message = ""
                 self.gps.desiredAccuracy = kCLLocationAccuracyBest
                 self.gps.activityType = .fitness
                 self.gps.startUpdatingLocation()
@@ -117,6 +119,7 @@ final class Enregistreur: NSObject, ObservableObject {
             ecouterCapteurs()
             noterBatterie(force: true)
         } catch {
+            demarrage = false
             dire("Séance impossible : \(error.localizedDescription)")
         }
     }
@@ -317,6 +320,7 @@ final class Enregistreur: NSObject, ObservableObject {
 extension Enregistreur: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         for p in locations {
+            if let d = debut, p.timestamp < d.addingTimeInterval(-2) { continue }   // vieille position gardée en mémoire
             let ligne = String(format: "%.7f,%.7f,%.1f,%.1f,%.2f,%.0f", p.coordinate.latitude, p.coordinate.longitude,
                                p.altitude, p.horizontalAccuracy, p.speed, p.course)
             let h = Enregistreur.iso.string(from: p.timestamp)
