@@ -1359,6 +1359,11 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hAll .hRow .hN>s{font-size:11px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
 .hAll .hRow>.hC{justify-content:flex-end;padding-right:12px}
 .hAll .hRow mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--ac)}
+.hTabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ik)}
+.hTabs button{height:44px;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:.16em;-webkit-tap-highlight-color:transparent}
+.hTabs button+button{border-left:1px solid var(--ik)!important}
+.hTabs button[aria-selected="true"]{background:var(--ik)!important;color:var(--pp)!important}
+.hTabs button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 
 /* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
@@ -1625,13 +1630,13 @@ async function getJSON(url,total){
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
- phare:{ll:[43.49215,-1.5441],nh:18,par:69,lidar:'lidar/phare/',len:'5 371 m',lenT:'blancs',full:'Golf du Phare',zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
+ phare:{ll:[43.49215,-1.5441],nh:18,par:69,lidar:'lidar/phare/',len:'5 371 m',lenT:'blancs',full:'Golf du Phare',zone:'Pays basque',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).','Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).','Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.','Drapeaux, personnage et numéros sont agrandis pour rester lisibles.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- ilbarritz:{ll:[43.4581,-1.57615],lidar:'lidar/ilbarritz/',nh:9,par:32,len:'1 868 m',lenT:'jaunes',full:"Golf d'Ilbarritz · Bidart",zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
+ ilbarritz:{ll:[43.4581,-1.57615],lidar:'lidar/ilbarritz/',nh:9,par:32,len:'1 868 m',lenT:'jaunes',full:"Golf d'Ilbarritz · Bidart",zone:'Pays basque',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l\'IGN (maille 0,5 m).','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL). Les greens et départs du centre d\'entraînement apparaissent aussi.','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d\'Ilbarritz.','Pas de repères de départ dans OpenStreetMap : départs placés sur les aires de départ cartographiées, sinon estimés sur la ligne de jeu à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- chiberta:{ll:[43.5129,-1.52625],lidar:'lidar/chiberta/',nh:18,par:70,len:'5 236 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
+ chiberta:{ll:[43.5129,-1.52625],lidar:'lidar/chiberta/',nh:18,par:70,len:'5 236 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Pays basque',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l\'IGN (maille 0,5 m).','Greens, départs, bunkers, fairways, lignes de jeu et repères de départ par couleur : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf de Chiberta (trou 11 jaune : 347 m retenu, le site indique 247).','Départ rouge du trou 6 estimé sur la ligne de jeu (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- imperatrice:{ll:[43.5074,-1.526],lidar:'lidar/imperatrice/',nh:9,par:29,len:'1 404 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
+ imperatrice:{ll:[43.5074,-1.526],lidar:'lidar/imperatrice/',nh:9,par:29,len:'1 404 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Pays basque',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
   notes:['Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l\'IGN (maille 0,5 m).','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
  arcangues:{ll:[43.43633,-1.52253],lidar:'lidar/arcangues/',nh:18,par:72,len:'5 276 m',lenT:'jaunes',full:'Golf d\'Arcangues',zone:'Pays basque',pk:'18 trous · par 72',file:'data-arcangues.json',name:'Golf d\'Arcangues',short:'Arcangues',sub:'Arcangues · 18 trous · par 72',key:'golfArcangues',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l\'IGN (maille 0,5 m).','Greens, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du site du Golf d\'Arcangues.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
@@ -1741,26 +1746,41 @@ function pickCourse(){return new Promise(res=>{
   const all=document.getElementById('pickAll');
   const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let q='';
-  function ouvrirListe(){q='';pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
+  function ouvrirListe(){q='';tab=null;pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
     all.innerHTML=`<div class="hAllTop"><button type="button" class="hAllX" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>PARCOURS</span></div>`
       +`<label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Parcours, ville" aria-label="Chercher un parcours"></label><div class="hAllT"></div>`;
     all.querySelector('.hAllX').onclick=fermerListe;
     const inp=all.querySelector('input');inp.oninput=()=>{q=inp.value;liste();};
     liste();}
   function fermerListe(){pk.classList.remove('all');all.hidden=true;all.innerHTML='';}
+  /* 3 · Onglets (19 déc.) : PROCHES (à moins de 300 km, par distance), RÉGIONS, JOUÉS ; la recherche cherche partout */
+  const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
+  const joues=()=>{let j=[];try{j=JSON.parse(localStorage.getItem('tee.joues'))||[];}catch(_){}
+    const d=dernier();if(d&&d.parcours&&!j.includes(d.parcours))j.push(d.parcours);
+    ids.forEach(i=>{if(saved(i)&&!j.includes(i))j.unshift(i);});return j.filter(i=>COURSES[i]);};
+  let tab=null;
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q.trim()),gps=parDistance().length>0;
-    let rows=ids.filter(i=>!f||plat(COURSES[i].short+' '+COURSES[i].name+' '+COURSES[i].zone).includes(f));
-    if(gps)rows.sort((x,y)=>dist(x)-dist(y));
+    if(!tab)tab=gps?'proches':'regions';
+    const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
     const surl=t=>{if(!f)return t;const k=plat(t).indexOf(f);return k<0?t:t.slice(0,k)+'<mark>'+t.slice(k,k+f.length)+'</mark>'+t.slice(k+f.length);};
-    const row=(i,d)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${c.zone}${gps?', '+KM(dist(i))+' km':''}">`
-      +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${surl(c.zone)}</s>`}</span><span class="hC">${gps?KM(dist(i)):''}</span><span class="hV">${CHEV}</span></button>`;};
-    let h=`<div class="hTop"></div><div class="hHead"><span>PARCOURS</span><span>${gps?'KM':''}</span><span></span></div>`;
-    if(!rows.length)h+=`<div class="hNone">Aucun parcours</div>`;
-    else if(gps||f)h+=rows.map((i,k)=>row(i,k===rows.length-1)).join('');
-    else{const z=[...new Set(rows.map(i=>COURSES[i].zone))];h+=z.map(n=>`<div class="hReg">${n.toUpperCase()}</div>`+rows.filter(i=>COURSES[i].zone===n).map(i=>row(i,false)).join('')).join('');}
-    h+=`<div class="hBot"></div><div class="hFoot"><span>${f?rows.length+' SUR '+NB:NB+' PARCOURS'}</span><span>${gps?'PAR DISTANCE':'PAR RÉGION'}</span></div>`;
-    T.innerHTML=h;brancher(T);}
+    const row=(i,d)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}">`
+      +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${surl(ville(i))}</s>`}</span><span class="hC">${km(i)}</span><span class="hV">${CHEV}</span></button>`;};
+    const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=r=>r.map((i,k)=>row(i,k===r.length-1)).join('');
+    let h='',pied=['',''];
+    if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+ville(i)+' '+COURSES[i].zone).includes(f)));
+      h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">Aucun parcours</div>`);pied=[r.length+' SUR '+NB,''];}
+    else{
+      h=`<div class="hTabs" role="tablist">`+[['proches','PROCHES'],['regions','RÉGIONS'],['joues','JOUÉS']].map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}</button>`).join('')+`</div>`;
+      if(tab==='proches'){const r=tri(ids.filter(pres));
+        h+=r.length?plate(r):`<div class="hNone">${gps?'Aucun parcours à moins de '+LOIN+' km':'Position inconnue'}</div>`;pied=[r.length+' SUR '+NB,r.length?'À MOINS DE '+LOIN+' KM':''];}
+      else if(tab==='joues'){const r=joues();
+        h+=r.length?plate(r):`<div class="hNone">Aucune partie</div>`;pied=[r.length+' SUR '+NB,''];}
+      else{const z=[...new Set(tri(ids).map(i=>COURSES[i].zone))];
+        h+=z.map(n=>`<div class="hReg">${n.toUpperCase()}</div>`+tri(ids.filter(i=>COURSES[i].zone===n)).map(i=>row(i,false)).join('')).join('');pied=[NB+' PARCOURS',z.length+' RÉGIONS'];}}
+    h+=`<div class="hBot"></div><div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
+    T.innerHTML=h;brancher(T);
+    T.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;liste();});}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
   function armSwipe(){el.querySelectorAll('.hSw').forEach(w=>{const row=w.querySelector('.hRow,.hL'),x=w.querySelector('.hX');let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
     const mettre=(v,anim)=>{row.style.transition=anim&&!calme()?'transform .22s cubic-bezier(.2,.7,.2,1)':'none';row.style.transform=v?`translateX(${v}px)`:'';};
@@ -2488,7 +2508,7 @@ let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'e
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
   if(G.fin&&!G.owner&&!G.mj){const b=build();if(b)garderInvite(b[0],b[1]);}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite
-  const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);};
+  const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);if(G){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 /* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
