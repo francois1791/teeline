@@ -56,10 +56,20 @@ export function marche(id, n, nb = 6, avant = 8) {
 // Messages de la console qui ne sont pas des bugs : le serveur Supabase est volontairement coupé pendant les tests
 const ATTENDU = /supabase|ERR_INTERNET_DISCONNECTED|ERR_FAILED|Failed to fetch|Load failed|GPU stall|GL Driver|WebGL: INVALID_ENUM|Unrecognized feature|net::ERR_ABORTED/i;
 
+// Services extérieurs pendant les tests :
+// - Supabase (comptes, parties) : coupé, comme sans réseau. Aucune donnée réelle n'est lue ni écrite.
+// - Open-Meteo (vent sur la carte de score) : remplacé par une réponse fixe (14 km/h venant de l'ouest), pour des tests reproductibles.
+export const VENT = { current: { wind_speed_10m: 14, wind_direction_10m: 270 } };
+export async function couperServices(context, j = { supabase: [], meteo: [] }) {
+  await context.route(/supabase\.co/, r => { j.supabase.push(`${r.request().method()} ${r.request().url()}`); return r.abort('internetdisconnected'); });
+  await context.route(/open-meteo\.com/, r => { j.meteo.push(r.request().url()); return r.fulfill({ json: VENT }); });
+  return j;
+}
+
 export const test = base.extend({
   journal: [async ({ page, context }, use, info) => {
-    const j = { erreurs: [], console: [], requetes: [], supabase: [], geoloc: [] };
-    await context.route(/supabase\.co/, r => { j.supabase.push(`${r.request().method()} ${r.request().url()}`); return r.abort('internetdisconnected'); });
+    const j = { erreurs: [], console: [], requetes: [], supabase: [], meteo: [], geoloc: [] };
+    await couperServices(context, j);
     page.on('pageerror', e => j.erreurs.push(e.message));
     page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!ATTENDU.test(t)) j.console.push(`[${m.type()}] ${t}`); } });
     page.on('request', r => j.requetes.push(r.url()));
@@ -87,8 +97,11 @@ export async function ouvrirParcours(page, id, chemin = CHEMIN) {
   await expect(page.locator('#load')).toHaveCount(0, { timeout: 15_000 });
 }
 
-export async function demarrerPartie(page, { trou: n = 1 } = {}) {
-  await page.locator(`#s${n}`).click();
+// Lance une partie depuis l'écran de départ : 1er trou 1 ou 10 (parcours de 18 trous), 18 ou 9 trous
+export async function demarrerPartie(page, { trou: n = 1, trous = null } = {}) {
+  const reglages = page.locator('#mTab');
+  if (trous) await reglages.getByRole('radiogroup', { name: 'Trous' }).getByRole('radio', { name: String(trous), exact: true }).click();
+  if (n !== 1) await reglages.getByRole('radiogroup', { name: '1er trou' }).getByRole('radio', { name: String(n), exact: true }).click();
   await page.locator('#start').click();
   await page.waitForFunction(() => document.body.className === 'game', null, { timeout: 30_000 });
   await expect(page.locator('#ball')).toBeVisible();
@@ -122,4 +135,16 @@ export const rapide = { reducedMotion: 'reduce' };
 export function enregistrerCapture(nom) {
   fs.mkdirSync(CAPTURES, { recursive: true });
   return path.join(CAPTURES, nom);
+}
+
+// Espion du GPS : compte les demandes de position de l'app (et garde ses fonctions d'erreur, pour simuler une perte de signal)
+export async function espionGps(page) {
+  await page.addInitScript(() => {
+    const g = navigator.geolocation; if (!g) return;
+    const w = g.watchPosition.bind(g), c = g.getCurrentPosition.bind(g), x = g.clearWatch.bind(g);
+    window.__teeGps = { watch: [], get: [], clear: 0 }; window.__teeErreurGps = [];
+    g.watchPosition = (ok, ko, o) => { window.__teeGps.watch.push({ t: performance.now(), o: o || null }); if (ko) window.__teeErreurGps.push(ko); return w(ok, ko, o); };
+    g.getCurrentPosition = (ok, ko, o) => { window.__teeGps.get.push({ t: performance.now(), o: o || null }); return c(ok, ko, o); };
+    g.clearWatch = id => { window.__teeGps.clear++; return x(id); };
+  });
 }
