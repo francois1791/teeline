@@ -10,5 +10,9 @@ export const PARCOURS={
   seignosse:{nom:'Seignosse',par:[4,4,4,5,3,4,5,3,4,4,5,3,4,4,4,3,4,5]},
   moliets:{nom:'Moliets',par:[4,4,5,4,5,3,4,3,4,4,4,3,4,4,5,3,5,4]},
   airial:{nom:'Airial',par:[3,3,3,4,3,5,3,3,4]},
+  chantaco:{nom:'Chantaco',par:[4,4,3,4,4,5,3,4,4,3,4,3,5,3,4,5,4,4]},
+  makila:{nom:'Makila',par:[4,5,4,3,5,4,4,4,3,5,4,4,4,4,3,5,3,4]},
+  souraide:{nom:'Souraïde',par:[4,5,4,3,4,4,3,4,3,3,4,3,5,3,4,3,5,3]},
+  pinsolle:{nom:'Pinsolle',par:[3,5,4,5,4,4,3,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
