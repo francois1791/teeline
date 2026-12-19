@@ -21,6 +21,17 @@ CFG = {
    card={1:(4,11,323,298,287,256),2:(4,1,370,347,347,312),3:(5,5,475,450,438,411),4:(4,13,346,346,331,315),5:(5,9,458,420,410,350),6:(3,7,167,145,127,127),7:(4,3,369,363,327,265),8:(3,17,131,123,110,98),9:(4,15,339,312,312,245),10:(4,16,322,322,285,236),11:(4,2,356,334,319,276),12:(3,14,126,104,104,73),13:(4,4,315,315,278,224),14:(4,12,332,332,309,284),15:(5,10,447,396,396,374),16:(3,18,132,110,110,95),17:(5,6,472,440,427,406),18:(4,8,347,347,321,321)}),
  'airial': dict(osm='moliets', way='122106732', name='Airial', src="OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + carte de score du site du Golf de Moliets",
    card={1:(3,3,165,165,145,145),2:(3,7,110,110,95,95),3:(3,1,173,173,133,133),4:(4,8,220,220,190,190),5:(3,6,110,110,95,95),6:(5,5,380,380,320,320),7:(3,9,110,110,85,85),8:(3,4,140,140,105,105),9:(4,2,290,290,250,250)}),
+ 'chantaco': dict(osm='chantaco_trace', rel='9001', src="Tracé d'après la photo aérienne IGN (greens, bunkers, lignes de jeu ; numérotation déduite de la carte de score) + IGN LiDAR HD + carte de score du Golf de Chantaco (GolfPass, yards convertis)",
+   card={1:(4,9)+Y(387,372,361,352),2:(4,5)+Y(410,367,338,318),3:(3,15)+Y(175,153,137,113),4:(4,13)+Y(377,339,317,295),5:(4,1)+Y(421,404,364,358),6:(5,7)+Y(530,498,456,444),7:(3,3)+Y(224,202,182,166),8:(4,17)+Y(383,362,337,311),9:(4,11)+Y(392,369,341,319),
+         10:(3,18)+Y(148,137,131,122),11:(4,8)+Y(360,335,309,294),12:(3,10)+Y(170,152,136,120),13:(5,2)+Y(534,514,464,451),14:(3,16)+Y(197,148,142,126),15:(4,12)+Y(384,350,300,290),16:(5,4)+Y(510,472,449,408),17:(4,6)+Y(414,381,354,311),18:(4,14)+Y(364,347,328,289)}),
+ 'makila': dict(osm='makila', rel='3335071', src="OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + carte de score du Makila Golf Club (GolfPass, yards convertis ; total blanc identique à 1golf.eu)",
+   card={1:(4,10)+Y(386,353,302,294),2:(5,6)+Y(535,517,481,428),3:(4,4)+Y(388,361,307,297),4:(3,18)+Y(113,100,83,83),5:(5,8)+Y(549,430,409,400),6:(4,12)+Y(344,330,301,276),7:(4,14)+Y(376,324,299,291),8:(4,2)+Y(371,340,299,289),9:(3,16)+Y(155,145,121,110),
+         10:(5,13)+Y(527,491,430,420),11:(4,9)+Y(407,367,318,311),12:(4,11)+Y(388,371,355,331),13:(4,1)+Y(432,399,349,340),14:(4,3)+Y(417,404,344,340),15:(3,15)+Y(190,179,156,144),16:(5,7)+Y(519,494,484,464),17:(3,17)+Y(187,167,147,133),18:(4,5)+Y(423,387,337,328)}),
+ 'souraide': dict(osm='souraide_trace', way='172760874,1195205206', src="OSM (© contributeurs OpenStreetMap, ODbL), trous 2 à 5 tracés d'après la photo aérienne IGN + IGN LiDAR HD + carte de score du Golf Epherra (GolfPass, yards convertis ; pas de repères bleus)",
+   card={1:(4,11)+Y(293,285,246,246),2:(5,5)+Y(533,440,381,381),3:(4,1)+Y(311,303,266,266),4:(3,3)+Y(156,151,112,112),5:(4,13)+Y(412,404,318,318),6:(4,17)+Y(344,323,304,304),7:(3,9)+Y(166,159,139,139),8:(4,15)+Y(421,371,302,302),9:(3,7)+Y(120,106,92,92),
+         10:(3,16)+Y(160,147,121,121),11:(4,10)+Y(342,330,306,306),12:(3,2)+Y(144,131,121,121),13:(5,6)+Y(504,484,459,459),14:(3,14)+Y(155,148,133,133),15:(4,4)+Y(308,299,283,283),16:(3,12)+Y(205,194,183,183),17:(5,8)+Y(433,422,371,371),18:(3,18)+Y(103,91,85,85)}),
+ 'pinsolle': dict(osm='pinsolle_trace', rel='303412', src="OSM (© contributeurs OpenStreetMap, ODbL), greens et lignes de jeu tracés d'après la photo aérienne IGN (numérotation déduite de la carte de score) + IGN LiDAR HD + carte de score du Golf de Pinsolle (GolfPass, yards convertis)",
+   card={1:(3,3)+Y(148,127,104,83),2:(5,11)+Y(478,449,404,404),3:(4,15)+Y(336,309,277,227),4:(5,7)+Y(497,462,427,395),5:(4,5)+Y(348,320,292,262),6:(4,1)+Y(269,236,218,212),7:(3,17)+Y(125,115,98,89),8:(4,9)+Y(300,281,262,199),9:(4,13)+Y(412,360,308,279)}),
 }
 def run(cid, C=None, osm_path=None, OUT='./new'):
     C = C or CFG[cid]
@@ -35,7 +46,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         polys = list(polygonize(unary_union(outs))); cpoly = unary_union(polys)
         skip = {m.get('ref') for m in rel.findall('member')}
     else:
-        cpoly = Polygon(co(ways[C['way']][0])); skip = {C['way']}
+        cpoly = unary_union([Polygon(co(ways[w][0])) for w in C['way'].split(',')]); skip = set(C['way'].split(','))
     # trous
     hw = []
     for wid, (nds, t) in ways.items():
