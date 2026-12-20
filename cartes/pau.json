@@ -1,0 +1,71 @@
+{
+ "parcours": "pau",
+ "nom": "Pau Golf Club 1856",
+ "lieu": "Billère (Pyrénées-Atlantiques), France",
+ "site": "https://paugolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://paugolfclub.com/",
+  "document": "https://paugolfclub.com/V2/wp-content/uploads/2024/11/carte-de-score-a5-2.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score A5 du club (image, mise en ligne en novembre 2024)."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2705,
+   2601
+  ],
+  "yellow": [
+   2587,
+   2459
+  ],
+  "blue": [
+   2378,
+   2250
+  ],
+  "red": [
+   2255,
+   2117
+  ]
+ },
+ "slope": {
+  "white": 126,
+  "yellow": 123,
+  "blue": 123,
+  "red": 116
+ },
+ "sss": {
+  "white": 68.4,
+  "yellow": 67.0,
+  "blue": 69.8,
+  "red": 68.2
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 272, "yellow": 251, "blue": 233, "red": 225},
+  {"n": 2, "par": 3, "hcp": 12, "white": 141, "yellow": 132, "blue": 123, "red": 113},
+  {"n": 3, "par": 4, "hcp": 4, "white": 358, "yellow": 339, "blue": 315, "red": 307},
+  {"n": 4, "par": 4, "hcp": 16, "white": 283, "yellow": 274, "blue": 256, "red": 250},
+  {"n": 5, "par": 4, "hcp": 3, "white": 349, "yellow": 339, "blue": 326, "red": 311},
+  {"n": 6, "par": 3, "hcp": 18, "white": 110, "yellow": 103, "blue": 96, "red": 91},
+  {"n": 7, "par": 5, "hcp": 10, "white": 456, "yellow": 443, "blue": 396, "red": 364},
+  {"n": 8, "par": 4, "hcp": 8, "white": 337, "yellow": 320, "blue": 294, "red": 268},
+  {"n": 9, "par": 4, "hcp": 1, "white": 399, "yellow": 386, "blue": 339, "red": 326},
+  {"n": 10, "par": 5, "hcp": 2, "white": 481, "yellow": 471, "blue": 440, "red": 396},
+  {"n": 11, "par": 3, "hcp": 11, "white": 150, "yellow": 141, "blue": 126, "red": 118},
+  {"n": 12, "par": 4, "hcp": 7, "white": 332, "yellow": 316, "blue": 299, "red": 283},
+  {"n": 13, "par": 3, "hcp": 13, "white": 175, "yellow": 161, "blue": 141, "red": 130},
+  {"n": 14, "par": 5, "hcp": 14, "white": 468, "yellow": 454, "blue": 394, "red": 386},
+  {"n": 15, "par": 3, "hcp": 9, "white": 170, "yellow": 164, "blue": 143, "red": 133},
+  {"n": 16, "par": 4, "hcp": 5, "white": 336, "yellow": 313, "blue": 301, "red": 281},
+  {"n": 17, "par": 4, "hcp": 6, "white": 354, "yellow": 321, "blue": 302, "red": 294},
+  {"n": 18, "par": 3, "hcp": 15, "white": 135, "yellow": 118, "blue": 104, "red": 96}
+ ]
+}

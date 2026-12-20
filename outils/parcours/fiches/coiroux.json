@@ -1,0 +1,12 @@
+{
+ "id": "coiroux",
+ "nom": "Golf du Coiroux",
+ "court": "Coiroux",
+ "ville": "Aubazine",
+ "zone": "Corrèze",
+ "cle": "golfCoiroux",
+ "osm": {
+  "fichier": "golf-du-parc-du-coiroux-w425980409.osm",
+  "way": "425980409"
+ }
+}

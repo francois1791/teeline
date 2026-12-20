@@ -1,0 +1,16 @@
+{
+ "id": "saintcloudjaune",
+ "nom": "Golf de Saint-Cloud",
+ "parcours": "Le Jaune",
+ "club_court": "Saint-Cloud",
+ "court": "Saint-Cloud Jaune",
+ "ville": "Garches",
+ "zone": "Hauts-de-Seine",
+ "cle": "golfSaintcloudjaune",
+ "osm": {
+  "fichier": "golf-de-saint-cloud-w22752042.osm",
+  "way": "22752042"
+ },
+ "nom_trous": "Jaune n°",
+ "notes_plus": "Trous 6 et 18 : départs estimés (la ligne d'OpenStreetMap commence plus près du green que la carte) ; à confirmer sur place."
+}

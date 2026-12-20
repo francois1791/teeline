@@ -1,0 +1,42 @@
+{
+ "parcours": "montauban",
+ "nom": "Golf de Montauban l'Estang",
+ "lieu": "Montauban (Tarn-et-Garonne), France",
+ "site": "https://www.golfdemontauban.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://ladiesopen.golfdemontauban.fr/",
+  "document": "https://ladiesopen.golfdemontauban.fr/carnet-golf-montauban-lestang.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carnet de parcours du club (PDF de 2016, une page par trou). Distances en mètres. Total des noirs 6346 m, comme annoncé dans le carnet. Pas de slope ni de SSS dans le carnet."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 330, "white": 323, "yellow": 315, "blue": 247, "red": 223},
+  {"n": 2, "par": 4, "hcp": 5, "black": 330, "white": 323, "yellow": 313, "blue": 305, "red": 294},
+  {"n": 3, "par": 4, "hcp": 13, "black": 358, "white": 348, "yellow": 335, "blue": 324, "red": 300},
+  {"n": 4, "par": 3, "hcp": 17, "black": 135, "white": 135, "yellow": 130, "blue": 126, "red": 75},
+  {"n": 5, "par": 4, "hcp": 1, "black": 362, "white": 353, "yellow": 344, "blue": 304, "red": 286},
+  {"n": 6, "par": 5, "hcp": 15, "black": 502, "white": 491, "yellow": 480, "blue": 462, "red": 418},
+  {"n": 7, "par": 3, "hcp": 7, "black": 172, "white": 166, "yellow": 162, "blue": 148, "red": 138},
+  {"n": 8, "par": 5, "hcp": 3, "black": 548, "white": 538, "yellow": 528, "blue": 482, "red": 464},
+  {"n": 9, "par": 4, "hcp": 11, "black": 326, "white": 326, "yellow": 301, "blue": 284, "red": 247},
+  {"n": 10, "par": 4, "hcp": 8, "black": 400, "white": 390, "yellow": 385, "blue": 339, "red": 328},
+  {"n": 11, "par": 4, "hcp": 4, "black": 411, "white": 402, "yellow": 394, "blue": 348, "red": 316},
+  {"n": 12, "par": 3, "hcp": 14, "black": 184, "white": 177, "yellow": 171, "blue": 116, "red": 107},
+  {"n": 13, "par": 5, "hcp": 12, "black": 480, "white": 473, "yellow": 458, "blue": 400, "red": 385},
+  {"n": 14, "par": 4, "hcp": 2, "black": 390, "white": 381, "yellow": 372, "blue": 336, "red": 302},
+  {"n": 15, "par": 4, "hcp": 16, "black": 353, "white": 344, "yellow": 326, "blue": 296, "red": 278},
+  {"n": 16, "par": 3, "hcp": 18, "black": 135, "white": 130, "yellow": 125, "blue": 112, "red": 102},
+  {"n": 17, "par": 4, "hcp": 6, "black": 415, "white": 403, "yellow": 390, "blue": 376, "red": 337},
+  {"n": 18, "par": 5, "hcp": 10, "black": 515, "white": 495, "yellow": 474, "blue": 443, "red": 401}
+ ]
+}

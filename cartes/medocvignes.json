@@ -1,0 +1,71 @@
+{
+ "parcours": "medocvignes",
+ "nom": "Cabot Bordeaux (Golf du Médoc), parcours Les Vignes",
+ "lieu": "Le Pian-Médoc (Gironde), France",
+ "site": "https://cabot.com/fr/bordeaux/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://cabot.com/fr/bordeaux/golf/vignes-course/",
+  "document": "https://cabot.com/uploads/2026/03/Scorecard_CBX_Vignes_2026_Digital.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte PDF 2026 du club. Elle n'écrit pas l'unité : ce sont des mètres (carte française, longueurs égales à celles des lignes de jeu mesurées), alors que la page web parle de yards."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2917,
+   3320
+  ],
+  "yellow": [
+   2665,
+   3039
+  ],
+  "blue": [
+   2376,
+   2755
+  ],
+  "red": [
+   2158,
+   2514
+  ]
+ },
+ "slope": {
+  "white": 127,
+  "yellow": 125,
+  "blue": 119,
+  "red": 115
+ },
+ "sss": {
+  "white": 73.2,
+  "yellow": 69.9,
+  "blue": 67.1,
+  "red": 64.8
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 384, "yellow": 344, "blue": 321, "red": 294},
+  {"n": 2, "par": 3, "hcp": 12, "white": 192, "yellow": 179, "blue": 134, "red": 134},
+  {"n": 3, "par": 4, "hcp": 2, "white": 394, "yellow": 349, "blue": 320, "red": 280},
+  {"n": 4, "par": 5, "hcp": 6, "white": 497, "yellow": 470, "blue": 443, "red": 398},
+  {"n": 5, "par": 3, "hcp": 8, "white": 174, "yellow": 157, "blue": 134, "red": 122},
+  {"n": 6, "par": 5, "hcp": 16, "white": 459, "yellow": 434, "blue": 403, "red": 366},
+  {"n": 7, "par": 4, "hcp": 14, "white": 343, "yellow": 305, "blue": 271, "red": 248},
+  {"n": 8, "par": 4, "hcp": 10, "white": 340, "yellow": 311, "blue": 262, "red": 228},
+  {"n": 9, "par": 3, "hcp": 18, "white": 134, "yellow": 116, "blue": 88, "red": 88},
+  {"n": 10, "par": 4, "hcp": 13, "white": 373, "yellow": 328, "blue": 300, "red": 260},
+  {"n": 11, "par": 5, "hcp": 3, "white": 532, "yellow": 485, "blue": 454, "red": 427},
+  {"n": 12, "par": 4, "hcp": 11, "white": 369, "yellow": 332, "blue": 300, "red": 279},
+  {"n": 13, "par": 3, "hcp": 15, "white": 179, "yellow": 164, "blue": 132, "red": 114},
+  {"n": 14, "par": 4, "hcp": 9, "white": 386, "yellow": 352, "blue": 307, "red": 278},
+  {"n": 15, "par": 4, "hcp": 1, "white": 405, "yellow": 383, "blue": 348, "red": 317},
+  {"n": 16, "par": 5, "hcp": 7, "white": 514, "yellow": 490, "blue": 464, "red": 422},
+  {"n": 17, "par": 3, "hcp": 17, "white": 167, "yellow": 137, "blue": 112, "red": 112},
+  {"n": 18, "par": 4, "hcp": 5, "white": 395, "yellow": 368, "blue": 338, "red": 305}
+ ]
+}

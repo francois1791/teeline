@@ -1,0 +1,80 @@
+{
+ "parcours": "artiguelouve",
+ "nom": "Golf Bluegreen Pau-Artiguelouve",
+ "lieu": "Artiguelouve (Pyrénées-Atlantiques), France",
+ "site": "https://bluegreen.fr/pau/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://bluegreen.fr/pau/parcours/",
+  "document": "https://bluegreen.fr/wp-content/uploads/2020/07/PAU-VERSO.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score de Bluegreen, l'exploitant du golf (image). Les départs violets (4160 m) ne sont pas repris : l'app n'a pas cette couleur. SSS et slope : messieurs en blanc et jaune, dames en bleu et rouge."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3119,
+   2611
+  ],
+  "yellow": [
+   2916,
+   2530
+  ],
+  "blue": [
+   2658,
+   2228
+  ],
+  "red": [
+   2451,
+   2147
+  ],
+  "orange": [
+   1444,
+   1290
+  ]
+ },
+ "slope": {
+  "white": 124,
+  "yellow": 117
+ },
+ "sss": {
+  "white": 70.3,
+  "yellow": 69.4
+ },
+ "slope_dames": {
+  "blue": 120,
+  "red": 117
+ },
+ "sss_dames": {
+  "blue": 71.3,
+  "red": 70.3
+ },
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 16, "white": 436, "yellow": 419, "blue": 380, "red": 307, "orange": 193},
+  {"n": 2, "par": 3, "hcp": 12, "white": 150, "yellow": 146, "blue": 136, "red": 125, "orange": 115},
+  {"n": 3, "par": 5, "hcp": 14, "white": 451, "yellow": 433, "blue": 399, "red": 388, "orange": 191},
+  {"n": 4, "par": 4, "hcp": 6, "white": 339, "yellow": 308, "blue": 302, "red": 285, "orange": 163},
+  {"n": 5, "par": 4, "hcp": 10, "white": 346, "yellow": 320, "blue": 274, "red": 245, "orange": 163},
+  {"n": 6, "par": 4, "hcp": 2, "white": 341, "yellow": 305, "blue": 283, "red": 277, "orange": 161},
+  {"n": 7, "par": 3, "hcp": 18, "white": 164, "yellow": 155, "blue": 141, "red": 124, "orange": 105},
+  {"n": 8, "par": 4, "hcp": 4, "white": 392, "yellow": 348, "blue": 332, "red": 300, "orange": 163},
+  {"n": 9, "par": 5, "hcp": 8, "white": 500, "yellow": 482, "blue": 411, "red": 400, "orange": 190},
+  {"n": 10, "par": 3, "hcp": 17, "white": 160, "yellow": 147, "blue": 101, "red": 95, "orange": 95},
+  {"n": 11, "par": 4, "hcp": 5, "white": 301, "yellow": 290, "blue": 283, "red": 277, "orange": 163},
+  {"n": 12, "par": 3, "hcp": 9, "white": 182, "yellow": 171, "blue": 146, "red": 133, "orange": 110},
+  {"n": 13, "par": 4, "hcp": 1, "white": 375, "yellow": 363, "blue": 320, "red": 308, "orange": 162},
+  {"n": 14, "par": 4, "hcp": 3, "white": 385, "yellow": 380, "blue": 329, "red": 310, "orange": 161},
+  {"n": 15, "par": 4, "hcp": 7, "white": 335, "yellow": 330, "blue": 295, "red": 287, "orange": 161},
+  {"n": 16, "par": 4, "hcp": 11, "white": 292, "yellow": 290, "blue": 255, "red": 252, "orange": 161},
+  {"n": 17, "par": 3, "hcp": 15, "white": 132, "yellow": 130, "blue": 115, "red": 110, "orange": 85},
+  {"n": 18, "par": 5, "hcp": 13, "white": 449, "yellow": 429, "blue": 384, "red": 375, "orange": 192}
+ ]
+}

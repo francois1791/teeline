@@ -1,0 +1,82 @@
+{
+ "parcours": "planchetorte",
+ "nom": "Golf de Brive Planchetorte",
+ "lieu": "Brive-la-Gaillarde (Corrèze), France",
+ "site": "https://golf.brive.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golf.brive.fr/",
+  "document": "https://golf.brive.fr/wp-content/uploads/sites/7/2024/05/carte-score.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score du golf (PDF et PNG, mise en ligne en mai 2024). SSS et slope : messieurs en noir, blanc et jaune, dames en bleu et rouge."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "black": [
+   3165,
+   2850
+  ],
+  "white": [
+   3049,
+   2730
+  ],
+  "yellow": [
+   2826,
+   2490
+  ],
+  "blue": [
+   2587,
+   2372
+  ],
+  "red": [
+   2321,
+   2109
+  ]
+ },
+ "slope": {
+  "black": 149,
+  "white": 141,
+  "yellow": 130
+ },
+ "sss": {
+  "black": 72.8,
+  "white": 71.9,
+  "yellow": 69.5
+ },
+ "slope_dames": {
+  "blue": 139,
+  "red": 124
+ },
+ "sss_dames": {
+  "blue": 72.8,
+  "red": 69.8
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "black": 358, "white": 354, "yellow": 321, "blue": 290, "red": 265},
+  {"n": 2, "par": 4, "hcp": 13, "black": 315, "white": 298, "yellow": 284, "blue": 257, "red": 236},
+  {"n": 3, "par": 4, "hcp": 8, "black": 358, "white": 347, "yellow": 326, "blue": 289, "red": 256},
+  {"n": 4, "par": 4, "hcp": 3, "black": 433, "white": 411, "yellow": 370, "blue": 348, "red": 303},
+  {"n": 5, "par": 3, "hcp": 16, "black": 152, "white": 152, "yellow": 135, "blue": 115, "red": 89},
+  {"n": 6, "par": 5, "hcp": 6, "black": 484, "white": 460, "yellow": 451, "blue": 410, "red": 368},
+  {"n": 7, "par": 4, "hcp": 10, "black": 319, "white": 319, "yellow": 275, "blue": 267, "red": 248},
+  {"n": 8, "par": 4, "hcp": 9, "black": 291, "white": 281, "yellow": 266, "blue": 240, "red": 222},
+  {"n": 9, "par": 5, "hcp": 11, "black": 455, "white": 427, "yellow": 398, "blue": 371, "red": 334},
+  {"n": 10, "par": 4, "hcp": 12, "black": 322, "white": 322, "yellow": 292, "blue": 283, "red": 259},
+  {"n": 11, "par": 4, "hcp": 15, "black": 263, "white": 263, "yellow": 247, "blue": 223, "red": 210},
+  {"n": 12, "par": 5, "hcp": 2, "black": 485, "white": 480, "yellow": 437, "blue": 418, "red": 365},
+  {"n": 13, "par": 4, "hcp": 1, "black": 385, "white": 364, "yellow": 331, "blue": 321, "red": 297},
+  {"n": 14, "par": 3, "hcp": 18, "black": 121, "white": 121, "yellow": 99, "blue": 81, "red": 72},
+  {"n": 15, "par": 4, "hcp": 4, "black": 371, "white": 367, "yellow": 336, "blue": 326, "red": 259},
+  {"n": 16, "par": 3, "hcp": 14, "black": 153, "white": 153, "yellow": 126, "blue": 133, "red": 110},
+  {"n": 17, "par": 5, "hcp": 7, "black": 584, "white": 507, "yellow": 480, "blue": 460, "red": 437},
+  {"n": 18, "par": 3, "hcp": 17, "black": 166, "white": 153, "yellow": 142, "blue": 127, "red": 100}
+ ]
+}

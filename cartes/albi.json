@@ -1,0 +1,81 @@
+{
+ "parcours": "albi",
+ "nom": "UGOLF Albi Château de Lasbordes",
+ "lieu": "Albi (Tarn), France",
+ "site": "https://jouer.golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://jouer.golf/",
+  "document": "https://jouer.golf/content/uploads/2023/07/ALBI-312-X-148-2024-002.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score 2024 publiée par UGOLF, l'exploitant du golf (PDF). Distances en mètres. Repères violet et orange non repris."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2952,
+   3100
+  ],
+  "yellow": [
+   2702,
+   2863
+  ],
+  "blue": [
+   2514,
+   2652
+  ],
+  "red": [
+   2310,
+   2389
+  ]
+ },
+ "slope": {
+  "white": 133,
+  "yellow": 130,
+  "blue": 126,
+  "red": 121
+ },
+ "sss": {
+  "white": 72.6,
+  "yellow": 69.7,
+  "blue": 67.7,
+  "red": 65.4
+ },
+ "slope_dames": {
+  "yellow": 135,
+  "blue": 130,
+  "red": 123
+ },
+ "sss_dames": {
+  "yellow": 75.6,
+  "blue": 73.2,
+  "red": 70.7
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 343, "yellow": 325, "blue": 290, "red": 260},
+  {"n": 2, "par": 4, "hcp": 14, "white": 316, "yellow": 289, "blue": 276, "red": 254},
+  {"n": 3, "par": 3, "hcp": 17, "white": 136, "yellow": 123, "blue": 119, "red": 102},
+  {"n": 4, "par": 5, "hcp": 9, "white": 460, "yellow": 408, "blue": 394, "red": 360},
+  {"n": 5, "par": 4, "hcp": 16, "white": 304, "yellow": 272, "blue": 252, "red": 236},
+  {"n": 6, "par": 4, "hcp": 1, "white": 390, "yellow": 379, "blue": 330, "red": 315},
+  {"n": 7, "par": 5, "hcp": 12, "white": 502, "yellow": 454, "blue": 440, "red": 403},
+  {"n": 8, "par": 4, "hcp": 4, "white": 324, "yellow": 294, "blue": 278, "red": 263},
+  {"n": 9, "par": 3, "hcp": 15, "white": 177, "yellow": 158, "blue": 135, "red": 117},
+  {"n": 10, "par": 4, "hcp": 18, "white": 311, "yellow": 272, "blue": 257, "red": 210},
+  {"n": 11, "par": 3, "hcp": 5, "white": 197, "yellow": 187, "blue": 160, "red": 150},
+  {"n": 12, "par": 4, "hcp": 3, "white": 408, "yellow": 371, "blue": 336, "red": 305},
+  {"n": 13, "par": 5, "hcp": 7, "white": 418, "yellow": 396, "blue": 384, "red": 384},
+  {"n": 14, "par": 3, "hcp": 11, "white": 156, "yellow": 143, "blue": 136, "red": 122},
+  {"n": 15, "par": 4, "hcp": 13, "white": 354, "yellow": 319, "blue": 282, "red": 249},
+  {"n": 16, "par": 5, "hcp": 8, "white": 488, "yellow": 462, "blue": 427, "red": 380},
+  {"n": 17, "par": 4, "hcp": 2, "white": 379, "yellow": 338, "blue": 324, "red": 267},
+  {"n": 18, "par": 4, "hcp": 6, "white": 389, "yellow": 375, "blue": 346, "red": 322}
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "saintcloudvert",
+ "nom": "Golf de Saint-Cloud",
+ "parcours": "Le Vert",
+ "club_court": "Saint-Cloud",
+ "court": "Saint-Cloud Vert",
+ "ville": "Garches",
+ "zone": "Hauts-de-Seine",
+ "cle": "golfSaintcloudvert",
+ "osm": {
+  "fichier": "golf-de-saint-cloud-w22752042.osm",
+  "way": "22752042"
+ },
+ "nom_trous": "Vert n°"
+}

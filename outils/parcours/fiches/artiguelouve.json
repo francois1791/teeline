@@ -1,0 +1,21 @@
+{
+ "id": "artiguelouve",
+ "nom": "Golf Bluegreen Pau-Artiguelouve",
+ "court": "Artiguelouve",
+ "ville": "Artiguelouve",
+ "zone": "Béarn",
+ "cle": "golfArtiguelouve",
+ "osm": {
+  "fichier": "golf-de-pau-artiguelouve-w168822268.osm",
+  "way": "168822268"
+ },
+ "notes_plus": [
+  "Trou 17 : le départ n'est pas dessiné dans OpenStreetMap et la ligne de jeu (83 m) est plus courte que la carte (132 m des blancs) : à vérifier sur place."
+ ],
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ]
+}
