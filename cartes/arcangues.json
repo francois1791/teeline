@@ -1,0 +1,42 @@
+{
+ "parcours": "arcangues",
+ "nom": "Golf d'Arcangues",
+ "lieu": "Arcangues (Pyrénées-Atlantiques), France",
+ "site": "https://www.golfdarcangues.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfdarcangues.com/fr/parcours/parcours",
+  "document": "https://golfdarcangues.com/models/golfcourse/assets/8//894ebf51f4d96_carte-score.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Page « Parcours » du club (texte)."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "black": 395, "white": 369, "yellow": 352, "blue": 331, "red": 317},
+  {"n": 2, "par": 5, "hcp": 12, "black": 443, "white": 415, "yellow": 380, "blue": 371, "red": 337},
+  {"n": 3, "par": 4, "hcp": 10, "black": 304, "white": 291, "yellow": 267, "blue": 260, "red": 240},
+  {"n": 4, "par": 3, "hcp": 18, "black": 158, "white": 151, "yellow": 131, "blue": 100, "red": 76},
+  {"n": 5, "par": 4, "hcp": 4, "black": 358, "white": 342, "yellow": 315, "blue": 306, "red": 278},
+  {"n": 6, "par": 3, "hcp": 14, "black": 173, "white": 163, "yellow": 156, "blue": 140, "red": 123},
+  {"n": 7, "par": 5, "hcp": 8, "black": 443, "white": 421, "yellow": 396, "blue": 386, "red": 369},
+  {"n": 8, "par": 4, "hcp": 16, "black": 353, "white": 327, "yellow": 296, "blue": 289, "red": 262},
+  {"n": 9, "par": 4, "hcp": 6, "black": 380, "white": 353, "yellow": 324, "blue": 313, "red": 283},
+  {"n": 10, "par": 4, "hcp": 3, "black": 413, "white": 395, "yellow": 369, "blue": 340, "red": 340},
+  {"n": 11, "par": 3, "hcp": 17, "black": 173, "white": 144, "yellow": 115, "blue": 94, "red": 91},
+  {"n": 12, "par": 5, "hcp": 1, "black": 536, "white": 478, "yellow": 449, "blue": 439, "red": 415},
+  {"n": 13, "par": 4, "hcp": 11, "black": 339, "white": 328, "yellow": 269, "blue": 250, "red": 245},
+  {"n": 14, "par": 3, "hcp": 13, "black": 195, "white": 174, "yellow": 146, "blue": 118, "red": 114},
+  {"n": 15, "par": 4, "hcp": 7, "black": 363, "white": 316, "yellow": 295, "blue": 289, "red": 250},
+  {"n": 16, "par": 4, "hcp": 5, "black": 365, "white": 304, "yellow": 284, "blue": 276, "red": 251},
+  {"n": 17, "par": 4, "hcp": 15, "black": 336, "white": 322, "yellow": 295, "blue": 279, "red": 256},
+  {"n": 18, "par": 5, "hcp": 9, "black": 499, "white": 454, "yellow": 437, "blue": 406, "red": 397}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "parcours": "pinsolle",
+ "nom": "Golf de Pinsolle",
+ "lieu": "Soustons (Landes), France",
+ "site": "https://www.golfdepinsolle.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfdepinsolle.com/fr/parcours/parcours",
+  "document": "https://www.golfdepinsolle.com/models/golfcourse/assets/f//fc18c979d7256_carte-score-page-0002.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Tableaux « trou par trou » de la page du club (texte). Le club a aussi des repères orange."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 3, "white": 135, "yellow": 116, "blue": 95, "red": 76},
+  {"n": 2, "par": 5, "hcp": 11, "white": 437, "yellow": 411, "blue": 369, "red": 339},
+  {"n": 3, "par": 4, "hcp": 15, "white": 307, "yellow": 283, "blue": 253, "red": 208},
+  {"n": 4, "par": 5, "hcp": 7, "white": 454, "yellow": 422, "blue": 390, "red": 361},
+  {"n": 5, "par": 4, "hcp": 5, "white": 318, "yellow": 293, "blue": 267, "red": 240},
+  {"n": 6, "par": 4, "hcp": 1, "white": 246, "yellow": 216, "blue": 199, "red": 194},
+  {"n": 7, "par": 3, "hcp": 17, "white": 114, "yellow": 105, "blue": 90, "red": 81},
+  {"n": 8, "par": 4, "hcp": 9, "white": 274, "yellow": 257, "blue": 240, "red": 182},
+  {"n": 9, "par": 4, "hcp": 13, "white": 341, "yellow": 329, "blue": 282, "red": 255}
+ ]
+}

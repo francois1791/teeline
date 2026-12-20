@@ -1,0 +1,31 @@
+{
+ "parcours": "imperatrice",
+ "nom": "Golf de Chiberta, parcours de L'Impératrice",
+ "lieu": "Anglet (Pyrénées-Atlantiques), France",
+ "site": "https://www.golfchiberta.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfchiberta.com/fr/parcours/l-imperatrice",
+  "document": "https://www.golfchiberta.com/models/golfcourse/assets/9//9dc80b5b5cb26_carte-de-score-site-9t-page-0001bis.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Tableaux « trou par trou » de la page du club (texte)."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "yellow": 240, "red": 220, "orange": 90},
+  {"n": 2, "par": 3, "hcp": 1, "yellow": 140, "red": 105, "orange": 60},
+  {"n": 3, "par": 3, "hcp": 4, "yellow": 150, "red": 105, "orange": 50},
+  {"n": 4, "par": 3, "hcp": 3, "yellow": 125, "red": 100, "orange": 75},
+  {"n": 5, "par": 3, "hcp": 7, "yellow": 110, "red": 85, "orange": 45},
+  {"n": 6, "par": 3, "hcp": 8, "yellow": 115, "red": 95, "orange": 55},
+  {"n": 7, "par": 4, "hcp": 9, "yellow": 264, "red": 219, "orange": 90},
+  {"n": 8, "par": 3, "hcp": 5, "yellow": 110, "red": 90, "orange": 75},
+  {"n": 9, "par": 3, "hcp": 2, "yellow": 150, "red": 130, "orange": 60}
+ ]
+}

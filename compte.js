@@ -127,7 +127,7 @@ function draw(){
     ${note}<button id="accSend" class="big">Recevoir le code</button>
     ${APPLE?`<button id="accApple" class="big alt">Se connecter avec Apple</button>`:''}
     ${PASSKEY?`<button id="accPk" class="big alt">${ic('face',20,1.6)} Face ID</button>`:''}
-    <p class="accSmall accFoot">Code à 6 chiffres par e-mail. <a href="confidentialite.html" target="_blank">Vos données</a></p></div>`;
+    <p class="accSmall accFoot">Code à 6 chiffres par e-mail. <a href="confidentialite.html" target="_blank">Vos données</a> · <a href="conditions.html" target="_blank">Conditions</a></p></div>`;
   }else if(view==='face'){
     h=`<h2 class="accH">Bienvenue${prof?.pseudo?', '+esc(prof.pseudo):''}</h2>
     <div class="accFace">${ic('face',84,1.1)}<b>Activer Face ID</b><p>La prochaine fois, entrez d'un regard, sans email ni code.</p></div>
