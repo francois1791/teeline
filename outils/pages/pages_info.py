@@ -148,7 +148,8 @@ credits=page('credits.html','Crédits','Crédits',
 # ------------------------------------------------------------------ Mentions légales
 if SOCIETE:
     S=SOCIETE
-    EDITEUR_HTML=(f'<p>Tee Line est éditée par <b>{esc(S["nom"])}</b>, {esc(S["forme"])} au capital de {esc(S["capital"])} euros.</p>'
+    EUROS='euro' if S['capital'].replace(' ','').split(',')[0] in ('0','1') else 'euros'      # « 1 euro », « 1 000 euros »
+    EDITEUR_HTML=(f'<p>Tee Line est éditée par <b>{esc(S["nom"])}</b>, {esc(S["forme"])} au capital de {esc(S["capital"])} {EUROS}.</p>'
       f'<p>Siège social : {esc(S["siege"])}.<br>Registre du commerce et des sociétés de {esc(S["rcs"])}, numéro {esc(S["siren"])}.'
       +(f'<br>TVA : {esc(S["tva"])}.' if S.get('tva') else '')
       +f'<br>Téléphone : {esc(S["tel"])}.<br>Email : <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
