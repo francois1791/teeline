@@ -63,7 +63,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -116,7 +116,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             if t.get('golf') != 'hole' or not str(t.get('ref', '')).isdigit(): continue
             if C.get('name') and not (t.get('name') or '').startswith(C['name']): continue
             if C.get('name_not') and (t.get('name') or '').startswith(C['name_not']): continue
-            if C.get('course_name') and (t.get('golf:course:name') or t.get('course') or '') != C['course_name']: continue
+            if C.get('course_name') and (t.get('golf:course:name') or t.get('course') or '') != C['course_name'] and wid not in C.get('ways_en_plus', []): continue
             L = LineString(co(nds))
             if C.get('hors_contour'):   # le contour d'OpenStreetMap oublie des trous : on prend ceux qui sont à moins de 400 m
                 if not cpoly.buffer(0.004).intersects(L): continue

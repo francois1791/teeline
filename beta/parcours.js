@@ -30,5 +30,10 @@ export const PARCOURS={
   ariege:{nom:'Ariège',par:[4,4,4,3,5,3,5,4,4,3,5,3,4,4,4,5,3,4]},
   montauban:{nom:'Montauban',par:[4,4,4,3,4,5,3,5,4,4,4,3,5,4,4,3,4,5]},
   albi:{nom:'Albi',par:[4,4,3,5,4,4,5,4,3,4,3,4,5,3,4,5,4,4]},
+  touquetmer:{nom:'Touquet La Mer',par:[5,3,4,5,4,4,3,4,4,3,4,4,4,4,5,3,4,4]},
+  touquetforet:{nom:'Touquet La Forêt',par:[5,4,4,4,5,3,4,3,4,4,5,3,4,4,3,5,4,4]},
+  albatros:{nom:'Albatros',par:[4,3,5,4,4,4,4,3,5,4,3,4,4,5,4,3,4,4]},
+  bordeauxjalle:{nom:'Bordeaux Jalle',par:[4,4,3,4,4,5,4,3,5,4,5,3,4,4,3,4,5,4]},
+  bordeauxetangs:{nom:'Bordeaux Étangs',par:[4,3,4,3,4,4,5,4,5,4,3,5,4,3,4,5,3,5]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

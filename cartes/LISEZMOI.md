@@ -61,12 +61,15 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | Parcours | Club | Carte | Relevée le | Dans l'app |
 |---|---|---|---|---|
 | `airial` | Golf de Moliets, parcours Airial, [golfmoliets.com](https://www.golfmoliets.com/) | officielle : par 31, 9 trous (blanc, jaune, bleu, rouge) | 19/12/2026 | identique |
+| `albatros` | Le Golf National · L'Albatros, [golf-national.com](https://www.golf-national.com/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `albi` | UGOLF Albi Château de Lasbordes, [jouer.golf](https://jouer.golf/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `anahita` | Anahita Golf Club, [yoursunlife.com/anahitagolf](https://www.yoursunlife.com/anahitagolf/) | à relever |  | pas de carte |
 | `arcachon` | Golf International d'Arcachon, [golfarcachon.org](https://www.golfarcachon.org/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge, orange) | 20/12/2026 | identique |
 | `arcangues` | Golf d'Arcangues, [golfdarcangues.com](https://www.golfdarcangues.com/) | officielle : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `ariege` | Ecogolf Ariège-Pyrénées, [ecogolf-ariege.fr](https://www.ecogolf-ariege.fr/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `artiguelouve` | Golf Bluegreen Pau-Artiguelouve, [bluegreen.fr/pau](https://bluegreen.fr/pau/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge, orange) | 20/12/2026 | identique |
+| `bordeauxetangs` | Golf Bluegreen Bordeaux-Lac · Les Étangs, [bluegreen.fr](https://bluegreen.fr/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `bordeauxjalle` | Golf Bluegreen Bordeaux-Lac · La Jalle, [bluegreen.fr](https://bluegreen.fr/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `chantaco` | Golf de Chantaco, [chantaco.com](https://chantaco.com/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (82) |
 | `chiberta` | Golf de Chiberta, [golfchiberta.com](https://www.golfchiberta.com/) | officielle : par 70, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `heritage` | Heritage Golf Club, parcours Le Château, [heritagegolfclub.mu](https://heritagegolfclub.mu/) | à confirmer : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (84) |
@@ -88,6 +91,8 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | `saintes` | Golf de Saintes Louis Rouyer-Guillet, [golf-saintes.fr](https://www.golf-saintes.fr/) | officielle : par 68, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (5) |
 | `souraide` | Golf Epherra, [golf-basque.com](https://www.golf-basque.com/) | à relever |  | pas de carte |
+| `touquetforet` | Golf du Touquet · La Forêt, [resonance.golf](https://www.resonance.golf/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `touquetmer` | Golf du Touquet · La Mer, [resonance.golf](https://www.resonance.golf/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `vieilletoulouse` | Golf Club de Toulouse, [golfclubdetoulouse.fr](https://www.golfclubdetoulouse.fr/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 
 Ce qui reste à relever ou à confirmer :

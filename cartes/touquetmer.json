@@ -1,0 +1,75 @@
+{
+ "parcours": "touquetmer",
+ "nom": "Golf du Touquet · La Mer",
+ "lieu": "Le Touquet-Paris-Plage (Pas-de-Calais), France",
+ "site": "https://www.resonance.golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.resonance.golf/",
+  "document": "https://www.resonance.golf/wp-content/uploads/2023/04/Carte-de-score_golf-du-touquet_la-mer-18trous_resonance-golf-collection.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score d'avril 2023 publiée par Resonance Golf Collection, l'exploitant. Distances en mètres. Repères noirs non repris. Bleu et rouge = repères dames."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3087,
+   3079
+  ],
+  "yellow": [
+   2869,
+   2848
+  ],
+  "blue": [
+   2626,
+   2641
+  ],
+  "red": [
+   2419,
+   2391
+  ]
+ },
+ "slope": {
+  "white": 134,
+  "yellow": 127
+ },
+ "sss": {
+  "white": 72.8,
+  "yellow": 70.6
+ },
+ "slope_dames": {
+  "blue": 128,
+  "red": 121
+ },
+ "sss_dames": {
+  "blue": 73.3,
+  "red": 70.9
+ },
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 469, "yellow": 445, "blue": 429, "red": 409},
+  {"n": 2, "par": 3, "hcp": 8, "white": 198, "yellow": 175, "blue": 151, "red": 134},
+  {"n": 3, "par": 4, "hcp": 18, "white": 336, "yellow": 321, "blue": 294, "red": 277},
+  {"n": 4, "par": 5, "hcp": 16, "white": 455, "yellow": 428, "blue": 398, "red": 369},
+  {"n": 5, "par": 4, "hcp": 6, "white": 409, "yellow": 371, "blue": 354, "red": 310},
+  {"n": 6, "par": 4, "hcp": 14, "white": 319, "yellow": 296, "blue": 279, "red": 269},
+  {"n": 7, "par": 3, "hcp": 10, "white": 146, "yellow": 134, "blue": 109, "red": 101},
+  {"n": 8, "par": 4, "hcp": 4, "white": 349, "yellow": 329, "blue": 297, "red": 272},
+  {"n": 9, "par": 4, "hcp": 2, "white": 406, "yellow": 370, "blue": 315, "red": 278},
+  {"n": 10, "par": 3, "hcp": 15, "white": 139, "yellow": 128, "blue": 113, "red": 104},
+  {"n": 11, "par": 4, "hcp": 1, "white": 422, "yellow": 405, "blue": 378, "red": 330},
+  {"n": 12, "par": 4, "hcp": 7, "white": 367, "yellow": 351, "blue": 324, "red": 280},
+  {"n": 13, "par": 4, "hcp": 11, "white": 382, "yellow": 334, "blue": 312, "red": 261},
+  {"n": 14, "par": 4, "hcp": 5, "white": 377, "yellow": 322, "blue": 303, "red": 279},
+  {"n": 15, "par": 5, "hcp": 17, "white": 465, "yellow": 433, "blue": 405, "red": 374},
+  {"n": 16, "par": 3, "hcp": 13, "white": 170, "yellow": 155, "blue": 139, "red": 122},
+  {"n": 17, "par": 4, "hcp": 3, "white": 373, "yellow": 347, "blue": 327, "red": 307},
+  {"n": 18, "par": 4, "hcp": 9, "white": 384, "yellow": 373, "blue": 340, "red": 334}
+ ]
+}

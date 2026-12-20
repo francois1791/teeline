@@ -1,0 +1,75 @@
+{
+ "parcours": "bordeauxjalle",
+ "nom": "Golf Bluegreen Bordeaux-Lac · La Jalle",
+ "lieu": "Bordeaux (Gironde), France",
+ "site": "https://bluegreen.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://bluegreen.fr/bordeaux-lac/",
+  "document": "https://bluegreen.fr/wp-content/uploads/2026/02/carte-de-score-Jalle-1.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score (image, 2026) publiée par Bluegreen, l'exploitant. Distances en mètres. Trou 17 jaunes : 445 ou 446 lisible, 445 retenu pour tomber sur le total imprimé du retour (2822). Bleu et rouge = repères dames."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3083,
+   2932
+  ],
+  "yellow": [
+   2965,
+   2822
+  ],
+  "blue": [
+   2855,
+   2691
+  ],
+  "red": [
+   2670,
+   2510
+  ]
+ },
+ "slope": {
+  "white": 125,
+  "yellow": 121
+ },
+ "sss": {
+  "white": 72.3,
+  "yellow": 71.4
+ },
+ "slope_dames": {
+  "blue": 129,
+  "red": 115
+ },
+ "sss_dames": {
+  "blue": 75.6,
+  "red": 73.9
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 347, "yellow": 327, "blue": 315, "red": 279},
+  {"n": 2, "par": 4, "hcp": 16, "white": 349, "yellow": 338, "blue": 327, "red": 315},
+  {"n": 3, "par": 3, "hcp": 8, "white": 156, "yellow": 147, "blue": 140, "red": 130},
+  {"n": 4, "par": 4, "hcp": 2, "white": 409, "yellow": 395, "blue": 375, "red": 348},
+  {"n": 5, "par": 4, "hcp": 14, "white": 328, "yellow": 315, "blue": 303, "red": 288},
+  {"n": 6, "par": 5, "hcp": 12, "white": 456, "yellow": 443, "blue": 429, "red": 414},
+  {"n": 7, "par": 4, "hcp": 6, "white": 368, "yellow": 355, "blue": 342, "red": 329},
+  {"n": 8, "par": 3, "hcp": 4, "white": 199, "yellow": 185, "blue": 175, "red": 164},
+  {"n": 9, "par": 5, "hcp": 18, "white": 471, "yellow": 460, "blue": 449, "red": 403},
+  {"n": 10, "par": 4, "hcp": 9, "white": 358, "yellow": 349, "blue": 342, "red": 312},
+  {"n": 11, "par": 5, "hcp": 17, "white": 444, "yellow": 431, "blue": 417, "red": 403},
+  {"n": 12, "par": 3, "hcp": 3, "white": 147, "yellow": 139, "blue": 131, "red": 123},
+  {"n": 13, "par": 4, "hcp": 1, "white": 381, "yellow": 367, "blue": 350, "red": 322},
+  {"n": 14, "par": 4, "hcp": 13, "white": 321, "yellow": 307, "blue": 294, "red": 280},
+  {"n": 15, "par": 3, "hcp": 5, "white": 165, "yellow": 152, "blue": 118, "red": 98},
+  {"n": 16, "par": 4, "hcp": 11, "white": 315, "yellow": 302, "blue": 289, "red": 276},
+  {"n": 17, "par": 5, "hcp": 15, "white": 460, "yellow": 445, "blue": 431, "red": 397},
+  {"n": 18, "par": 4, "hcp": 7, "white": 341, "yellow": 330, "blue": 319, "red": 299}
+ ]
+}

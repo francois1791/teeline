@@ -1,0 +1,15 @@
+{
+ "id": "bordeauxjalle",
+ "nom": "Golf Bluegreen Bordeaux-Lac",
+ "parcours": "La Jalle",
+ "club_court": "Bordeaux-Lac",
+ "court": "Bordeaux Jalle",
+ "ville": "Bordeaux",
+ "zone": "Gironde",
+ "cle": "golfBordeauxjalle",
+ "osm": {
+  "fichier": "golf-blue-green-bordeaux-lac-w25856208.osm",
+  "way": "25856208"
+ },
+ "parcours_osm": "La Jalle"
+}
