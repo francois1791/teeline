@@ -1355,6 +1355,34 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
   .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   .rpStrip,#mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
 }
+/* ===== 20 déc. · crédits des sources =====
+   Une légende sous la carte, en haut du panneau du bas : « © OpenStreetMap · IGN ». Elle reste sur l'écran de départ et en
+   Repérage ; en partie elle s'efface au bout de 6 s (OpenStreetMap le permet si le crédit reste trouvable : il l'est en bas de
+   la carte de score). La toucher ouvre les sources du parcours. En bas de l'accueil : Crédits, Mentions légales, Confidentialité. */
+.cred,.shSrc a{font:500 8.5px/1 "IBM Plex Mono",monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)!important;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.cred{position:absolute;z-index:1;top:0;right:max(24px,calc(50% - 196px));height:22px;display:flex;align-items:center;margin:0;padding:0;opacity:.9}
+.cred::after{content:"";position:absolute;inset:-12px -10px -3px}
+.cred:active,.shSrc a:active{color:var(--ik)!important}
+body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
+@keyframes credOut{to{opacity:0;visibility:hidden}}
+#sheet .shSrc{display:flex;justify-content:flex-end;margin:10px 0 0}
+#sheet .shSrc a{display:block;padding:10px 0 10px 12px;opacity:.9}
+#sheet.end .shSrc{display:none}
+#sheet .shWx b .wxSrc{margin-left:auto;padding-right:2px;font:500 8.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mu);opacity:.9}
+.hLeg{position:absolute;left:24px;right:24px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:20px;font:500 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.hLeg a{color:var(--mu);text-decoration:none;padding:12px 0;-webkit-tap-highlight-color:transparent}
+.hLeg a:active{color:var(--ik)}
+.hAll:not([hidden])~.hLeg{display:none}
+#srcSh{position:fixed;inset:0;z-index:40;background:rgba(43,42,38,.3);display:flex;align-items:flex-end;justify-content:center}
+#srcSh[hidden]{display:none}
+#srcSh .srcIn{width:100%;max-width:560px;max-height:82%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:var(--pp);border-top:1px solid var(--ik);padding:18px 24px calc(20px + env(safe-area-inset-bottom));color:var(--ik)}
+#srcSh .srcH{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#srcSh .srcH span{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+#srcSh .srcX{width:44px;height:44px;min-height:44px!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;display:grid;place-items:center;box-shadow:none!important}
+#srcSh ul{list-style:none;margin:0;padding:0}
+#srcSh li{padding:11px 0;border-bottom:1px solid var(--ln);font:500 14.5px/1.4 "IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--ik)}
+#srcSh .srcF{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0}
+#srcSh .srcF a{font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ik);text-underline-offset:4px;padding:8px 0}
 </style>
 </head>
 <body class="menu">
@@ -1379,7 +1407,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip" class="hVip"></div>
  <div id="pickList" class="hTab"></div>
- 
+ <nav class="hLeg" aria-label="Informations"><a href="credits.html" target="_blank">Crédits</a><a href="mentions-legales.html" target="_blank">Mentions légales</a><a href="confidentialite.html" target="_blank">Confidentialité</a></nav>
 </div></div>
 <div id="load" role="status" aria-label="Chargement"><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
 <div id="view"></div>
@@ -1467,6 +1495,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
  <div id="endBox" hidden></div>
  <div id="sTot"></div>
  <div id="score"></div>
+ <div class="shSrc" id="shSrc"></div>
  <div class="shAct" id="shAct"><button data-a="pen"><span>Pénalité</span><em>+1</em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
   <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
   <div class="shMemL"><button id="bMemNew">Nouvelle partie</button><button id="bMemQuit">Accueil</button></div></div>
@@ -1479,6 +1508,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
  <button class="pbtn" id="penPV" hidden><span class="pT"><b>Balle provisoire</b></span></button>
 </div></div>
 <div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-label="Sortir de la partie"><button id="sxMenu" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg></i><span>Menu principal</span></button><button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><i><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></i><span>Abandonner</span><b class="sxF" aria-hidden="true"><i><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></i><span>Abandonner</span></b></button><button id="sxRet" type="button"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7.5 5 12l4.5 4.5"/><path d="M5.5 12H15a4 4 0 0 1 0 8h-2"/></svg></i><span>Retour à la partie</span></button></div></div>
+<div id="srcSh" hidden><div class="srcIn" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="srcH"><span id="srcT">Sources</span><button type="button" class="srcX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><ul id="srcL"></ul><p class="srcF"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><a href="credits.html" target="_blank">Crédits et licences</a></p></div></div>
 <div id="cfm" class="dlg" hidden><div class="sh">
  <div class="shh"><h2 id="cfmH">Nouvelle partie</h2></div>
  <p id="cfmT"></p>
@@ -1624,6 +1654,19 @@ document.title=`${CO.short||CO.name} · Tee Line`;
 for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.short||CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
+/* crédit des sources (20 déc.) : la légende « © OpenStreetMap · IGN » en haut de chaque panneau du bas (départ, Repérage, partie)
+   et en bas de la carte de score ; la toucher ouvre les sources du parcours (les notes de COURSES), le lien vers la licence
+   d'OpenStreetMap et la page Crédits. Un parcours qui a d'autres sources le dit dans COURSES (cr). */
+{const txt=CO.cr||'© OpenStreetMap · IGN',sh=document.getElementById('srcSh');
+ const ouvrir=e=>{if(e)e.preventDefault();document.getElementById('srcT').textContent='Sources · '+CO.short;
+   document.getElementById('srcL').innerHTML=[...CO.notes,'Vent : prévisions de MET Norway, l\'institut météorologique norvégien (licence CC BY 4.0).'].map(t=>`<li>${t}</li>`).join('');sh.hidden=false;};
+ sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.srcX'))sh.hidden=true;});
+ addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true;});
+ const lien=(cl)=>{const a=document.createElement('a');a.className=cl;a.href='credits.html';a.textContent=txt;a.setAttribute('aria-label','Sources de la carte : '+txt);a.addEventListener('click',ouvrir);return a;};
+ // les panneaux sont parfois réécrits en entier : la légende est reposée chaque fois qu'elle manque
+ for(const p of [document.querySelector('#menu .mc'),document.getElementById('rpTab'),document.getElementById('rpHole'),document.getElementById('gBot')]){if(!p)continue;
+   const poser=()=>{if(![...p.children].some(c=>c.classList.contains('cred')))p.appendChild(lien('cred'));};poser();new MutationObserver(poser).observe(p,{childList:true});}
+ const s=document.getElementById('shSrc');if(s)s.appendChild(lien(''));}
 /* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
 function pasDeReseau(){if(window.teeAttente)window.teeAttente.annule();const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label','Pas de réseau');
   l.innerHTML=`<b style="margin:0">Pas de réseau</b><button id="lRetry" style="font:600 15px 'IBM Plex Mono',monospace;padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">Réessayer</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">Accueil</button>`;
@@ -2677,19 +2720,23 @@ function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
   wn.textContent=shHM(dk);wn.classList.toggle('acc',nuit);
   document.getElementById('wxNs').textContent=mn>0?`dans ${mn>=60?`${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`:`${mn} min`}`:'';
   shWind();}
-/* vent : Open-Meteo (gratuit, sans compte), gardé 15 min ; direction rapportée au trou joué (départ → drapeau) */
-let shWx=null;try{shWx=JSON.parse(sessionStorage.getItem('tee.vent'));}catch(e){}
+/* vent : prévisions de MET Norway (licence CC BY 4.0), relevées chaque heure par la base et lues ici (vip.js) ;
+   gardé 15 min par parcours ; direction rapportée au trou joué (départ → drapeau) */
+const WXK='tee.vent.'+CID;
+let shWx=null;try{shWx=JSON.parse(sessionStorage.getItem(WXK));}catch(e){}
 function shWindShow(){const v=document.getElementById('wxV'),vs=document.getElementById('wxVs');
   if(!shWx||Date.now()-shWx.t>3*3600e3){v.textContent='—';vs.textContent='';return;}
   const h=holeBy(curHole()),T=teeOf(h),Pn=pinOf(h),brg=(Math.atan2(Pn[0]-T[0],-(Pn[1]-T[1]))/Math.PI*180+360)%360;
   const rel=(shWx.d-brg+360)%360,side=rel<45||rel>=315?'de face':rel<135?'de droite':rel<225?'dans le dos':'de gauche';
-  v.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${Math.round(rel+180)}deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg>${Math.round(shWx.s)} km/h`;
+  v.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${Math.round(rel+180)}deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg>${Math.round(shWx.s)} km/h <i class="wxSrc">MET Norway</i>`;
   vs.textContent=Math.round(shWx.s)<2?'calme':side;}
 let shWxBusy=false;
 function shWind(){shWindShow();if(shWxBusy||(shWx&&Date.now()-shWx.t<15*60e3)||!navigator.onLine)return;shWxBusy=true;
   const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${proj.lat0.toFixed(4)}&longitude=${proj.lon0.toFixed(4)}&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh`,{signal:ac.signal})
-    .then(r=>r.json()).then(j=>{const c=j&&j.current;if(c&&c.wind_speed_10m!=null){shWx={t:Date.now(),s:c.wind_speed_10m,d:c.wind_direction_10m};try{sessionStorage.setItem('tee.vent',JSON.stringify(shWx));}catch(e){}shWindShow();}})
+  VIP.vent(CID,ac.signal).then(p=>{ // p : une ligne par heure, [heure en secondes, km/h, direction d'où vient le vent]
+      const now=Date.now()/1000;let b=null;for(const e of p||[])if(!b||Math.abs(e[0]-now)<Math.abs(b[0]-now))b=e;
+      if(!b||Math.abs(b[0]-now)>5400)return; // aucune heure à moins de 1 h 30 : prévisions trop vieilles, rien n'est affiché
+      shWx={t:Date.now(),s:b[1],d:b[2]};try{sessionStorage.setItem(WXK,JSON.stringify(shWx));}catch(e){}shWindShow();})
     .catch(()=>{}).finally(()=>{shWxBusy=false;});}
 /* ouverture / fermeture : la bande de position monte dans la fenêtre au-dessus de la feuille */
 {let tick=0,mv=0;const root=document.documentElement;

@@ -30,6 +30,15 @@ async function lireServeur(g){
   if(!SUPABASE_URL||!SUPABASE_KEY)return null;
   const r=await fetch(`${SUPABASE_URL}/rest/v1/surcharges?parcours=eq.${encodeURIComponent(g)}&select=trou,genre,couleur,lat,lon,maj`,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
   if(!r.ok)throw new Error('surcharges '+r.status);return r.json();}
+/* ---------- vent : prévisions heure par heure gardées dans la base (source MET Norway), lues par tout le monde ---------- */
+// rend [[heure en secondes Unix, km/h, direction d'où vient le vent en degrés], …] ou null
+export async function vent(g,signal){
+  let rows;
+  if(window.__teeMock){const r=await window.__teeMock.from('vent').select('previsions').eq('parcours',g);if(r.error)throw r.error;rows=r.data||[];}
+  else{if(!SUPABASE_URL||!SUPABASE_KEY)return null;
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/vent?parcours=eq.${encodeURIComponent(g)}&select=previsions`,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},signal});
+    if(!r.ok)throw new Error('vent '+r.status);rows=await r.json();}
+  const p=rows[0]&&rows[0].previsions;return Array.isArray(p)?p:null;}
 const loc=(D,lon,lat)=>[(lon-D.proj.lon0)*D.proj.mx,-(lat-D.proj.lat0)*D.proj.my];
 const ll=(D,x,z)=>[+(D.proj.lon0+x/D.proj.mx).toFixed(7),+(D.proj.lat0-z/D.proj.my).toFixed(7)];
 // chaque départ est rattaché au trou le plus proche (même règle que la carte)

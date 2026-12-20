@@ -1,0 +1,59 @@
+{
+ "parcours": "chantaco",
+ "nom": "Golf de Chantaco",
+ "lieu": "Saint-Jean-de-Luz (Pyrénées-Atlantiques), France",
+ "site": "https://chantaco.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://chantaco.com/fr/parcours/parcours",
+  "document": "https://chantaco.com/models/golfcourse/assets/d//dafa4f61a91a6_carte-de-score.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Image de la carte de score sur la page « Notre parcours » du club. La même page annonce encore « Longueur 5833 m », le total des blancs d'une carte plus ancienne."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2953,
+   2748
+  ],
+  "yellow": [
+   2752,
+   2550
+  ],
+  "blue": [
+   2573,
+   2314
+  ],
+  "red": [
+   2371,
+   2148
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 354, "yellow": 336, "blue": 331, "red": 317},
+  {"n": 2, "par": 4, "hcp": 4, "white": 369, "yellow": 326, "blue": 308, "red": 282},
+  {"n": 3, "par": 3, "hcp": 2, "white": 172, "yellow": 154, "blue": 138, "red": 123},
+  {"n": 4, "par": 4, "hcp": 15, "white": 343, "yellow": 320, "blue": 296, "red": 272},
+  {"n": 5, "par": 4, "hcp": 1, "white": 379, "yellow": 347, "blue": 329, "red": 306},
+  {"n": 6, "par": 5, "hcp": 14, "white": 454, "yellow": 443, "blue": 410, "red": 382},
+  {"n": 7, "par": 3, "hcp": 5, "white": 197, "yellow": 177, "blue": 154, "red": 127},
+  {"n": 8, "par": 4, "hcp": 17, "white": 331, "yellow": 315, "blue": 295, "red": 272},
+  {"n": 9, "par": 4, "hcp": 10, "white": 354, "yellow": 334, "blue": 312, "red": 290},
+  {"n": 10, "par": 3, "hcp": 18, "white": 130, "yellow": 112, "blue": 106, "red": 93},
+  {"n": 11, "par": 4, "hcp": 7, "white": 326, "yellow": 305, "blue": 273, "red": 269},
+  {"n": 12, "par": 3, "hcp": 11, "white": 146, "yellow": 123, "blue": 110, "red": 90},
+  {"n": 13, "par": 5, "hcp": 9, "white": 481, "yellow": 463, "blue": 427, "red": 410},
+  {"n": 14, "par": 3, "hcp": 13, "white": 160, "yellow": 136, "blue": 119, "red": 114},
+  {"n": 15, "par": 4, "hcp": 6, "white": 351, "yellow": 329, "blue": 292, "red": 269},
+  {"n": 16, "par": 5, "hcp": 12, "white": 457, "yellow": 424, "blue": 390, "red": 359},
+  {"n": 17, "par": 4, "hcp": 3, "white": 365, "yellow": 343, "blue": 322, "red": 284},
+  {"n": 18, "par": 4, "hcp": 16, "white": 332, "yellow": 315, "blue": 275, "red": 260}
+ ]
+}

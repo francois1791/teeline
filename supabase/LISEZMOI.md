@@ -109,6 +109,24 @@ S'il revient un jour : recocher les deux. Les invités sont des comptes provisoi
 pas leur partie sont effacés au bout de 7 jours (tâche `pg_cron`, ou à la main dans SQL Editor :
 `select public.purger_invites_anonymes();`).
 
+## Vent
+
+Le vent affiché dans la carte de score vient de MET Norway, l'institut météorologique norvégien (licence CC BY 4.0).
+Ses conditions d'utilisation interdisent d'appeler son service depuis une app : c'est donc la base qui le fait.
+
+- La table `public.vent` a une ligne par parcours (centre du parcours, à 4 décimales) et ses prévisions heure par heure
+  pour deux jours : `[[heure en secondes Unix, vitesse en km/h, direction d'où vient le vent en degrés], …]`.
+- Toutes les 10 minutes, la tâche `pg_cron` « tee-vent » lance `public.vent_tourner()` : elle range les réponses
+  arrivées et redemande les parcours dont les prévisions ont plus de 55 minutes (extension `pg_net`, avec
+  l'en-tête `User-Agent: TeeLine/1.0 https://teeline.eu` et `If-Modified-Since`, comme MET Norway le demande).
+- L'app lit la ligne du parcours ouvert (`VIP.vent(id)` dans `vip.js`), sans compte. Sans prévision, la tuile affiche « — ».
+
+**Nouveau parcours** : `python3 outils/parcours/vent_sql.py` écrit la liste à coller dans une nouvelle migration.
+
+**Pour vérifier** (SQL Editor) : `select parcours, jsonb_array_length(previsions) as heures, maj from public.vent order by maj;`
+Chaque parcours doit avoir une cinquantaine d'heures et une mise à jour de moins de deux heures.
+En cas de panne : `select status_code, error_msg, created from net._http_response order by created desc limit 20;`
+
 ## Sauvegardes
 
 L'offre gratuite de Supabase ne sauvegarde pas la base. Le workflow « Sauvegarde de la base »
