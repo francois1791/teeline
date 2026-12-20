@@ -172,4 +172,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 
 - **Lot 36 · Plus de bornes de fairway** (20 décembre 2026, demandé par François) : les plots de distance (50 à 250 m) ne s'affichent plus sur la ligne du trou, ni pendant le survol ni en partie. Le code reste en place derrière `BORNES=false`. Cache v55.
 
+- **Lot 37 · Trait de suivi « Filet »** (20 décembre 2026, choisi par François sur le canvas) : le trait des coups est un filet d'encre très fin, sans bord clair ; chaque balle est un petit point plein, avec son numéro en petit et en gris. Du dernier point à la position du joueur, un pointillé ; quand le coup suivant est marqué, le filet se dessine par-dessus. Longueurs des coups : un appui long (0,5 s) sur un trait les affiche dans de petites étiquettes, un toucher sur un trait les enlève (toucher un point le sélectionne toujours). Cache v56.
+
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
