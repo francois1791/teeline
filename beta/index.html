@@ -2444,7 +2444,8 @@ function borneTex(D){return canvasTex(q=>{const c=48;q.beginPath();q.arc(c,c,38,
 function borne(pts,P,D){for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dA=Math.hypot(A[0]-P[0],A[1]-P[1]),dB=Math.hypot(B[0]-P[0],B[1]-P[1]);
   if(dA<D&&dB>=D){const ux=B[0]-A[0],uz=B[1]-A[1],fx=A[0]-P[0],fz=A[1]-P[1],a=ux*ux+uz*uz,b=2*(fx*ux+fz*uz),c=fx*fx+fz*fz-D*D,t=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);
     return [A[0]+ux*t,A[1]+uz*t];}}return null;} // le point de la ligne du trou à D mètres du drapeau, à vol d'oiseau
-function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.material.dispose();}marqGrp.clear();MQ.o=MQ.c=0;if(!h||h.par<4)return; // pas de bornes sur les par 3
+const BORNES=false;
+function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.material.dispose();}marqGrp.clear();MQ.o=MQ.c=0;if(!BORNES||!h||h.par<4)return; // 20 déc. : François ne veut plus de bornes de fairway (BORNES=false) ; jamais sur les par 3
   const Pn=pinOf(h),T=teeOf(h),pts=[Pn,...apres(h).slice(0,-1).reverse(),T],k=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(MAINH||innerHeight);
   for(const D of SV.bornes){const p=borne(pts,Pn,D);if(!p||Math.hypot(p[0]-T[0],p[1]-T[1])<15)continue; // pas de borne collée au départ
     const m=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:borneTex(D),depthTest:false,transparent:true,sizeAttenuation:false,opacity:0}));
