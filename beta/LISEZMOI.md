@@ -198,4 +198,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Les quatre pages d'information, à la racine et dans `beta/`, donnent l'adresse `contact@teeline.eu` à la place de l'adresse provisoire.
   - Réglage : `MAIL` dans `outils/pages/pages_info.py`. Cache `tee-line-beta-v60`, app principale `golf-phare-v65`.
 
+- **Lot 42 · Mètres ou yards** (20 décembre 2026, demandé par François) : dans Mon compte, rubrique Carte, la ligne « Distances » bascule entre Mètres et Yards d'un toucher (localStorage `tee.unite`, aide `window.TeeU` définie avant les modules). L'unité s'applique à la distance au drapeau, à la longueur du trou, aux longueurs des coups (trait, bande, coup choisi), à l'outil Mesure et à ses arcs (tous les 50 yards), aux repères du Repérage, au plus long drive, à l'historique et aux statistiques. Les données restent en mètres. La précision du GPS, le relief et les relevés VIP restent en mètres. Cache v61.
+
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

@@ -152,13 +152,14 @@ const pied=(a,b)=>`<div class="stFoot"><span>${a}</span><span>${b||''}</span></d
 function vueResume(){
   const T=filtres(),P=partiesF(),s=stats(T),pl=plusLongDrive(T);
   const R=[ligne('Fairways touchés',s.fw!=null?s.fw+' %':'–'),ligne('Greens en régulation',s.gir!=null?s.gir+' %':'–'),ligne('Putts par trou',nf(s.putts)),
-    ligne('Pars sauvés',s.scr!=null?s.scr+' %':'–'),ligne('Drive moyen',s.drive?Math.round(s.drive)+' m':'–'),ligne('Plus long drive',pl?Math.round(pl.drive)+' m':'–'),ligne('Pénalités par partie',nf(s.pen))];
+    ligne('Pars sauvés',s.scr!=null?s.scr+' %':'–'),ligne('Drive moyen',s.drive?TeeU.f(s.drive):'–'),ligne('Plus long drive',pl?TeeU.f(pl.drive):'–'),ligne('Pénalités par partie',nf(s.pen))];
   return tableau(R)+pied(`${P.length} partie${P.length>1?'s':''}`,P.length?'Depuis '+MOIS(P[0].date):'');
 }
 
 /* C3 · La règle : chaque club à sa distance moyenne ; les écarts de plus de 18 m en vermillon. C6 · Distance : un club, coup par coup */
 function vueClubs(){
-  const T=filtres(),st=T.flatMap(t=>t.strokes.filter(s=>!s.perdu).map(s=>({...s,date:t.date}))),avec=st.filter(s=>s.club&&s.club!=='PT'&&s.ds>40&&s.m>=5);
+  const UQ=TeeU.yd?1/0.9144:1,UN=TeeU.u; // affichage en mètres ou en yards (Mon compte)
+  const T=filtres(),st=T.flatMap(t=>t.strokes.filter(s=>!s.perdu&&s.m>=5).map(s=>({...s,m:s.m*UQ,date:t.date}))),avec=st.filter(s=>s.club&&s.club!=='PT'&&s.ds>40);
   if(!avec.length){const ok=peutChoisirClub(profilLocal());
     return `<p class="stVide">${ok?'Aucun club choisi pour l’instant. En partie, choisissez le club du coup : sa distance apparaîtra ici.':'Les distances par club viennent du choix du club à chaque coup, réservé aux abonnés.'}</p>`;}
   const par={};for(const s of avec)(par[s.club]=par[s.club]||[]).push(s);
@@ -167,10 +168,10 @@ function vueClubs(){
   const K=2.48,top=24,H=top+(hi-lo)*K+24,W=345,Y=v=>top+(hi-v)*K;
   let g=`<line x1="64.5" y1="${top}" x2="64.5" y2="${Y(lo)}" stroke="#2b2a26"/>`;
   for(let v=lo;v<=hi;v+=10){const maj=v%50===0,y=Y(v)+.5;g+=`<line x1="${maj?52:59}" y1="${y}" x2="64" y2="${y}" stroke="${maj?'#2b2a26':'#6b665a'}"/>`;if(maj)g+=`<text x="46" y="${y+3.5}" text-anchor="end" class="t">${v}</text>`;}
-  for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],e=a.m-b.m;if(e>18){const y0=Y(a.m),y1=Y(b.m);g+=`<rect x="63" y="${y0.toFixed(1)}" width="4" height="${(y1-y0).toFixed(1)}" fill="#e4572e"/><text x="88" y="${((y0+y1)/2+3.5).toFixed(1)}" class="e">ÉCART ${Math.round(e)} M</text>`;}}
+  for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],e=a.m-b.m;if(e>18){const y0=Y(a.m),y1=Y(b.m);g+=`<rect x="63" y="${y0.toFixed(1)}" width="4" height="${(y1-y0).toFixed(1)}" fill="#e4572e"/><text x="88" y="${((y0+y1)/2+3.5).toFixed(1)}" class="e">ÉCART ${Math.round(e)} ${UN.toUpperCase()}</text>`;}}
   // étiquettes : à leur distance, écartées si elles se touchent
   const ly=rows.map(r=>Y(r.m));for(let it=0;it<6;it++)for(let i=1;i<ly.length;i++)if(ly[i]-ly[i-1]<18){const d=(18-(ly[i]-ly[i-1]))/2;ly[i-1]-=d;ly[i]+=d;}
-  rows.forEach((r,i)=>{const y=Y(r.m),l=ly[i],w=Math.min(132,r.nom.length*8.4);g+=`<line x1="64" y1="${y.toFixed(1)}" x2="80" y2="${l.toFixed(1)}" stroke="#2b2a26"/><text x="88" y="${(l+4.5).toFixed(1)}" class="n">${esc(r.nom)}</text><line x1="${(92+w).toFixed(1)}" y1="${l.toFixed(1)}" x2="293" y2="${l.toFixed(1)}" stroke="rgba(43,42,38,.3)"/><text x="${W}" y="${(l+4.5).toFixed(1)}" text-anchor="end" class="v">${Math.round(r.m)} m</text>`;});
+  rows.forEach((r,i)=>{const y=Y(r.m),l=ly[i],w=Math.min(132,r.nom.length*8.4);g+=`<line x1="64" y1="${y.toFixed(1)}" x2="80" y2="${l.toFixed(1)}" stroke="#2b2a26"/><text x="88" y="${(l+4.5).toFixed(1)}" class="n">${esc(r.nom)}</text><line x1="${(92+w).toFixed(1)}" y1="${l.toFixed(1)}" x2="293" y2="${l.toFixed(1)}" stroke="rgba(43,42,38,.3)"/><text x="${W}" y="${(l+4.5).toFixed(1)}" text-anchor="end" class="v">${Math.round(r.m)} ${UN}</text>`;});
   const regle=`<div class="stT"><div class="tlDbl"></div><div class="stSvgW"><svg class="stSvg" width="${W}" height="${H.toFixed(0)}" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="Distance moyenne de chaque club sur une règle">${g}</svg></div><div class="tlDbl b"></div></div>`;
   // C6 : la distance d'un club, coup par coup, et la moyenne des 10 derniers
   const dispo=CLUBS.map(c=>c[0]).filter(c=>par[c]&&par[c].length>=2);if(!clubSel||!dispo.includes(clubSel))clubSel=dispo.includes('DR')?'DR':dispo[0];
@@ -183,9 +184,9 @@ function vueClubs(){
     if(n>=3)c+=`<polyline points="${avg.map((v,i)=>`${X(i).toFixed(1)},${Yc(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
     c+=vs.slice(0,-1).map((v,i)=>`<rect x="${(X(i)-2.5).toFixed(1)}" y="${(Yc(v)-2.5).toFixed(1)}" width="5" height="5" fill="#6b665a"/>`).join('');
     const lx=X(n-1),lyy=Yc(vs[n-1]);c+=`<rect x="${(lx-6.5).toFixed(1)}" y="${(lyy-6.5).toFixed(1)}" width="13" height="13" fill="#ece4d2"/><rect x="${(lx-4.5).toFixed(1)}" y="${(lyy-4.5).toFixed(1)}" width="9" height="9" fill="#e4572e"/>`;
-    c+=`<text x="${W}" y="194" text-anchor="end" class="d">${Math.round(vs[n-1])} m · ${jour(L[n-1].date)}</text><text x="36" y="194" class="d">${jour(L[0].date)}</text>`;
+    c+=`<text x="${W}" y="194" text-anchor="end" class="d">${Math.round(vs[n-1])} ${UN} · ${jour(L[n-1].date)}</text><text x="36" y="194" class="d">${jour(L[0].date)}</text>`;
     dist=`<p class="stLab stSec">Distance</p><div class="stCls" role="group" aria-label="Clubs">${dispo.map(k=>`<button type="button" data-cl="${k}" class="${k===clubSel?'on':''}">${esc(CLUB[k]?.gros||k)}</button>`).join('')}</div>
-    <div class="stT stChart"><div class="stTh"><span>${esc(CLUB[clubSel]?.nom||clubSel)} · coup par coup</span><span>${tr!=null&&Math.abs(tr)>=1?`${tr>0?'↑':'↓'} ${Math.round(Math.abs(tr))} m depuis ${MOIS(L[0].date).toLowerCase()}`:''}</span></div>
+    <div class="stT stChart"><div class="stTh"><span>${esc(CLUB[clubSel]?.nom||clubSel)} · coup par coup</span><span>${tr!=null&&Math.abs(tr)>=1?`${tr>0?'↑':'↓'} ${Math.round(Math.abs(tr))} ${UN} depuis ${MOIS(L[0].date).toLowerCase()}`:''}</span></div>
     <div class="stSvgW"><svg class="stSvg" width="${W}" height="200" viewBox="0 0 ${W} 200" role="img" aria-label="Distance de chaque coup et moyenne des 10 derniers">${c}</svg></div><div class="tlDbl b"></div></div>
     <div class="stFoot"><span class="stLeg"><span><i class="sq"></i>Coup</span><span><i class="ln"></i>Moyenne sur 10</span></span><span>${n} coup${n>1?'s':''}</span></div>`;}
   return regle+dist;
@@ -217,7 +218,7 @@ function vueTrous(){
   const L=[['Par',h.par],['Moyenne',nf(moy(T.map(t=>t.score)))],['Meilleur',best],
     p45?['Fairway',`${T.filter(t=>t.fw).length} sur ${fwN}`]:['Green au départ',`${T.filter(t=>t.strokes[0]&&(t.strokes[0].le==='green'||t.strokes[0].fini)).length} sur ${T.length}`],
     ['Green en rég.',`${T.filter(t=>t.gir).length} sur ${T.length}`],['Putts',nf(moy(T.map(t=>t.putts)))],
-    ...(p45?[['Drive',(()=>{const d=moy(T.filter(t=>t.drive!=null&&t.fw!=null).map(t=>t.drive));return d?Math.round(d)+' m':'–';})()]]:[])];
+    ...(p45?[['Drive',(()=>{const d=moy(T.filter(t=>t.drive!=null&&t.fw!=null).map(t=>t.drive));return d?TeeU.f(d):'–';})()]]:[])];
   return parcoursRow()+sel+`<div class="stTrou"><div class="stMapW">${carteTrou(g,h,T)}</div><div class="stTrouD"><div class="tlDbl"></div>${L.map(r=>`<div class="stL2"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tlDbl b"></div></div></div>
   <div class="stFoot"><span class="stLeg"><span><i class="dt"></i>${p45?'Fairway':'Green'}</span><span><i class="dt u"></i>À côté</span></span><span>${T.length} ${p45?'drive':'départ'}${T.length>1?'s':''}</span></div>`;
 }
@@ -248,11 +249,11 @@ function vueEvolution(){
   const T=filtres(),R=[];
   for(const n of [9,18]){const compl=partiesF().filter(p=>p.complete&&p.n===n);if(!compl.length)continue;
     const b=compl.reduce((a,p)=>{const e=p.trous.reduce((s,t)=>s+t.score-t.h.par,0);return !a||e<a[1]?[p,e]:a;},null);R.push(ligne(`Meilleure carte ${n} trous`,sg(b[1],0)));}
-  const pl=plusLongDrive(T);if(pl)R.push(ligne('Plus long drive',`${Math.round(pl.drive)} m`));
+  const pl=plusLongDrive(T);if(pl)R.push(ligne('Plus long drive',TeeU.f(pl.drive)));
   const bi=T.filter(t=>t.score<t.h.par);R.push(ligne('Birdies ou mieux',String(bi.length)));
   let serie=null;for(const p of partiesF()){let c=0;for(const t of p.trous){if(t.score<=t.h.par){c++;if(!serie||c>serie)serie=c;}else c=0;}}
   if(serie&&serie>=2)R.push(ligne('Série de pars ou mieux',`${serie} trous`));
-  const lp=T.filter(t=>t.longPutt!=null).sort((a,b)=>b.longPutt-a.longPutt)[0];if(lp&&lp.longPutt>=1)R.push(ligne('Plus long putt rentré',`${Math.round(lp.longPutt)} m`));
+  const lp=T.filter(t=>t.longPutt!=null).sort((a,b)=>b.longPutt-a.longPutt)[0];if(lp&&lp.longPutt>=1)R.push(ligne('Plus long putt rentré',TeeU.f(lp.longPutt)));
   return parcoursRow()+seg+graph+`<div class="stGap"></div>`+tableau(R,'Records');
 }
 

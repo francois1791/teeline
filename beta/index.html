@@ -1705,6 +1705,12 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="cfmNo" class="ghost">Annuler</button>
 </div></div>
 
+<script>
+/* unité des distances de jeu : mètres ou yards, choisie dans Mon compte (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change. */
+window.TeeU={get yd(){try{return localStorage.getItem('tee.unite')==='yd';}catch(e){return false;}},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':'mètres';},
+  n(m){return Math.round(this.yd?m/0.9144:m);},f(m){return m==null||m===''||isNaN(m)?'? '+this.u:this.n(+m)+' '+this.u;},
+  set(v){try{localStorage.setItem('tee.unite',v==='yd'?'yd':'m');}catch(e){}dispatchEvent(new Event('tee:unite'));}};
+</script>
 <script src="nav.js"></script>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js","three/addons/utils/BufferGeometryUtils.js":"../vendor/BufferGeometryUtils.js"}}</script>
 <script type="module">
@@ -2363,13 +2369,13 @@ function updatePlayer(){if(!player.visible)return;player.position.set(P.x,H(P.x,
 function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.querySelector('.rl'))return;el.dataset.v=s;
   const col=c=>`translateY(${-(+c)*10}%)`;
   if(old.length!==s.length||!/^\d+$/.test(old)||!el.querySelector('.rl')){
-    el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">m</span>`;
-    el.setAttribute('aria-label',`${s} mètres`);return;}
+    el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">${TeeU.u}</span>`;
+    el.setAttribute('aria-label',`${s} ${TeeU.mot}`);return;}
   el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} mètres`);}
 function updateDist(){updateDist0();aide();}
 function updateDist0(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
-  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';
+  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">'+TeeU.u+'</span>';
   // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05) ;
   // dans l'app iPhone, si la position est refusée, « · réglages » la suit : un toucher court dessus ouvre les réglages de Tee Line
   const raison=mode==='game'&&demoOn&&!REV?gpsRaison:'';
@@ -2378,10 +2384,10 @@ function updateDist0(){
   sous(REV?'trou pas fini':raison||(demoOn?'touchez la carte':'attente du GPS'),raison);
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';sous(`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`);updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
-  {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);remSp.visible=false;
+  {const [px,pz]=pinOf(h);const d=TeeU.n(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);remSp.visible=false;
    sous(raison||(onHole()?'au drapeau':'hors du golf'),raison);}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));
-  distEl.append(d+' m');const sm=document.createElement('small');sm.textContent=`drapeau ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
+  distEl.append(TeeU.f(d));const sm=document.createElement('small');sm.textContent=`drapeau ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
   updatePlayer();if(mode==='game'){gameCam();drawStrip();}
 }
 let demoOn=false,gpsRaison='',gpsReg=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
@@ -2635,7 +2641,7 @@ function drawStrip(){if(mode!=='game'||!G)return;const dpr=Math.min(devicePixelR
     if(dash){q.setLineDash([3*dpr,4*dpr]);q.strokeStyle=K.ink;q.lineWidth=1.1*dpr;q.stroke();q.setLineDash([]);}else{q.strokeStyle=K.paper;q.lineWidth=3.6*dpr;q.stroke();q.strokeStyle=K.ink;q.lineWidth=1.5*dpr;q.stroke();}
     const m=cv3.getPoint(0.5);const [lx,ly]=PJ(m.x,m.y,m.z);return [lx,ly,Math.hypot(P2.at(-1)[0]-P2[0][0],P2.at(-1)[1]-P2[0][1])];}
   const labs=[];
-  for(let i=1;i<pts.length;i++){if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])<3)continue;const dr=KIND(pts[i])==='d';const [mx,my,dd]=arc2(pts[i-1],pts[i],dr);const m=Math.round(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(!dr&&dd>34*dpr)labs.push([mx,my-9*dpr,`${pts[i][3]&&dd>60*dpr?court(pts[i][3])+' ':''}${m} m`]);}
+  for(let i=1;i<pts.length;i++){if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])<3)continue;const dr=KIND(pts[i])==='d';const [mx,my,dd]=arc2(pts[i-1],pts[i],dr);const m=Math.round(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(!dr&&dd>34*dpr)labs.push([mx,my-9*dpr,`${pts[i][3]&&dd>60*dpr?court(pts[i][3])+' ':''}${TeeU.f(m)}`]);}
   if(live){const a=pts.at(-1);if(Math.hypot(P.x-a[0],P.z-a[1])>3)arc2(a,[P.x,P.z],true);}
   q.font=font(12);q.textAlign='center';q.textBaseline='middle';
   labs.length=0; // épure : plus de distances sur la bande (doublon)
@@ -2840,7 +2846,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
 function showHole(){closeClub();noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),'Trou',n);rollTag(document.getElementById('gTagP'),'Par',h.par);
-  gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
+  gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${TeeU.f(h.dist[teeC]||h.dist[CO.main])}`;
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);if(mode==='game'){marques(h);marquesVis(1);}}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();} // sans survol (coupé, flèches, trou commencé), les bornes du trou apparaissent tout de suite
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
@@ -2867,6 +2873,8 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
 /* 19 déc. : le doigt qui relâche l'appui long ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant).
    LACHE : 1 = doigt encore posé après l'appui long, 2 = il vient de se lever. */
 let LACHE=0;['pointerup','pointercancel','touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{if(LACHE===1){LACHE=2;setTimeout(()=>{LACHE=0;},400);}},{capture:true,passive:true}));
+/* l'unité change dans Mon compte : la distance, les longueurs et l'en-tête du trou se réécrivent */
+addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.innerHTML='';r.dataset.v='';if(mode==='game'&&G){updateDist();renderShots();}});
 /* 20 déc. : tout le panneau est le bouton. Appui long (0,7 s) = balle marquée, pour chaque coup : le panneau se remplit, lâcher avant annule.
    Un simple toucher ne note rien. Glisser le panneau à gauche découvre le drapeau vert ; le toucher finit le trou, sinon le panneau revient seul. */
 function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
@@ -3009,7 +3017,7 @@ function renderShots(){
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const o=new THREE.Points(g,dotMat());o.renderOrder=5;o.frustumCulled=false;shotGrp.add(o);continue;}
     {const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?.3:.5)/PPM,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);seg.m.push(w);}
     if(!thin){const P3=[];for(let j=0;j<=10;j++)P3.push(cv.getPoint(j/10));shotSegs.push(P3);
-      if(LONGS){const sp=lenTag(Math.round(d));sp.position.copy(cv.getPoint(.5));shotGrp.add(sp);}}}
+      if(LONGS){const sp=lenTag(TeeU.n(d));sp.position.copy(cv.getPoint(.5));shotGrp.add(sp);}}}
   const labs=entryLabels(sh,done);
   sh.forEach(([x,zz],i)=>{const L=labs[i];if(!L)return;const y=H(x,zz)+2.6;
     const on=i===selShot;const num=shotMark(L,on);num.position.set(x,y,zz);shotGrp.add(num);marks.push({i,sp:num});
@@ -3036,7 +3044,7 @@ function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selSho
   if(i<0||i>=sh.length){selShot=-1;shotBar.hidden=true;if(GC.ox||GC.oz||GC.zm!==ZDEF){camReset();gameCam();}if(was>=0)renderShots();return;}
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
   document.getElementById('shotT').textContent={p:'Pénalité',x:'Balle perdue',d:'Drop',q:'Balle d\'origine',v:`Coup ${num} (prov.)`}[k]||`Coup ${num}`;
-  const pv=i?sh[i-1]:teeOf(holeBy(curHole()));document.getElementById('shotS').textContent=k==='p'?'+1 coup':k==='x'?'+1 coup':`${Math.round(Math.hypot(pv[0]-sh[i][0],pv[1]-sh[i][1]))} m`;
+  const pv=i?sh[i-1]:teeOf(holeBy(curHole()));document.getElementById('shotS').textContent=k==='p'?'+1 coup':k==='x'?'+1 coup':TeeU.f(Math.hypot(pv[0]-sh[i][0],pv[1]-sh[i][1]));
   const sc=document.getElementById('shotClub');sc.hidden=!peutChoisirClub(profilLocal())||!(k===''||k==='v');sc.textContent=sh[i][3]?CLUB[sh[i][3]]?.nom||sh[i][3]:'Club';
   document.getElementById('shotT').textContent+=' · '+document.getElementById('shotS').textContent;clubGrid(i,!sc.hidden); // 2C
   document.getElementById('shotMove').hidden=k==='p'||k==='x';
@@ -3230,7 +3238,7 @@ function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
     const pen=o.reduce((a,n)=>a+penCount(n),0);
     chr.innerHTML=`<span class="shBig"><b>${ts}</b><b class="acc ${dc}">${ds}</b></span><span class="shLab">Par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span>`;
     const F=finStats(o),mn=v=>v?`Trou ${v[0]} · ${v[1]} min`:'—';
-    sst.innerHTML=st('Temps',shDur(el/1000))+st('Meilleur',best?`Trou ${best}`:'—')+st('Plus long drive',F.drive?`${F.drive} m`:'—')+st('Distance',F.dist?`${(F.dist/1000).toFixed(1).replace('.',',')} km`:'—')
+    sst.innerHTML=st('Temps',shDur(el/1000))+st('Meilleur',best?`Trou ${best}`:'—')+st('Plus long drive',F.drive?TeeU.f(F.drive):'—')+st('Distance',F.dist?`${(F.dist/1000).toFixed(1).replace('.',',')} km`:'—')
       +st('Birdies',F.birdies)+st('Pars',F.pars)+st('Plus rapide',mn(F.vite))+st('Plus long',mn(F.lent));}
   else{chr.innerHTML=`<b>${shDur(el/1000)}</b><span class="shLab"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>depuis ${shHM(new Date(G.t0||now))}</span>`;
     sst.innerHTML=st('Score',ds,dc)+st('Coups',ts||'—')+st('Temps',shDur(el/1000))+st('Fin vers',pl.length?shHM(eta):'—');}
@@ -3287,14 +3295,14 @@ function repGo(n){rpDive(n,sel?'glide':'dive');}
 document.getElementById('repPrev').onclick=()=>repGo((sel+NH-2)%NH+1);
 document.getElementById('repNext').onclick=()=>repGo(sel%NH+1);
 function repUI(){repCard.hidden=!sel;if(!sel){fitView();return;}const h=holeBy(sel);document.getElementById('repT').textContent=`Trou ${h.n}`;document.getElementById('repP').textContent=`Par ${h.par}`;
-  document.getElementById('repD').innerHTML=TEES.filter(c=>h.dist[c]).map(c=>`<span><i style="--c:${TEEC[c]}"></i>${h.dist[c]} m</span>`).join('');fitView();}
+  document.getElementById('repD').innerHTML=TEES.filter(c=>h.dist[c]).map(c=>`<span><i style="--c:${TEEC[c]}"></i>${TeeU.f(h.dist[c])}</span>`).join('');fitView();}
 function renderCard(){repUI();
   D.holes.forEach(h=>document.getElementById('h'+h.n).classList.toggle('on',h.n===sel));
   if(!sel){const tot=D.holes.reduce((s,h)=>s+(h.dist[CO.main]||0),0),par=D.holes.reduce((s,h)=>s+h.par,0);
     card.innerHTML=`<h2>Le parcours</h2><div>${D.holes.length} trous, par ${par}, ${tot.toLocaleString('fr-FR')} m des départs ${TEEN[CO.main].toLowerCase()}s. Choisissez un trou pour le survoler.</div>`;return;}
   const h=holeBy(sel);
   card.innerHTML=`<h2>Trou ${h.n} · par ${h.par}</h2><div style="color:var(--mut);font-size:13px;margin-bottom:6px">Handicap ${h.hcp}${h.fwcov<0.3&&h.par>3?' · fairway non cartographié':''}</div>
-  <div class="tees">${TEES.filter(c=>h.dist[c]).map(c=>`<span style="--c:${TEEC[c]}">${TEEN[c]} ${h.dist[c]} m</span>`).join('')}</div>`;
+  <div class="tees">${TEES.filter(c=>h.dist[c]).map(c=>`<span style="--c:${TEEC[c]}">${TEEN[c]} ${TeeU.f(h.dist[c])}</span>`).join('')}</div>`;
 }
 renderCard();
 document.getElementById('all').onclick=()=>{sel=0;setHoles();renderCard();updateDist();camOverview();};
@@ -3600,10 +3608,10 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
   if(MES.mode==='game'){const h=H18.find(x=>x.h.n===MES.n);if(h&&h.line)h.line.visible=dots<.5;}
   // 3C : les arcs tous les 50 m sortent un à un de l'origine, vers le point
   if(MES.arcs&&MES.ph!=='out'){const kk=reduce?99:(now-MES.arcT)/130,dir=Math.atan2(t[1]-o[1],t[0]-o[0]),max=Math.max(d,free?d:mesD(o,pin))+30;
-    for(let R=50,i=0;R<=max&&i<12;R+=50,i++){const a=Math.min(1,Math.max(0,(kk-i)*130/160));if(!a)break;const pts=[];for(let j=0;j<=18;j++){const an=dir-.45+.9*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]));}
+    for(let Ru=50,i=0;Ru*(TeeU.yd?.9144:1)<=max&&i<12;Ru+=50,i++){const R=Ru*(TeeU.yd?.9144:1),a=Math.min(1,Math.max(0,(kk-i)*130/160));if(!a)break;const pts=[];for(let j=0;j<=18;j++){const an=dir-.45+.9*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]));}
       const pl=pts.map(p=>p.map(f).join(',')).join(' '),e=pts[0][0]>pts[18][0]?pts[0]:pts[18];
-      s+=`<g opacity="${a.toFixed(2)}"><polyline points="${pl}" fill="none" stroke="#ece4d2" stroke-width="3" stroke-opacity=".8"/><polyline points="${pl}" fill="none" stroke="#2b2a26" stroke-width="1"${R%100?' stroke-dasharray="2 4"':''}/>`+
-        `<text x="${f(e[0]+7.4)}" y="${f(e[1]-3.3)}" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="11" fill="#6b665a" stroke="#ece4d2" stroke-width="3" paint-order="stroke">${R}</text></g>`;}}
+      s+=`<g opacity="${a.toFixed(2)}"><polyline points="${pl}" fill="none" stroke="#ece4d2" stroke-width="3" stroke-opacity=".8"/><polyline points="${pl}" fill="none" stroke="#2b2a26" stroke-width="1"${Ru%100?' stroke-dasharray="2 4"':''}/>`+
+        `<text x="${f(e[0]+7.4)}" y="${f(e[1]-3.3)}" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="11" fill="#6b665a" stroke="#ece4d2" stroke-width="3" paint-order="stroke">${Ru}</text></g>`;}}
   if(tr)s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.4" stroke-linecap="round" opacity="${tr.toFixed(2)}"/>`;
   if(dots){s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${dots.toFixed(2)}"/>`;
     s+=`<line x1="${f(T[0])}" y1="${f(T[1])}" x2="${f(Pn[0])}" y2="${f(Pn[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${(.45*dots).toFixed(2)}"/>`;}
@@ -3612,9 +3620,9 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
   s+=`<circle cx="${f(T[0])}" cy="${f(T[1])}" r="10" fill="#ece4d2" fill-opacity=".75" stroke="#2b2a26" stroke-width="1.5"/><circle cx="${f(T[0])}" cy="${f(T[1])}" r="2.4" fill="#2b2a26"/>`;
   // appui long : un cercle se dessine autour du point avant que les arcs sortent
   const g=MES.drag;if(g&&g.near&&!g.moved&&!g.held){const p=Math.min(1,(now-g.t0)/450);if(p>.08)s+=`<circle cx="${f(T[0])}" cy="${f(T[1])}" r="15" fill="none" stroke="#2b2a26" stroke-width="1.5" pathLength="1" stroke-dasharray="${p.toFixed(3)} 1" transform="rotate(-90 ${f(T[0])} ${f(T[1])})"/>`;}
-  if(MES.ph!=='in'||now-MES.t0>260){l+=mesTag(O,T,d+' m','a');l+=mesTag(T,Pn,mesD(t,pin)+' m','o');}
+  if(MES.ph!=='in'||now-MES.t0>260){l+=mesTag(O,T,TeeU.f(d),'a');l+=mesTag(T,Pn,TeeU.f(mesD(t,pin)),'o');}
   mesEl.svg.innerHTML=s;mesEl.lb.innerHTML=l;mesEl.pt.style.left=T[0]+'px';mesEl.pt.style.top=T[1]+'px';
-  mesEl.big.innerHTML=`${d}<small>m</small>`;mesEl.pin.innerHTML=`<b>${mesD(t,pin)} m</b><br>au drapeau`;}
+  mesEl.big.innerHTML=`${TeeU.n(d)}<small>${TeeU.u}</small>`;mesEl.pin.innerHTML=`<b>${TeeU.f(mesD(t,pin))}</b><br>au drapeau`;}
 // la vue suit la taille de l'écran (rotation, panneau qui change de hauteur)
 var rpRT=0;function rpRefit(){clearTimeout(rpRT);rpRT=setTimeout(()=>{if(CT.on||MES.on)return;if(mode==='menu'&&camMenu.ok)camSet(menuView());else if(mode==='explore')camSet(sel?rpHoleView(sel):rpOvView());},60);}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
