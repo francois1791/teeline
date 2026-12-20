@@ -887,6 +887,41 @@ body.game #gBot #ball.done,body.game #gBot #ball.no{opacity:.35}
 /* appui long sur COUP = balle dans le trou : un filet vermillon se remplit sous le mot */
 /* 4C : pendant l'appui long, le papier gagne COUP de gauche à droite ; plein = balle dans le trou */
 body.game #gBot #ball::after{content:"Coup";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--ik);font:500 13px "IBM Plex Mono",monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;clip-path:inset(0 calc(100% - var(--f,0) * 100%) 0 0)}
+/* 20 déc. : tout le panneau sombre est le bouton. Appui long = balle marquée (il se remplit), glisser à gauche = drapeau vert qui finit le trou. */
+body.game:not(.review) #gBot{overflow:hidden}
+body.game:not(.review) #gBot #ball{display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;min-height:0!important;z-index:1;transform:translateX(var(--sx,0px))!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+body.game:not(.review) #gBot.gl #ball,body.game:not(.review) #gBot.gl .rem{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+body.game:not(.review) #gBot #ball::after{content:"";border:0;background:var(--ac)}
+body.game:not(.review) #gBot #ball span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+body.game:not(.review) #gBot #ball em,body.game:not(.review) #gBot #ball .dr,body.game:not(.review) #gBot #ball .pv{position:absolute;right:24px;top:30px;z-index:1;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--pp)!important;transform:none!important;left:auto!important;bottom:auto!important}
+body.game:not(.review) #gBot #ball em{color:var(--ac)!important}
+#ball .pv{display:none}body.game:not(.review) #gBot #ball.prov .pv{display:block}body.game:not(.review) #gBot #ball.prov em{display:none!important}
+body.game:not(.review) #gBot #ball.drop,body.game:not(.review) #gBot #ball.prov{background:var(--ik)!important;border:0!important;color:var(--pp)!important}
+body.game:not(.review) #gBot:not(.done) .rem{position:relative;z-index:2;pointer-events:none;transform:translateX(var(--sx,0px));-webkit-user-select:none;user-select:none}
+body.game:not(.review) #gBot:not(.done) #remV{color:var(--pp)!important}
+body.game:not(.review) #gBot:not(.done) #remV .u,body.game:not(.review) #gBot:not(.done) #remS{color:var(--pp)!important;opacity:.62}
+#remN{display:none}
+body.game:not(.review) #gBot.note:not(.done) #remN{display:block;margin-bottom:12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pp)!important;opacity:1}
+body.game:not(.review) #gBot.note:not(.done) #remV{font-size:64px!important}
+body.game:not(.review) #gBot.note:not(.done) #remV .u{font-size:22px}
+body.game:not(.review) #gBot.note:not(.done) #remS{margin-top:10px}
+#finB,#undoB,#aideG{display:none}
+body.game:not(.review) #gBot:not(.done) #finB{display:grid;place-items:center;position:absolute;right:0;top:0;bottom:0;width:96px;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#3f6b3a!important;color:#f3efe4!important;z-index:0;-webkit-tap-highlight-color:transparent}
+body.game:not(.review) #gBot:not(.done) #finB svg{width:40px;height:40px}
+body.game:not(.review) #gBot:not(.done) #finB:active{background:#335a30!important}
+body.game:not(.review) #gBot.note:not(.done) #undoB{display:flex;align-items:center;position:absolute;left:24px;right:24px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));height:48px!important;min-height:48px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box;border:1px solid var(--pp)!important;border-radius:0!important;background:transparent!important;color:var(--pp)!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;z-index:3;overflow:hidden}
+#undoB i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ac);transform-origin:left;animation:undoT 5s linear forwards}
+@keyframes undoT{to{transform:scaleX(0)}}
+/* bulle d'aide : posée au-dessus du panneau, hors du bouton, avec une flèche fine qui clignote vers lui */
+#aideB{display:none}
+body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;left:24px;right:24px;bottom:calc(238px + max(20px,env(safe-area-inset-bottom) + 8px) + 26px);z-index:4;box-sizing:border-box;padding:12px 14px;background:var(--pp);border:1px solid var(--ik);color:var(--ik);font:400 13px/1.45 "IBM Plex Mono",monospace;pointer-events:none}
+#aideB i{position:absolute;left:50%;bottom:-23px;width:14px;height:18px;margin-left:-7px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:aideC 1.5s ease-in-out infinite}
+#aideB.f i{display:none}
+@keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
+body.game:not(.review) #gBot.aF:not(.done):not(.fin):not(.note) #aideG{display:block;position:absolute;right:28px;top:50%;width:44px;height:14px;margin-top:-7px;z-index:2;pointer-events:none;background:var(--pp);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M44 7H1.5M7 1.5L1.5 7 7 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M44 7H1.5M7 1.5L1.5 7 7 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:aideGl 1.6s ease-in-out infinite}
+@keyframes aideGl{0%{opacity:0;transform:translateX(10px)}40%{opacity:1}100%{opacity:0;transform:translateX(-14px)}}
+body:has(#gBot.done) #aideB,body:has(#gBot.fin) #aideB,body:has(#gBot.note) #aideB,body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#provBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
+@media (prefers-reduced-motion:reduce){#aideB i,#aideG{animation:none!important}body.game #gBot.gl #ball,body.game #gBot.gl .rem{transition:none!important}}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot.done .cnt{display:block!important;border:0!important;padding:0!important;min-width:0!important;text-align:left!important}
@@ -1472,6 +1507,8 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
 .cred::after{content:"";position:absolute;inset:-12px -10px -3px}
 .cred:active,.shSrc a:active{color:var(--ik)!important}
 body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
+/* en partie, tout le panneau du bas est le bouton (appui long = balle marquée) : la légende ne prend aucun toucher */
+body.game:not(.review) #gBot .cred{pointer-events:none}
 @keyframes credOut{to{opacity:0;visibility:hidden}}
 #sheet .shSrc{display:flex;justify-content:flex-end;margin:10px 0 0}
 #sheet .shSrc a{display:block;padding:10px 0 10px 12px;opacity:.9}
@@ -1589,11 +1626,15 @@ body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
  <button id="pen" aria-label="Pénalité">+1</button>
- <button id="ball" aria-label="Coup. Appui long : balle dans le trou"><svg class="rg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="1"/></svg><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><svg class="bf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="currentColor"/></svg><b class="dr">Drop</b><span>Coup</span><em id="ballClub"></em></button>
+ <button id="ball" aria-label="Marquer la balle ici : appui long"><svg class="rg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="1"/></svg><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><svg class="bf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="currentColor"/></svg><b class="dr">Drop ici</b><b class="pv">Provisoire</b><span>Marquer la balle</span><em id="ballClub"></em></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small></div>
+ <div class="rem"><small id="remN"></small><b id="remV">— m</b><small id="remS">au drapeau</small></div>
+ <button id="finB" aria-label="Balle dans le trou : finir le trou"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 35V5l15 6-15 6"/></svg></button>
+ <button id="undoB" type="button">Annuler<i></i></button>
+ <i id="aideG" aria-hidden="true"></i>
  <button id="nextTee" class="pill" hidden></button>
 </div>
+<div id="aideB" hidden><span id="aideT"></span><i aria-hidden="true"></i></div>
 <div id="sheet" hidden>
  <div id="shWin"></div>
  <div class="sh">
@@ -2285,7 +2326,8 @@ function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.que
     el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">m</span>`;
     el.setAttribute('aria-label',`${s} mètres`);return;}
   el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} mètres`);}
-function updateDist(){
+function updateDist(){updateDist0();aide();}
+function updateDist0(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
@@ -2447,7 +2489,8 @@ function borneTex(D){return canvasTex(q=>{const c=48;q.beginPath();q.arc(c,c,38,
 function borne(pts,P,D){for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dA=Math.hypot(A[0]-P[0],A[1]-P[1]),dB=Math.hypot(B[0]-P[0],B[1]-P[1]);
   if(dA<D&&dB>=D){const ux=B[0]-A[0],uz=B[1]-A[1],fx=A[0]-P[0],fz=A[1]-P[1],a=ux*ux+uz*uz,b=2*(fx*ux+fz*uz),c=fx*fx+fz*fz-D*D,t=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);
     return [A[0]+ux*t,A[1]+uz*t];}}return null;} // le point de la ligne du trou à D mètres du drapeau, à vol d'oiseau
-function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.material.dispose();}marqGrp.clear();MQ.o=MQ.c=0;if(!h||h.par<4)return; // pas de bornes sur les par 3
+const BORNES=false;
+function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.material.dispose();}marqGrp.clear();MQ.o=MQ.c=0;if(!BORNES||!h||h.par<4)return; // 20 déc. : François ne veut plus de bornes de fairway (BORNES=false) ; jamais sur les par 3
   const Pn=pinOf(h),T=teeOf(h),pts=[Pn,...apres(h).slice(0,-1).reverse(),T],k=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(MAINH||innerHeight);
   for(const D of SV.bornes){const p=borne(pts,Pn,D);if(!p||Math.hypot(p[0]-T[0],p[1]-T[1])<15)continue; // pas de borne collée au départ
     const m=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:borneTex(D),depthTest:false,transparent:true,sizeAttenuation:false,opacity:0}));
@@ -2731,7 +2774,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
   if(!GLIDE||old===undefined||+old===+v||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=`${w} ${v}`;return;}
   const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
   const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
-function showHole(){closeClub();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
+function showHole(){closeClub();noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),'Trou',n);rollTag(document.getElementById('gTagP'),'Par',h.par);
   gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
@@ -2739,7 +2782,7 @@ function showHole(){closeClub();camReset();const n=curHole(),h=holeBy(n);sel=n;s
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);if(mode==='game'){marques(h);marquesVis(1);}}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();} // sans survol (coupé, flèches, trou commencé), les bornes du trou apparaissent tout de suite
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);ballB.classList.toggle('prov',!d&&G.prov===n);penB.disabled=d;penB.style.opacity=d?.35:'';
-  ballB.setAttribute('aria-label',G.drop===n?'Drop ici':'Enregistrer le coup');provBar.hidden=d||G.prov!==n;}
+  ballB.setAttribute('aria-label',G.drop===n?'Drop ici : appui long':'Marquer la balle ici : appui long');provBar.hidden=d||G.prov!==n;}
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} pén.`:(k>1?'coups':'coup');
   const played=order().filter(k=>(G.done&&G.done[k])||(G.strokes[k]&&k!==n));const tot=played.reduce((s,k)=>s+G.strokes[k],0),par=played.reduce((s,k)=>s+holeBy(k).par,0);
@@ -2751,29 +2794,65 @@ function afterShots(){camReset();const n=curHole();syncStrokes(n);selShot=-1;mov
 function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!player.visible||!onHole()){toast(!player.visible?(demoOn?'Touchez la carte pour placer votre balle.':'Position GPS pas encore trouvée.'):'Vous êtes hors du golf.');return;}
   const pos=[rnd1(P.x),rnd1(P.z)],sh=(G.shots[n]=G.shots[n]||[]);
-  if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast('Balle droppée. Jouez, puis touchez Coup là où elle s\'arrête.');return;}
+  if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast('Balle droppée. Jouez, puis marquez la balle là où elle s\'arrête.');return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
-  if(!force&&!sh.length&&dd<10){toast("Vous êtes encore au départ. Touchez Coup là où votre balle s'est arrêtée.",'Enregistrer quand même',()=>addShot(true));return;}
+  if(!force&&!sh.length&&dd<10){toast("Vous êtes encore au départ. Marquez la balle là où elle s'est arrêtée.",'Enregistrer quand même',()=>addShot(true));return;}
   if(!force&&sh.length&&dd<5){toast('Une balle est déjà enregistrée ici.','Ajouter quand même',()=>addShot(true));return;}
   sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',useClub(),Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
-ballB.onclick=()=>{if(ballB._held){ballB._held=false;return;}closeClub();addShot(false);};
-/* 19 déc. : le doigt qui relâche l'appui long ne doit pas compter comme un toucher sur « Trou suivant », apparu sous lui à la place de COUP
-   (sur iPhone, on passait au trou suivant sans voir le résultat). LACHE : 1 = doigt encore posé après l'appui long, 2 = il vient de se lever. */
+/* 19 déc. : le doigt qui relâche l'appui long ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant).
+   LACHE : 1 = doigt encore posé après l'appui long, 2 = il vient de se lever. */
 let LACHE=0;['pointerup','pointercancel','touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{if(LACHE===1){LACHE=2;setTimeout(()=>{LACHE=0;},400);}},{capture:true,passive:true}));
-/* Deux temps : toucher = coup, appui long (0,7 s) = balle dans le trou ; l'anneau se remplit, lâcher avant annule */
-{let base=0,dir=0,ts=0,raf=0;const now=()=>performance.now();
+/* 20 déc. : tout le panneau est le bouton. Appui long (0,7 s) = balle marquée, pour chaque coup : le panneau se remplit, lâcher avant annule.
+   Un simple toucher ne note rien. Glisser le panneau à gauche découvre le drapeau vert ; le toucher finit le trou, sinon le panneau revient seul. */
+function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
+function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideCoup',JSON.stringify(a));}catch(e){}}
+function aide(){const el=document.getElementById('aideB'),gb=document.getElementById('gBot');let k='';
+  if(mode==='game'&&G&&!REV&&player.visible&&onHole()){const n=curHole(),h=holeBy(n);
+    if(h&&!(G.done&&G.done[n])){const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
+      if(d<=30&&ns&&a.f<2)k='f';else if(a.m<3&&dd>=(ns?5:10))k='m';}}
+  if(k)document.getElementById('aideT').textContent=k==='f'?'Glisser pour finir le trou.':'Maintenir pour marquer votre balle à cet endroit.';
+  el.className=k;el.hidden=!k;gb.classList.toggle('aF',k==='f');}
+function noteOff(){if(noteOff.f)noteOff.f();}
+{const gb=document.getElementById('gBot'),finB=document.getElementById('finB'),undoB=document.getElementById('undoB'),remN=document.getElementById('remN'),W=96;
+ let base=0,dir=0,ts=0,raf=0,x0=0,y0=0,dx=0,t0=0,down=false,drag=false,open=false,tClose=0,tNote=0,snap=null;
+ const now=()=>performance.now();
  const cur=()=>Math.max(0,Math.min(1,base+dir*(now()-ts)/(dir<0?280:700)));
  const show=f=>{ballB.style.setProperty('--f',f.toFixed(3));ballB.classList.toggle('hold',f>.12);};
+ noteOff.f=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
+ const marque=()=>{const n=curHole();if(G.done&&G.done[n])return;
+  const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop,prov:G.prov,club:G.nextClub||null},etaitDrop=G.drop===n;
+  closeClub();noteOff();addShot(false);
+  if(JSON.stringify(G.shots[n]||[])===av)return; // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
+  const k=G.strokes[n]||0;remN.textContent=etaitDrop?'Drop noté':`${k}${k===1?'er':'e'} coup noté`;snap=etat;
+  undoB.replaceChildren('Annuler',document.createElement('i'));gb.classList.add('note');tNote=setTimeout(noteOff,5000);aidePlus('m');aide();};
+ undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
+  G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;G.prov=e.prov;G.nextClub=e.club;clubUI();afterShots();aide();};
  const step=()=>{const f=cur();show(f);
-  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;LACHE=1;try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}document.getElementById('holed').click();setTimeout(()=>show(0),60);return;}
+  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;LACHE=1;try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}marque();setTimeout(()=>show(0),160);return;}
   if(dir===-1&&f<=0){dir=0;base=0;return;}raf=requestAnimationFrame(step);};
  const go=d=>{base=cur();ts=now();dir=d;cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
  const stop=()=>{if(dir===1)go(-1);};
- ballB.addEventListener('pointerdown',e=>{if(e.button>0||ballB.classList.contains('done')||REV)return;ballB._held=false;go(1);});
- ['pointerup','pointercancel','pointerleave'].forEach(k=>ballB.addEventListener(k,stop));
- ballB.addEventListener('contextmenu',e=>e.preventDefault());}
+ const setX=(x,anim)=>{gb.classList.toggle('gl',!!anim);gb.style.setProperty('--sx',x+'px');};
+ const ouvre=o=>{open=o;clearTimeout(tClose);setX(o?-W:0,true);gb.classList.toggle('fin',o);if(o)tClose=setTimeout(()=>ouvre(false),4000);};
+ ballB.addEventListener('pointerdown',e=>{if(e.button>0||ballB.classList.contains('done')||REV)return;
+  if(open){ouvre(false);return;}
+  down=true;drag=false;dx=0;x0=e.clientX;y0=e.clientY;t0=now();ballB._held=false;try{ballB.setPointerCapture(e.pointerId);}catch(_){}
+  if(!gb.classList.contains('note'))go(1);});
+ ballB.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!drag&&!ballB._held&&dx<-12&&Math.abs(dx)>Math.abs(dy)){drag=true;stop();noteOff();}
+  if(drag){setX(Math.max(-W-24,Math.min(0,dx)),false);return;}
+  if(Math.hypot(dx,dy)>28)stop();});
+ const fin=e=>{if(!down)return;down=false;
+  if(drag){drag=false;ouvre(dx<-W/2);return;}
+  const court=dir===1&&now()-t0<350;stop();
+  if(court&&e.type==='pointerup'&&!gb.classList.contains('note'))toast('Maintenez le panneau pour marquer votre balle.');};
+ ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,fin));
+ ballB.addEventListener('contextmenu',e=>e.preventDefault());
+ /* clavier et lecteurs d'écran : pas d'appui long possible, l'activation simple marque la balle */
+ ballB.onclick=e=>{if(e.detail===0&&!ballB._held&&!REV)marque();};
+ finB.onclick=()=>{if(!open&&!gb.classList.contains('fin'))return;LACHE=2;setTimeout(()=>{LACHE=0;},400);ouvre(false);gb.classList.remove('gl');aidePlus('f');noteOff();document.getElementById('holed').click();aide();};}
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>{penDlg.hidden=true;};
@@ -2787,9 +2866,9 @@ document.getElementById('penOB').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G
 document.getElementById('penHZ').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;penDlg.hidden=true;
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
   if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push(pos); // the shot that went into the hazard
-  const A=lastPos(n);sh.push([A[0],A[1],'p']);G.drop=n;afterShots();toast('Allez au point de drop, puis touchez « Drop ici ».');};
+  const A=lastPos(n);sh.push([A[0],A[1],'p']);G.drop=n;afterShots();toast('Allez au point de drop, puis maintenez le panneau pour dropper.');};
 document.getElementById('penPV').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);penDlg.hidden=true;if(G.prov===n){toast('Une balle provisoire est déjà en jeu.');return;}
-  const A=lastPos(n);sh.push([A[0],A[1],'q']);G.prov=n;G.drop=0;afterShots();toast('Jouez la balle provisoire, puis touchez Coup là où elle s\'arrête.');};
+  const A=lastPos(n);sh.push([A[0],A[1],'q']);G.prov=n;G.drop=0;afterShots();toast('Jouez la balle provisoire, puis marquez-la là où elle s\'arrête.');};
 /* provisional ball: found -> the original counts from where it lies, lost -> stroke and distance, the provisional stays in play */
 function resolveProv(found){const n=curHole(),sh=shotsOf(n),qi=sh.findIndex(e=>KIND(e)==='q');G.prov=0;if(qi<0){afterShots();return;}
   if(found){if(!needPlayer()){G.prov=n;return;}const pos=[rnd1(P.x),rnd1(P.z)];G.shots[n]=[...sh.slice(0,qi),pos,...sh.slice(qi+1).filter(e=>KIND(e)!=='v')];afterShots();toast('Balle d\'origine trouvée : la provisoire est effacée.');}
