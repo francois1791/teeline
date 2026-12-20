@@ -3,11 +3,90 @@
  "nom": "Mont Choisy Le Golf",
  "lieu": "Grand Baie, île Maurice",
  "site": "https://www.montchoisy.com/fr/golf-fr/",
- "etat": "à relever",
+ "etat": "officielle",
  "source": {
   "genre": "site du club",
   "page": "https://www.montchoisy.com/fr/golf-fr/",
   "document": "https://www.montchoisy.com/wp-content/uploads/2022/02/MCLG-SCORECARD.pdf",
-  "note": "Le club publie sa carte de score en PDF (lien « Télécharger Scorecard ») : à lire et à saisir ici."
- }
+  "releve_le": "2026-12-20",
+  "note": "Carte de score du club (PDF lié depuis sa page Golf). Elle ne porte pas de date : le fichier est sur le site depuis février 2022. Elle n'écrit pas l'unité : ce sont des mètres (6 447 m des blancs, la longueur d'un parcours de championnat). Les repères verts sont les plus avancés."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "green"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3263,
+   3184
+  ],
+  "yellow": [
+   2988,
+   2872
+  ],
+  "blue": [
+   2724,
+   2690
+  ],
+  "red": [
+   2472,
+   2505
+  ],
+  "green": [
+   2206,
+   2263
+  ]
+ },
+ "slope": {
+  "white": 132,
+  "yellow": 126,
+  "blue": 122,
+  "red": 113,
+  "green": 106
+ },
+ "sss": {
+  "white": 74.0,
+  "yellow": 70.8,
+  "blue": 68.6,
+  "red": 66.3,
+  "green": 63.9
+ },
+ "slope_dames": {
+  "white": 146,
+  "yellow": 140,
+  "blue": 129,
+  "red": 124,
+  "green": 115
+ },
+ "sss_dames": {
+  "white": 81.1,
+  "yellow": 77.5,
+  "blue": 74.5,
+  "red": 71.3,
+  "green": 68.0
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 394, "yellow": 375, "blue": 353, "red": 339, "green": 293},
+  {"n": 2, "par": 4, "hcp": 5, "white": 398, "yellow": 365, "blue": 330, "red": 303, "green": 294},
+  {"n": 3, "par": 4, "hcp": 13, "white": 328, "yellow": 285, "blue": 260, "red": 219, "green": 207},
+  {"n": 4, "par": 3, "hcp": 17, "white": 200, "yellow": 173, "blue": 161, "red": 141, "green": 89},
+  {"n": 5, "par": 5, "hcp": 1, "white": 475, "yellow": 440, "blue": 413, "red": 369, "green": 329},
+  {"n": 6, "par": 4, "hcp": 9, "white": 410, "yellow": 370, "blue": 334, "red": 289, "green": 254},
+  {"n": 7, "par": 5, "hcp": 3, "white": 506, "yellow": 479, "blue": 431, "red": 409, "green": 376},
+  {"n": 8, "par": 3, "hcp": 15, "white": 162, "yellow": 136, "blue": 119, "red": 102, "green": 86},
+  {"n": 9, "par": 4, "hcp": 7, "white": 390, "yellow": 365, "blue": 323, "red": 301, "green": 278},
+  {"n": 10, "par": 4, "hcp": 4, "white": 412, "yellow": 376, "blue": 346, "red": 315, "green": 291},
+  {"n": 11, "par": 3, "hcp": 18, "white": 180, "yellow": 154, "blue": 139, "red": 121, "green": 111},
+  {"n": 12, "par": 5, "hcp": 8, "white": 532, "yellow": 475, "blue": 467, "red": 444, "green": 401},
+  {"n": 13, "par": 4, "hcp": 12, "white": 291, "yellow": 264, "blue": 240, "red": 229, "green": 213},
+  {"n": 14, "par": 5, "hcp": 2, "white": 547, "yellow": 493, "blue": 471, "red": 461, "green": 433},
+  {"n": 15, "par": 3, "hcp": 16, "white": 126, "yellow": 117, "blue": 102, "red": 89, "green": 72},
+  {"n": 16, "par": 4, "hcp": 6, "white": 394, "yellow": 354, "blue": 337, "red": 320, "green": 267},
+  {"n": 17, "par": 3, "hcp": 14, "white": 178, "yellow": 160, "blue": 143, "red": 118, "green": 102},
+  {"n": 18, "par": 5, "hcp": 10, "white": 524, "yellow": 479, "blue": 445, "red": 408, "green": 373}
+ ]
 }

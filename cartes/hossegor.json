@@ -6,10 +6,10 @@
  "etat": "officielle",
  "source": {
   "genre": "site du club",
-  "page": "https://www.golfhossegor.com/fr/parcours/parcours",
-  "document": "https://www.golfhossegor.com/models/golfcourse/assets/9//983cd84267976_carte-de-score.jpg",
+  "page": "https://www.golfhossegor.com/fr/carte-de-score-tableau-des-distances",
+  "document": "https://www.golfhossegor.com/models/gallerymedia/assets/c//c9f6797898976_carte-score-hossegor-2024-2.pdf",
   "releve_le": "2026-12-20",
-  "note": "Carte de score du club (image). La page « Trou par trou » affiche pour le trou 1 : 437, 437, 419, 395, 360."
+  "note": "Carte de score 2024 du club (PDF), identique à la carte en image de sa page « Parcours ». Le club dit que son dernier étalonnage date de 2023. La page « Trou par trou » affiche pour le trou 1 : 437, 437, 419, 395, 360."
  },
  "unite": "m",
  "reperes": [
@@ -40,6 +40,32 @@
    2214,
    2398
   ]
+ },
+ "slope": {
+  "black": 143,
+  "white": 143,
+  "yellow": 135,
+  "blue": 130,
+  "red": 124
+ },
+ "sss": {
+  "black": 73.4,
+  "white": 72.4,
+  "yellow": 70.5,
+  "blue": 68.2,
+  "red": 66.4
+ },
+ "slope_dames": {
+  "white": 146,
+  "yellow": 141,
+  "blue": 135,
+  "red": 126
+ },
+ "sss_dames": {
+  "white": 78.3,
+  "yellow": 76.2,
+  "blue": 73.4,
+  "red": 71.2
  },
  "trous": [
   {"n": 1, "par": 5, "hcp": 15, "black": 434, "white": 434, "yellow": 421, "blue": 389, "red": 356},

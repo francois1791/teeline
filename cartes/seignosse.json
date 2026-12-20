@@ -9,33 +9,70 @@
   "page": "https://www.seignosse-golf.com/fr/jouer/golf-de-seignosse-18-trous/",
   "document": "https://www.seignosse-golf.com/wp-content/uploads/sites/10/2023/01/golf-de-seignosse-carte-de-score-2022.pdf",
   "releve_le": "2026-12-20",
-  "note": "Page « Parcours 18 trous » du club (texte). Elle affiche le trou 18 en par 6 de 635 m, ce qui donne un par 73 : à recouper avec la carte de score 2022 du club (PDF, lien « document »)."
+  "note": "Carte de score 2022 du club (PDF) : c'est elle qui est saisie ici, ses totaux tombent juste. Le trou 18 est un par 6 (666 m des noirs), le parcours un par 73. La page « Parcours 18 trous » du même site affiche d'autres longueurs, jusqu'à 12 m d'écart par trou (trou 18 : 635, 561, 529 et 457 m) : demander au club laquelle des deux est en cours. La carte a aussi des repères violets et orange (école de golf), pas repris ici. SSS et slope recopiés tels qu'imprimés."
  },
  "unite": "m",
  "reperes": [
+  "black",
   "white",
   "yellow",
   "blue",
   "red"
  ],
+ "totaux_imprimes": {
+  "black": [
+   2957,
+   3243
+  ],
+  "white": [
+   2766,
+   3098
+  ],
+  "yellow": [
+   2640,
+   2931
+  ],
+  "blue": [
+   2466,
+   2676
+  ],
+  "red": [
+   2092,
+   2339
+  ]
+ },
+ "slope": {
+  "black": 151.9,
+  "white": 146.0,
+  "yellow": 143.1,
+  "blue": 143.6,
+  "red": 131.9
+ },
+ "sss": {
+  "black": 75.59,
+  "white": 73.78,
+  "yellow": 72.46,
+  "blue": 76.1,
+  "red": 71.5
+ },
  "trous": [
-  {"n": 1, "par": 4, "hcp": 5, "white": 374, "yellow": 354, "blue": 309, "red": 263},
-  {"n": 2, "par": 4, "hcp": 13, "white": 275, "yellow": 275, "blue": 251, "red": 200},
-  {"n": 3, "par": 4, "hcp": 1, "white": 350, "yellow": 319, "blue": 319, "red": 284},
-  {"n": 4, "par": 5, "hcp": 7, "white": 414, "yellow": 414, "blue": 394, "red": 348},
-  {"n": 5, "par": 3, "hcp": 17, "white": 132, "yellow": 112, "blue": 112, "red": 86},
-  {"n": 6, "par": 4, "hcp": 11, "white": 334, "yellow": 320, "blue": 295, "red": 242},
-  {"n": 7, "par": 5, "hcp": 3, "white": 465, "yellow": 465, "blue": 402, "red": 382},
-  {"n": 8, "par": 3, "hcp": 15, "white": 122, "yellow": 106, "blue": 99, "red": 75},
-  {"n": 9, "par": 4, "hcp": 9, "white": 316, "yellow": 290, "blue": 290, "red": 234},
-  {"n": 10, "par": 4, "hcp": 10, "white": 290, "yellow": 290, "blue": 237, "red": 210},
-  {"n": 11, "par": 5, "hcp": 6, "white": 502, "yellow": 482, "blue": 433, "red": 397},
-  {"n": 12, "par": 3, "hcp": 18, "white": 117, "yellow": 101, "blue": 91, "red": 80},
-  {"n": 13, "par": 4, "hcp": 2, "white": 418, "yellow": 401, "blue": 381, "red": 347},
-  {"n": 14, "par": 4, "hcp": 12, "white": 307, "yellow": 307, "blue": 269, "red": 222},
-  {"n": 15, "par": 4, "hcp": 16, "white": 306, "yellow": 306, "blue": 277, "red": 245},
-  {"n": 16, "par": 3, "hcp": 14, "white": 170, "yellow": 170, "blue": 159, "red": 130},
-  {"n": 17, "par": 4, "hcp": 8, "white": 353, "yellow": 330, "blue": 295, "red": 244},
-  {"n": 18, "par": 6, "hcp": 4, "white": 635, "yellow": 561, "blue": 529, "red": 457}
+  {"n": 1, "par": 4, "hcp": 5, "black": 409, "white": 374, "yellow": 349, "blue": 309, "red": 263},
+  {"n": 2, "par": 4, "hcp": 13, "black": 298, "white": 275, "yellow": 275, "blue": 257, "red": 200},
+  {"n": 3, "par": 4, "hcp": 1, "black": 368, "white": 350, "yellow": 325, "blue": 325, "red": 284},
+  {"n": 4, "par": 5, "hcp": 7, "black": 435, "white": 412, "yellow": 412, "blue": 391, "red": 349},
+  {"n": 5, "par": 3, "hcp": 17, "black": 132, "white": 132, "yellow": 112, "blue": 112, "red": 83},
+  {"n": 6, "par": 4, "hcp": 11, "black": 342, "white": 322, "yellow": 308, "blue": 283, "red": 230},
+  {"n": 7, "par": 5, "hcp": 3, "black": 487, "white": 463, "yellow": 463, "blue": 406, "red": 378},
+  {"n": 8, "par": 3, "hcp": 15, "black": 122, "white": 122, "yellow": 106, "blue": 93, "red": 71},
+  {"n": 9, "par": 4, "hcp": 9, "black": 364, "white": 316, "yellow": 290, "blue": 290, "red": 234},
+  {"n": 10, "par": 4, "hcp": 10, "black": 302, "white": 283, "yellow": 283, "blue": 237, "red": 219},
+  {"n": 11, "par": 5, "hcp": 6, "black": 529, "white": 502, "yellow": 482, "blue": 441, "red": 397},
+  {"n": 12, "par": 3, "hcp": 18, "black": 117, "white": 117, "yellow": 101, "blue": 91, "red": 80},
+  {"n": 13, "par": 4, "hcp": 2, "black": 422, "white": 418, "yellow": 401, "blue": 377, "red": 342},
+  {"n": 14, "par": 4, "hcp": 12, "black": 337, "white": 316, "yellow": 316, "blue": 278, "red": 231},
+  {"n": 15, "par": 4, "hcp": 16, "black": 326, "white": 312, "yellow": 312, "blue": 286, "red": 245},
+  {"n": 16, "par": 3, "hcp": 14, "black": 179, "white": 165, "yellow": 165, "blue": 154, "red": 124},
+  {"n": 17, "par": 4, "hcp": 8, "black": 365, "white": 350, "yellow": 321, "blue": 295, "red": 244},
+  {"n": 18, "par": 6, "hcp": 4, "black": 666, "white": 635, "yellow": 550, "blue": 517, "red": 457}
  ]
 }

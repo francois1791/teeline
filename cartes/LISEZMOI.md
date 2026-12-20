@@ -33,9 +33,10 @@ Ces fichiers sont partagés sous la licence ODbL 1.0, comme les autres données 
 | `source.releve_le` | le jour du relevé, écrit AAAA-MM-JJ |
 | `source.note` | ce qu'il faut savoir : une coquille de la carte, une autre carte plus ancienne sur le même site |
 | `unite` | `m` |
-| `reperes` | les couleurs de départ relevées, de l'arrière vers l'avant : `black`, `white`, `yellow`, `blue`, `red`, `orange` |
+| `reperes` | les couleurs de départ relevées, de l'arrière vers l'avant : `black`, `white`, `yellow`, `blue`, `red`, `orange`, `green` |
 | `totaux_imprimes` | par couleur, les totaux de l'aller et du retour imprimés sur la carte. Ils servent à contrôler la saisie |
-| `slope`, `sss` | par couleur, quand la carte les donne |
+| `slope`, `sss` | par couleur, quand la carte les donne. Quand elle donne des valeurs messieurs et des valeurs dames pour la même couleur, ce sont les valeurs messieurs |
+| `slope_dames`, `sss_dames` | les valeurs dames, quand la carte les donne à part |
 | `trous` | une ligne par trou : `n`, `par`, `hcp` (le handicap du trou), puis une longueur par couleur |
 
 ## Les trois états
@@ -67,21 +68,20 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | `heritage` | Heritage Golf Club, parcours Le Château, [heritagegolfclub.mu](https://heritagegolfclub.mu/) | à confirmer : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (84) |
 | `hossegor` | Golf Club d'Hossegor, [golfhossegor.com](https://www.golfhossegor.com/) | officielle : par 71, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `ilbarritz` | Golf d'Ilbarritz, [golfilbarritz.com](https://www.golfilbarritz.com/) | officielle : par 32, 9 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
-| `ileauxcerfs` | Île aux Cerfs Golf Club, [yoursunlife.com/ileauxcerfsgolfclub](https://www.yoursunlife.com/ileauxcerfsgolfclub/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 19/12/2026 | identique |
+| `ileauxcerfs` | Île aux Cerfs Golf Club, [yoursunlife.com/resorts/ile-aux-cerfs](https://www.yoursunlife.com/resorts/ile-aux-cerfs/) | officielle : par 72, 18 trous (noir, blanc, jaune, rouge) | 20/12/2026 | écarts (1) |
 | `imperatrice` | Golf de Chiberta, parcours de L'Impératrice, [golfchiberta.com](https://www.golfchiberta.com/) | officielle : par 29, 9 trous (jaune, rouge, orange) | 20/12/2026 | identique |
 | `makila` | Makila Golf Club, [makilagolfclub.com](https://www.makilagolfclub.com/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `moliets` | Golf de Moliets, parcours Forêt et Océan, [golfmoliets.com](https://www.golfmoliets.com/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 19/12/2026 | identique |
-| `montchoisy` | Mont Choisy Le Golf, [montchoisy.com/fr/golf-fr](https://www.montchoisy.com/fr/golf-fr/) | à relever |  | pas de carte |
+| `montchoisy` | Mont Choisy Le Golf, [montchoisy.com/fr/golf-fr](https://www.montchoisy.com/fr/golf-fr/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge, vert) | 20/12/2026 | identique |
 | `phare` | Golf de Biarritz Le Phare, [golfbiarritz.com](https://golfbiarritz.com/) | officielle : par 69, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (3) |
 | `pinsolle` | Golf de Pinsolle, [golfdepinsolle.com](https://www.golfdepinsolle.com/) | officielle : par 36, 9 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
-| `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (43) |
+| `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (5) |
 | `souraide` | Golf Epherra, [golf-basque.com](https://www.golf-basque.com/) | à relever |  | pas de carte |
 
 Ce qui reste à relever ou à confirmer :
 
 - **Anahita Golf Club** (`anahita`, à relever) : Le site donne le nom et le par de chaque trou (4, 5, 4, 5, 3, 4, 4, 3, 4, puis 4, 4, 3, 5, 4, 4, 4, 3, 5 : par 72), pas les longueurs ni les handicaps. Carte à demander au club.
 - **Heritage Golf Club, parcours Le Château** (`heritage`, à confirmer) : Carte de score 2021 du club (PDF), identique au guide du parcours auquel le site du club renvoie (ecaddy.co.za/gcl/courses/lechateau). La page du club annonce aujourd'hui d'autres noms de repères (Gold, White, Blue, Green, Red) et des totaux voisins (6 498, 6 121, 5 740, 5 214, 4 761 m) : demander au club sa carte en cours.
-- **Mont Choisy Le Golf** (`montchoisy`, à relever) : Le club publie sa carte de score en PDF (lien « Télécharger Scorecard ») : à lire et à saisir ici.
-- **Golf de Seignosse** (`seignosse`, à confirmer) : Page « Parcours 18 trous » du club (texte). Elle affiche le trou 18 en par 6 de 635 m, ce qui donne un par 73 : à recouper avec la carte de score 2022 du club (PDF, lien « document »).
+- **Golf de Seignosse** (`seignosse`, à confirmer) : Carte de score 2022 du club (PDF) : c'est elle qui est saisie ici, ses totaux tombent juste. Le trou 18 est un par 6 (666 m des noirs), le parcours un par 73. La page « Parcours 18 trous » du même site affiche d'autres longueurs, jusqu'à 12 m d'écart par trou (trou 18 : 635, 561, 529 et 457 m) : demander au club laquelle des deux est en cours. La carte a aussi des repères violets et orange (école de golf), pas repris ici. SSS et slope recopiés tels qu'imprimés.
 - **Golf Epherra** (`souraide`, à relever) : Le site du club n'a pas de carte de score : il annonce seulement 18 trous, par 67, 4 500 m. À demander au club ou à relever sur place.
 <!-- fin du tableau -->

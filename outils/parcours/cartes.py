@@ -14,8 +14,8 @@ import glob, json, os, re, sys
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 CARTES = os.path.join(RACINE, 'cartes')
-COULEURS = ('black', 'white', 'yellow', 'blue', 'red', 'orange')
-FR = dict(black='noir', white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange')
+COULEURS = ('black', 'white', 'yellow', 'blue', 'red', 'orange', 'green')
+FR = dict(black='noir', white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange', green='vert')
 ETATS = ('officielle', 'à confirmer', 'à relever')
 
 

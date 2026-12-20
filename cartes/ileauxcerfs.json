@@ -2,40 +2,70 @@
  "parcours": "ileauxcerfs",
  "nom": "Île aux Cerfs Golf Club",
  "lieu": "Trou d'Eau Douce, île Maurice",
- "site": "https://www.yoursunlife.com/ileauxcerfsgolfclub/",
+ "site": "https://www.yoursunlife.com/resorts/ile-aux-cerfs/",
  "etat": "officielle",
  "source": {
   "genre": "site du club",
-  "page": "https://www.yoursunlife.com/ileauxcerfsgolfclub/",
-  "document": "iacgc-golf_score-card_vf.pdf (carte de score du club, en mètres, sur yoursunlife.com)",
-  "releve_le": "2026-12-19",
-  "note": "Carte du club relevée le 19/12/2026, pas recontrôlée le 20/12. Le club n'a pas de repères bleus : dans l'app, les bleus reprennent les rouges. Les repères noirs du club ne sont pas repris."
+  "page": "https://www.yoursunlife.com/resorts/ile-aux-cerfs/",
+  "document": "https://www.yoursunlife.com/media/ck3b50oa/iacgc-golf_score-card_vf.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score du club (PDF), relue le 20/12/2026. Six cases portent deux longueurs, pour deux départs possibles : trou 1 noir 389 et 359, trou 4 blanc 488 et 455, trou 5 jaune 291 et 254, trou 4 rouge 397 et 334, trou 9 rouge 370 et 416, trou 17 rouge 213 et 196. La fiche garde celle que le total imprimé compte. Le total des jaunes est imprimé 5 448 alors que l'aller (2 866) et le retour (2 542) font 5 408. Le club n'a pas de repères bleus : dans l'app, les bleus reprennent les rouges."
  },
  "unite": "m",
  "reperes": [
+  "black",
   "white",
   "yellow",
-  "blue",
   "red"
  ],
+ "totaux_imprimes": {
+  "black": [
+   3399,
+   3070
+  ],
+  "white": [
+   3156,
+   2823
+  ],
+  "yellow": [
+   2866,
+   2542
+  ],
+  "red": [
+   2428,
+   2167
+  ]
+ },
+ "slope": {
+  "black": 155,
+  "white": 145,
+  "yellow": 124,
+  "red": 129
+ },
+ "sss": {
+  "black": 75,
+  "white": 72,
+  "yellow": 69,
+  "red": 71
+ },
  "trous": [
-  {"n": 1, "par": 4, "hcp": 3, "white": 359, "yellow": 327, "blue": 222, "red": 222},
-  {"n": 2, "par": 4, "hcp": 8, "white": 304, "yellow": 276, "blue": 223, "red": 223},
-  {"n": 3, "par": 3, "hcp": 12, "white": 140, "yellow": 117, "blue": 94, "red": 94},
-  {"n": 4, "par": 5, "hcp": 10, "white": 488, "yellow": 425, "blue": 397, "red": 397},
-  {"n": 5, "par": 4, "hcp": 9, "white": 334, "yellow": 291, "blue": 223, "red": 223},
-  {"n": 6, "par": 5, "hcp": 6, "white": 573, "yellow": 532, "blue": 490, "red": 490},
-  {"n": 7, "par": 4, "hcp": 14, "white": 365, "yellow": 329, "blue": 297, "red": 297},
-  {"n": 8, "par": 3, "hcp": 18, "white": 126, "yellow": 120, "blue": 66, "red": 66},
-  {"n": 9, "par": 5, "hcp": 4, "white": 467, "yellow": 449, "blue": 370, "red": 370},
-  {"n": 10, "par": 4, "hcp": 7, "white": 333, "yellow": 295, "blue": 271, "red": 271},
-  {"n": 11, "par": 5, "hcp": 2, "white": 544, "yellow": 515, "blue": 470, "red": 470},
-  {"n": 12, "par": 4, "hcp": 5, "white": 372, "yellow": 361, "blue": 303, "red": 303},
-  {"n": 13, "par": 3, "hcp": 11, "white": 151, "yellow": 126, "blue": 94, "red": 94},
-  {"n": 14, "par": 4, "hcp": 17, "white": 283, "yellow": 226, "blue": 187, "red": 187},
-  {"n": 15, "par": 3, "hcp": 13, "white": 145, "yellow": 112, "blue": 96, "red": 96},
-  {"n": 16, "par": 4, "hcp": 15, "white": 302, "yellow": 280, "blue": 229, "red": 229},
-  {"n": 17, "par": 4, "hcp": 16, "white": 327, "yellow": 279, "blue": 213, "red": 213},
-  {"n": 18, "par": 4, "hcp": 1, "white": 366, "yellow": 348, "blue": 304, "red": 304}
+  {"n": 1, "par": 4, "hcp": 3, "black": 389, "white": 359, "yellow": 327, "red": 222},
+  {"n": 2, "par": 4, "hcp": 8, "black": 329, "white": 304, "yellow": 276, "red": 223},
+  {"n": 3, "par": 3, "hcp": 12, "black": 166, "white": 140, "yellow": 117, "red": 94},
+  {"n": 4, "par": 5, "hcp": 10, "black": 518, "white": 488, "yellow": 425, "red": 397},
+  {"n": 5, "par": 4, "hcp": 9, "black": 357, "white": 334, "yellow": 291, "red": 223},
+  {"n": 6, "par": 5, "hcp": 6, "black": 601, "white": 573, "yellow": 532, "red": 490},
+  {"n": 7, "par": 4, "hcp": 14, "black": 395, "white": 365, "yellow": 329, "red": 297},
+  {"n": 8, "par": 3, "hcp": 18, "black": 130, "white": 126, "yellow": 120, "red": 66},
+  {"n": 9, "par": 5, "hcp": 4, "black": 514, "white": 467, "yellow": 449, "red": 416},
+  {"n": 10, "par": 4, "hcp": 7, "black": 374, "white": 333, "yellow": 295, "red": 271},
+  {"n": 11, "par": 5, "hcp": 2, "black": 565, "white": 544, "yellow": 515, "red": 470},
+  {"n": 12, "par": 4, "hcp": 5, "black": 418, "white": 372, "yellow": 361, "red": 303},
+  {"n": 13, "par": 3, "hcp": 11, "black": 172, "white": 151, "yellow": 126, "red": 94},
+  {"n": 14, "par": 4, "hcp": 17, "black": 308, "white": 283, "yellow": 226, "red": 187},
+  {"n": 15, "par": 3, "hcp": 13, "black": 167, "white": 145, "yellow": 112, "red": 96},
+  {"n": 16, "par": 4, "hcp": 15, "black": 337, "white": 302, "yellow": 280, "red": 229},
+  {"n": 17, "par": 4, "hcp": 16, "black": 346, "white": 327, "yellow": 279, "red": 213},
+  {"n": 18, "par": 4, "hcp": 1, "black": 383, "white": 366, "yellow": 348, "red": 304}
  ]
 }
