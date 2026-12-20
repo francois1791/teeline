@@ -1,0 +1,43 @@
+{
+ "note": "Trou 17 : la ligne longeait le bord nord du fairway puis revenait vers le green. Retracée du départ blanc (aire la plus à l'ouest à 389 m) par le milieu du fairway, d'après la photo Esri (20/12/2026). Repères sur les aires de départ d'OSM.",
+ "lines": {
+  "17": [
+   [
+    -396.6,
+    -99.9
+   ],
+   [
+    -180,
+    -125
+   ],
+   [
+    -70,
+    -85
+   ],
+   [
+    -38,
+    -42
+   ]
+  ]
+ },
+ "tees": {
+  "17": {
+   "white": [
+    -396.6,
+    -99.9
+   ],
+   "yellow": [
+    -360.2,
+    -108.6
+   ],
+   "blue": [
+    -360.2,
+    -108.6
+   ],
+   "red": [
+    -331.7,
+    -116.1
+   ]
+  }
+ }
+}

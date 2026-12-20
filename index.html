@@ -1628,7 +1628,7 @@ document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join
 function pasDeReseau(){if(window.teeAttente)window.teeAttente.annule();const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label','Pas de réseau');
   l.innerHTML=`<b style="margin:0">Pas de réseau</b><button id="lRetry" style="font:600 15px 'IBM Plex Mono',monospace;padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">Réessayer</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">Accueil</button>`;
   document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{location.href=location.pathname;};}
-let D;try{D=await getJSON(CO.file,{'data.json':927526,'data-ilbarritz.json':591044,'data-chiberta.json':1474776,'data-imperatrice.json':544074}[CO.file]);}
+let D;try{D=await getJSON(CO.file,{'data.json':928056,'data-ilbarritz.json':591044,'data-chiberta.json':1475889,'data-imperatrice.json':544074}[CO.file]);}
 catch(e){console.warn('chargement du parcours',e);pasDeReseau();await new Promise(()=>{});} // on s'arrête là : le bouton recharge la page
 VIP.surcharger(D,CID); // départs et drapeaux validés par le master (VIP contributeur), par-dessus le fichier
 const NH=D.holes.length;
