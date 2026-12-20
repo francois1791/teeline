@@ -194,5 +194,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Lot 40 · Pages au nom de la société** (20 décembre 2026, validé par François sur une carte de décision)
   - Les pages Mentions légales et Confidentialité, à la racine et dans `beta/`, donnent l'identité de FLS : forme, capital, siège, numéro au registre, TVA, téléphone, directeur de la publication. Le texte provisoire « à titre non professionnel » disparaît.
   - Réglage : `SOCIETE` dans `outils/pages/pages_info.py`. Cache `tee-line-beta-v59`, app principale `golf-phare-v64`.
+- **Lot 41 · Adresse de contact au nom de domaine** (20 décembre 2026)
+  - Les quatre pages d'information, à la racine et dans `beta/`, donnent l'adresse `contact@teeline.eu` à la place de l'adresse provisoire.
+  - Réglage : `MAIL` dans `outils/pages/pages_info.py`. Cache `tee-line-beta-v60`, app principale `golf-phare-v65`.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
