@@ -1,0 +1,13 @@
+{
+ "parcours": "montchoisy",
+ "nom": "Mont Choisy Le Golf",
+ "lieu": "Grand Baie, île Maurice",
+ "site": "https://www.montchoisy.com/fr/golf-fr/",
+ "etat": "à relever",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.montchoisy.com/fr/golf-fr/",
+  "document": "https://www.montchoisy.com/wp-content/uploads/2022/02/MCLG-SCORECARD.pdf",
+  "note": "Le club publie sa carte de score en PDF (lien « Télécharger Scorecard ») : à lire et à saisir ici."
+ }
+}

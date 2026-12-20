@@ -1,0 +1,64 @@
+{
+ "parcours": "heritage",
+ "nom": "Heritage Golf Club, parcours Le Château",
+ "lieu": "Bel Ombre, île Maurice",
+ "site": "https://heritagegolfclub.mu/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "site du club",
+  "page": "https://heritagegolfclub.mu/golf/le-chateau-golf-course/",
+  "document": "https://heritagegolfclub.mu/app/uploads/2022/11/HGC-SCORE-CARD-2021.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score 2021 du club (PDF), identique au guide du parcours auquel le site du club renvoie (ecaddy.co.za/gcl/courses/lechateau). La page du club annonce aujourd'hui d'autres noms de repères (Gold, White, Blue, Green, Red) et des totaux voisins (6 498, 6 121, 5 740, 5 214, 4 761 m) : demander au club sa carte en cours."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "black": [
+   3200,
+   3305
+  ],
+  "white": [
+   3010,
+   3105
+  ],
+  "yellow": [
+   2850,
+   2880
+  ],
+  "blue": [
+   2620,
+   2600
+  ],
+  "red": [
+   2415,
+   2345
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "black": 420, "white": 400, "yellow": 385, "blue": 340, "red": 335},
+  {"n": 2, "par": 5, "hcp": 11, "black": 475, "white": 450, "yellow": 420, "blue": 390, "red": 370},
+  {"n": 3, "par": 3, "hcp": 13, "black": 180, "white": 165, "yellow": 155, "blue": 140, "red": 125},
+  {"n": 4, "par": 4, "hcp": 1, "black": 400, "white": 375, "yellow": 355, "blue": 325, "red": 310},
+  {"n": 5, "par": 4, "hcp": 17, "black": 305, "white": 290, "yellow": 270, "blue": 240, "red": 200},
+  {"n": 6, "par": 4, "hcp": 9, "black": 390, "white": 370, "yellow": 350, "blue": 330, "red": 300},
+  {"n": 7, "par": 5, "hcp": 5, "black": 515, "white": 485, "yellow": 470, "blue": 455, "red": 400},
+  {"n": 8, "par": 3, "hcp": 7, "black": 210, "white": 190, "yellow": 175, "blue": 160, "red": 140},
+  {"n": 9, "par": 4, "hcp": 15, "black": 305, "white": 285, "yellow": 270, "blue": 240, "red": 235},
+  {"n": 10, "par": 4, "hcp": 18, "black": 380, "white": 365, "yellow": 330, "blue": 305, "red": 280},
+  {"n": 11, "par": 4, "hcp": 4, "black": 370, "white": 355, "yellow": 330, "blue": 295, "red": 255},
+  {"n": 12, "par": 4, "hcp": 8, "black": 335, "white": 325, "yellow": 305, "blue": 250, "red": 215},
+  {"n": 13, "par": 3, "hcp": 14, "black": 180, "white": 155, "yellow": 145, "blue": 130, "red": 100},
+  {"n": 14, "par": 5, "hcp": 6, "black": 515, "white": 480, "yellow": 460, "blue": 420, "red": 390},
+  {"n": 15, "par": 3, "hcp": 10, "black": 155, "white": 145, "yellow": 130, "blue": 115, "red": 90},
+  {"n": 16, "par": 4, "hcp": 12, "black": 420, "white": 390, "yellow": 345, "blue": 305, "red": 280},
+  {"n": 17, "par": 4, "hcp": 2, "black": 425, "white": 395, "yellow": 365, "blue": 340, "red": 315},
+  {"n": 18, "par": 5, "hcp": 16, "black": 525, "white": 495, "yellow": 470, "blue": 440, "red": 420}
+ ]
+}

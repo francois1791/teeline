@@ -1,0 +1,41 @@
+{
+ "parcours": "seignosse",
+ "nom": "Golf de Seignosse",
+ "lieu": "Seignosse (Landes), France",
+ "site": "https://www.seignosse-golf.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.seignosse-golf.com/fr/jouer/golf-de-seignosse-18-trous/",
+  "document": "https://www.seignosse-golf.com/wp-content/uploads/sites/10/2023/01/golf-de-seignosse-carte-de-score-2022.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Page « Parcours 18 trous » du club (texte). Elle affiche le trou 18 en par 6 de 635 m, ce qui donne un par 73 : à recouper avec la carte de score 2022 du club (PDF, lien « document »)."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 374, "yellow": 354, "blue": 309, "red": 263},
+  {"n": 2, "par": 4, "hcp": 13, "white": 275, "yellow": 275, "blue": 251, "red": 200},
+  {"n": 3, "par": 4, "hcp": 1, "white": 350, "yellow": 319, "blue": 319, "red": 284},
+  {"n": 4, "par": 5, "hcp": 7, "white": 414, "yellow": 414, "blue": 394, "red": 348},
+  {"n": 5, "par": 3, "hcp": 17, "white": 132, "yellow": 112, "blue": 112, "red": 86},
+  {"n": 6, "par": 4, "hcp": 11, "white": 334, "yellow": 320, "blue": 295, "red": 242},
+  {"n": 7, "par": 5, "hcp": 3, "white": 465, "yellow": 465, "blue": 402, "red": 382},
+  {"n": 8, "par": 3, "hcp": 15, "white": 122, "yellow": 106, "blue": 99, "red": 75},
+  {"n": 9, "par": 4, "hcp": 9, "white": 316, "yellow": 290, "blue": 290, "red": 234},
+  {"n": 10, "par": 4, "hcp": 10, "white": 290, "yellow": 290, "blue": 237, "red": 210},
+  {"n": 11, "par": 5, "hcp": 6, "white": 502, "yellow": 482, "blue": 433, "red": 397},
+  {"n": 12, "par": 3, "hcp": 18, "white": 117, "yellow": 101, "blue": 91, "red": 80},
+  {"n": 13, "par": 4, "hcp": 2, "white": 418, "yellow": 401, "blue": 381, "red": 347},
+  {"n": 14, "par": 4, "hcp": 12, "white": 307, "yellow": 307, "blue": 269, "red": 222},
+  {"n": 15, "par": 4, "hcp": 16, "white": 306, "yellow": 306, "blue": 277, "red": 245},
+  {"n": 16, "par": 3, "hcp": 14, "white": 170, "yellow": 170, "blue": 159, "red": 130},
+  {"n": 17, "par": 4, "hcp": 8, "white": 353, "yellow": 330, "blue": 295, "red": 244},
+  {"n": 18, "par": 6, "hcp": 4, "white": 635, "yellow": 561, "blue": 529, "red": 457}
+ ]
+}

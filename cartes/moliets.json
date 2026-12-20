@@ -1,0 +1,41 @@
+{
+ "parcours": "moliets",
+ "nom": "Golf de Moliets, parcours Forêt et Océan",
+ "lieu": "Moliets-et-Maâ (Landes), France",
+ "site": "https://www.golfmoliets.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfmoliets.com/golf/fr/parcours/foret-ocean/1",
+  "document": null,
+  "releve_le": "2026-12-19",
+  "note": "Une page par trou sur le site du club. Relevée le 19/12/2026, pas recontrôlée le 20/12."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 323, "yellow": 298, "blue": 287, "red": 256},
+  {"n": 2, "par": 4, "hcp": 1, "white": 370, "yellow": 347, "blue": 347, "red": 312},
+  {"n": 3, "par": 5, "hcp": 5, "white": 475, "yellow": 450, "blue": 438, "red": 411},
+  {"n": 4, "par": 4, "hcp": 13, "white": 346, "yellow": 346, "blue": 331, "red": 315},
+  {"n": 5, "par": 5, "hcp": 9, "white": 458, "yellow": 420, "blue": 410, "red": 350},
+  {"n": 6, "par": 3, "hcp": 7, "white": 167, "yellow": 145, "blue": 127, "red": 127},
+  {"n": 7, "par": 4, "hcp": 3, "white": 369, "yellow": 363, "blue": 327, "red": 265},
+  {"n": 8, "par": 3, "hcp": 17, "white": 131, "yellow": 123, "blue": 110, "red": 98},
+  {"n": 9, "par": 4, "hcp": 15, "white": 339, "yellow": 312, "blue": 312, "red": 245},
+  {"n": 10, "par": 4, "hcp": 16, "white": 322, "yellow": 322, "blue": 285, "red": 236},
+  {"n": 11, "par": 4, "hcp": 2, "white": 356, "yellow": 334, "blue": 319, "red": 276},
+  {"n": 12, "par": 3, "hcp": 14, "white": 126, "yellow": 104, "blue": 104, "red": 73},
+  {"n": 13, "par": 4, "hcp": 4, "white": 315, "yellow": 315, "blue": 278, "red": 224},
+  {"n": 14, "par": 4, "hcp": 12, "white": 332, "yellow": 332, "blue": 309, "red": 284},
+  {"n": 15, "par": 5, "hcp": 10, "white": 447, "yellow": 396, "blue": 396, "red": 374},
+  {"n": 16, "par": 3, "hcp": 18, "white": 132, "yellow": 110, "blue": 110, "red": 95},
+  {"n": 17, "par": 5, "hcp": 6, "white": 472, "yellow": 440, "blue": 427, "red": 406},
+  {"n": 18, "par": 4, "hcp": 8, "white": 347, "yellow": 347, "blue": 321, "red": 321}
+ ]
+}

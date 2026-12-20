@@ -1,0 +1,13 @@
+{
+ "parcours": "anahita",
+ "nom": "Anahita Golf Club",
+ "lieu": "Beau Champ, île Maurice",
+ "site": "https://www.yoursunlife.com/anahitagolf/",
+ "etat": "à relever",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.yoursunlife.com/anahitagolf/hole-by-hole/",
+  "document": null,
+  "note": "Le site donne le nom et le par de chaque trou (4, 5, 4, 5, 3, 4, 4, 3, 4, puis 4, 4, 3, 5, 4, 4, 4, 3, 5 : par 72), pas les longueurs ni les handicaps. Carte à demander au club."
+ }
+}
