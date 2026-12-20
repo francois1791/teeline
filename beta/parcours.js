@@ -35,5 +35,7 @@ export const PARCOURS={
   albatros:{nom:'Albatros',par:[4,3,5,4,4,4,4,3,5,4,3,4,4,5,4,3,4,4]},
   bordeauxjalle:{nom:'Bordeaux Jalle',par:[4,4,3,4,4,5,4,3,5,4,5,3,4,4,3,4,5,4]},
   bordeauxetangs:{nom:'Bordeaux Étangs',par:[4,3,4,3,4,4,5,4,5,4,3,5,4,3,4,5,3,5]},
+  saintcloudvert:{nom:'Saint-Cloud Vert',par:[4,4,5,4,4,3,4,3,4,4,3,4,3,4,5,4,5,4]},
+  saintcloudjaune:{nom:'Saint-Cloud Jaune',par:[4,3,5,3,4,3,4,4,5,3,5,4,3,3,4,3,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

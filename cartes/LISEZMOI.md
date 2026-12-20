@@ -88,6 +88,8 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | `phare` | Golf de Biarritz Le Phare, [golfbiarritz.com](https://golfbiarritz.com/) | officielle : par 69, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (3) |
 | `pinsolle` | Golf de Pinsolle, [golfdepinsolle.com](https://www.golfdepinsolle.com/) | officielle : par 36, 9 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `planchetorte` | Golf de Brive Planchetorte, [golf.brive.fr](https://golf.brive.fr/) | officielle : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `saintcloudjaune` | Golf de Saint-Cloud · Le Jaune, [golfdesaintcloud.com](https://www.golfdesaintcloud.com/) | officielle : par 68, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `saintcloudvert` | Golf de Saint-Cloud · Le Vert, [golfdesaintcloud.com](https://www.golfdesaintcloud.com/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `saintes` | Golf de Saintes Louis Rouyer-Guillet, [golf-saintes.fr](https://www.golf-saintes.fr/) | officielle : par 68, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (5) |
 | `souraide` | Golf Epherra, [golf-basque.com](https://www.golf-basque.com/) | à relever |  | pas de carte |

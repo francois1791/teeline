@@ -1,4 +1,4 @@
--- Vent des parcours ajoutés le 20/12 (sud-ouest, Touquet, Golf National, Bordeaux-Lac). Écrit par outils/parcours/vent_sql.py.
+-- Vent des parcours ajoutés le 20/12 (sud-ouest, Touquet, Golf National, Bordeaux-Lac, Saint-Cloud). Écrit par outils/parcours/vent_sql.py.
 insert into public.vent (parcours, lat, lon) values
   ('vieilletoulouse', 43.5353, 1.4381),
   ('medocchateaux', 44.9531, -0.7135),
@@ -16,5 +16,7 @@ insert into public.vent (parcours, lat, lon) values
   ('touquetforet', 50.4954, 1.6011),
   ('albatros', 48.7498, 2.0805),
   ('bordeauxjalle', 44.9100, -0.5681),
-  ('bordeauxetangs', 44.9097, -0.5637)
+  ('bordeauxetangs', 44.9097, -0.5637),
+  ('saintcloudvert', 48.8517, 2.1829),
+  ('saintcloudjaune', 48.8515, 2.1839)
 on conflict (parcours) do update set lat = excluded.lat, lon = excluded.lon;
