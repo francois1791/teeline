@@ -21,10 +21,15 @@ const copier = (de, vers) => {
 };
 fs.mkdirSync(path.join(www, 'beta'), { recursive: true });
 copier(beta, path.join(www, 'beta'));
-// La carte LiDAR (styles de carte) est lue à la racine par la bêta (../lidar/…) mais n'est pas dans la liste du sw.js racine.
-fs.mkdirSync(path.join(www, 'lidar'), { recursive: true });
-copier(path.join(racine, 'lidar'), path.join(www, 'lidar'));
+// Ce que la bêta lit à la racine (../…) et que la liste du sw.js racine n'a pas forcément :
+// les données de tous les parcours, leurs tracés, les cartes LiDAR et les fiches de cartes.
+for (const f of fs.readdirSync(racine)) if (/^data.*\.json$/.test(f)) { fs.copyFileSync(path.join(racine, f), path.join(www, f)); n++; }
+for (const d of ['traces', 'lidar', 'cartes']) {
+  if (!fs.existsSync(path.join(racine, d))) continue;
+  fs.mkdirSync(path.join(www, d), { recursive: true });
+  copier(path.join(racine, d), path.join(www, d));
+}
 fs.writeFileSync(path.join(www, 'index.html'),
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<style>html{background:#ece4d2}</style><script>location.replace("beta/index.html"+location.search+location.hash)</script>\n');
-console.log(`Bêta copiée dans www/beta/ : ${n} fichiers ; l'app iPhone s'ouvrira sur la bêta.`);
+console.log(`Bêta et données copiées dans www/ : ${n} fichiers ; l'app iPhone s'ouvrira sur la bêta.`);
