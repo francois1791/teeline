@@ -1,0 +1,31 @@
+# Textes de l'écran qui ont le droit d'être les mêmes en français et dans les autres langues.
+# planches.mjs signale tout texte identique dans deux langues ; une fois relu, on le range ici (un par ligne, sans les chiffres).
+# Les noms des golfs, des villes et des joueurs inventés sont reconnus tout seuls.
+
+# le logo
+tee l
+ne
+# marques et noms propres
+Tee Line
+MET Norway
+© OpenStreetMap
+IGN
+OpenStreetMap
+Face ID
+GPS
+VIP
+Master
+Driver
+Putter
+Pitching wedge
+Gap wedge
+Sand wedge
+Lob wedge
+# unités, laissées telles quelles en attendant le lot « yards, miles, mph »
+m
+km
+km/h
+min
+# morceaux d'un nom, surlignés par la recherche
+Bia
+rritz
