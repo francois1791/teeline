@@ -15,7 +15,9 @@ MAIL='fls.teeline@proton.me'
 # (permis tant que l'app est gratuite, sans publicité, et publiée par un particulier).
 # Le jour où une société publie l'app : remplir SOCIETE, relancer ce script, et mettre le même nom dans LICENSE.
 EDITEUR='FLS'
-SOCIETE=None
+SOCIETE=dict(nom='FLS', forme='société par actions simplifiée à associé unique', capital='1',
+             siege='22 boulevard de Notary, 64200 Biarritz', rcs='Bayonne', siren='905 348 611',
+             tva='FR61905348611', tel='06 33 19 19 39', directeur='François Flous')
 # SOCIETE=dict(nom='…', forme='SAS', capital='1 000', siege='adresse du siège', rcs='Bayonne', siren='000 000 000',
 #              tva='FR00000000000', tel='+33 …', directeur='Prénom Nom')
 QUI=SOCIETE['nom'] if SOCIETE else EDITEUR
