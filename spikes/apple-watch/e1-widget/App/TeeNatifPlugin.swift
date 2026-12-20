@@ -30,7 +30,7 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     /// Démarre le bloc de cette partie s'il n'existe pas, sinon le met à jour.
-    /// Paramètres : partie, parcours, nbTrous, trou, par, coups, score, trousJoues, fini (trou fini), vent (texte),
+    /// Paramètres : partie, parcours, nbTrous, trou, par, coups, score, trousJoues, fini (trou fini), ventVitesse (km/h), ventDirection (d'où il vient, degrés), cap (du trou, degrés),
     /// trous = [{n, par, lat, lon}] dans l'ordre de jeu.
     @objc func liveMaj(_ call: CAPPluginCall) {
         guard #available(iOS 17.0, *) else {
@@ -51,7 +51,7 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
             nbTrous: call.getInt("nbTrous") ?? 18)
         let par = call.getInt("par") ?? 4, coups = call.getInt("coups") ?? 0, score = call.getInt("score") ?? 0
         let joues = call.getInt("trousJoues") ?? 0, fini = call.getBool("fini") ?? false
-        let vent = call.getString("vent")
+        let ventVitesse = call.getInt("ventVitesse"), ventDirection = call.getDouble("ventDirection"), cap = call.getDouble("cap")
 
         aLaSuite {
             let jeu = TeeJeu.shared
@@ -60,10 +60,11 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
                 call.resolve(["ok": false, "raison": "gestes en attente"]); return
             }
             if !liste.isEmpty { jeu.trous = liste }
+            jeu.ventVitesse = ventVitesse; jeu.ventDirection = ventDirection; jeu.capTrou = cap
             jeu.suivre()
             let etat = TeePartieAttributs.ContentState(
                 trou: trou, par: par, coups: coups, score: score, trousJoues: joues, fin: false,
-                distance: jeu.distance(trou), phase: fini ? "trou" : "jeu", vent: vent)
+                distance: jeu.distance(trou), phase: fini ? "trou" : "jeu", ventVitesse: ventVitesse, ventSens: jeu.ventSens(trou))
             // une seule partie affichée à la fois
             for a in Activity<TeePartieAttributs>.activities where a.attributes.partie != id {
                 await a.end(nil, dismissalPolicy: .immediate)

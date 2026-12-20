@@ -1,11 +1,12 @@
 # Étape É1 · Le bloc de l'écran verrouillé (prototype)
 
 Choix de francois le 20/12 : **le bloc informe, il ne fait rien d'autre**. Pas de bouton dedans ; le toucher ouvre Tee Line.
+Dessin choisi sur le canvas (planche WIDGET-choix : bloc 3, vent en mots, île C) ; référence : `/mnt/project-files/maquette-3d/widget-lecture/widget-choisi.jpg`. La montre est mise de côté pour l'instant.
 
 ## Ce qu'il affiche
 
-- Le trou et son par, la **distance au drapeau** en grand (rien au-delà de 999 m), le **nombre de coups**, le **vent** (vitesse et sens par rapport au trou) quand l'app l'a relevé.
-- Trou fini : le nombre de coups et le score. Partie finie : le score.
+- La **distance au drapeau** en grand (un tiret au-delà de 999 m), le **nombre de coups**, le **vent** en km/h avec son sens en mots (de face, de dos, de gauche, de droite) par rapport à la ligne joueur → drapeau.
+- Police IBM Plex Mono Medium, livrée dans l'extension (`TeeLineWidgets/IBMPlexMono-Medium.ttf`, licence SIL OFL).
 - Une seule partie à la fois : la plus récente qui n'est pas finie.
 - **Bouton Action** (facultatif) : raccourci « Marquer la balle » (Réglages › Bouton Action › Raccourci › Tee Line). Le coup est rangé dans la partie au retour dans l'app.
 

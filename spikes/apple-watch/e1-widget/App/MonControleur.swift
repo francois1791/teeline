@@ -90,14 +90,11 @@ class MonControleur: CAPBridgeViewController {
         const D = await donnees(id);
         if (D && D.proj && D.holes) {
           const pr = D.proj;
-          // vent : celui que l'app a déjà relevé (gardé 3 h), rapporté à la direction du trou
+          // vent : celui que l'app a déjà relevé (gardé 3 h) ; le sens par rapport au joueur est calculé côté iPhone
           try {
             const w = JSON.parse(sessionStorage.getItem('tee.vent.' + id)), h = D.holes.find(x => x.n === trou);
-            if (w && h && Date.now() - w.t < 3 * 3600e3) {
-              const T = h.p[0], P = h.p[h.p.length - 1], cap = (Math.atan2(P[0] - T[0], -(P[1] - T[1])) / Math.PI * 180 + 360) % 360;
-              const rel = (w.d - cap + 360) % 360, v = Math.round(w.s);
-              etat.vent = v < 2 ? 'calme' : v + ' km/h · ' + (rel < 45 || rel >= 315 ? 'de face' : rel < 135 ? 'de droite' : rel < 225 ? 'dans le dos' : 'de gauche');
-            }
+            if (h) { const T = h.p[0], P = h.p[h.p.length - 1]; etat.cap = Math.round((Math.atan2(P[0] - T[0], -(P[1] - T[1])) / Math.PI * 180 + 360) % 360); }
+            if (w && Date.now() - w.t < 3 * 3600e3) { etat.ventVitesse = Math.round(w.s); etat.ventDirection = Math.round(w.d); }
           } catch (e) {}
           etat.trous = ordre.map(n => { const h = D.holes.find(x => x.n === n), p = h && h.p[h.p.length - 1];
             return p ? {n, par: course.par[n - 1], lat: pr.lat0 - p[1] / pr.my, lon: pr.lon0 + p[0] / pr.mx} : null; }).filter(Boolean);

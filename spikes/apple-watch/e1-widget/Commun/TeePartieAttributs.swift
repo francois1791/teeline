@@ -19,7 +19,8 @@ struct TeePartieAttributs: ActivityAttributes {
         var fin: Bool           // partie finie
         var distance: Int?      // mètres jusqu'au drapeau ; vide si la position n'est pas connue
         var phase: String       // "jeu" ou "trou" (trou fini)
-        var vent: String?       // par exemple « 12 km/h · de face » ; vide si le vent n'est pas connu
+        var ventVitesse: Int?   // km/h ; vide si le vent n'est pas connu
+        var ventSens: String?   // "FACE", "DOS", "GAUCHE", "DROITE" : par rapport à la ligne joueur → drapeau
     }
     var partie: String
     var parcours: String
@@ -84,6 +85,27 @@ final class TeeJeu: NSObject, CLLocationManagerDelegate {
         return CLLocation(latitude: t.lat, longitude: t.lon)
     }
 
+    /// Vent relevé par l'app : vitesse (km/h), direction d'où il vient (degrés), et cap du trou (départ → drapeau) en secours.
+    var ventVitesse: Int?
+    var ventDirection: Double?
+    var capTrou: Double?
+
+    /// Le vent en mots, par rapport à la ligne entre le joueur et le drapeau (ou à celle du trou, sans position).
+    func ventSens(_ trou: Int) -> String? {
+        guard ventVitesse != nil, let d = ventDirection else { return nil }
+        var cap = capTrou
+        if let p = position, p.horizontalAccuracy >= 0, Date().timeIntervalSince(p.timestamp) < 60,
+           let f = drapeau(trou), p.distance(from: f) > 5, p.distance(from: f) <= 999 {
+            let la1 = p.coordinate.latitude * .pi / 180, la2 = f.coordinate.latitude * .pi / 180
+            let dl = (f.coordinate.longitude - p.coordinate.longitude) * .pi / 180
+            cap = (atan2(sin(dl) * cos(la2), cos(la1) * sin(la2) - sin(la1) * cos(la2) * cos(dl)) * 180 / .pi + 360)
+                .truncatingRemainder(dividingBy: 360)
+        }
+        guard let cap else { return nil }
+        let rel = (d - cap + 720).truncatingRemainder(dividingBy: 360)
+        return rel < 45 || rel >= 315 ? "FACE" : (rel < 135 ? "DROITE" : (rel < 225 ? "DOS" : "GAUCHE"))
+    }
+
     func distance(_ trou: Int) -> Int? {
         guard let p = position, p.horizontalAccuracy >= 0, Date().timeIntervalSince(p.timestamp) < 60,
               let d = drapeau(trou) else { return nil }
@@ -127,18 +149,18 @@ final class TeeJeu: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 
-    /// Met la distance à jour dans le bloc, au plus toutes les 4 secondes.
+    /// Met la distance et le sens du vent à jour dans le bloc, au plus toutes les 4 secondes.
     private func rafraichir() async {
         guard let a = activite else { return }
         var e = a.content.state
-        guard e.phase != "trou", !e.fin else { return }
-        let d = distance(e.trou)
-        if let d, let avant = e.distance, abs(d - avant) < 2 { return }
-        if d == e.distance { return }
+        guard !e.fin else { return }
+        let d = distance(e.trou), sens = ventSens(e.trou)
+        var change = sens != e.ventSens
+        if let d, let avant = e.distance { if abs(d - avant) >= 2 { change = true } } else if d != e.distance { change = true }
         let m = Date()
-        guard m.timeIntervalSince(derniereMaj) >= 4 else { return }
+        guard change, m.timeIntervalSince(derniereMaj) >= 4 else { return }
         derniereMaj = m
-        e.distance = d
+        e.distance = d; e.ventSens = sens
         await a.update(ActivityContent(state: e, staleDate: nil))
     }
 
