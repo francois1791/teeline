@@ -874,9 +874,11 @@ body.game #gBot .rem{display:block!important;text-align:left!important;flex:none
 body.game #remV{display:flex!important;align-items:baseline;gap:8px;font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)!important;background:none!important;padding:0!important;transform:none!important;white-space:nowrap}
 body.game #remV .u{font-size:32px;letter-spacing:0;color:var(--mu)}
 body.game #remS{display:block;margin-top:14px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
-/* sans GPS fiable (mode démo) : la raison en rouge ; « · réglages » se touche dans l'app iPhone (zone de toucher agrandie sans bouger la mise en page) */
-body.game #remS.gpsKo{color:var(--ko)!important}
-body.game #remS.gpsReg{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin:4px 0 -10px;-webkit-tap-highlight-color:transparent}
+/* sans GPS fiable (mode démo) : la raison remplace « au drapeau », en clair plein, un carré vermillon devant (le panneau est sombre depuis le 20 déc. :
+   du rouge ne s'y lirait pas). Dans l'app iPhone, « réglages » est souligné : un toucher court sur la raison ouvre les réglages (voir reglagesGps). */
+body.game #gBot #remS.gpsKo{opacity:1!important}
+body.game #gBot #remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;background:var(--ac)}
+body.game #gBot #remS .regl{text-decoration:underline;text-underline-offset:3px}
 body.game #gBot #ball,body.game #gBot #nextTee{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))!important;width:auto!important;
   height:64px!important;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;
   display:flex!important;align-items:center;justify-content:center;gap:12px;box-shadow:none!important;overflow:hidden;transform:none!important;opacity:1}
@@ -2320,10 +2322,11 @@ function updateDist(){updateDist0();aide();}
 function updateDist0(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';
-  // en partie sans GPS fiable (mode démo), la raison s'écrit en rouge à la place de « au drapeau » (test complet, P-05) ;
-  // dans l'app iPhone, si la position est refusée, la toucher ouvre les réglages de Tee Line
+  // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05) ;
+  // dans l'app iPhone, si la position est refusée, « · réglages » la suit : un toucher court dessus ouvre les réglages de Tee Line
   const raison=mode==='game'&&demoOn&&!REV?gpsRaison:'';
-  const sous=(t,ko)=>{remS.textContent=t;remS.classList.toggle('gpsKo',!!ko);const r=!!ko&&gpsReg;remS.classList.toggle('gpsReg',r);if(r)remS.setAttribute('role','button');else remS.removeAttribute('role');};
+  const sous=(t,ko)=>{const r=!!ko&&gpsReg;remS.textContent=t;if(r){const a=document.createElement('span');a.className='regl';a.textContent='réglages';remS.append(' · ',a);}
+    remS.classList.toggle('gpsKo',!!ko);remS.classList.toggle('gpsReg',r);};
   sous(REV?'trou pas fini':raison||(demoOn?'touchez la carte':'attente du GPS'),raison);
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';sous(`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`);updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
@@ -2336,7 +2339,13 @@ function updateDist0(){
 let demoOn=false,gpsRaison='',gpsReg=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
 function demo(why,court,reg){demoOn=true;gpsAcc=null;gpsRaison=court||'GPS indisponible';gpsReg=!!reg;setStatus('demo','Mode démo',`${why}. Touchez la carte pour placer le joueur.`,'Démo : touchez la carte pour placer la balle');if(mode==='game')updateDist();}
 let gpsFix=0; // heure du dernier bon point GPS (0 : aucun encore)
-document.getElementById('remS').addEventListener('click',()=>{if(gpsReg&&demoOn&&window.TeeGeo&&window.TeeGeo.reglages)window.TeeGeo.reglages();});
+/* app iPhone, position refusée ou localisation coupée : un toucher court sur la raison (« position refusée · réglages ») ouvre les réglages de Tee Line.
+   Appelée par le panneau-bouton, qui reçoit tous les touchers (la raison est posée dessus, sans les prendre) : l'appui long et le glisser marchent partout. */
+function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
+  const el=document.getElementById('remS'),lien=el.querySelector('.regl');if(!lien)return false;
+  const r=el.getBoundingClientRect(),d=lien.getBoundingClientRect().right,m=14;
+  if(e.clientX<r.left-m||e.clientX>d+m||e.clientY<r.top-m||e.clientY>r.bottom+m)return false;
+  window.TeeGeo.reglages();return true;}
 function startGps(){
   const GEO=window.TeeGeo; // GPS d'iOS dans l'app iPhone, du navigateur ailleurs (voir en haut de la page)
   if(!GEO){demo('Pas de GPS sur cet appareil','pas de GPS');return;}
@@ -2356,7 +2365,7 @@ function startGps(){
     // signal perdu en cours de route (sous les arbres, téléphone en poche) : on garde la dernière position, sans passer en démo,
     // sinon un simple toucher sur la carte déplacerait la balle
     if(gpsFix&&err.code!==1){gpsAcc=null;setStatus('','Signal GPS perdu','Dernière position gardée','GPS perdu');return;}
-    if(err.code===1)demo(err.coupee?'Localisation coupée dans les réglages':'Localisation refusée ou bloquée ici',(err.coupee?'localisation coupée':'position refusée')+(GEO.natif?' · réglages':''),GEO.natif);
+    if(err.code===1)demo(err.coupee?'Localisation coupée dans les réglages':'Localisation refusée ou bloquée ici',err.coupee?'localisation coupée':'position refusée',GEO.natif);
     else demo('GPS indisponible','GPS indisponible');
   };
   try{GEO.suivre(ok,ko,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
@@ -2848,7 +2857,7 @@ function noteOff(){if(noteOff.f)noteOff.f();}
  const fin=e=>{if(!down)return;down=false;
   if(drag){drag=false;ouvre(dx<-W/2);return;}
   const court=dir===1&&now()-t0<350;stop();
-  if(court&&e.type==='pointerup'&&!gb.classList.contains('note'))toast('Maintenez le panneau pour marquer votre balle.');};
+  if(court&&e.type==='pointerup'&&!gb.classList.contains('note')&&!reglagesGps(e))toast('Maintenez le panneau pour marquer votre balle.');};
  ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,fin));
  ballB.addEventListener('contextmenu',e=>e.preventDefault());
  /* clavier et lecteurs d'écran : pas d'appui long possible, l'activation simple marque la balle */
