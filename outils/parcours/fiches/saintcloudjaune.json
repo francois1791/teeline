@@ -12,5 +12,7 @@
   "way": "22752042"
  },
  "nom_trous": "Jaune n°",
- "notes_plus": "Trous 6 et 18 : départs estimés (la ligne d'OpenStreetMap commence plus près du green que la carte) ; à confirmer sur place."
+ "notes_plus": [
+  "Trous 6 et 18 : départs estimés, la ligne d'OpenStreetMap commence plus près du green que la carte."
+ ]
 }
