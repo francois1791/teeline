@@ -1,7 +1,8 @@
-// PROTOTYPE (étape É1) — Tee Line : le bloc de l'écran verrouillé qui marque la balle sans ouvrir l'app.
+// PROTOTYPE (étape É1) — Tee Line : le bloc de l'écran verrouillé (distance au drapeau, coups, vent).
+// Le bloc ne fait qu'informer : le toucher ouvre l'app. Seul le bouton Action peut marquer la balle hors de l'app.
 // Cibles Xcode : « App » ET « TeeLineWidgetsExtension » (le même fichier, copié dans les deux).
 // Contient : ce que le bloc affiche (TeePartieAttributs), le suivi de la partie hors de l'app (TeeJeu),
-// et les deux gestes du bloc (MarquerBalleIntent, FinirTrouIntent).
+// et le geste du bouton Action (MarquerBalleIntent).
 import ActivityKit
 import AppIntents
 import CoreLocation
@@ -17,9 +18,8 @@ struct TeePartieAttributs: ActivityAttributes {
         var trousJoues: Int
         var fin: Bool           // partie finie
         var distance: Int?      // mètres jusqu'au drapeau ; vide si la position n'est pas connue
-        var phase: String       // "jeu" ; "note" = coup noté, annulable jusqu'à noteFin ; "trou" = trou fini
-        var noteDebut: Date?
-        var noteFin: Date?
+        var phase: String       // "jeu" ou "trou" (trou fini)
+        var vent: String?       // par exemple « 12 km/h · de face » ; vide si le vent n'est pas connu
     }
     var partie: String
     var parcours: String
@@ -36,7 +36,7 @@ struct TeeTrou: Codable {
 
 /// Un geste fait hors de l'app (bloc ou bouton Action), gardé jusqu'à ce que l'app le range dans la partie.
 struct TeeAction: Codable {
-    var genre: String       // "coup", "fin" (balle dans le trou), "suivant" (trou suivant)
+    var genre: String       // "coup"
     var trou: Int
     var t: Double           // heure, en millisecondes
     var lat: Double?
@@ -48,7 +48,6 @@ struct TeeAction: Codable {
 @MainActor
 final class TeeJeu: NSObject, CLLocationManagerDelegate {
     static let shared = TeeJeu()
-    static let delaiAnnuler: TimeInterval = 5
 
     private let gps = CLLocationManager()
     private var enFond: CLBackgroundActivitySession?
@@ -128,21 +127,19 @@ final class TeeJeu: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 
-    /// Met la distance à jour dans le bloc, au plus toutes les 4 secondes, et referme un « coup noté » dépassé.
+    /// Met la distance à jour dans le bloc, au plus toutes les 4 secondes.
     private func rafraichir() async {
         guard let a = activite else { return }
         var e = a.content.state
+        guard e.phase != "trou", !e.fin else { return }
+        let d = distance(e.trou)
+        if let d, let avant = e.distance, abs(d - avant) < 2 { return }
+        if d == e.distance { return }
         let m = Date()
-        var change = false
-        if e.phase == "note", let f = e.noteFin, m >= f { e.phase = "jeu"; e.noteDebut = nil; e.noteFin = nil; change = true }
-        if e.phase != "trou", !e.fin {
-            let d = distance(e.trou)
-            if let d, let avant = e.distance { if abs(d - avant) >= 2 { e.distance = d; change = true } }
-            else if d != e.distance { e.distance = d; change = true }
-        }
-        guard change, m.timeIntervalSince(derniereMaj) >= 4 || e.phase != a.content.state.phase else { return }
+        guard m.timeIntervalSince(derniereMaj) >= 4 else { return }
         derniereMaj = m
-        await a.update(ActivityContent(state: e, staleDate: e.phase == "note" ? e.noteFin : nil))
+        e.distance = d
+        await a.update(ActivityContent(state: e, staleDate: nil))
     }
 
     /// Attend au plus 3 secondes une position récente (cas du bouton Action, app fermée).
@@ -155,54 +152,18 @@ final class TeeJeu: NSObject, CLLocationManagerDelegate {
         return position
     }
 
-    // MARK: Les gestes
+    // MARK: Le bouton Action
 
-    /// Partie sombre du bloc, ou bouton Action : marque la balle ici. Un second toucher dans les 5 secondes annule.
-    /// Quand le trou est fini, le même toucher passe au trou suivant.
+    /// Marque la balle ici (un coup de plus), sans ouvrir l'app. L'app rangera le coup à son retour à l'écran.
     func marquer() async {
         guard let a = activite else { return }
         var e = a.content.state
-        guard !e.fin else { return }
-        let m = Date()
-
-        if e.phase == "note", let f = e.noteFin, m < f {
-            var q = attente
-            if let i = q.lastIndex(where: { $0.genre == "coup" }) { q.remove(at: i) }
-            attente = q
-            e.coups = max(0, e.coups - 1); e.phase = "jeu"; e.noteDebut = nil; e.noteFin = nil
-            await a.update(ActivityContent(state: e, staleDate: nil))
-            return
-        }
-
-        if e.phase == "trou" {
-            let liste = trous
-            guard let i = liste.firstIndex(where: { $0.n == e.trou }), i + 1 < liste.count else { return }
-            attente.append(TeeAction(genre: "suivant", trou: e.trou, t: m.timeIntervalSince1970 * 1000))
-            let s = liste[i + 1]
-            e.trou = s.n; e.par = s.par; e.coups = 0; e.phase = "jeu"; e.distance = distance(s.n)
-            await a.update(ActivityContent(state: e, staleDate: nil))
-            return
-        }
-
-        let p = await positionFraiche()
-        attente.append(TeeAction(genre: "coup", trou: e.trou, t: m.timeIntervalSince1970 * 1000,
-                                 lat: p?.coordinate.latitude, lon: p?.coordinate.longitude, prec: p?.horizontalAccuracy))
-        let fin = Date().addingTimeInterval(TeeJeu.delaiAnnuler)
-        e.coups += 1; e.phase = "note"; e.noteDebut = Date(); e.noteFin = fin
-        e.distance = distance(e.trou) ?? e.distance
-        await a.update(ActivityContent(state: e, staleDate: fin))
-    }
-
-    /// Partie verte du bloc : la balle est dans le trou.
-    func finir() async {
-        guard let a = activite else { return }
-        var e = a.content.state
         guard !e.fin, e.phase != "trou" else { return }
-        attente.append(TeeAction(genre: "fin", trou: e.trou, t: Date().timeIntervalSince1970 * 1000))
-        e.coups += 1                       // le coup qui rentre, comme dans l'app
-        e.score += e.coups - e.par
-        e.trousJoues += 1
-        e.phase = "trou"; e.noteDebut = nil; e.noteFin = nil
+        let p = await positionFraiche()
+        attente.append(TeeAction(genre: "coup", trou: e.trou, t: Date().timeIntervalSince1970 * 1000,
+                                 lat: p?.coordinate.latitude, lon: p?.coordinate.longitude, prec: p?.horizontalAccuracy))
+        e.coups += 1
+        e.distance = distance(e.trou) ?? e.distance
         await a.update(ActivityContent(state: e, staleDate: nil))
     }
 }
@@ -214,17 +175,6 @@ struct MarquerBalleIntent: LiveActivityIntent {
 
     func perform() async throws -> some IntentResult {
         await TeeJeu.shared.marquer()
-        return .result()
-    }
-}
-
-@available(iOS 17.0, *)
-struct FinirTrouIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Balle dans le trou"
-    static var description = IntentDescription("Finit le trou en cours.")
-
-    func perform() async throws -> some IntentResult {
-        await TeeJeu.shared.finir()
         return .result()
     }
 }

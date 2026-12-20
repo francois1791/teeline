@@ -1,26 +1,25 @@
-# Étape É1 · Le bloc de l'écran verrouillé « Marquer la balle » (prototype)
+# Étape É1 · Le bloc de l'écran verrouillé (prototype)
 
-D'après la planche **COUP-5-sans-app** du canvas. Code **non compilé** par Claude (pas de Mac) : envoyer une capture s'il y a du rouge.
+Choix de francois le 20/12 : **le bloc informe, il ne fait rien d'autre**. Pas de bouton dedans ; le toucher ouvre Tee Line.
 
-## Ce que ça fait
+## Ce qu'il affiche
 
-- **Partie sombre** : la distance au drapeau. Un toucher marque la balle à l'endroit où est l'iPhone ; la partie se remplit pendant 5 secondes ; un second toucher pendant ce temps annule.
-- **Partie verte (drapeau)** : la balle est dans le trou. Le bloc affiche le résultat du trou ; un toucher sur la partie sombre passe au trou suivant.
-- **Bouton Action** : raccourci « Marquer la balle » (Réglages › Bouton Action › Raccourci › Tee Line).
-- Les coups marqués hors de l'app sont gardés par l'iPhone, puis rangés dans la partie dès que l'app revient à l'écran (la page se recharge une fois).
+- Le trou et son par, la **distance au drapeau** en grand (rien au-delà de 999 m), le **nombre de coups**, le **vent** (vitesse et sens par rapport au trou) quand l'app l'a relevé.
+- Trou fini : le nombre de coups et le score. Partie finie : le score.
+- Une seule partie à la fois : la plus récente qui n'est pas finie.
+- **Bouton Action** (facultatif) : raccourci « Marquer la balle » (Réglages › Bouton Action › Raccourci › Tee Line). Le coup est rangé dans la partie au retour dans l'app.
 
 ## Comment c'est fait
 
-- `Commun/TeePartieAttributs.swift` (dans les deux cibles) : l'état du bloc, `TeeJeu` (position en continu, gestes en attente), les deux gestes.
-- `App/TeeNatifPlugin.swift` : le pont appelé par la page (`liveMaj`, `liveFin`, `prendre`).
+- `Commun/TeePartieAttributs.swift` (dans les deux cibles) : l'état du bloc, `TeeJeu` (position en continu, coups en attente), le geste du bouton Action.
+- `App/TeeNatifPlugin.swift` : le pont appelé par la page (`liveMaj`, `liveFin`, `prendre`), un appel après l'autre.
 - `App/MonControleur.swift` : le script espion (aucun fichier web modifié), le raccourci du bouton Action, la réception des fichiers de la montre.
 - `TeeLineWidgets/` : le dessin du bloc.
-- Installation : `node spikes/apple-watch/s2-enregistreur/installer.mjs` (copie les fichiers, ajoute la position en arrière-plan à Info.plist).
+- Installation : `node spikes/apple-watch/s2-enregistreur/installer.mjs`.
 
-## Limites connues, à essayer
+## Limites connues
 
-- Un bouton de bloc n'agit que si l'iPhone est déverrouillé (Face ID). Lunettes de soleil, casquette : à essayer.
-- Bouton Action téléphone verrouillé, app fermée : pas garanti par la documentation d'Apple.
-- La position est suivie en continu pendant la partie (pastille bleue en haut de l'écran) : effet sur la batterie à mesurer.
-- La position est celle de l'iPhone : s'il est dans le sac, c'est la position du sac.
-- Drapeaux déplacés par un contributeur : pas pris en compte par le bloc (il lit le drapeau du fichier du parcours).
+- La position est suivie en continu pendant la partie (pastille bleue) : effet sur la batterie à mesurer.
+- La distance est celle de l'iPhone : s'il est dans le sac, c'est la distance du sac au drapeau.
+- Le vent n'apparaît que si l'app l'a relevé dans les 3 dernières heures.
+- Drapeaux déplacés par un contributeur : pas pris en compte par le bloc.

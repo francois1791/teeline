@@ -3,8 +3,8 @@
 // Remplace le contrôleur de Capacitor (dans SceneDelegate.swift) pour :
 //   1. enregistrer le plugin local TeeNatif ;
 //   2. glisser dans la page un petit script « espion » qui lit la partie en cours (localStorage,
-//      clé « golfPhare.partie.v1 », etc.), tient le bloc de l'écran verrouillé à jour, et range dans la partie
-//      les coups marqués hors de l'app ;
+//      clé « golfPhare.partie.v1 », etc.), tient le bloc de l'écran verrouillé à jour (distance, coups, vent),
+//      et range dans la partie les coups marqués avec le bouton Action ;
 //   3. recevoir les fichiers de l'Enregistreur de la montre (S2) ;
 //   4. déclarer le raccourci « Marquer la balle » pour le bouton Action.
 // AUCUN fichier de la web app n'est modifié.
@@ -87,13 +87,22 @@ class MonControleur: CAPBridgeViewController {
         const fini = !!(G.done && G.done[trou]);
         const etat = {partie: G.id || 'sans-id', parcours: course.nom, nbTrous: ordre.length,
                       trou, par: course.par[trou - 1], coups: coupsDe(G, trou), score, trousJoues, fini};
-        const cle2 = JSON.stringify(etat); if (cle2 === dernier) return; dernier = cle2;
         const D = await donnees(id);
         if (D && D.proj && D.holes) {
           const pr = D.proj;
+          // vent : celui que l'app a déjà relevé (gardé 3 h), rapporté à la direction du trou
+          try {
+            const w = JSON.parse(sessionStorage.getItem('tee.vent.' + id)), h = D.holes.find(x => x.n === trou);
+            if (w && h && Date.now() - w.t < 3 * 3600e3) {
+              const T = h.p[0], P = h.p[h.p.length - 1], cap = (Math.atan2(P[0] - T[0], -(P[1] - T[1])) / Math.PI * 180 + 360) % 360;
+              const rel = (w.d - cap + 360) % 360, v = Math.round(w.s);
+              etat.vent = v < 2 ? 'calme' : v + ' km/h · ' + (rel < 45 || rel >= 315 ? 'de face' : rel < 135 ? 'de droite' : rel < 225 ? 'dans le dos' : 'de gauche');
+            }
+          } catch (e) {}
           etat.trous = ordre.map(n => { const h = D.holes.find(x => x.n === n), p = h && h.p[h.p.length - 1];
             return p ? {n, par: course.par[n - 1], lat: pr.lat0 - p[1] / pr.my, lon: pr.lon0 + p[0] / pr.mx} : null; }).filter(Boolean);
         }
+        const cle2 = JSON.stringify(etat); if (cle2 === dernier) return; dernier = cle2;
         appel('liveMaj', etat);
       };
 
@@ -138,12 +147,18 @@ class MonControleur: CAPBridgeViewController {
 
       Storage.prototype.setItem = function (k, v) {
         if (gel && this === window.localStorage && RE.test(k)) return;
-        set.call(this, k, v); try { if (this === window.localStorage) lire(k, v); } catch (e) { log('erreur ' + e.message); } };
+        set.call(this, k, v); try { if (this === window.localStorage) lire(k, v); else if (this === window.sessionStorage && /^tee\.vent\./.test(k)) relire(); } catch (e) { log('erreur ' + e.message); } };
       Storage.prototype.removeItem = function (k) {
         if (gel && this === window.localStorage && RE.test(k)) return;
-        rem.call(this, k); try { if (this === window.localStorage) lire(k, null); } catch (e) { log('erreur ' + e.message); } };
+        rem.call(this, k); try { if (this === window.localStorage && RE.test(k)) relire(); } catch (e) { log('erreur ' + e.message); } };
 
-      const relire = () => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (RE.test(k)) lire(k, localStorage.getItem(k)); } } catch (e) { log('erreur ' + e.message); } };
+      // Une seule partie à l'écran verrouillé : la plus récente qui n'est pas finie.
+      const relire = () => { try {
+        let cle = null, vu = -1;
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!RE.test(k)) continue;
+          try { const g = JSON.parse(localStorage.getItem(k)); if (g && !g.fin && !g.mj && (g.vu || 0) > vu) { vu = g.vu || 0; cle = k; } } catch (e) {} }
+        if (cle) lire(cle, localStorage.getItem(cle)); else { dernier = ''; appel('liveFin', {immediat: true}); }
+      } catch (e) { log('erreur ' + e.message); } };
       // À l'ouverture et à chaque retour dans l'app : d'abord ranger les gestes en attente, puis redire l'état au bloc.
       const retour = () => reprendre().then(() => { if (!gel) { dernier = ''; relire(); } });
       charger().then(retour);

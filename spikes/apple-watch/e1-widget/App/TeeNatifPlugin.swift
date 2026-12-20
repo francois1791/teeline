@@ -17,8 +17,20 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "prendre", returnType: CAPPluginReturnPromise),
     ]
 
+    /// Les appels passent l'un après l'autre : deux appels en même temps créaient deux blocs.
+    private var file: Task<Void, Never>?
+    private func aLaSuite(_ travail: @escaping @MainActor () async -> Void) {
+        DispatchQueue.main.async {
+            let avant = self.file
+            self.file = Task { @MainActor in
+                await avant?.value
+                await travail()
+            }
+        }
+    }
+
     /// Démarre le bloc de cette partie s'il n'existe pas, sinon le met à jour.
-    /// Paramètres : partie, parcours, nbTrous, trou, par, coups, score, trousJoues, fini (trou fini),
+    /// Paramètres : partie, parcours, nbTrous, trou, par, coups, score, trousJoues, fini (trou fini), vent (texte),
     /// trous = [{n, par, lat, lon}] dans l'ordre de jeu.
     @objc func liveMaj(_ call: CAPPluginCall) {
         guard #available(iOS 17.0, *) else {
@@ -39,8 +51,9 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
             nbTrous: call.getInt("nbTrous") ?? 18)
         let par = call.getInt("par") ?? 4, coups = call.getInt("coups") ?? 0, score = call.getInt("score") ?? 0
         let joues = call.getInt("trousJoues") ?? 0, fini = call.getBool("fini") ?? false
+        let vent = call.getString("vent")
 
-        Task { @MainActor in
+        aLaSuite {
             let jeu = TeeJeu.shared
             // Des gestes faits hors de l'app attendent encore : le bloc a raison, on ne l'écrase pas.
             if !jeu.attente.isEmpty, Activity<TeePartieAttributs>.activities.contains(where: { $0.attributes.partie == id }) {
@@ -50,7 +63,7 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
             jeu.suivre()
             let etat = TeePartieAttributs.ContentState(
                 trou: trou, par: par, coups: coups, score: score, trousJoues: joues, fin: false,
-                distance: jeu.distance(trou), phase: fini ? "trou" : "jeu", noteDebut: nil, noteFin: nil)
+                distance: jeu.distance(trou), phase: fini ? "trou" : "jeu", vent: vent)
             // une seule partie affichée à la fois
             for a in Activity<TeePartieAttributs>.activities where a.attributes.partie != id {
                 await a.end(nil, dismissalPolicy: .immediate)
@@ -78,7 +91,7 @@ public class TeeNatifPlugin: CAPPlugin, CAPBridgedPlugin {
         guard #available(iOS 17.0, *) else { call.resolve(["ok": false]); return }
         let immediat = call.getBool("immediat") ?? false
         let score = call.getInt("score"), joues = call.getInt("trousJoues")
-        Task { @MainActor in
+        aLaSuite {
             TeeJeu.shared.arreter()
             TeeJeu.shared.attente = []
             for a in Activity<TeePartieAttributs>.activities {
