@@ -2,7 +2,7 @@
 // On compare la distance affichée « AU DRAPEAU » à un calcul indépendant (géodésique WGS84, bibliothèque de C. Karney).
 import fs from 'node:fs';
 import path from 'node:path';
-import { test, expect, sansErreur, DEPOT, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
+import { test, expect, sansErreur, BANC, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
   distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices } from '../outils/aide.mjs';
 
 test.use(rapide);
@@ -42,8 +42,8 @@ for (const [id, g] of Object.entries(GOLFS)) {
       }
     }
     await info.attach(`distances-${id}.json`, { body: JSON.stringify(mesures, null, 1), contentType: 'application/json' });
-    fs.mkdirSync(path.join(DEPOT, 'docs', 'tests', 'mesures'), { recursive: true });
-    fs.writeFileSync(path.join(DEPOT, 'docs', 'tests', 'mesures', `distances-${id}.json`), JSON.stringify(mesures, null, 1));
+    fs.mkdirSync(path.join(BANC, 'docs', 'tests', 'mesures'), { recursive: true });
+    fs.writeFileSync(path.join(BANC, 'docs', 'tests', 'mesures', `distances-${id}.json`), JSON.stringify(mesures, null, 1));
     const pire = mesures.reduce((a, m) => Math.abs(m.ecart) > Math.abs(a.ecart) ? m : a);
     console.log(`${g.nom} : ${mesures.length} mesures, pire écart ${pire.ecart} m (trou ${pire.trou}, ${pire.vrai} m)`);
     sansErreur(journal);

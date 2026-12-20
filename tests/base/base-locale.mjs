@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
-export const DEPOT = path.resolve(ICI, '..', '..');
+export const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.resolve(ICI, '..', '..'); // TEE_APP : une autre copie de l'app
 
 // Ce que Supabase fournit d'office et que nos scripts supposent présent :
 // les rôles des requêtes (anon = sans compte, authenticated = connecté), le schéma auth

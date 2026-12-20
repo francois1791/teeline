@@ -7,7 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 
-const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+// TEE_APP=/chemin : sert une autre copie de l'app que celle où sont les tests (voir outils/aide.mjs)
+const RACINE = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PORT = +(process.env.TEE_PORT || 8765);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',

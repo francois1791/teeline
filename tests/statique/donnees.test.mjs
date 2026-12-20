@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); // TEE_APP : une autre copie de l'app
 export const PARCOURS = {
   // couleurs de départ proposées par l'app (beta/index.html, COURSES … tees)
   phare: { fichier: 'data.json', trous: 18, par: 69, couleurs: ['white', 'yellow', 'blue', 'red'] },

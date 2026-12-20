@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); // TEE_APP : une autre copie de l'app
 const lire = f => fs.readFileSync(path.join(DEPOT, f), 'utf8');
 const existe = f => fs.existsSync(path.join(DEPOT, f));
 

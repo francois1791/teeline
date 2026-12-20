@@ -5,12 +5,12 @@
 import { test, expect, GOLFS, CHEMIN, ouvrirParcours, demarrerPartie, rapide, espionGps, gps, versLatLon, marche, etatPartie } from '../outils/aide.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEPOT } from '../outils/aide.mjs';
+import { BANC } from '../outils/aide.mjs';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'mesures avec les outils de Chrome');
 test.use(rapide);
 
-const MESURES = path.join(DEPOT, 'docs', 'tests', 'mesures');
+const MESURES = path.join(BANC, 'docs', 'tests', 'mesures');
 function noter(nom, donnees) {
   fs.mkdirSync(MESURES, { recursive: true });
   fs.writeFileSync(path.join(MESURES, `${nom}.json`), JSON.stringify(donnees, null, 1));

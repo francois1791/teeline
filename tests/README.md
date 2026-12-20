@@ -57,6 +57,16 @@ TEE_CHEMIN=/ npm test
 
 Autres réglages : `TEE_WORKERS=3` lance 3 tests en même temps (2 par défaut) ; `TEE_PORT` change le port du petit serveur local (8765 par défaut).
 
+### Tester une autre copie de l'app
+
+Par défaut, les tests visent l'app rangée dans la même copie du dépôt qu'eux. Pour tester une autre copie (par exemple une branche de correction pas encore fusionnée), sans y copier les tests :
+
+```sh
+TEE_APP=/chemin/complet/vers/cette/copie npm test
+```
+
+Le serveur local sert alors cette copie, et les contrôles de fichiers et de base la lisent. Les captures et les mesures s'écrivent toujours ici, dans `docs/tests/`.
+
 ## Lire les résultats
 
 - `✓` vert : le test est passé.
@@ -79,6 +89,7 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 | `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau, y compris un parcours jamais ouvert |
 | `e2e/08-ecrans.spec.mjs` | 3 tailles d'iPhone, paysage, 4 styles de carte, captures de tous les écrans |
 | `e2e/09-robustesse.spec.mjs` | 300 appuis au hasard en pleine partie (le « singe ») |
+| `e2e/10-corrections.spec.mjs` | corrections P-01, P-03 et P-05 du rapport (GPS d'iOS avec un faux iPhone, liens dans l'app, raison du GPS sous la distance) ; sautés tant que l'app testée n'a pas ces corrections |
 | `base/` | base de test locale et ses règles d'accès |
 | `statique/` | contrôles des fichiers, sans navigateur |
 | `outils/` | le petit serveur local, le faux Supabase, les fonctions communes |

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); // TEE_APP : une autre copie de l'app
 const git = (...a) => execFileSync('git', a, { cwd: DEPOT, maxBuffer: 1 << 30, encoding: 'utf8' });
 
 // Motifs de secrets connus (jamais de faux positifs sur une clé « publishable » ou « anon », faites pour être publiques)

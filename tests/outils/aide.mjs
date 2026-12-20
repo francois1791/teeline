@@ -9,10 +9,14 @@ import { fileURLToPath } from 'node:url';
 import geo from 'geographiclib-geodesic';
 
 export { expect };
-export const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+// BANC : la copie du dépôt où sont ces tests. Les captures et les mesures s'y écrivent (docs/tests/).
+// DEPOT : le dossier de l'app à tester. Par défaut le même. Pour tester une autre copie de l'app
+// (une branche de correction, par exemple) sans y copier les tests : TEE_APP=/chemin/complet/vers/cette/copie
+export const BANC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : BANC;
 // Version testée : la bêta (/beta/) par défaut, ou l'app principale avec TEE_CHEMIN=/
 export const CHEMIN = process.env.TEE_CHEMIN || '/beta/';
-export const CAPTURES = path.join(DEPOT, 'docs', 'tests', 'captures');
+export const CAPTURES = path.join(BANC, 'docs', 'tests', 'captures');
 
 export const GOLFS = {
   phare: { fichier: 'data.json', nom: 'Le Phare', cle: 'golfPhare', trous: 18, par: 69, depart: 'white' },
