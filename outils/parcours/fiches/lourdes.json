@@ -8,5 +8,8 @@
  "osm": {
   "fichier": "lourdes-pyrenees-golf-club-w192151419.osm",
   "way": "192151419"
- }
+ },
+ "garder_sens": [
+  18
+ ]
 }

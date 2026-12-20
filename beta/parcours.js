@@ -19,5 +19,16 @@ export const PARCOURS={
   montchoisy:{nom:'Mont Choisy',par:[4,4,4,3,5,4,5,3,4,4,3,5,4,5,3,4,3,5]},
   anahita:{nom:'Anahita',par:[4,5,4,5,3,4,4,3,4,4,4,3,5,4,4,4,3,5]},
   vieilletoulouse:{nom:'Vieille-Toulouse',par:[5,3,5,4,4,4,4,3,4,4,5,3,4,4,3,4,3,4]},
+  medocchateaux:{nom:'Médoc Châteaux',par:[4,5,4,4,3,4,4,3,4,5,4,3,4,5,4,4,3,4]},
+  medocvignes:{nom:'Médoc Vignes',par:[4,3,4,5,3,5,4,4,3,4,5,4,3,4,4,5,3,4]},
+  pau:{nom:'Pau',par:[4,3,4,4,4,3,5,4,4,5,3,4,3,5,3,4,4,3]},
+  artiguelouve:{nom:'Artiguelouve',par:[5,3,5,4,4,4,3,4,5,3,4,3,4,4,4,4,3,5]},
+  lourdes:{nom:'Lourdes',par:[4,3,4,3,5,5,4,4,5,4,4,3,4,4,4,4,5,3]},
+  planchetorte:{nom:'Planchetorte',par:[4,4,4,4,3,5,4,4,5,4,4,5,4,3,4,3,5,3]},
+  arcachon:{nom:'Arcachon',par:[4,3,5,4,3,4,5,4,5,5,3,5,4,4,3,4,3,4]},
+  saintes:{nom:'Saintes',par:[4,3,5,4,4,3,4,3,5,4,3,4,3,4,4,4,4,3]},
+  ariege:{nom:'Ariège',par:[4,4,4,3,5,3,5,4,4,3,5,3,4,4,4,5,3,4]},
+  montauban:{nom:'Montauban',par:[4,4,4,3,4,5,3,5,4,4,4,3,5,4,4,3,4,5]},
+  albi:{nom:'Albi',par:[4,4,3,5,4,4,5,4,3,4,3,4,5,3,4,5,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

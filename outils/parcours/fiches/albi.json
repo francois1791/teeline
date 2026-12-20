@@ -1,6 +1,6 @@
 {
  "id": "albi",
- "nom": "Golf d'Albi",
+ "nom": "UGOLF Albi Château de Lasbordes",
  "court": "Albi",
  "ville": "Albi",
  "zone": "Tarn",
@@ -8,5 +8,8 @@
  "osm": {
   "fichier": "ugolf-albi-r22000124.osm",
   "rel": "22000124"
- }
+ },
+ "garder_sens": [
+  4
+ ]
 }

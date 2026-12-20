@@ -1,6 +1,6 @@
 {
  "id": "arcachon",
- "nom": "Golf d'Arcachon",
+ "nom": "Golf International d'Arcachon",
  "court": "Arcachon",
  "ville": "La Teste-de-Buch",
  "zone": "Gironde",
@@ -9,5 +9,12 @@
   "fichier": "golf-d-arcachon-w482575201.osm",
   "way": "482575201"
  },
- "hors_contour": true
+ "hors_contour": true,
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "marge": 15
 }

@@ -8,5 +8,11 @@
  "osm": {
   "fichier": "golf-de-montauban-l-estang-w527691011.osm",
   "way": "527691011"
- }
+ },
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ]
 }

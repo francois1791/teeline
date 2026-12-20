@@ -61,8 +61,12 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | Parcours | Club | Carte | Relevée le | Dans l'app |
 |---|---|---|---|---|
 | `airial` | Golf de Moliets, parcours Airial, [golfmoliets.com](https://www.golfmoliets.com/) | officielle : par 31, 9 trous (blanc, jaune, bleu, rouge) | 19/12/2026 | identique |
+| `albi` | UGOLF Albi Château de Lasbordes, [jouer.golf](https://jouer.golf/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `anahita` | Anahita Golf Club, [yoursunlife.com/anahitagolf](https://www.yoursunlife.com/anahitagolf/) | à relever |  | pas de carte |
+| `arcachon` | Golf International d'Arcachon, [golfarcachon.org](https://www.golfarcachon.org/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge, orange) | 20/12/2026 | identique |
 | `arcangues` | Golf d'Arcangues, [golfdarcangues.com](https://www.golfdarcangues.com/) | officielle : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `ariege` | Ecogolf Ariège-Pyrénées, [ecogolf-ariege.fr](https://www.ecogolf-ariege.fr/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `artiguelouve` | Golf Bluegreen Pau-Artiguelouve, [bluegreen.fr/pau](https://bluegreen.fr/pau/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge, orange) | 20/12/2026 | identique |
 | `chantaco` | Golf de Chantaco, [chantaco.com](https://chantaco.com/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (82) |
 | `chiberta` | Golf de Chiberta, [golfchiberta.com](https://www.golfchiberta.com/) | officielle : par 70, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `heritage` | Heritage Golf Club, parcours Le Château, [heritagegolfclub.mu](https://heritagegolfclub.mu/) | à confirmer : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (84) |
@@ -70,14 +74,21 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | `ilbarritz` | Golf d'Ilbarritz, [golfilbarritz.com](https://www.golfilbarritz.com/) | officielle : par 32, 9 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `ileauxcerfs` | Île aux Cerfs Golf Club, [yoursunlife.com/resorts/ile-aux-cerfs](https://www.yoursunlife.com/resorts/ile-aux-cerfs/) | officielle : par 72, 18 trous (noir, blanc, jaune, rouge) | 20/12/2026 | écarts (1) |
 | `imperatrice` | Golf de Chiberta, parcours de L'Impératrice, [golfchiberta.com](https://www.golfchiberta.com/) | officielle : par 29, 9 trous (jaune, rouge, orange) | 20/12/2026 | identique |
+| `lourdes` | Lourdes Pyrénées Golf Club, [lpgc.fr](https://www.lpgc.fr/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `makila` | Makila Golf Club, [makilagolfclub.com](https://www.makilagolfclub.com/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `medocchateaux` | Cabot Bordeaux (Golf du Médoc), parcours Les Châteaux, [cabot.com/fr/bordeaux](https://cabot.com/fr/bordeaux/) | officielle : par 71, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `medocvignes` | Cabot Bordeaux (Golf du Médoc), parcours Les Vignes, [cabot.com/fr/bordeaux](https://cabot.com/fr/bordeaux/) | officielle : par 71, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `moliets` | Golf de Moliets, parcours Forêt et Océan, [golfmoliets.com](https://www.golfmoliets.com/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge) | 19/12/2026 | identique |
+| `montauban` | Golf de Montauban l'Estang, [golfdemontauban.fr](https://www.golfdemontauban.fr/) | officielle : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `montchoisy` | Mont Choisy Le Golf, [montchoisy.com/fr/golf-fr](https://www.montchoisy.com/fr/golf-fr/) | officielle : par 72, 18 trous (blanc, jaune, bleu, rouge, vert) | 20/12/2026 | identique |
+| `pau` | Pau Golf Club 1856, [paugolfclub.com](https://paugolfclub.com/) | officielle : par 69, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `phare` | Golf de Biarritz Le Phare, [golfbiarritz.com](https://golfbiarritz.com/) | officielle : par 69, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (3) |
 | `pinsolle` | Golf de Pinsolle, [golfdepinsolle.com](https://www.golfdepinsolle.com/) | officielle : par 36, 9 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `planchetorte` | Golf de Brive Planchetorte, [golf.brive.fr](https://golf.brive.fr/) | officielle : par 72, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
+| `saintes` | Golf de Saintes Louis Rouyer-Guillet, [golf-saintes.fr](https://www.golf-saintes.fr/) | officielle : par 68, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (5) |
 | `souraide` | Golf Epherra, [golf-basque.com](https://www.golf-basque.com/) | à relever |  | pas de carte |
-| `vieilletoulouse` | Golf Club de Toulouse, [golfclubdetoulouse.fr](https://www.golfclubdetoulouse.fr/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | parcours absent de l'app |
+| `vieilletoulouse` | Golf Club de Toulouse, [golfclubdetoulouse.fr](https://www.golfclubdetoulouse.fr/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 
 Ce qui reste à relever ou à confirmer :
 

@@ -63,7 +63,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -172,6 +172,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     gp = [Polygon(a['p']) for a in areas if a['k'] == 'green']
     for h in holes:   # sens de la ligne : elle doit finir sur un green
         d0 = min((g.distance(Point(h['p'][0])) for g in gp), default=0); d1 = min((g.distance(Point(h['p'][-1])) for g in gp), default=0)
+        if h['n'] in C.get('garder_sens', []): h['og'] = 0; continue   # sens vérifié à la main (le green du trou manque dans OSM)
         if d0 + 15 < d1: h['p'] = h['p'][::-1]; print('  ligne retournée trou', h['n'])
         h['og'] = round(min(d0, d1))
     for k, h in enumerate(holes):   # pas de green à un bout ni à l'autre : on garde le sens qui enchaîne avec les trous voisins
@@ -179,6 +180,15 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         pv = holes[k - 1]['p'][-1] if k else None; nx = holes[k + 1]['p'][0] if k + 1 < len(holes) else None
         cost = lambda p: (math.dist(pv, p[0]) if pv else 0) + (math.dist(p[-1], nx) if nx else 0)
         if cost(h['p'][::-1]) + 30 < cost(h['p']): h['p'] = h['p'][::-1]; print('  ligne retournée (enchaînement) trou', h['n'])
+    if C.get('greens_departs'):   # OSM a dessiné des aires de départ en « green » : un green sans drapeau près du départ d'un trou devient une aire de départ
+        fins = [Point(h['p'][-1]) for h in holes]; n0 = 0
+        for a in areas:
+            if a['k'] != 'green': continue
+            g = Polygon(a['p']).buffer(0)
+            if min(g.distance(q) for q in fins) < 10: continue
+            if any(g.distance(LineString(h['p'])) < 12 and L0.project(g.centroid) < .45 * L0.length for h in holes for L0 in [LineString(h['p'])]) or (g.area < 250 and min(g.distance(Point(h['p'][0])) for h in holes) < 30):
+                a['k'] = 'tee'; n0 += 1
+        print('  greens devenus aires de départ :', n0)
     pins = [h['p'][-1] for h in holes if not any(math.hypot(h['p'][-1][0] - q[0], h['p'][-1][1] - q[1]) < 25 for q in pins)] + pins
     def along(p, d):
         q = p[::-1]; acc = 0
@@ -191,6 +201,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     tees = []; est = []; rep = []; tpoly = [Polygon(a['p']) for a in areas if a['k'] == 'tee']
     aires = aires_des_trous(holes, tpoly) if C.get('departs') == 'aires' else None
     terrain = unary_union([Polygon(a['p']).buffer(0) for a in areas if a['k'] == 'course']).buffer(6)
+    interdit = unary_union([Polygon(a['p']).buffer(0) for a in areas if a['k'] in ('green', 'bunker', 'water') and len(a['p']) >= 3])
     for h in holes:
         L = LineString(h['p']); start = Point(h['p'][0]); got = {}
         dd = lambda p: L.length - L.project(Point(p)) + L.distance(Point(p))
@@ -205,8 +216,8 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
                     a = ch[0]; f = min(.88, max(.12, (want - a['lo']) / max(1e-6, a['hi'] - a['lo']))); q = Point(a['av'][0] + (a['ar'][0] - a['av'][0]) * f, a['av'][1] + (a['ar'][1] - a['av'][1]) * f)
                     if not a['t'].contains(q): q = a['t'].representative_point() if a['t'].distance(q) > 3 else q
                     tees.append(dict(c=c, p=[round(q.x, 1), round(q.y, 1)], h=h['n'])); continue
-                d = want
-                while d > L.length + 1 and not terrain.contains(Point(along(h['p'], d))): d -= 2   # jamais hors du golf
+                d = want; ok = lambda q: terrain.contains(q) and not interdit.buffer(4).contains(q)
+                while d > L.length + 1 and not ok(Point(along(h['p'], d))): d -= 2   # jamais hors du golf, ni sur un green, un bunker ou l'eau
                 p = along(h['p'], d); t = dict(c=c, p=p, h=h['n'])
                 if abs(want - L.length) > 20 or aires[h['n']]: t['est'] = 1; est.append((h['n'], c))
                 tees.append(t); continue
@@ -224,7 +235,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)
-    dem = np.fromfile(bil, '<f4').reshape(DH, DW).copy(); dem[dem < -50] = -2; dem = np.clip(dem, -3, 300)
+    dem = np.fromfile(bil, '<f4').reshape(DH, DW).copy(); dem[dem < -50] = -2; dem = np.clip(dem, -3, 3200)   # int16 au décimètre : jusqu'à 3276 m
     x0, z0 = P(W0, N0); x1, z1 = P(E0, S0)
     out = dict(src=C['src'], ext=[x0, z0, x1, z1], proj=dict(lon0=lon0, lat0=lat0, mx=mx, my=my), dem=dict(w=DW, h=DH, b64=base64.b64encode(np.round(dem * 10).astype('<i2').tobytes()).decode()),
                areas=areas, lines=lines, blds=[], trees=[], holes=holes, pins=pins, tees=tees, lh=None)

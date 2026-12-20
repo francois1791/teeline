@@ -1,0 +1,81 @@
+{
+ "parcours": "ariege",
+ "nom": "Ecogolf Ariège-Pyrénées",
+ "lieu": "La Bastide-de-Sérou (Ariège), France",
+ "site": "https://www.ecogolf-ariege.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.ecogolf-ariege.fr/",
+  "document": "https://www.ecogolf-ariege.fr/wp-content/uploads/2023/03/carte-score3.png",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score (image numérisée) publiée par le club. Distances en mètres. Trou 3 blancs : 325 ou 326 lisible, 326 retenu pour tomber sur le total imprimé de l'aller (3115). Repères violets et parcours court non repris. Handicaps hommes."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3115,
+   2828
+  ],
+  "yellow": [
+   2876,
+   2468
+  ],
+  "blue": [
+   2625,
+   2242
+  ],
+  "red": [
+   2494,
+   2109
+  ]
+ },
+ "slope": {
+  "white": 145,
+  "yellow": 141,
+  "blue": 136,
+  "red": 134
+ },
+ "sss": {
+  "white": 73.9,
+  "yellow": 70.5,
+  "blue": 68.1,
+  "red": 66.8
+ },
+ "slope_dames": {
+  "yellow": 139,
+  "blue": 132,
+  "red": 131
+ },
+ "sss_dames": {
+  "yellow": 76.2,
+  "blue": 73.3,
+  "red": 71.4
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 361, "yellow": 322, "blue": 291, "red": 291},
+  {"n": 2, "par": 4, "hcp": 7, "white": 323, "yellow": 312, "blue": 274, "red": 274},
+  {"n": 3, "par": 4, "hcp": 11, "white": 326, "yellow": 295, "blue": 259, "red": 235},
+  {"n": 4, "par": 3, "hcp": 15, "white": 149, "yellow": 149, "blue": 134, "red": 134},
+  {"n": 5, "par": 5, "hcp": 1, "white": 539, "yellow": 522, "blue": 483, "red": 460},
+  {"n": 6, "par": 3, "hcp": 17, "white": 143, "yellow": 131, "blue": 125, "red": 120},
+  {"n": 7, "par": 5, "hcp": 5, "white": 519, "yellow": 472, "blue": 428, "red": 422},
+  {"n": 8, "par": 4, "hcp": 9, "white": 348, "yellow": 304, "blue": 279, "red": 279},
+  {"n": 9, "par": 4, "hcp": 3, "white": 407, "yellow": 369, "blue": 352, "red": 279},
+  {"n": 10, "par": 3, "hcp": 10, "white": 177, "yellow": 158, "blue": 158, "red": 112},
+  {"n": 11, "par": 5, "hcp": 4, "white": 525, "yellow": 449, "blue": 387, "red": 387},
+  {"n": 12, "par": 3, "hcp": 18, "white": 135, "yellow": 119, "blue": 119, "red": 93},
+  {"n": 13, "par": 4, "hcp": 14, "white": 326, "yellow": 292, "blue": 286, "red": 268},
+  {"n": 14, "par": 4, "hcp": 8, "white": 304, "yellow": 284, "blue": 255, "red": 255},
+  {"n": 15, "par": 4, "hcp": 12, "white": 313, "yellow": 244, "blue": 219, "red": 219},
+  {"n": 16, "par": 5, "hcp": 16, "white": 467, "yellow": 405, "blue": 345, "red": 345},
+  {"n": 17, "par": 3, "hcp": 2, "white": 215, "yellow": 190, "blue": 173, "red": 154},
+  {"n": 18, "par": 4, "hcp": 6, "white": 366, "yellow": 327, "blue": 300, "red": 276}
+ ]
+}

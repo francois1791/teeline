@@ -1,0 +1,78 @@
+{
+ "parcours": "medocchateaux",
+ "nom": "Cabot Bordeaux (Golf du Médoc), parcours Les Châteaux",
+ "lieu": "Le Pian-Médoc (Gironde), France",
+ "site": "https://cabot.com/fr/bordeaux/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://cabot.com/fr/bordeaux/golf/chateaux-course/",
+  "document": "https://cabot.com/uploads/2026/03/Scorecard_CBX_Chateaux_2026_Digital.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte PDF 2026 du club. Elle n'écrit pas l'unité : ce sont des mètres (carte française, longueurs égales à celles des lignes de jeu mesurées, SSS 74,1 en noir), alors que la page web parle de yards."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "black": [
+   3242,
+   3332
+  ],
+  "white": [
+   3100,
+   3245
+  ],
+  "yellow": [
+   2848,
+   2968
+  ],
+  "blue": [
+   2500,
+   2657
+  ],
+  "red": [
+   2338,
+   2443
+  ]
+ },
+ "slope": {
+  "black": 133,
+  "white": 134,
+  "yellow": 129,
+  "blue": 122,
+  "red": 118
+ },
+ "sss": {
+  "black": 74.1,
+  "white": 73.6,
+  "yellow": 70.7,
+  "blue": 67.5,
+  "red": 65.6
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 405, "white": 372, "yellow": 341, "blue": 301, "red": 301},
+  {"n": 2, "par": 5, "hcp": 7, "black": 527, "white": 522, "yellow": 505, "blue": 465, "red": 430},
+  {"n": 3, "par": 4, "hcp": 15, "black": 362, "white": 357, "yellow": 317, "blue": 287, "red": 260},
+  {"n": 4, "par": 4, "hcp": 1, "black": 432, "white": 412, "yellow": 394, "blue": 369, "red": 329},
+  {"n": 5, "par": 3, "hcp": 13, "black": 155, "white": 150, "yellow": 127, "blue": 103, "red": 96},
+  {"n": 6, "par": 4, "hcp": 5, "black": 410, "white": 366, "yellow": 332, "blue": 271, "red": 271},
+  {"n": 7, "par": 4, "hcp": 11, "black": 365, "white": 360, "yellow": 324, "blue": 282, "red": 257},
+  {"n": 8, "par": 3, "hcp": 17, "black": 149, "white": 144, "yellow": 122, "blue": 95, "red": 83},
+  {"n": 9, "par": 4, "hcp": 3, "black": 437, "white": 417, "yellow": 386, "blue": 327, "red": 311},
+  {"n": 10, "par": 5, "hcp": 14, "black": 464, "white": 459, "yellow": 433, "blue": 399, "red": 399},
+  {"n": 11, "par": 4, "hcp": 8, "black": 365, "white": 360, "yellow": 324, "blue": 310, "red": 268},
+  {"n": 12, "par": 3, "hcp": 16, "black": 170, "white": 165, "yellow": 136, "blue": 112, "red": 112},
+  {"n": 13, "par": 4, "hcp": 6, "black": 411, "white": 385, "yellow": 367, "blue": 284, "red": 234},
+  {"n": 14, "par": 5, "hcp": 18, "black": 489, "white": 484, "yellow": 442, "blue": 418, "red": 386},
+  {"n": 15, "par": 4, "hcp": 10, "black": 386, "white": 381, "yellow": 346, "blue": 306, "red": 278},
+  {"n": 16, "par": 4, "hcp": 2, "black": 424, "white": 419, "yellow": 385, "blue": 359, "red": 311},
+  {"n": 17, "par": 3, "hcp": 12, "black": 218, "white": 192, "yellow": 167, "blue": 129, "red": 129},
+  {"n": 18, "par": 4, "hcp": 4, "black": 405, "white": 400, "yellow": 368, "blue": 340, "red": 326}
+ ]
+}
