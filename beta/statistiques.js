@@ -11,11 +11,11 @@ const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-
 const COURT={phare:'Phare',ilbarritz:'Ilbarritz',chiberta:'Chiberta',imperatrice:'Impératrice',arcangues:'Arcangues',hossegor:'Hossegor',seignosse:'Seignosse',moliets:'Moliets',airial:'Airial',chantaco:'Chantaco',anahita:'Anahita',montchoisy:'Mont Choisy',heritage:'Heritage',ileauxcerfs:'Île aux Cerfs',pinsolle:'Pinsolle',souraide:'Souraïde',makila:'Makila'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=(v,d=1)=>v==null||!isFinite(v)?'–':v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(v,d=1)=>v==null||!isFinite(v)?'–':v.toLocaleString(TeeL.loc,{minimumFractionDigits:d,maximumFractionDigits:d});
 const sg=(v,d=1)=>v==null||!isFinite(v)?'–':(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
 const pct=(a,b)=>b?Math.round(a/b*100):null;
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-const jour=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const jour=d=>new Date(d).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'});
 const moi=()=>profilLocal()?.id||null;
 
 /* ---------- géométrie des parcours ---------- */
@@ -51,7 +51,7 @@ function attendu(l,d){
   if(l==='fairway')return j;if(l==='tee')return j-0.05;
   if(l==='bunker')return j+(d<60?0.45:0.5);if(l==='water')return j+1;
   return j+(d<40?0.15:0.25);}
-const SECT=[['dep','Départ','DR'],['app','Approche','F7'],['aut','Autour du green','SW'],['put','Putting','PT']];
+const SECT=[['dep',ttc('statistiques','Départ'),'DR'],['app',tt('Approche'),'F7'],['aut',tt('Autour du green'),'SW'],['put',tt('Putting'),'PT']];
 
 /* ---------- analyse d'un trou joué ---------- */
 // t = {g (géo), h (trou), score, coups:[{genre,club,pos}], depart}
@@ -93,7 +93,7 @@ async function charger(){
     for(let i=0;i<ids.length;i+=60){const lot=ids.slice(i,i+60);
       for(let a=0;;a+=1000){const q=await c.from('coups').select('partie,trou,numero,genre,lat,lon,club,metres').in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);
         if(q.error)throw q.error;coups.push(...q.data);if(q.data.length<1000)break;}}}
-  catch(e){erreur='Pas de réseau : seules les parties gardées dans ce téléphone sont comptées.';}
+  catch(e){erreur=tt('Pas de réseau : seules les parties gardées dans ce téléphone sont comptées.');}
   const att=enAttente(),vus=new Set(att.map(e=>e.p.id));
   parties=[...att.map(e=>e.p),...parties.filter(p=>!vus.has(p.id))];
   coups=[...att.flatMap(e=>(e.c||[]).map(c=>({...c,partie:e.p.id}))),...coups.filter(c=>!vus.has(c.partie))];
@@ -134,15 +134,15 @@ function plusLongDrive(T){let b=null;for(const t of T)if(t.drive!=null&&t.h.par>
 const ecartPartie=p=>moy(p.trous.map(t=>t.score-t.h.par))*18;
 
 /* ---------- rendu (lot 5 : P4C Résumé, C3 La règle + C6 Distance, T2 Le trou, E1 La courbe) ---------- */
-const TABS=[['res','Résumé'],['clu','Clubs'],['tro','Trous'],['evo','Évolution']];
+const TABS=[['res',tt('Résumé')],['clu',tt('Clubs')],['tro',tt('Trous')],['evo',tt('Évolution')]];
 const CHV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-const MOIS=d=>new Date(d).toLocaleDateString('fr-FR',{month:'short'}).replace('.','').toUpperCase()+'.';
+const MOIS=d=>tt('{0}.',new Date(d).toLocaleDateString(TeeL.loc,{month:'short'}).replace('.','').toUpperCase());
 let pcOuvert=false,clubSel=null;
 // le parcours : une ligne de tableau ; touchée, elle s'ouvre sur la liste des parcours
 function parcoursRow(){const golfs=[...new Set(TROUS.map(t=>t.cid))],tro=onglet==='tro',cur=tro?golfTrou():filtre;
-  const opts=tro?golfs:['tous',...golfs],nom=g=>g==='tous'?'Tous':esc(nomParcours(g));
+  const opts=tro?golfs:['tous',...golfs],nom=g=>g==='tous'?tt('Tous'):esc(nomParcours(g));
   if(opts.length<2&&!tro)return '';
-  return `<div class="stT"><div class="tlDbl"></div><button type="button" class="stR stPc" data-pc="1" aria-expanded="${pcOuvert}"><span class="l">Parcours</span><span class="v">${nom(cur)}</span><span class="c${pcOuvert?' o':''}">${CHV}</span></button>
+  return `<div class="stT"><div class="tlDbl"></div><button type="button" class="stR stPc" data-pc="1" aria-expanded="${pcOuvert}"><span class="l">${tt('Parcours')}</span><span class="v">${nom(cur)}</span><span class="c${pcOuvert?' o':''}">${CHV}</span></button>
   ${pcOuvert?opts.map(g=>`<button type="button" class="stR stOpt${g===cur?' on':''}" data-f="${g}"><span class="l"></span><span class="v">${nom(g)}</span><span class="c">${g===cur?'✓':''}</span></button>`).join(''):''}<div class="tlDbl b"></div></div>`;}
 const ligne=(l,v,acc)=>`<div class="stL"><span>${l}</span><b${acc?' class="acc"':''}>${v}</b></div>`;
 const tableau=(rows,titre)=>`<div class="stT">${titre?`<div class="stTh">${titre}</div>`:'<div class="tlDbl"></div>'}${rows.join('')}<div class="tlDbl b"></div></div>`;
@@ -151,9 +151,9 @@ const pied=(a,b)=>`<div class="stFoot"><span>${a}</span><span>${b||''}</span></d
 /* P4C · Résumé : sept lignes, puis le nombre de parties */
 function vueResume(){
   const T=filtres(),P=partiesF(),s=stats(T),pl=plusLongDrive(T);
-  const R=[ligne('Fairways touchés',s.fw!=null?s.fw+' %':'–'),ligne('Greens en régulation',s.gir!=null?s.gir+' %':'–'),ligne('Putts par trou',nf(s.putts)),
-    ligne('Pars sauvés',s.scr!=null?s.scr+' %':'–'),ligne('Drive moyen',s.drive?TeeU.f(s.drive):'–'),ligne('Plus long drive',pl?TeeU.f(pl.drive):'–'),ligne('Pénalités par partie',nf(s.pen))];
-  return tableau(R)+pied(`${P.length} partie${P.length>1?'s':''}`,P.length?'Depuis '+MOIS(P[0].date):'');
+  const R=[ligne(tt('Fairways touchés'),s.fw!=null?tt('{0} %',s.fw):'–'),ligne(tt('Greens en régulation'),s.gir!=null?tt('{0} %',s.gir):'–'),ligne(tt('Putts par trou'),nf(s.putts)),
+    ligne(tt('Pars sauvés'),s.scr!=null?tt('{0} %',s.scr):'–'),ligne(tt('Drive moyen'),s.drive?TeeU.f(s.drive):'–'),ligne(tt('Plus long drive'),pl?TeeU.f(pl.drive):'–'),ligne(tt('Pénalités par partie'),nf(s.pen))];
+  return tableau(R)+pied(ttn(P.length,'{n} partie','{n} parties'),P.length?`${tt('Depuis')} ${MOIS(P[0].date)}`:'');
 }
 
 /* C3 · La règle : chaque club à sa distance moyenne ; les écarts de plus de 18 m en vermillon. C6 · Distance : un club, coup par coup */
@@ -161,18 +161,18 @@ function vueClubs(){
   const UQ=TeeU.yd?1/0.9144:1,UN=TeeU.u; // affichage en mètres ou en yards (Mon compte)
   const T=filtres(),st=T.flatMap(t=>t.strokes.filter(s=>!s.perdu&&s.m>=5).map(s=>({...s,m:s.m*UQ,date:t.date}))),avec=st.filter(s=>s.club&&s.club!=='PT'&&s.ds>40);
   if(!avec.length){const ok=peutChoisirClub(profilLocal());
-    return `<p class="stVide">${ok?'Aucun club choisi pour l’instant. En partie, choisissez le club du coup : sa distance apparaîtra ici.':'Les distances par club viennent du choix du club à chaque coup, réservé aux abonnés.'}</p>`;}
+    return `<p class="stVide">${ok?tt('Aucun club choisi pour l’instant. En partie, choisissez le club du coup : sa distance apparaîtra ici.'):tt('Les distances par club viennent du choix du club à chaque coup, réservé aux abonnés.')}</p>`;}
   const par={};for(const s of avec)(par[s.club]=par[s.club]||[]).push(s);
   const rows=CLUBS.map(c=>c[0]).filter(c=>par[c]).map(c=>({c,nom:CLUB[c]?.nom||c,m:moy(par[c].map(s=>s.m))})).sort((a,b)=>b.m-a.m);
   const mn=Math.min(...rows.map(r=>r.m)),mx=Math.max(...rows.map(r=>r.m));let lo=Math.max(0,Math.floor((mn-10)/50)*50),hi=Math.ceil((mx+10)/50)*50;if(hi-lo<200)hi=lo+200;
   const K=2.48,top=24,H=top+(hi-lo)*K+24,W=345,Y=v=>top+(hi-v)*K;
   let g=`<line x1="64.5" y1="${top}" x2="64.5" y2="${Y(lo)}" stroke="#2b2a26"/>`;
   for(let v=lo;v<=hi;v+=10){const maj=v%50===0,y=Y(v)+.5;g+=`<line x1="${maj?52:59}" y1="${y}" x2="64" y2="${y}" stroke="${maj?'#2b2a26':'#6b665a'}"/>`;if(maj)g+=`<text x="46" y="${y+3.5}" text-anchor="end" class="t">${v}</text>`;}
-  for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],e=a.m-b.m;if(e>18){const y0=Y(a.m),y1=Y(b.m);g+=`<rect x="63" y="${y0.toFixed(1)}" width="4" height="${(y1-y0).toFixed(1)}" fill="#e4572e"/><text x="88" y="${((y0+y1)/2+3.5).toFixed(1)}" class="e">ÉCART ${Math.round(e)} ${UN.toUpperCase()}</text>`;}}
+  for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],e=a.m-b.m;if(e>18){const y0=Y(a.m),y1=Y(b.m);g+=`<rect x="63" y="${y0.toFixed(1)}" width="4" height="${(y1-y0).toFixed(1)}" fill="#e4572e"/><text x="88" y="${((y0+y1)/2+3.5).toFixed(1)}" class="e">${tt('ÉCART')} ${Math.round(e)} ${UN.toUpperCase()}</text>`;}}
   // étiquettes : à leur distance, écartées si elles se touchent
   const ly=rows.map(r=>Y(r.m));for(let it=0;it<6;it++)for(let i=1;i<ly.length;i++)if(ly[i]-ly[i-1]<18){const d=(18-(ly[i]-ly[i-1]))/2;ly[i-1]-=d;ly[i]+=d;}
   rows.forEach((r,i)=>{const y=Y(r.m),l=ly[i],w=Math.min(132,r.nom.length*8.4);g+=`<line x1="64" y1="${y.toFixed(1)}" x2="80" y2="${l.toFixed(1)}" stroke="#2b2a26"/><text x="88" y="${(l+4.5).toFixed(1)}" class="n">${esc(r.nom)}</text><line x1="${(92+w).toFixed(1)}" y1="${l.toFixed(1)}" x2="293" y2="${l.toFixed(1)}" stroke="rgba(43,42,38,.3)"/><text x="${W}" y="${(l+4.5).toFixed(1)}" text-anchor="end" class="v">${Math.round(r.m)} ${UN}</text>`;});
-  const regle=`<div class="stT"><div class="tlDbl"></div><div class="stSvgW"><svg class="stSvg" width="${W}" height="${H.toFixed(0)}" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="Distance moyenne de chaque club sur une règle">${g}</svg></div><div class="tlDbl b"></div></div>`;
+  const regle=`<div class="stT"><div class="tlDbl"></div><div class="stSvgW"><svg class="stSvg" width="${W}" height="${H.toFixed(0)}" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${tt('Distance moyenne de chaque club sur une règle')}">${g}</svg></div><div class="tlDbl b"></div></div>`;
   // C6 : la distance d'un club, coup par coup, et la moyenne des 10 derniers
   const dispo=CLUBS.map(c=>c[0]).filter(c=>par[c]&&par[c].length>=2);if(!clubSel||!dispo.includes(clubSel))clubSel=dispo.includes('DR')?'DR':dispo[0];
   let dist='';
@@ -185,10 +185,10 @@ function vueClubs(){
     c+=vs.slice(0,-1).map((v,i)=>`<rect x="${(X(i)-2.5).toFixed(1)}" y="${(Yc(v)-2.5).toFixed(1)}" width="5" height="5" fill="#6b665a"/>`).join('');
     const lx=X(n-1),lyy=Yc(vs[n-1]);c+=`<rect x="${(lx-6.5).toFixed(1)}" y="${(lyy-6.5).toFixed(1)}" width="13" height="13" fill="#ece4d2"/><rect x="${(lx-4.5).toFixed(1)}" y="${(lyy-4.5).toFixed(1)}" width="9" height="9" fill="#e4572e"/>`;
     c+=`<text x="${W}" y="194" text-anchor="end" class="d">${Math.round(vs[n-1])} ${UN} · ${jour(L[n-1].date)}</text><text x="36" y="194" class="d">${jour(L[0].date)}</text>`;
-    dist=`<p class="stLab stSec">Distance</p><div class="stCls" role="group" aria-label="Clubs">${dispo.map(k=>`<button type="button" data-cl="${k}" class="${k===clubSel?'on':''}">${esc(CLUB[k]?.gros||k)}</button>`).join('')}</div>
-    <div class="stT stChart"><div class="stTh"><span>${esc(CLUB[clubSel]?.nom||clubSel)} · coup par coup</span><span>${tr!=null&&Math.abs(tr)>=1?`${tr>0?'↑':'↓'} ${Math.round(Math.abs(tr))} ${UN} depuis ${MOIS(L[0].date).toLowerCase()}`:''}</span></div>
-    <div class="stSvgW"><svg class="stSvg" width="${W}" height="200" viewBox="0 0 ${W} 200" role="img" aria-label="Distance de chaque coup et moyenne des 10 derniers">${c}</svg></div><div class="tlDbl b"></div></div>
-    <div class="stFoot"><span class="stLeg"><span><i class="sq"></i>Coup</span><span><i class="ln"></i>Moyenne sur 10</span></span><span>${n} coup${n>1?'s':''}</span></div>`;}
+    dist=`<p class="stLab stSec">${tt('Distance')}</p><div class="stCls" role="group" aria-label="${tt('Clubs')}">${dispo.map(k=>`<button type="button" data-cl="${k}" class="${k===clubSel?'on':''}">${esc(CLUB[k]?.gros||k)}</button>`).join('')}</div>
+    <div class="stT stChart"><div class="stTh"><span>${esc(CLUB[clubSel]?.nom||clubSel)} · ${tt('coup par coup')}</span><span>${tr!=null&&Math.abs(tr)>=1?`${tr>0?'↑':'↓'} ${tt('{0} {1} depuis {2}',Math.round(Math.abs(tr)),UN,MOIS(L[0].date).toLowerCase())}`:''}</span></div>
+    <div class="stSvgW"><svg class="stSvg" width="${W}" height="200" viewBox="0 0 ${W} 200" role="img" aria-label="${tt('Distance de chaque coup et moyenne des 10 derniers')}">${c}</svg></div><div class="tlDbl b"></div></div>
+    <div class="stFoot"><span class="stLeg"><span><i class="sq"></i>${tt('Coup')}</span><span><i class="ln"></i>${tt('Moyenne sur 10')}</span></span><span>${ttcn('club',n,'{n} coup','{n} coups')}</span></div>`;}
   return regle+dist;
 }
 
@@ -207,28 +207,28 @@ function carteTrou(g,h,T){
   const pts=T.map(t=>{const e=h.par>=4?t.driveEnd:t.teeEnd;if(!e)return '';const ok=h.par>=4?t.fw:t.strokes[0]&&(t.strokes[0].le==='green'||t.strokes[0].fini);const [x,y]=R2(e);
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${ok?'#2b2a26':'#e4572e'}" stroke="#ece4d2" stroke-width="1.2"/>`;}).join('');
   const [fx,fy]=R2(h.pin),[tx,ty]=R2(tee);
-  return `<svg class="stMap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Carte du trou ${h.n} avec vos coups de départ">${svg}<path d="M${ligne}" fill="none" stroke="#2b2a26" stroke-width="1" stroke-dasharray="2 4"/>${pts}<circle cx="${tx}" cy="${ty}" r="3" fill="#2b2a26"/><path d="M${fx} ${fy}V${fy-14}" stroke="#2b2a26" stroke-width="1.2"/><rect x="${fx}" y="${fy-14}" width="9" height="6" fill="#e4572e" stroke="#2b2a26" stroke-width=".7"/></svg>`;
+  return `<svg class="stMap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tt('Carte du trou {0} avec vos coups de départ',h.n)}">${svg}<path d="M${ligne}" fill="none" stroke="#2b2a26" stroke-width="1" stroke-dasharray="2 4"/>${pts}<circle cx="${tx}" cy="${ty}" r="3" fill="#2b2a26"/><path d="M${fx} ${fy}V${fy-14}" stroke="#2b2a26" stroke-width="1.2"/><rect x="${fx}" y="${fy-14}" width="9" height="6" fill="#e4572e" stroke="#2b2a26" stroke-width=".7"/></svg>`;
 }
 function vueTrous(){
   const cid=golfTrou();if(!cid)return '';const g=GEO[cid],par=PARCOURS[cid]?.par||[];
   const tous=TROUS.filter(t=>t.cid===cid),n=trouSel[cid]||1,T=tous.filter(t=>t.h.n===n),h=g.holes[n];
-  const sel=`<div class="stHoles${par.length>9?' two':''}" role="group" aria-label="Trous">${par.map((p,i)=>`<button type="button" class="${i+1===n?'on':''}${tous.some(t=>t.h.n===i+1)?'':' off'}" data-h="${i+1}">${i+1}</button>`).join('')}</div>`;
-  if(!T.length)return parcoursRow()+sel+`<p class="stVide">Pas encore de passage terminé sur le trou ${n}.</p>`;
+  const sel=`<div class="stHoles${par.length>9?' two':''}" role="group" aria-label="${tt('Trous')}">${par.map((p,i)=>`<button type="button" class="${i+1===n?'on':''}${tous.some(t=>t.h.n===i+1)?'':' off'}" data-h="${i+1}">${i+1}</button>`).join('')}</div>`;
+  if(!T.length)return `${parcoursRow()+sel}<p class="stVide">${tt('Pas encore de passage terminé sur le trou {0}.',n)}</p>`;
   const p45=h.par>=4,fwN=T.filter(t=>t.fw!=null).length,best=Math.min(...T.map(t=>t.score));
-  const L=[['Par',h.par],['Moyenne',nf(moy(T.map(t=>t.score)))],['Meilleur',best],
-    p45?['Fairway',`${T.filter(t=>t.fw).length} sur ${fwN}`]:['Green au départ',`${T.filter(t=>t.strokes[0]&&(t.strokes[0].le==='green'||t.strokes[0].fini)).length} sur ${T.length}`],
-    ['Green en rég.',`${T.filter(t=>t.gir).length} sur ${T.length}`],['Putts',nf(moy(T.map(t=>t.putts)))],
-    ...(p45?[['Drive',(()=>{const d=moy(T.filter(t=>t.drive!=null&&t.fw!=null).map(t=>t.drive));return d?TeeU.f(d):'–';})()]]:[])];
-  return parcoursRow()+sel+`<div class="stTrou"><div class="stMapW">${carteTrou(g,h,T)}</div><div class="stTrouD"><div class="tlDbl"></div>${L.map(r=>`<div class="stL2"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tlDbl b"></div></div></div>
-  <div class="stFoot"><span class="stLeg"><span><i class="dt"></i>${p45?'Fairway':'Green'}</span><span><i class="dt u"></i>À côté</span></span><span>${T.length} ${p45?'drive':'départ'}${T.length>1?'s':''}</span></div>`;
+  const L=[[tt('Par'),h.par],[tt('Moyenne'),nf(moy(T.map(t=>t.score)))],[tt('Meilleur'),best],
+    p45?[tt('Fairway'),tt('{0} sur {1}',T.filter(t=>t.fw).length,fwN)]:[tt('Green au départ'),tt('{0} sur {1}',T.filter(t=>t.strokes[0]&&(t.strokes[0].le==='green'||t.strokes[0].fini)).length,T.length)],
+    [tt('Green en rég.'),tt('{0} sur {1}',T.filter(t=>t.gir).length,T.length)],[tt('Putts'),nf(moy(T.map(t=>t.putts)))],
+    ...(p45?[[tt('Drive'),(()=>{const d=moy(T.filter(t=>t.drive!=null&&t.fw!=null).map(t=>t.drive));return d?TeeU.f(d):'–';})()]]:[])];
+  return `${parcoursRow()+sel}<div class="stTrou"><div class="stMapW">${carteTrou(g,h,T)}</div><div class="stTrouD"><div class="tlDbl"></div>${L.map(r=>`<div class="stL2"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tlDbl b"></div></div></div>
+  <div class="stFoot"><span class="stLeg"><span><i class="dt"></i>${p45?tt('Fairway'):tt('Green')}</span><span><i class="dt u"></i>${tt('À côté')}</span></span><span>${p45?ttn(T.length,'{n} drive','{n} drives'):ttn(T.length,'{n} départ','{n} départs')}</span></div>`;
 }
 
 /* E1 · La courbe : un carré par partie, la moyenne des 5 dernières, la partie touchée en vermillon ; puis les records */
 function vueEvolution(){
   const P=partiesF().filter(p=>p.trous.length>=Math.min(9,p.n)),mois={'3m':3,'6m':6,'1a':12,'tout':999}[periode];
   const lim=new Date();lim.setMonth(lim.getMonth()-mois);const V=P.filter(p=>new Date(p.date)>=lim).map(p=>({p,v:ecartPartie(p)}));
-  const seg=`<div class="stT"><div class="tlDbl"></div><div class="stR stPer"><span class="l">Période</span><span class="v">${[['3m','3 mois'],['6m','6 mois'],['1a','1 an'],['tout','Tout']].map(([k,l])=>`<button type="button" class="${k===periode?'on':''}" data-p="${k}">${l}</button>`).join('')}</span></div><div class="tlDbl b"></div></div>`;
-  let graph='<p class="stVide">Il faut au moins deux parties de 9 trous ou plus sur cette période pour tracer la courbe.</p>';
+  const seg=`<div class="stT"><div class="tlDbl"></div><div class="stR stPer"><span class="l">${tt('Période')}</span><span class="v">${[['3m',tt('3 mois')],['6m',tt('6 mois')],['1a',tt('1 an')],['tout',tt('Tout')]].map(([k,l])=>`<button type="button" class="${k===periode?'on':''}" data-p="${k}">${l}</button>`).join('')}</span></div><div class="tlDbl b"></div></div>`;
+  let graph=`<p class="stVide">${tt('Il faut au moins deux parties de 9 trous ou plus sur cette période pour tracer la courbe.')}</p>`;
   if(V.length>=2){
     const W=345,vs=V.map(x=>x.v),avg=vs.map((v,i)=>moy(vs.slice(Math.max(0,i-4),i+1)));
     let a=Math.floor((Math.min(...vs)-1)/5)*5,b=Math.ceil((Math.max(...vs)+1)/5)*5;if(b-a<10)b=a+10;const Yc=v=>170-(v-a)/(b-a)*140;
@@ -241,33 +241,33 @@ function vueEvolution(){
     const lx=X(sel.p.date),ly=Yc(sel.v);c+=`<rect x="${(lx-6.5).toFixed(1)}" y="${(ly-6.5).toFixed(1)}" width="13" height="13" fill="#ece4d2"/><rect x="${(lx-4.5).toFixed(1)}" y="${(ly-4.5).toFixed(1)}" width="9" height="9" fill="#e4572e"/>`;
     c+=V.map((x,i)=>`<rect data-pt="${i}" x="${(X(x.p.date)-12).toFixed(1)}" y="${(Yc(x.v)-12).toFixed(1)}" width="24" height="24" fill="transparent"/>`).join('');
     c+=`<text x="${W}" y="${ly>150?ly-14:ly+24}" text-anchor="end" class="d k">${sg(sel.v,0)} · ${esc(COURT[sel.p.cid])} · ${jour(sel.p.date)}</text>`;
-    c+=`<text x="36" y="194" class="x">${new Date(V[0].p.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}).toUpperCase()}</text><text x="${W}" y="194" text-anchor="end" class="x">${new Date(V.at(-1).p.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}).toUpperCase()}</text>`;
+    c+=`<text x="36" y="194" class="x">${new Date(V[0].p.date).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'}).toUpperCase()}</text><text x="${W}" y="194" text-anchor="end" class="x">${new Date(V.at(-1).p.date).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'}).toUpperCase()}</text>`;
     const d=avg.at(-1)-avg[0];
-    graph=`<div class="stT stChart"><div class="stTh"><span>Écart au par · 18 trous</span><span>${Math.abs(d)>=1?`${d<0?'↓':'↑'} ${Math.round(Math.abs(d))} depuis ${MOIS(V[0].p.date).toLowerCase()}`:''}</span></div>
-    <div class="stSvgW"><svg class="stSvg" width="${W}" height="200" viewBox="0 0 ${W} 200" role="img" aria-label="Écart au par de chaque partie et moyenne des 5 dernières">${c}</svg></div><div class="tlDbl b"></div></div>
-    <div class="stFoot"><span class="stLeg"><span><i class="sq"></i>Partie</span><span><i class="ln"></i>Moyenne sur 5</span></span><span>${V.length} partie${V.length>1?'s':''}</span></div>`;}
+    graph=`<div class="stT stChart"><div class="stTh"><span>${tt('Écart au par · 18 trous')}</span><span>${Math.abs(d)>=1?`${d<0?'↓':'↑'} ${tt('{0} depuis {1}',Math.round(Math.abs(d)),MOIS(V[0].p.date).toLowerCase())}`:''}</span></div>
+    <div class="stSvgW"><svg class="stSvg" width="${W}" height="200" viewBox="0 0 ${W} 200" role="img" aria-label="${tt('Écart au par de chaque partie et moyenne des 5 dernières')}">${c}</svg></div><div class="tlDbl b"></div></div>
+    <div class="stFoot"><span class="stLeg"><span><i class="sq"></i>${tt('Partie')}</span><span><i class="ln"></i>${tt('Moyenne sur 5')}</span></span><span>${ttn(V.length,'{n} partie','{n} parties')}</span></div>`;}
   const T=filtres(),R=[];
   for(const n of [9,18]){const compl=partiesF().filter(p=>p.complete&&p.n===n);if(!compl.length)continue;
-    const b=compl.reduce((a,p)=>{const e=p.trous.reduce((s,t)=>s+t.score-t.h.par,0);return !a||e<a[1]?[p,e]:a;},null);R.push(ligne(`Meilleure carte ${n} trous`,sg(b[1],0)));}
-  const pl=plusLongDrive(T);if(pl)R.push(ligne('Plus long drive',TeeU.f(pl.drive)));
-  const bi=T.filter(t=>t.score<t.h.par);R.push(ligne('Birdies ou mieux',String(bi.length)));
+    const b=compl.reduce((a,p)=>{const e=p.trous.reduce((s,t)=>s+t.score-t.h.par,0);return !a||e<a[1]?[p,e]:a;},null);R.push(ligne(tt('Meilleure carte {0} trous',n),sg(b[1],0)));}
+  const pl=plusLongDrive(T);if(pl)R.push(ligne(tt('Plus long drive'),TeeU.f(pl.drive)));
+  const bi=T.filter(t=>t.score<t.h.par);R.push(ligne(tt('Birdies ou mieux'),String(bi.length)));
   let serie=null;for(const p of partiesF()){let c=0;for(const t of p.trous){if(t.score<=t.h.par){c++;if(!serie||c>serie)serie=c;}else c=0;}}
-  if(serie&&serie>=2)R.push(ligne('Série de pars ou mieux',`${serie} trous`));
-  const lp=T.filter(t=>t.longPutt!=null).sort((a,b)=>b.longPutt-a.longPutt)[0];if(lp&&lp.longPutt>=1)R.push(ligne('Plus long putt rentré',TeeU.f(lp.longPutt)));
-  return parcoursRow()+seg+graph+`<div class="stGap"></div>`+tableau(R,'Records');
+  if(serie&&serie>=2)R.push(ligne(tt('Série de pars ou mieux'),tt('{0} trous',serie)));
+  const lp=T.filter(t=>t.longPutt!=null).sort((a,b)=>b.longPutt-a.longPutt)[0];if(lp&&lp.longPutt>=1)R.push(ligne(tt('Plus long putt rentré'),TeeU.f(lp.longPutt)));
+  return parcoursRow()+seg+graph+`<div class="stGap"></div>`+tableau(R,tt('Records'));
 }
 
 function dessiner(){
   const el=$('stBody');if(!el)return;
   document.querySelectorAll('#st .stTab').forEach(b=>{const on=b.dataset.t===onglet;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});
-  if(etat!=='pret'){el.innerHTML='<p class="stVide">Calcul de vos statistiques…</p>';return;}
-  if(!TROUS.length){el.innerHTML=(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')+'<p class="stVide">Aucun trou terminé pour l’instant. Jouez connecté : chaque coup est gardé, et vos statistiques se remplissent toutes seules.</p>';return;}
+  if(etat!=='pret'){el.innerHTML=`<p class="stVide">${tt('Calcul de vos statistiques…')}</p>`;return;}
+  if(!TROUS.length){el.innerHTML=`${(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')}<p class="stVide">${tt('Aucun trou terminé pour l’instant. Jouez connecté : chaque coup est gardé, et vos statistiques se remplissent toutes seules.')}</p>`;return;}
   const abo=estAbonne(profilLocal());$('st').classList.toggle('stApercu',!abo);el.classList.remove('stVoileOn');
   if(!abo){ // membre non abonné : les deux premières lignes du résumé, le reste voilé
     onglet='res';el.innerHTML=parcoursRow()+vueResume();
     el.querySelectorAll('.stL').forEach((r,i)=>{if(i>=2){r.classList.add('stVoile');r.setAttribute('aria-hidden','true');}});
     el.classList.add('stVoileOn');
-    el.insertAdjacentHTML('beforeend',`<div class="stAbo"><b>Abonnez-vous pour voir plus</b><p>Vos clubs, chaque trou, votre courbe.</p><button id="stAboB" type="button" class="stAboB">Devenir abonné</button><p class="stAboM" id="stAboM" hidden>L’abonnement arrive bientôt.</p></div>`);
+    el.insertAdjacentHTML('beforeend',`<div class="stAbo"><b>${tt('Abonnez-vous pour voir plus')}</b><p>${tt('Vos clubs, chaque trou, votre courbe.')}</p><button id="stAboB" type="button" class="stAboB">${tt('Devenir abonné')}</button><p class="stAboM" id="stAboM" hidden>${tt('L’abonnement arrive bientôt.')}</p></div>`);
     $('stAboB').onclick=()=>{$('stAboM').hidden=false;};lier(el);return;}
   el.innerHTML=(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')+
     (onglet==='res'?parcoursRow()+vueResume():onglet==='clu'?parcoursRow()+vueClubs():onglet==='tro'?vueTrous():vueEvolution());
@@ -347,9 +347,9 @@ const CSS=`
 function monter(){
   if($('st'))return;
   const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-  const d=document.createElement('div');d.id='st';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','Statistiques');
-  d.innerHTML=`<div class="stHd"><button id="stX" type="button" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Statistiques</h1></div>
-  <nav class="stTabs" role="tablist" aria-label="Onglets">${TABS.map(([k,l])=>`<button type="button" class="stTab" role="tab" data-t="${k}">${l}</button>`).join('')}</nav><div id="stBody"></div>`;
+  const d=document.createElement('div');d.id='st';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label',tt('Statistiques'));
+  d.innerHTML=`<div class="stHd"><button id="stX" type="button" aria-label="${tt('Retour')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${tt('Statistiques')}</h1></div>
+  <nav class="stTabs" role="tablist" aria-label="${tt('Onglets')}">${TABS.map(([k,l])=>`<button type="button" class="stTab" role="tab" data-t="${k}">${l}</button>`).join('')}</nav><div id="stBody"></div>`;
   document.body.appendChild(d);
   $('stX').onclick=()=>{d.hidden=true;};
   d.querySelectorAll('.stTab').forEach(b=>b.onclick=()=>{onglet=b.dataset.t;ptSel=null;pcOuvert=false;dessiner();$('stBody').scrollTop=0;});
