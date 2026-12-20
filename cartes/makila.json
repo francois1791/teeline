@@ -1,0 +1,71 @@
+{
+ "parcours": "makila",
+ "nom": "Makila Golf Club",
+ "lieu": "Bassussarry (Pyrénées-Atlantiques), France",
+ "site": "https://www.makilagolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.makilagolfclub.com/fr/parcours/parcours",
+  "document": "https://www.makilagolfclub.com/models/golfcourse/assets/3//36876c54ba146_carte-de-score-makila-2023.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score 2023 du club (image). Les tableaux « trou par trou » de la même page donnent d'autres longueurs, plus anciennes."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2942,
+   3192
+  ],
+  "yellow": [
+   2652,
+   2981
+  ],
+  "blue": [
+   2379,
+   2671
+  ],
+  "red": [
+   2257,
+   2571
+  ]
+ },
+ "slope": {
+  "white": 143,
+  "yellow": 133,
+  "blue": 130,
+  "red": 130
+ },
+ "sss": {
+  "white": 73.6,
+  "yellow": 71,
+  "blue": 73.7,
+  "red": 72.2
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 353, "yellow": 323, "blue": 276, "red": 269},
+  {"n": 2, "par": 5, "hcp": 6, "white": 489, "yellow": 473, "blue": 440, "red": 391},
+  {"n": 3, "par": 4, "hcp": 4, "white": 355, "yellow": 330, "blue": 281, "red": 272},
+  {"n": 4, "par": 3, "hcp": 18, "white": 103, "yellow": 91, "blue": 76, "red": 76},
+  {"n": 5, "par": 5, "hcp": 8, "white": 502, "yellow": 393, "blue": 374, "red": 366},
+  {"n": 6, "par": 4, "hcp": 12, "white": 315, "yellow": 302, "blue": 275, "red": 252},
+  {"n": 7, "par": 4, "hcp": 14, "white": 344, "yellow": 296, "blue": 273, "red": 266},
+  {"n": 8, "par": 4, "hcp": 2, "white": 339, "yellow": 311, "blue": 273, "red": 264},
+  {"n": 9, "par": 3, "hcp": 16, "white": 142, "yellow": 133, "blue": 111, "red": 101},
+  {"n": 10, "par": 5, "hcp": 13, "white": 482, "yellow": 449, "blue": 393, "red": 384},
+  {"n": 11, "par": 4, "hcp": 9, "white": 372, "yellow": 336, "blue": 291, "red": 284},
+  {"n": 12, "par": 4, "hcp": 11, "white": 355, "yellow": 339, "blue": 325, "red": 303},
+  {"n": 13, "par": 4, "hcp": 1, "white": 395, "yellow": 365, "blue": 319, "red": 311},
+  {"n": 14, "par": 4, "hcp": 3, "white": 381, "yellow": 369, "blue": 315, "red": 311},
+  {"n": 15, "par": 3, "hcp": 15, "white": 174, "yellow": 164, "blue": 143, "red": 132},
+  {"n": 16, "par": 5, "hcp": 7, "white": 475, "yellow": 452, "blue": 443, "red": 424},
+  {"n": 17, "par": 3, "hcp": 17, "white": 171, "yellow": 153, "blue": 134, "red": 122},
+  {"n": 18, "par": 4, "hcp": 5, "white": 387, "yellow": 354, "blue": 308, "red": 300}
+ ]
+}

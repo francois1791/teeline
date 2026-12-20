@@ -1,0 +1,23 @@
+{
+ "note": "Trou 1 : repères placés sur la ligne aux distances du plan du club (135, 116, 95, 76 m), lu le 20/12/2026 sur golfdepinsolle.com. Le plan montre blanc et jaune sur un bloc séparé, bleu et rouge du côté du green.",
+ "tees": {
+  "1": {
+   "white": [
+    53.8,
+    -240.6
+   ],
+   "yellow": [
+    51.3,
+    -258.3
+   ],
+   "blue": [
+    48.3,
+    -279.1
+   ],
+   "red": [
+    45.6,
+    -297.9
+   ]
+  }
+ }
+}

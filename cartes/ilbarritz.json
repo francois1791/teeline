@@ -1,0 +1,33 @@
+{
+ "parcours": "ilbarritz",
+ "nom": "Golf d'Ilbarritz",
+ "lieu": "Bidart (Pyrénées-Atlantiques), France",
+ "site": "https://www.golfilbarritz.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfilbarritz.com/fr/parcours/parcours",
+  "document": "https://www.golfilbarritz.com/models/golfcourse/assets/0//0fc51a562d066_carte-score.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Tableaux « trou par trou » de la page du club (texte)."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "black": 306, "white": 306, "yellow": 274, "blue": 232, "red": 185},
+  {"n": 2, "par": 4, "hcp": 6, "black": 273, "white": 273, "yellow": 254, "blue": 217, "red": 204},
+  {"n": 3, "par": 3, "hcp": 7, "black": 101, "white": 101, "yellow": 101, "blue": 101, "red": 70},
+  {"n": 4, "par": 3, "hcp": 9, "black": 116, "white": 116, "yellow": 101, "blue": 91, "red": 80},
+  {"n": 5, "par": 3, "hcp": 1, "black": 201, "white": 201, "yellow": 177, "blue": 160, "red": 142},
+  {"n": 6, "par": 3, "hcp": 2, "black": 181, "white": 181, "yellow": 161, "blue": 141, "red": 124},
+  {"n": 7, "par": 4, "hcp": 5, "black": 347, "white": 347, "yellow": 321, "blue": 295, "red": 278},
+  {"n": 8, "par": 5, "hcp": 3, "black": 421, "white": 421, "yellow": 390, "blue": 357, "red": 329},
+  {"n": 9, "par": 3, "hcp": 8, "black": 115, "white": 115, "yellow": 89, "blue": 74, "red": 74}
+ ]
+}
