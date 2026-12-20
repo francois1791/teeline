@@ -1507,8 +1507,11 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
 .cred::after{content:"";position:absolute;inset:-12px -10px -3px}
 .cred:active,.shSrc a:active{color:var(--ik)!important}
 body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
-/* en partie, tout le panneau du bas est le bouton (appui long = balle marquée) : la légende ne prend aucun toucher */
-body.game:not(.review) #gBot .cred{pointer-events:none}
+/* en partie, tout le panneau du bas est le bouton (appui long = balle marquée) : la légende ne prend aucun toucher,
+   et elle glisse avec le panneau quand on le pousse à gauche (elle ne reste pas posée sur le drapeau vert) */
+body.game:not(.review) #gBot .cred{pointer-events:none;transform:translateX(var(--sx,0px))}
+body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){body.game #gBot.gl .cred{transition:none!important}}
 @keyframes credOut{to{opacity:0;visibility:hidden}}
 #sheet .shSrc{display:flex;justify-content:flex-end;margin:10px 0 0}
 #sheet .shSrc a{display:block;padding:10px 0 10px 12px;opacity:.9}
