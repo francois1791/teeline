@@ -23,16 +23,23 @@ const dr = path.join(ios, 'TeeLineMontre-Reglages');
 fs.mkdirSync(dr, { recursive: true });
 for (const f of fs.readdirSync(path.join(ici, 'Reglages'))) fs.copyFileSync(path.join(ici, 'Reglages', f), path.join(dr, f));
 
-// 3. Côté iPhone : le contrôleur du prototype (S1 + réception des fichiers).
+// 3. Côté iPhone : le pont natif, le bloc de l'écran verrouillé (étape É1) et la réception des fichiers de la montre.
 const app = path.join(ios, 'App');
-if (!fs.existsSync(path.join(app, 'TeeNatifPlugin.swift'))) stop("Le montage S1 est absent de ios/App/App (TeeNatifPlugin.swift). Dis-le à Claude.");
-fs.copyFileSync(path.join(ici, 'App', 'MonControleur.swift'), path.join(app, 'MonControleur.swift'));
+const widgets = path.join(ios, 'TeeLineWidgets');
+if (!fs.existsSync(path.join(app, 'TeeNatifPlugin.swift')) || !fs.existsSync(widgets)) stop("Le montage S1 est absent (ios/App/App/TeeNatifPlugin.swift ou ios/App/TeeLineWidgets). Dis-le à Claude.");
+const e1 = path.resolve(ici, '../e1-widget');
+for (const f of fs.readdirSync(path.join(e1, 'App'))) fs.copyFileSync(path.join(e1, 'App', f), path.join(app, f));
+for (const f of fs.readdirSync(path.join(e1, 'TeeLineWidgets'))) fs.copyFileSync(path.join(e1, 'TeeLineWidgets', f), path.join(widgets, f));
+for (const d of [app, widgets]) fs.copyFileSync(path.join(e1, 'Commun', 'TeePartieAttributs.swift'), path.join(d, 'TeePartieAttributs.swift'));
 const plist = path.join(app, 'Info.plist');
 let p = fs.readFileSync(plist, 'utf8');
-for (const cle of ['UIFileSharingEnabled', 'LSSupportsOpeningDocumentsInPlace'])
-  if (!p.includes(`<key>${cle}</key>`)) p = p.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>${cle}</key>\n\t<true/>\n</dict>\n</plist>\n`);
+const ajouter = (cle, valeur) => { if (!p.includes(`<key>${cle}</key>`)) p = p.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>${cle}</key>\n\t${valeur}\n</dict>\n</plist>\n`); };
+for (const cle of ['UIFileSharingEnabled', 'LSSupportsOpeningDocumentsInPlace', 'NSSupportsLiveActivities', 'NSSupportsLiveActivitiesFrequentUpdates']) ajouter(cle, '<true/>');
+// La position continue téléphone verrouillé, pour la distance du bloc et pour marquer la balle sans ouvrir l'app.
+if (!p.includes('<key>UIBackgroundModes</key>')) ajouter('UIBackgroundModes', '<array>\n\t\t<string>location</string>\n\t</array>');
+else if (!/<key>UIBackgroundModes<\/key>\s*<array>[\s\S]*?<string>location<\/string>/.test(p)) p = p.replace(/(<key>UIBackgroundModes<\/key>\s*<array>)/, '$1\n\t\t<string>location</string>');
 fs.writeFileSync(plist, p);
-console.log("✓ iPhone : réception des fichiers de la montre, visibles dans l'app Fichiers.");
+console.log("✓ iPhone : bloc de l'écran verrouillé (Marquer la balle), bouton Action, réception des fichiers de la montre.");
 
 // 4. Réglages de compilation de la cible montre dans le projet Xcode.
 const pbx = path.join(ios, 'App.xcodeproj', 'project.pbxproj');
