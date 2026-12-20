@@ -9,7 +9,7 @@ Les textes de licence sont lus dans LICENSE et fonts/OFL.txt."""
 import html, os, re
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','')
 MAJ='20 décembre 2026'            # date affichée en bas des pages : à changer à chaque modification du texte
-MAIL='fls.teeline@proton.me'
+MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
 # (permis tant que l'app est gratuite, sans publicité, et publiée par un particulier).
