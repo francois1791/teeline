@@ -18,5 +18,6 @@ export const PARCOURS={
   heritage:{nom:'Heritage',par:[4,5,3,4,4,4,5,3,4,4,4,4,3,5,3,4,4,5]},
   montchoisy:{nom:'Mont Choisy',par:[4,4,4,3,5,4,5,3,4,4,3,5,4,5,3,4,3,5]},
   anahita:{nom:'Anahita',par:[4,5,4,5,3,4,4,3,4,4,4,3,5,4,4,4,3,5]},
+  vieilletoulouse:{nom:'Vieille-Toulouse',par:[5,3,5,4,4,4,4,3,4,4,5,3,4,4,3,4,3,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

@@ -1,0 +1,13 @@
+{
+ "id": "arcachon",
+ "nom": "Golf d'Arcachon",
+ "court": "Arcachon",
+ "ville": "La Teste-de-Buch",
+ "zone": "Gironde",
+ "cle": "golfArcachon",
+ "osm": {
+  "fichier": "golf-d-arcachon-w482575201.osm",
+  "way": "482575201"
+ },
+ "hors_contour": true
+}

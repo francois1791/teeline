@@ -77,6 +77,7 @@ Une carte relevée sur place vaut mieux qu'une page de site : la photo de la car
 | `pinsolle` | Golf de Pinsolle, [golfdepinsolle.com](https://www.golfdepinsolle.com/) | officielle : par 36, 9 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | identique |
 | `seignosse` | Golf de Seignosse, [seignosse-golf.com](https://www.seignosse-golf.com/) | à confirmer : par 73, 18 trous (noir, blanc, jaune, bleu, rouge) | 20/12/2026 | écarts (5) |
 | `souraide` | Golf Epherra, [golf-basque.com](https://www.golf-basque.com/) | à relever |  | pas de carte |
+| `vieilletoulouse` | Golf Club de Toulouse, [golfclubdetoulouse.fr](https://www.golfclubdetoulouse.fr/) | officielle : par 70, 18 trous (blanc, jaune, bleu, rouge) | 20/12/2026 | parcours absent de l'app |
 
 Ce qui reste à relever ou à confirmer :
 

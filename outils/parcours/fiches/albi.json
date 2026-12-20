@@ -1,0 +1,12 @@
+{
+ "id": "albi",
+ "nom": "Golf d'Albi",
+ "court": "Albi",
+ "ville": "Albi",
+ "zone": "Tarn",
+ "cle": "golfAlbi",
+ "osm": {
+  "fichier": "ugolf-albi-r22000124.osm",
+  "rel": "22000124"
+ }
+}

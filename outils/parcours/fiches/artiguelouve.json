@@ -1,0 +1,9 @@
+{
+ "id": "artiguelouve",
+ "nom": "Golf de Pau-Artiguelouve",
+ "court": "Artiguelouve",
+ "ville": "Artiguelouve",
+ "zone": "Béarn",
+ "cle": "golfArtiguelouve",
+ "osm": {"fichier": "golf-de-pau-artiguelouve-w168822268.osm", "way": "168822268"}
+}

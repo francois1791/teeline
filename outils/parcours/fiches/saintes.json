@@ -1,0 +1,12 @@
+{
+ "id": "saintes",
+ "nom": "Golf de Saintes",
+ "court": "Saintes",
+ "ville": "Fontcouverte",
+ "zone": "Charente-Maritime",
+ "cle": "golfSaintes",
+ "osm": {
+  "fichier": "golf-louis-rouyer-guillet-r3777465.osm",
+  "rel": "3777465"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "vieilletoulouse",
+ "nom": "Golf Club de Toulouse",
+ "court": "Vieille-Toulouse",
+ "ville": "Vieille-Toulouse",
+ "zone": "Haute-Garonne",
+ "cle": "golfVieilleToulouse",
+ "osm": {
+  "fichier": "golf-de-vieille-toulouse-r2832265.osm",
+  "rel": "2832265"
+ }
+}

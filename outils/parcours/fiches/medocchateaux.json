@@ -1,0 +1,15 @@
+{
+ "id": "medocchateaux",
+ "nom": "Golf du Médoc",
+ "parcours": "Les Châteaux",
+ "club_court": "Médoc",
+ "court": "Médoc Châteaux",
+ "ville": "Le Pian-Médoc",
+ "zone": "Gironde",
+ "cle": "golfMedocchateaux",
+ "osm": {
+  "fichier": "golf-du-medoc-w28089239.osm",
+  "way": "788140261"
+ },
+ "sauf_nom_trous": "Trou n°"
+}

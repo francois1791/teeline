@@ -1,0 +1,12 @@
+{
+ "id": "villenave",
+ "nom": "Golf de Villenave-d'Ornon",
+ "court": "Villenave-d'Ornon",
+ "ville": "Villenave-d'Ornon",
+ "zone": "Gironde",
+ "cle": "golfVillenave",
+ "osm": {
+  "fichier": "ugolf-villenave-dornon-w689371603.osm",
+  "way": "689371603"
+ }
+}

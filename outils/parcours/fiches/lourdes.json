@@ -1,0 +1,12 @@
+{
+ "id": "lourdes",
+ "nom": "Lourdes Pyrénées Golf Club",
+ "court": "Lourdes",
+ "ville": "Lourdes",
+ "zone": "Hautes-Pyrénées",
+ "cle": "golfLourdes",
+ "osm": {
+  "fichier": "lourdes-pyrenees-golf-club-w192151419.osm",
+  "way": "192151419"
+ }
+}
