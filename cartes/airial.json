@@ -1,0 +1,32 @@
+{
+ "parcours": "airial",
+ "nom": "Golf de Moliets, parcours Airial",
+ "lieu": "Moliets-et-Maâ (Landes), France",
+ "site": "https://www.golfmoliets.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfmoliets.com/golf/fr/parcours/airial/1",
+  "document": null,
+  "releve_le": "2026-12-19",
+  "note": "Une page par trou sur le site du club. Relevée le 19/12/2026, pas recontrôlée le 20/12. Blancs et jaunes partent du même repère, bleus et rouges aussi."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 3, "white": 165, "yellow": 165, "blue": 145, "red": 145},
+  {"n": 2, "par": 3, "hcp": 7, "white": 110, "yellow": 110, "blue": 95, "red": 95},
+  {"n": 3, "par": 3, "hcp": 1, "white": 173, "yellow": 173, "blue": 133, "red": 133},
+  {"n": 4, "par": 4, "hcp": 8, "white": 220, "yellow": 220, "blue": 190, "red": 190},
+  {"n": 5, "par": 3, "hcp": 6, "white": 110, "yellow": 110, "blue": 95, "red": 95},
+  {"n": 6, "par": 5, "hcp": 5, "white": 380, "yellow": 380, "blue": 320, "red": 320},
+  {"n": 7, "par": 3, "hcp": 9, "white": 110, "yellow": 110, "blue": 85, "red": 85},
+  {"n": 8, "par": 3, "hcp": 4, "white": 140, "yellow": 140, "blue": 105, "red": 105},
+  {"n": 9, "par": 4, "hcp": 2, "white": 290, "yellow": 290, "blue": 250, "red": 250}
+ ]
+}

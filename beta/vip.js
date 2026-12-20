@@ -14,7 +14,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a',black:'#2b2a26'};
 const TEEN={white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange',black:'noir'};
-const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json'};
+const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json',arcangues:'data-arcangues.json',hossegor:'data-hossegor.json',seignosse:'data-seignosse.json',moliets:'data-moliets.json',airial:'data-airial.json',chantaco:'data-chantaco.json',anahita:'data-anahita.json',montchoisy:'data-montchoisy.json',heritage:'data-heritage.json',ileauxcerfs:'data-ileauxcerfs.json',pinsolle:'data-pinsolle.json',souraide:'data-souraide.json',makila:'data-makila.json'};
 const DUREE=window.__teeVipDuree||20000, MAXP=8, ALERTE=5;
 const fr=(v,d=1)=>Number(v).toFixed(d).replace('.',',');
 const quoi=r=>r.genre==='drapeau'?'Drapeau du jour':'Départ '+(TEEN[r.couleur]||r.couleur);
@@ -30,6 +30,15 @@ async function lireServeur(g){
   if(!SUPABASE_URL||!SUPABASE_KEY)return null;
   const r=await fetch(`${SUPABASE_URL}/rest/v1/surcharges?parcours=eq.${encodeURIComponent(g)}&select=trou,genre,couleur,lat,lon,maj`,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
   if(!r.ok)throw new Error('surcharges '+r.status);return r.json();}
+/* ---------- vent : prévisions heure par heure gardées dans la base (source MET Norway), lues par tout le monde ---------- */
+// rend [[heure en secondes Unix, km/h, direction d'où vient le vent en degrés], …] ou null
+export async function vent(g,signal){
+  let rows;
+  if(window.__teeMock){const r=await window.__teeMock.from('vent').select('previsions').eq('parcours',g);if(r.error)throw r.error;rows=r.data||[];}
+  else{if(!SUPABASE_URL||!SUPABASE_KEY)return null;
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/vent?parcours=eq.${encodeURIComponent(g)}&select=previsions`,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},signal});
+    if(!r.ok)throw new Error('vent '+r.status);rows=await r.json();}
+  const p=rows[0]&&rows[0].previsions;return Array.isArray(p)?p:null;}
 const loc=(D,lon,lat)=>[(lon-D.proj.lon0)*D.proj.mx,-(lat-D.proj.lat0)*D.proj.my];
 const ll=(D,x,z)=>[+(D.proj.lon0+x/D.proj.mx).toFixed(7),+(D.proj.lat0-z/D.proj.my).toFixed(7)];
 // chaque départ est rattaché au trou le plus proche (même règle que la carte)
@@ -294,13 +303,16 @@ function moyenne(fx){let sw=0,x=0,z=0;for(const f of fx){const w=1/Math.max(f.ac
   const rms=Math.sqrt(fx.reduce((t,f)=>t+(f.p[0]-x)**2+(f.p[1]-z)**2,0)/fx.length);const acc=[...fx.map(f=>f.acc)].sort((a,b)=>a-b),med=acc[acc.length>>1];
   return {p:[x,z],prec:Math.round(Math.max(rms,med/2,0.5)*10)/10,nb:fx.length};}
 let watch=null,tick=null;
-function stopGps(){if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;}clearInterval(tick);tick=null;}
-const demoOk=()=>!!window.__teeMock||/^(localhost|127\.|$)/.test(location.hostname)||location.protocol==='file:';
+function stopGps(){if(watch!=null){window.TeeGeo&&window.TeeGeo.arreter(watch);watch=null;}clearInterval(tick);tick=null;}
+// positions simulées : navigateur de test seulement. L'app iPhone est servie depuis « localhost » elle aussi : jamais de simulation dedans.
+const natif=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const demoOk=()=>!natif()&&(!!window.__teeMock||/^(localhost|127\.|$)/.test(location.hostname)||location.protocol==='file:');
 // B2 : la caméra descend sur le repère ; GPS : la mire suit la position moyenne pendant 20 s
 function lancer(){M.fixes=[];M.etat='mesure';M.t0=Date.now();M.msg='';M.res=null;M.demo=false;M.mode='gps';
   const D=H.D;M.vu=false;
   const ajout=(lon,lat,acc)=>{M.fixes.push({p:loc(D,lon,lat),acc:acc||10});};
-  if(navigator.geolocation)watch=navigator.geolocation.watchPosition(p=>{if(p.coords.accuracy<=30)ajout(p.coords.longitude,p.coords.latitude,p.coords.accuracy);},()=>{M.gpsKo=true;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  // GPS d'iOS dans l'app iPhone, du navigateur ailleurs (window.TeeGeo, défini dans index.html)
+  if(window.TeeGeo)watch=window.TeeGeo.suivre(p=>{if(p.coords.accuracy<=30)ajout(p.coords.longitude,p.coords.latitude,p.coords.accuracy);},()=>{M.gpsKo=true;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   else M.gpsKo=true;
   tick=setInterval(()=>{const t=Date.now()-M.t0;
     // GPS refusé (navigateur de test seulement) : positions simulées près du repère

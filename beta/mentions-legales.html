@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mentions légales · Tee Line</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
+html{background:var(--pp);color:var(--ik)}
+body{margin:0 auto;max-width:560px;padding:max(16px,env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
+.sub{color:var(--mu);margin:14px 0 18px}
+ul{padding-left:20px}li{margin:4px 0}
+a{color:inherit}
+/* le même en-tête que dans l'app : le carré ‹ de 44 px et le titre en capitales */
+.top{display:flex;align-items:center;gap:14px;height:44px;margin:0 0 8px}
+.back{width:44px;height:44px;box-sizing:border-box;flex:none;display:grid;place-items:center;border:1px solid var(--ik);color:var(--mu);text-decoration:none}
+.back:active{background:rgba(43,42,38,.08)}
+h1{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin:0}
+.ess{border:1.5px solid var(--ik);margin:18px 0 22px}
+.ess div{display:flex;gap:14px;padding:14px}.ess div+div{border-top:1px solid var(--ln)}
+.ess i{width:40px;height:40px;flex:none;background:var(--ik);color:var(--pp);display:grid;place-items:center}
+.ess b{display:block;font-size:17px;line-height:1.25}.ess p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.4}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;display:flex;align-items:center;min-height:50px;font-weight:700;font-size:16.5px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-top:0}
+pre{margin:8px 0 0;padding:12px;border:1px solid var(--ln);font:500 11.5px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu)}
+.contact{margin-top:18px;color:var(--mu);font-size:14px}
+/* les autres pages d'information, en bas de chacune */
+.autres{display:flex;flex-wrap:wrap;gap:4px 20px;margin:26px 0 0;padding-top:14px;border-top:1.5px solid var(--ik);font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.autres a{color:var(--mu);text-decoration:none;padding:10px 0}.autres a[aria-current]{color:var(--ik)}
+@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="./" aria-label="Retour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><h1>Mentions légales</h1></header>
+<details open><summary>Éditeur</summary><div><p>Tee Line est éditée par <b>FLS</b>, société par actions simplifiée à associé unique au capital de 1 euro.</p><p>Siège social : 22 boulevard de Notary, 64200 Biarritz.<br>Registre du commerce et des sociétés de Bayonne, numéro 905 348 611.<br>TVA : FR61905348611.<br>Téléphone : 06 33 19 19 39.<br>Email : <a href="mailto:contact@teeline.eu">contact@teeline.eu</a>.</p><p>Directeur de la publication : François Flous.</p></div></details><details open><summary>Hébergement</summary><div><p><b>Le site et l'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a>.</p><p><b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</p></div></details><details><summary>Propriété intellectuelle</summary><div><p>Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.</p><p>Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.</p></div></details><details><summary>Exactitude des cartes</summary><div><p>Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.</p></div></details><details><summary>Vos données</summary><div><p>Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d'usage de l'app sont dans les <a href="conditions.html">Conditions</a>.</p></div></details>
+<nav class="autres" aria-label="Autres informations"><a href="credits.html">Crédits</a><a href="mentions-legales.html" aria-current="page">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
+<p class="contact">Contact : <a href="mailto:contact@teeline.eu">contact@teeline.eu</a> · mise à jour le 20 décembre 2026</p>
+<script>
+// ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
+document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);});
+</script>
+</body>
+</html>

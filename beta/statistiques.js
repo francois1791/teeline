@@ -7,8 +7,8 @@ import {ON,client} from './compte.js';
 import {profilLocal,CLUBS,CLUB,peutChoisirClub,estAbonne} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 
-const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json'};
-const COURT={phare:'Phare',ilbarritz:'Ilbarritz',chiberta:'Chiberta',imperatrice:'Impératrice'};
+const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json',arcangues:'data-arcangues.json',hossegor:'data-hossegor.json',seignosse:'data-seignosse.json',moliets:'data-moliets.json',airial:'data-airial.json',chantaco:'data-chantaco.json',anahita:'data-anahita.json',montchoisy:'data-montchoisy.json',heritage:'data-heritage.json',ileauxcerfs:'data-ileauxcerfs.json',pinsolle:'data-pinsolle.json',souraide:'data-souraide.json',makila:'data-makila.json'};
+const COURT={phare:'Phare',ilbarritz:'Ilbarritz',chiberta:'Chiberta',imperatrice:'Impératrice',arcangues:'Arcangues',hossegor:'Hossegor',seignosse:'Seignosse',moliets:'Moliets',airial:'Airial',chantaco:'Chantaco',anahita:'Anahita',montchoisy:'Mont Choisy',heritage:'Heritage',ileauxcerfs:'Île aux Cerfs',pinsolle:'Pinsolle',souraide:'Souraïde',makila:'Makila'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=(v,d=1)=>v==null||!isFinite(v)?'–':v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});

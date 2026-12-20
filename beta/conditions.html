@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conditions · Tee Line</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
+html{background:var(--pp);color:var(--ik)}
+body{margin:0 auto;max-width:560px;padding:max(16px,env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
+.sub{color:var(--mu);margin:14px 0 18px}
+ul{padding-left:20px}li{margin:4px 0}
+a{color:inherit}
+/* le même en-tête que dans l'app : le carré ‹ de 44 px et le titre en capitales */
+.top{display:flex;align-items:center;gap:14px;height:44px;margin:0 0 8px}
+.back{width:44px;height:44px;box-sizing:border-box;flex:none;display:grid;place-items:center;border:1px solid var(--ik);color:var(--mu);text-decoration:none}
+.back:active{background:rgba(43,42,38,.08)}
+h1{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin:0}
+.ess{border:1.5px solid var(--ik);margin:18px 0 22px}
+.ess div{display:flex;gap:14px;padding:14px}.ess div+div{border-top:1px solid var(--ln)}
+.ess i{width:40px;height:40px;flex:none;background:var(--ik);color:var(--pp);display:grid;place-items:center}
+.ess b{display:block;font-size:17px;line-height:1.25}.ess p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.4}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;display:flex;align-items:center;min-height:50px;font-weight:700;font-size:16.5px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-top:0}
+pre{margin:8px 0 0;padding:12px;border:1px solid var(--ln);font:500 11.5px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu)}
+.contact{margin-top:18px;color:var(--mu);font-size:14px}
+/* les autres pages d'information, en bas de chacune */
+.autres{display:flex;flex-wrap:wrap;gap:4px 20px;margin:26px 0 0;padding-top:14px;border-top:1.5px solid var(--ik);font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.autres a{color:var(--mu);text-decoration:none;padding:10px 0}.autres a[aria-current]{color:var(--ik)}
+@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="./" aria-label="Retour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><h1>Conditions d'utilisation</h1></header>
+<p class="sub">Les règles du jeu de Tee Line, en clair. Utiliser l'app, c'est les accepter.</p><details open><summary>Le service</summary><div><p>Tee Line affiche la carte de parcours de golf, la distance au drapeau avec le GPS du téléphone, et garde vos parties. L'app est éditée par FLS. Elle est gratuite et s'utilise sans compte.</p></div></details><details><summary>Le compte</summary><div><p>Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.</p><p>Si vous avez moins de 15 ans, demandez l'accord d'un parent avant de créer un compte.</p><p>Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.</p></div></details><details><summary>Sur le parcours</summary><div><p>Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.</p><p>Regardez autour de vous avant de jouer : l'app ne voit ni les autres joueurs, ni les travaux, ni l'orage.</p><p>En compétition, vérifiez que l'usage d'un appareil de mesure est autorisé par le règlement.</p></div></details><details><summary>Vos contributions</summary><div><p>Quand vous signalez une erreur ou envoyez un relevé de départ ou de drapeau, vous acceptez qu'il serve à corriger les cartes et qu'il soit publié avec elles sous la licence ouverte ODbL (voir les <a href="credits.html">Crédits</a>). Envoyez seulement des relevés que vous avez faits vous-même.</p></div></details><details><summary>Ce qui n'est pas permis</summary><div><p>Chercher à accéder aux données d'autres joueurs, perturber le service, ou envoyer de faux relevés.</p><p>Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.</p></div></details><details><summary>Disponibilité et responsabilité</summary><div><p>Tee Line est fournie telle quelle. L'éditeur fait de son mieux pour qu'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s'interrompre, changer ou s'arrêter.</p><p>L'éditeur ne peut pas être tenu responsable d'un score, d'une balle perdue ou d'un dommage lié à une distance ou une carte inexacte. Rien dans ces conditions ne retire les droits que la loi vous donne.</p></div></details><details><summary>Changements</summary><div><p>Ces conditions peuvent évoluer avec l'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l'app.</p></div></details><details><summary>Droit applicable</summary><div><p>Ces conditions suivent le droit français. En cas de désaccord, écrivez d'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents, dans le respect des règles qui protègent les consommateurs.</p></div></details>
+<nav class="autres" aria-label="Autres informations"><a href="credits.html">Crédits</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html" aria-current="page">Conditions</a></nav>
+<p class="contact">Contact : <a href="mailto:contact@teeline.eu">contact@teeline.eu</a> · mise à jour le 20 décembre 2026</p>
+<script>
+// ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
+document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);});
+</script>
+</body>
+</html>

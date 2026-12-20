@@ -1,0 +1,71 @@
+{
+ "parcours": "phare",
+ "nom": "Golf de Biarritz Le Phare",
+ "lieu": "Biarritz (Pyrénées-Atlantiques), France",
+ "site": "https://golfbiarritz.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golfbiarritz.com/fr/parcours/parcours",
+  "document": "https://golfbiarritz.com/models/golfcourse/assets/e//ec75b456e3066_carte-de-score.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Tableaux « trou par trou » de la page du club et image de la carte de score. Trou 12, jaune : la carte imprime 101 m, mais son total du retour (2 451 m) demande 109 m. 109 est retenu ici."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2722,
+   2650
+  ],
+  "yellow": [
+   2619,
+   2451
+  ],
+  "blue": [
+   2362,
+   2278
+  ],
+  "red": [
+   2279,
+   2209
+  ]
+ },
+ "slope": {
+  "white": 124,
+  "yellow": 122,
+  "blue": 121,
+  "red": 118
+ },
+ "sss": {
+  "white": 68.8,
+  "yellow": 67.0,
+  "blue": 69.8,
+  "red": 68.7
+ },
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 459, "yellow": 444, "blue": 415, "red": 392},
+  {"n": 2, "par": 3, "hcp": 5, "white": 171, "yellow": 159, "blue": 141, "red": 125},
+  {"n": 3, "par": 5, "hcp": 15, "white": 425, "yellow": 414, "blue": 369, "red": 359},
+  {"n": 4, "par": 4, "hcp": 1, "white": 367, "yellow": 348, "blue": 328, "red": 326},
+  {"n": 5, "par": 3, "hcp": 11, "white": 148, "yellow": 138, "blue": 119, "red": 114},
+  {"n": 6, "par": 4, "hcp": 9, "white": 315, "yellow": 310, "blue": 286, "red": 283},
+  {"n": 7, "par": 4, "hcp": 13, "white": 350, "yellow": 340, "blue": 289, "red": 282},
+  {"n": 8, "par": 3, "hcp": 3, "white": 201, "yellow": 188, "blue": 169, "red": 161},
+  {"n": 9, "par": 4, "hcp": 17, "white": 286, "yellow": 278, "blue": 246, "red": 237},
+  {"n": 10, "par": 4, "hcp": 10, "white": 325, "yellow": 304, "blue": 296, "red": 292},
+  {"n": 11, "par": 4, "hcp": 6, "white": 341, "yellow": 314, "blue": 285, "red": 285},
+  {"n": 12, "par": 3, "hcp": 8, "white": 124, "yellow": 109, "blue": 93, "red": 88},
+  {"n": 13, "par": 4, "hcp": 16, "white": 328, "yellow": 312, "blue": 288, "red": 279},
+  {"n": 14, "par": 3, "hcp": 18, "white": 114, "yellow": 110, "blue": 101, "red": 91},
+  {"n": 15, "par": 4, "hcp": 2, "white": 401, "yellow": 364, "blue": 351, "red": 332},
+  {"n": 16, "par": 5, "hcp": 12, "white": 499, "yellow": 449, "blue": 413, "red": 411},
+  {"n": 17, "par": 3, "hcp": 14, "white": 167, "yellow": 161, "blue": 132, "red": 122},
+  {"n": 18, "par": 4, "hcp": 4, "white": 351, "yellow": 328, "blue": 319, "red": 309}
+ ]
+}

@@ -70,7 +70,7 @@ function dessiner(){
     on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));return;}
   t.textContent='Historique des parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;$('mp').classList.remove('mpIn');
   const ans=[...new Set(games.map(g=>new Date(g.debut).getFullYear()))].sort();
-  el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
+  el.innerHTML=`<button id="mpStats" type="button" class="mpSt"><span>Statistiques</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`+(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
     +(games.length?`<div class="mpTab"><div class="mpHd"><span>Date</span><span>Parcours</span><span>Score</span><span></span></div>${games.map(carte).join('')}<div class="mpDbl"></div></div>
       <div class="mpFoot"><span>${games.length} partie${games.length>1?'s':''}</span><span>${ans.length?ans[0]+(ans.length>1?'–'+ans.at(-1):''):''}</span></div>`
       :(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant.</p>'));
