@@ -1,0 +1,15 @@
+{
+ "id": "albatros",
+ "nom": "Le Golf National",
+ "parcours": "L'Albatros",
+ "club_court": "Golf National",
+ "court": "Albatros",
+ "ville": "Guyancourt",
+ "zone": "Yvelines",
+ "cle": "golfAlbatros",
+ "osm": {
+  "fichier": "golf-national-w290619725.osm",
+  "way": "290619725"
+ },
+ "nom_trous": "L'Albatros"
+}

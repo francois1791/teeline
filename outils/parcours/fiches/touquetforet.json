@@ -1,0 +1,15 @@
+{
+ "id": "touquetforet",
+ "nom": "Golf du Touquet",
+ "parcours": "La Forêt",
+ "club_court": "Le Touquet",
+ "court": "Touquet La Forêt",
+ "ville": "Le Touquet-Paris-Plage",
+ "zone": "Pas-de-Calais",
+ "cle": "golfTouquetforet",
+ "osm": {
+  "fichier": "golf-du-touquet-r12773558.osm",
+  "rel": "12773558"
+ },
+ "nom_trous": "La Forêt"
+}

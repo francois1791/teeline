@@ -1,0 +1,12 @@
+{
+ "id": "planchetorte",
+ "nom": "Golf de Brive Planchetorte",
+ "court": "Planchetorte",
+ "ville": "Brive-la-Gaillarde",
+ "zone": "Corrèze",
+ "cle": "golfPlanchetorte",
+ "osm": {
+  "fichier": "golf-de-planchetorte-w440865316.osm",
+  "way": "440865316"
+ }
+}

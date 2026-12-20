@@ -1,0 +1,80 @@
+{
+ "parcours": "arcachon",
+ "nom": "Golf International d'Arcachon",
+ "lieu": "La Teste-de-Buch (Gironde), France",
+ "site": "https://www.golfarcachon.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfarcachon.org/",
+  "document": "https://www.golfarcachon.org/models/gallerymedia/assets/b//baa241cd082b6_recto.png",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score du club (image, recto ; règles locales 2022). Les départs violets (4254 m) ne sont pas repris : l'app n'a pas cette couleur. SSS et slope imprimés par couleur, sans dire messieurs ou dames (bleu et rouge : dames, d'après les valeurs)."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3163,
+   2550
+  ],
+  "yellow": [
+   3049,
+   2410
+  ],
+  "blue": [
+   2804,
+   2191
+  ],
+  "red": [
+   2521,
+   2050
+  ],
+  "orange": [
+   1449,
+   1298
+  ]
+ },
+ "slope": {
+  "white": 127,
+  "yellow": 122
+ },
+ "sss": {
+  "white": 72.6,
+  "yellow": 71.4
+ },
+ "slope_dames": {
+  "blue": 130,
+  "red": 124
+ },
+ "sss_dames": {
+  "blue": 74.2,
+  "red": 71.5
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 333, "yellow": 323, "blue": 306, "red": 293, "orange": 165},
+  {"n": 2, "par": 3, "hcp": 9, "white": 212, "yellow": 205, "blue": 189, "red": 110, "orange": 102},
+  {"n": 3, "par": 5, "hcp": 3, "white": 533, "yellow": 515, "blue": 470, "red": 460, "orange": 194},
+  {"n": 4, "par": 4, "hcp": 7, "white": 367, "yellow": 352, "blue": 329, "red": 302, "orange": 150},
+  {"n": 5, "par": 3, "hcp": 15, "white": 143, "yellow": 134, "blue": 124, "red": 118, "orange": 118},
+  {"n": 6, "par": 4, "hcp": 5, "white": 304, "yellow": 292, "blue": 277, "red": 244, "orange": 132},
+  {"n": 7, "par": 5, "hcp": 13, "white": 497, "yellow": 483, "blue": 406, "red": 369, "orange": 202},
+  {"n": 8, "par": 4, "hcp": 1, "white": 369, "yellow": 355, "blue": 326, "red": 314, "orange": 169},
+  {"n": 9, "par": 5, "hcp": 17, "white": 405, "yellow": 390, "blue": 377, "red": 311, "orange": 217},
+  {"n": 10, "par": 5, "hcp": 10, "white": 444, "yellow": 412, "blue": 385, "red": 366, "orange": 269},
+  {"n": 11, "par": 3, "hcp": 18, "white": 143, "yellow": 131, "blue": 119, "red": 91, "orange": 91},
+  {"n": 12, "par": 5, "hcp": 6, "white": 504, "yellow": 489, "blue": 413, "red": 409, "orange": 194},
+  {"n": 13, "par": 4, "hcp": 2, "white": 365, "yellow": 351, "blue": 314, "red": 278, "orange": 135},
+  {"n": 14, "par": 4, "hcp": 14, "white": 272, "yellow": 261, "blue": 249, "red": 238, "orange": 130},
+  {"n": 15, "par": 3, "hcp": 16, "white": 135, "yellow": 127, "blue": 109, "red": 102, "orange": 51},
+  {"n": 16, "par": 4, "hcp": 4, "white": 338, "yellow": 302, "blue": 294, "red": 287, "orange": 149},
+  {"n": 17, "par": 3, "hcp": 8, "white": 111, "yellow": 105, "blue": 99, "red": 91, "orange": 91},
+  {"n": 18, "par": 4, "hcp": 12, "white": 238, "yellow": 232, "blue": 209, "red": 188, "orange": 188}
+ ]
+}

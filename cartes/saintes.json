@@ -1,0 +1,71 @@
+{
+ "parcours": "saintes",
+ "nom": "Golf de Saintes Louis Rouyer-Guillet",
+ "lieu": "Fontcouverte (Charente-Maritime), France",
+ "site": "https://www.golf-saintes.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golf-saintes.fr/",
+  "document": "https://www.golf-saintes.fr/wp-content/uploads/2026/04/GrilleScoreGolf2026-2p-scaled.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score 2026 (image) publiée par le club. Distances en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2780,
+   2211
+  ],
+  "yellow": [
+   2615,
+   2153
+  ],
+  "blue": [
+   2403,
+   1876
+  ],
+  "red": [
+   2244,
+   1808
+  ]
+ },
+ "slope": {
+  "white": 129,
+  "yellow": 125,
+  "blue": 124,
+  "red": 120
+ },
+ "sss": {
+  "white": 67.3,
+  "yellow": 66.4,
+  "blue": 68.0,
+  "red": 66.6
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 347, "yellow": 347, "blue": 326, "red": 316},
+  {"n": 2, "par": 3, "hcp": 12, "white": 140, "yellow": 140, "blue": 131, "red": 122},
+  {"n": 3, "par": 5, "hcp": 10, "white": 437, "yellow": 437, "blue": 401, "red": 401},
+  {"n": 4, "par": 4, "hcp": 5, "white": 353, "yellow": 348, "blue": 299, "red": 236},
+  {"n": 5, "par": 4, "hcp": 15, "white": 316, "yellow": 300, "blue": 283, "red": 266},
+  {"n": 6, "par": 3, "hcp": 16, "white": 152, "yellow": 131, "blue": 109, "red": 109},
+  {"n": 7, "par": 4, "hcp": 1, "white": 382, "yellow": 324, "blue": 315, "red": 286},
+  {"n": 8, "par": 3, "hcp": 7, "white": 182, "yellow": 166, "blue": 147, "red": 147},
+  {"n": 9, "par": 5, "hcp": 2, "white": 471, "yellow": 422, "blue": 392, "red": 361},
+  {"n": 10, "par": 4, "hcp": 11, "white": 283, "yellow": 273, "blue": 258, "red": 239},
+  {"n": 11, "par": 3, "hcp": 9, "white": 110, "yellow": 101, "blue": 78, "red": 66},
+  {"n": 12, "par": 4, "hcp": 14, "white": 266, "yellow": 258, "blue": 248, "red": 239},
+  {"n": 13, "par": 3, "hcp": 8, "white": 159, "yellow": 159, "blue": 132, "red": 132},
+  {"n": 14, "par": 4, "hcp": 3, "white": 355, "yellow": 355, "blue": 300, "red": 295},
+  {"n": 15, "par": 4, "hcp": 17, "white": 287, "yellow": 277, "blue": 268, "red": 259},
+  {"n": 16, "par": 4, "hcp": 18, "white": 237, "yellow": 234, "blue": 201, "red": 193},
+  {"n": 17, "par": 4, "hcp": 4, "white": 351, "yellow": 343, "blue": 290, "red": 284},
+  {"n": 18, "par": 3, "hcp": 13, "white": 163, "yellow": 153, "blue": 101, "red": 101}
+ ]
+}

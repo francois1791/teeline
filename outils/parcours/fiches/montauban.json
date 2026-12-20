@@ -1,0 +1,18 @@
+{
+ "id": "montauban",
+ "nom": "Golf de Montauban l'Estang",
+ "court": "Montauban",
+ "ville": "Montauban",
+ "zone": "Tarn-et-Garonne",
+ "cle": "golfMontauban",
+ "osm": {
+  "fichier": "golf-de-montauban-l-estang-w527691011.osm",
+  "way": "527691011"
+ },
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ]
+}

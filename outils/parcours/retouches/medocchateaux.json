@@ -1,0 +1,6 @@
+{
+ "note": "Green du trou 18 absent d'OpenStreetMap : tracé d'après la photo IGN (BD ORTHO) le 20/12/2026.",
+ "areas": [
+  {"id": "r18-green", "k": "green", "p": [[100,140],[103,131],[110,126],[118,124],[126,127],[130,133],[131,142],[128,151],[121,157],[112,158],[104,154],[100,147]]}
+ ]
+}

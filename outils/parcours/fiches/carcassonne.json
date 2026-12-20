@@ -1,0 +1,12 @@
+{
+ "id": "carcassonne",
+ "nom": "Golf de Carcassonne",
+ "court": "Carcassonne",
+ "ville": "Carcassonne",
+ "zone": "Aude",
+ "cle": "golfCarcassonne",
+ "osm": {
+  "fichier": "golf-de-carcassonne-w42311596.osm",
+  "way": "42311596"
+ }
+}

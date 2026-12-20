@@ -665,6 +665,7 @@ TeeL.dico('en', {
 'Par, handicaps et distances (blanc, jaune, rouge) : carte de score du club, en mètres.': 'Par, stroke indexes and distances (white, yellow, red): club scorecard, in metres.',
 'Les repères noirs ne sont pas repris.': 'The black tees are not included.',
 "Pas de relief : le relevé d'altitude de Maurice ne couvre pas l'île.": 'No relief: the Mauritius elevation survey does not cover the island.',
+"Trou 17 : le départ n'est pas dessiné dans OpenStreetMap et la ligne de jeu (83 m) est plus courte que la carte (132 m des blancs) : à vérifier sur place.": 'Hole 17: the tee is not drawn in OpenStreetMap and the line of play (83 m) is shorter than the scorecard (132 m from the white tees): to be checked on site.',
 }, {
 // Notes des parcours : phrases à trous, essayées dans cet ordre quand la phrase entière n'est pas dans la liste ci-dessus.
 // Les trous {0}, {1}… prennent une liste (« blanc, jaune et rouge »), une date, un nombre ou un nom ; chaque élément est
