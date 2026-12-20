@@ -191,5 +191,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - P-03 · Dans l'app iPhone, les liens « nouvel onglet » vers une page de l'app (« Vos données », « Confidentialité ») ne faisaient rien : iOS ne sait pas ouvrir une adresse `capacitor://`. Ils ouvrent maintenant la page dans l'app ; son bouton ‹ revient en arrière. Les liens vers un site s'ouvrent toujours dans Safari.
   - VIP : pas de positions simulées dans l'app iPhone (elle est servie depuis « localhost », que `vip.js` prenait pour un navigateur de test).
   - Pour l'app iPhone : `npm install` (nouveau module), puis la construction habituelle (`npx cap sync ios` ajoute le module à Xcode).
+- **Lot 40 · Pages au nom de la société** (20 décembre 2026, validé par François sur une carte de décision)
+  - Les pages Mentions légales et Confidentialité, à la racine et dans `beta/`, donnent l'identité de FLS : forme, capital, siège, numéro au registre, TVA, téléphone, directeur de la publication. Le texte provisoire « à titre non professionnel » disparaît.
+  - Réglage : `SOCIETE` dans `outils/pages/pages_info.py`. Cache `tee-line-beta-v59`, app principale `golf-phare-v64`.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
