@@ -1889,7 +1889,7 @@ function pickCourse(){return new Promise(res=>{
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
     if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+ville(i)+' '+COURSES[i].zone).includes(f)));
-      h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div>`);pied=[r.length+' SUR '+NB,''];}
+      h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div>`);pied=[tt('{0} SUR {1}',r.length,NB),''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=joues().filter(i=>!p.includes(i)).slice(0,4);
       if(p.length)h+=sec(tt('PRÈS DE TOI'),'KM')+plate(p);
@@ -3527,7 +3527,7 @@ $i('explore').onclick=()=>{if(mode==='menu')rpOpen();};
 $i('chg').onclick=()=>{if(mode==='menu'){toPick();return;}if(mode==='explore'){$i('rpX').click();return;}toPick();};
 let mTeeOpen=false;
 const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-const teeNom=c=>c==='orange'?tt('Orange'):(TEEN[c]||'')+'s'; // Blancs, Jaunes, Bleus, Rouges
+const teeNom=c=>c==='orange'?tt('Orange'):ttc('repères','{0}s',TEEN[c]||''); // Blancs, Jaunes, Bleus, Rouges
 function mTabUI(){const g=mode==='menu'&&G&&!G.fin?G:null;let s='<div class="tlDbl"></div>';
   const opts=(lab,key,list,cur)=>`<div class="mRow" role="radiogroup" aria-label="${lab}"><span class="l">${lab}</span><span class="v">${list.map(v=>`<button type="button" class="o${v===cur?' on':''}" data-${key}="${v}" role="radio" aria-checked="${v===cur}">${v}</button>`).join('')}</span></div>`;
   if(g){const [h,n]=gameInfo(g);s+=`<div class="mRow"><span class="l">${tt('En cours')}</span><span class="v"><span class="t">${ttn(n,'Trou {0} · {n} coup','Trou {0} · {n} coups',h)}</span></span></div>`;

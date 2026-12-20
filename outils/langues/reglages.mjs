@@ -17,7 +17,7 @@ export const NOMS_PROPRES = /^(Tee Line( β)?|Face ID|MET Norway|© OpenStreetMa
 // lettres du logo et autres dessins faits de texte
 export const DECOR = new Set(['tee l', 'ne', 'km/h']);
 // chaînes techniques qui ressemblent à du texte (identifiants, CSS, codes des clubs…)
-export const TECHNIQUES = /^(#|\.)[A-Za-z]|^[a-z]+[A-Z][A-Za-z0-9]*$|^[a-z]{1,3}[A-Z]\w*( s)?$|^golf[A-Z]|\{position:|^float |^varying |^#ifdef|IBM Plex|^Bearer$|^HTTP$|^NFD$|^currentColor$|^translate|^inset\(|^calc\(|^50% |^800 |^(DR|PT|PW|GW|SW|LW|KM|SUR|Dr|Pt|[BHF]\d)$/;
+export const TECHNIQUES = /^(#|\.)[A-Za-z]|^[a-z]+[A-Z][A-Za-z0-9]*$|^[a-z]{1,3}[A-Z]\w*( s)?$|^golf[A-Z]|\{position:|^float |^varying |^#ifdef|IBM Plex|^Bearer$|^HTTP$|^NFD$|^currentColor$|^translate|^inset\(|^calc\(|^50% |^800 |^(DR|PT|PW|GW|SW|LW|KM|Dr|Pt|[BHF]\d)$/;
 // textes tout en minuscules sans accent : ils ressemblent à des chaînes techniques, il faut les nommer un à un
 export const MINUSCULES_VUES = new Set(['+1 coup', '1 an', '1er trou', '3 mois', '6 mois', 'au drapeau', 'aucun refus', 'dans le dos', 'de droite', 'de face', 'de gauche',
   'encre seule, talus au trait', 'encre verte, liseré de couleur', 'hors du golf', 'hors du golf · km', 'il y a h', 'il y a min', 'le contributeur', 'le drapeau',

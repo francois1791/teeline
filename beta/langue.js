@@ -43,10 +43,12 @@ const LETTRES=/[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2}/;
 const echap=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const phrases=s=>{const p=s.split(/\. (?=[A-ZÀ-Ý])/);return p.map((x,i)=>i<p.length-1?x+'.':x);};
 // un morceau pris par un motif : une liste (« blanc, jaune et rouge »), une date (« 20 décembre 2026 »), ou un nom laissé tel quel
-const morceau=s=>{const m=N.mots||{},un=x=>typeof m[x]==='string'?m[x]:x.split(' ').map(y=>typeof m[y]==='string'?m[y]:y).join(' ');
+const morceau=s=>{const m=N.mots||{},
+  vu=x=>typeof m[x]==='string'?m[x]:x&&x[0]!==x[0].toLowerCase()&&typeof m[x[0].toLowerCase()+x.slice(1)]==='string'?maj(m[x[0].toLowerCase()+x.slice(1)]):null,
+  un=x=>vu(x)??x.split(' ').map(y=>vu(y)??y).join(' ');
   return s.split(/(, | et )/).map(x=>x===', '?x:x===' et '?(typeof m.et==='string'?' '+m.et+' ':x):un(x)).join('');};
 const phrase=s=>{const t=D[s];if(typeof t==='string')return t;
-  for(const g of N?N.re:[]){const m=g.re.exec(s);if(m)return g.t.replace(/\{(\d+)\}/g,(x,i)=>morceau(m[+i+1]||''));}
+  for(const g of N?N.re:[]){const m=g.re.exec(s);if(m)return g.t.replace(/\{(\d+)\}/g,(x,i)=>morceau(m[+i+1]||'')).replace(/'/g,'’');}
   manques.add(s);return s;};
 const note=s=>{if(!D)return s;const t=D[s];return typeof t==='string'?t:phrases(s).map(phrase).join(' ');};
 
@@ -83,7 +85,7 @@ window.TeeL={
   // traduit sur place la table des parcours : région, sous-titre (« 18 trous »), notes. Les noms ne changent pas.
   parcours(C){if(!D)return C;
     for(const id in C){const c=C[id];
-      if(c.zone)c.zone=tt(c.zone);
+      if(typeof D[c.zone]==='string')c.zone=D[c.zone];
       if(c.sub)c.sub=c.sub.split(' · ').map(x=>{const m=/^(\d+) trous$/.exec(x);return m?tt('{0} trous',m[1]):typeof D[x]==='string'?D[x]:x;}).join(' · ');
       if(c.notes)c.notes=c.notes.map(note);}
     return C;},

@@ -300,6 +300,9 @@ export function chargerLangue(app, langue = 'fr') {
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(app, 'langue.js'), 'utf8'), ctx, { filename: 'langue.js' });
+  // le fichier de la langue appelle TeeL.dico(code, textes, notes) : on garde ce qu'il donne, pour le contrôle
+  const dico = ctx.TeeL.dico;
+  ctx.TeeL.dico = (code, textes, notes) => { ctx.__dico = { code, textes, notes: notes || {} }; return dico(code, textes, notes); };
   const f = path.join(app, 'langues', langue + '.js');
   if (langue !== 'fr' && fs.existsSync(f)) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: 'langues/' + langue + '.js' });
   return ctx;

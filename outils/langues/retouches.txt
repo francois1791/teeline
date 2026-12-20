@@ -59,6 +59,13 @@ undoB.replaceChildren(ttc('défaire','Annuler'),
 
 # ---------------------------------------------------------------- index.html : l'accueil
 
+# pied de la recherche : « 3 SUR 17 »
+== index.html
+r.length+' SUR '+NB
+=>
+tt('{0} SUR {1}',r.length,NB)
+??e r.length := n ; n=0,3 ; NB=17
+
 == index.html
 `${NB} parcours`
 =>
@@ -490,3 +497,23 @@ TeeL.loc
 'fr-FR'
 =>
 TeeL.loc
+
+# guillemets autour d'un mot du contributeur ou du master : chaque langue a les siens
+== vip.js
+« ${esc(r.note)} »
+=>
+${tt('« {0} »',esc(r.note))}
+??g esc(r.note) := x ; x="mot"
+
+== vip.js
+' · « '+esc(r.commentaire)+' »'
+=>
+' · '+tt('« {0} »',esc(r.commentaire))
+??e esc(r.commentaire) := x ; x="mot"
+
+# couleur des repères au pluriel (« Blancs », « Jaunes ») : le s est collé à la couleur
+== index.html
+(TEEN[c]||'')+'s'
+=>
+ttc('repères','{0}s',TEEN[c]||'')
+??e TEEN[c] := x ; x="Blanc","Rouge",""
