@@ -21,13 +21,17 @@ class MonControleur: CAPBridgeViewController {
     /// Script injecté. Il ne change rien au jeu : il lit seulement la partie quand l'app l'enregistre.
     static let espion = #"""
     (() => {
-      // par de chaque trou (copie de parcours.js au 19/12/2026, prototype seulement)
-      const C = {
-        golfPhare:       {nom: 'Le Phare',       par: [5,3,5,4,3,4,4,3,4,4,4,3,4,3,4,5,3,4]},
-        golfIlbarritz:   {nom: 'Ilbarritz',      par: [4,4,3,3,3,3,4,5,3]},
-        golfChiberta:    {nom: 'Chiberta',       par: [5,4,4,3,5,3,4,3,4,3,4,5,4,3,4,4,4,4]},
-        golfImperatrice: {nom: "L'Impératrice",  par: [4,3,3,3,3,3,4,3,3]},
+      // par de chaque trou : lu dans parcours.js de l'app (tous les parcours), avec 4 parcours en secours
+      let C = {
+        phare:       {nom: 'Le Phare',       par: [5,3,5,4,3,4,4,3,4,4,4,3,4,3,4,5,3,4]},
+        ilbarritz:   {nom: 'Ilbarritz',      par: [4,4,3,3,3,3,4,5,3]},
+        chiberta:    {nom: 'Chiberta',       par: [5,4,4,3,5,3,4,3,4,3,4,5,4,3,4,4,4,4]},
+        imperatrice: {nom: "L'Impératrice",  par: [4,3,3,3,3,3,4,3,3]},
       };
+      let charge = null;
+      const charger = () => charge || (charge = import(new URL('parcours.js', location.href).href)
+        .then(m => { if (m.PARCOURS) C = m.PARCOURS; log('parcours lus : ' + Object.keys(C).length); })
+        .catch(e => log('parcours.js illisible : ' + e.message)));
       const journal = [];
       const log = (m) => { journal.push(new Date().toISOString().slice(11, 19) + ' ' + m); if (journal.length > 50) journal.shift(); console.log('[TeeNatif] ' + m); };
       window.teeNatifJournal = journal; // à lire dans la console de Safari (Développement › iPhone)
@@ -43,9 +47,11 @@ class MonControleur: CAPBridgeViewController {
       };
 
       let dernier = '';
-      const lire = (cle, valeur) => {
-        const m = /^(golf[A-Za-z]+)\.partie\.v1$/.exec(cle); if (!m || !C[m[1]]) return;
-        const course = C[m[1]], NH = course.par.length;
+      const lire = (cle, valeur, encore) => {
+        const m = /^golf([A-Za-z]+)\.partie\.v1$/.exec(cle); if (!m) return;
+        const id = m[1].toLowerCase();
+        if (!C[id]) { if (!encore) charger().then(() => lire(cle, valeur, true)); else log('parcours inconnu : ' + id); return; }
+        const course = C[id], NH = course.par.length;
         let G = null; try { G = JSON.parse(valeur); } catch (e) {}
         if (!G) { dernier = ''; appel('liveFin', {immediat: true}); return; }
         if (G.mj) return; // partie à plusieurs : hors sujet
@@ -67,6 +73,10 @@ class MonControleur: CAPBridgeViewController {
       const set = Storage.prototype.setItem, rem = Storage.prototype.removeItem;
       Storage.prototype.setItem = function (k, v) { set.call(this, k, v); try { if (this === window.localStorage) lire(k, v); } catch (e) { log('erreur ' + e.message); } };
       Storage.prototype.removeItem = function (k) { rem.call(this, k); try { if (this === window.localStorage) lire(k, null); } catch (e) { log('erreur ' + e.message); } };
+      // Au retour dans l'app avec une partie déjà en cours : on relit ce qui est rangé.
+      const relire = () => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/\.partie\.v1$/.test(k)) lire(k, localStorage.getItem(k)); } } catch (e) { log('erreur ' + e.message); } };
+      charger().then(relire);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { dernier = ''; relire(); } });
       log('espion prêt');
     })();
     """#
