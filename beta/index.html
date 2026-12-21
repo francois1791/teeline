@@ -2029,12 +2029,16 @@ function pickCourse(){return new Promise(res=>{
       if(autre)sub=tt('{0}, MÊME CLUB · {1} TROUS',COURSES[autre].short,COURSES[autre].nh);}
     if(sub===SUB0){const p=parDistance().filter(i=>i!==j.o.g)[0];if(p)sub=tt('LE PLUS PROCHE · {0} {1} {2}',COURSES[p].short,KM(dist(p)),TeeU.uk.toUpperCase());}
     return {act:'all',der:1,k:tt('PARCOURS'),b:tt('{0} parcours',NB),s:`<s>${sub}</s>`,aria:tt('Parcours : les {0} parcours, recherche',NB)};}
+  /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
+  let drawH='',drawT=0;
   const draw=()=>{
+    if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
     const j=jouer(),L1=ligne(j.o,0);
-    el.innerHTML=`<div class="hG" style="--d:0ms"><div class="hTop"></div></div>`
+    const H=`<div class="hG" style="--d:0ms"><div class="hTop"></div></div>`
      +(j.sw?`<div class="hSw"><button type="button" class="hX" data-x="${j.sw}" tabindex="-1" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[j.sw].short,j.t)}">${SORTIE}</button>${L1}</div>`:L1)
      +ligne(jeu(),1)+ligne(parcoursL(j),2)
      +`<div class="hG" style="--d:240ms"><div class="hBot"></div></div>`;
+    if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armSwipe();};
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
       AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);removeEventListener('tee:unite',draw);
