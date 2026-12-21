@@ -1,0 +1,19 @@
+{
+ "id": "lascolinas",
+ "nom": "Las Colinas Golf & Country Club",
+ "club_court": "Las Colinas",
+ "court": "Las Colinas",
+ "ville": "Orihuela",
+ "zone": "Communauté valencienne",
+ "pays": "Espagne",
+ "region": "Communauté valencienne",
+ "cle": "golfLasColinas",
+ "osm": {
+  "fichier": "las-colinas-golf-country-club-w374409231.osm",
+  "way": "374409231"
+ },
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+34965324004"
+}
