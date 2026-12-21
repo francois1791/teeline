@@ -1,0 +1,15 @@
+{
+ "id": "cannesoldcourse",
+ "nom": "Old Course Cannes Golf Links",
+ "parcours": "Old Course",
+ "club_court": "Cannes-Mandelieu",
+ "court": "Cannes Old Course",
+ "ville": "Mandelieu-la-Napoule",
+ "zone": "Alpes-Maritimes",
+ "cle": "golfCannesOldCourse",
+ "osm": {
+  "fichier": "old-course-cannes-golf-links-r16704569.osm",
+  "rel": "16704569"
+ },
+ "borner_departs": true
+}

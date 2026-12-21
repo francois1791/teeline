@@ -1,0 +1,28 @@
+{
+ "parcours": "saintgermaingenets",
+ "nom": "Golf de Saint-Germain · Les Genêts",
+ "lieu": "Saint-Germain-en-Laye (Yvelines), France",
+ "site": "https://www.golfstg.org",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/38448-saint-germain-golf-club-les-genets-9/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique : une seule série de distances, en yards convertis en mètres (total de la page 2030 m), posée en jaune. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 8, "yellow": 134},
+  {"n": 2, "par": 4, "hcp": 3, "yellow": 266},
+  {"n": 3, "par": 3, "hcp": 7, "yellow": 140},
+  {"n": 4, "par": 4, "hcp": 5, "yellow": 250},
+  {"n": 5, "par": 3, "hcp": 9, "yellow": 104},
+  {"n": 6, "par": 4, "hcp": 1, "yellow": 349},
+  {"n": 7, "par": 4, "hcp": 6, "yellow": 219},
+  {"n": 8, "par": 4, "hcp": 2, "yellow": 316},
+  {"n": 9, "par": 4, "hcp": 4, "yellow": 247}
+ ]
+}
