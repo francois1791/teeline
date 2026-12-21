@@ -38,6 +38,10 @@ SOURCES = {
     'sh': dict(module='fetch_sh', photo='https://dienste.gdi-sh.de/WMS_SH_DOP20col_OpenGBD?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sh_dop20_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · GeoBasis-DE/LVermGeo SH/CC BY 4.0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Vermessung und Geoinformation Schleswig-Holstein (© GeoBasis-DE/LVermGeo SH/CC BY 4.0 ; relief à la maille 1 m).",
                court='LVermGeo SH (DGM1, bDOM)', nom_photo='photo aérienne du LVermGeo SH'),
+    # Basse-Saxe : LGLN, CC BY 4.0 (crédit obligatoire : LGLN (année de la récupération), CC BY 4.0).
+    'ni': dict(module='fetch_ni', photo='https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ni_dop20&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · LGLN (2026), CC BY 4.0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geoinformation und Landesvermessung Niedersachsen (LGLN (2026), CC BY 4.0 ; relief à la maille 1 m).",
+               court='LGLN (DGM1, DOM1)', nom_photo='photo aérienne du LGLN'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
