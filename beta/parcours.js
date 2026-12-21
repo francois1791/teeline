@@ -98,5 +98,7 @@ export const PARCOURS={
   hittfeld:{nom:'Hittfeld',par:[4,4,3,4,5,5,3,4,4,3,4,4,3,5,5,3,4,4]},
   langenstein:{nom:'Langenstein',par:[4,4,5,4,3,4,3,4,5,4,4,4,3,5,5,3,4,4]},
   camiralstadium:{nom:'Camiral Stadium',par:[4,4,5,4,3,4,5,3,4,4,3,5,4,4,5,3,4,4]},
+  lascolinas:{nom:'Las Colinas',par:[4,4,5,4,3,4,3,4,4,3,5,4,4,3,5,4,3,5]},
+  songual:{nom:'Son Gual',par:[4,4,4,5,3,5,4,4,3,4,4,5,4,4,3,4,3,5]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
