@@ -3,16 +3,16 @@
 19 décembre 2026. Version testée : `main` au commit `f14aa24`, c'est-à-dire la bêta v34 (teeline.eu/beta) et l'app principale v60 (teeline.eu), celle que l'app iPhone emporte.
 Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modifié.
 
-**Mise à jour du 21 décembre.** Depuis ce rapport, P-01, P-03, P-05 et P-10 sont corrigés, P-07 en partie, et l'app est passée de 4 à 45 parcours. Le point à jour est dans la partie qui suit. Le reste du rapport décrit l'app du 19 décembre ; chaque problème corrigé y porte une ligne « Corrigé ».
+**Mise à jour du 21 décembre.** Depuis ce rapport, P-01, P-03, P-05 et P-10 sont corrigés, P-07 en partie, et l'app est passée de 4 à 54 parcours. Le point à jour est dans la partie qui suit. Le reste du rapport décrit l'app du 19 décembre ; chaque problème corrigé y porte une ligne « Corrigé ».
 
 ## Mise à jour du 21 décembre 2026
 
-Version relue : `main` au commit `9154ccf`, bêta v64. Ce qui a changé dans l'app depuis le 19 décembre : 45 parcours dans 20 régions (4 avant), un nouveau panneau de jeu (appui long pour marquer la balle, panneau glissé pour finir le trou), les distances en mètres ou en yards, le vent lu dans la base, les pages légales.
+Version relue : `main` au commit `1611276`, bêta v66 (nuit du 20 au 21 décembre). Ce qui a changé dans l'app depuis le 19 décembre : 54 parcours dans 21 régions (4 avant), un nouveau panneau de jeu (appui long pour marquer la balle, panneau glissé pour finir le trou, une bulle d'aide qui rappelle le geste), les distances en mètres ou en yards, le vent lu dans la base, les pages légales.
 
 ### Où en est-on, en 4 lignes
 
 1. **Deux des trois bloquants sont corrigés** (P-01 et P-03). Il reste P-02, les e-mails de connexion, que vous avez reporté à juste avant le lancement.
-2. **Le jeu reste solide avec 45 parcours et le nouveau panneau.** Dernier passage complet du banc : 216 contrôles, 199 réussis, 17 échecs attendus (les problèmes déjà connus), aucun vrai échec. Les 45 parcours s'ouvrent, la partie démarre et la distance du trou 1 est juste, à l'écart connu de P-04 près. Aucune erreur, même après 300 gestes au hasard.
+2. **Le jeu reste solide avec 54 parcours et le nouveau panneau.** Dernier passage complet du banc, sur l'app de cette nuit : 234 contrôles, 217 réussis, 17 échecs attendus (les problèmes déjà connus), aucun vrai échec. Les 54 parcours s'ouvrent, la partie démarre et la distance du trou 1 est juste, à l'écart connu de P-04 près. Aucune erreur, même après 300 gestes au hasard.
 3. **Un nouveau sujet est à trancher avant l'App Store** : le poids des cartes dans l'app iPhone (P-24, plus bas).
 4. **Trois vérifications vous attendent sur votre iPhone**, pour confirmer P-01, P-03 et P-05 (liste « À tester par François », points 1 et 2).
 
@@ -37,7 +37,7 @@ Chacun garde son test « échec attendu », qui passera au rouge le jour où il 
 Trois précisions sur des points déjà connus :
 
 - **P-04 (distances un peu courtes).** Avec les parcours du nord, l'écart atteint 0,6 %, comme annoncé : à Bondues, au Touquet et à Hardelot, 2,7 m sur 450 m. Toujours mineur tant que l'app ne connaît pas le drapeau du jour. Le banc accepte cet écart sur tous les parcours et signale tout ce qui le dépasse.
-- **P-15 (premier chargement lourd).** Tous les parcours ont maintenant leur carte LiDAR, de 1,5 à 5,8 Mo. Conséquence, mesurée en 4G lente à la première ouverture : Ilbarritz passe de 5,9 à 14,6 s (2,2 Mo à charger), Chiberta de 7,4 à 28,9 s (4,8 Mo), L'Impératrice de 5,4 à 11,2 s (1,6 Mo). Le Phare ne change pas (16,4 s). Cela ne touche que le site web, et la première ouverture : ensuite, la carte vient du téléphone. Alléger les cartes (P-24, piste 1) règle aussi ce point. Mesures : [chargement-4g-lente.json](mesures/2026-12-21/chargement-4g-lente.json).
+- **P-15 (premier chargement lourd).** Tous les parcours ont maintenant leur carte LiDAR, de 1,5 à 5,8 Mo. Conséquence, mesurée en 4G lente à la première ouverture : Ilbarritz passe de 5,9 à 14,5 s (2,2 Mo à charger), Chiberta de 7,4 à 28,9 s (4,8 Mo), L'Impératrice de 5,4 à 11,2 s (1,6 Mo). Le Phare ne change pas (16,3 s). Cela ne touche que le site web, et la première ouverture : ensuite, la carte vient du téléphone. Alléger les cartes (P-24, piste 1) règle aussi ce point. Mesures : [chargement-4g-lente.json](mesures/2026-12-21/chargement-4g-lente.json).
 - **P-16 (boutons un peu petits).** Les liens arrivés avec les pages légales sont sous les 44 points conseillés par Apple pour le doigt : « Crédits », « Mentions légales » et « Confidentialité », en bas de l'accueil, font 34 points de haut ; « Sources de la carte », sur l'écran de départ, 22. On les touche rarement : mineur. Sur le nouveau panneau sombre, la distance et les textes sont très lisibles : contraste de 11 pour 1, pour 4,5 demandé. Mesures : [ecrans.json](mesures/2026-12-21/ecrans.json).
 
 ### Nouveaux constats
@@ -46,63 +46,66 @@ Trois précisions sur des points déjà connus :
 | --- | --- | --- | --- |
 | P-22 | Mineur | La recherche de parcours ne connaît pas le nom du club, et un trait d'union oublié suffit à ne rien trouver. | `beta/index.html`, fonction `liste()` : chercher aussi dans le nom du club ; traiter tirets et apostrophes comme des espaces. |
 | P-23 | Mineur | Sur le site web, un parcours ne marche sans réseau qu'après une première ouverture avec du réseau. | Le dire sur l'écran du parcours, ou garder d'avance les parcours proches. |
-| P-24 | Important | Les cartes des 45 parcours pèsent 221 Mo. L'app iPhone est trop lourde si elle les emporte toutes ; sinon, les parcours non emportés ne s'ouvrent pas. | À décider : alléger les cartes, ou les télécharger à la première ouverture. Mettre `beta/bascule.py` et `outils/www.mjs` d'accord avec ce choix. |
+| P-24 | Important | Les 54 parcours pèsent 260 Mo, cartes et données. L'app iPhone est trop lourde si elle les emporte tous ; sinon, les parcours non emportés ne s'ouvrent pas. | À décider : alléger les cartes, ou les télécharger à la première ouverture. Mettre `beta/bascule.py` et `outils/www.mjs` d'accord avec ce choix. |
 
 #### P-22 · Mineur · La recherche ne connaît pas le nom du club
 
-**Ce qui se passe.** Dans la liste des parcours, la recherche regarde le nom court, le nom du parcours, la ville et la région. Elle ne regarde pas le nom du club. Essais faits dans l'app du 21 décembre :
+**Ce qui se passe.** Dans la liste des parcours, la recherche regarde le nom court, le nom du parcours, la ville et la région. Elle ne regarde pas le nom du club. Essais faits dans l'app du 21 décembre (bêta v66) :
 
 | Texte tapé | Résultat |
 | --- | --- |
-| « golf national » | Aucun parcours. L'Albatros est rangé sous « Albatros », à Guyancourt. |
-| « national » | Arcachon seulement (« Golf International d'Arcachon »). |
+| « golf national » | « Golf National Aigle » seulement. L'Albatros, le grand parcours du Golf National, ne sort pas : il est rangé sous « Albatros », à Guyancourt. |
+| « national » | Arcachon (« Golf International d'Arcachon ») et Golf National Aigle. Toujours pas l'Albatros. |
 | « golf du médoc », « golf du touquet », « golf de bondues », « golf d'hardelot », « golf de saint-cloud » | Aucun parcours. « médoc », « touquet », « bondues », « hardelot » marchent. |
 | « saint cloud », « vieille toulouse » (sans trait d'union) | Aucun parcours. Avec le trait d'union, ça marche. |
 | « limperatrice », « l imperatrice » | Aucun parcours. « l'imperatrice » marche. |
-| « paris » | Les deux parcours du Touquet (« Le Touquet-Paris-Plage »), aucun parcours de la région parisienne. |
+| « paris » | Les trois parcours du Touquet (« Le Touquet-Paris-Plage »), aucun parcours de la région parisienne. |
 
-**Pourquoi c'est gênant.** Avec 45 parcours, et 100 bientôt, la recherche devient la porte d'entrée. Un golfeur tape le nom qu'il connaît : « Golf National », « Golf du Médoc ». « Aucun parcours » lui fait croire que le parcours n'est pas dans l'app.
+**Pourquoi c'est gênant.** Avec 54 parcours, et 100 bientôt, la recherche devient la porte d'entrée. Un golfeur tape le nom qu'il connaît : « Golf National », « Golf du Médoc ». « Aucun parcours » lui fait croire que le parcours n'est pas dans l'app.
 
 **Comment corriger.** Dans `beta/index.html`, fonction `liste()` (vers la ligne 1946), ajouter le nom du club (`COURSES[i].full`) au texte cherché. Dans `plat()`, juste au-dessus, remplacer les traits d'union et les apostrophes par des espaces, pour le texte tapé comme pour les noms. Le test « recherche : le nom du club et les mots sans trait d'union » (`01-accueil`) est un échec attendu : il passera au rouge une fois corrigé.
 
 #### P-23 · Mineur · Site web : un parcours ne marche sans réseau qu'après une première ouverture
 
-**Ce qui se passe.** Sur teeline.eu, l'app garde dans le téléphone ce qu'elle a déjà chargé. Un parcours ouvert une fois avec du réseau s'ouvre ensuite sans réseau, avec sa carte : c'est testé. Un parcours jamais ouvert affiche « Pas de réseau », avec « Réessayer » et « Accueil » : le message est clair, c'est testé aussi. Le 19 décembre, j'écrivais « app complète hors ligne » : c'était vrai avec 4 parcours, ça ne l'est plus avec 45.
+**Ce qui se passe.** Sur teeline.eu, l'app garde dans le téléphone ce qu'elle a déjà chargé. Un parcours ouvert une fois avec du réseau s'ouvre ensuite sans réseau, avec sa carte : c'est testé. Un parcours jamais ouvert affiche « Pas de réseau », avec « Réessayer » et « Accueil » : le message est clair, c'est testé aussi. Le 19 décembre, j'écrivais « app complète hors ligne » : c'était vrai avec 4 parcours, ça ne l'est plus avec 54.
 
 Pour la bascule (le jour où la bêta devient l'app principale), la liste des fichiers gardés d'avance (`beta/bascule.py`) contient l'accueil, la carte du Phare et les données de 4 parcours. Rien du code de l'app n'y manque : c'est testé.
 
 **Pourquoi c'est gênant.** Un golfeur qui découvre un parcours sans réseau au départ du 1 n'a pas de carte. Sur le site web seulement.
 
-**Comment corriger.** Garder d'avance tous les parcours pèserait 221 Mo : ce n'est pas une solution. Deux pistes simples : écrire sur l'écran du parcours « carte gardée pour jouer sans réseau » une fois le chargement fini ; garder d'avance les trois parcours les plus proches du joueur, à l'accueil.
+**Comment corriger.** Garder d'avance tous les parcours pèserait 260 Mo : ce n'est pas une solution. Deux pistes simples : écrire sur l'écran du parcours « carte gardée pour jouer sans réseau » une fois le chargement fini ; garder d'avance les trois parcours les plus proches du joueur, à l'accueil.
 
-#### P-24 · Important · Les cartes de 45 parcours : trop lourdes si l'app iPhone les emporte toutes, absentes sinon
+#### P-24 · Important · Les cartes de 54 parcours : trop lourdes si l'app iPhone les emporte toutes, absentes sinon
 
-**Ce qui se passe.** Chaque parcours pèse 4,8 Mo en moyenne : 3,8 Mo de carte LiDAR et 1,1 Mo de données.
+**Ce qui se passe.** Chaque parcours pèse 4,7 Mo en moyenne : 3,7 Mo de carte LiDAR et 1 Mo de données.
 
-| | Aujourd'hui, 45 parcours | À 100 parcours (au même poids) |
+| | Aujourd'hui, 54 parcours | À 100 parcours (au même poids) |
 | --- | --- | --- |
-| Fichiers sur le téléphone | 221 Mo | environ 480 Mo |
-| À télécharger (estimation, fichiers compressés) | environ 130 Mo | environ 280 Mo |
+| Fichiers sur le téléphone | 260 Mo | environ 480 Mo |
+| À télécharger (estimation, fichiers compressés) | environ 150 Mo | environ 270 Mo |
 
-L'app d'essai de votre iPhone emporte toutes les cartes (son outil de construction, `www-beta.mjs`, copie tout le dossier `lidar/`) : 17 parcours le 20 décembre, 221 Mo si vous la reconstruisez aujourd'hui. À l'inverse, l'outil de construction du dépôt (`outils/www.mjs`) n'emporte que la liste hors ligne de `sw.js`. Après la bascule, cette liste ne contiendra que la carte du Phare et les données de 4 parcours. Or l'app iPhone lit ses fichiers en elle-même : elle ne va pas les chercher sur teeline.eu. D'après le code, les 41 autres parcours y afficheraient « Pas de réseau », même avec du réseau. Non essayé sur iPhone.
+L'app d'essai de votre iPhone emporte toutes les cartes (son outil de construction, `www-beta.mjs`, copie tout le dossier `lidar/`) : 17 parcours le 20 décembre, 260 Mo si vous la reconstruisez aujourd'hui. À l'inverse, l'outil de construction du dépôt (`outils/www.mjs`) n'emporte que la liste hors ligne de `sw.js`. Après la bascule, cette liste ne contiendra que la carte du Phare et les données de 4 parcours. Or l'app iPhone lit ses fichiers en elle-même : elle ne va pas les chercher sur teeline.eu. D'après le code, les 50 autres parcours y afficheraient « Pas de réseau », même avec du réseau. Non essayé sur iPhone.
 
-**Pourquoi c'est important.** L'App Store limite la taille des apps qu'on peut installer sur le réseau mobile. Au-dessus (200 Mo d'après l'annonce d'Apple de 2019), l'iPhone demande une confirmation ou le Wi-Fi. Un golfeur qui installe l'app sur le parking du golf peut renoncer. App Store Connect affiche le poids exact de l'app et prévient si la limite est dépassée. À ce rythme, la limite est franchie vers 70 parcours.
+**Pourquoi c'est important.** L'App Store limite la taille des apps qu'on peut installer sur le réseau mobile. Au-dessus (200 Mo d'après l'annonce d'Apple de 2019), l'iPhone demande une confirmation ou le Wi-Fi. Un golfeur qui installe l'app sur le parking du golf peut renoncer. App Store Connect affiche le poids exact de l'app et prévient si la limite est dépassée. À ce poids par parcours, la limite est franchie entre 70 et 75 parcours.
 
 **Comment corriger.** C'est un choix à faire avant l'App Store.
 
-1. **Alléger les cartes.** Relief en 16 bits au lieu de 32 (66 Mo deviennent 33) et ombrage en JPEG ou WebP au lieu de PNG (44 Mo deviennent une dizaine). Environ un tiers de poids en moins. Déjà proposé en P-15.
+1. **Alléger les cartes.** Relief en 16 bits au lieu de 32 (77 Mo deviennent 39) et ombrage en JPEG ou WebP au lieu de PNG (50 Mo deviennent une douzaine). Environ 30 % de poids en moins. Déjà proposé en P-15.
 2. **Télécharger la carte à la première ouverture.** L'app n'emporte que l'accueil et quelques parcours ; les autres se téléchargent depuis teeline.eu quand on les ouvre, puis restent dans le téléphone. C'est ce que fait déjà le site web. Il faut l'écrire pour l'app iPhone.
 3. **Dans les deux cas**, mettre `beta/bascule.py` et `outils/www.mjs` d'accord avec ce choix avant la bascule, puis le vérifier sur l'iPhone en mode avion.
+
+**Mon conseil.** La piste 2, parce que l'objectif est de dépasser 100 parcours : à ce nombre, même allégée de 30 %, une app qui emporte tout reste à la limite. La piste 1 en complément : elle raccourcit aussi le premier chargement (P-15).
 
 Sources : [Reducing your app's size](https://developer.apple.com/documentation/xcode/reducing-your-app-s-size) (Apple, la limite sur le réseau mobile et l'avertissement d'App Store Connect) ; [Maximum build file sizes](https://developer.apple.com/help/app-store-connect/reference/maximum-build-file-sizes/) (Apple, 4 Go au plus) ; [annonce des 200 Mo](https://www.macrumors.com/2019/05/31/app-store-download-limit-upped-to-200mb/) (MacRumors, 2019).
 
 ### Le banc de tests, remis à jour
 
-- **Il suit le nombre de parcours tout seul.** Il lit le catalogue dans la page de l'app. Pour chaque parcours, sans navigateur : la fiche de l'accueil contre le fichier de données (trous, par, longueur, couleurs de départ), « Mes parties », un drapeau dans chaque green, l'échelle de la carte, la carte LiDAR, la ligne de vent dans la base. Puis, dans le navigateur : le parcours s'ouvre, la partie démarre, la distance est juste au milieu du trou 1, la balle se marque. Les 45 parcours passent.
-- **Il connaît le nouveau panneau.** Appui long pour marquer la balle, « Annuler » pendant 5 secondes, panneau glissé puis drapeau vert pour finir le trou. Nouveaux tests : six touchers courts ne notent rien ; un appui long note un seul coup ; « Annuler » retire le coup ; le panneau glissé revient seul au bout de 4 secondes ; un double toucher sur le drapeau vert ne saute pas le trou suivant. Le test des 300 gestes au hasard fait maintenant aussi des appuis longs et des glissés.
+- **Il suit le nombre de parcours tout seul.** Il lit le catalogue dans la page de l'app. Pour chaque parcours, sans navigateur : la fiche de l'accueil contre le fichier de données (trous, par, longueur, couleurs de départ), « Mes parties », un drapeau dans chaque green, l'échelle de la carte, la carte LiDAR, la ligne de vent dans la base. Puis, dans le navigateur : le parcours s'ouvre, la partie démarre, la distance est juste au milieu du trou 1, la balle se marque. Les 54 parcours passent.
+- **Il connaît le nouveau panneau.** Appui long pour marquer la balle, « Annuler » pendant 5 secondes, panneau glissé puis drapeau vert pour finir le trou. Nouveaux tests : six touchers courts ne notent rien et font revenir la bulle d'aide 4 secondes ; un appui long note un seul coup ; « Annuler » retire le coup ; le panneau glissé revient seul au bout de 4 secondes ; un double toucher sur le drapeau vert ne saute pas le trou suivant. Le test des 300 gestes au hasard fait maintenant aussi des appuis longs et des glissés.
 - **Nouveaux tests** : distances en yards (1 yard = 0,9144 m), liste des parcours par région, parcours jamais ouvert sans réseau.
 - **La mesure des contrastes connaît le panneau sombre.** Le fond de la distance est maintenant un bouton sombre posé sous le texte. La mesure lit donc le fond réellement peint derrière chaque texte, et ne compte plus les chiffres cachés des rouleaux. Résultat : 0 texte trop pâle sur l'accueil, l'écran de départ et la partie.
-- **Dernier passage complet, le 21 décembre** (Chromium, 20 minutes sur la machine de test) : base 13 réussis et 1 échec attendu ; fichiers 75 réussis et 8 échecs attendus ; navigateur 111 réussis et 8 échecs attendus. Bilan : OK. Les 17 échecs attendus sont les problèmes connus : P-04, P-06, P-07, P-08, P-09, P-11, P-12, P-13, P-14 et P-22. La mesure des contrastes a été reprise après ce passage : seul son fichier (`08-ecrans`, 7 tests) a été relancé, 7 réussis.
+- **Dernier passage complet, le 21 décembre, sur la bêta v66** (Chromium, 19 minutes sur la machine de test) : base 13 réussis et 1 échec attendu ; fichiers 84 réussis et 8 échecs attendus ; navigateur 120 réussis et 8 échecs attendus. Bilan : OK. Les 17 échecs attendus sont les problèmes connus : P-04, P-06, P-07, P-08, P-09, P-11, P-12, P-13, P-14 et P-22.
+- **L'app a bougé pendant ce travail** : de 45 à 54 parcours dans la nuit du 20 au 21, et une seule bulle d'aide. Les 9 parcours ajoutés sont passés sans aucune retouche du banc. La bulle d'aide a demandé de reprendre 3 tests : un simple toucher ne lance plus un message en bas de l'écran, il fait revenir la bulle 4 secondes.
 - **WebKit (le moteur de l'iPhone) n'a pas été relancé** depuis le 19 décembre : il ne tourne que sur votre Mac. À refaire avant l'envoi à Apple (`npm run test:webkit`).
 - **Les captures et les mesures du 19 décembre restent en place**, parce que le rapport d'origine s'y réfère. Les mesures du 21 décembre sont à part, dans `docs/tests/mesures/2026-12-21/`.
 

@@ -1,7 +1,7 @@
 {
  "écran de départ (parcours qui tourne)": 5.8,
- "Repérage, sans toucher": 7.5,
- "partie, téléphone posé (GPS immobile)": 19.3,
- "partie, carte de score ouverte": 19,
+ "Repérage, sans toucher": 7.8,
+ "partie, téléphone posé (GPS immobile)": 19,
+ "partie, carte de score ouverte": 19.5,
  "GPS : demandes de suivi (watchPosition)": 1
 }

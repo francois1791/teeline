@@ -2,7 +2,7 @@
 
 Ces tests jouent à Tee Line à votre place, dans un navigateur piloté par un programme.
 Un joueur virtuel marche sur les 4 premiers parcours, marque ses balles, coupe le réseau, crée un compte, ferme l'app en pleine partie…
-Puis il ouvre un par un tous les parcours du catalogue (45 le 21 décembre) et y joue un coup.
+Puis il ouvre un par un tous les parcours du catalogue (54 le 21 décembre) et y joue un coup.
 À la fin, un bilan en français dit ce qui marche et ce qui ne marche pas.
 
 Le rapport complet (problèmes trouvés, gravité, pistes de correction) est dans
@@ -31,7 +31,7 @@ cd tests
 npm test
 ```
 
-Comptez 20 minutes pour 45 parcours sur la machine de test en ligne, moins sur le Mac (le 19 décembre, avec 4 parcours : 11 minutes). La commande lance, dans l'ordre :
+Comptez 20 minutes pour 54 parcours sur la machine de test en ligne, moins sur le Mac (le 19 décembre, avec 4 parcours : 11 minutes). La commande lance, dans l'ordre :
 
 1. les règles d'accès de la base de données et le vent de chaque parcours (sur une base de test, jamais sur le vrai serveur) ;
 2. les contrôles des fichiers (données de tous les parcours, secrets, app installable, projet iPhone) ;
@@ -46,7 +46,7 @@ Le bilan s'affiche à la fin. `npm run rapport` ouvre ensuite le détail dans le
 | `npm run test:base` | les règles d'accès de la base (qui peut lire ou écrire quoi), le vent de chaque parcours |
 | `npm run test:statique` | les fichiers : données de tous les parcours, secrets, app installable, projet iPhone |
 | `node --test statique/catalogue.test.mjs` | tous les parcours du catalogue, en une seconde, sans navigateur (à lancer après chaque parcours ajouté) |
-| `npx playwright test e2e/11-catalogue.spec.mjs --project=chromium` | tous les parcours ouverts un par un dans le navigateur (7 minutes pour 45 parcours) |
+| `npx playwright test e2e/11-catalogue.spec.mjs --project=chromium` | tous les parcours ouverts un par un dans le navigateur (4 minutes pour 54 parcours) |
 | `npm run test:chromium` | l'app dans Chromium |
 | `npm run test:webkit` | l'app dans WebKit, le moteur de l'iPhone (sur le Mac) |
 | `npx playwright test e2e/04-partie.spec.mjs` | un seul fichier |
@@ -86,7 +86,7 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 | `e2e/01-accueil.spec.mjs` | accueil, polices, liste des parcours (les plus proches, puis par région), recherche, mode sombre, bouton retour |
 | `e2e/02-parcours.spec.mjs` | écran de départ et Repérage des 18 trous, sur chaque parcours |
 | `e2e/03-gps.spec.mjs` | GPS simulé : distance au drapeau à 1 m près, coups au bon endroit, mètres ou yards, GPS imprécis, refusé, perdu, qui saute |
-| `e2e/04-partie.spec.mjs` | partie complète de 9 trous, gestes du panneau (touchers courts, appui long, « Annuler », glissé, double toucher), fermeture brutale, partie de 5 h, fuseau horaire, mode avion |
+| `e2e/04-partie.spec.mjs` | partie complète de 9 trous, gestes du panneau (touchers courts et bulle d'aide, appui long, « Annuler », glissé, double toucher), fermeture brutale, partie de 5 h, fuseau horaire, mode avion |
 | `e2e/05-compte.spec.mjs` | compte : code par e-mail, envoi des parties, mode avion, serveur en panne, déconnexion, suppression du compte |
 | `e2e/06-vitesse.spec.mjs` | temps de chargement en 4G lente, images par seconde (batterie), mémoire, réseau au repos |
 | `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau : parcours jamais ouvert (message « Pas de réseau »), parcours déjà ouvert (gardé avec sa carte), liste hors ligne de la future bascule |
@@ -112,7 +112,7 @@ git checkout -- docs/tests/captures docs/tests/mesures
 ```
 
 Pour garder les chiffres d'une nouvelle série de tests, copiez-les avant dans un dossier daté. Exemple : `docs/tests/mesures/2026-12-21/`
-(45 parcours, nouveau panneau de jeu).
+(54 parcours, nouveau panneau de jeu).
 
 ## Quand l'app change
 
@@ -123,7 +123,8 @@ Deux choses changent souvent dans Tee Line. Les tests sont écrits pour suivre s
   fichier de données, « Mes parties », ses drapeaux, sa carte LiDAR, sa ligne de vent dans la base, puis son ouverture dans le navigateur.
   L'accueil (nombre de parcours, régions, recherche) est vérifié contre ce même catalogue.
 - **Les gestes de partie.** Ils sont écrits une seule fois, dans `outils/aide.mjs` : `coup()` (appui long sur le panneau du bas : la balle
-  est marquée), `dansLeTrou()` (panneau glissé à gauche, puis drapeau vert), `appuiPanneau()` et `glisserPanneau()` pour les cas particuliers.
+  est marquée), `dansLeTrou()` (panneau glissé à gauche, puis drapeau vert), `appuiPanneau()` et `glisserPanneau()` pour les cas particuliers,
+  `rappelDuGeste()` (après un simple toucher, la bulle d'aide rappelle le geste).
   Si le geste change dans l'app, c'est le seul endroit à reprendre ; tous les tests de partie suivent.
 
 ## Sécurité : ce que les tests ne font jamais

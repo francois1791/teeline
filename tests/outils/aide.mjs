@@ -172,6 +172,19 @@ export async function appuiPanneau(page, ms) {
   const [x, y] = await pointPanneau(page);
   await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
 }
+// La bulle d'aide du panneau (« Maintenir pour marquer votre balle à cet endroit. ») se montre seule les premières fois.
+// sansBulleAuto() la fait taire : un test peut alors prouver que c'est bien un simple toucher qui la rappelle.
+// À appeler avant de placer le joueur sur le trou.
+export async function sansBulleAuto(page) {
+  await page.evaluate(() => localStorage.setItem('tee.aideCoup', JSON.stringify({ m: 9, f: 9 })));
+}
+// Le rappel du geste après un simple toucher sur le panneau. Depuis la bêta v65, c'est la bulle d'aide, pendant 4 secondes,
+// et rien d'autre (avant : un second message en bas de l'écran, « Maintenez le panneau… »).
+export async function rappelDuGeste(page) {
+  await expect(page.locator('#aideB')).toBeVisible();
+  await expect(page.locator('#aideT')).toHaveText('Maintenir pour marquer votre balle à cet endroit.');
+  await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
+}
 // Marquer la balle. Tant que « coup noté » est affiché (5 s), un nouvel appui long ne marque rien :
 // on attend qu'il parte, comme un joueur qui marche jusqu'à sa balle. Après l'appui long, l'app ignore tout lâcher pendant 0,4 s.
 export async function coup(page) {

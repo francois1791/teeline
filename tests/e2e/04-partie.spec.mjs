@@ -3,7 +3,7 @@
 // Puis les situations qui cassent les apps : fermeture brutale, appuis répétés, changements de trou rapides,
 // partie de 5 heures, changement de fuseau horaire, perte du réseau.
 import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
-  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisserPanneau } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisserPanneau, sansBulleAuto, rappelDuGeste } from '../outils/aide.mjs';
 
 test.use(rapide);
 
@@ -64,12 +64,17 @@ test('fermeture brutale en pleine partie : tout est retrouvé à la réouverture
 test('touchers courts répétés sur le panneau : rien n\'est noté ; un appui long = un seul coup', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
+  await sansBulleAuto(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
+  await expect(page.locator('#remV')).toHaveAttribute('aria-label', /\d+ mètres/);
+  await expect(page.locator('#aideB'), 'pas de bulle d\'aide avant le toucher').toBeHidden();
   const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
-  // six touchers courts de suite, comme un doigt nerveux ou un téléphone qui frotte dans la poche
+  // six touchers courts de suite, comme un doigt nerveux ou un téléphone qui frotte dans la poche :
+  // rien n'est noté, la bulle d'aide rappelle le geste, puis elle repart seule (4 secondes)
   for (let i = 0; i < 6; i++) await appuiPanneau(page, 40);
-  await expect(page.locator('#toast')).toContainText('Maintenez le panneau');
+  await rappelDuGeste(page);
   expect(await notes(), 'un toucher court ne note rien').toBe(0);
+  await expect(page.locator('#aideB'), 'la bulle repart seule').toBeHidden({ timeout: 7000 });
   await coup(page);
   await expect(page.locator('#remN')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);
