@@ -1,0 +1,18 @@
+{
+ "id": "budersand",
+ "court": "Budersand",
+ "cle": "golfBudersand",
+ "osm": {
+  "fichier": "golfclub-budersand-w171066205.osm",
+  "way": "171066205"
+ },
+ "nom": "Golfclub Budersand Sylt",
+ "club_court": "Budersand",
+ "ville": "Hörnum (Sylt)",
+ "zone": "Schleswig-Holstein",
+ "pays": "Allemagne",
+ "region": "Schleswig-Holstein",
+ "relief": "sh",
+ "tel": "+4946514492710",
+ "borner_departs": true
+}

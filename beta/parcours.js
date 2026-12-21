@@ -78,5 +78,7 @@ export const PARCOURS={
   stleonrot:{nom:'St. Leon-Rot St. Leon',par:[4,4,5,3,4,3,5,4,4,4,4,5,3,4,4,3,5,4]},
   winstonlinks:{nom:'WINSTONlinks',par:[4,4,5,4,3,5,3,4,4,4,3,5,3,4,4,4,4,5]},
   winstonopen:{nom:'WINSTONopen',par:[5,4,4,3,4,4,3,4,5,4,3,4,4,5,3,4,5,4]},
+  budersand:{nom:'Budersand',par:[4,4,5,3,4,4,5,3,4,4,4,4,3,4,3,5,5,4]},
+  altenhof:{nom:'Altenhof',par:[5,4,3,4,5,4,4,3,4,3,5,4,3,4,5,5,4,3]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
