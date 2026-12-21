@@ -59,7 +59,7 @@ def fiche(cid):
     card = {t['n']: (t['par'], t['hcp']) + tuple(t[de.get(c, c)] for c in cols) for t in K['trous']}
     j, m, a = K['source']['releve_le'][8:], K['source']['releve_le'][5:7], K['source']['releve_le'][:4]
     site = K['site'].replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
-    carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
+    carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score publique, à confirmer (relevée le {j}/{m}/{a})" if K['source'].get('genre') == 'page publique' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
     src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + {carte}"
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
@@ -117,7 +117,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             if t.get('golf') != 'hole' or not str(t.get('ref', '')).isdigit(): continue
             if C.get('name') and not (t.get('name') or '').startswith(C['name']): continue
             if C.get('name_not') and (t.get('name') or '').startswith(C['name_not']): continue
-            if C.get('course_name') and (t.get('golf:course:name') or t.get('course') or '') != C['course_name'] and wid not in C.get('ways_en_plus', []): continue
+            if C.get('course_name') and (t.get('golf:course:name') or t.get('golf:course') or t.get('course') or '') != C['course_name'] and wid not in C.get('ways_en_plus', []): continue
             L = LineString(co(nds))
             if C.get('hors_contour'):   # le contour d'OpenStreetMap oublie des trous : on prend ceux qui sont à moins de 400 m
                 if not cpoly.buffer(0.004).intersects(L): continue
@@ -227,7 +227,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             if abs(dd(cand[0]) - want) <= 20: p = cand[0]; tees.append(dict(c=c, p=p, h=h['n']))
             else: p = along(h['p'], want); tees.append(dict(c=c, p=p, h=h['n'], est=1)); est.append((h['n'], c))
             got[c[0]] = round(dd(p))
-        rep.append((h['n'], round(L.length), h['dist']['white'], h['og'])); h.pop('og')
+        rep.append((h['n'], round(L.length), h['dist'][C['cols'][0]], h['og'])); h.pop('og')
     # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'

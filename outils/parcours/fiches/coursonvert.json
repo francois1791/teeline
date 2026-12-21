@@ -1,0 +1,16 @@
+{
+ "id": "coursonvert",
+ "nom": "Golf du Stade Français Courson",
+ "parcours": "Vert",
+ "club_court": "Courson",
+ "court": "Courson Vert",
+ "ville": "Courson-Monteloup",
+ "zone": "Essonne",
+ "cle": "golfCoursonvert",
+ "osm": {
+  "fichier": "exclusiv-golf-de-courson-w155575427.osm",
+  "way": "155575427"
+ },
+ "parcours_osm": "Vert",
+ "borner_departs": true
+}

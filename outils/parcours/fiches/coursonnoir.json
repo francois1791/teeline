@@ -1,0 +1,16 @@
+{
+ "id": "coursonnoir",
+ "nom": "Golf du Stade Français Courson",
+ "parcours": "Noir",
+ "club_court": "Courson",
+ "court": "Courson Noir",
+ "ville": "Courson-Monteloup",
+ "zone": "Essonne",
+ "cle": "golfCoursonnoir",
+ "osm": {
+  "fichier": "exclusiv-golf-de-courson-w155575427.osm",
+  "way": "155575427"
+ },
+ "parcours_osm": "Noir",
+ "borner_departs": true
+}

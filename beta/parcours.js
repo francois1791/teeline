@@ -46,5 +46,14 @@ export const PARCOURS={
   aixmarseille:{nom:'Aix-Marseille',par:[4,5,3,4,3,4,5,3,4,4,5,4,5,3,4,3,4,5]},
   terreblanchechateau:{nom:'Terre Blanche Château',par:[5,3,4,4,4,5,3,4,4,4,5,4,3,5,4,3,4,4]},
   terreblancheriou:{nom:'Terre Blanche Riou',par:[4,4,3,5,4,5,4,3,4,5,3,4,4,3,4,4,4,5]},
+  aigle:{nom:'Golf National Aigle',par:[4,4,4,3,4,3,5,4,4,3,4,4,3,4,5,4,5,4]},
+  boulievallee:{nom:'La Boulie Vallée',par:[4,4,3,5,4,4,3,5,4,3,5,4,3,4,3,4,5,5]},
+  bouliefore:{nom:'La Boulie Forêt',par:[4,3,5,4,5,4,4,4,3,5,3,4,3,5,4,4,4,4]},
+  saintgermain:{nom:'Saint-Germain',par:[4,5,4,4,3,5,3,4,5,4,3,4,4,4,5,4,3,4]},
+  touquetmanoir:{nom:'Touquet Le Manoir',par:[5,4,3,4,3,4,3,4,4]},
+  coursonlilas:{nom:'Courson Lilas',par:[4,4,4,3,4,5,4,3,5]},
+  coursonorange:{nom:'Courson Orange',par:[5,4,4,4,3,4,4,3,5]},
+  coursonvert:{nom:'Courson Vert',par:[4,3,4,4,5,4,4,3,5]},
+  coursonnoir:{nom:'Courson Noir',par:[4,3,4,4,5,3,4,4,5]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
