@@ -49,10 +49,14 @@ SOURCES = {
                cr='© OpenStreetMap · GeoBasis-DE / LVermGeoRP 2026', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées ; relief à la maille 1 m).",
                court='LVermGeoRP (DGM1, DOM1)', nom_photo='photo aérienne du LVermGeoRP'),
     # Espagne : PNOA (Sistema Cartográfico Nacional, IGN / CNIG), CC BY 4.0 (crédit obligatoire : « PNOA CC-BY 4.0 scne.es »).
-    # Seul le relief à la maille 5 m est ouvert aux programmes ; pas de hauteur d'arbres.
+    # Les modèles fins (0,5 m, ou 2 m là où le 0,5 m n'existe pas encore) se téléchargent à la main sur le Centro de Descargas du CNIG
+    # et se déposent dans l'atelier ($TEE_ATELIER/es/depot) ; sans eux, fetch_es retombe sur le service à 5 m. Pas de hauteur d'arbres.
     'es': dict(module='fetch_es', photo='https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
-               cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief et courbes de niveau : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 5 m).",
-               court='PNOA-LiDAR (MDT05)', nom_photo='photo aérienne du PNOA'),
+               cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 0,5 m).",
+               court='PNOA-LiDAR (MDT 0,5 m)', nom_photo='photo aérienne du PNOA'),
+    'es2': dict(module='fetch_es', photo='https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+                cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 2 m).",
+                court='PNOA-LiDAR (MDT02)', nom_photo='photo aérienne du PNOA'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
