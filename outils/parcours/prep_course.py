@@ -4,7 +4,7 @@ Les fichiers .osm viennent de api.openstreetmap.org/api/0.6/map?bbox=... (dossie
 import sys, os, math, json, base64, subprocess, xml.etree.ElementTree as ET
 import numpy as np
 from shapely.geometry import Polygon, LineString, Point, box, MultiPolygon
-from shapely.ops import polygonize, unary_union
+from shapely.ops import transform as shapely_transform, polygonize, unary_union
 Y = lambda *v: tuple(int(round(x * 0.9144)) for x in v)   # yards -> mètres
 COLS = ('white', 'yellow', 'blue', 'red')   # par défaut ; une fiche peut en donner d'autres
 CFG = {
@@ -65,7 +65,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -130,6 +130,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             hw.append((int(t['ref']), co(nds), t))
     hw.sort(key=lambda h: h[0]); assert [h[0] for h in hw] == list(range(1, len(C['card']) + 1)), ('trous trouvés', [h[0] for h in hw])
     if C.get('hors_contour'): cpoly = unary_union([cpoly] + [LineString(p).buffer(0.00045) for _, p, _ in hw])   # … et le contour s'élargit autour d'eux
+    if C.get('contour_trous'):   # une partie du golf est fermée ou n'appartient pas au parcours : on garde ce qui est à moins de tant de mètres d'une ligne de jeu
+        kx = math.cos(math.radians(cpoly.centroid.y)); q = unary_union([LineString([(x * kx, y) for x, y in p]) for _, p, _ in hw]); d = C['contour_trous'] / 110574
+        q = q.buffer(d).buffer(d * .7).buffer(-d * .7); q = shapely_transform(lambda x, y: (x / kx, y), q); cpoly = cpoly.intersection(q)
     if C.get('name') or C.get('name_not') or C.get('course_name') or C.get('trous'):   # un des parcours d'un même golf : on cadre sur ses trous
         xs = [x for _, p, _ in hw for x, y in p]; ys = [y for _, p, _ in hw for x, y in p]; m = 0.0011
         cpoly = cpoly.intersection(box(min(xs) - m * 1.4, min(ys) - m, max(xs) + m * 1.4, max(ys) + m))
