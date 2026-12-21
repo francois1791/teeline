@@ -1,0 +1,39 @@
+{
+ "parcours": "wurzburg",
+ "nom": "Golf Club Würzburg",
+ "lieu": "Würzburg (Bavière), Allemagne",
+ "site": "https://golfclub-wuerzburg.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30933-wuerzburg-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5787 / 5121 / 4793 m). Les longueurs des jaunes collent aux lignes de jeu d'OpenStreetMap. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "yellow": 305, "blue": 237, "red": 237},
+  {"n": 2, "par": 3, "hcp": 9, "yellow": 161, "blue": 132, "red": 132},
+  {"n": 3, "par": 4, "hcp": 5, "yellow": 340, "blue": 280, "red": 280},
+  {"n": 4, "par": 4, "hcp": 3, "yellow": 386, "blue": 384, "red": 384},
+  {"n": 5, "par": 3, "hcp": 15, "yellow": 131, "blue": 115, "red": 115},
+  {"n": 6, "par": 4, "hcp": 1, "yellow": 363, "blue": 317, "red": 317},
+  {"n": 7, "par": 5, "hcp": 7, "yellow": 487, "blue": 446, "red": 429},
+  {"n": 8, "par": 4, "hcp": 11, "yellow": 385, "blue": 301, "red": 301},
+  {"n": 9, "par": 5, "hcp": 17, "yellow": 459, "blue": 459, "red": 368},
+  {"n": 10, "par": 4, "hcp": 14, "yellow": 316, "blue": 249, "red": 249},
+  {"n": 11, "par": 5, "hcp": 18, "yellow": 485, "blue": 485, "red": 389},
+  {"n": 12, "par": 4, "hcp": 2, "yellow": 340, "blue": 273, "red": 273},
+  {"n": 13, "par": 3, "hcp": 10, "yellow": 185, "blue": 142, "red": 142},
+  {"n": 14, "par": 4, "hcp": 4, "yellow": 382, "blue": 296, "red": 296},
+  {"n": 15, "par": 3, "hcp": 6, "yellow": 167, "blue": 149, "red": 149},
+  {"n": 16, "par": 5, "hcp": 12, "yellow": 439, "blue": 439, "red": 383},
+  {"n": 17, "par": 4, "hcp": 8, "yellow": 294, "blue": 294, "red": 226},
+  {"n": 18, "par": 3, "hcp": 16, "yellow": 162, "blue": 123, "red": 123}
+ ]
+}

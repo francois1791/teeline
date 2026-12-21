@@ -631,6 +631,7 @@ TeeL.dico('en', {
 'Drapeaux, personnage et numéros sont agrandis pour rester lisibles.': 'Pins, the player figure and numbers are enlarged to stay legible.',
 "Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).": 'Distance to the pin: as the crow flies, with the accuracy of the phone’s GPS (often 3 to 10 m).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m).": 'Relief, contour lines, trees and bunker banks: IGN LiDAR HD surveys (0.5 m grid).',
+"Relief, courbes de niveau, arbres et talus des bunkers : relevés de la Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (relief à la maille 1 m, licence CC BY 4.0).": 'Relief, contour lines, trees and bunker banks: surveys by the Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (1 m relief grid, CC BY 4.0 licence).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).": 'Relief, contour lines, trees and bunker banks: Geobasis NRW laser surveys (1 m grid, open data dl-de/zero-2-0).',
 "Les greens et départs du centre d'entraînement apparaissent aussi.": 'The greens and tees of the practice centre are shown too.',
 "Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d'Ilbarritz.": 'Par, stroke indexes and distances (white, yellow, blue, red): Golf d’Ilbarritz scorecard.',

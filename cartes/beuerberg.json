@@ -1,0 +1,40 @@
+{
+ "parcours": "beuerberg",
+ "nom": "Golfclub Beuerberg",
+ "lieu": "Eurasburg (Bavière), Allemagne",
+ "site": "https://www.gc-beuerberg.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30982-beuerberg-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6262 / 5820 / 5569 / 5206 m). Par et handicaps identiques à ceux d'OpenStreetMap. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "yellow": 486, "blue": 439, "red": 413, "orange": 393},
+  {"n": 2, "par": 4, "hcp": 5, "yellow": 354, "blue": 317, "red": 317, "orange": 274},
+  {"n": 3, "par": 4, "hcp": 13, "yellow": 337, "blue": 316, "red": 261, "orange": 261},
+  {"n": 4, "par": 5, "hcp": 3, "yellow": 514, "blue": 506, "red": 454, "orange": 454},
+  {"n": 5, "par": 4, "hcp": 17, "yellow": 249, "blue": 239, "red": 229, "orange": 220},
+  {"n": 6, "par": 4, "hcp": 1, "yellow": 412, "blue": 379, "red": 370, "orange": 330},
+  {"n": 7, "par": 4, "hcp": 11, "yellow": 347, "blue": 304, "red": 299, "orange": 274},
+  {"n": 8, "par": 3, "hcp": 15, "yellow": 149, "blue": 140, "red": 140, "orange": 131},
+  {"n": 9, "par": 4, "hcp": 9, "yellow": 349, "blue": 340, "red": 316, "orange": 316},
+  {"n": 10, "par": 4, "hcp": 18, "yellow": 286, "blue": 279, "red": 279, "orange": 272},
+  {"n": 11, "par": 3, "hcp": 8, "yellow": 171, "blue": 141, "red": 141, "orange": 120},
+  {"n": 12, "par": 5, "hcp": 14, "yellow": 444, "blue": 439, "red": 388, "orange": 379},
+  {"n": 13, "par": 4, "hcp": 2, "yellow": 364, "blue": 298, "red": 350, "orange": 285},
+  {"n": 14, "par": 3, "hcp": 16, "yellow": 141, "blue": 134, "red": 137, "orange": 95},
+  {"n": 15, "par": 5, "hcp": 12, "yellow": 465, "blue": 457, "red": 420, "orange": 415},
+  {"n": 16, "par": 4, "hcp": 10, "yellow": 348, "blue": 305, "red": 305, "orange": 281},
+  {"n": 17, "par": 5, "hcp": 6, "yellow": 483, "blue": 430, "red": 420, "orange": 384},
+  {"n": 18, "par": 4, "hcp": 4, "yellow": 363, "blue": 357, "red": 330, "orange": 322}
+ ]
+}
