@@ -121,6 +121,13 @@ km.replace('.',',')
 TeeL.dec(km)
 ??e km="0.4","3.2"
 
+# la liste par région, lue par VoiceOver : « 1 parcours » s'accorde dans les autres langues (1 course, 2 courses)
+== index.html
+aria-label="${n}, ${r.length} parcours"
+=>
+aria-label="${ttn(r.length,'{0}, {n} parcours','{0}, {n} parcours',n)}"
+??g r.length := k ; n="Var" ; k=1,2,7
+
 == index.html
 `· ${n} coup${n>1?'s':''}`
 =>

@@ -1963,7 +1963,7 @@ function pickCourse(){return new Promise(res=>{
       const z=[...new Set(tri(ids).map(i=>COURSES[i].zone))];
       if(p.length||j.length)h+=sec(tt('TOUS'));else h+=`<div class="hTop"></div>`;
       h+=z.map(n=>{const r=tri(ids.filter(i=>COURSES[i].zone===n)),o=ouvertes.has(n);
-        return `<button type="button" class="hRow hRg${o?' op':''}" data-rg="${n}" aria-expanded="${o}" aria-label="${tt('{0}, {1} parcours',n,r.length)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b></span><span class="hC">${r.length}</span><span class="hV">${CHEV}</span></button>${(o?plate(r):'')}`;}).join('');
+        return `<button type="button" class="hRow hRg${o?' op':''}" data-rg="${n}" aria-expanded="${o}" aria-label="${ttn(r.length,'{0}, {n} parcours','{0}, {n} parcours',n)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b></span><span class="hC">${r.length}</span><span class="hV">${CHEV}</span></button>`+(o?plate(r):'');}).join('');
       pied=[`${NB} ${tt('PARCOURS')}`,`${z.length} ${tt('RÉGIONS')}`];}
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
     T.innerHTML=h;brancher(T);
