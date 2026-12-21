@@ -1,0 +1,18 @@
+{
+ "id": "rohrenfeld",
+ "court": "Rohrenfeld",
+ "cle": "golfRohrenfeld",
+ "osm": {
+  "fichier": "wittelsbacher-golfclub-rohrenfeld-neuburg-e-v-w29331813.osm",
+  "way": "29331813"
+ },
+ "nom": "Wittelsbacher Golfclub Rohrenfeld-Neuburg",
+ "club_court": "Rohrenfeld",
+ "ville": "Neuburg an der Donau",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "relief": "bayern",
+ "tel": "+498431908590",
+ "borner_departs": true
+}
