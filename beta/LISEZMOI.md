@@ -248,5 +248,34 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Lot 88 · Espagne, El Saler** (21 décembre 2026) : `elsaler` (Campo de Golf Parador de El Saler, près de Valence, par 72). OpenStreetMap n'avait aucune ligne de jeu : ordre des trous déduit de la photo et vérifié par les longueurs de la carte, greens, départs, fairways et quelques bunkers tracés sur la photo du PNOA. Nouveau dans `prep_course.py` : `trous_dessines` dans la fiche (lignes tracées à la main) et surfaces d'OpenStreetMap mal fermées refermées. `fetch_es.py` : la mer, sans relevé, est mise à zéro. Cache v107.
 - **Lot 89 · Espagne, Golf del Sur** (21 décembre 2026) : `golfdelsur` (Tenerife, Îles Canaries, par 72) : boucle Links (trous 1 à 9) puis boucle Norte (10 à 18), les deux boucles en herbe sur la photo ; la troisième (Sur) y est à l'abandon et n'est pas reprise. Lignes de jeu tracées sur la photo du PNOA, trois séries de départs (blanc, jaune, rouge). Nouveau dans `prep_course.py` : `contour_trous` dans la fiche (le contour suit les lignes de jeu). Cache v108.
 - **Lot 90 · Espagne, Valderrama et La Reserva** (21 décembre 2026) : `valderrama` (par 71) et `lareservasotogrande` (La Reserva Club, Sotogrande, par 72), en Andalousie. Relief du PNOA à la maille 0,5 m. Repères estimés quand l'aire de départ n'est pas dans OSM : un à Valderrama (rouge du 15), cinq à La Reserva (dont rouges des 11 et 14, blancs des 12 et 17). Cache v109.
+- **Lot 91 · Découvrir devient la documentation de l'app** (21 décembre 2026, demande de francois : « ultra sérieuse et complète, la clef de voûte de l'application ») : la page « Découvrir » explique toute l'app. Six catégories, chacune un point du trait (Jouer, En jeu, Statistiques, Fast play, Espace membre, Réglages et sources) ; la toucher l'ouvre sur ses sujets (27 en tout), toucher un sujet ouvre une scène animée et un texte court. Une seule catégorie et un seul sujet ouverts à la fois. Les textes sont dans `beta/decouvrir.js` (table `DOC`), les 25 scènes dans `beta/decouvrir-scenes.js` : dessinées en code (aucune vidéo, aucun GIF), elles suivent la langue et l'unité ; elles s'arrêtent hors de l'écran et restent fixes si le téléphone demande moins d'animations. Trois images sans texte dans `beta/img/decouvrir/` (`trou`, `green`, `parcours`) ; les six captures du lot 85 sont retirées. Fast play est dit « En préparation », les rubriques réservées portent « Abonnés », sans prix. Cache v110.
+
+  **Règle (francois, 21 décembre 2026) : quand un écran, un geste, une couleur ou un texte de l'app change, le sujet correspondant de Découvrir change dans la même livraison** : le texte dans `decouvrir.js`, la scène dans `decouvrir-scenes.js`, l'anglais dans `langues/en.js`. Le nom de la scène est l'`id` du sujet (« Au poignet » et « Vos données » n'ont pas de scène) :
+
+  | Ce qui change dans l'app | Sujet à revoir (`id`) |
+  |---|---|
+  | Liste des parcours, recherche, favoris, téléphone du golf | `parcours` |
+  | Écran de départ (trous, premier trou, repères) | `preparer` |
+  | Écran de jeu, menu « ··· », étiquettes du haut | `ecran`, et `quitter` pour « Menu principal » |
+  | Position, seuils et couleurs du GPS | `gps` |
+  | Panneau du bas, appui long, « Annuler », déplacer un coup | `coup` |
+  | Fin de trou, drapeau vert, résumé de partie | `finir` |
+  | Pénalités, drop | `penalites` |
+  | Carte de score, vent, nuit, heure de fin | `carte` |
+  | Mesure (Moi, Départ, Libre, arcs) | `mesurer` |
+  | Repérage du parcours | `reperage` |
+  | Styles de carte | `style`, `reglages` |
+  | Accueil, Reprendre, Abandonner | `quitter` |
+  | Statistiques : Résumé, Clubs, Trous, Évolution | `resume`, `clubs`, `trous`, `evolution` |
+  | Grille des clubs | `choisir` |
+  | Bloc de l'écran verrouillé, montre | `verrou`, « Au poignet » (retirer « En préparation » à la sortie) |
+  | Ce qui est ouvert à chacun, durée de la partie sans compte | `sans` |
+  | Connexion, code, pseudo | `devenir` |
+  | Historique, revoir un trou | `historique` |
+  | Signaler un problème, devenir contributeur | `ameliorer`, `drapeau` |
+  | Relevé d'un drapeau ou d'un départ | `drapeau` |
+  | Mon compte, langue, unités, survol | `reglages` |
+  | Sources des cartes, vent, crédits | `sources` |
+  | Données gardées, suppression du compte (à relire avec la page Confidentialité) | « Vos données » |
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

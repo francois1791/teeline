@@ -36,8 +36,11 @@ export const ECRANS = [
 
   { id: 'decouvrir', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
-    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dB img').first().waitFor(); await S.attendre(1300);
-    await S.photos('decouvrir', 'Découvrir : ce que fait l’app', '#pick');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.photo('decouvrir', 'Découvrir : les catégories');
+    await S.$('#pickDec .dC').first().click(); await S.attendre(900);
+    await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
+    await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
   } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
