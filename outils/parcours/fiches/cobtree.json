@@ -1,0 +1,38 @@
+{
+ "id": "cobtree",
+ "nom": "Cobtree Manor Park Golf Course",
+ "club_court": "Cobtree Manor",
+ "court": "Cobtree Manor",
+ "ville": "Maidstone",
+ "zone": "Kent",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfCobtree",
+ "osm": {
+  "fichier": "cobtree-manor-park-golf-club-w28303055.osm",
+  "way": "28303055"
+ },
+ "trous": {
+  "1": "858315298",
+  "2": "858315311",
+  "3": "858315312",
+  "4": "858315313",
+  "5": "858315314",
+  "6": "858315320",
+  "7": "860210669",
+  "8": "860210673",
+  "9": "860210677",
+  "10": "860210679",
+  "11": "860210681",
+  "12": "857615056",
+  "13": "860210687",
+  "14": "860210689",
+  "15": "860210692",
+  "16": "860230148",
+  "17": "860820095",
+  "18": "860820099"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441622753276"
+}

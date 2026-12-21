@@ -1,0 +1,39 @@
+{
+ "parcours": "wentworthwest",
+ "nom": "Wentworth Club (West Course)",
+ "lieu": "Virginia Water (Surrey), Angleterre",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34460-wentworth-golf-club-west-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 16, "white": 433, "yellow": 425, "red": 388},
+  {"n": 2, "par": 3, "hcp": 14, "white": 141, "yellow": 123, "red": 110},
+  {"n": 3, "par": 4, "hcp": 2, "white": 410, "yellow": 404, "red": 344},
+  {"n": 4, "par": 5, "hcp": 18, "white": 455, "yellow": 443, "red": 393},
+  {"n": 5, "par": 3, "hcp": 8, "white": 168, "yellow": 147, "red": 123},
+  {"n": 6, "par": 4, "hcp": 12, "white": 324, "yellow": 313, "red": 283},
+  {"n": 7, "par": 4, "hcp": 10, "white": 362, "yellow": 347, "red": 303},
+  {"n": 8, "par": 4, "hcp": 6, "white": 366, "yellow": 355, "red": 316},
+  {"n": 9, "par": 4, "hcp": 4, "white": 411, "yellow": 400, "red": 390},
+  {"n": 10, "par": 3, "hcp": 7, "white": 168, "yellow": 159, "red": 139},
+  {"n": 11, "par": 4, "hcp": 11, "white": 370, "yellow": 342, "red": 297},
+  {"n": 12, "par": 5, "hcp": 17, "white": 465, "yellow": 434, "red": 415},
+  {"n": 13, "par": 4, "hcp": 3, "white": 400, "yellow": 389, "red": 370},
+  {"n": 14, "par": 3, "hcp": 9, "white": 164, "yellow": 149, "red": 106},
+  {"n": 15, "par": 4, "hcp": 1, "white": 440, "yellow": 419, "red": 373},
+  {"n": 16, "par": 4, "hcp": 5, "white": 350, "yellow": 340, "red": 321},
+  {"n": 17, "par": 5, "hcp": 13, "white": 518, "yellow": 502, "red": 444},
+  {"n": 18, "par": 5, "hcp": 15, "white": 476, "yellow": 449, "red": 430}
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "chelsfieldlakes",
+ "nom": "Chelsfield Lakes Golf Club",
+ "club_court": "Chelsfield Lakes",
+ "court": "Chelsfield Lakes",
+ "ville": "Orpington",
+ "zone": "Kent",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfChelsfieldlakes",
+ "osm": {
+  "fichier": "chelsfield-lakes-golf-club-w5059666.osm",
+  "way": "5059666"
+ },
+ "trous": {
+  "1": "672496867",
+  "2": "672537643",
+  "3": "672553539",
+  "4": "672554271",
+  "5": "672554287",
+  "6": "672555849",
+  "7": "672559636",
+  "8": "672559643",
+  "9": "672559651",
+  "10": "672559657",
+  "11": "672561954",
+  "12": "672561958",
+  "13": "672561966",
+  "14": "672561975",
+  "15": "672561978",
+  "16": "672562242",
+  "17": "672562245",
+  "18": "672559652"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441689896266"
+}

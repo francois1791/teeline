@@ -1,0 +1,38 @@
+{
+ "parcours": "belfrypganational",
+ "nom": "The Belfry (PGA National)",
+ "lieu": "Wishaw (Warwickshire), Angleterre",
+ "site": "http://www.thebelfry.co.uk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32474-belfry-golf-club-pga-national-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "blue": 301, "red": 283},
+  {"n": 2, "par": 5, "hcp": 7, "blue": 492, "red": 411},
+  {"n": 3, "par": 3, "hcp": 15, "blue": 179, "red": 131},
+  {"n": 4, "par": 4, "hcp": 13, "blue": 370, "red": 306},
+  {"n": 5, "par": 4, "hcp": 1, "blue": 410, "red": 321},
+  {"n": 6, "par": 5, "hcp": 9, "blue": 477, "red": 363},
+  {"n": 7, "par": 4, "hcp": 5, "blue": 424, "red": 357},
+  {"n": 8, "par": 3, "hcp": 11, "blue": 205, "red": 149},
+  {"n": 9, "par": 4, "hcp": 3, "blue": 405, "red": 324},
+  {"n": 10, "par": 5, "hcp": 8, "blue": 459, "red": 368},
+  {"n": 11, "par": 3, "hcp": 12, "blue": 191, "red": 129},
+  {"n": 12, "par": 5, "hcp": 2, "blue": 514, "red": 441},
+  {"n": 13, "par": 4, "hcp": 6, "blue": 383, "red": 331},
+  {"n": 14, "par": 4, "hcp": 4, "blue": 401, "red": 331},
+  {"n": 15, "par": 3, "hcp": 16, "blue": 178, "red": 130},
+  {"n": 16, "par": 4, "hcp": 18, "blue": 320, "red": 284},
+  {"n": 17, "par": 4, "hcp": 10, "blue": 351, "red": 268},
+  {"n": 18, "par": 4, "hcp": 14, "blue": 267, "red": 215}
+ ]
+}

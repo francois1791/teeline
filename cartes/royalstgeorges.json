@@ -1,0 +1,39 @@
+{
+ "parcours": "royalstgeorges",
+ "nom": "Royal St George's Golf Club",
+ "lieu": "Sandwich (Kent), Angleterre",
+ "site": "https://www.royalstgeorges.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34307-the-royal-st-georges-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 376, "yellow": 365, "red": 348},
+  {"n": 2, "par": 4, "hcp": 8, "white": 352, "yellow": 320, "red": 297},
+  {"n": 3, "par": 3, "hcp": 16, "white": 178, "yellow": 165, "red": 141},
+  {"n": 4, "par": 4, "hcp": 2, "white": 379, "yellow": 377, "red": 279},
+  {"n": 5, "par": 4, "hcp": 6, "white": 380, "yellow": 371, "red": 336},
+  {"n": 6, "par": 3, "hcp": 18, "white": 139, "yellow": 130, "red": 128},
+  {"n": 7, "par": 5, "hcp": 14, "white": 448, "yellow": 424, "red": 372},
+  {"n": 8, "par": 4, "hcp": 4, "white": 383, "yellow": 361, "red": 326},
+  {"n": 9, "par": 4, "hcp": 12, "white": 341, "yellow": 335, "red": 287},
+  {"n": 10, "par": 4, "hcp": 9, "white": 339, "yellow": 321, "red": 302},
+  {"n": 11, "par": 3, "hcp": 7, "white": 197, "yellow": 185, "red": 166},
+  {"n": 12, "par": 4, "hcp": 15, "white": 330, "yellow": 311, "red": 295},
+  {"n": 13, "par": 4, "hcp": 3, "white": 404, "yellow": 384, "red": 364},
+  {"n": 14, "par": 5, "hcp": 13, "white": 487, "yellow": 464, "red": 445},
+  {"n": 15, "par": 4, "hcp": 1, "white": 399, "yellow": 398, "red": 363},
+  {"n": 16, "par": 3, "hcp": 17, "white": 147, "yellow": 137, "red": 136},
+  {"n": 17, "par": 4, "hcp": 5, "white": 382, "yellow": 358, "red": 357},
+  {"n": 18, "par": 4, "hcp": 11, "white": 400, "yellow": 392, "red": 361}
+ ]
+}
