@@ -76,5 +76,7 @@ export const PARCOURS={
   seddinersud:{nom:'Seddiner See Süd',par:[5,4,3,4,3,5,4,4,4,4,3,4,5,4,4,5,3,4]},
   motzenersee:{nom:'Motzener See',par:[4,5,3,4,5,4,3,5,4,4,4,5,3,4,3,5,4,4]},
   stleonrot:{nom:'St. Leon-Rot St. Leon',par:[4,4,5,3,4,3,5,4,4,4,4,5,3,4,4,3,5,4]},
+  winstonlinks:{nom:'WINSTONlinks',par:[4,4,5,4,3,5,3,4,4,4,3,5,3,4,4,4,4,5]},
+  winstonopen:{nom:'WINSTONopen',par:[5,4,4,3,4,4,3,4,5,4,3,4,4,5,3,4,5,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

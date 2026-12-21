@@ -30,6 +30,10 @@ SOURCES = {
     'bw': dict(module='fetch_bw', photo='module',
                cr='© OpenStreetMap · LGL, www.lgl-bw.de', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geoinformation und Landentwicklung Baden-Württemberg (LGL, www.lgl-bw.de ; relief à la maille 1 m, licence dl-de/by-2-0).",
                court='LGL Baden-Württemberg (DGM1, nDOM1)', nom_photo='photo aérienne du LGL Baden-Württemberg'),
+    # Mecklembourg-Poméranie-Occidentale : GeoBasis-DE/M-V, CC BY 4.0 (crédit obligatoire : © GeoBasis-DE/M-V).
+    'mv': dict(module='fetch_mv', photo='https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=mv_dop&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoBasis-DE/M-V', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de GeoBasis-DE/M-V, le service de géoinformation du Mecklembourg-Poméranie-Occidentale (relief à la maille 1 m, licence CC BY 4.0).",
+               court='GeoBasis-DE/M-V (DGM1, DOM1)', nom_photo='photo aérienne de GeoBasis-DE/M-V'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
