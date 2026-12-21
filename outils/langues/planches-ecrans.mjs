@@ -34,6 +34,11 @@ export const ECRANS = [
     await S.photo('liste-recherche-vide', 'Recherche sans résultat');
   } },
 
+  { id: 'decouvrir', titre: 'Accueil', gps: false, async jouer(S) {
+    await S.accueil();
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dB img').first().waitFor(); await S.attendre(1300);
+    await S.photos('decouvrir', 'Découvrir : ce que fait l’app', '#pick');
+  } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
     await S.accueil(); await S.$('#pickList [data-g]').first().waitFor(); await S.attendre(400);
@@ -219,7 +224,7 @@ export const ECRANS = [
 
   { id: 'abonne', titre: 'Historique et statistiques', gps: false, compte: 'alex', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
-    await S.$('#pickList [data-act="jeu"]').click(); await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
+    await S.page.evaluate(() => import('./mesparties.js').then(m => m.ouvrir()));   // l'accueil « La ligne » n'a plus de ligne « Ton jeu » : l'historique s'ouvre par l'espace membre await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
     await S.photos('historique-abonne', 'Historique d’un abonné', '#mp');
     await S.$('#mp .mpCard').first().click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('historique-partie-clubs', 'Une partie, club par club', '#mp');
@@ -321,8 +326,7 @@ export const ECRANS = [
   } },
 ];
 
-// accueil d'un joueur connecté : la ligne « Ton jeu » affiche sa dernière partie une fois relue sur le serveur
+// accueil d'un joueur connecté : l'accueil « La ligne » n'affiche plus sa dernière partie ; on laisse le temps au compte de se relire sur le serveur
 async function dernierePartie(S) {
-  await S.page.waitForFunction(() => /\d/.test(document.querySelector('#pickList [data-act="jeu"] b')?.textContent || ''), null, { timeout: 15000 });
-  await S.attendre(400);
+  await S.attendre(1500);
 }
