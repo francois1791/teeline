@@ -1,6 +1,7 @@
 // carte.js : la nouvelle carte du parcours, dessinée d'après les relevés LiDAR, et ses quatre styles (styles.js).
 // Le dessin vient des bancs d'essai (pistes 1 et 10, faites avec Fable) ; ici on ne garde que les styles retenus.
 import {STY} from './styles.js';
+import {lire,adresse} from './fichiers.js';
 export async function init(C){
 const {D,dem,x0,z0,WM,HM,THREE}=C;const BASE=C.base;let STYLE=STY[C.style]?C.style:'sauge',LAB=STY[STYLE].n;const TMP=[];
 const PAPER='#ece4d2',INK='#2b2a26';
@@ -102,11 +103,12 @@ const MES=false;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
 const SD={x:Math.SQRT1_2,z:Math.SQRT1_2}; // ombres vers le sud-est (soleil nord-ouest)
 /* ---------- données IGN ---------- */
-const im=n=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('image '+n));i.src=BASE+n;});
-const js=n=>fetch(BASE+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();});
+const im=n=>adresse(BASE+n).then(u=>new Promise((ok,ko)=>{const i=new Image(),fin=()=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u);};
+  i.onload=()=>{fin();ok(i);};i.onerror=()=>{fin();ko(new Error('image '+n));};i.src=u;}));
+const js=n=>lire(BASE+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();});
 const G={};
 {const [contours,cvec,buf,ao,gbook,lab,bunk,hach]=await Promise.all([js('contours.json'),js('canopy_vec.json'),
-   fetch(BASE+'dem_mesh.f32').then(r=>{if(!r.ok)throw new Error('dem_mesh.f32');return r.arrayBuffer();}),im('ao.png'),js('greenbook.json'),js('labels.json'),js('bunkers.json'),js('hachures.json')]);
+   lire(BASE+'dem_mesh.f32').then(r=>{if(!r.ok)throw new Error('dem_mesh.f32');return r.arrayBuffer();}),im('ao.png'),js('greenbook.json'),js('labels.json'),js('bunkers.json'),js('hachures.json')]);
  Object.assign(G,{contours,cvec,ao,gbook,lab,bunk,hach});
  const nd=new Float32Array(buf);if(nd.length===dem.length)dem.set(nd);}
 function tint(img,color,alpha=1){const c=mk(img.width,img.height),q=c.getContext('2d');q.globalAlpha=alpha;q.drawImage(img,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-in';q.fillStyle=color;q.fillRect(0,0,c.width,c.height);return c;}

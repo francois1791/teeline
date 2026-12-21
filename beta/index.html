@@ -1758,6 +1758,7 @@ import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
 import {ON as COMPTES,client as clientCompte} from './compte.js';
 import {PARCOURS as PAR_DE} from './parcours.js';
+import {lire} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
@@ -1768,7 +1769,7 @@ const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f); // 4A : le fil
   const k=Math.round(Math.max(0,Math.min(1,f))*LL.length);const now=performance.now();llT=Math.max(llT,now);
   for(;llOn<k;llOn++){const p=LL[llOn];p.style.transitionDelay=`${Math.round(llT-now)}ms`;p.classList.add("on");llT+=LL_DUREE/LL.length;}};
 const loadEnd=()=>LL_CALME?300:Math.max(0,llT+800-performance.now()); // dernière ligne + son point + un temps d'arrêt
-async function drawLines(id){try{const t=await (await fetch(`${RACINE}traces/${id}.svg`)).text();const doc=new DOMParser().parseFromString(t,'image/svg+xml'),sv=document.getElementById('lLines');
+async function drawLines(id){try{const t=await (await lire(`${RACINE}traces/${id}.svg`)).text();const doc=new DOMParser().parseFromString(t,'image/svg+xml'),sv=document.getElementById('lLines');
   sv.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'));
   sv.innerHTML=[...doc.querySelectorAll('polyline')].map(p=>`<polyline points="${p.getAttribute('points')}" pathLength="1"/>`).join('')+[...doc.querySelectorAll('polyline')].map(p=>{const q=p.getAttribute('points').trim().split(/\s+/).at(-1).split(',');return `<circle cx="${+q[0]}" cy="${+q[1]}" r="1.6"/>`;}).join('');
   LL=[...sv.querySelectorAll('polyline')];const C=[...sv.querySelectorAll('circle')];LL.forEach((p,i)=>p.dot=C[i]);
@@ -1776,7 +1777,7 @@ async function drawLines(id){try{const t=await (await fetch(`${RACINE}traces/${i
   setLoad(.06);}catch(e){}}
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 async function getJSON(url,total){
-  const r=await fetch(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
+  const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;setLoad(.9*n/(total||1.5e6));}
   return JSON.parse(await new Blob(parts).text());
 }
