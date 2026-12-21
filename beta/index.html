@@ -894,6 +894,7 @@ body.game #gBot #ball.done,body.game #gBot #ball.no{opacity:.35}
 body.game #gBot #ball::after{content:"Coup";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--ik);font:500 13px "IBM Plex Mono",monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;clip-path:inset(0 calc(100% - var(--f,0) * 100%) 0 0)}
 /* 20 déc. : tout le panneau sombre est le bouton. Appui long = balle marquée (il se remplit), glisser à gauche = drapeau vert qui finit le trou. */
 body.game:not(.review) #gBot{overflow:hidden}
+body.game:not(.review) #gBot:not(.done){background:#3f6b3a!important} /* derrière le panneau qui glisse : le vert du drapeau, jamais le papier */
 body.game:not(.review) #gBot #ball{display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;min-height:0!important;z-index:1;transform:translateX(var(--sx,0px))!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 body.game:not(.review) #gBot.gl #ball,body.game:not(.review) #gBot.gl .rem{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
 body.game:not(.review) #gBot #ball::after{content:"";border:0;background:var(--ac)}
@@ -2935,10 +2936,13 @@ addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.inne
    Un simple toucher ne note rien. Glisser le panneau à gauche découvre le drapeau vert ; le toucher finit le trou, sinon le panneau revient seul. */
 function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
 function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideCoup',JSON.stringify(a));}catch(e){}}
-function aide(){const el=document.getElementById('aideB'),gb=document.getElementById('gBot');let k='';
-  if(mode==='game'&&G&&!REV&&player.visible&&onHole()){const n=curHole(),h=holeBy(n);
-    if(h&&!(G.done&&G.done[n])){const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
-      if(d<=30&&ns&&a.f<2)k='f';else if(a.m<3&&dd>=(ns?5:10))k='m';}}
+function aide(){const el=document.getElementById('aideB'),gb=document.getElementById('gBot');let k='';const force=(aide.force||0)>Date.now();
+  if(mode==='game'&&G&&!REV){const n=curHole(),h=holeBy(n);
+    if(h&&!(G.done&&G.done[n])){
+      if(force)k='m';
+      else if(!demoOn&&player.visible&&onHole()){ // en mode démo l'app dit déjà « touchez la carte » : une seule aide à la fois
+        const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
+        if(d<=30&&ns&&a.f<2)k='f';else if(a.m<3&&dd>=(ns?5:10))k='m';}}}
   if(k)document.getElementById('aideT').textContent=k==='f'?'Glisser pour finir le trou.':'Maintenir pour marquer votre balle à cet endroit.';
   el.className=k;el.hidden=!k;gb.classList.toggle('aF',k==='f');}
 function noteOff(){if(noteOff.f)noteOff.f();}
@@ -2969,12 +2973,12 @@ function noteOff(){if(noteOff.f)noteOff.f();}
   if(!gb.classList.contains('note'))go(1);});
  ballB.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;const dy=e.clientY-y0;
   if(!drag&&!ballB._held&&dx<-12&&Math.abs(dx)>Math.abs(dy)){drag=true;stop();noteOff();}
-  if(drag){setX(Math.max(-W-24,Math.min(0,dx)),false);return;}
+  if(drag){setX(Math.max(-W,Math.min(0,dx)),false);return;}
   if(Math.hypot(dx,dy)>28)stop();});
  const fin=e=>{if(!down)return;down=false;
   if(drag){drag=false;ouvre(dx<-W/2);return;}
   const court=dir===1&&now()-t0<350;stop();
-  if(court&&e.type==='pointerup'&&!gb.classList.contains('note')&&!reglagesGps(e))toast('Maintenez le panneau pour marquer votre balle.');};
+  if(court&&e.type==='pointerup'&&!gb.classList.contains('note')&&!reglagesGps(e)){aide.force=Date.now()+4000;aide();setTimeout(aide,4100);}}; // un simple toucher : la bulle d'aide rappelle le geste (une seule bulle, plus de second message)
  ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,fin));
  ballB.addEventListener('contextmenu',e=>e.preventDefault());
  /* clavier et lecteurs d'écran : pas d'appui long possible, l'activation simple marque la balle */
