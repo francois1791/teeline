@@ -49,8 +49,13 @@ class MonControleur: CAPBridgeViewController {
 
       // Les données du parcours (position des drapeaux) : même fichier que l'app, à la racine.
       const DON = {};
-      const donnees = (id) => DON[id] || (DON[id] = fetch(new URL((/\/beta\//.test(location.pathname) ? '../' : './') + (id === 'phare' ? 'data.json' : 'data-' + id + '.json'), location.href))
-        .then(r => r.json()).catch(e => (log('données ' + id + ' illisibles : ' + e.message), null)));
+      // Passe par fichiers.js de l'app quand il existe : un parcours non emporté est pris dans le téléphone ou sur le site.
+      const donnees = (id) => DON[id] || (DON[id] = (async () => {
+        const url = new URL((/\/beta\//.test(location.pathname) ? '../' : './') + (id === 'phare' ? 'data.json' : 'data-' + id + '.json'), location.href).href;
+        let lireF = (u) => fetch(u);
+        try { const f = await import(new URL('fichiers.js', location.href).href); if (f.lire) lireF = f.lire; } catch (e) {}
+        const r = await lireF(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+      })().catch(e => { delete DON[id]; log('données ' + id + ' illisibles : ' + e.message); return null; }));
 
       const appel = (methode, opts) => {
         const cap = window.Capacitor;
