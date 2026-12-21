@@ -338,11 +338,13 @@ button.ghost{border-color:transparent}
 .hLi .hL.hW{grid-template-columns:minmax(0,1fr);padding:40px 0 40px 28px!important;border-bottom:0!important}
 .hLi .hL.hW b{position:relative;margin-top:0;overflow:visible}
 .hLi .hL.hW s{margin-top:10px}
+.hLi.trois .hL.hW{padding-top:32px!important;padding-bottom:32px!important}
+.hLi .hT{display:inline-block}
 .hLi .hL.hW .ov{left:-24px;right:-24px}
 .hPt{position:absolute;left:-21.5px;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;box-sizing:border-box;border-radius:50%;background:var(--pp);border:1px solid var(--ik)}
 .hPt.on{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ac);border:0}
 .hRp{position:relative}.hRp.gone{opacity:0;transition:opacity .18s linear}
-.home .hAb{position:absolute;right:0;bottom:30px;min-height:0!important;margin:0!important;padding:10px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+.home .hAb{position:absolute;right:0;bottom:22px;min-height:0!important;margin:0!important;padding:10px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   font:500 11px/14px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
 .home .hAb.sur{color:var(--ko)!important}
 .home .hLeg,.home .hVip{left:52px}.home .hLeg{gap:16px}
@@ -1609,7 +1611,9 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
  if(v.classList.contains('on'))return fn();up();setTimeout(fn,280);};
  window.teeSoft=fn=>{if(v.classList.contains('on')){fn();return;}up();setTimeout(()=>{try{fn();}finally{requestAnimationFrame(()=>requestAnimationFrame(down));}},260);};
  let came=null;try{came=sessionStorage.getItem('tee.veil');sessionStorage.removeItem('tee.veil');}catch(e){}
- if(came){v.classList.add('on','now');addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));}
+ window.teeVeilBas=down;
+ /* retour vers l'accueil (adresse nue) : le papier reste posé jusqu'à ce que l'accueil soit dessiné, sinon l'écran de chargement passe entre les deux */
+ if(came){v.classList.add('on','now');if(location.search)addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));else setTimeout(down,3000);}
  addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
 /* GPS : dans l'app iPhone, celui d'iOS (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
    au lieu de deux dont une en anglais qui parle de « localhost » (test complet, P-01). Ailleurs, celui du navigateur.
@@ -2042,15 +2046,15 @@ function pickCourse(){return new Promise(res=>{
   const jourL=d=>new Date(d).toLocaleDateString(TeeL.loc,{weekday:'short',day:'numeric',month:'short'});
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office, plus de « Ton jeu » (les parties sont dans l'espace membre). */
-  const DECOUVRIR=false; // la page Découvrir n'existe pas encore (beta/decouvrir.js, ouvrir()) : le mot apparaît quand elle sera là
+  const DECOUVRIR=true; // la page Découvrir n'existe pas encore (beta/decouvrir.js, ouvrir()) : en attendant, le mot est là et n'ouvre rien
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
-    +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i>${o.b}</b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
+    +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
   let drawH='',drawT=0;
   const draw=()=>{
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours();let n=0;el.classList.add('hLi');
+    const r=partieEnCours();let n=0;el.classList.add('hLi');el.classList.toggle('trois',!!r);
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
      +mot({act:'all',b:tt('Les parcours'),aria:tt('Les parcours')},n++)
@@ -2168,7 +2172,21 @@ function pickCourse(){return new Promise(res=>{
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{let t=0;x.onclick=()=>{
       if(!x.classList.contains('sur')){x.classList.add('sur');x.textContent=tt('Abandonner ?');clearTimeout(t);t=setTimeout(()=>{x.classList.remove('sur');x.textContent=tt('Abandonner');},4000);return;}
-      clearTimeout(t);try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(draw,calme()?0:180);};});}
+      clearTimeout(t);try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);},calme()?0:180);};});}
+  /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
+  const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
+  const hauts=()=>libres().map(b=>b.getBoundingClientRect().top);
+  const DOUX='cubic-bezier(.45,0,.25,1)';
+  function glisser(av,delay,ms){if(calme())return;libres().forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
+  /* arrivée de « Reprendre » : le point vermillon descend le long de la ligne, le mot sort du point, les autres mots s'écartent */
+  function arrivee(){const rp=el.querySelector('.hRp');if(!rp||calme())return;
+    rp.style.display='none';el.classList.remove('trois');const av=hauts();rp.style.display='';el.classList.add('trois');glisser(av,200,1300);
+    const pt=rp.querySelector('.hPt'),ln=pk.querySelector('.hLn'),d=ln.getBoundingClientRect().top-pt.getBoundingClientRect().top;
+    pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
+    rp.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:800,delay:900,easing:'ease-out',fill:'backwards'}));
+    const p2=libres()[0]&&libres()[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
+    if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
+
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
   const calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!pk.animate;
   const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
@@ -2206,21 +2224,14 @@ function pickCourse(){return new Promise(res=>{
     if(v){v.style.transformOrigin=`50% ${Math.round((m.t+m.b)/2)}px`;v.animate([{transform:'scale(.96)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.7,0,.2,1)'});}
     setTimeout(()=>enlever(m),560);}
   /* retour d'un parcours : la table se referme sur la ligne qu'on avait ouverte */
-  function tableFerme(row){
-    if(calme())return;
-    const m=morceaux(row);pk.style.visibility='hidden';
-    const E={duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'};
-    m.haut.animate([{transform:`translateY(${-m.t}px)`},{transform:'none'}],E);
-    m.bas.animate([{transform:`translateY(${m.H-m.b}px)`},{transform:'none'}],E);
-    m.ligne.animate([{opacity:0},{opacity:1}],{duration:260,delay:120,easing:'ease-in',fill:'backwards'});
-    setTimeout(()=>{pk.style.visibility='';enlever(m);},420);}
   draw();addEventListener('tee:compte',draw); // connexion / déconnexion : la partie en cours suit le compte
   addEventListener('tee:unite',draw);         // mètres ou yards changés dans Mon compte : les distances de l'accueil suivent
   pk.classList.remove('busy');pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
-  const veil=document.getElementById('veil'),back=veil&&veil.classList.contains('on')&&last&&el.querySelector(`[data-g="${last}"]`);
-  if(back&&!calme()){veil.classList.add('now');veil.classList.remove('on');requestAnimationFrame(()=>veil.classList.remove('now'));tableFerme(back);}
-  else{pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
+  const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
+  if(venu&&window.teeVeilBas)window.teeVeilBas();
+  if(partieEnCours()&&!calme())arrivee();
+  else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
   });}
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
