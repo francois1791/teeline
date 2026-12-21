@@ -1,0 +1,40 @@
+{
+ "parcours": "cannesoldcourse",
+ "nom": "Old Course Cannes Golf Links",
+ "lieu": "Mandelieu-la-Napoule (Alpes-Maritimes), France",
+ "site": "https://www.golfoldcourse.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24477-old-course-golf-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5577 / 5350 / 5134 / 4925 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 346, "yellow": 336, "blue": 326, "red": 317},
+  {"n": 2, "par": 3, "hcp": 5, "white": 159, "yellow": 150, "blue": 140, "red": 131},
+  {"n": 3, "par": 5, "hcp": 11, "white": 422, "yellow": 412, "blue": 403, "red": 392},
+  {"n": 4, "par": 4, "hcp": 1, "white": 402, "yellow": 385, "blue": 374, "red": 361},
+  {"n": 5, "par": 3, "hcp": 17, "white": 106, "yellow": 97, "blue": 88, "red": 79},
+  {"n": 6, "par": 3, "hcp": 3, "white": 193, "yellow": 185, "blue": 176, "red": 168},
+  {"n": 7, "par": 4, "hcp": 13, "white": 326, "yellow": 319, "blue": 312, "red": 299},
+  {"n": 8, "par": 4, "hcp": 15, "white": 250, "yellow": 233, "blue": 221, "red": 210},
+  {"n": 9, "par": 5, "hcp": 7, "white": 453, "yellow": 443, "blue": 411, "red": 390},
+  {"n": 10, "par": 4, "hcp": 2, "white": 389, "yellow": 379, "blue": 369, "red": 353},
+  {"n": 11, "par": 5, "hcp": 16, "white": 429, "yellow": 419, "blue": 400, "red": 390},
+  {"n": 12, "par": 4, "hcp": 14, "white": 272, "yellow": 253, "blue": 241, "red": 230},
+  {"n": 13, "par": 5, "hcp": 6, "white": 475, "yellow": 464, "blue": 452, "red": 438},
+  {"n": 14, "par": 4, "hcp": 12, "white": 326, "yellow": 316, "blue": 307, "red": 299},
+  {"n": 15, "par": 4, "hcp": 4, "white": 366, "yellow": 353, "blue": 341, "red": 327},
+  {"n": 16, "par": 3, "hcp": 18, "white": 141, "yellow": 119, "blue": 108, "red": 98},
+  {"n": 17, "par": 3, "hcp": 8, "white": 164, "yellow": 155, "blue": 144, "red": 134},
+  {"n": 18, "par": 4, "hcp": 10, "white": 358, "yellow": 332, "blue": 321, "red": 309}
+ ]
+}
