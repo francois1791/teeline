@@ -723,7 +723,7 @@ mots: {
 lieux: {
   'Île Maurice': 'Mauritius', 'Pays basque': 'Pays Basque', 'Bretagne': 'Brittany', 'Normandie': 'Normandy', 'Corse': 'Corsica',
   'Rhénanie-du-Nord-Westphalie': 'North Rhine-Westphalia', 'Bavière': 'Bavaria', 'Hesse': 'Hesse', 'Basse-Saxe': 'Lower Saxony', 'Rhénanie-Palatinat': 'Rhineland-Palatinate', 'Saxe': 'Saxony', 'Brandebourg': 'Brandenburg', 'Bade-Wurtemberg': 'Baden-Württemberg', 'Mecklembourg-Poméranie-Occidentale': 'Mecklenburg-Vorpommern',
-  'Catalogne': 'Catalonia', 'Andalousie': 'Andalusia', 'Communauté valencienne': 'Valencian Community', 'Îles Baléares': 'Balearic Islands', 'Îles Canaries': 'Canary Islands',
+  'Catalogne': 'Catalonia', 'Andalousie': 'Andalusia', 'Communauté valencienne': 'Valencian Community', 'Îles Baléares': 'Balearic Islands', 'Îles Canaries': 'Canary Islands', 'Centre du Portugal': 'Central Portugal', 'Lisbonne': 'Lisbon',
   'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',

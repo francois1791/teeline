@@ -37,6 +37,7 @@ def liste(mots):
 
 def entree(cid):
     F = json.load(open(f'{ICI}/fiches/{cid}.json', encoding='utf-8'))
+    if F.get('attente'): raise SystemExit(f"{cid} : en attente. {F['attente']}")
     D = json.load(open(f'{RAC}/data-{cid}.json', encoding='utf-8'))
     K = json.load(open(f'{RAC}/cartes/{cid}.json', encoding='utf-8'))
     H = sorted(D['holes'], key=lambda h: h['n']); nh = len(H); par = sum(h['par'] for h in H)
