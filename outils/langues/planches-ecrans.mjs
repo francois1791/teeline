@@ -22,12 +22,7 @@ export const ECRANS = [
     await S.$('#pickList [data-act="all"]').last().click(); await S.$('#pickAll .hRow').first().waitFor();
     await S.photo('liste-regions', 'Liste des parcours : les pays, les régions du pays du joueur');
     await S.$('#pickAll .hRe').first().click(); await S.$('#pickAll .hGf').first().waitFor();
-    await S.photo('liste-region-ouverte', 'Une région ouverte : ses golfs');
-    if (await S.$('#pickAll .hTel').count()) {                   // le téléphone du golf : le premier toucher montre le numéro quatre secondes
-      await S.$('#pickAll .hTel').first().click();
-      await S.photo('liste-telephone', 'Le téléphone d’un golf, au premier toucher', { pause: 200 });
-      await S.$('#pickAll .hAllTop span').click();               // toucher ailleurs annule
-    }
+    await S.photo('liste-region-ouverte', 'Une région ouverte : ses golfs, avec leur téléphone'); // toucher le téléphone lance l'appel : rien à photographier
     await S.$('#pickAll .hGf').first().click(); await S.$('#pickAll .hPc').first().waitFor();
     await S.photo('liste-golf-ouvert', 'Un golf ouvert : ses parcours');
     await S.$('#pickAll .hRe.op').click();                       // la région se referme

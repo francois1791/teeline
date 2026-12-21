@@ -6,14 +6,28 @@ qu'il n'a pas, l'app affiche le français : une traduction incomplète ne casse 
 
 Langue livrée : l'anglais britannique (`beta/langues/en.js`).
 
-## Comment le joueur change de langue
+## Comment l'app choisit sa langue
 
-Sur l'accueil, le globe ouvre un petit menu (FR, EN). Le choix est gardé dans le téléphone (`localStorage`,
-clé `tee.langue`) et la page se recharge dans la langue choisie. Sans choix, l'app est en français.
-`?langue=en` dans l'adresse fait le même choix, `?langue=fr` revient au français.
+1. **Le choix du joueur.** Sur l'accueil, le globe ouvre un petit menu (FR, EN). Le choix est gardé dans le téléphone
+   (`localStorage`, clé `tee.langue`, le français aussi) et la page se recharge dans la langue choisie. Il passe
+   avant tout. `?langue=en` ou `?langue=fr` dans l'adresse fait le même choix ; `?langue=auto` l'oublie.
+2. **Sinon, la langue du téléphone** : la première de ses langues qui est le français ou une langue traduite ;
+   aucune des deux, l'anglais.
 
-L'app ne suit pas encore la langue du téléphone : l'app iPhone ne déclare aujourd'hui que l'anglais, tous les
-iPhone passeraient en anglais. Il faudra d'abord déclarer le français et l'anglais dans le projet Xcode.
+**L'app iPhone et l'app Android font de même.** Leur navigateur reçoit les langues du téléphone. Sur iPhone, ce sont
+les langues préférées des réglages, ou la langue choisie pour Tee Line dans Réglages › Tee Line (dans le code de
+WebKit : le réglage `AppleLanguages` de l'app, `AuxiliaryProcessProxyCocoa.mm`) ; un iPhone ne donne souvent que la
+première. `outils/ios-reglages.mjs`, lancé à chaque construction (`npm run ios`), déclare en plus le français et
+l'anglais à iOS (`CFBundleLocalizations` dans Info.plist) : c'est ce qui fait suivre les fenêtres d'iOS dans l'app
+(les boutons de la demande de position) et apparaître la ligne « Langue » dans Réglages › Tee Line.
+
+**Les unités suivent la région du téléphone** (`TeeL.region`, `TeeL.yards`). Sans choix du joueur dans Mon compte,
+les distances partent en yards au Royaume-Uni, en Irlande et aux États-Unis. Le vent et les grandes distances
+suivent le même réglage : mph et miles avec les yards, km/h et km avec les mètres (`TeeU`, dans `index.html`).
+
+**Un outil qui ouvre l'app dans un navigateur** (tests, captures d'écran) : un navigateur d'essai se dit souvent
+anglais (Playwright : `en-US`), l'app s'y ouvre donc en anglais et en yards. Lui donner `locale: 'fr-FR'`, ou
+ouvrir l'app une fois avec `?langue=fr` (les unités, elles, suivent toujours la région du navigateur).
 
 ## Écrire un texte dans l'app
 
@@ -57,10 +71,11 @@ Dans ce dossier, après `npm install` (acorn, parse5) :
 | `node recenser.mjs` | compte les textes et les mots à traduire (`--tsv fichier` pour la liste complète) |
 | `node controler.mjs` | contrôle chaque langue : texte oublié, valeur `{0}` perdue, pluriel manquant, traduction orpheline, typographie. `--manquants` écrit les lignes à coller dans le fichier de langue, `--notes` montre les notes des parcours traduites, `--longs` les traductions nettement plus longues que le français |
 | `node planches.mjs` | parcourt l'app écran par écran dans chaque langue et photographie chaque écran (voir plus bas) |
+| `node essai-telephone.mjs` | ouvre l'app sur des téléphones simulés (français, britannique, allemand, app iPhone, app Android…) et vérifie la langue et les unités qu'elle prend toute seule. À relancer après tout changement du choix de la langue dans `langue.js` |
 
 `reglages.mjs` contient ce que l'outil doit savoir de l'app (noms propres, tables laissées telles quelles, mots
-techniques). `retouches.txt` contient les endroits réglés à la main (pluriels, accords, le globe, la grille des
-clubs) : chaque retouche est un « avant, après » que l'outil rejoue.
+techniques). `retouches.txt` garde les endroits réglés à la main lors du premier balisage (pluriels, accords, le
+globe, la grille des clubs) : chaque retouche est un « avant, après », aujourd'hui déjà posé dans `main`.
 
 **Après chaque changement de texte dans l'app** : `node baliser.mjs --ecrire`, puis `node controler.mjs`.
 Le contrôle doit finir par « Tout est traduit, rien à signaler ».
@@ -86,6 +101,11 @@ Options utiles : `--langues fr`, `--ecrans accueil,partie`, `--sortie dossier`, 
 `--app <autre copie du dépôt>`, `--bilan` (refait le contrôle et la planche d'un passage déjà fait, en quelques
 secondes : après avoir complété `planches-pareils.txt`, par exemple).
 
+D'ordinaire le téléphone simulé est français, et l'autre langue est celle que le joueur aurait choisie au globe.
+`--telephone en-GB` fait le passage de l'anglais sur un téléphone britannique qui n'a rien choisi : l'app doit
+prendre l'anglais toute seule, avec les yards, les miles et les mph. Avec un téléphone dans une langue que l'app
+n'a pas (`--telephone de-DE`), c'est encore le passage de l'anglais qui se fait sur ce téléphone : anglais et mètres.
+
 **Prouver que le français n'a pas bougé** : un passage sur main, un passage sur la branche, puis la comparaison.
 
     node planches.mjs --langues fr --app <copie de main> --sortie /tmp/avant
@@ -100,18 +120,37 @@ textes), relancer.
 1. Copier `beta/langues/en.js` en `beta/langues/<code>.js`, traduire la colonne de droite, puis à la fin les `motifs`
    et les `mots` (notes des parcours) et les `lieux` (pays et régions qui ont un nom dans cette langue).
 2. Dans `beta/langue.js` : ajouter le code à `LANGUES` (avec sa région, pour les dates) et son nom à `NOMS`.
-   Le menu du globe gagne sa ligne tout seul.
+   Le menu du globe gagne sa ligne tout seul. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs` :
+   l'app iPhone la déclarera à iOS à sa prochaine construction.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.
-4. `node controler.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
+4. `node controler.mjs`, `node essai-telephone.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
 
-## Quand main a bougé (fusion)
+## Depuis que les balises sont dans main
 
-Les fichiers de l'app portent des balises : une fusion peut entrer en conflit. La recette, sans rien perdre :
+Depuis le 21 décembre 2026 (commit `cb22b5d`), les fichiers de l'app portent leurs balises dans `main` : on les modifie
+directement, comme n'importe quel code. Un texte nouveau s'écrit en français, en clair ou tout de suite dans `tt('…')` ;
+`node baliser.mjs --ecrire` pose les balises oubliées, `node controler.mjs` dit ce qui manque dans chaque langue
+(`--manquants` donne les lignes à coller dans le fichier de langue). En attendant sa traduction, un texte s'affiche en
+français.
 
-    git merge origin/main            # en cas de conflit sur un fichier de beta/ :
-    git checkout origin/main -- beta/index.html beta/clubs.js beta/compte.js beta/mesparties.js beta/statistiques.js beta/styles.js beta/vip.js
-    node outils/langues/baliser.mjs --ecrire
-    node outils/langues/controler.mjs
+Ce que l'outil peut dire, et quoi faire :
 
-L'outil repose toutes les balises et toutes les retouches sur les fichiers de main. Si une retouche ne trouve
-plus son « avant » (le code a changé), il s'arrête et dit laquelle : on la met à jour dans `retouches.txt`.
+- **Il veut baliser une valeur technique** (`'LIGHT'`, un nom de style) : l'ajouter à `IGNORER` dans `reglages.mjs`.
+- **« À régler à la main »** (un pluriel bricolé, une valeur collée à un mot) : réécrire la ligne avec `ttn` ou une
+  phrase entière dans `tt`, comme dans le tableau plus haut.
+- **« le code de cette retouche a changé »** : `retouches.txt` garde les endroits balisés à la main lors du premier
+  balisage (pluriels, accords, le globe, la liste des parcours). Si l'on réécrit une de ces lignes, l'outil s'arrête et
+  nomme le bloc. Vérifier que la nouvelle ligne garde son texte dans `tt`, `ttn`, `ttc` ou `TeeL`, puis retirer le bloc
+  de `retouches.txt` (ou y mettre le nouveau code).
+
+Une fusion de `main` en conflit sur un fichier de `beta/` se résout comme d'habitude, en gardant les balises et son
+propre changement ; puis `node baliser.mjs --ecrire` et `node controler.mjs`.
+
+Une branche partie d'avant les balises : fusionner d'abord `8fed1ed` (main juste avant les balises), puis `cb22b5d`.
+En cas de conflit à cette seconde fusion, garder sa propre version des sept fichiers de l'app
+(`git checkout --ours -- beta/index.html beta/clubs.js beta/compte.js beta/mesparties.js beta/statistiques.js beta/styles.js beta/vip.js`)
+et lancer `node outils/langues/baliser.mjs --ecrire`, qui repose toutes les balises et toutes les retouches sur ces
+fichiers. Fusionner ensuite le reste de `main`.
+
+Sans `beta/langue.js`, l'app ne démarre pas (`tt` n'existe plus) : il reste dans toute liste de fichiers de l'app
+(`bascule.py`, copie vers l'app iPhone ou Android).

@@ -15,15 +15,33 @@ let D=null,N=null,lg='fr',regle=null,SEP=',';
 
 const NOMS={fr:'Français',en:'English'};   // le nom de chaque langue, écrit dans cette langue (lu par VoiceOver dans le menu)
 
-/* Choix de la langue. Le joueur la choisit sur l'accueil (le globe, voir TeeL.menu) : son choix est gardé dans le téléphone.
-   Sans choix, l'app est en français. Elle ne suit PAS encore la langue du téléphone : l'app iPhone ne déclare que l'anglais,
-   tous les iPhone passeraient en anglais. ?langue=en dans l'adresse fait le même choix, ?langue=fr revient au français. */
+/* Choix de la langue.
+   1. Le joueur a choisi sur l'accueil (le globe, voir TeeL.menu) : son choix est gardé dans le téléphone et passe avant tout.
+   2. Sinon l'app suit le téléphone : la première de ses langues qui est le français ou une langue traduite ; aucune : l'anglais.
+   L'app iPhone et l'app Android font de même : leur navigateur reçoit les langues du téléphone (sur iPhone, celles des réglages,
+   ou la langue choisie pour Tee Line dans Réglages › Tee Line). Un iPhone ne donne souvent que sa première langue.
+   outils/ios-reglages.mjs déclare le français et l'anglais à iOS, pour que ses propres fenêtres suivent dans l'app.
+   Dans l'adresse, ?langue=en ou ?langue=fr fait le même choix que le globe ; ?langue=auto l'oublie (retour au téléphone). */
 const CLE='tee.langue';
-let voulue='fr';
+const connue=c=>c==='fr'||!!LANGUES[c];
+const duTelephone=()=>{let L=[];try{L=navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language];}catch(e){}
+  L=L.filter(Boolean).map(l=>String(l).toLowerCase().split(/[-_]/)[0]);
+  return L.length?L.find(connue)||'en':'fr';};   // un téléphone qui ne dit rien : le français, la langue de référence
+let voulue='',choisie=false;
 try{const q=new URLSearchParams(location.search).get('langue');
-  if(q!=null){if(LANGUES[q])localStorage.setItem(CLE,q);else localStorage.removeItem(CLE);}
-  voulue=localStorage.getItem(CLE)||'fr';}catch(e){}
-if(!LANGUES[voulue])voulue='fr';
+  if(q!=null){if(connue(q))localStorage.setItem(CLE,q);else localStorage.removeItem(CLE);}
+  const g=localStorage.getItem(CLE);if(g&&connue(g)){voulue=g;choisie=true;}}catch(e){}
+if(!choisie)voulue=duTelephone();
+
+/* La région du téléphone (« GB », « FR »…) : celle de ses réglages de région quand le navigateur la donne, sinon celle de sa
+   langue. Elle sert aux unités : au Royaume-Uni, en Irlande et aux États-Unis, le golf se joue en yards (voir TeeU, index.html). */
+const region=(()=>{const L=[];
+  try{L.push(Intl.DateTimeFormat().resolvedOptions().locale);}catch(e){}
+  try{L.push(...(navigator.languages||[]),navigator.language);}catch(e){}
+  for(const l of L){if(!l)continue;let r='';
+    try{r=new Intl.Locale(l).region||'';}catch(e){const m=/[-_]([A-Za-z]{2})(?:[-_]|$)/.exec(String(l));r=m?m[1]:'';}
+    if(r)return r.toUpperCase();}
+  return '';})();
 
 const manques=new Set();   // textes demandés que la langue n'a pas (pour les outils et la console : TeeL.manques)
 const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -66,6 +84,9 @@ const css=()=>{const voir=L=>{for(const r of L||[]){if(r.cssRules)voir(r.cssRule
 
 window.TeeL={
   get langue(){return lg;},                                  // 'fr', ou la langue chargée
+  choisie,                                                   // vrai : la langue vient d'un choix du joueur ; faux : elle suit le téléphone
+  region,                                                    // la région du téléphone : 'FR', 'GB'… ('' si le navigateur ne la donne pas)
+  yards:['GB','IE','US'].includes(region),                   // les distances partent en yards (le joueur garde la main dans Mon compte)
   get loc(){return lg==='fr'?'fr-FR':LANGUES[lg];},          // pour toLocaleDateString, toLocaleString…
   dec:x=>String(x).replace('.',SEP),                         // « 3.5 » → « 3,5 » en français
   manques,
@@ -101,8 +122,9 @@ window.TeeL={
   note,
   langues:['fr',...Object.keys(LANGUES)],                    // les langues offertes au joueur, dans l'ordre du menu
   // le joueur choisit sa langue : elle est gardée dans le téléphone, puis la page se recharge (les textes sont écrits au chargement)
-  choisir(code){if(code===lg&&code===voulue)return;
-    try{LANGUES[code]?localStorage.setItem(CLE,code):localStorage.removeItem(CLE);}catch(e){}
+  choisir(code){if(!connue(code))return;
+    try{localStorage.setItem(CLE,code);}catch(e){}             // le français se garde aussi : c'est un choix, il passe avant le téléphone
+    if(code===lg&&code===voulue)return;
     const u=new URL(location.href);u.searchParams.delete('langue');
     if(u.href!==location.href)location.replace(u.href);else location.reload();},
   // le globe de l'accueil : « b » est le bouton ; le petit menu (FR, EN…) est posé juste après lui, une ligne par langue

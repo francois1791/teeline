@@ -44,7 +44,12 @@ function retoucher(nom, src) {
     if (r.fois === '*') { const n = compte(src, r.avant); if (n) { src = src.split(r.avant).join(r.apres); nRetouches += n; } continue; }
     if (compte(src, r.apres) >= r.fois && (r.apres.includes(r.avant) || !src.includes(r.avant))) continue; // déjà posée
     const n = compte(src, r.avant);
-    if (n !== r.fois) { erreurs.push(`${ou(r)} : « ${r.avant.slice(0, 70)} » se trouve ${n} fois dans le fichier, ${r.fois} attendue(s). Le code a changé : mettre la retouche à jour.`); continue; }
+    if (!n) { // ni l'« avant » ni l'« après » : la ligne a été réécrite depuis que la retouche a été posée
+      r.perimee = true;
+      erreurs.push(`${ou(r)} : le code de cette retouche a changé depuis qu'elle a été posée (ni son « avant » ni son « après » ne sont dans le fichier).\n      Elle écrivait : ${r.apres.slice(0, 160)}\n      Si la nouvelle ligne garde ce texte dans tt, ttn, ttc ou TeeL, retirer ce bloc de retouches.txt (ou y mettre le nouveau code).`);
+      continue;
+    }
+    if (n !== r.fois) { r.perimee = true; erreurs.push(`${ou(r)} : « ${r.avant.slice(0, 70)} » se trouve ${n} fois dans le fichier, ${r.fois} attendue(s). Le code a changé : mettre la retouche à jour.`); continue; }
     essaiRetouche(r);
     src = src.split(r.avant).join(r.apres); nRetouches += r.fois;
   }
@@ -156,7 +161,7 @@ for (const nom of fichiersApp(APP)) {
   let src = retoucher(nom, avant);
   for (const m of morceaux(nom, src).reverse()) src = src.slice(0, m.a) + baliserCode(nom, src.slice(m.a, m.b), m, src) + src.slice(m.b);
   try { for (const m of morceaux(nom, src)) analyser(src.slice(m.a, m.b), m.module); } catch (e) { erreurs.push(`${nom} : après balisage le fichier ne se lit plus (${e.message})`); continue; }
-  for (const r of RETOUCHES.filter(r => r.fichier === nom)) {
+  for (const r of RETOUCHES.filter(r => r.fichier === nom && !r.perimee)) {
     if (r.fois === '*' ? src.includes(r.avant) : compte(src, r.apres) < r.fois) erreurs.push(`${ou(r)} : « ${r.apres.slice(0, 70)} » a été changée par la passe automatique. La retouche doit porter un code déjà balisé en entier, ou couvrir moins de texte.`);
   }
   if (nom.endsWith('.html')) for (const t of textesFixes(src)) fixes.add(t.cle);
@@ -172,7 +177,7 @@ const parEtat = {}; for (const r of rapport) if (r.etat !== 'technique' && r.eta
 const fait = ECRIRE && !erreurs.length;
 console.log(`${nBalises} balises et ${nRetouches} retouches ${fait ? 'posées' : 'à poser'} dans ${nFichiers} fichier(s).` + (nBalises + nRetouches ? '' : ' Tout est déjà balisé.'), JSON.stringify(parEtat));
 const aVoir = rapport.filter(r => /^[A-ZÉ ]+$/.test(r.etat));
-if (aVoir.length) { console.log(`\nÀ régler à la main, dans retouches.txt (${aVoir.length}) :`); for (const r of aVoir) console.log(`  ${r.fichier}:${r.ligne}  ${r.etat}  « ${r.cle.slice(0, 90)} »  ${r.plus}`); }
+if (aVoir.length) { console.log(`\nÀ régler à la main (${aVoir.length}) : écrire tt, ttn ou ttc dans le code (règles dans LISEZMOI.md) :`); for (const r of aVoir) console.log(`  ${r.fichier}:${r.ligne}  ${r.etat}  « ${r.cle.slice(0, 90)} »  ${r.plus}`); }
 // mots seuls en minuscules : on ne signale que ceux qui n'ont jamais été regardés
 const FICHE = path.join(ICI, 'mots-techniques.txt');
 const connus = new Set(fs.existsSync(FICHE) ? fs.readFileSync(FICHE, 'utf8').split('\n').filter(l => l && !l.startsWith('#')) : []);
@@ -181,7 +186,7 @@ if (MOTS) {
   fs.writeFileSync(FICHE, "# Mots seuls en minuscules que l'outil a vus dans le code et qu'on a regardés : ce sont des valeurs techniques, pas des textes.\n# Un mot nouveau est signalé par baliser.mjs. S'il est affiché au joueur : une retouche (retouches.txt). Sinon : node baliser.mjs --mots\n" + [...new Set([...connus, ...motsSeuls.keys()])].sort().join('\n') + '\n');
   console.log(`\nmots-techniques.txt : ${neufs.length} mot(s) ajouté(s).`);
 } else if (neufs.length) {
-  console.log(`\nMots seuls jamais regardés (${neufs.length}). Affiché au joueur : le baliser par une retouche. Technique : node baliser.mjs --mots`);
+  console.log(`\nMots seuls jamais regardés (${neufs.length}). Affiché au joueur : l'écrire dans tt('…') à la main. Technique : node baliser.mjs --mots`);
   for (const w of neufs) console.log(`  ${w}  ${motsSeuls.get(w).slice(0, 4).join(' ')}`);
 }
 if (erreurs.length) { console.error(`\n${erreurs.length} erreur(s) : rien n'est écrit.`); for (const e of erreurs) console.error('  ' + e); process.exit(1); }
