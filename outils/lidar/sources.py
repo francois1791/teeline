@@ -26,6 +26,10 @@ SOURCES = {
     'brandenburg': dict(module='fetch_brandenburg', photo='https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=bebb_dop20c&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                         cr='© OpenStreetMap · GeoBasis-DE / LGB', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de GeoBasis-DE / LGB, la Landesvermessung und Geobasisinformation Brandenburg (relief à la maille 1 m, licence dl-de/by-2-0).",
                         court='GeoBasis-DE / LGB (DGM1, bDOM)', nom_photo='photo aérienne de GeoBasis-DE / LGB'),
+    # Bade-Wurtemberg : LGL, Datenlizenz Deutschland Namensnennung 2.0 (crédit obligatoire : LGL, www.lgl-bw.de).
+    'bw': dict(module='fetch_bw', photo='module',
+               cr='© OpenStreetMap · LGL, www.lgl-bw.de', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geoinformation und Landentwicklung Baden-Württemberg (LGL, www.lgl-bw.de ; relief à la maille 1 m, licence dl-de/by-2-0).",
+               court='LGL Baden-Württemberg (DGM1, nDOM1)', nom_photo='photo aérienne du LGL Baden-Württemberg'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
