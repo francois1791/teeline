@@ -172,6 +172,8 @@ provisoire
 ps
 put
 putter
+readonly
+readwrite
 relief
 rep
 repeat
