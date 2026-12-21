@@ -41,12 +41,14 @@ code
 cont
 cotes
 coup
+coups
 course
 cpt
 cred
 ctb
 cur
 decoupe
+decouvrir
 del
 dem
 demo
@@ -66,6 +68,7 @@ driver
 drop
 ecoulement
 email
+en
 encre
 envoye
 er
@@ -84,6 +87,7 @@ fin
 fine
 flow
 forwards
+fr
 free
 game
 geolocation
