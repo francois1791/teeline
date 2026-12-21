@@ -1,0 +1,28 @@
+{
+ "parcours": "coursonlilas",
+ "nom": "Golf du Stade Français Courson · Lilas",
+ "lieu": "Courson-Monteloup (Essonne), France",
+ "site": "https://jouer.golf/golf/ugolf-courson/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/4efb0fe1-2c4d-f08f-2de3-13c3bad84f0f",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne) : une seule série de distances, sans couleur de repère, posée en jaune. Handicaps de la boucle de 9 rangés d'après ceux du 18 trous. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "yellow": 330},
+  {"n": 2, "par": 4, "hcp": 8, "yellow": 315},
+  {"n": 3, "par": 4, "hcp": 1, "yellow": 352},
+  {"n": 4, "par": 3, "hcp": 7, "yellow": 158},
+  {"n": 5, "par": 4, "hcp": 5, "yellow": 333},
+  {"n": 6, "par": 5, "hcp": 3, "yellow": 464},
+  {"n": 7, "par": 4, "hcp": 2, "yellow": 390},
+  {"n": 8, "par": 3, "hcp": 6, "yellow": 116},
+  {"n": 9, "par": 5, "hcp": 9, "yellow": 446}
+ ]
+}

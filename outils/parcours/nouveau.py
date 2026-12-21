@@ -52,7 +52,7 @@ def carte_provisoire(F):
             if t.get('golf') != 'hole' or not str(t.get('ref', '')).isdigit(): continue
             if F.get('nom_trous') and not (t.get('name') or '').startswith(F['nom_trous']): continue
             if F.get('sauf_nom_trous') and (t.get('name') or '').startswith(F['sauf_nom_trous']): continue
-            if F.get('parcours_osm') and (t.get('golf:course:name') or t.get('course') or '') != F['parcours_osm']: continue
+            if F.get('parcours_osm') and (t.get('golf:course:name') or t.get('golf:course') or t.get('course') or '') != F['parcours_osm']: continue
             trous.setdefault(int(t['ref']), (t, longueur(w)))
     card = {}
     for n in sorted(trous):

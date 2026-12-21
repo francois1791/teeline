@@ -1,0 +1,40 @@
+{
+ "parcours": "aigle",
+ "nom": "Le Golf National · L'Aigle",
+ "lieu": "Guyancourt (Yvelines), France",
+ "site": "https://www.golf-national.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24628-national-golf-club-aigle-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 338, "yellow": 310, "blue": 302, "red": 289},
+  {"n": 2, "par": 4, "hcp": 2, "white": 387, "yellow": 369, "blue": 353, "red": 336},
+  {"n": 3, "par": 4, "hcp": 18, "white": 255, "yellow": 248, "blue": 208, "red": 199},
+  {"n": 4, "par": 3, "hcp": 16, "white": 155, "yellow": 146, "blue": 110, "red": 110},
+  {"n": 5, "par": 4, "hcp": 6, "white": 386, "yellow": 377, "blue": 328, "red": 317},
+  {"n": 6, "par": 3, "hcp": 14, "white": 175, "yellow": 165, "blue": 119, "red": 109},
+  {"n": 7, "par": 5, "hcp": 10, "white": 494, "yellow": 479, "blue": 435, "red": 394},
+  {"n": 8, "par": 4, "hcp": 8, "white": 358, "yellow": 347, "blue": 304, "red": 293},
+  {"n": 9, "par": 4, "hcp": 4, "white": 338, "yellow": 326, "blue": 289, "red": 278},
+  {"n": 10, "par": 3, "hcp": 9, "white": 198, "yellow": 186, "blue": 152, "red": 144},
+  {"n": 11, "par": 4, "hcp": 11, "white": 365, "yellow": 347, "blue": 323, "red": 323},
+  {"n": 12, "par": 4, "hcp": 1, "white": 336, "yellow": 324, "blue": 305, "red": 289},
+  {"n": 13, "par": 3, "hcp": 17, "white": 164, "yellow": 153, "blue": 130, "red": 112},
+  {"n": 14, "par": 4, "hcp": 5, "white": 386, "yellow": 368, "blue": 353, "red": 353},
+  {"n": 15, "par": 5, "hcp": 15, "white": 443, "yellow": 431, "blue": 369, "red": 356},
+  {"n": 16, "par": 4, "hcp": 3, "white": 323, "yellow": 323, "blue": 306, "red": 290},
+  {"n": 17, "par": 5, "hcp": 13, "white": 462, "yellow": 454, "blue": 398, "red": 376},
+  {"n": 18, "par": 4, "hcp": 7, "white": 338, "yellow": 319, "blue": 296, "red": 280}
+ ]
+}

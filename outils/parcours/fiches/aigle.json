@@ -1,0 +1,19 @@
+{
+ "id": "aigle",
+ "nom": "Le Golf National",
+ "parcours": "L'Aigle",
+ "club_court": "Golf National",
+ "court": "Golf National Aigle",
+ "ville": "Guyancourt",
+ "zone": "Yvelines",
+ "cle": "golfAigle",
+ "osm": {
+  "fichier": "golf-national-w290619725.osm",
+  "way": "290619725"
+ },
+ "borner_departs": true,
+ "nom_trous": "L'Aigle",
+ "notes_plus": [
+  "Trou 18 : la ligne de jeu d'OpenStreetMap est plus courte que la carte ; départs posés au début de la ligne."
+ ]
+}

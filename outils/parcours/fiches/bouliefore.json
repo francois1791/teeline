@@ -1,0 +1,16 @@
+{
+ "id": "bouliefore",
+ "nom": "Racing Club de France La Boulie",
+ "parcours": "La Forêt",
+ "club_court": "La Boulie",
+ "court": "La Boulie Forêt",
+ "ville": "Versailles",
+ "zone": "Yvelines",
+ "cle": "golfBouliefore",
+ "osm": {
+  "fichier": "racing-club-de-france-golf-de-la-boulie-w1408185825.osm",
+  "way": "1408185825"
+ },
+ "borner_departs": true,
+ "nom_trous": "La Forêt"
+}
