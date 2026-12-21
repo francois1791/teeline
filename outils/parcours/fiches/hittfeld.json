@@ -1,0 +1,18 @@
+{
+ "id": "hittfeld",
+ "nom": "Hamburger Land- und Golf-Club Hittfeld",
+ "club_court": "Hittfeld",
+ "court": "Hittfeld",
+ "ville": "Seevetal",
+ "zone": "Basse-Saxe",
+ "pays": "Allemagne",
+ "region": "Basse-Saxe",
+ "cle": "golfHittfeld",
+ "osm": {
+  "fichier": "hamburger-land-und-golfclub-hittfeld-w29592860.osm",
+  "way": "29592860"
+ },
+ "relief": "ni",
+ "borner_departs": true,
+ "tel": "+4941052331"
+}

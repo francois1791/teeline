@@ -1,0 +1,38 @@
+{
+ "parcours": "hittfeld",
+ "nom": "Hamburger Land- und Golf-Club Hittfeld",
+ "lieu": "Seevetal (Basse-Saxe), Allemagne",
+ "site": "https://www.hlgc-hittfeld.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfpass.com/courses/31383-hittfeld-hamburg-golf-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5799 / 4777 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "yellow": 308, "red": 257},
+  {"n": 2, "par": 4, "hcp": 9, "yellow": 307, "red": 256},
+  {"n": 3, "par": 3, "hcp": 15, "yellow": 157, "red": 128},
+  {"n": 4, "par": 4, "hcp": 7, "yellow": 370, "red": 304},
+  {"n": 5, "par": 5, "hcp": 11, "yellow": 450, "red": 377},
+  {"n": 6, "par": 5, "hcp": 3, "yellow": 505, "red": 397},
+  {"n": 7, "par": 3, "hcp": 17, "yellow": 197, "red": 157},
+  {"n": 8, "par": 4, "hcp": 1, "yellow": 375, "red": 306},
+  {"n": 9, "par": 4, "hcp": 5, "yellow": 347, "red": 286},
+  {"n": 10, "par": 3, "hcp": 18, "yellow": 129, "red": 107},
+  {"n": 11, "par": 4, "hcp": 6, "yellow": 377, "red": 317},
+  {"n": 12, "par": 4, "hcp": 8, "yellow": 351, "red": 294},
+  {"n": 13, "par": 3, "hcp": 16, "yellow": 162, "red": 135},
+  {"n": 14, "par": 5, "hcp": 4, "yellow": 477, "red": 388},
+  {"n": 15, "par": 5, "hcp": 10, "yellow": 435, "red": 370},
+  {"n": 16, "par": 3, "hcp": 14, "yellow": 144, "red": 118},
+  {"n": 17, "par": 4, "hcp": 12, "yellow": 374, "red": 307},
+  {"n": 18, "par": 4, "hcp": 2, "yellow": 334, "red": 274}
+ ]
+}
