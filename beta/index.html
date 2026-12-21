@@ -1407,6 +1407,15 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hRow.hRg .hN>b{font-size:12px;letter-spacing:.16em;color:var(--ik)}.hRow.hRg>.hC{color:var(--ik)}
 .hRow.hRg .hV svg{transition:transform .18s ease-out}.hRow.hRg.op .hV svg{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.hRow.hRg .hV svg{transition:none}}
+/* 21 déc. · pays (bandeau encre), régions, golfs qui s'ouvrent sur leurs parcours */
+.home .hRow.hPy{width:calc(100% + 48px);margin:0 -24px;padding:0 24px;background:var(--ik)!important;border-bottom:1px solid var(--pp)!important}
+.hRow.hPy .hN>b,.hRow.hPy>.hC,.hRow.hPy>.hV{color:var(--pp)}.home .hRow.hPy>.hC,.home .hRow.hPy>.hV{border-left-color:rgba(236,228,210,.3)}
+.home .hRow.in{padding-left:16px}.home .hRow.hRe.in{height:48px;border-bottom-color:rgba(43,42,38,.3)!important}.home .hRow.hRe.in.op{border-bottom-color:var(--ik)!important}
+.home .hAll .hRow:not(.hRg){height:56px}
+.hAll .hRow .hN>s{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hRow.hGf .hV svg{transition:transform .18s ease-out;transform:rotate(90deg)}.hRow.hGf.op .hV svg{transform:rotate(-90deg)}
+.home .hAll .hRow.hPc{height:48px;padding-left:16px;box-shadow:inset 2px 0 0 var(--ik)}.home .hRow.hPc.in{margin-left:16px;width:calc(100% - 16px)}
+@media (prefers-reduced-motion:reduce){.hRow.hGf .hV svg{transition:none}}
 .hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 
 /* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
@@ -1940,9 +1949,9 @@ function pickCourse(){return new Promise(res=>{
   const all=document.getElementById('pickAll');
   const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let q='';
-  function ouvrirListe(){q='';ouvertes.clear();pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
+  function ouvrirListe(){q='';ouvertes.clear();{const d0=parDistance()[0];ouvertes.add('p:'+pays(d0!=null&&COURSES[d0]?d0:ids[0]));}pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
     all.innerHTML=`<div class="hAllTop"><button type="button" class="hAllX" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>PARCOURS</span></div>`
-      +`<label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Parcours, ville" aria-label="Chercher un parcours"></label><div class="hAllT"></div>`;
+      +`<label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Golf, ville, région" aria-label="Chercher un parcours"></label><div class="hAllT"></div>`;
     all.querySelector('.hAllX').onclick=fermerListe;
     const inp=all.querySelector('input');inp.oninput=()=>{q=inp.value;liste();};
     liste();}
@@ -1953,6 +1962,26 @@ function pickCourse(){return new Promise(res=>{
     const d=dernier();if(d&&d.parcours&&!j.includes(d.parcours))j.push(d.parcours);
     ids.forEach(i=>{if(saved(i)&&!j.includes(i))j.unshift(i);});return j.filter(i=>COURSES[i]);};
   const ouvertes=new Set();
+  /* étiquettes de rangement : le golf vient de « full », la région et le pays de la zone (département) ; un parcours peut les forcer avec pays: et region: */
+  const REGIONS={'Nouvelle-Aquitaine':['Pays basque','Béarn','Landes','Gironde','Dordogne','Lot-et-Garonne','Pyrénées-Atlantiques','Corrèze','Creuse','Haute-Vienne','Charente','Charente-Maritime','Deux-Sèvres','Vienne'],
+    'Occitanie':['Haute-Garonne','Hautes-Pyrénées','Ariège','Tarn-et-Garonne','Tarn','Gers','Lot','Aveyron','Aude','Hérault','Gard','Lozère','Pyrénées-Orientales'],
+    'Hauts-de-France':['Pas-de-Calais','Nord','Somme','Oise','Aisne'],
+    'Île-de-France':['Paris','Yvelines','Hauts-de-Seine','Seine-et-Marne','Essonne','Val-d\'Oise','Val-de-Marne','Seine-Saint-Denis'],
+    'Pays de la Loire':['Loire-Atlantique','Vendée','Maine-et-Loire','Sarthe','Mayenne'],
+    'Provence-Alpes-Côte d\'Azur':['Bouches-du-Rhône','Var','Alpes-Maritimes','Vaucluse','Alpes-de-Haute-Provence','Hautes-Alpes'],
+    'Bretagne':['Finistère','Morbihan','Côtes-d\'Armor','Ille-et-Vilaine'],
+    'Normandie':['Calvados','Manche','Orne','Eure','Seine-Maritime'],
+    'Auvergne-Rhône-Alpes':['Rhône','Loire','Isère','Savoie','Haute-Savoie','Ain','Drôme','Ardèche','Puy-de-Dôme','Allier','Cantal','Haute-Loire'],
+    'Grand Est':['Bas-Rhin','Haut-Rhin','Moselle','Meurthe-et-Moselle','Meuse','Vosges','Marne','Haute-Marne','Aube','Ardennes'],
+    'Bourgogne-Franche-Comté':['Côte-d\'Or','Saône-et-Loire','Yonne','Nièvre','Doubs','Jura','Haute-Saône','Territoire de Belfort'],
+    'Centre-Val de Loire':['Loiret','Loir-et-Cher','Indre-et-Loire','Indre','Cher','Eure-et-Loir'],
+    'Corse':['Corse','Corse-du-Sud','Haute-Corse']};
+  const RG_DE={};for(const r in REGIONS)REGIONS[r].forEach(z=>RG_DE[z]=r);
+  const HORS=['Île Maurice']; // zones qui sont un pays
+  const pays=i=>{const c=COURSES[i];return c.pays||(HORS.includes(c.zone)?c.zone:'France');};
+  const region=i=>{const c=COURSES[i];return c.region||(HORS.includes(c.zone)?c.zone:RG_DE[c.zone]||c.zone);};
+  const golf=i=>COURSES[i].full.split(' · ')[0];
+  const trous=i=>COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · ');
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q.trim()),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
@@ -1962,17 +1991,26 @@ function pickCourse(){return new Promise(res=>{
     const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=r=>r.map((i,k)=>row(i,k===r.length-1)).join('');
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
-    if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+ville(i)+' '+COURSES[i].zone).includes(f)));
+    if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+golf(i)+' '+ville(i)+' '+COURSES[i].zone+' '+region(i)+' '+pays(i)).includes(f)));
       h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">Aucun parcours</div>`);pied=[r.length+' SUR '+NB,''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=joues().filter(i=>!p.includes(i)).slice(0,4);
       if(p.length)h+=sec('PRÈS DE TOI','KM')+plate(p);
       if(j.length)h+=sec('TES PARCOURS')+plate(j);
-      const z=[...new Set(tri(ids).map(i=>COURSES[i].zone))];
       if(p.length||j.length)h+=sec('TOUS');else h+=`<div class="hTop"></div>`;
-      h+=z.map(n=>{const r=tri(ids.filter(i=>COURSES[i].zone===n)),o=ouvertes.has(n);
-        return `<button type="button" class="hRow hRg${o?' op':''}" data-rg="${n}" aria-expanded="${o}" aria-label="${n}, ${r.length} parcours"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b></span><span class="hC">${r.length}</span><span class="hV">${CHEV}</span></button>`+(o?plate(r):'');}).join('');
-      pied=[NB+' PARCOURS',z.length+' RÉGIONS'];}
+      /* 21 déc. · pays, puis région, puis golf : un golf à plusieurs parcours s'ouvre sur place */
+      const uniq=a=>[...new Set(a)],T0=tri(ids),PY=uniq(T0.map(pays));
+      const pli=(cl,k,n,nb,mot)=>{const o=ouvertes.has(k);return `<button type="button" class="hRow hRg ${cl}${o?' op':''}" data-rg="${k}" aria-expanded="${o}" aria-label="${n}, ${nb} ${mot}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b></span><span class="hC">${nb}</span><span class="hV">${CHEV}</span></button>`;};
+      const golfs=(r,cl)=>uniq(r.map(golf)).map((g,k,G)=>{const m=r.filter(i=>golf(i)===g),der=k===G.length-1?' der':'';
+        if(m.length<2&&ids.filter(i=>golf(i)===g).length<2){const i=m[0],c=COURSES[i],tr=trouEnCours(i);
+          return `<button class="hRow ${cl}${der}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${ville(i)}${c.zone!==region(i)&&c.zone!==pays(i)?' · '+c.zone:''}</s>`}</span><span class="hC">${km(i)}</span><span class="hV">${CHEV}</span></button>`;}
+        const kg='g:'+g,o=ouvertes.has(kg);
+        return `<button type="button" class="hRow hGf ${cl}${o?' op':der}" data-rg="${kg}" aria-expanded="${o}" aria-label="${g}, ${m.length} parcours"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b><s>${m.length} parcours · ${ville(m[0])}</s></span><span class="hC">${km(m[0])}</span><span class="hV">${CHEV}</span></button>`
+          +(o?m.map((i,q2)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow hPc ${cl}${q2===m.length-1?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${c.name}, ${trous(i)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${c.name}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${trous(i)}</s>`}</span><span class="hC"></span><span class="hV">${CHEV}</span></button>`;}).join(''):'');}).join('');
+      const regions=(r,cl)=>{const R=uniq(r.map(region));return R.length<2?golfs(r,cl):R.map(n=>{const m=r.filter(i=>region(i)===n),k='r:'+n;return pli('hRe '+cl,k,n,m.length,'parcours')+(ouvertes.has(k)?golfs(m,'in'):'');}).join('');};
+      if(PY.length<2)h+=regions(T0,'');
+      else h+=PY.map(n=>{const m=T0.filter(i=>pays(i)===n),k='p:'+n;return pli('hPy',k,n,m.length,'parcours')+(ouvertes.has(k)?regions(m,'in'):'');}).join('');
+      pied=[NB+' PARCOURS',uniq(ids.map(golf)).length+' GOLFS'];}
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
     T.innerHTML=h;brancher(T);
     T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const n=b.dataset.rg;ouvertes.has(n)?ouvertes.delete(n):ouvertes.add(n);liste();});}
