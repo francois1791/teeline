@@ -1,0 +1,39 @@
+{
+ "id": "valderrama",
+ "nom": "Real Club Valderrama",
+ "club_court": "Valderrama",
+ "court": "Valderrama",
+ "ville": "San Roque",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfValderrama",
+ "osm": {
+  "fichier": "club-de-golf-valderrama-w237391513.osm",
+  "way": "237391513"
+ },
+ "trous": {
+  "1": "678312037",
+  "2": "678312038",
+  "3": "678312039",
+  "4": "678312040",
+  "5": "678312041",
+  "6": "678312156",
+  "7": "678312158",
+  "8": "678312159",
+  "9": "678312160",
+  "10": "678314395",
+  "11": "678312036",
+  "12": "678314397",
+  "13": "678314400",
+  "14": "678312035",
+  "15": "678314403",
+  "16": "678314405",
+  "17": "678310710",
+  "18": "678314408"
+ },
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+34956791200"
+}
