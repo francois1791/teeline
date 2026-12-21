@@ -11,7 +11,9 @@
 #     ??e n=0,1,2           (facultatif : l'outil vérifie qu'en français l'avant et l'après donnent le même texte, pour ces valeurs.
 #                            ??e : ce sont deux expressions ; ??g : deux morceaux de gabarit `…` ; « a.b := n » renomme une valeur)
 # Un bloc s'arrête à la première ligne vide. L'outil pose les retouches avant sa passe automatique et se rejoue sans rien
-# changer. Si le code d'avant a bougé dans l'app, il s'arrête et le dit : on met alors la retouche à jour ici.
+# changer. Depuis le 21 décembre 2026 elles sont toutes posées dans main : ce fichier garde la trace des endroits réglés à
+# la main. Si l'on réécrit une de ces lignes dans l'app, l'outil s'arrête et nomme le bloc : une fois vérifié que la nouvelle
+# ligne garde son texte dans tt, ttn, ttc ou TeeL, on retire le bloc d'ici (ou on y met le nouveau code).
 
 # ---------------------------------------------------------------- index.html : la page
 
@@ -109,9 +111,9 @@ if(sub===SUB0)
 
 # ligne « JOUER » de l'accueil, sans position : la région du parcours habituel
 == index.html
-${d!=null?KM(d)+' KM':c.zone}
+${d!=null?KM(d)+' '+TeeU.uk.toUpperCase():c.zone}
 =>
-${d!=null?KM(d)+' KM':TeeL.nom(c.zone)}
+${d!=null?KM(d)+' '+TeeU.uk.toUpperCase():TeeL.nom(c.zone)}
 
 # écran de départ : « Anglet · 18 trous · par 70 »
 == index.html
@@ -172,10 +174,10 @@ ttn(G.strokes[curHole()],'{n} coup','{n} coups')
 =`${tt('drapeau')} ${h.n}${
 
 == index.html
-km.replace('.',',')
+d.toFixed(1).replace('.',',')
 =>
-TeeL.dec(km)
-??e km="0.4","3.2"
+TeeL.dec(d.toFixed(1))
+??e d=0.4,3.2
 
 == index.html
 `· ${n} coup${n>1?'s':''}`
@@ -234,10 +236,10 @@ ttn(pl.length,'Trou {0} · {n} joué sur {1}','Trou {0} · {n} joués sur {1}',c
 ??e pl.length := n ; o.length := m ; n=0,1,2,17 ; m=18 ; cur=4
 
 == index.html
-(F.dist/1000).toFixed(1).replace('.',',')
+TeeU.k(F.dist/1000).toFixed(1).replace('.',',')
 =>
-TeeL.dec((F.dist/1000).toFixed(1))
-??e F.dist := d ; d=420,6180
+TeeL.dec(TeeU.k(F.dist/1000).toFixed(1))
+??e TeeU.k(F.dist/1000) := d ; d=0.42,6.18
 
 == index.html
 mn>0?`dans ${mn>=60?`${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`:`${mn} min`}`:''

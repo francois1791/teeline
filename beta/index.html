@@ -1740,9 +1740,13 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 </div></div>
 
 <script>
-/* unité des distances de jeu : mètres ou yards, choisie dans Mon compte (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change. */
-window.TeeU={get yd(){try{return localStorage.getItem('tee.unite')==='yd';}catch(e){return false;}},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':tt('mètres');},
+/* unité des distances de jeu : mètres ou yards, choisie dans Mon compte (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change.
+   Sans choix du joueur : yards si la région du téléphone est le Royaume-Uni, l'Irlande ou les États-Unis (TeeL.yards, langue.js), mètres ailleurs.
+   Les grandes distances et le vent suivent le même réglage : miles et mph avec les yards, km et km/h avec les mètres. */
+window.TeeU={get yd(){try{const v=localStorage.getItem('tee.unite');if(v)return v==='yd';}catch(e){}return !!(window.TeeL&&TeeL.yards);},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':tt('mètres');},
   n(m){return Math.round(this.yd?m/0.9144:m);},f(m){return m==null||m===''||isNaN(m)?'? '+this.u:this.n(+m)+' '+this.u;},
+  get uk(){return this.yd?'mi':'km';},k(km){return this.yd?km/1.609344:km;},        // une distance en km : la même en km ou en miles, et son unité
+  get uv(){return this.yd?'mph':'km/h';},v(kmh){return Math.round(this.yd?kmh/1.609344:kmh);}, // le vent, donné en km/h : arrondi en km/h ou en mph
   set(v){try{localStorage.setItem('tee.unite',v==='yd'?'yd':'m');}catch(e){}dispatchEvent(new Event('tee:unite'));}};
 </script>
 <script src="nav.js"></script>
@@ -1948,7 +1952,7 @@ function pickCourse(){return new Promise(res=>{
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const SORTIE='<svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg>';
   /* D · Trois lignes (19 déc.) : JOUER (reprendre, « tu es ici », ton habituel ou « où joues-tu ? »), TON JEU (dernière partie), PARCOURS (recherche, distance) */
-  const NB=ids.length,KM=d=>d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d)),ICI=1.5; // « tu es ici » : à moins de 1,5 km du centre du parcours
+  const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));},ICI=1.5; // « tu es ici » : à moins de 1,5 km du centre du parcours
   let POS=null;try{POS=JSON.parse(sessionStorage.getItem('tee.pos'))||null;}catch(_){}
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
@@ -1982,7 +1986,7 @@ function pickCourse(){return new Promise(res=>{
     if(pres.length){const id=pres[0],c=COURSES[id];
       return {o:{ink:1,g:id,k:`<u></u>${tt('TU ES ICI · DÉPART')}`,b:c.short,s:`<s>${c.nh} ${tt('TROUS')}</s>`,aria:tt('Tu es ici : {0}, {1} trous. Départ',c.short,c.nh)},ici:id};}
     if(last&&COURSES[last]){const c=COURSES[last],d=dist(last);
-      return {o:{g:last,k:tt('JOUER'),b:c.short,s:`<s>${tt('TON HABITUEL')} · ${d!=null?KM(d)+' KM':TeeL.nom(c.zone)}</s>`,aria:tt('Jouer : {0}, ton habituel',c.short)}};}
+      return {o:{g:last,k:tt('JOUER'),b:c.short,s:`<s>${tt('TON HABITUEL')} · ${d!=null?KM(d)+' '+TeeU.uk.toUpperCase():TeeL.nom(c.zone)}</s>`,aria:tt('Jouer : {0}, ton habituel',c.short)}};}
     return {o:{ink:1,act:'all',k:tt('JOUER'),b:tt('Où joues-tu ?'),s:`<s>${NB} ${tt('PARCOURS')}${POS?` · ${tt('LE PLUS PROCHE')}`:''}</s>`,aria:tt('Jouer : choisir un parcours')}};}
   function jeu(){
     const me=joueurConnecte();
@@ -1995,7 +1999,7 @@ function pickCourse(){return new Promise(res=>{
     const SUB0=tt('PAYS BASQUE');let sub=SUB0;
     if(j.ici){const autre=ids.find(i=>i!==j.ici&&COURSES[i].full===COURSES[j.ici].full);
       if(autre)sub=tt('{0}, MÊME CLUB · {1} TROUS',COURSES[autre].short,COURSES[autre].nh);}
-    if(sub===SUB0){const p=parDistance().filter(i=>i!==j.o.g)[0];if(p)sub=tt('LE PLUS PROCHE · {0} {1} KM',COURSES[p].short,KM(dist(p)));}
+    if(sub===SUB0){const p=parDistance().filter(i=>i!==j.o.g)[0];if(p)sub=tt('LE PLUS PROCHE · {0} {1} {2}',COURSES[p].short,KM(dist(p)),TeeU.uk.toUpperCase());}
     return {act:'all',der:1,k:tt('PARCOURS'),b:tt('{0} parcours',NB),s:`<s>${sub}</s>`,aria:tt('Parcours : les {0} parcours, recherche',NB)};}
   const draw=()=>{
     const j=jouer(),L1=ligne(j.o,0);
@@ -2005,7 +2009,7 @@ function pickCourse(){return new Promise(res=>{
      +`<div class="hG" style="--d:240ms"><div class="hBot"></div></div>`;
     brancher(el);armSwipe();};
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
-      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);
+      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);removeEventListener('tee:unite',draw);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   function brancher(root){
     root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
@@ -2066,7 +2070,7 @@ function pickCourse(){return new Promise(res=>{
     const f=plat(q.trim()),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
     const surl=t=>{if(!f)return t;const k=plat(t).indexOf(f);return k<0?t:t.slice(0,k)+'<mark>'+t.slice(k,k+f.length)+'</mark>'+t.slice(k+f.length);};
-    const row=(i,d,k)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}">`
+    const row=(i,d,k)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' '+TeeU.uk:''}">`
       +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>${tt('TROU')} ${tr}</span>`:`<s>${surl(ville(i))}</s>`}</span>${k?`<span class="hC">${km(i)}</span>`:telC(i)}<span class="hV">${CHEV}</span></button>`;};
     const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=(r,km)=>r.map((i,k)=>row(i,k===r.length-1,km)).join('');
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
@@ -2075,7 +2079,7 @@ function pickCourse(){return new Promise(res=>{
       h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div>`);pied=[tt('{0} SUR {1}',r.length,NB),''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=joues().filter(i=>!p.includes(i)).slice(0,4);
-      if(p.length)h+=sec(tt('PRÈS DE TOI'),'KM')+plate(p,1);
+      if(p.length)h+=sec(tt('PRÈS DE TOI'),TeeU.uk.toUpperCase())+plate(p,1);
       if(j.length)h+=sec(tt('TES PARCOURS'))+plate(j);
       if(p.length||j.length)h+=sec(tt('TOUS'));else h+=`<div class="hTop"></div>`;
       /* 21 déc. · pays, puis région, puis golf : un golf à plusieurs parcours s'ouvre sur place */
@@ -2083,7 +2087,7 @@ function pickCourse(){return new Promise(res=>{
       const pli=(cl,k,n,nb,mot)=>{const o=ouvertes.has(k);return `<button type="button" class="hRow hRg ${cl}${o?' op':''}" data-rg="${k}" aria-expanded="${o}" aria-label="${mot==='parcours'?ttn(nb,'{0}, {n} parcours','{0}, {n} parcours',TeeL.nom(n)):TeeL.nom(n)+', '+nb+' '+mot}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${TeeL.nom(n).toUpperCase()}</b></span><span class="hC">${nb}</span><span class="hV">${CHEV}</span></button>`;};
       const golfs=(r,cl)=>uniq(r.map(golf)).map((g,k,G)=>{const m=r.filter(i=>golf(i)===g),der=k===G.length-1?' der':'';
         if(m.length<2&&ids.filter(i=>golf(i)===g).length<2){const i=m[0],c=COURSES[i],tr=trouEnCours(i);
-          return `<button class="hRow ${cl}${der}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b>${tr?`<span class="hCur"><i></i>${tt('TROU')} ${tr}</span>`:`<s>${ville(i)}${c.zone!==region(i)&&c.zone!==pays(i)?' · '+TeeL.nom(c.zone):''}</s>`}</span>${telC(i)}<span class="hV">${CHEV}</span></button>`;}
+          return `<button class="hRow ${cl}${der}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${ville(i)}${pres(i)?', '+km(i)+' '+TeeU.uk:''}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b>${tr?`<span class="hCur"><i></i>${tt('TROU')} ${tr}</span>`:`<s>${ville(i)}${c.zone!==region(i)&&c.zone!==pays(i)?' · '+TeeL.nom(c.zone):''}</s>`}</span>${telC(i)}<span class="hV">${CHEV}</span></button>`;}
         const kg='g:'+g,o=ouvertes.has(kg);
         return `<button type="button" class="hRow hGf ${cl}${o?' op':der}" data-rg="${kg}" aria-expanded="${o}" aria-label="${ttn(m.length,'{0}, {n} parcours','{0}, {n} parcours',g)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b><s>${ttn(m.length,'{n} parcours','{n} parcours')} · ${ville(m[0])}</s></span>${telC(m[0])}<span class="hV">${CHEV}</span></button>`
           +(o?m.map((i,q2)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow hPc ${cl}${q2===m.length-1?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${c.name}, ${trous(i)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${c.name}</b>${tr?`<span class="hCur"><i></i>${tt('TROU')} ${tr}</span>`:`<s>${trous(i)}</s>`}</span><span class="hC"></span><span class="hV">${CHEV}</span></button>`;}).join(''):'');}).join('');
@@ -2152,6 +2156,7 @@ function pickCourse(){return new Promise(res=>{
     m.ligne.animate([{opacity:0},{opacity:1}],{duration:260,delay:120,easing:'ease-in',fill:'backwards'});
     setTimeout(()=>{pk.style.visibility='';enlever(m);},420);}
   draw();addEventListener('tee:compte',draw); // connexion / déconnexion : la partie en cours suit le compte
+  addEventListener('tee:unite',draw);         // mètres ou yards changés dans Mon compte : les distances de l'accueil suivent
   pk.classList.remove('busy');pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),back=veil&&veil.classList.contains('on')&&last&&el.querySelector(`[data-g="${last}"]`);
@@ -2607,8 +2612,8 @@ function startGps(){
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
     const [x,z]=toLocal(lon,lat);
-    if(x<x0||x>x1||z<z0||z>z1){const d=Math.hypot(x-XC,z-ZC)/1000,km=d.toFixed(1);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} km',d<10?TeeL.dec(km):Math.round(d));gpsReg=false;
-      setStatus('live',tt('GPS actif, hors du golf'),tt('Vous êtes à {0} km. Touchez la carte pour simuler.',km),tt('GPS à {0} km du golf : touchez la carte',km));if(mode==='game')updateDist();return;}
+    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(Math.hypot(x-XC,z-ZC)/1000),km=TeeL.dec(d.toFixed(1)),uk=TeeU.uk;demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?km:Math.round(d),uk);gpsReg=false;
+      setStatus('live',tt('GPS actif, hors du golf'),tt('Vous êtes à {0} {1}. Touchez la carte pour simuler.',km,uk),tt('GPS à {0} {1} du golf : touchez la carte',km,uk));if(mode==='game')updateDist();return;}
     gpsFix=Date.now();demoOn=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;setStatus('live',tt('GPS actif'),tt('Précision ± {0} m',Math.round(accuracy)),tt('GPS ± {0} m',Math.round(accuracy)));placePlayer(x,z,accuracy);
   };
   const ko=err=>{
@@ -3437,7 +3442,7 @@ function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
     const pen=o.reduce((a,n)=>a+penCount(n),0);
     chr.innerHTML=`<span class="shBig"><b>${ts}</b><b class="acc ${dc}">${ds}</b></span><span class="shLab">${tt('Par')} ${tp}${pen?` · ${ttn(pen,'{n} pénalité','{n} pénalités')}`:''}</span>`;
     const F=finStats(o),mn=v=>v?tt('Trou {0} · {1} min',v[0],v[1]):'—';
-    sst.innerHTML=st(tt('Temps'),shDur(el/1000))+st(tt('Meilleur'),best?`${tt('Trou')} ${best}`:'—')+st(tt('Plus long drive'),F.drive?TeeU.f(F.drive):'—')+st(tt('Distance'),F.dist?`${TeeL.dec((F.dist/1000).toFixed(1))} km`:'—')
+    sst.innerHTML=st(tt('Temps'),shDur(el/1000))+st(tt('Meilleur'),best?`${tt('Trou')} ${best}`:'—')+st(tt('Plus long drive'),F.drive?TeeU.f(F.drive):'—')+st(tt('Distance'),F.dist?`${TeeL.dec(TeeU.k(F.dist/1000).toFixed(1))} ${TeeU.uk}`:'—')
       +st(tt('Birdies'),F.birdies)+st(tt('Pars'),F.pars)+st(tt('Plus rapide'),mn(F.vite))+st(tt('Plus long'),mn(F.lent));}
   else{chr.innerHTML=`<b>${shDur(el/1000)}</b><span class="shLab"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${tt('depuis')} ${shHM(new Date(G.t0||now))}</span>`;
     sst.innerHTML=st(tt('Score'),ds,dc)+st(tt('Coups'),ts||'—')+st(tt('Temps'),shDur(el/1000))+st(tt('Fin vers'),pl.length?shHM(eta):'—');}
@@ -3455,7 +3460,7 @@ function shWindShow(){const v=document.getElementById('wxV'),vs=document.getElem
   if(!shWx||Date.now()-shWx.t>3*3600e3){v.textContent='—';vs.textContent='';return;}
   const h=holeBy(curHole()),T=teeOf(h),Pn=pinOf(h),brg=(Math.atan2(Pn[0]-T[0],-(Pn[1]-T[1]))/Math.PI*180+360)%360;
   const rel=(shWx.d-brg+360)%360,side=rel<45||rel>=315?tt('de face'):rel<135?tt('de droite'):rel<225?tt('dans le dos'):tt('de gauche');
-  v.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${Math.round(rel+180)}deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg>${Math.round(shWx.s)} km/h <i class="wxSrc">MET Norway</i>`;
+  v.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${Math.round(rel+180)}deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg>${TeeU.v(shWx.s)} ${TeeU.uv} <i class="wxSrc">MET Norway</i>`;
   vs.textContent=Math.round(shWx.s)<2?tt('calme'):side;}
 let shWxBusy=false;
 function shWind(){shWindShow();if(shWxBusy||(shWx&&Date.now()-shWx.t<15*60e3)||!navigator.onLine)return;shWxBusy=true;
