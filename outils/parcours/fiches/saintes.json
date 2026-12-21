@@ -10,5 +10,8 @@
   "rel": "3777465"
  },
  "greens_departs": true,
- "notes_plus": "OSM a dessiné les aires de départ en « green » : reclassées en départs (greens_departs). Trou 18 : départs blanc et jaune (163/153 m) non visibles sur la photo, placés par estimation derrière le green du 17."
+ "notes_plus": [
+  "Départs dessinés en green dans OpenStreetMap : reclassés en départs.",
+  "Trou 18 : départs blanc et jaune (163 m et 153 m) placés par estimation derrière le green du 17."
+ ]
 }

@@ -60,7 +60,7 @@ def entree(cid):
         notes.append(f"Pas de repères de départ dans OpenStreetMap : {est} repères estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m). À corriger sur place en mode contributeur.")
     elif est:
         notes.append(f"Départs : {est} repère{'s' if est > 1 else ''} sur {tot} estimé{'s' if est > 1 else ''} sur la ligne de jeu, à la distance de la carte (± 10 à 15 m). À corriger sur place en mode contributeur.")
-    notes += F.get('notes_plus', [])
+    np = F.get('notes_plus', []); notes += [np] if isinstance(np, str) else np   # une phrase seule ou une liste
     notes.append("Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).")
     pr = D['proj']
     l1 = (f" {cid}:{{ll:[{pr['lat0']:.5f},{pr['lon0']:.5f}],lidar:'lidar/{cid}/',nh:{nh},par:{par},len:{js(milliers(total) + ' m')},lenT:{js(FRP[main])},"
