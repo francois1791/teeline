@@ -65,7 +65,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -107,7 +107,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         cpoly = unary_union([Polygon(co(ways[w][0])) for w in C['way'].split(',')]); skip = set(C['way'].split(','))
     # trous
     hw = []
-    if C.get('trous'):   # table écrite à la main : numéro du trou -> way (ou ways mis bout à bout) d'OpenStreetMap
+    if C.get('trous_dessines'):   # aucune ligne de jeu dans OpenStreetMap : tracées à la main sur la photo aérienne (fiche, [lon, lat] du départ au green)
+        hw = [(int(n), [tuple(q) for q in p], {}) for n, p in C['trous_dessines'].items()]; C['garder_sens'] = [h[0] for h in hw]
+    elif C.get('trous'):   # table écrite à la main : numéro du trou -> way (ou ways mis bout à bout) d'OpenStreetMap
         for n, ws in C['trous'].items():
             ws = [str(w) for w in (ws if isinstance(ws, list) else [ws])]; pts = []
             for w in ws:
@@ -153,6 +155,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     for wid, (nds, t) in ways.items():
         pts = co(nds)
         if len(pts) < 2 or wid in skip or t.get('golf') == 'hole' or t.get('leisure') == 'golf_course': continue
+        if nds[0] != nds[-1] and len(pts) >= 6 and t.get('golf') in ('green', 'bunker', 'tee', 'fairway'):   # surface dont OpenStreetMap a oublié de refermer le contour
+            q = ring(pts); tour = sum(math.dist(u, v) for u, v in zip(q, q[1:]))
+            if math.dist(q[0], q[-1]) < .25 * tour: nds = nds + nds[:1]; pts = pts + pts[:1]; print('  contour refermé', t['golf'], wid)
         if nds[0] == nds[-1] and len(pts) >= 4:
             k = kind(t)
             if k and inside.intersects(Polygon(pts)): areas.append(dict(k=k, p=ring(pts[:-1]), id=wid))

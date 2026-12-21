@@ -1,0 +1,40 @@
+{
+ "parcours": "elsaler",
+ "nom": "Campo de Golf Parador de El Saler",
+ "lieu": "El Saler (Valence, Communauté valencienne), Espagne",
+ "site": "https://paradores.es/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23223-el-saler-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6950 / 6607 / 6057 / 5662 yards). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 391, "yellow": 375, "blue": 325, "red": 296},
+  {"n": 2, "par": 4, "hcp": 6, "white": 344, "yellow": 326, "blue": 294, "red": 294},
+  {"n": 3, "par": 5, "hcp": 4, "white": 486, "yellow": 470, "blue": 470, "red": 411},
+  {"n": 4, "par": 3, "hcp": 16, "white": 173, "yellow": 154, "blue": 154, "red": 119},
+  {"n": 5, "par": 5, "hcp": 12, "white": 471, "yellow": 451, "blue": 451, "red": 385},
+  {"n": 6, "par": 4, "hcp": 2, "white": 404, "yellow": 388, "blue": 339, "red": 339},
+  {"n": 7, "par": 4, "hcp": 14, "white": 327, "yellow": 313, "blue": 313, "red": 252},
+  {"n": 8, "par": 4, "hcp": 10, "white": 328, "yellow": 310, "blue": 279, "red": 279},
+  {"n": 9, "par": 3, "hcp": 18, "white": 143, "yellow": 127, "blue": 143, "red": 110},
+  {"n": 10, "par": 4, "hcp": 5, "white": 365, "yellow": 353, "blue": 304, "red": 304},
+  {"n": 11, "par": 5, "hcp": 3, "white": 519, "yellow": 503, "blue": 429, "red": 429},
+  {"n": 12, "par": 3, "hcp": 17, "white": 181, "yellow": 170, "blue": 170, "red": 131},
+  {"n": 13, "par": 4, "hcp": 13, "white": 318, "yellow": 308, "blue": 308, "red": 285},
+  {"n": 14, "par": 4, "hcp": 11, "white": 378, "yellow": 356, "blue": 304, "red": 304},
+  {"n": 15, "par": 5, "hcp": 9, "white": 516, "yellow": 505, "blue": 414, "red": 414},
+  {"n": 16, "par": 4, "hcp": 7, "white": 390, "yellow": 359, "blue": 330, "red": 330},
+  {"n": 17, "par": 3, "hcp": 15, "white": 195, "yellow": 170, "blue": 150, "red": 133},
+  {"n": 18, "par": 4, "hcp": 1, "white": 426, "yellow": 404, "blue": 363, "red": 363}
+ ]
+}
