@@ -1,0 +1,40 @@
+{
+ "id": "hubbelrathost",
+ "nom": "Golf Club Hubbelrath",
+ "parcours": "Ostplatz",
+ "club_court": "Hubbelrath",
+ "court": "Hubbelrath Ost",
+ "ville": "Düsseldorf",
+ "zone": "Rhénanie-du-Nord-Westphalie",
+ "pays": "Allemagne",
+ "region": "Rhénanie-du-Nord-Westphalie",
+ "cle": "golfHubbelrathOst",
+ "osm": {
+  "fichier": "golf-club-hubbelrath-w902854771.osm",
+  "way": "902854771"
+ },
+ "trous": {
+  "1": "902466802",
+  "2": "902475545",
+  "3": "902475546",
+  "4": "902475547",
+  "5": "902475548",
+  "6": "902475549",
+  "7": "902475550",
+  "8": "902475551",
+  "9": "902475552",
+  "10": "902475553",
+  "11": "902475554",
+  "12": "902475555",
+  "13": "902475556",
+  "14": "902475557",
+  "15": "902475558",
+  "16": "902475559",
+  "17": "902475560",
+  "18": "902475561"
+ },
+ "relief": "nrw",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+49210472178"
+}
