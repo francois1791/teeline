@@ -1,0 +1,40 @@
+{
+ "id": "badsaarowfaldo",
+ "parcours": "Nick Faldo",
+ "court": "Bad Saarow Faldo",
+ "cle": "golfBadSaarowFaldo",
+ "osm": {
+  "fichier": "bad-saarow.osm",
+  "way": "95396783"
+ },
+ "trous": {
+  "1": "1099636809",
+  "2": "1099637638",
+  "3": "1099639895",
+  "4": "1099639894",
+  "5": "1099639893",
+  "6": "1099639892",
+  "7": "1099639891",
+  "8": "1099639890",
+  "9": "1099639889",
+  "10": "1099639888",
+  "11": "1099639887",
+  "12": "1099639886",
+  "13": "1099639885",
+  "14": "1099639884",
+  "15": "1099639883",
+  "16": "1099639882",
+  "17": "1099639881",
+  "18": "1099639880"
+ },
+ "nom": "Golf Club Bad Saarow",
+ "club_court": "Bad Saarow",
+ "ville": "Bad Saarow",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "relief": "brandenburg",
+ "tel": "+4933631458540",
+ "hors_contour": true,
+ "borner_departs": true
+}

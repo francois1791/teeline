@@ -22,6 +22,10 @@ SOURCES = {
     'bayern': dict(module='fetch_bayern', photo='module',
                    cr='© OpenStreetMap · Bayerische Vermessungsverwaltung', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de la Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (relief à la maille 1 m, licence CC BY 4.0).",
                    court='Bayerische Vermessungsverwaltung (DGM1, DOM20)', nom_photo='photo aérienne de la Bayerische Vermessungsverwaltung'),
+    # Brandebourg : GeoBasis-DE / LGB, Datenlizenz Deutschland Namensnennung 2.0 (crédit obligatoire).
+    'brandenburg': dict(module='fetch_brandenburg', photo='https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=bebb_dop20c&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+                        cr='© OpenStreetMap · GeoBasis-DE / LGB', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de GeoBasis-DE / LGB, la Landesvermessung und Geobasisinformation Brandenburg (relief à la maille 1 m, licence dl-de/by-2-0).",
+                        court='GeoBasis-DE / LGB (DGM1, bDOM)', nom_photo='photo aérienne de GeoBasis-DE / LGB'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

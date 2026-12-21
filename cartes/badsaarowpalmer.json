@@ -1,0 +1,41 @@
+{
+ "parcours": "badsaarowpalmer",
+ "nom": "Golf Club Bad Saarow",
+ "lieu": "Bad Saarow (Brandebourg), Allemagne",
+ "site": "https://www.gcbadsaarow.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31126-bad-saarow-golf-club-arnold-palmer-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. Le trou 16 est un par 3 (la page l'affiche par 4, une autre page publique et le terrain disent par 3) : par total 71. Les totaux du tableau des départs de la page (6563 / 6078 m) datent d'un tracé plus long. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 522, "yellow": 489, "blue": 396, "red": 444, "orange": 391},
+  {"n": 2, "par": 4, "hcp": 7, "white": 379, "yellow": 345, "blue": 275, "red": 310, "orange": 251},
+  {"n": 3, "par": 4, "hcp": 13, "white": 337, "yellow": 324, "blue": 253, "red": 282, "orange": 233},
+  {"n": 4, "par": 3, "hcp": 17, "white": 165, "yellow": 134, "blue": 106, "red": 132, "orange": 86},
+  {"n": 5, "par": 4, "hcp": 9, "white": 400, "yellow": 348, "blue": 280, "red": 314, "orange": 277},
+  {"n": 6, "par": 4, "hcp": 3, "white": 428, "yellow": 397, "blue": 328, "red": 363, "orange": 298},
+  {"n": 7, "par": 3, "hcp": 15, "white": 204, "yellow": 159, "blue": 122, "red": 130, "orange": 116},
+  {"n": 8, "par": 5, "hcp": 11, "white": 480, "yellow": 468, "blue": 355, "red": 397, "orange": 344},
+  {"n": 9, "par": 4, "hcp": 1, "white": 403, "yellow": 363, "blue": 310, "red": 334, "orange": 280},
+  {"n": 10, "par": 4, "hcp": 6, "white": 359, "yellow": 343, "blue": 254, "red": 309, "orange": 229},
+  {"n": 11, "par": 3, "hcp": 16, "white": 192, "yellow": 171, "blue": 136, "red": 152, "orange": 125},
+  {"n": 12, "par": 5, "hcp": 14, "white": 522, "yellow": 495, "blue": 354, "red": 387, "orange": 348},
+  {"n": 13, "par": 4, "hcp": 2, "white": 423, "yellow": 398, "blue": 329, "red": 355, "orange": 289},
+  {"n": 14, "par": 3, "hcp": 18, "white": 168, "yellow": 144, "blue": 118, "red": 131, "orange": 109},
+  {"n": 15, "par": 5, "hcp": 12, "white": 505, "yellow": 475, "blue": 401, "red": 430, "orange": 358},
+  {"n": 16, "par": 3, "hcp": 10, "white": 168, "yellow": 155, "blue": 119, "red": 128, "orange": 119},
+  {"n": 17, "par": 4, "hcp": 4, "white": 392, "yellow": 365, "blue": 283, "red": 319, "orange": 263},
+  {"n": 18, "par": 4, "hcp": 8, "white": 370, "yellow": 346, "blue": 226, "red": 285, "orange": 220}
+ ]
+}

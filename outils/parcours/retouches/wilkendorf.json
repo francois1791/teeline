@@ -1,0 +1,10 @@
+{
+ "areas": [
+  {"id": "r17-t1", "k": "tee", "e": [486, 378, 6, 5]},
+  {"id": "r17-t2", "k": "tee", "e": [461, 379, 6, 5]},
+  {"id": "r17-t3", "k": "tee", "e": [440, 367, 6, 5]},
+  {"id": "r17-t4", "k": "tee", "e": [413, 352, 7, 6]}
+ ],
+ "tees": {"17": {"white": [484.5, 378.2], "yellow": [461, 379], "blue": [440, 367], "red": [440, 367], "orange": [413, 352]}},
+ "src": "Départs du trou 17 tracés d'après la photo aérienne de GeoBasis-DE / LGB."
+}

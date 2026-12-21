@@ -1,0 +1,39 @@
+{
+ "parcours": "seddinersud",
+ "nom": "Golf- und Country Club Seddiner See",
+ "lieu": "Michendorf (Brandebourg), Allemagne",
+ "site": "https://www.gccseddinersee.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31140-seddiner-see-golf-country-club-south-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6486 / 6032 / 5514 m). La série orange (4881 m) n'est pas détaillée sur la page. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 516, "yellow": 478, "red": 443},
+  {"n": 2, "par": 4, "hcp": 9, "white": 357, "yellow": 333, "red": 302},
+  {"n": 3, "par": 3, "hcp": 7, "white": 201, "yellow": 180, "red": 159},
+  {"n": 4, "par": 4, "hcp": 13, "white": 349, "yellow": 334, "red": 310},
+  {"n": 5, "par": 3, "hcp": 17, "white": 166, "yellow": 142, "red": 122},
+  {"n": 6, "par": 5, "hcp": 5, "white": 527, "yellow": 489, "red": 454},
+  {"n": 7, "par": 4, "hcp": 1, "white": 412, "yellow": 391, "red": 350},
+  {"n": 8, "par": 4, "hcp": 11, "white": 338, "yellow": 314, "red": 294},
+  {"n": 9, "par": 4, "hcp": 3, "white": 408, "yellow": 380, "red": 356},
+  {"n": 10, "par": 4, "hcp": 12, "white": 371, "yellow": 347, "red": 326},
+  {"n": 11, "par": 3, "hcp": 18, "white": 151, "yellow": 135, "red": 123},
+  {"n": 12, "par": 4, "hcp": 2, "white": 412, "yellow": 382, "red": 350},
+  {"n": 13, "par": 5, "hcp": 8, "white": 472, "yellow": 434, "red": 403},
+  {"n": 14, "par": 4, "hcp": 14, "white": 364, "yellow": 327, "red": 301},
+  {"n": 15, "par": 4, "hcp": 16, "white": 333, "yellow": 310, "red": 280},
+  {"n": 16, "par": 5, "hcp": 6, "white": 517, "yellow": 494, "red": 453},
+  {"n": 17, "par": 3, "hcp": 10, "white": 166, "yellow": 166, "red": 120},
+  {"n": 18, "par": 4, "hcp": 4, "white": 419, "yellow": 399, "red": 359}
+ ]
+}
