@@ -1,0 +1,16 @@
+{
+ "id": "coursonlilas",
+ "nom": "Golf du Stade Français Courson",
+ "parcours": "Lilas",
+ "club_court": "Courson",
+ "court": "Courson Lilas",
+ "ville": "Courson-Monteloup",
+ "zone": "Essonne",
+ "cle": "golfCoursonlilas",
+ "osm": {
+  "fichier": "exclusiv-golf-de-courson-w155575427.osm",
+  "way": "155575427"
+ },
+ "parcours_osm": "Lilas",
+ "borner_departs": true
+}
