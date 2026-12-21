@@ -1,0 +1,40 @@
+{
+ "parcours": "lareservasotogrande",
+ "nom": "La Reserva Club Sotogrande",
+ "lieu": "San Roque (Cadix, Andalousie), Espagne",
+ "site": "https://www.lareservaclubsotogrande.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23482-la-reserva-de-sotogrande-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6448 / 6048 / 5590 / 5104 m). Les autres séries de départs ne sont pas reprises. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 381, "yellow": 364, "blue": 344, "red": 323},
+  {"n": 2, "par": 5, "hcp": 5, "white": 482, "yellow": 460, "blue": 428, "red": 401},
+  {"n": 3, "par": 4, "hcp": 9, "white": 393, "yellow": 371, "blue": 338, "red": 312},
+  {"n": 4, "par": 4, "hcp": 3, "white": 408, "yellow": 386, "blue": 355, "red": 330},
+  {"n": 5, "par": 3, "hcp": 14, "white": 160, "yellow": 147, "blue": 130, "red": 115},
+  {"n": 6, "par": 5, "hcp": 12, "white": 480, "yellow": 459, "blue": 440, "red": 419},
+  {"n": 7, "par": 3, "hcp": 18, "white": 141, "yellow": 127, "blue": 110, "red": 93},
+  {"n": 8, "par": 4, "hcp": 1, "white": 417, "yellow": 386, "blue": 365, "red": 325},
+  {"n": 9, "par": 4, "hcp": 16, "white": 359, "yellow": 324, "blue": 292, "red": 270},
+  {"n": 10, "par": 4, "hcp": 8, "white": 342, "yellow": 329, "blue": 312, "red": 287},
+  {"n": 11, "par": 4, "hcp": 6, "white": 391, "yellow": 355, "blue": 330, "red": 281},
+  {"n": 12, "par": 4, "hcp": 13, "white": 353, "yellow": 331, "blue": 304, "red": 264},
+  {"n": 13, "par": 5, "hcp": 11, "white": 490, "yellow": 475, "blue": 447, "red": 417},
+  {"n": 14, "par": 4, "hcp": 2, "white": 398, "yellow": 380, "blue": 351, "red": 312},
+  {"n": 15, "par": 3, "hcp": 7, "white": 211, "yellow": 177, "blue": 145, "red": 129},
+  {"n": 16, "par": 5, "hcp": 15, "white": 487, "yellow": 468, "blue": 440, "red": 417},
+  {"n": 17, "par": 3, "hcp": 17, "white": 168, "yellow": 146, "blue": 121, "red": 96},
+  {"n": 18, "par": 4, "hcp": 4, "white": 387, "yellow": 363, "blue": 338, "red": 313}
+ ]
+}
