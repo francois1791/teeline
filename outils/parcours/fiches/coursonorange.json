@@ -1,0 +1,16 @@
+{
+ "id": "coursonorange",
+ "nom": "Golf du Stade Français Courson",
+ "parcours": "Orange",
+ "club_court": "Courson",
+ "court": "Courson Orange",
+ "ville": "Courson-Monteloup",
+ "zone": "Essonne",
+ "cle": "golfCoursonorange",
+ "osm": {
+  "fichier": "exclusiv-golf-de-courson-w155575427.osm",
+  "way": "155575427"
+ },
+ "parcours_osm": "Orange",
+ "borner_departs": true
+}

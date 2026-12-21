@@ -1,0 +1,12 @@
+{
+ "id": "pau",
+ "nom": "Pau Golf Club 1856",
+ "court": "Pau",
+ "ville": "Billère",
+ "zone": "Béarn",
+ "cle": "golfPau",
+ "osm": {
+  "fichier": "pau-golf-club-w34238665.osm",
+  "way": "34238665"
+ }
+}

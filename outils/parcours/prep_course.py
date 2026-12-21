@@ -6,7 +6,7 @@ import numpy as np
 from shapely.geometry import Polygon, LineString, Point, box, MultiPolygon
 from shapely.ops import polygonize, unary_union
 Y = lambda *v: tuple(int(round(x * 0.9144)) for x in v)   # yards -> mètres
-COLS = ('white', 'yellow', 'blue', 'red')
+COLS = ('white', 'yellow', 'blue', 'red')   # par défaut ; une fiche peut en donner d'autres
 CFG = {
  # par, hcp, blanc, jaune, bleu, rouge. La carte de chaque club est dans cartes/<id>.json (voir cartes/LISEZMOI.md) :
  # ce tableau doit dire la même chose, et outils/parcours/cartes.py compare la carte aux données de l'app.
@@ -44,9 +44,55 @@ CFG = {
  'anahita': dict(osm='anahita_trace', way='358358439', relief='maurice', src="OSM (© contributeurs OpenStreetMap, ODbL) pour les trous 1 à 3 ; autres greens et lignes de jeu tracés d'après la photo satellite (Esri World Imagery), numérotation déduite de la carte de score et des descriptions du club + relief : MNT 2021 de la Land Drainage Authority de Maurice (maille 1 m) + carte de score d'Anahita Golf Club (GolfPass, yards convertis ; blanc, or, bleu, rouge)",
    card={1:(4,11)+Y(402,377,362,309),2:(5,15)+Y(563,533,459,385),3:(4,1)+Y(420,408,377,352),4:(5,9)+Y(528,516,504,412),5:(3,13)+Y(189,175,140,129),6:(4,3)+Y(417,404,372,335),7:(4,7)+Y(422,409,379,318),8:(3,5)+Y(231,178,157,125),9:(4,17)+Y(325,312,289,211),10:(4,12)+Y(346,329,305,278),11:(4,6)+Y(427,413,378,361),12:(3,16)+Y(185,174,142,117),13:(5,18)+Y(522,509,465,441),14:(4,8)+Y(417,404,374,349),15:(4,2)+Y(460,447,424,399),16:(4,4)+Y(418,405,383,352),17:(3,14)+Y(145,128,104,94),18:(5,10)+Y(554,536,495,469)}),
 }
+RAC = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+def fiche(cid):
+    """Réglages d'un parcours écrits dans outils/parcours/fiches/<id>.json, carte de score lue dans cartes/<id>.json.
+    La fiche : osm (fichier .osm, way ou rel du contour), nom_trous (début du nom des trous quand le golf a plusieurs parcours),
+    sauf_nom_trous (début du nom des trous de l'autre parcours), trous ({"1": "id du way"} quand les numéros d'OpenStreetMap ne suffisent pas),
+    hors_contour (le contour d'OpenStreetMap oublie des trous), reperes (couleurs de l'app), couleurs (couleur de l'app -> colonne de la carte),
+    borner_departs : un repère estimé ne recule jamais derrière le début de la ligne de jeu (ligne d'OSM plus courte que la carte).
+    departs ("aires" par défaut : repères posés dans les aires de départ dessinées ; "centres" : l'ancienne règle)."""
+    F = json.load(open(f'{RAC}/outils/parcours/fiches/{cid}.json', encoding='utf-8'))
+    K = json.load(open(f'{RAC}/cartes/{cid}.json', encoding='utf-8'))
+    cols = F.get('reperes') or [c for c in ('white', 'yellow', 'blue', 'red', 'orange') if c in K['reperes']]
+    de = F.get('couleurs', {})
+    card = {t['n']: (t['par'], t['hcp']) + tuple(t[de.get(c, c)] for c in cols) for t in K['trous']}
+    j, m, a = K['source']['releve_le'][8:], K['source']['releve_le'][5:7], K['source']['releve_le'][:4]
+    site = K['site'].replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
+    carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score publique, à confirmer (relevée le {j}/{m}/{a})" if K['source'].get('genre') == 'page publique' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
+    src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + {carte}"
+    C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
+    for k in ('way', 'rel'):
+        if F['osm'].get(k): C[k] = str(F['osm'][k])
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+        if F.get(a): C[b] = F[a]
+    return C
+def aires_des_trous(holes, tpoly):
+    """Range chaque aire de départ dessinée avec son trou : celui dont l'axe (le début de la ligne de jeu, prolongé vers l'arrière) passe le plus près.
+    Pour chacune : la distance au green de son bord avant (lo) et de son bord arrière (hi), mesurée comme sur la carte, le long de la ligne."""
+    L = {h['n']: LineString(h['p']) for h in holes}; out = {h['n']: [] for h in holes}; axe = {}
+    for n, l in L.items():
+        S = Point(l.coords[0]); a = l.interpolate(min(30, l.length / 2)); k = 120 / max(1e-6, S.distance(a))
+        axe[n] = LineString([(S.x + (S.x - a.x) * k, S.y + (S.y - a.y) * k)] + [l.interpolate(d).coords[0] for d in np.arange(0, l.length * .5, 10)] + [l.interpolate(l.length * .5).coords[0]])
+    def dist(n, x, y):
+        l = L[n]; q = Point(x, y); s = l.project(q)
+        return l.length + q.distance(Point(l.coords[0])) if s < .5 else l.length - s + math.hypot(l.distance(q), 60) - 60
+    for t in tpoly:
+        if not t.is_valid: t = t.buffer(0)
+        if t.is_empty or t.area < 4: continue
+        pour = None
+        for n, l in L.items():
+            d0 = t.distance(Point(l.coords[0])); da = axe[n].distance(t)
+            if d0 < 160 and da < 25 and (pour is None or da + .2 * d0 < pour[0]): pour = (da + .2 * d0, n)
+        if not pour: continue
+        n = pour[1]; e = t.exterior; pts = [e.interpolate(k * 2.0) for k in range(int(e.length / 2) + 1)]; ds = [dist(n, q.x, q.y) for q in pts]
+        i, j = ds.index(min(ds)), ds.index(max(ds))
+        out[n].append(dict(t=t, lo=ds[i], hi=ds[j], av=(pts[i].x, pts[i].y), ar=(pts[j].x, pts[j].y)))
+    return out
 def run(cid, C=None, osm_path=None, OUT='./new'):
-    C = C or CFG[cid]
-    r = ET.parse(osm_path or f'./osm/{C["osm"]}.osm').getroot()
+    C = C or (CFG[cid] if cid in CFG else fiche(cid)); COLS = tuple(C.get('cols', ('white', 'yellow', 'blue', 'red')))
+    if osm_path is None: osm_path = C['osm'] if os.path.isabs(C['osm']) else f'./osm/{C["osm"]}' + ('' if C['osm'].endswith('.osm') else '.osm')
+    r = ET.parse(osm_path).getroot()
     tg = lambda e: {t.get('k'): t.get('v') for t in e.findall('tag')}
     nodes = {n.get('id'): (float(n.get('lon')), float(n.get('lat')), tg(n)) for n in r.findall('node')}
     ways = {w.get('id'): ([x.get('ref') for x in w.findall('nd')], tg(w)) for w in r.findall('way')}
@@ -60,14 +106,28 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         cpoly = unary_union([Polygon(co(ways[w][0])) for w in C['way'].split(',')]); skip = set(C['way'].split(','))
     # trous
     hw = []
-    for wid, (nds, t) in ways.items():
-        if t.get('golf') != 'hole' or not str(t.get('ref', '')).isdigit(): continue
-        if C.get('name') and not (t.get('name') or '').startswith(C['name']): continue
-        L = LineString(co(nds))
-        if not cpoly.buffer(0.0004).intersects(L): continue
-        hw.append((int(t['ref']), co(nds), t))
-    hw.sort(key=lambda h: h[0]); assert [h[0] for h in hw] == list(range(1, len(C['card']) + 1)), [h[0] for h in hw]
-    if C.get('name'):   # un des parcours d'un même golf : on cadre sur ses trous
+    if C.get('trous'):   # table écrite à la main : numéro du trou -> way (ou ways mis bout à bout) d'OpenStreetMap
+        for n, ws in C['trous'].items():
+            ws = [str(w) for w in (ws if isinstance(ws, list) else [ws])]; pts = []
+            for w in ws:
+                q = co(ways[w.lstrip('-')][0]); q = q[::-1] if w.startswith('-') else q; pts += q if not pts or q[0] != pts[-1] else q[1:]
+            hw.append((int(n), pts, ways[ws[0].lstrip('-')][1]))
+    else:
+        for wid, (nds, t) in ways.items():
+            if t.get('golf') != 'hole' or not str(t.get('ref', '')).isdigit(): continue
+            if C.get('name') and not (t.get('name') or '').startswith(C['name']): continue
+            if C.get('name_not') and (t.get('name') or '').startswith(C['name_not']): continue
+            if C.get('course_name') and (t.get('golf:course:name') or t.get('golf:course') or t.get('course') or '') != C['course_name'] and wid not in C.get('ways_en_plus', []): continue
+            L = LineString(co(nds))
+            if C.get('hors_contour'):   # le contour d'OpenStreetMap oublie des trous : on prend ceux qui sont à moins de 400 m
+                if not cpoly.buffer(0.004).intersects(L): continue
+            else:
+                if not cpoly.buffer(0.0004).intersects(L): continue
+                if L.intersection(cpoly.buffer(0.0004)).length < 0.5 * L.length: continue   # le trou d'un parcours voisin, qui ne fait que toucher le contour
+            hw.append((int(t['ref']), co(nds), t))
+    hw.sort(key=lambda h: h[0]); assert [h[0] for h in hw] == list(range(1, len(C['card']) + 1)), ('trous trouvés', [h[0] for h in hw])
+    if C.get('hors_contour'): cpoly = unary_union([cpoly] + [LineString(p).buffer(0.00045) for _, p, _ in hw])   # … et le contour s'élargit autour d'eux
+    if C.get('name') or C.get('name_not') or C.get('course_name') or C.get('trous'):   # un des parcours d'un même golf : on cadre sur ses trous
         xs = [x for _, p, _ in hw for x, y in p]; ys = [y for _, p, _ in hw for x, y in p]; m = 0.0011
         cpoly = cpoly.intersection(box(min(xs) - m * 1.4, min(ys) - m, max(xs) + m * 1.4, max(ys) + m))
     parts = sorted(cpoly.geoms, key=lambda p: -p.area) if isinstance(cpoly, MultiPolygon) else [cpoly]
@@ -113,6 +173,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     gp = [Polygon(a['p']) for a in areas if a['k'] == 'green']
     for h in holes:   # sens de la ligne : elle doit finir sur un green
         d0 = min((g.distance(Point(h['p'][0])) for g in gp), default=0); d1 = min((g.distance(Point(h['p'][-1])) for g in gp), default=0)
+        if h['n'] in C.get('garder_sens', []): h['og'] = 0; continue   # sens vérifié à la main (le green du trou manque dans OSM)
         if d0 + 15 < d1: h['p'] = h['p'][::-1]; print('  ligne retournée trou', h['n'])
         h['og'] = round(min(d0, d1))
     for k, h in enumerate(holes):   # pas de green à un bout ni à l'autre : on garde le sens qui enchaîne avec les trous voisins
@@ -120,6 +181,15 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         pv = holes[k - 1]['p'][-1] if k else None; nx = holes[k + 1]['p'][0] if k + 1 < len(holes) else None
         cost = lambda p: (math.dist(pv, p[0]) if pv else 0) + (math.dist(p[-1], nx) if nx else 0)
         if cost(h['p'][::-1]) + 30 < cost(h['p']): h['p'] = h['p'][::-1]; print('  ligne retournée (enchaînement) trou', h['n'])
+    if C.get('greens_departs'):   # OSM a dessiné des aires de départ en « green » : un green sans drapeau près du départ d'un trou devient une aire de départ
+        fins = [Point(h['p'][-1]) for h in holes]; n0 = 0
+        for a in areas:
+            if a['k'] != 'green': continue
+            g = Polygon(a['p']).buffer(0)
+            if min(g.distance(q) for q in fins) < 10: continue
+            if any(g.distance(LineString(h['p'])) < 12 and L0.project(g.centroid) < .45 * L0.length for h in holes for L0 in [LineString(h['p'])]) or (g.area < 250 and min(g.distance(Point(h['p'][0])) for h in holes) < 30):
+                a['k'] = 'tee'; n0 += 1
+        print('  greens devenus aires de départ :', n0)
     pins = [h['p'][-1] for h in holes if not any(math.hypot(h['p'][-1][0] - q[0], h['p'][-1][1] - q[1]) < 25 for q in pins)] + pins
     def along(p, d):
         q = p[::-1]; acc = 0
@@ -130,6 +200,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         a, b = q[-2], q[-1]; L = math.hypot(b[0] - a[0], b[1] - a[1]); k = (d - acc) / L
         return [round(b[0] + (b[0] - a[0]) * k, 1), round(b[1] + (b[1] - a[1]) * k, 1)]
     tees = []; est = []; rep = []; tpoly = [Polygon(a['p']) for a in areas if a['k'] == 'tee']
+    aires = aires_des_trous(holes, tpoly) if C.get('departs') == 'aires' else None
+    terrain = unary_union([Polygon(a['p']).buffer(0) for a in areas if a['k'] == 'course']).buffer(6)
+    interdit = unary_union([Polygon(a['p']).buffer(0) for a in areas if a['k'] in ('green', 'bunker', 'water') and len(a['p']) >= 3])
     for h in holes:
         L = LineString(h['p']); start = Point(h['p'][0]); got = {}
         dd = lambda p: L.length - L.project(Point(p)) + L.distance(Point(p))
@@ -137,12 +210,24 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             want = h['dist'][c]
             cand = sorted([t['p'] for t in raw if c in t['c'].replace('black', 'white') .split() + [t['c']] and t['c'] in (c, 'black' if c == 'white' else c) and start.distance(Point(t['p'])) < 140 and abs(dd(t['p']) - want) <= 45], key=lambda p: abs(dd(p) - want))
             if cand: p = cand[0]; tees.append(dict(c=c, p=p, h=h['n'])); got[c[0]] = round(dd(p)); continue
+            if aires is not None:   # dans l'aire de départ du trou, à la profondeur que donne la carte
+                ecart = lambda a: 0 if a['lo'] - 3 <= want <= a['hi'] + 3 else min(abs(want - a['lo']), abs(want - a['hi']))
+                ch = sorted(aires[h['n']], key=ecart)
+                if ch and ecart(ch[0]) <= 20:
+                    a = ch[0]; f = min(.88, max(.12, (want - a['lo']) / max(1e-6, a['hi'] - a['lo']))); q = Point(a['av'][0] + (a['ar'][0] - a['av'][0]) * f, a['av'][1] + (a['ar'][1] - a['av'][1]) * f)
+                    if not a['t'].contains(q): q = a['t'].representative_point() if a['t'].distance(q) > 3 else q
+                    tees.append(dict(c=c, p=[round(q.x, 1), round(q.y, 1)], h=h['n'])); continue
+                d = min(want, L.length) if C.get('borner_departs') else want; ok = lambda q: terrain.contains(q) and not interdit.buffer(4).contains(q)
+                while d > L.length + 1 and not ok(Point(along(h['p'], d))): d -= 2   # jamais hors du golf, ni sur un green, un bunker ou l'eau
+                p = along(h['p'], d); t = dict(c=c, p=p, h=h['n'])
+                if abs(want - L.length) > 20 or aires[h['n']]: t['est'] = 1; est.append((h['n'], c))
+                tees.append(t); continue
             cand = [[round(t.centroid.x, 1), round(t.centroid.y, 1)] for t in tpoly if L.distance(t) < 25 and L.project(t.centroid) < L.length * .5] + [list(h['p'][0])]
             cand.sort(key=lambda p: abs(dd(p) - want))
             if abs(dd(cand[0]) - want) <= 20: p = cand[0]; tees.append(dict(c=c, p=p, h=h['n']))
             else: p = along(h['p'], want); tees.append(dict(c=c, p=p, h=h['n'], est=1)); est.append((h['n'], c))
             got[c[0]] = round(dd(p))
-        rep.append((h['n'], round(L.length), h['dist']['white'], h['og'])); h.pop('og')
+        rep.append((h['n'], round(L.length), h['dist'][C['cols'][0]], h['og'])); h.pop('og')
     # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
@@ -151,7 +236,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)
-    dem = np.fromfile(bil, '<f4').reshape(DH, DW).copy(); dem[dem < -50] = -2; dem = np.clip(dem, -3, 300)
+    dem = np.fromfile(bil, '<f4').reshape(DH, DW).copy(); dem[dem < -50] = -2; dem = np.clip(dem, -3, 3200)   # int16 au décimètre : jusqu'à 3276 m
     x0, z0 = P(W0, N0); x1, z1 = P(E0, S0)
     out = dict(src=C['src'], ext=[x0, z0, x1, z1], proj=dict(lon0=lon0, lat0=lat0, mx=mx, my=my), dem=dict(w=DW, h=DH, b64=base64.b64encode(np.round(dem * 10).astype('<i2').tobytes()).decode()),
                areas=areas, lines=lines, blds=[], trees=[], holes=holes, pins=pins, tees=tees, lh=None)

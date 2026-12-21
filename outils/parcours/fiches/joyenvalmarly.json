@@ -1,0 +1,16 @@
+{
+ "id": "joyenvalmarly",
+ "nom": "Golf de Joyenval",
+ "parcours": "Marly",
+ "club_court": "Joyenval",
+ "court": "Joyenval Marly",
+ "ville": "Chambourcy",
+ "zone": "Yvelines",
+ "cle": "golfJoyenvalMarly",
+ "osm": {
+  "fichier": "golf-de-joyenval-r2351017.osm",
+  "rel": "2351017"
+ },
+ "parcours_osm": "Marly",
+ "borner_departs": true
+}

@@ -1,0 +1,15 @@
+{
+ "id": "touquetmanoir",
+ "nom": "Golf du Touquet",
+ "parcours": "Le Manoir",
+ "club_court": "Le Touquet",
+ "court": "Touquet Le Manoir",
+ "ville": "Le Touquet-Paris-Plage",
+ "zone": "Pas-de-Calais",
+ "cle": "golfTouquetmanoir",
+ "osm": {
+  "fichier": "golf-du-touquet-r12773558.osm",
+  "rel": "12773558"
+ },
+ "nom_trous": "Le Manoir"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "royan",
+ "nom": "Golf de Royan",
+ "court": "Royan",
+ "ville": "Saint-Palais-sur-Mer",
+ "zone": "Charente-Maritime",
+ "cle": "golfRoyan",
+ "osm": {
+  "fichier": "golf-de-royan-w99277429.osm",
+  "way": "99277429"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "boulievallee",
+ "nom": "Racing Club de France La Boulie · La Vallée",
+ "lieu": "Versailles (Yvelines), France",
+ "site": "https://racingclubdefrancelaboulie.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24656-racing-club-de-france-la-vallee-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 364, "yellow": 349, "blue": 334, "red": 321},
+  {"n": 2, "par": 4, "hcp": 1, "white": 407, "yellow": 390, "blue": 366, "red": 358},
+  {"n": 3, "par": 3, "hcp": 9, "white": 150, "yellow": 143, "blue": 132, "red": 123},
+  {"n": 4, "par": 5, "hcp": 17, "white": 470, "yellow": 445, "blue": 368, "red": 368},
+  {"n": 5, "par": 4, "hcp": 3, "white": 423, "yellow": 382, "blue": 334, "red": 334},
+  {"n": 6, "par": 4, "hcp": 11, "white": 329, "yellow": 309, "blue": 284, "red": 276},
+  {"n": 7, "par": 3, "hcp": 7, "white": 162, "yellow": 157, "blue": 142, "red": 132},
+  {"n": 8, "par": 5, "hcp": 13, "white": 460, "yellow": 454, "blue": 434, "red": 401},
+  {"n": 9, "par": 4, "hcp": 15, "white": 280, "yellow": 274, "blue": 241, "red": 226},
+  {"n": 10, "par": 3, "hcp": 6, "white": 192, "yellow": 171, "blue": 154, "red": 154},
+  {"n": 11, "par": 5, "hcp": 14, "white": 456, "yellow": 447, "blue": 406, "red": 402},
+  {"n": 12, "par": 4, "hcp": 12, "white": 306, "yellow": 299, "blue": 291, "red": 277},
+  {"n": 13, "par": 3, "hcp": 4, "white": 158, "yellow": 149, "blue": 113, "red": 113},
+  {"n": 14, "par": 4, "hcp": 8, "white": 369, "yellow": 362, "blue": 321, "red": 313},
+  {"n": 15, "par": 3, "hcp": 10, "white": 171, "yellow": 156, "blue": 151, "red": 142},
+  {"n": 16, "par": 4, "hcp": 2, "white": 386, "yellow": 371, "blue": 359, "red": 344},
+  {"n": 17, "par": 5, "hcp": 16, "white": 433, "yellow": 433, "blue": 414, "red": 401},
+  {"n": 18, "par": 5, "hcp": 18, "white": 402, "yellow": 379, "blue": 348, "red": 348}
+ ]
+}

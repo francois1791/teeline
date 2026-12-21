@@ -1,0 +1,6 @@
+{
+ "note": "Green du trou 18 absent d'OpenStreetMap : tracé d'après la photo IGN (BD ORTHO) le 20/12/2026, devant le club-house.",
+ "areas": [
+  {"id": "r18-green", "k": "green", "p": [[322,276],[326,268],[335,264],[347,263],[355,267],[358,275],[355,284],[346,289],[334,289],[325,285]]}
+ ]
+}
