@@ -59,8 +59,8 @@ Dans ce dossier, après `npm install` (acorn, parse5) :
 | `node planches.mjs` | parcourt l'app écran par écran dans chaque langue et photographie chaque écran (voir plus bas) |
 
 `reglages.mjs` contient ce que l'outil doit savoir de l'app (noms propres, tables laissées telles quelles, mots
-techniques). `retouches.txt` contient les endroits réglés à la main (pluriels, accords, le globe, la grille des
-clubs) : chaque retouche est un « avant, après » que l'outil rejoue.
+techniques). `retouches.txt` garde les endroits réglés à la main lors du premier balisage (pluriels, accords, le
+globe, la grille des clubs) : chaque retouche est un « avant, après », aujourd'hui déjà posé dans `main`.
 
 **Après chaque changement de texte dans l'app** : `node baliser.mjs --ecrire`, puis `node controler.mjs`.
 Le contrôle doit finir par « Tout est traduit, rien à signaler ».
@@ -104,14 +104,32 @@ textes), relancer.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.
 4. `node controler.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
 
-## Quand main a bougé (fusion)
+## Depuis que les balises sont dans main
 
-Les fichiers de l'app portent des balises : une fusion peut entrer en conflit. La recette, sans rien perdre :
+Depuis le 21 décembre 2026 (commit `cb22b5d`), les fichiers de l'app portent leurs balises dans `main` : on les modifie
+directement, comme n'importe quel code. Un texte nouveau s'écrit en français, en clair ou tout de suite dans `tt('…')` ;
+`node baliser.mjs --ecrire` pose les balises oubliées, `node controler.mjs` dit ce qui manque dans chaque langue
+(`--manquants` donne les lignes à coller dans le fichier de langue). En attendant sa traduction, un texte s'affiche en
+français.
 
-    git merge origin/main            # en cas de conflit sur un fichier de beta/ :
-    git checkout origin/main -- beta/index.html beta/clubs.js beta/compte.js beta/mesparties.js beta/statistiques.js beta/styles.js beta/vip.js
-    node outils/langues/baliser.mjs --ecrire
-    node outils/langues/controler.mjs
+Ce que l'outil peut dire, et quoi faire :
 
-L'outil repose toutes les balises et toutes les retouches sur les fichiers de main. Si une retouche ne trouve
-plus son « avant » (le code a changé), il s'arrête et dit laquelle : on la met à jour dans `retouches.txt`.
+- **Il veut baliser une valeur technique** (`'LIGHT'`, un nom de style) : l'ajouter à `IGNORER` dans `reglages.mjs`.
+- **« À régler à la main »** (un pluriel bricolé, une valeur collée à un mot) : réécrire la ligne avec `ttn` ou une
+  phrase entière dans `tt`, comme dans le tableau plus haut.
+- **« le code de cette retouche a changé »** : `retouches.txt` garde les endroits balisés à la main lors du premier
+  balisage (pluriels, accords, le globe, la liste des parcours). Si l'on réécrit une de ces lignes, l'outil s'arrête et
+  nomme le bloc. Vérifier que la nouvelle ligne garde son texte dans `tt`, `ttn`, `ttc` ou `TeeL`, puis retirer le bloc
+  de `retouches.txt` (ou y mettre le nouveau code).
+
+Une fusion de `main` en conflit sur un fichier de `beta/` se résout comme d'habitude, en gardant les balises et son
+propre changement ; puis `node baliser.mjs --ecrire` et `node controler.mjs`.
+
+Une branche partie d'avant les balises : fusionner d'abord `8fed1ed` (main juste avant les balises), puis `cb22b5d`.
+En cas de conflit à cette seconde fusion, garder sa propre version des sept fichiers de l'app
+(`git checkout --ours -- beta/index.html beta/clubs.js beta/compte.js beta/mesparties.js beta/statistiques.js beta/styles.js beta/vip.js`)
+et lancer `node outils/langues/baliser.mjs --ecrire`, qui repose toutes les balises et toutes les retouches sur ces
+fichiers. Fusionner ensuite le reste de `main`.
+
+Sans `beta/langue.js`, l'app ne démarre pas (`tt` n'existe plus) : il reste dans toute liste de fichiers de l'app
+(`bascule.py`, copie vers l'app iPhone ou Android).

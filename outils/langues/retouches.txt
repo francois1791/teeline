@@ -11,7 +11,9 @@
 #     ??e n=0,1,2           (facultatif : l'outil vérifie qu'en français l'avant et l'après donnent le même texte, pour ces valeurs.
 #                            ??e : ce sont deux expressions ; ??g : deux morceaux de gabarit `…` ; « a.b := n » renomme une valeur)
 # Un bloc s'arrête à la première ligne vide. L'outil pose les retouches avant sa passe automatique et se rejoue sans rien
-# changer. Si le code d'avant a bougé dans l'app, il s'arrête et le dit : on met alors la retouche à jour ici.
+# changer. Depuis le 21 décembre 2026 elles sont toutes posées dans main : ce fichier garde la trace des endroits réglés à
+# la main. Si l'on réécrit une de ces lignes dans l'app, l'outil s'arrête et nomme le bloc : une fois vérifié que la nouvelle
+# ligne garde son texte dans tt, ttn, ttc ou TeeL, on retire le bloc d'ici (ou on y met le nouveau code).
 
 # ---------------------------------------------------------------- index.html : la page
 
