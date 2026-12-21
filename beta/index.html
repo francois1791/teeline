@@ -1419,7 +1419,7 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 @media (prefers-reduced-motion:reduce){.hRow.hGf .hV svg{transition:none}}
 /* 21 déc. · téléphone du golf à la place des km (hors « Près de toi ») */
 .home .hRow>.hTel{justify-content:center;padding:0;color:var(--mu);transition:background .18s ease-out,color .18s ease-out}
-.home .hRow.tel>.hTel{background:var(--ik);color:var(--pp)}.home .hRow.tel .hN>b{color:var(--ik)}.home .hRow.tel .hN>s{color:var(--ik);letter-spacing:.08em}
+.home .hRow>.hTel:active{background:var(--ik);color:var(--pp);transition:none}
 @media (prefers-reduced-motion:reduce){.home .hRow>.hTel{transition:none}}
 .hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 
@@ -2016,23 +2016,18 @@ function pickCourse(){return new Promise(res=>{
     'Golf de Moliets':'+33558485465','Golf de Chantaco':'+33559261422','Makila Golf Club':'+33559584242','Golf Epherra':'+33559938406','Golf de Pinsolle':'+33558480392','Golf du Médoc':'+33556701190',
     'Golf International d\'Arcachon':'+33556544400','Golf de Saintes Louis Rouyer-Guillet':'+33546742761','Golf Bluegreen Bordeaux-Lac':'+33556509272','Golf de Bondues':'+33320232062','Racing Club de France La Boulie':'+33139505941',
     'Golf Club de Toulouse':'+33561734548','Lourdes Pyrénées Golf Club':'+33562448259','Golf de Brive Planchetorte':'+33555875757','Golf de Montauban l\'Estang':'+33563202202','UGOLF Albi Château de Lasbordes':'+33532110924',
-    'Le Golf National':'+33130433600','Golf du Stade Français Courson':'+33164588080','Golf de Chantilly':'+33344584777','Golf de Saint-Nom-la-Bretèche':'+33130801280','Old Course Cannes Golf Links':'+33492973200'};
-  const tel=i=>COURSES[i].tel||TEL[golf(i)]||'',telLu=t=>t.startsWith('+33')?('0'+t.slice(3)).replace(/(\d\d)(?=\d)/g,'$1 '):t;
+    'Le Golf National':'+33130433600','Golf du Stade Français Courson':'+33164588080','Golf de Chantilly':'+33344584777','Golf de Saint-Nom-la-Bretèche':'+33130801280','Old Course Cannes Golf Links':'+33492973200',
+    'Pau Golf Club 1856':'+33559131856','Golf Bluegreen Pau-Artiguelouve':'+33559830929','Ecogolf Ariège-Pyrénées':'+33561645678','Golf du Touquet':'+33321062800','Golf de Saint-Cloud':'+33147010185','Golf d\'Hardelot':'+33321837310','Golf de Fontainebleau':'+33164222295','Golf de Nantes':'+33240632582','Golf Club d\'Aix-Marseille':'+33442242041','Terre Blanche':'+33494393693','Golf de Saint-Germain':'+33139103030','Heritage Golf Club':'+230 623 5600','Mont Choisy Le Golf':'+230 260 1000','Anahita Golf Club':'+230 402 3125','Île aux Cerfs Golf Club':'+230 402 7720'};
+  const tel=i=>COURSES[i].tel||TEL[golf(i)]||'';
   const TELI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 6.1 6.1l1.5-2.1 4.2 1.6v3.2a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4 5.6a2 2 0 0 1 2-2.1z"/></svg>';
   const telC=i=>{const t=tel(i);return t?`<span class="hC hTel" data-tel="${t}" role="link" aria-label="${tt('Appeler')} ${golf(i)}">${TELI}</span>`:'<span class="hC"></span>';};
   const pays=i=>{const c=COURSES[i];return c.pays||(HORS.includes(c.zone)?c.zone:'France');};
   const region=i=>{const c=COURSES[i];return c.region||(HORS.includes(c.zone)?c.zone:RG_DE[c.zone]||c.zone);};
   const golf=i=>COURSES[i].full.split(' · ')[0];
   const trous=i=>TeeL.sous(COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · '));
-  /* l'icône téléphone : un premier toucher affiche « Appeler » et le numéro pendant 4 s, un second toucher sur la même case lance l'appel ; toucher ailleurs annule */
-  let telR=null,telT=0;
-  function telOff(){clearTimeout(telT);if(telR&&telR.isConnected){telR.classList.remove('tel');telR.querySelector('.hN').innerHTML=telR._n;}telR=null;}
-  all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel'),r=c&&c.closest('.hRow');
-    if(!c){if(telR){const m=telR.contains(e.target);telOff();if(m){e.stopPropagation();e.preventDefault();}}return;}
-    e.stopPropagation();e.preventDefault();
-    if(telR===r){const t=c.dataset.tel;telOff();location.href='tel:'+t;return;}
-    telOff();telR=r;r._n=r.querySelector('.hN').innerHTML;r.classList.add('tel');
-    r.querySelector('.hN').innerHTML=`<b>${tt('Appeler')}</b><s>${telLu(c.dataset.tel)}</s>`;telT=setTimeout(telOff,4000);},true);
+  /* l'icône téléphone : un toucher ouvre le lien tel:, c'est le téléphone qui demande la confirmation ; refuser laisse la liste telle quelle */
+  all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel');if(!c)return;
+    e.stopPropagation();e.preventDefault();location.href='tel:'+c.dataset.tel.replace(/ /g,'');},true);
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q.trim()),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
@@ -2063,7 +2058,7 @@ function pickCourse(){return new Promise(res=>{
       else h+=PY.map(n=>{const m=T0.filter(i=>pays(i)===n),k='p:'+n;return pli('hPy',k,n,m.length,'parcours')+(ouvertes.has(k)?regions(m,'in'):'');}).join('');
       pied=[`${NB} ${tt('PARCOURS')}`,`${uniq(ids.map(golf)).length} ${tt('GOLFS')}`];}
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
-    T.innerHTML=h;brancher(T);telOff();
+    T.innerHTML=h;brancher(T);
     T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const n=b.dataset.rg;ouvertes.has(n)?ouvertes.delete(n):ouvertes.add(n);liste();});}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
   function armSwipe(){el.querySelectorAll('.hSw').forEach(w=>{const row=w.querySelector('.hRow,.hL'),x=w.querySelector('.hX');let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
