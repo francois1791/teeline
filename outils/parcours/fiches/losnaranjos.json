@@ -1,0 +1,40 @@
+{
+ "id": "losnaranjos",
+ "nom": "Los Naranjos Golf Club",
+ "club_court": "Los Naranjos",
+ "court": "Los Naranjos",
+ "ville": "Marbella",
+ "cle": "golfLosNaranjos",
+ "osm": {
+  "fichier": "los-naranjos-golf-club-r3299800.osm",
+  "rel": "3299800"
+ },
+ "tel": "+34952812428",
+ "trous": {
+  "1": "1327795212",
+  "2": "1327795204",
+  "3": "1327514884",
+  "4": "1327795202",
+  "5": "1327516978",
+  "6": "1327514881",
+  "7": "1327514883",
+  "8": "1327795210",
+  "9": "1327795209",
+  "10": "1251049382",
+  "11": "1327795214",
+  "12": "1327795218",
+  "13": "1327795220",
+  "14": "1327795219",
+  "15": "1327795217",
+  "16": "1327795216",
+  "17": "1327795215",
+  "18": "1327795213"
+ },
+ "note_carte": "Le club numérote ses départs 65, 61, 58 et 50 : ils sont rangés sous blanc, jaune, bleu et rouge.",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true
+}

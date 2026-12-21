@@ -1,0 +1,39 @@
+{
+ "id": "fincacortesin",
+ "nom": "Finca Cortesín Golf Club",
+ "club_court": "Finca Cortesín",
+ "court": "Finca Cortesín",
+ "ville": "Casares",
+ "cle": "golfFincaCortesin",
+ "osm": {
+  "fichier": "x-w712322688.osm",
+  "way": "712322688"
+ },
+ "tel": "+34952937883",
+ "trous": {
+  "1": "712337166",
+  "2": "712337167",
+  "3": "712339366",
+  "4": "712335732",
+  "5": "712339367",
+  "6": "712339368",
+  "7": "712339369",
+  "8": "712339370",
+  "9": "712339371",
+  "10": "712339372",
+  "11": "712339373",
+  "12": "712339374",
+  "13": "712339375",
+  "14": "712339376",
+  "15": "712339377",
+  "16": "712339378",
+  "17": "712339379",
+  "18": "712339380"
+ },
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true
+}

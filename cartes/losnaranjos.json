@@ -1,0 +1,40 @@
+{
+ "parcours": "losnaranjos",
+ "nom": "Los Naranjos Golf Club",
+ "lieu": "Marbella (Andalousie), Espagne",
+ "site": "https://www.losnaranjos.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23501-los-naranjos-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6564 / 6154 / 5854 / 5054 m). Les départs y sont numérotés 65, 61, 58 et 50 : ils sont rangés ici sous blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 331, "yellow": 305, "blue": 298, "red": 238},
+  {"n": 2, "par": 5, "hcp": 4, "white": 543, "yellow": 514, "blue": 492, "red": 437},
+  {"n": 3, "par": 4, "hcp": 12, "white": 360, "yellow": 338, "blue": 322, "red": 278},
+  {"n": 4, "par": 3, "hcp": 10, "white": 188, "yellow": 160, "blue": 148, "red": 117},
+  {"n": 5, "par": 5, "hcp": 6, "white": 466, "yellow": 446, "blue": 441, "red": 345},
+  {"n": 6, "par": 4, "hcp": 2, "white": 411, "yellow": 367, "blue": 356, "red": 315},
+  {"n": 7, "par": 4, "hcp": 18, "white": 363, "yellow": 341, "blue": 305, "red": 285},
+  {"n": 8, "par": 3, "hcp": 16, "white": 207, "yellow": 184, "blue": 173, "red": 154},
+  {"n": 9, "par": 4, "hcp": 8, "white": 414, "yellow": 388, "blue": 367, "red": 305},
+  {"n": 10, "par": 4, "hcp": 3, "white": 422, "yellow": 392, "blue": 363, "red": 333},
+  {"n": 11, "par": 4, "hcp": 11, "white": 394, "yellow": 350, "blue": 329, "red": 308},
+  {"n": 12, "par": 3, "hcp": 15, "white": 166, "yellow": 151, "blue": 145, "red": 108},
+  {"n": 13, "par": 4, "hcp": 13, "white": 372, "yellow": 366, "blue": 348, "red": 315},
+  {"n": 14, "par": 5, "hcp": 1, "white": 525, "yellow": 501, "blue": 483, "red": 432},
+  {"n": 15, "par": 4, "hcp": 9, "white": 328, "yellow": 319, "blue": 311, "red": 269},
+  {"n": 16, "par": 4, "hcp": 7, "white": 376, "yellow": 356, "blue": 332, "red": 293},
+  {"n": 17, "par": 3, "hcp": 17, "white": 173, "yellow": 160, "blue": 152, "red": 128},
+  {"n": 18, "par": 5, "hcp": 5, "white": 525, "yellow": 507, "blue": 489, "red": 394}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "lacalaasia",
+ "nom": "La Cala Resort",
+ "ville": "Mijas",
+ "tel": "+34952669016",
+ "parcours": "Campo Asia",
+ "club_court": "La Cala",
+ "court": "La Cala Asia",
+ "cle": "golfLacalaasia",
+ "osm": {
+  "fichier": "la-cala-resort-r3308721.osm",
+  "way": "343672934"
+ },
+ "trous": {
+  "1": "170986695",
+  "2": "170986698",
+  "3": "170986704",
+  "4": "170986697",
+  "5": "170986689",
+  "6": "170986690",
+  "7": "170986707",
+  "8": "170986694",
+  "9": "170986706",
+  "10": "170986696",
+  "11": "170986705",
+  "12": "170986708",
+  "13": "170986709",
+  "14": "170986703",
+  "15": "170986693",
+  "16": "170986700",
+  "17": "170986699",
+  "18": "170986691"
+ },
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true
+}
