@@ -1,0 +1,40 @@
+{
+ "parcours": "lacalaasia",
+ "nom": "La Cala Resort, Campo Asia",
+ "lieu": "Mijas (Andalousie), Espagne",
+ "site": "https://www.lacala.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23470-la-cala-resort-asia-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5829 / 5401 / 4785 / 4413 m). La série verte n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 319, "yellow": 286, "blue": 247, "red": 233},
+  {"n": 2, "par": 4, "hcp": 16, "white": 267, "yellow": 252, "blue": 220, "red": 217},
+  {"n": 3, "par": 3, "hcp": 18, "white": 145, "yellow": 119, "blue": 103, "red": 100},
+  {"n": 4, "par": 4, "hcp": 2, "white": 336, "yellow": 279, "blue": 262, "red": 256},
+  {"n": 5, "par": 5, "hcp": 10, "white": 489, "yellow": 461, "blue": 407, "red": 375},
+  {"n": 6, "par": 4, "hcp": 4, "white": 349, "yellow": 325, "blue": 281, "red": 270},
+  {"n": 7, "par": 3, "hcp": 14, "white": 168, "yellow": 125, "blue": 101, "red": 84},
+  {"n": 8, "par": 4, "hcp": 8, "white": 407, "yellow": 338, "blue": 311, "red": 272},
+  {"n": 9, "par": 5, "hcp": 6, "white": 449, "yellow": 424, "blue": 384, "red": 357},
+  {"n": 10, "par": 5, "hcp": 1, "white": 482, "yellow": 460, "blue": 413, "red": 413},
+  {"n": 11, "par": 3, "hcp": 13, "white": 170, "yellow": 164, "blue": 116, "red": 114},
+  {"n": 12, "par": 4, "hcp": 3, "white": 359, "yellow": 314, "blue": 292, "red": 217},
+  {"n": 13, "par": 4, "hcp": 5, "white": 369, "yellow": 368, "blue": 339, "red": 333},
+  {"n": 14, "par": 4, "hcp": 17, "white": 292, "yellow": 281, "blue": 214, "red": 205},
+  {"n": 15, "par": 4, "hcp": 11, "white": 335, "yellow": 333, "blue": 316, "red": 257},
+  {"n": 16, "par": 5, "hcp": 7, "white": 435, "yellow": 435, "blue": 375, "red": 370},
+  {"n": 17, "par": 3, "hcp": 15, "white": 103, "yellow": 101, "blue": 91, "red": 74},
+  {"n": 18, "par": 4, "hcp": 9, "white": 355, "yellow": 336, "blue": 313, "red": 266}
+ ]
+}

@@ -100,5 +100,10 @@ export const PARCOURS={
   camiralstadium:{nom:'Camiral Stadium',par:[4,4,5,4,3,4,5,3,4,4,3,5,4,4,5,3,4,4]},
   lascolinas:{nom:'Las Colinas',par:[4,4,5,4,3,4,3,4,4,3,5,4,4,3,5,4,3,5]},
   songual:{nom:'Son Gual',par:[4,4,4,5,3,5,4,4,3,4,4,5,4,4,3,4,3,5]},
+  losnaranjos:{nom:'Los Naranjos',par:[4,5,4,3,5,4,4,3,4,4,4,3,4,5,4,4,3,5]},
+  fincacortesin:{nom:'Finca Cortesín',par:[4,3,5,4,5,3,4,5,4,3,5,3,4,4,4,4,3,5]},
+  lacalaasia:{nom:'La Cala Asia',par:[4,4,3,4,5,4,3,4,5,5,3,4,4,4,4,5,3,4]},
+  lacalaamerica:{nom:'La Cala América',par:[5,4,4,3,4,5,4,3,5,4,3,4,4,3,5,3,4,5]},
+  lacalaeuropa:{nom:'La Cala Europa',par:[4,4,3,4,4,4,4,5,3,3,5,4,4,3,5,3,5,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
