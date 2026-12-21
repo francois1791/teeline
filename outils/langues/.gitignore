@@ -1,0 +1,2 @@
+# les dépendances des outils (npm install) : jamais dans le dépôt, même sous forme de lien
+node_modules

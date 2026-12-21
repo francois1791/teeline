@@ -13,12 +13,12 @@ import {nomParcours} from './parcours.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a',black:'#2b2a26'};
-const TEEN={white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange',black:'noir'};
+const TEEN={white:tt('blanc'),yellow:tt('jaune'),blue:tt('bleu'),red:tt('rouge'),orange:tt('orange'),black:tt('noir')};
 const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json',arcangues:'data-arcangues.json',hossegor:'data-hossegor.json',seignosse:'data-seignosse.json',moliets:'data-moliets.json',airial:'data-airial.json',chantaco:'data-chantaco.json',anahita:'data-anahita.json',montchoisy:'data-montchoisy.json',heritage:'data-heritage.json',ileauxcerfs:'data-ileauxcerfs.json',pinsolle:'data-pinsolle.json',souraide:'data-souraide.json',makila:'data-makila.json',vieilletoulouse:'data-vieilletoulouse.json',medocchateaux:'data-medocchateaux.json',medocvignes:'data-medocvignes.json',pau:'data-pau.json',artiguelouve:'data-artiguelouve.json',lourdes:'data-lourdes.json',planchetorte:'data-planchetorte.json',arcachon:'data-arcachon.json',saintes:'data-saintes.json',ariege:'data-ariege.json',montauban:'data-montauban.json',albi:'data-albi.json',touquetmer:'data-touquetmer.json',touquetforet:'data-touquetforet.json',albatros:'data-albatros.json',bordeauxjalle:'data-bordeauxjalle.json',bordeauxetangs:'data-bordeauxetangs.json',saintcloudvert:'data-saintcloudvert.json',saintcloudjaune:'data-saintcloudjaune.json',hardelotpins:'data-hardelotpins.json',hardelotdunes:'data-hardelotdunes.json',bonduestj:'data-bonduestj.json',bondueshawtree:'data-bondueshawtree.json',fontainebleau:'data-fontainebleau.json',nantes:'data-nantes.json',aixmarseille:'data-aixmarseille.json',terreblanchechateau:'data-terreblanchechateau.json',terreblancheriou:'data-terreblancheriou.json',aigle:'data-aigle.json',boulievallee:'data-boulievallee.json',bouliefore:'data-bouliefore.json',saintgermain:'data-saintgermain.json',touquetmanoir:'data-touquetmanoir.json',coursonlilas:'data-coursonlilas.json',coursonorange:'data-coursonorange.json',coursonvert:'data-coursonvert.json',coursonnoir:'data-coursonnoir.json',chantilly:'data-chantilly.json',saintnomrouge:'data-saintnomrouge.json',saintnombleu:'data-saintnombleu.json',joyenvalretz:'data-joyenvalretz.json',joyenvalmarly:'data-joyenvalmarly.json',saintquentinrouge:'data-saintquentinrouge.json',saintquentinbleu:'data-saintquentinbleu.json'};
 const DUREE=window.__teeVipDuree||20000, MAXP=8, ALERTE=5;
-const fr=(v,d=1)=>Number(v).toFixed(d).replace('.',',');
-const quoi=r=>r.genre==='drapeau'?'Drapeau du jour':'Départ '+(TEEN[r.couleur]||r.couleur);
-const quand=d=>{const t=new Date(d),m=(Date.now()-t)/60000;if(m<1)return "à l'instant";if(m<60)return `il y a ${Math.round(m)} min`;if(m<1440&&new Date().getDate()===t.getDate())return `il y a ${Math.round(m/60)} h`;if(m<2880)return 'hier';return t.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});};
+const fr=(v,d=1)=>TeeL.dec(Number(v).toFixed(d));
+const quoi=r=>r.genre==='drapeau'?tt('Drapeau du jour'):tt('Départ {0}',TEEN[r.couleur]||r.couleur);
+const quand=d=>{const t=new Date(d),m=(Date.now()-t)/60000;if(m<1)return tt("à l'instant");if(m<60)return tt('il y a {0} min',Math.round(m));if(m<1440&&new Date().getDate()===t.getDate())return tt('il y a {0} h',Math.round(m/60));if(m<2880)return tt('hier');return t.toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'});};
 export const estVip=p=>!!p&&(!!p.vip||p.type==='master');
 const estMaster=p=>!!p&&p.type==='master';
 
@@ -272,12 +272,12 @@ body:not(.vipEd) #vipOv{display:none}
 let stylee=false;function style(){if(stylee)return;stylee=true;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
 function el(id,tag='div',parent=document.body){let e=$(id);if(!e){e=document.createElement(tag);e.id=id;parent.appendChild(e);}return e;}
 const errFr=e=>{const m=((e&&(e.code||''))+' '+(e&&e.message||'')).toLowerCase();
-  if(/réservé aux vip|42501/.test(m))return "Votre compte n'est pas (ou plus) VIP contributeur.";
-  if(/précision/.test(m))return "Précision trop faible : refaites la mesure à découvert.";
-  if(/trop de relevés|53400/.test(m))return "Vous avez déjà 30 relevés en attente de réponse.";
-  if(/déjà traité|p0002/.test(m))return "Cette demande a déjà été traitée.";
-  if(/réservé au master/.test(m))return "Réservé au master.";
-  return "Ça n'a pas marché. Vérifiez la connexion internet et réessayez.";};
+  if(/réservé aux vip|42501/.test(m))return tt("Votre compte n'est pas (ou plus) VIP contributeur.");
+  if(/précision/.test(m))return tt('Précision trop faible : refaites la mesure à découvert.');
+  if(/trop de relevés|53400/.test(m))return tt('Vous avez déjà 30 relevés en attente de réponse.');
+  if(/déjà traité|p0002/.test(m))return tt('Cette demande a déjà été traitée.');
+  if(/réservé au master/.test(m))return tt('Réservé au master.');
+  return tt("Ça n'a pas marché. Vérifiez la connexion internet et réessayez.");};
 
 /* ---------- B · Sur la carte (lot 5) : 1 l'édition, 2 la mire (GPS ou à la main), 3 le résultat ---------- */
 /* H, réglé par la carte : golf, D, tees, curHole(), pos(), applique(), ouvrir(), fermer(), vue(q,m), proj(q), sol(X,Y), centre() */
@@ -322,33 +322,33 @@ function lancer(){M.fixes=[];M.etat='mesure';M.t0=Date.now();M.msg='';M.res=null
 // À la main (master) : la mire reste au centre, la carte glisse dessous
 function main(){stopGps();M.mode='main';M.etat='main';M.msg='';dessin();cadrer();}
 function poserIci(){if(M.mode==='main'){const c=H.centre(),p=H.sol(c[0],c[1]);if(!p)return;M.res={p,prec:0.5,nb:0,main:true};M.etat='fin';M.t0=M.t0||Date.now();dessin();cadrer();return;}finir();}
-function finir(){stopGps();if(M.fixes.length<3){M.etat='pret';M.msg=M.gpsKo?"GPS indisponible : autorisez la localisation pour Tee Line, puis réessayez.":"Pas assez de positions GPS. Mettez-vous à découvert et réessayez.";dessin();cadrer();return;}
-  M.res=moyenne(M.fixes);M.etat='fin';if(M.res.prec>MAXP)M.msg=`Précision trop faible (±${fr(M.res.prec)} m) : il faut ±${MAXP} m au plus. Refaites la mesure à découvert, téléphone immobile.`;dessin();cadrer();}
+function finir(){stopGps();if(M.fixes.length<3){M.etat='pret';M.msg=M.gpsKo?tt('GPS indisponible : autorisez la localisation pour Tee Line, puis réessayez.'):tt('Pas assez de positions GPS. Mettez-vous à découvert et réessayez.');dessin();cadrer();return;}
+  M.res=moyenne(M.fixes);M.etat='fin';if(M.res.prec>MAXP)M.msg=tt('Précision trop faible (±{0} m) : il faut ±{1} m au plus. Refaites la mesure à découvert, téléphone immobile.',fr(M.res.prec),MAXP);dessin();cadrer();}
 const barres=p=>{const n=p==null?0:p<=2?4:p<=3.5?3:p<=5?2:p<=8?1:0;return [1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');};
 function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');if(pr)pr.style.transform=`scaleX(${t.toFixed(3)})`;
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
   const st=$('vPose');if(st)st.disabled=Date.now()-M.t0<10000||M.fixes.length<3;
   if(M.fixes.length>=2){const m=moyenne(M.fixes);if(!M.vu){M.vu=true;H.vue&&H.vue(m.p,70);}const p=$('vPrec');if(p)p.innerHTML=`±${fr(m.prec)}<small>m</small>`;const b=$('vBars');if(b)b.innerHTML=barres(m.prec);}}
-const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));if(!r||!r.le)return '';return 'Posé '+quand(r.le);};
+const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));if(!r||!r.le)return '';return tt('Posé {0}',quand(r.le));};
 function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
-  const nom=M.genre==='drapeau'?'drapeau':'départ',tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?'Édition':M.genre==='drapeau'?'Drapeau':'Départ';
+  const tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?tt('Édition'):M.genre==='drapeau'?tt('Drapeau'):tt('Départ');
   const msg=M.msg?`<p class="vMsg${M.ok?' ok':''}">${esc(M.msg)}</p>`:'';let h='';
   if(M.etat==='envoye'){
-    h=`<p class="vOk">${master?'Appliqué':'Envoyé'}</p>${master?'':'<p class="vNote">Réponse dans Mes relevés.</p>'}
-      <button class="vB" id="vFin" type="button">Retour à la partie</button>`;
+    h=`<p class="vOk">${master?tt('Appliqué'):tt('Envoyé')}</p>${master?'':`<p class="vNote">${tt('Réponse dans Mes relevés.')}</p>`}
+      <button class="vB" id="vFin" type="button">${tt('Retour à la partie')}</button>`;
   }else if(M.etat==='fin'&&M.res){const bad=M.res.prec>MAXP;
-    h=`${bad?'':`<label class="vNoteR"><span>Note</span><input id="vNoteIn" maxlength="200" placeholder="facultatif" value="${esc(M.note||'')}"></label>`}
-      ${msg}<div class="vBtns"><button class="vB o" id="vRe" type="button">Refaire</button>${bad?'':`<button class="vB" id="vSend" type="button">${master?'Appliquer':'Envoyer'}</button>`}</div>`;
+    h=`${bad?'':`<label class="vNoteR"><span>${tt('Note')}</span><input id="vNoteIn" maxlength="200" placeholder="${tt('facultatif')}" value="${esc(M.note||'')}"></label>`}
+      ${msg}<div class="vBtns"><button class="vB o" id="vRe" type="button">${tt('Refaire')}</button>${bad?'':`<button class="vB" id="vSend" type="button">${master?tt('Appliquer'):tt('Envoyer')}</button>`}</div>`;
   }else if(M.etat==='mesure'||M.etat==='main'){const gps=M.mode==='gps';
     h=`<i class="vProg" id="vProg"${gps?'':' hidden'}></i>
-      ${master?`<div class="vSeg2" role="group" aria-label="Mesure">${[['gps','GPS'],['main','À la main']].map(([k,l])=>`<button type="button" data-m="${k}" class="${M.mode===k?'on':''}" aria-pressed="${M.mode===k}">${l}</button>`).join('')}</div>`:''}
-      ${gps?`<div class="vPr"><div><b id="vPrec">–</b><span class="vLab">Précision</span></div><div class="vTm"><b id="vSec">${Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))} s</b><span class="vBars" id="vBars">${barres(M.fixes.length>=2?moyenne(M.fixes).prec:null)}</span></div></div>`:''}
-      ${msg}<button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>Poser ici</button>
-      ${M.demo&&gps?'<p class="vNote">Démo : positions simulées.</p>':''}`;
+      ${master?`<div class="vSeg2" role="group" aria-label="${tt('Mesure')}">${[['gps','GPS'],['main',tt('À la main')]].map(([k,l])=>`<button type="button" data-m="${k}" class="${M.mode===k?'on':''}" aria-pressed="${M.mode===k}">${l}</button>`).join('')}</div>`:''}
+      ${gps?`<div class="vPr"><div><b id="vPrec">–</b><span class="vLab">${tt('Précision')}</span></div><div class="vTm"><b id="vSec">${Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))} s</b><span class="vBars" id="vBars">${barres(M.fixes.length>=2?moyenne(M.fixes).prec:null)}</span></div></div>`:''}
+      ${msg}<button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>${tt('Poser ici')}</button>
+      ${M.demo&&gps?`<p class="vNote">${tt('Démo : positions simulées.')}</p>`:''}`;
   }else{
-    h=`<div class="vSegM" role="group" aria-label="Repère">${[['drapeau','']].concat(H.tees.map(c=>['depart',c])).map(([g,c])=>`<button type="button" data-g="${g}" data-c="${c}" class="${M.genre===g&&(g==='drapeau'||M.c===c)?'on':''}" aria-label="${g==='drapeau'?'Drapeau':'Départ '+TEEN[c]}">${g==='drapeau'?'P':`<i style="background:${TEEC[c]}"></i>`}</button>`).join('')}</div>
-      <div class="vLn"><span>${M.genre==='drapeau'?'Drapeau':'Départ '+TEEN[M.c]}</span><span>${posé()}</span></div>
-      ${msg}<button class="vB vGo" id="vGo" type="button">Placer le ${nom}</button>`;}
+    h=`<div class="vSegM" role="group" aria-label="${tt('Repère')}">${[['drapeau','']].concat(H.tees.map(c=>['depart',c])).map(([g,c])=>`<button type="button" data-g="${g}" data-c="${c}" class="${M.genre===g&&(g==='drapeau'||M.c===c)?'on':''}" aria-label="${g==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[c])}">${g==='drapeau'?'P':`<i style="background:${TEEC[c]}"></i>`}</button>`).join('')}</div>
+      <div class="vLn"><span>${M.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[M.c])}</span><span>${posé()}</span></div>
+      ${msg}<button class="vB vGo" id="vGo" type="button">${M.genre==='drapeau'?tt('Placer le drapeau'):tt('Placer le départ')}</button>`;}
   sh.innerHTML=h;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   sh.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{M.genre=b.dataset.g;if(b.dataset.c)M.c=b.dataset.c;M.msg='';dessin();cadrer();});
@@ -395,7 +395,7 @@ async function compterAttente(){if(!ON||!estMaster(profilLocal()))return null;tr
 async function surveiller(){const l=await compterAttente();if(!l)return;nbAtt=l.length;badge();
   const top=l[0];const id=top?+top.id:0;
   if(top&&vuMax&&id>vuMax&&document.body.classList.contains('game')){const t=el('vipToast','button');t.hidden=false;
-    t.innerHTML=`${geo(22,'var(--ac)')}<span><b>${esc(top.profils?.pseudo||'Un contributeur')}</b> propose ${top.genre==='drapeau'?'le drapeau':'le départ '+TEEN[top.couleur]} du trou ${top.trou}<small>±${fr(top.precision_m)} m · touchez pour valider</small></span>`;
+    t.innerHTML=`${geo(22,'var(--ac)')}<span><b>${esc(top.profils?.pseudo||tt('Un contributeur'))}</b> ${top.genre==='drapeau'?tt('propose le drapeau du trou {0}',top.trou):tt('propose le départ {0} du trou {1}',TEEN[top.couleur],top.trou)}<small>${tt('±{0} m · touchez pour valider',fr(top.precision_m))}</small></span>`;
     t.onclick=()=>{t.hidden=true;ouvrirMaster();};setTimeout(()=>{t.hidden=true;},9000);}
   vuMax=Math.max(vuMax,id)||-1;}
 function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n=nbAtt&&estMaster(profilLocal())?nbAtt:'';}
@@ -403,11 +403,11 @@ function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n
 /* ---------- accueil : bandeau master (à valider) ou contributeur (réponses) ---------- */
 export async function bandeau(box){if(!box)return;style();const p=profilLocal();box.innerHTML='';if(!ON||!p)return;
   try{if(estMaster(p)){const l=await compterAttente();if(!l||!l.length)return;const t=l[0];
-      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${l.length} relevé${l.length>1?'s':''} à valider</b><small>${esc(t.profils?.pseudo||'')} · ${esc(quoi(t).toLowerCase())} du trou ${t.trou} · ${quand(t.cree_le)}</small></span><em>Voir</em></button>`;
+      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(quoi(t).toLowerCase()),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
       box.firstChild.onclick=()=>ouvrirMaster();}
     else if(p.vip){const c=await client();const {data}=await c.from('releves').select('id,trou,genre,couleur,statut,vu_le').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(50);
       const n=(data||[]).filter(r=>r.statut!=='attente'&&!r.vu_le);if(!n.length)return;const v=n.filter(r=>r.statut==='valide').length,rf=n.length-v;
-      box.innerHTML=`<button class="vBand d">${geo(24,'#e4572e')}<span><b>${[v?`${v} relevé${v>1?'s':''} validé${v>1?'s':''}`:'',rf?`${rf} refusé${rf>1?'s':''}`:''].filter(Boolean).join(', ')}</b><small>Réponse de François à vos relevés</small></span><em>Voir</em></button>`;
+      box.innerHTML=`<button class="vBand d">${geo(24,'#e4572e')}<span><b>${[v?ttn(v,'{n} relevé validé','{n} relevés validés'):'',rf?ttn(rf,'{n} refusé','{n} refusés'):''].filter(Boolean).join(', ')}</b><small>${tt('Réponse de François à vos relevés')}</small></span><em>${tt('Voir')}</em></button>`;
       box.firstChild.onclick=()=>ouvrirMesReleves();}}catch(e){}}
 
 /* ---------- annonce au joueur nommé VIP (une seule fois) ---------- */
@@ -415,9 +415,9 @@ export function annonce(){const p=profilLocal();if(!p||!p.vip||document.body.cla
   let vu=null;try{vu=localStorage.getItem('tee.vip.annonce');}catch(e){}if(vu===p.id)return;style();
   const a=el('vipA');a.hidden=false;
   a.innerHTML=`<svg class="bg" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[30,70,115,165,220,280,345,415].map(r=>`<ellipse cx="196" cy="300" rx="${r*1.2}" ry="${r*.85}" transform="rotate(-14 196 300)" fill="none" stroke="rgba(43,42,38,.14)" stroke-width="1"/>`).join('')}<path d="M196 276 214 308H178z" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="196" cy="298" r="3.4" fill="#e4572e"/></svg>
-   <div class="vAIn"><span class="vLab">Nouveau statut</span><h2>VIP contributeur</h2><div class="vDbl"></div>
-   <p>Drapeaux et départs du jour : menu « ··· », Édition.</p>
-   <button class="vB" id="vACarte" type="button">Mon compte</button><button class="vLater" id="vALater" type="button">Plus tard</button></div>`;
+   <div class="vAIn"><span class="vLab">${tt('Nouveau statut')}</span><h2>${tt('VIP contributeur')}</h2><div class="vDbl"></div>
+   <p>${tt('Drapeaux et départs du jour : menu « ··· », Édition.')}</p>
+   <button class="vB" id="vACarte" type="button">${tt('Mon compte')}</button><button class="vLater" id="vALater" type="button">${tt('Plus tard')}</button></div>`;
   const fin=()=>{try{localStorage.setItem('tee.vip.annonce',p.id);}catch(e){}a.hidden=true;};
   $('vALater').onclick=fin;$('vACarte').onclick=()=>{fin();document.querySelector('.acctBtn')?.click();};}
 addEventListener('tee:compte',()=>setTimeout(annonce,300));
@@ -438,33 +438,33 @@ async function charger(){MS.busy=true;dm();const c=await client();
   catch(e){MS.msg=errFr(e);}MS.busy=false;dm();}
 function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(r=>r.statut==='attente');
   if(MS.det){return detail();}
-  let h=`<div class="vTop"><button id="vMX" aria-label="Fermer">${ic('back',22)}</button><b>Espace master</b></div>
-  <div class="vTabs">${[['dem','Demandes',att.length],['ret','Retours',MS.nbRet],['cpt','Joueurs',MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
+  let h=`<div class="vTop"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Espace master')}</b></div>
+  <div class="vTabs">${[['dem',tt('Demandes'),att.length],['ret',tt('Retours'),MS.nbRet],['cpt',tt('Joueurs'),MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
   if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
-    const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · Trou ${r.trou}</b>
+    const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · ${tt('Trou')} ${r.trou}</b>
       <small>${esc(r.profils?.pseudo||'?')} · ${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)}</small>
-      <span class="vTags"><span class="vTag">${r.ancien_lat!=null?Math.round(dist(r))+' m':'nouveau'}</span><span class="vTag ${r.precision_m>ALERTE?'a':'m'}">±${fr(r.precision_m)} m</span>${r.statut==='valide'?'<span class="vTag ok">Validé</span>':r.statut==='refuse'?'<span class="vTag m">Refusé</span>':''}</span></span>${ic('chev',18)}</button>`;
-    h+=att.length?att.map(rowR).join(''):`<p class="vEmpty">${MS.busy?'Chargement…':'Aucune demande en attente.'}</p>`;
-    if(tr.length)h+=`<p class="vLab" style="margin-top:18px">Traitées</p>`+tr.map(rowR).join('');
+      <span class="vTags"><span class="vTag">${r.ancien_lat!=null?Math.round(dist(r))+' m':tt('nouveau')}</span><span class="vTag ${r.precision_m>ALERTE?'a':'m'}">±${fr(r.precision_m)} m</span>${r.statut==='valide'?`<span class="vTag ok">${tt('Validé')}</span>`:r.statut==='refuse'?`<span class="vTag m">${tt('Refusé')}</span>`:''}</span></span>${ic('chev',18)}</button>`;
+    h+=att.length?att.map(rowR).join(''):`<p class="vEmpty">${MS.busy?tt('Chargement…'):tt('Aucune demande en attente.')}</p>`;
+    if(tr.length)h+=`<p class="vLab" style="margin-top:18px">${tt('Traitées')}</p>${tr.map(rowR).join('')}`;
 }
-  else if(MS.tab==='ret'){h+=MS.retours.map(r=>`<div class="vRow vRet"><span style="flex:1;min-width:0"><b>${esc(r.profils?.pseudo||'Un joueur')}${r.neuf?' <i class="vNew"></i>':''}</b><small>${quand(r.cree_le)}${r.contexte?' · '+esc(r.contexte):''}</small><p>${esc(r.texte)}</p></span></div>`).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun retour pour l’instant.'}</p>`;}
-  else{h+=`<label style="display:flex;align-items:center;gap:10px;border:1px solid var(--ik);padding:0 12px;min-height:46px">${ic('search',18,2.2)}<input id="vQ" type="search" placeholder="Rechercher un pseudo" value="${esc(MS.q)}" style="flex:1;border:0;background:none;color:var(--ik);font:16px 'IBM Plex Sans Condensed';min-height:44px;outline:none"></label>`;
+  else if(MS.tab==='ret'){h+=MS.retours.map(r=>`<div class="vRow vRet"><span style="flex:1;min-width:0"><b>${esc(r.profils?.pseudo||tt('Un joueur'))}${r.neuf?' <i class="vNew"></i>':''}</b><small>${quand(r.cree_le)}${r.contexte?' · '+esc(r.contexte):''}</small><p>${esc(r.texte)}</p></span></div>`).join('')||`<p class="vEmpty">${MS.busy?tt('Chargement…'):tt('Aucun retour pour l’instant.')}</p>`;}
+  else{h+=`<label style="display:flex;align-items:center;gap:10px;border:1px solid var(--ik);padding:0 12px;min-height:46px">${ic('search',18,2.2)}<input id="vQ" type="search" placeholder="${tt('Rechercher un pseudo')}" value="${esc(MS.q)}" style="flex:1;border:0;background:none;color:var(--ik);font:16px 'IBM Plex Sans Condensed';min-height:44px;outline:none"></label>`;
     // candidatures « Devenir contributeur » : en tête (et pas répétées plus bas), accepter = statut VIP
     const cd=MS.q?[]:MS.cand,enC=new Set(cd.map(x=>x.auteur));
     const vip=MS.comptes.filter(x=>x.contributeur),aut=MS.comptes.filter(x=>!x.contributeur&&!enC.has(x.id));
-    if(cd.length)h+=`<p class="vLab" style="margin-top:14px">Candidatures</p>`+cd.map(x=>{const k=MS.comptes.find(y=>y.id===x.auteur),dp=x.profils?.cree_le?new Date(x.profils.cree_le).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
-      return `<div class="vRow vCand">${av(x.profils?.pseudo,36,x.auteur)}<span style="flex:1;min-width:0"><b>${esc(x.profils?.pseudo||'Sans pseudo')}</b><small>${[dp?'Membre depuis '+esc(dp):'',k?k.parties+' partie'+(k.parties>1?'s':''):'',quand(x.cree_le)].filter(Boolean).join(' · ')}</small></span>
-      <span class="vCdB"><button class="vB o" data-cno="${esc(x.auteur)}">Refuser</button><button class="vB" data-cok="${esc(x.auteur)}">Accepter</button></span></div>`;}).join('');
-    const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||'Sans pseudo')}</b><small>${x.contributeur?'VIP · '+x.valides+' validé'+(x.valides>1?'s':'')+(x.refuses?' · '+x.refuses+' refusé'+(x.refuses>1?'s':''):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+' m':''):(({gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'})[x.type_compte]||x.type_compte)+' · '+x.parties+' partie'+(x.parties>1?'s':'')}</small></span>
-      ${x.type_compte==='master'?'':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="VIP contributeur : ${esc(x.pseudo||'')}"></button>`}</div>`;
-    h+=(vip.length?`<p class="vLab" style="margin-top:14px">VIP contributeurs</p>`+vip.map(row).join(''):'')+`<p class="vLab" style="margin-top:14px">${MS.q?'Résultats':'Tous les comptes'}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun compte trouvé.'}</p>`);}
+    if(cd.length)h+=`<p class="vLab" style="margin-top:14px">${tt('Candidatures')}</p>${cd.map(x=>{const k=MS.comptes.find(y=>y.id===x.auteur),dp=x.profils?.cree_le?new Date(x.profils.cree_le).toLocaleDateString(TeeL.loc,{month:'short',year:'numeric'}):'';
+      return `<div class="vRow vCand">${av(x.profils?.pseudo,36,x.auteur)}<span style="flex:1;min-width:0"><b>${esc(x.profils?.pseudo||tt('Sans pseudo'))}</b><small>${[dp?`${tt('Membre depuis')} ${esc(dp)}`:'',k?ttn(k.parties,'{n} partie','{n} parties'):'',quand(x.cree_le)].filter(Boolean).join(' · ')}</small></span>
+      <span class="vCdB"><button class="vB o" data-cno="${esc(x.auteur)}">${tt('Refuser')}</button><button class="vB" data-cok="${esc(x.auteur)}">${tt('Accepter')}</button></span></div>`;}).join('')}`;
+    const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||tt('Sans pseudo'))}</b><small>${x.contributeur?'VIP · '+ttn(x.valides,'{n} validé','{n} validés')+(x.refuses?' · '+ttn(x.refuses,'{n} refusé','{n} refusés'):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+' m':''):(({gratuit:tt('Gratuit'),abonne:tt('Abonné'),pro:tt('Pro'),master:'Master'})[x.type_compte]||x.type_compte)+' · '+ttn(x.parties,'{n} partie','{n} parties')}</small></span>
+      ${x.type_compte==='master'?'':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="${tt('VIP contributeur :')} ${esc(x.pseudo||'')}"></button>`}</div>`;
+    h+=(vip.length?`<p class="vLab" style="margin-top:14px">${tt('VIP contributeurs')}</p>${vip.map(row).join('')}`:'')+`<p class="vLab" style="margin-top:14px">${MS.q?tt('Résultats'):tt('Tous les comptes')}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?tt('Chargement…'):tt('Aucun compte trouvé.')}</p>`);}
   h+='</div>';
   if(MS.conf){const x=MS.comptes.find(y=>y.id===MS.conf.id);const on=MS.conf.on;
     h+=`<div style="position:fixed;inset:0;background:rgba(43,42,38,.35);z-index:4" id="vCfV"></div><div class="vSheet" style="z-index:5"><div class="vGrab"></div>
-      <div style="text-align:center;padding:8px 4px 0">${geo(40,'var(--ac)')}<p style="font:600 20px 'IBM Plex Mono',monospace;margin-top:8px">${on?'Nommer':'Retirer'} VIP contributeur</p>
-      <p class="vNote" style="margin-top:6px">${on?`<b>${esc(x?.pseudo||'')}</b> pourra proposer des départs et des drapeaux du jour. Rien ne change sur la carte tant que vous n’avez pas validé.`:`<b>${esc(x?.pseudo||'')}</b> ne pourra plus proposer de relevés. Ses relevés déjà validés restent sur la carte.`}</p></div>
-      <div class="vBtns"><button class="vB o" id="vCfNo">Annuler</button><button class="vB a" id="vCfOk">${on?'Délivrer le statut':'Retirer le statut'}</button></div></div>`;}
+      <div style="text-align:center;padding:8px 4px 0">${geo(40,'var(--ac)')}<p style="font:600 20px 'IBM Plex Mono',monospace;margin-top:8px">${on?tt('Nommer'):tt('Retirer')} ${tt('VIP contributeur')}</p>
+      <p class="vNote" style="margin-top:6px">${on?`<b>${esc(x?.pseudo||'')}</b> ${tt('pourra proposer des départs et des drapeaux du jour. Rien ne change sur la carte tant que vous n’avez pas validé.')}`:`<b>${esc(x?.pseudo||'')}</b> ${tt('ne pourra plus proposer de relevés. Ses relevés déjà validés restent sur la carte.')}`}</p></div>
+      <div class="vBtns"><button class="vB o" id="vCfNo">${tt('Annuler')}</button><button class="vB a" id="vCfOk">${on?tt('Délivrer le statut'):tt('Retirer le statut')}</button></div></div>`;}
   m.innerHTML=h;m.scrollTop=MS.keep||0;MS.keep=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('vMX',()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));});
@@ -484,24 +484,24 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
 const dist=r=>{const D=datas[r.parcours]||{proj:{mx:80759,my:110574}};return Math.hypot((r.lon-r.ancien_lon)*D.proj.mx,(r.lat-r.ancien_lat)*D.proj.my);};
 async function vignette(cv,r,o){if(!r)return;let D=null;try{D=await donnees(r.parcours);}catch(e){}if(!D)return carte(cv,null);
   const neu=loc(D,r.lon,r.lat),anc=r.ancien_lat!=null?loc(D,r.ancien_lon,r.ancien_lat):null;
-  carte(cv,D,r.trou,[anc&&{t:'ancien',p:anc,genre:r.genre,c:r.couleur,lab:o.lab?'actuel':''},{t:'nouveau',p:neu,genre:r.genre,c:r.couleur,lab:o.lab?(r.statut==='attente'?'proposé':'relevé'):''}].filter(Boolean),o);}
+  carte(cv,D,r.trou,[anc&&{t:'ancien',p:anc,genre:r.genre,c:r.couleur,lab:o.lab?tt('actuel'):''},{t:'nouveau',p:neu,genre:r.genre,c:r.couleur,lab:o.lab?(r.statut==='attente'?tt('proposé'):tt('relevé')):''}].filter(Boolean),o);}
 function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='attente'),i=att.indexOf(r);
   const st=MS.list.filter(x=>x.auteur===r.auteur),v=st.filter(x=>x.statut==='valide').length,rf=st.filter(x=>x.statut==='refuse').length;
-  let h=`<div class="vTop p"><button id="vDB" aria-label="Retour">${ic('back',22)}</button><b>${esc(r.genre==='drapeau'?'Drapeau':'Départ '+TEEN[r.couleur])} · Trou ${r.trou}</b><small class="vLab">${r.statut==='attente'?`${i+1} sur ${att.length}`:esc(nomParcours(r.parcours))}</small></div>
+  let h=`<div class="vTop p"><button id="vDB" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${esc(r.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[r.couleur]))} · ${tt('Trou')} ${r.trou}</b><small class="vLab">${r.statut==='attente'?tt('{0} sur {1}',i+1,att.length):esc(nomParcours(r.parcours))}</small></div>
   <div class="vDet"><canvas id="vDC"></canvas></div><div class="vPad">
-  <div style="display:flex;gap:10px;align-items:center">${av(r.profils?.pseudo,36,r.auteur)}<span style="flex:1"><b style="font:600 17px 'IBM Plex Sans Condensed'">${esc(r.profils?.pseudo||'?')}</b> <span class="vTag a">VIP</span><br><small class="vNote">${v} relevé${v>1?'s':''} validé${v>1?'s':''} · ${rf?rf+' refusé'+(rf>1?'s':''):'aucun refus'} · ${quand(r.cree_le)}</small></span></div>
-  <div class="vNums"><div><span class="vLab">Écart</span><b class="a">${r.ancien_lat!=null?Math.round(dist(r))+' m':'–'}</b></div><div><span class="vLab">Précision</span><b class="${r.precision_m>ALERTE?'a':''}">±${fr(r.precision_m)} m</b></div><div><span class="vLab">Mesure</span><b>${r.duree_s??'–'} s</b></div></div>
-  ${r.note?`<p style="margin-top:10px;font-size:15px">« ${esc(r.note)} »</p>`:''}${r.precision_m>ALERTE?`<p class="vMsg">Précision faible : au-delà de ±${ALERTE} m, le point peut être décalé.</p>`:''}
+  <div style="display:flex;gap:10px;align-items:center">${av(r.profils?.pseudo,36,r.auteur)}<span style="flex:1"><b style="font:600 17px 'IBM Plex Sans Condensed'">${esc(r.profils?.pseudo||'?')}</b> <span class="vTag a">VIP</span><br><small class="vNote">${ttn(v,'{n} relevé validé','{n} relevés validés')} · ${rf?ttn(rf,'{n} refusé','{n} refusés'):tt('aucun refus')} · ${quand(r.cree_le)}</small></span></div>
+  <div class="vNums"><div><span class="vLab">${tt('Écart')}</span><b class="a">${r.ancien_lat!=null?Math.round(dist(r))+' m':'–'}</b></div><div><span class="vLab">${tt('Précision')}</span><b class="${r.precision_m>ALERTE?'a':''}">±${fr(r.precision_m)} m</b></div><div><span class="vLab">${tt('Mesure')}</span><b>${r.duree_s??'–'} s</b></div></div>
+  ${r.note?`<p style="margin-top:10px;font-size:15px">${tt('« {0} »',esc(r.note))}</p>`:''}${r.precision_m>ALERTE?`<p class="vMsg">${tt('Précision faible : au-delà de ±{0} m, le point peut être décalé.',ALERTE)}</p>`:''}
   ${MS.msg?`<p class="vMsg">${esc(MS.msg)}</p>`:''}`;
-  if(r.statut==='attente')h+=`<div class="vBtns"><button class="vB o" style="flex:1" id="vRef">${ic('x',16)} Refuser</button><button class="vB ok" style="flex:1.4" id="vVal">${ic('ok',16)} Valider</button></div>`;
-  else h+=`<p style="margin-top:14px"><span class="vTag ${r.statut==='valide'?'ok':'m'}">${r.statut==='valide'?'Validé':'Refusé'}</span> <span class="vNote">${r.decide_le?quand(r.decide_le):''}</span></p>${r.commentaire?`<p class="vNote" style="margin-top:6px;color:var(--ik)">Votre mot : « ${esc(r.commentaire)} »</p>`:''}`;
+  if(r.statut==='attente')h+=`<div class="vBtns"><button class="vB o" style="flex:1" id="vRef">${ic('x',16)} ${tt('Refuser')}</button><button class="vB ok" style="flex:1.4" id="vVal">${ic('ok',16)} ${ttc('relevé','Valider')}</button></div>`;
+  else h+=`<p style="margin-top:14px"><span class="vTag ${r.statut==='valide'?'ok':'m'}">${r.statut==='valide'?tt('Validé'):tt('Refusé')}</span> <span class="vNote">${r.decide_le?quand(r.decide_le):''}</span></p>${r.commentaire?`<p class="vNote" style="margin-top:6px;color:var(--ik)">${tt('Votre mot : « {0} »',esc(r.commentaire))}</p>`:''}`;
   h+='</div>';
-  if(MS.ref){const R=['Précision trop faible','Mauvais trou','Déjà corrigé',r.genre==='drapeau'?'Hors du green':'Hors de l’aire de départ'];
+  if(MS.ref){const R=[tt('Précision trop faible'),tt('Mauvais trou'),tt('Déjà corrigé'),r.genre==='drapeau'?tt('Hors du green'):tt('Hors de l’aire de départ')];
     h+=`<div style="position:fixed;inset:0;background:rgba(43,42,38,.35);z-index:4" id="vRfV"></div><div class="vSheet" style="z-index:5"><div class="vGrab"></div>
-     <b class="vShT">Refuser</b>
-     <p class="vLab" style="margin-top:14px">Raison rapide</p><div class="vChips">${R.map(t=>`<button data-rs="${esc(t)}" class="${MS.ref.r===t?'on':''}">${esc(t)}</button>`).join('')}</div>
-     <p class="vLab" style="margin-top:14px">Commentaire</p><textarea id="vRfT" class="vIn" style="margin-top:6px" maxlength="300" placeholder="Un mot pour ${esc(r.profils?.pseudo||'le contributeur')} (facultatif)">${esc(MS.ref.t||'')}</textarea>
-     <div class="vBtns"><button class="vB o" id="vRfNo">Retour</button><button class="vB a" id="vRfOk">Envoyer</button></div></div>`;}
+     <b class="vShT">${tt('Refuser')}</b>
+     <p class="vLab" style="margin-top:14px">${tt('Raison rapide')}</p><div class="vChips">${R.map(t=>`<button data-rs="${esc(t)}" class="${MS.ref.r===t?'on':''}">${esc(t)}</button>`).join('')}</div>
+     <p class="vLab" style="margin-top:14px">${tt('Commentaire')}</p><textarea id="vRfT" class="vIn" style="margin-top:6px" maxlength="300" placeholder="${tt('Un mot pour {0} (facultatif)',esc(r.profils?.pseudo||tt('le contributeur')))}">${esc(MS.ref.t||'')}</textarea>
+     <div class="vBtns"><button class="vB o" id="vRfNo">${tt('Retour')}</button><button class="vB a" id="vRfOk">${tt('Envoyer')}</button></div></div>`;}
   m.innerHTML=h;m.scrollTop=0;vignette($('vDC'),r,{lab:true,min:46,marge:34});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('vDB',()=>{MS.det=null;MS.ref=null;MS.msg='';dm();});
@@ -516,13 +516,13 @@ function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='a
 
 /* ---------- mes relevés (contributeur) ---------- */
 export async function ouvrirMesReleves(){style();const m=el('vipM');m.hidden=false;
-  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="Fermer">${ic('back',22)}</button><b>Mes relevés</b></div><div class="vPad"><p class="vEmpty">Chargement…</p></div>`;
+  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty">${tt('Chargement…')}</p></div>`;
   $('vMX').onclick=()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));};
   const p=profilLocal();let l=[];try{const c=await client();const {data,error}=await c.from('releves').select('*').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(60);if(error)throw error;l=data||[];
     c.rpc('releves_vus').then(()=>{},()=>{});}catch(e){m.querySelector('.vPad').innerHTML=`<p class="vMsg">${esc(errFr(e))}</p>`;return;}
   const neuf=l.filter(r=>r.statut!=='attente'&&!r.vu_le);
-  let h=neuf.map(r=>r.statut==='valide'?`<div class="vBand d" style="align-items:flex-start">${ic('ok',20)}<span><b>${esc(quoi(r))} du trou ${r.trou} validé</b><small>En ligne pour tous les joueurs ${r.decide_le?'depuis '+quand(r.decide_le):''}. Merci !</small></span></div>`
-    :`<div class="vBand" style="align-items:flex-start;background:none">${ic('x',20)}<span><b>${esc(quoi(r))} du trou ${r.trou} refusé</b>${r.commentaire?`<small style="display:block;color:var(--ik);border-left:3px solid var(--ac);padding-left:8px;margin-top:4px">François : « ${esc(r.commentaire)} »</small>`:''}<small style="display:block;margin-top:6px;color:var(--ac);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em">REFAITES LE RELEVÉ SUR LE PARCOURS</small></span></div>`).join('');
-  h+=`<p class="vLab" style="margin-top:6px">Historique</p>`+(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · Trou ${r.trou}</b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · « '+esc(r.commentaire)+' »':''}</small></span>
-     <span class="vTag ${r.statut==='valide'?'ok':r.statut==='refuse'?'a':'m'}">${r.statut==='valide'?'Validé':r.statut==='refuse'?'Refusé':'En attente'}</span></div>`).join('')||'<p class="vEmpty">Aucun relevé</p>');
+  let h=neuf.map(r=>r.statut==='valide'?`<div class="vBand d" style="align-items:flex-start">${ic('ok',20)}<span><b>${tt('{0} du trou {1} validé',esc(quoi(r)),r.trou)}</b><small>${tt('En ligne pour tous les joueurs {0}. Merci !',r.decide_le?tt('depuis {0}',quand(r.decide_le)):'')}</small></span></div>`
+    :`<div class="vBand" style="align-items:flex-start;background:none">${ic('x',20)}<span><b>${tt('{0} du trou {1} refusé',esc(quoi(r)),r.trou)}</b>${r.commentaire?`<small style="display:block;color:var(--ik);border-left:3px solid var(--ac);padding-left:8px;margin-top:4px">${tt('François : « {0} »',esc(r.commentaire))}</small>`:''}<small style="display:block;margin-top:6px;color:var(--ac);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em">${tt('REFAITES LE RELEVÉ SUR LE PARCOURS')}</small></span></div>`).join('');
+  h+=`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · ${tt('Trou')} ${r.trou}</b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
+     <span class="vTag ${r.statut==='valide'?'ok':r.statut==='refuse'?'a':'m'}">${r.statut==='valide'?tt('Validé'):r.statut==='refuse'?tt('Refusé'):tt('En attente')}</span></div>`).join('')||`<p class="vEmpty">${tt('Aucun relevé')}</p>`)}`;
   m.querySelector('.vPad').innerHTML=h;}
