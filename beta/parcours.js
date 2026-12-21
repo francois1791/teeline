@@ -95,5 +95,6 @@ export const PARCOURS={
   wittenbeck:{nom:'Wittenbeck',par:[5,3,4,3,4,5,4,3,5,4,4,5,4,3,5,4,3,4]},
   semlin:{nom:'Semlin',par:[4,5,4,3,4,4,3,5,4,4,5,3,4,4,5,3,4,4]},
   hubbelrathost:{nom:'Hubbelrath Ost',par:[4,4,4,3,4,5,3,5,4,4,3,5,4,3,4,4,5,4]},
+  hittfeld:{nom:'Hittfeld',par:[4,4,3,4,5,5,3,4,4,3,4,4,3,5,5,3,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
