@@ -1,0 +1,40 @@
+{
+ "parcours": "wittenbeck",
+ "nom": "Ostsee Golf Resort Wittenbeck",
+ "lieu": "Wittenbeck (Mecklembourg-Poméranie-Occidentale), Allemagne",
+ "site": "https://www.golf-resort-wittenbeck.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfpass.com/courses/31275-ostsee-golf-resort-wittenbeck-eikhof-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte du parcours Eikhof relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6303 / 6000 / 5740 / 5057 m). La série noire (5 344 m) n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 493, "yellow": 476, "blue": 454, "red": 413},
+  {"n": 2, "par": 3, "hcp": 13, "white": 170, "yellow": 153, "blue": 138, "red": 122},
+  {"n": 3, "par": 4, "hcp": 3, "white": 382, "yellow": 358, "blue": 341, "red": 298},
+  {"n": 4, "par": 3, "hcp": 17, "white": 142, "yellow": 130, "blue": 123, "red": 107},
+  {"n": 5, "par": 4, "hcp": 1, "white": 410, "yellow": 391, "blue": 371, "red": 329},
+  {"n": 6, "par": 5, "hcp": 15, "white": 480, "yellow": 458, "blue": 440, "red": 387},
+  {"n": 7, "par": 4, "hcp": 5, "white": 391, "yellow": 372, "blue": 355, "red": 302},
+  {"n": 8, "par": 3, "hcp": 7, "white": 138, "yellow": 123, "blue": 112, "red": 92},
+  {"n": 9, "par": 5, "hcp": 11, "white": 453, "yellow": 445, "blue": 438, "red": 378},
+  {"n": 10, "par": 4, "hcp": 6, "white": 384, "yellow": 366, "blue": 352, "red": 306},
+  {"n": 11, "par": 4, "hcp": 8, "white": 378, "yellow": 358, "blue": 340, "red": 300},
+  {"n": 12, "par": 5, "hcp": 10, "white": 490, "yellow": 470, "blue": 455, "red": 405},
+  {"n": 13, "par": 4, "hcp": 16, "white": 336, "yellow": 318, "blue": 305, "red": 275},
+  {"n": 14, "par": 3, "hcp": 14, "white": 204, "yellow": 189, "blue": 183, "red": 154},
+  {"n": 15, "par": 5, "hcp": 12, "white": 503, "yellow": 484, "blue": 468, "red": 420},
+  {"n": 16, "par": 4, "hcp": 2, "white": 380, "yellow": 369, "blue": 351, "red": 325},
+  {"n": 17, "par": 3, "hcp": 18, "white": 172, "yellow": 155, "blue": 144, "red": 126},
+  {"n": 18, "par": 4, "hcp": 4, "white": 397, "yellow": 385, "blue": 370, "red": 318}
+ ]
+}

@@ -92,5 +92,6 @@ export const PARCOURS={
   fohr:{nom:'Föhr',par:[4,4,3,5,4,3,5,4,4,4,5,3,4,3,4,4,5,4]},
   rohrenfeld:{nom:'Rohrenfeld',par:[5,4,4,4,4,3,4,4,4,4,3,4,4,4,5,3,4,5]},
   sainteurach:{nom:'St. Eurach',par:[4,3,4,4,4,4,5,3,4,5,4,3,4,4,4,4,3,5]},
+  wittenbeck:{nom:'Wittenbeck',par:[5,3,4,3,4,5,4,3,5,4,4,5,4,3,5,4,3,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
