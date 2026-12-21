@@ -633,6 +633,7 @@ TeeL.dico('en', {
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m).": 'Relief, contour lines, trees and bunker banks: IGN LiDAR HD surveys (0.5 m grid).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés de la Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (relief à la maille 1 m, licence CC BY 4.0).": 'Relief, contour lines, trees and bunker banks: surveys by the Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (1 m relief grid, CC BY 4.0 licence).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés de GeoBasis-DE / LGB, la Landesvermessung und Geobasisinformation Brandenburg (relief à la maille 1 m, licence dl-de/by-2-0).": 'Relief, contour lines, trees and bunker banks: surveys by GeoBasis-DE / LGB, the Landesvermessung und Geobasisinformation Brandenburg (1 m relief grid, dl-de/by-2-0 licence).',
+"Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geoinformation und Landentwicklung Baden-Württemberg (LGL, www.lgl-bw.de ; relief à la maille 1 m, licence dl-de/by-2-0).": 'Relief, contour lines, trees and bunker banks: surveys by the Landesamt für Geoinformation und Landentwicklung Baden-Württemberg (LGL, www.lgl-bw.de; 1 m relief grid, dl-de/by-2-0 licence).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).": 'Relief, contour lines, trees and bunker banks: Geobasis NRW laser surveys (1 m grid, open data dl-de/zero-2-0).',
 "Les greens et départs du centre d'entraînement apparaissent aussi.": 'The greens and tees of the practice centre are shown too.',
 "Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d'Ilbarritz.": 'Par, stroke indexes and distances (white, yellow, blue, red): Golf d’Ilbarritz scorecard.',
@@ -721,7 +722,7 @@ mots: {
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
   'Île Maurice': 'Mauritius', 'Pays basque': 'Pays Basque', 'Bretagne': 'Brittany', 'Normandie': 'Normandy', 'Corse': 'Corsica',
-  'Rhénanie-du-Nord-Westphalie': 'North Rhine-Westphalia', 'Bavière': 'Bavaria', 'Hesse': 'Hesse', 'Basse-Saxe': 'Lower Saxony', 'Brandebourg': 'Brandenburg',
+  'Rhénanie-du-Nord-Westphalie': 'North Rhine-Westphalia', 'Bavière': 'Bavaria', 'Hesse': 'Hesse', 'Basse-Saxe': 'Lower Saxony', 'Brandebourg': 'Brandenburg', 'Bade-Wurtemberg': 'Baden-Württemberg',
   'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',

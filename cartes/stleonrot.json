@@ -1,0 +1,38 @@
+{
+ "parcours": "stleonrot",
+ "nom": "Golf Club St. Leon-Rot",
+ "lieu": "St. Leon-Rot (Bade-Wurtemberg), Allemagne",
+ "site": "https://www.gc-slr.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30766-st-leon-rot-betriebsgesellschaft-golf-club-st-leon-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Parcours St. Leon. Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 7159 et 6755 yards). Pars identiques à ceux d'OpenStreetMap. La série noire n'est pas reprise ; les séries orange, bleue et rouge ne sont pas détaillées sur la page. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 364, "yellow": 344},
+  {"n": 2, "par": 4, "hcp": 7, "white": 401, "yellow": 377},
+  {"n": 3, "par": 5, "hcp": 11, "white": 490, "yellow": 464},
+  {"n": 4, "par": 3, "hcp": 15, "white": 193, "yellow": 170},
+  {"n": 5, "par": 4, "hcp": 1, "white": 421, "yellow": 394},
+  {"n": 6, "par": 3, "hcp": 13, "white": 183, "yellow": 169},
+  {"n": 7, "par": 5, "hcp": 17, "white": 469, "yellow": 469},
+  {"n": 8, "par": 4, "hcp": 5, "white": 318, "yellow": 318},
+  {"n": 9, "par": 4, "hcp": 3, "white": 436, "yellow": 414},
+  {"n": 10, "par": 4, "hcp": 6, "white": 416, "yellow": 388},
+  {"n": 11, "par": 4, "hcp": 10, "white": 372, "yellow": 355},
+  {"n": 12, "par": 5, "hcp": 18, "white": 497, "yellow": 444},
+  {"n": 13, "par": 3, "hcp": 8, "white": 167, "yellow": 145},
+  {"n": 14, "par": 4, "hcp": 14, "white": 314, "yellow": 298},
+  {"n": 15, "par": 4, "hcp": 12, "white": 372, "yellow": 348},
+  {"n": 16, "par": 3, "hcp": 16, "white": 176, "yellow": 162},
+  {"n": 17, "par": 5, "hcp": 4, "white": 551, "yellow": 526},
+  {"n": 18, "par": 4, "hcp": 2, "white": 405, "yellow": 391}
+ ]
+}

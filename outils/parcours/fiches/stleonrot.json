@@ -1,0 +1,19 @@
+{
+ "id": "stleonrot",
+ "nom": "Golf Club St. Leon-Rot",
+ "parcours": "St. Leon",
+ "club_court": "St. Leon-Rot",
+ "court": "St. Leon-Rot St. Leon",
+ "ville": "St. Leon-Rot",
+ "zone": "Bade-Wurtemberg",
+ "pays": "Allemagne",
+ "region": "Bade-Wurtemberg",
+ "cle": "golfStLeonRot",
+ "osm": {
+  "fichier": "golf-club-st-leon-rot-w17095544.osm",
+  "way": "17095544"
+ },
+ "relief": "bw",
+ "tel": "+49622786080",
+ "borner_departs": true
+}
