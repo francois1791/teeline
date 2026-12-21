@@ -5,7 +5,7 @@ R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/';SOR=
 FILES={'phare':'data.json'}
 sys.path.insert(0,R+'outils/lidar');import sources;SRC_IGN=sources.IGN['photo'];PHOTO={}   # la photo suit la source du dernier parcours chargé (fiche : relief)
 def load(cid):
-    PHOTO['u']=sources.de_la_fiche(cid)['photo']
+    PHOTO['S']=sources.de_la_fiche(cid);PHOTO['u']=PHOTO['S']['photo']
     D=json.load(open(R+FILES.get(cid,f'data-{cid}.json')));return D
 def bbox(D,m=60):
     xs=[];zs=[]
@@ -24,6 +24,7 @@ def fetch(D,x0,z0,x1,z1,res,src):
             w=min(T,WP-x);h=min(T,HP-y)
             w0=lon(x0+x*res);e0=lon(x0+(x+w)*res);n0=lat(z0+y*res);s0=lat(z0+(y+h)*res)
             ua=f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox={w0},{s0},{e0},{n0}&bboxSR=4326&imageSR=4326&size={w},{h}&format=jpg&f=image'
+            if PH=='module' and src!='esri':im[y:y+h,x:x+w]=sources.photo(PHOTO['S'],s0,w0,n0,e0,w,h);continue
             u=PH.format(s=s0,w=w0,n=n0,e=e0,W=w,H=h)
             t=None;tmp=f'{SOR}t{os.getpid()}.jpg'
             for k in range(4):
