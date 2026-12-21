@@ -69,7 +69,7 @@ window.TeeL={
   get loc(){return lg==='fr'?'fr-FR':LANGUES[lg];},          // pour toLocaleDateString, toLocaleString…
   dec:x=>String(x).replace('.',SEP),                         // « 3.5 » → « 3,5 » en français
   manques,
-  // appelé par le fichier de langue : textes = { 'français': 'traduction' }, notes = { motifs:[[français, traduction]], mots:{} }
+  // appelé par le fichier de langue : textes = { 'français': 'traduction' }, notes = { motifs:[[français, traduction]], mots:{}, lieux:{} }
   dico(code,textes,notes){if(code!==voulue||D||!LANGUES[code])return;
     D=textes;lg=code;regle=new Intl.PluralRules(LANGUES[code]);SEP=(1.5).toLocaleString(LANGUES[code]).charAt(1);
     N=notes||{};N.re=(N.motifs||[]).map(([fr,t])=>({re:new RegExp('^'+fr.split(/\{\d+\}/).map(echap).join('(.+?)')+'$'),t}));
@@ -86,13 +86,18 @@ window.TeeL={
         for(const a of ATTRIBUTS){const v=n.getAttribute(a),k=v&&propre(v);if(!k||!LETTRES.test(k))continue;
           const t=mot(c?k+'|'+c:k,null);if(t!=null)n.setAttribute(a,t);}}}
     css();},
-  // traduit sur place la table des parcours : région, sous-titre (« 18 trous »), notes. Les noms ne changent pas.
+  // La table des parcours reste en français : c'est avec elle que le code range, compare et cherche (pays, région, golf).
+  // Seules ses notes « Sources », qui ne servent qu'à être lues, sont traduites sur place. Le reste se traduit là où il s'affiche.
   parcours(C){if(!D)return C;
-    for(const id in C){const c=C[id];
-      if(typeof D[c.zone]==='string')c.zone=D[c.zone];
-      if(c.sub)c.sub=c.sub.split(' · ').map(x=>{const m=/^(\d+) trous$/.exec(x);return m?tt('{0} trous',m[1]):typeof D[x]==='string'?D[x]:x;}).join(' · ');
-      if(c.notes)c.notes=c.notes.map(note);}
+    for(const id in C){const c=C[id];if(c.notes)c.notes=c.notes.map(note);}
     return C;},
+  // un nom de lieu de la table (pays, région, département) dans la langue du joueur : « Île Maurice » → « Mauritius ».
+  // La plupart ne changent pas : seuls ceux de la liste « lieux » du fichier de langue sont traduits. Les noms de golfs et de villes restent.
+  nom:s=>{const t=N&&N.lieux?N.lieux[s]:null;return typeof t==='string'?t:s;},
+  // pour la recherche : les mêmes noms dans la langue du joueur, à ajouter au texte où l'on cherche (rien en français)
+  noms:(...a)=>D?' '+a.map(s=>TeeL.nom(s)).join(' '):'',
+  // le sous-titre d'un parcours, « Anglet · 18 trous · par 70 » : seul le nombre de trous se traduit
+  sous:s=>!D||!s?s:String(s).split(' · ').map(x=>{const m=/^(\d+) trous$/.exec(x);return m?tt('{0} trous',m[1]):x;}).join(' · '),
   note,
   langues:['fr',...Object.keys(LANGUES)],                    // les langues offertes au joueur, dans l'ordre du menu
   // le joueur choisit sa langue : elle est gardée dans le téléphone, puis la page se recharge (les textes sont écrits au chargement)

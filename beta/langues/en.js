@@ -96,14 +96,14 @@ TeeL.dico('en', {
 'À JOUER': 'TO PLAY',
 'Ton jeu : historique et statistiques': 'Your game: history and statistics',
 'Ton jeu : dernière partie, {0} coups ({1}), {2}. Historique et statistiques': 'Your game: last round, {0} shots ({1}), {2}. History and statistics',
-'PAYS BASQUE': 'BASQUE COUNTRY',
+'PAYS BASQUE': 'PAYS BASQUE',
 '{0}, MÊME CLUB · {1} TROUS': '{0}, SAME CLUB · {1} HOLES',
 'LE PLUS PROCHE · {0} {1} KM': 'NEAREST · {0} {1} KM',
 '{0} parcours': '{0} courses',
 'Parcours : les {0} parcours, recherche': 'Courses: all {0} courses, search',
 'Abandonner la partie en cours ({0}, trou {1})': 'Abandon the current round ({0}, hole {1})',
 'Retour': 'Back',
-'Parcours, ville': 'Course, town',
+'Golf, ville, région': 'Club, town, region',
 'Chercher un parcours': 'Search for a course',
 'TROU': 'HOLE',
 'Aucun parcours': 'No courses',
@@ -112,7 +112,8 @@ TeeL.dico('en', {
 'TES PARCOURS': 'YOUR COURSES',
 'TOUS': 'ALL',
 '{0}, {n} parcours|{0}, {n} parcours': ['{0}, {n} course', '{0}, {n} courses'],
-'RÉGIONS': 'REGIONS',
+'{n} parcours|{n} parcours': ['{n} course', '{n} courses'],
+'GOLFS': 'CLUBS',
 'Sources': 'Sources',
 "Vent : prévisions de MET Norway, l'institut météorologique norvégien (licence CC BY 4.0).": 'Wind: forecasts from MET Norway, the Norwegian Meteorological Institute (CC BY 4.0 licence).',
 'Sources de la carte :': 'Map sources:',
@@ -622,9 +623,7 @@ TeeL.dico('en', {
 'REFAITES LE RELEVÉ SUR LE PARCOURS': 'TAKE THE READING AGAIN ON THE COURSE',
 'Aucun relevé': 'No readings',
 
-/* ---------- les parcours : régions, puis phrases des notes (« Sources ») qui ne suivent pas un motif ---------- */
-'Pays basque': 'Basque Country',
-'Île Maurice': 'Mauritius',
+/* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (bare ground, ≈ 2 m grid), exaggerated ×2 for legibility.',
 'Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).': 'Copses between the holes (dark green areas): traced from the IGN aerial photo (± 2 to 3 m).',
 'Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.': 'Holes 14 and 17 (par 3): no fairway drawn, only the line of play is shown.',
@@ -711,6 +710,16 @@ mots: {
   'repères de départ par couleur': 'tee markers by colour', trous: 'holes', trou: 'hole', janvier: 'January',
   février: 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', août: 'August',
   septembre: 'September', octobre: 'October', novembre: 'November', décembre: 'December', '1er': '1',
+},
+// Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom anglais. Tous les autres restent tels
+// quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
+// « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
+// « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
+lieux: {
+  'Île Maurice': 'Mauritius', 'Pays basque': 'Pays Basque', 'Bretagne': 'Brittany', 'Normandie': 'Normandy', 'Corse': 'Corsica',
+  'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
+  'Pays-Bas': 'Netherlands', 'Angleterre': 'England', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
+  'Irlande du Nord': 'Northern Ireland',
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus
 vus: ['{0}{1} coup noté', '{0}.'],

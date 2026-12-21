@@ -102,6 +102,62 @@ if(sub==='PAYS BASQUE')
 =>
 if(sub===SUB0)
 
+# ---------------------------------------------------------------- index.html : la liste des parcours (pays, région, golf)
+# La table des parcours reste en français : le code range, compare et cherche avec (zone, région, pays, « 18 trous »).
+# Un nom de lieu ou un sous-titre se traduit donc là où il s'affiche : TeeL.nom (« Île Maurice » → « Mauritius »), TeeL.sous
+# (« 18 trous » → « 18 holes »). Un nouvel endroit qui affiche c.zone, region(i), pays(i) ou c.sub : une retouche de plus ici.
+
+# ligne « JOUER » de l'accueil, sans position : la région du parcours habituel
+== index.html
+${d!=null?KM(d)+' KM':c.zone}
+=>
+${d!=null?KM(d)+' KM':TeeL.nom(c.zone)}
+
+# écran de départ : « Anglet · 18 trous · par 70 »
+== index.html
+document.getElementById('mS').textContent=CO.sub;
+=>
+document.getElementById('mS').textContent=TeeL.sous(CO.sub);
+
+# sous une ligne de parcours : « 18 trous · par 72 »
+== index.html
+const trous=i=>COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · ');
+=>
+const trous=i=>TeeL.sous(COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · '));
+
+# la recherche trouve aussi le nom du lieu dans la langue du joueur (« Mauritius », « Brittany »)
+== index.html
++' '+region(i)+' '+pays(i)).includes(f)
+=>
++' '+region(i)+' '+pays(i)+TeeL.noms(COURSES[i].zone,region(i),pays(i))).includes(f)
+
+# bandeau d'un pays, ligne d'une région : le nom du lieu, et « 1 parcours » qui s'accorde dans les autres langues (1 course, 2 courses).
+# Le mot passé par le code (« parcours ») reste tel quel s'il change un jour : le français est le même, il faudra alors une retouche.
+== index.html
+aria-label="${n}, ${nb} ${mot}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b>
+=>
+aria-label="${mot==='parcours'?ttn(nb,'{0}, {n} parcours','{0}, {n} parcours',TeeL.nom(n)):TeeL.nom(n)+', '+nb+' '+mot}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${TeeL.nom(n).toUpperCase()}</b>
+??g n="Var","Île Maurice" ; nb=1,2,7 ; mot="parcours","golfs"
+
+# un golf à un seul parcours : « Biarritz · Pays basque »
+== index.html
+c.zone!==region(i)&&c.zone!==pays(i)?' · '+c.zone:''
+=>
+c.zone!==region(i)&&c.zone!==pays(i)?' · '+TeeL.nom(c.zone):''
+
+# un golf à plusieurs parcours : « 2 parcours · Anglet »
+== index.html
+aria-label="${g}, ${m.length} parcours"
+=>
+aria-label="${ttn(m.length,'{0}, {n} parcours','{0}, {n} parcours',g)}"
+??g m.length := k ; g="Golf du Touquet" ; k=1,2,7
+
+== index.html
+<s>${m.length} parcours
+=>
+<s>${ttn(m.length,'{n} parcours','{n} parcours')}
+??g m.length := k ; k=1,2,7
+
 # ---------------------------------------------------------------- index.html : la partie
 
 == index.html
@@ -120,13 +176,6 @@ km.replace('.',',')
 =>
 TeeL.dec(km)
 ??e km="0.4","3.2"
-
-# la liste par région, lue par VoiceOver : « 1 parcours » s'accorde dans les autres langues (1 course, 2 courses)
-== index.html
-aria-label="${n}, ${r.length} parcours"
-=>
-aria-label="${ttn(r.length,'{0}, {n} parcours','{0}, {n} parcours',n)}"
-??g r.length := k ; n="Var" ; k=1,2,7
 
 == index.html
 `· ${n} coup${n>1?'s':''}`

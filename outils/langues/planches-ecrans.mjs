@@ -20,9 +20,14 @@ export const ECRANS = [
       await S.$('#lgB').click();
     }
     await S.$('#pickList [data-act="all"]').last().click(); await S.$('#pickAll .hRow').first().waitFor();
-    await S.photo('liste-regions', 'Liste des parcours, par région');
-    await S.$('#pickAll .hRg').first().click();
-    await S.photo('liste-region-ouverte', 'Une région ouverte');
+    await S.photo('liste-regions', 'Liste des parcours : les pays, les régions du pays du joueur');
+    await S.$('#pickAll .hRe').first().click(); await S.$('#pickAll .hGf').first().waitFor();
+    await S.photo('liste-region-ouverte', 'Une région ouverte : ses golfs');
+    await S.$('#pickAll .hGf').first().click(); await S.$('#pickAll .hPc').first().waitFor();
+    await S.photo('liste-golf-ouvert', 'Un golf ouvert : ses parcours');
+    await S.$('#pickAll .hRe.op').click();                       // la région se referme
+    await S.$('#pickAll .hPy').last().click(); await S.attendre(200); await S.$('#pickAll .hFoot').scrollIntoViewIfNeeded();
+    await S.photo('liste-pays', 'Un autre pays ouvert');
     await S.$('#pickAll .hFind input').fill('bia');
     await S.photo('liste-recherche', 'Recherche d’un parcours');
     await S.$('#pickAll .hFind input').fill('zzz');

@@ -152,6 +152,7 @@ open
 originale
 out
 par
+parcours
 partie
 penalite
 pentes

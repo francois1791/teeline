@@ -37,7 +37,7 @@ function controler(code, R) {
   if (!D) return { E: [`langues/${code}.js n'appelle pas TeeL.dico('${code}', {…}) : rien n'est chargé`], A, I };
   if (D.code !== code) E.push(`langues/${code}.js se déclare « ${D.code} » : le code doit être celui du nom du fichier`);
   if (L.TeeL.langue !== code) E.push(`langue.js ne connaît pas la langue « ${code} » : l'ajouter à LANGUES dans beta/langue.js`);
-  const T = D.textes, regles = REGLES[code] || [], connus = new Set(), vus = new Set((D.notes || {}).vus || []);
+  const T = D.textes, N = D.notes || {}, lieux = N.lieux || {}, regles = REGLES[code] || [], connus = new Set(), vus = new Set(N.vus || []);
   // un avertissement se tait quand la clé est dans la liste « vus » du fichier de la langue (écart voulu, déjà regardé)
   const av = (cle, quoi) => { if (!vus.has(cle)) A.push(`« ${cle} » : ${quoi}. Si c'est voulu, ajouter la clé à « vus » dans langues/${code}.js`); };
   const ecrit = (cle, fr, s, pluriel) => {
@@ -59,7 +59,8 @@ function controler(code, R) {
     if (ns > nf * 1.3 && ns - nf > 6) I.push([ns - nf, `${String(nf).padStart(3)} → ${String(ns).padStart(3)}  ${fr}  →  ${s}`]);
   };
   for (const t of R.textes) {
-    if (t.genre === 'note' || t.genre === 'nom') { if (typeof T[t.cle] === 'string') { connus.add(t.cle); ecrit(t.cle, t.cle, T[t.cle], false); } continue; }
+    if (t.genre === 'nom') continue;   // nom de lieu : traduit seulement s'il est dans la liste « lieux » (contrôlée plus bas)
+    if (t.genre === 'note') { if (typeof T[t.cle] === 'string') { connus.add(t.cle); ecrit(t.cle, t.cle, T[t.cle], false); } continue; }
     connus.add(t.cle);
     const v = T[t.cle];
     if (v == null) { E.push({ manque: t }); continue; }
@@ -72,8 +73,13 @@ function controler(code, R) {
     else ecrit(t.cle, t.fr[0], v, false);
   }
   for (const k of Object.keys(T)) if (!connus.has(k)) A.push(`« ${k} » : traduction sans texte dans l'app (le texte français a changé ou n'existe plus) : à retirer ou à remettre sous sa nouvelle clé`);
+  // noms de lieux : un nom, pas un texte de l'app (il aurait sa place plus haut)
+  for (const [k, s] of Object.entries(lieux)) {
+    if (typeof s !== 'string' || !s.trim() || s !== s.trim()) E.push(`lieu « ${k} » : la traduction doit être un nom, sans espace au début ni à la fin`);
+    else for (const [re, quoi] of regles) if (re.test(s)) E.push(`lieu « ${k} » : ${quoi} dans « ${s} »`);
+    if (typeof T[k] === 'string') A.push(`« ${k} » est à la fois un texte et un nom de lieu : vérifier que les deux traductions vont ensemble`);
+  }
   // motifs et mots des notes
-  const N = D.notes || {};
   for (const [fr, s] of N.motifs || []) {
     const cf = (fr.match(/\{\d+\}/g) || []).map(x => +x.slice(1, -1));
     if (cf.some((k, i) => k !== i)) E.push(`motif « ${fr} » : les trous doivent se suivre dans l'ordre {0}, {1}…`);

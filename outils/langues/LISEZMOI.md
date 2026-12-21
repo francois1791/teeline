@@ -39,8 +39,11 @@ Règles :
 - Les balises fixes de `index.html` (textes, `aria-label`, `placeholder`, `title`, `alt`) s'écrivent en français,
   sans rien autour : `TeeL.page()` les traduit au démarrage. `translate="no"` met une balise à l'abri (le logo),
   `data-tc="sens"` donne le sens d'un mot qui en a plusieurs.
-- La table des parcours (`COURSES`) reste en français brut : région, sous-titre et notes « Sources » sont
-  traduits à l'affichage par `TeeL.parcours`. Les noms de golfs ne se traduisent pas. Les notes passent par des
+- La table des parcours (`COURSES`) reste en français brut, dans toutes les langues : c'est avec elle que le code
+  range, compare et cherche (zone, région, pays, « 18 trous »). Ce qui s'affiche se traduit là où ça s'affiche :
+  `TeeL.nom(c.zone)` pour un nom de lieu (« Île Maurice » → « Mauritius » ; seuls les noms de la liste `lieux`
+  du fichier de langue changent), `TeeL.sous(c.sub)` pour le sous-titre (« 18 trous » → « 18 holes »). Les noms
+  de golfs et de villes ne se traduisent pas. Les notes « Sources » sont traduites par `TeeL.parcours` avec des
   modèles de phrase (`motifs` à la fin du fichier de langue) : garder les tournures de `outils/parcours/nouveau.py`.
 
 ## Les outils
@@ -94,8 +97,8 @@ textes), relancer.
 
 ## Ajouter une langue
 
-1. Copier `beta/langues/en.js` en `beta/langues/<code>.js`, traduire la colonne de droite, les `motifs` et les
-   `mots` de la fin (notes des parcours).
+1. Copier `beta/langues/en.js` en `beta/langues/<code>.js`, traduire la colonne de droite, puis à la fin les `motifs`
+   et les `mots` (notes des parcours) et les `lieux` (pays et régions qui ont un nom dans cette langue).
 2. Dans `beta/langue.js` : ajouter le code à `LANGUES` (avec sa région, pour les dates) et son nom à `NOMS`.
    Le menu du globe gagne sa ligne tout seul.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.

@@ -36,6 +36,19 @@ Français
 English
 # club dont l'abréviation est la même partout
 LW
+# pays et régions qui gardent leur nom en anglais (ceux qui changent sont dans « lieux », à la fin de langues/en.js)
+France
+Nouvelle-Aquitaine
+Occitanie
+Hauts-de-France
+Île-de-France
+Pays de la Loire
+Provence-Alpes-Côte d'Azur
+Auvergne-Rhône-Alpes
+Grand Est
+Bourgogne-Franche-Comté
+Centre-Val de Loire
+Portugal
 # la joueuse inventée qui s'inscrit pendant le passage (planches-ecrans.mjs)
 Nora
 nora@exemple.fr

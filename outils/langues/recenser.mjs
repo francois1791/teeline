@@ -4,7 +4,7 @@
 //   node recenser.mjs --tsv textes.tsv   la liste complète (une ligne par texte différent)
 //   node recenser.mjs --app <dossier>    travaille sur une autre copie de l'app
 // Quatre sources : les appels tt / ttn / ttc / ttcn du JavaScript, les balises fixes de index.html, le texte posé par le CSS,
-// et la table des parcours (régions, « 18 trous », notes des sources). controler.mjs s'appuie sur ce recensement.
+// et la table des parcours (noms de lieux, notes des sources). controler.mjs s'appuie sur ce recensement.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE, CLES, FONCTIONS, fichiersApp, morceaux, analyser, enfants, ligne, textesFixes } from './commun.mjs';
@@ -61,14 +61,15 @@ export function recenser(APP) {
   if (/content\s*:\s*["'][^"']*[A-Za-zÀ-ÿ]{2}/.test(fichiersApp(APP).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(APP, f), 'utf8')).join('\n')))
     erreurs.push(`un fichier .js pose un texte par le CSS (content:"…") : la langue ne le voit pas. Le mettre dans le <style> de index.html, ou dans une balise.`);
 
-  /* 3 · la table des parcours : lue sans l'exécuter, puis découpée comme le fait TeeL.parcours */
+  /* 3 · la table des parcours : lue sans l'exécuter. Ses notes sont découpées comme le fait TeeL.note ; ses noms de lieux
+     (zone, et pays ou région quand le parcours les donne) ne se traduisent que s'ils sont dans la liste « lieux » de la langue */
   const a = page.indexOf('const COURSES={'), b = page.indexOf('\n};', a);
   let COURSES = {};
   if (a < 0 || b < 0) erreurs.push(`index.html : table COURSES introuvable`);
   else COURSES = new Function(page.slice(a, b + 3) + ';return COURSES;')();
   const phrases = s => { const p = s.split(/\. (?=[A-ZÀ-Ý])/); return p.map((x, i) => (i < p.length - 1 ? x + '.' : x)); };
   for (const [id, c] of Object.entries(COURSES)) {
-    if (c.zone) mettre(c.zone, 'nom', [c.zone], '', `parcours ${id} (région)`, { parcours: true });   // nom propre : traduit seulement s'il change (« Île Maurice »)
+    for (const k of ['zone', 'region', 'pays']) if (c[k]) mettre(c[k], 'nom', [c[k]], '', `parcours ${id} (${k})`, { parcours: true });   // nom propre : traduit seulement s'il change (« Île Maurice »)
     for (const n of c.notes || []) for (const p of phrases(n)) mettre(p, 'note', [p], '', `parcours ${id} (note)`, { parcours: true });
   }
   return { textes: [...T.values()], erreurs, parcours: COURSES };
