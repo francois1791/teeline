@@ -60,7 +60,8 @@ def fiche(cid):
     j, m, a = K['source']['releve_le'][8:], K['source']['releve_le'][5:7], K['source']['releve_le'][:4]
     site = K['site'].replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
     carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score publique, à confirmer (relevée le {j}/{m}/{a})" if K['source'].get('genre') == 'page publique' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
-    src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + {carte}"
+    sys.path.insert(0, RAC + '/outils/lidar'); import sources
+    src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + {sources.SOURCES.get(F.get('relief'), sources.IGN)['court']} + {carte}"
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
@@ -231,8 +232,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
-    if C.get('relief') == 'maurice' and not os.path.exists(bil):
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fetch_maurice; fetch_maurice.grille(S0, W0, N0, E0, DW, DH).tofile(bil)
+    if C.get('relief') and not os.path.exists(bil):   # hors de France : le module de la source (outils/lidar/sources.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../lidar'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        __import__('fetch_' + C['relief']).grille(S0, W0, N0, E0, DW, DH).tofile(bil)
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)

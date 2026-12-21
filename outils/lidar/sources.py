@@ -1,0 +1,29 @@
+"""Sources de relief et de photo aérienne hors de France, une par pays ou par Land.
+
+La fiche d'un parcours (outils/parcours/fiches/<id>.json) porte `relief` : absent = IGN (France), sinon une clé de SOURCES.
+Chaque source donne :
+  module   le module de outils/lidar qui sait lire le relief (fetch(data, id, out) et grille(S, W, N, E, largeur, hauteur)) ;
+  photo    l'adresse WMS de la photo aérienne (EPSG:4326, mêmes paramètres que l'IGN) ;
+  cr       la légende sous la carte dans l'app ;
+  relief   la phrase de la note « Sources » du parcours ;
+  court    le nom court de la source dans le champ src des données ;
+  nom_photo  comment nommer la photo dans les notes de tracé.
+Licences vérifiées avant tout usage : voir docs ou la mémoire du projet (usage commercial permis, crédit si la licence le demande)."""
+import json, os
+
+IGN = dict(module='fetch_lidar', photo='https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+           cr=None, relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m).", court='IGN LiDAR HD', nom_photo="photo IGN (BD ORTHO)")
+SOURCES = {
+    # Rhénanie-du-Nord-Westphalie : Geobasis NRW, Datenlizenz Deutschland Zero 2.0 (aucune condition ; la source est citée quand même).
+    'nrw': dict(module='fetch_nrw', photo='https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=nw_dop_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+                cr='© OpenStreetMap · Geobasis NRW', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).",
+                court='Geobasis NRW (DGM1, nDOM50)', nom_photo='photo aérienne de Geobasis NRW'),
+}
+_RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
+
+
+def de_la_fiche(cid):
+    """La source d'un parcours d'après sa fiche ; IGN si la fiche n'existe pas ou ne dit rien."""
+    f = f'{_RAC}/outils/parcours/fiches/{cid}.json'
+    r = json.load(open(f, encoding='utf-8')).get('relief') if os.path.exists(f) else None
+    return SOURCES.get(r, IGN)
