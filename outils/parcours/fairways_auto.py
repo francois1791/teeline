@@ -19,7 +19,7 @@ else: im = photo.fetch(D, x0, z0, x1, z1, res, 'ign'); cv2.imwrite(raw, im, [cv2
 Hh, Ww = im.shape[:2]
 # hauteur du sursol (LiDAR) sur la grille de la photo
 M = json.load(open(f'{ATELIER}/raw/{cid}.json')); e0, n0, e1, n1 = M['bb']; mnh = np.fromfile(f'{ATELIER}/raw/{cid}_mnh.f32', '<f4').reshape(M['H'], M['W'])
-P = D['proj']; T = Transformer.from_crs(4326, 2154, always_xy=True)
+P = D['proj']; T = Transformer.from_crs(4326, M.get('crs', 2154), always_xy=True)   # 2154 en France, UTM du Land en Allemagne
 xs = x0 + (np.arange(Ww) + .5) * res; zs = z0 + (np.arange(Hh) + .5) * res
 X, Z = np.meshgrid(xs, zs); E, N = T.transform(P['lon0'] + X / P['mx'], P['lat0'] - Z / P['my'])
 ci = np.clip(((E - e0) * 2).astype(int), 0, M['W'] - 1); ri = np.clip(((n1 - N) * 2).astype(int), 0, M['H'] - 1)

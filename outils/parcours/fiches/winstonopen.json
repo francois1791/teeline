@@ -1,0 +1,40 @@
+{
+ "id": "winstonopen",
+ "parcours": "WINSTONopen",
+ "court": "WINSTONopen",
+ "cle": "golfWinstonOpen",
+ "osm": {
+  "fichier": "winstongolf-w393419022.osm",
+  "way": "393419022"
+ },
+ "trous": {
+  "1": "992791283",
+  "2": "992795603",
+  "3": "992795602",
+  "4": "992795601",
+  "5": "992795600",
+  "6": "992795599",
+  "7": "992795598",
+  "8": "992795597",
+  "9": "992795596",
+  "10": "992797999",
+  "11": "992797998",
+  "12": "992797997",
+  "13": "992797996",
+  "14": "992797995",
+  "15": "992797994",
+  "16": "992797993",
+  "17": "992797992",
+  "18": "992797991"
+ },
+ "nom": "WINSTONgolf",
+ "club_court": "WINSTONgolf",
+ "ville": "Gneven",
+ "zone": "Mecklembourg-Poméranie-Occidentale",
+ "pays": "Allemagne",
+ "region": "Mecklembourg-Poméranie-Occidentale",
+ "relief": "mv",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+4938605020"
+}

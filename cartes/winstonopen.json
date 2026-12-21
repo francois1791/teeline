@@ -1,0 +1,64 @@
+{
+ "parcours": "winstonopen",
+ "nom": "WINSTONgolf",
+ "lieu": "Gneven (Mecklembourg-Poméranie-Occidentale), Allemagne",
+ "site": "https://www.winstongolf.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.winstongolf.de/",
+  "document": "https://www.winstongolf.de/files/winstongolf/dokumente/winstongolf_scorekarte_winstonopen_2026.pdf",
+  "releve_le": "2026-12-21",
+  "note": "Carte de score 2026 du club (PDF), en mètres. Par et handicap recoupés avec une page publique."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3075,
+   3163,
+   6238
+  ],
+  "yellow": [
+   2872,
+   2925,
+   5797
+  ],
+  "blue": [
+   2646,
+   2685,
+   5331
+  ],
+  "red": [
+   2415,
+   2448,
+   4863
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 502, "yellow": 454, "blue": 433, "red": 385, "orange": 358},
+  {"n": 2, "par": 4, "hcp": 1, "white": 359, "yellow": 353, "blue": 333, "red": 304, "orange": 268},
+  {"n": 3, "par": 4, "hcp": 13, "white": 289, "yellow": 278, "blue": 269, "red": 246, "orange": 233},
+  {"n": 4, "par": 3, "hcp": 17, "white": 151, "yellow": 151, "blue": 103, "red": 103, "orange": 103},
+  {"n": 5, "par": 4, "hcp": 11, "white": 339, "yellow": 320, "blue": 299, "red": 287, "orange": 254},
+  {"n": 6, "par": 4, "hcp": 7, "white": 381, "yellow": 340, "blue": 303, "red": 258, "orange": 258},
+  {"n": 7, "par": 3, "hcp": 15, "white": 142, "yellow": 138, "blue": 122, "red": 106, "orange": 106},
+  {"n": 8, "par": 4, "hcp": 5, "white": 389, "yellow": 365, "blue": 337, "red": 304, "orange": 287},
+  {"n": 9, "par": 5, "hcp": 3, "white": 523, "yellow": 473, "blue": 447, "red": 422, "orange": 399},
+  {"n": 10, "par": 4, "hcp": 14, "white": 367, "yellow": 324, "blue": 295, "red": 272, "orange": 242},
+  {"n": 11, "par": 3, "hcp": 18, "white": 151, "yellow": 124, "blue": 114, "red": 97, "orange": 90},
+  {"n": 12, "par": 4, "hcp": 8, "white": 357, "yellow": 350, "blue": 325, "red": 302, "orange": 262},
+  {"n": 13, "par": 4, "hcp": 2, "white": 369, "yellow": 347, "blue": 337, "red": 298, "orange": 279},
+  {"n": 14, "par": 5, "hcp": 12, "white": 496, "yellow": 463, "blue": 451, "red": 402, "orange": 366},
+  {"n": 15, "par": 3, "hcp": 16, "white": 203, "yellow": 185, "blue": 140, "red": 110, "orange": 110},
+  {"n": 16, "par": 4, "hcp": 10, "white": 325, "yellow": 316, "blue": 256, "red": 256, "orange": 240},
+  {"n": 17, "par": 5, "hcp": 4, "white": 518, "yellow": 481, "blue": 463, "red": 439, "orange": 408},
+  {"n": 18, "par": 4, "hcp": 6, "white": 377, "yellow": 335, "blue": 304, "red": 272, "orange": 237}
+ ]
+}
