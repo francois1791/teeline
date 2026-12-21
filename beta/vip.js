@@ -517,7 +517,7 @@ function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='a
 
 /* ---------- mes relevés (contributeur) ---------- */
 export async function ouvrirMesReleves(){style();const m=el('vipM');m.hidden=false;
-  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty">${tt('Chargement…')}</p></div>`;
+  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p></div>`;
   $('vMX').onclick=()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));};
   const p=profilLocal();let l=[];try{const c=await client();const {data,error}=await c.from('releves').select('*').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(60);if(error)throw error;l=data||[];
     c.rpc('releves_vus').then(()=>{},()=>{});}catch(e){m.querySelector('.vPad').innerHTML=`<p class="vMsg">${esc(errFr(e))}</p>`;return;}
