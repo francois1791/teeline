@@ -80,6 +80,10 @@ globe, la grille des clubs) : chaque retouche est un « avant, après », aujour
 **Après chaque changement de texte dans l'app** : `node baliser.mjs --ecrire`, puis `node controler.mjs`.
 Le contrôle doit finir par « Tout est traduit, rien à signaler ».
 
+**Les quatre pages d'information** (Crédits, Mentions légales, Confidentialité, Conditions) ne s'écrivent pas dans
+`beta/` : leur français est dans `outils/pages/pages_info.py`, leur anglais dans `outils/pages/pages_en.py`, et
+`node controler.mjs` les contrôle aussi (« pages d'information »). Mode d'emploi : `outils/pages/LISEZMOI.md`.
+
 ## Les planches : chaque écran, dans chaque langue
 
 `node planches.mjs` sert l'app en local, joue les gestes d'un joueur (`planches-ecrans.mjs`) et photographie
@@ -123,7 +127,9 @@ textes), relancer.
    Le menu du globe gagne sa ligne tout seul. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs` :
    l'app iPhone la déclarera à iOS à sa prochaine construction.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.
-4. `node controler.mjs`, `node essai-telephone.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
+4. Les pages d'information : créer `outils/pages/pages_<code>.py` sur le modèle de `pages_en.py` et ajouter le code à
+   `LANGUES` dans `outils/pages/pages_info.py` (voir `outils/pages/LISEZMOI.md`).
+5. `node controler.mjs`, `node essai-telephone.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
 
 ## Depuis que les balises sont dans main
 
