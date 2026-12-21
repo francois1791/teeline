@@ -13,12 +13,16 @@
 const LANGUES={en:'en-GB'};   // langues traduites → région, pour les dates et les nombres
 let D=null,N=null,lg='fr',regle=null,SEP=',';
 
-/* Choix de la langue. Pour l'instant l'app ne suit PAS la langue du téléphone : une autre langue ne se voit qu'à la demande,
-   avec ?langue=en dans l'adresse (gardé le temps de l'onglet, car l'app change de page ; ?langue=fr revient au français). */
+const NOMS={fr:'Français',en:'English'};   // le nom de chaque langue, écrit dans cette langue (lu par VoiceOver dans le menu)
+
+/* Choix de la langue. Le joueur la choisit sur l'accueil (le globe, voir TeeL.menu) : son choix est gardé dans le téléphone.
+   Sans choix, l'app est en français. Elle ne suit PAS encore la langue du téléphone : l'app iPhone ne déclare que l'anglais,
+   tous les iPhone passeraient en anglais. ?langue=en dans l'adresse fait le même choix, ?langue=fr revient au français. */
+const CLE='tee.langue';
 let voulue='fr';
 try{const q=new URLSearchParams(location.search).get('langue');
-  if(q!=null){if(LANGUES[q])sessionStorage.setItem('tee.langue',q);else sessionStorage.removeItem('tee.langue');}
-  voulue=sessionStorage.getItem('tee.langue')||'fr';}catch(e){}
+  if(q!=null){if(LANGUES[q])localStorage.setItem(CLE,q);else localStorage.removeItem(CLE);}
+  voulue=localStorage.getItem(CLE)||'fr';}catch(e){}
 if(!LANGUES[voulue])voulue='fr';
 
 const manques=new Set();   // textes demandés que la langue n'a pas (pour les outils et la console : TeeL.manques)
@@ -90,6 +94,27 @@ window.TeeL={
       if(c.notes)c.notes=c.notes.map(note);}
     return C;},
   note,
+  langues:['fr',...Object.keys(LANGUES)],                    // les langues offertes au joueur, dans l'ordre du menu
+  // le joueur choisit sa langue : elle est gardée dans le téléphone, puis la page se recharge (les textes sont écrits au chargement)
+  choisir(code){if(code===lg&&code===voulue)return;
+    try{LANGUES[code]?localStorage.setItem(CLE,code):localStorage.removeItem(CLE);}catch(e){}
+    const u=new URL(location.href);u.searchParams.delete('langue');
+    if(u.href!==location.href)location.replace(u.href);else location.reload();},
+  // le globe de l'accueil : « b » est le bouton ; le petit menu (FR, EN…) est posé juste après lui, une ligne par langue
+  menu(b){if(!b)return;
+    const m=document.createElement('div');m.id='lgM';m.className='lgM';m.hidden=true;
+    m.setAttribute('role','menu');m.setAttribute('translate','no');if(b.id)m.setAttribute('aria-labelledby',b.id);
+    m.innerHTML=TeeL.langues.map(c=>`<button type="button" role="menuitemradio" data-lg="${c}" lang="${c}" aria-checked="${c===lg}" aria-label="${NOMS[c]||c}">${c.toUpperCase()}</button>`).join('');
+    // un voile invisible derrière le menu : toucher ailleurs le referme, sans rien lancer dessous
+    const v=document.createElement('div');v.className='lgV';v.hidden=true;
+    b.after(m,v);
+    const fermer=()=>{m.hidden=v.hidden=true;b.setAttribute('aria-expanded','false');};
+    m.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{fermer();TeeL.choisir(x.dataset.lg);});
+    b.onclick=()=>{if(!m.hidden)return fermer();m.hidden=v.hidden=false;b.setAttribute('aria-expanded','true');
+      // les autres langues sont mises en mémoire dès que le menu s'ouvre : elles marcheront aussi sans réseau
+      for(const c in LANGUES)if(c!==lg)fetch('langues/'+c+'.js').catch(()=>{});};
+    v.onclick=fermer;
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});},
 };
 
 // le fichier de la langue, chargé tout de suite pour que les autres scripts trouvent leurs textes prêts. S'il manque, l'app reste en français.

@@ -8,13 +8,15 @@
 //   node planches.mjs --app <racine du dépôt> travaille sur une autre copie de l'app (une autre branche)
 //   node planches.mjs --echelle 1             photos plus légères (2 par défaut : netteté d'un iPhone)
 //   node planches.mjs --comparer <dossier>    compare les textes français de cette sortie avec ceux d'une autre sortie
+//   node planches.mjs --bilan                 refait le contrôle et la planche d'un passage déjà fait (sans rouvrir l'app)
 //
 // Ce que l'outil relève à chaque écran, en plus de la photo :
 //   - tous les textes visibles (y compris ceux que seul VoiceOver lit, et ceux posés par le CSS) ;
 //   - les textes demandés à la traduction et absents du dictionnaire (TeeL.manques) ;
 //   - les erreurs JavaScript ;
-//   - ce qui déborde : texte coupé par son cadre, texte qui sort de l'écran, texte qui prend une ligne de plus qu'en français ;
-//   - les textes restés identiques dans les deux langues (liste à relire : noms propres et unités, ou oubli).
+//   - ce qui déborde : texte coupé par son cadre, texte qui dépasse de sa case ou sort de l'écran, texte qui prend une ligne de plus qu'en français ;
+//   - les textes restés identiques dans les deux langues (liste à relire : noms propres et unités, ou oubli) ;
+//   - les traductions qu'aucun écran n'a montrées (jamais-vus-<code>.txt) : ce qu'il reste à relire à la main.
 // Il écrit rapport.json, et planche.html : chaque écran en français et dans l'autre langue, côte à côte.
 //
 // Rien ne sort de l'ordinateur : l'app est servie en local, le serveur des comptes est un décor (planches-serveur.mjs),
@@ -31,7 +33,8 @@ import { ECRANS } from './planches-ecrans.mjs';
 const opt = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const DEPOT = path.resolve(opt('--app') || RACINE), CHEMIN = '/beta/';
 const SORTIE = path.resolve(opt('--sortie') || 'planches-sortie');
-const LANGUES = (opt('--langues') || 'fr,en').split(',');
+const BILAN = process.argv.includes('--bilan');
+const LANGUES = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')).langues : (opt('--langues') || 'fr,en').split(',');
 const CHOIX = opt('--ecrans') ? opt('--ecrans').split(',') : null;
 const ECHELLE = +(opt('--echelle') || 2);
 // 20 décembre 2026, 15 h 30 à Paris : la nuit tombe pendant une partie de 18 trous, le bloc « Nuit » de la carte de score s'affiche
@@ -53,7 +56,6 @@ if (opt('--comparer')) {
   process.exit(ecarts ? 1 : 0);
 }
 
-const { chromium } = createRequire(import.meta.url)('playwright');
 
 /* ---------- l'app, servie en local ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.bin': 'application/octet-stream' };
@@ -95,6 +97,9 @@ function releve() {
       if ((s.overflowX === 'hidden' || s.overflowX === 'clip') && (b.right > r.right + 1.5 || b.left < r.left - 1.5)) return 'largeur';
       if ((s.overflowY === 'hidden' || s.overflowY === 'clip') && (b.bottom > r.bottom + 2 || b.top < r.top - 2)) return 'hauteur';
       if (s.position === 'fixed') break; } return ''; };
+  // le texte dépasse de sa case sans être coupé (un bouton trop étroit, deux onglets qui se touchent) : case = premier parent qui n'est pas « en ligne »
+  const depasse = (el, b) => { let a = el; while (a && a !== document.body && getComputedStyle(a).display === 'inline') a = a.parentElement;
+    if (!a || a === document.body) return false; const r = a.getBoundingClientRect(); return b.right > r.right + 1.5 || b.left < r.left - 1.5; };
   const range = document.createRange(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) {
     const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
@@ -103,7 +108,7 @@ function releve() {
     const b = range.getBoundingClientRect(), ecran = b.bottom > 0 && b.top < HT && b.right > 0 && b.left < W;
     const o = { g: 'texte', t, c: chemin(el), x: Math.round(b.left), y: Math.round(b.top), l: Math.round(b.width), h: Math.round(b.height), lignes: new Set(rs.map(r => Math.round(r.top / 4))).size };
     if (!ecran) o.loin = 1; else if (couvert(el, b.left + b.width / 2, b.top + Math.min(b.height / 2, 8))) o.couvert = 1;
-    if (ecran && !o.couvert && LETTRE.test(t)) { const c = coupe(el, b); if (c) o.coupe = c; if (b.right > W + 1.5 || b.left < -1.5) o.hors = 1; }
+    if (ecran && !o.couvert && LETTRE.test(t)) { const c = coupe(el, b); if (c) o.coupe = c; if (b.right > W + 1.5 || b.left < -1.5) o.hors = 1; if (depasse(el, b)) o.sort = 1; }
     out.push(o);
   }
   for (const el of document.body.querySelectorAll('*')) {
@@ -116,7 +121,10 @@ function releve() {
 
 /* ---------- le passage ---------- */
 fs.mkdirSync(SORTIE, { recursive: true });
-const RAPPORT = { app: DEPOT, date: new Date(MAINTENANT).toISOString(), langues: LANGUES, ordre: [], ecrans: {}, pannes: [] };
+const RAPPORT = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')) : { app: DEPOT, date: new Date(MAINTENANT).toISOString(), langues: LANGUES, ordre: [], ecrans: {}, pannes: [] };
+if (BILAN) serveur.close();
+else {
+const { chromium } = createRequire(import.meta.url)('playwright');
 const BRUIT = /supabase|ERR_INTERNET_DISCONNECTED|ERR_FAILED|Failed to fetch|GPU stall|GL Driver|WebGL|Unrecognized feature|net::ERR_ABORTED|Automatic fallback to software/i;
 const nav = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
@@ -134,8 +142,8 @@ for (const lg of LANGUES) {
     await ctx.clock.setFixedTime(MAINTENANT);
     await ctx.exposeFunction('__teeFaux', st => faux.traiter(st));
     await ctx.addInitScript(CLIENT);
-    // la langue : comme ?langue=en, gardée pour toute la visite ; les bulles d'aide de première visite restent telles qu'un nouveau joueur les voit
-    await ctx.addInitScript(l => { try { l === 'fr' ? sessionStorage.removeItem('tee.langue') : sessionStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
+    // la langue : comme si le joueur l'avait choisie sur l'accueil (le globe), gardée dans le téléphone
+    await ctx.addInitScript(l => { try { l === 'fr' ? localStorage.removeItem('tee.langue') : localStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
     if (E.compte) await ctx.addInitScript(u => { try { if (!localStorage.getItem('tee.test.vu')) { localStorage.setItem('tee.test.vu', '1'); localStorage.setItem('tee.test.session', JSON.stringify({ user: u })); } } catch (e) {} }, faux.utilisateur(E.compte));
     if (E.memoire) await ctx.addInitScript(m => { try { if (!localStorage.getItem('tee.test.mem')) { localStorage.setItem('tee.test.mem', '1'); for (const [k, v] of Object.entries(m)) localStorage.setItem(k, v); } } catch (e) {} }, E.memoire);
     const page = await ctx.newPage(), erreurs = [];
@@ -149,10 +157,10 @@ for (const lg of LANGUES) {
       // l'heure avance à la main (l'heure de la page est fixe, pour des écrans identiques d'un passage à l'autre)
       async avancer(ms) { heure += ms; faux.maintenant = heure; await ctx.clock.setFixedTime(heure); },
       async accueil() { await page.goto(ADRESSE + CHEMIN); await page.locator('#pickList .hL').first().waitFor({ state: 'visible', timeout: 30000 }); await page.waitForTimeout(500); },
-      async parcours(id, plus = '') { await page.goto(`${ADRESSE}${CHEMIN}?golf=${id}${plus}`); await page.waitForFunction(() => document.body.className === 'menu', null, { timeout: 90000 }); await page.locator('#start:visible, #resume:visible').first().waitFor({ state: 'visible' });
+      async parcours(id, plus = '') { await page.goto(`${ADRESSE}${CHEMIN}?golf=${id}${plus}`); await page.waitForFunction(() => document.body.classList.contains('menu'), null, { timeout: 90000 }); await page.locator('#start:visible, #resume:visible').first().waitFor({ state: 'visible' });
         await page.waitForFunction(() => !document.getElementById('load'), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(900); },
       async partie({ trous = null, premier = 1 } = {}) { if (trous) await page.locator(`#mTab [data-nb="${trous}"]`).click(); if (premier !== 1) await page.locator(`#mTab [data-st="${premier}"]`).click();
-        await page.locator('#start').click(); await page.waitForFunction(() => document.body.className === 'game', null, { timeout: 30000 }); await page.locator('#ball').waitFor({ state: 'visible' }); await page.waitForTimeout(700); },
+        await page.locator('#start').click(); await page.waitForFunction(() => document.body.classList.contains('game'), null, { timeout: 30000 }); await page.locator('#ball').waitFor({ state: 'visible' }); await page.waitForTimeout(700); },
       // GPS : le joueur à « s » mètres du départ du trou n (négatif : depuis le drapeau), « o » mètres sur le côté
       async gps(id, n, s, o = 0, precision = 4) { await ctx.setGeolocation({ ...latLon(id, surTrou(id, n, s, o)), accuracy: precision }); await page.waitForTimeout(350); },
       async gpsLibre(latitude, longitude, precision = 4) { await ctx.setGeolocation({ latitude, longitude, accuracy: precision }); await page.waitForTimeout(350); },
@@ -162,6 +170,21 @@ for (const lg of LANGUES) {
       // les messages du haut de l'écran s'effacent seuls : on attend qu'il n'y en ait plus avant l'écran suivant
       async sansMessage() { await page.waitForFunction(() => document.getElementById('toast').hidden, null, { timeout: 12000 }).catch(() => {}); await page.waitForTimeout(150); },
       async menu(action) { await page.locator('#bOpt').click(); await page.waitForTimeout(150); await page.locator(`#gMenu [data-m="${action}"]`).click(); await page.waitForTimeout(300); },
+      // depuis l'accueil : ouvrir « Espace membre » / « Mon compte », et attendre que le compte soit relu
+      async compte() { await page.locator('#pick .acctBtn').first().click(); await page.locator('#acc').waitFor({ state: 'visible' });
+        await page.waitForFunction(() => !document.getElementById('accBody').classList.contains('busy'), null, { timeout: 15000 }); await page.waitForTimeout(300); },
+      // la partie de « racine » qui défile (elle-même ou ce qu'elle contient) : 'haut', 'bas', 'suite' (un écran plus bas) ou 'reste' (ne bouge pas).
+      // Répond ce qu'il reste à faire défiler, en pixels.
+      defiler(racine, ou) { return page.evaluate(([sel, ou]) => { const r = document.querySelector(sel); if (!r) return 0;
+        const e = [r, ...r.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 24 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.checkVisibility())
+          .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0]; if (!e) return 0;
+        const max = e.scrollHeight - e.clientHeight, pas = Math.max(200, e.clientHeight - 110);
+        if (ou !== 'reste') e.scrollTop = ou === 'haut' ? 0 : ou === 'bas' ? max : Math.min(max, e.scrollTop + pas);
+        return Math.max(0, Math.round(max - e.scrollTop)); }, [racine, ou]); },
+      // un écran plus haut que le téléphone : une photo par hauteur d'écran (id, id-2, id-3…)
+      async photos(id, titre, racine, o = {}) { await S.defiler(racine, 'haut'); await S.photo(id, titre, o);
+        let reste = await S.defiler(racine, 'reste');
+        for (let k = 2; reste > 0 && k <= 8; k++) { reste = await S.defiler(racine, 'suite'); await S.photo(`${id}-${k}`, `${titre} (suite)`, o); } },
       async photo(id, titre, o = {}) {
         await page.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))));
         await page.waitForTimeout(o.pause ?? 350);
@@ -180,6 +203,7 @@ for (const lg of LANGUES) {
   }
 }
 await nav.close(); serveur.close();
+}
 
 /* ---------- le contrôle : ce qui manque, ce qui casse, ce qui déborde, ce qui n'a pas changé ---------- */
 const autres = LANGUES.filter(l => l !== 'fr');
@@ -208,6 +232,7 @@ for (const id of RAPPORT.ordre) {
       if (x.couvert || x.loin) continue;
       if (x.coupe && x.coupe !== f.coupe) bilan.debords.push(`${id} : « ${x.t} » est coupé en ${x.coupe} (en français : « ${f.t ?? '?'} ») · ${x.c}`);
       else if (x.hors && !f.hors) bilan.debords.push(`${id} : « ${x.t} » sort de l'écran (en français : « ${f.t ?? '?'} ») · ${x.c}`);
+      else if (x.sort && !f.sort) bilan.debords.push(`${id} : « ${x.t} » dépasse de sa case (en français : « ${f.t ?? '?'} ») · ${x.c}`);
       else if (f.lignes && x.lignes > f.lignes) bilan.debords.push(`${id} : « ${x.t} » tient sur ${x.lignes} lignes, ${f.lignes} en français (« ${f.t} ») · ${x.c}`); }
     // textes restés les mêmes : noms propres, unités… ou oubli
     const vusFr = new Set(fr.textes.map(x => x.t)), E = ecrits(lg);
@@ -216,7 +241,22 @@ for (const id of RAPPORT.ordre) {
       if (reste.length) bilan.pareils.set(x.t, [...(bilan.pareils.get(x.t) || []), id]); }
   }
 }
-RAPPORT.bilan = { manques: Object.fromEntries(bilan.manques), erreurs: bilan.erreurs, debords: bilan.debords, pareils: Object.fromEntries([...bilan.pareils].map(([t, l]) => [t, [...new Set(l)]])) };
+// les traductions qu'aucun écran n'a montrées. Une traduction est « vue » si un texte ou une étiquette d'un écran la contient
+// (ses valeurs {0} remplacées par n'importe quoi ; un texte coupé par des balises est cherché morceau par morceau).
+function jamaisVus(lg) {
+  const D = chargerLangue(path.join(DEPOT, 'beta'), lg).__dico?.textes || {}, vus = new Set();
+  for (const id of RAPPORT.ordre) for (const x of RAPPORT.ecrans[id][lg]?.textes || []) vus.add(x.t);
+  const ecran = [...vus], ech = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const vu = w => w.replace(/<[^>]+>/g, '\n').split('\n').map(x => x.trim()).filter(x => /[\p{L}]{2}/u.test(x)).every(seg => {
+    const p = seg.split(/\{\d+\^?\}|\{n\}/), bord = x => /^\p{L}/u.test(x) ? '(?<![\\p{L}])' : '', fin = x => /\p{L}$/u.test(x) ? '(?![\\p{L}])' : '';   // mot entier, sauf du côté d'une valeur
+    const re = new RegExp(bord(p[0].trim()) + p.map(x => ech(x.trim())).filter(Boolean).join('[\\s\\S]*?') + fin(p[p.length - 1].trim()), 'iu');
+    return ecran.some(t => re.test(t)); });
+  return Object.entries(D).filter(([, v]) => { const f = [].concat(v && typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v).filter(w => typeof w === 'string'); return f.length && !f.some(vu); }).map(([k, v]) => [k, v]);
+}
+const jamais = Object.fromEntries(autres.map(lg => [lg, jamaisVus(lg)]));
+for (const lg of autres) fs.writeFileSync(path.join(SORTIE, `jamais-vus-${lg}.txt`), jamais[lg].map(([k, v]) => `${k}\n    → ${[].concat(typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v).join(' | ')}`).join('\n') + '\n');
+RAPPORT.bilan = { manques: Object.fromEntries(bilan.manques), erreurs: bilan.erreurs, debords: bilan.debords, pareils: Object.fromEntries([...bilan.pareils].map(([t, l]) => [t, [...new Set(l)]])),
+  jamais: Object.fromEntries(autres.map(lg => [lg, jamais[lg].map(([k]) => k)])) };
 fs.writeFileSync(path.join(SORTIE, 'rapport.json'), JSON.stringify(RAPPORT));
 
 /* ---------- la planche : chaque écran, français à gauche, l'autre langue à droite ---------- */
@@ -240,4 +280,5 @@ if (B.erreurs.length) { titre(B.erreurs.length, 'Erreurs JavaScript'); B.erreurs
 if (Object.keys(B.manques).length) { titre(Object.keys(B.manques).length, 'Textes demandés et absents du dictionnaire'); for (const [m, l] of Object.entries(B.manques)) console.log(`  « ${m} » (${l[0]})`); }
 if (B.debords.length) { titre(B.debords.length, 'Débordements'); B.debords.forEach(p => console.log('  ' + p)); }
 if (Object.keys(B.pareils).length) { titre(Object.keys(B.pareils).length, 'Textes identiques dans les deux langues, à relire (les ranger dans planches-pareils.txt une fois vus)'); for (const [t, l] of Object.entries(B.pareils)) console.log(`  ${t}   [${l.slice(0, 3).join(', ')}${l.length > 3 ? '…' : ''}]`); }
+for (const lg of autres) console.log(`\n== Traductions qu'aucun écran n'a montrées (${lg}) : ${B.jamais[lg].length} sur ${Object.keys(chargerLangue(path.join(DEPOT, 'beta'), lg).__dico?.textes || {}).length} → ${path.join(SORTIE, `jamais-vus-${lg}.txt`)}`);
 process.exit(RAPPORT.pannes.length || B.erreurs.length || Object.keys(B.manques).length ? 1 : 0);

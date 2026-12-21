@@ -294,7 +294,7 @@ export function chargerLangue(app, langue = 'fr') {
   const magasin = new Map();
   const ctx = {
     location: { search: langue === 'fr' ? '' : '?langue=' + langue }, URLSearchParams, console,
-    sessionStorage: { getItem: k => (magasin.has(k) ? magasin.get(k) : null), setItem: (k, v) => magasin.set(k, String(v)), removeItem: k => magasin.delete(k) },
+    localStorage: { getItem: k => (magasin.has(k) ? magasin.get(k) : null), setItem: (k, v) => magasin.set(k, String(v)), removeItem: k => magasin.delete(k) },
     document: { readyState: 'loading', documentElement: {}, styleSheets: [], ecrits: [], write(x) { this.ecrits.push(x); } },
   };
   ctx.window = ctx;

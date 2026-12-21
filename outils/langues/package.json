@@ -2,11 +2,12 @@
   "name": "tee-line-langues",
   "private": true,
   "type": "module",
-  "description": "Outils de traduction de Tee Line : poser les balises tt('…'), recenser les textes, contrôler chaque langue.",
+  "description": "Outils de traduction de Tee Line : poser les balises tt('…'), recenser les textes, contrôler chaque langue, photographier chaque écran.",
   "scripts": {
     "baliser": "node baliser.mjs",
     "recenser": "node recenser.mjs",
-    "controler": "node controler.mjs"
+    "controler": "node controler.mjs",
+    "planches": "node planches.mjs"
   },
   "dependencies": {
     "acorn": "^8.14.0",

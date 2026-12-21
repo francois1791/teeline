@@ -171,7 +171,7 @@ export function fauxServeur({ maintenant, golfs }) {
     decider_releve(u, { p_id, p_valider, p_commentaire }) { const x = T.releves.find(y => String(y.id) === String(p_id)); if (x) { x.statut = p_valider ? 'valide' : 'refuse'; x.commentaire = p_commentaire || null; x.decide_le = iso(maintenant); } return null; },
     releves_vus(u) { for (const x of T.releves) if (x.auteur === u && x.statut !== 'attente' && !x.vu_le) x.vu_le = iso(maintenant); return null; },
     proposer_releve(u, a) { const id = ++serie.releves; T.releves.push({ id, auteur: u, parcours: a.p_parcours, trou: a.p_trou, genre: a.p_genre, couleur: a.p_couleur || '', lat: a.p_lat, lon: a.p_lon, ancien_lat: a.p_ancien_lat ?? null, ancien_lon: a.p_ancien_lon ?? null,
-      precision_m: a.p_precision, duree_s: a.p_duree ?? 20, note: a.p_note || null, statut: master(u) ? 'valide' : 'attente', commentaire: null, cree_le: iso(maintenant), decide_le: master(u) ? iso(maintenant) : null, vu_le: null }); return master(u) ? 'valide' : 'attente'; },
+      precision_m: a.p_precision, duree_s: a.p_duree ?? 20, note: a.p_note || null, statut: master(u) ? 'valide' : 'attente', commentaire: null, cree_le: iso(maintenant), decide_le: master(u) ? iso(maintenant) : null, vu_le: null }); return { id, statut: master(u) ? 'valide' : 'attente' }; },
   };
   function auth(st) {
     if (st.op === 'otp') { journal.emails.push(st.email); return { data: {}, error: null }; }

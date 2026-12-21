@@ -14,6 +14,11 @@ export const ECRANS = [
   { id: 'accueil', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
     await S.photo('accueil', 'Accueil, première visite');
+    if (await S.$('#lgB').count()) {   // le globe : absent d'une copie de l'app d'avant la traduction (--app)
+      await S.$('#lgB').click(); await S.$('#lgM').waitFor();
+      await S.photo('accueil-langue', 'Accueil : le menu de langue');
+      await S.$('#lgB').click();
+    }
     await S.$('#pickList [data-act="all"]').last().click(); await S.$('#pickAll .hRow').first().waitFor();
     await S.photo('liste-regions', 'Liste des parcours, par région');
     await S.$('#pickAll .hRg').first().click();
@@ -135,4 +140,184 @@ export const ECRANS = [
     await S.$('#sheet .sh').waitFor();
     await S.photo('fin-partie', 'Partie terminée');
   } },
+
+  { id: 'connexion', titre: 'Espace membre', gps: false, async jouer(S) {
+    await S.accueil(); await S.compte();
+    await S.photo('membre', 'Espace membre : se connecter');
+    await S.$('#accMail').fill('nora'); await S.$('#accSend').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('membre-adresse', 'Adresse refusée');
+    await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
+    await S.photo('membre-code', 'Code envoyé par e-mail');
+    await S.$('#accCode').fill('000000'); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('membre-code-faux', 'Code refusé');
+    await S.avancer(61e3); await S.attendre(1300); await S.$('#accRe').click(); await S.$('#accBody .accMsg.ok').waitFor();
+    await S.photo('membre-code-renvoye', 'Nouveau code envoyé');
+    await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor();
+    await S.photo('membre-face-id', 'Bienvenue : activer Face ID');
+    await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('membre-face-id-annule', 'Face ID : opération annulée');
+    await S.$('#accLater').click(); await S.$('#accMP').waitFor();
+    await S.photo('compte-nouveau', 'Mon compte, nouveau membre');
+    await S.$('#accMP').click(); await S.$('#mp .mpVide').waitFor(); await S.attendre(800);
+    await S.photo('historique-vide', 'Historique sans partie');
+    await S.$('#mpStats').click(); await S.$('#stBody .stVide').waitFor(); await S.attendre(900);
+    await S.photo('statistiques-vide', 'Statistiques sans partie');
+    await S.$('#stX').click(); await S.$('#mpX').click(); await S.attendre(400);
+    await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
+  } },
+
+  { id: 'compte', titre: 'Mon compte', gps: false, compte: 'camille', async jouer(S) {
+    await S.accueil(); await dernierePartie(S);
+    await S.photo('accueil-membre', 'Accueil, membre connecté');
+    await S.compte();
+    await S.photos('compte', 'Mon compte', '#acc');
+    await S.$('#accPs').click(); await S.$('#accPseudo').waitFor();
+    await S.photo('compte-pseudo', 'Pseudo');
+    await S.$('#accPseudo').fill(''); await S.$('#accPsOk').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('compte-pseudo-vide', 'Pseudo : champ vide');
+    await S.$('#accHome').click();
+    await S.$('#accSty').click(); await S.$('#accBody .accStyR').first().waitFor(); await S.attendre(700);
+    await S.photo('compte-style', 'Style de la carte');
+    await S.$('#accX').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor();
+    await S.photo('signaler', 'Signaler un problème');
+    await S.$('#accBugOk').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('signaler-vide', 'Signaler un problème : rien d’écrit');
+    await S.$('#accCtb').click(); await S.$('#accDemo').waitFor(); await S.attendre(500);
+    await S.photo('contributeur', 'Devenir contributeur');
+    await S.$('#accBody [data-dm="1"]').click(); await S.attendre(700);
+    await S.photo('contributeur-2', 'Devenir contributeur : le relevé');
+    await S.$('#accBody [data-dm="2"]').click(); await S.attendre(700);
+    await S.photo('contributeur-3', 'Devenir contributeur : la validation');
+    await S.$('#accCtbOk').click(); await S.$('#accBody .accCtbW').waitFor();
+    await S.photo('contributeur-demande', 'Demande de contributeur envoyée');
+    await S.$('#accHome').click(); await S.$('#accBug').click();
+    await S.$('#accBugT').fill('Le chiffre du trou 7 est trop petit au soleil.'); await S.$('#accBugOk').click(); await S.$('#accBody .accMsg.ok').waitFor(); await S.defiler('#acc', 'bas');
+    await S.photo('signaler-merci', 'Signalement envoyé');
+    await S.$('#accDel').click(); await S.$('#accDelTx').waitFor();
+    await S.photo('supprimer-compte', 'Supprimer mon compte');
+    await S.$('#accDelNo').click();
+    await S.$('#accMP').click(); await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
+    await S.photo('historique', 'Historique des parties');
+    await S.$('#mp .mpCard').first().click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
+    await S.photos('historique-partie', 'Une partie, trou par trou', '#mp');
+    await S.$('#mpDelA').click(); await S.$('#mpDelNo').waitFor();
+    await S.photo('historique-supprimer', 'Supprimer une partie');
+    await S.$('#mpDelNo').click(); await S.$('#mpBack').click();
+    await S.$('#mpStats').click(); await S.$('#stAboB').waitFor(); await S.attendre(500); await S.$('#stAboB').click();
+    await S.photo('statistiques-apercu', 'Statistiques : aperçu du membre');
+    await S.$('#stX').click(); await S.$('#mpX').click(); await S.attendre(300);
+    // le mot à taper pour confirmer est lu dans la page : il change avec la langue
+    await S.compte(); await S.$('#accDel').click();
+    await S.$('#accDelTx').fill((await S.$('#accBody .accTxt b').textContent()).trim()); await S.$('#accDelOk').click(); await S.$('#accMail').waitFor();
+    await S.photo('compte-supprime', 'Compte supprimé');
+  } },
+
+  { id: 'abonne', titre: 'Historique et statistiques', gps: false, compte: 'alex', async jouer(S) {
+    await S.accueil(); await dernierePartie(S);
+    await S.$('#pickList [data-act="jeu"]').click(); await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
+    await S.photos('historique-abonne', 'Historique d’un abonné', '#mp');
+    await S.$('#mp .mpCard').first().click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
+    await S.photos('historique-partie-clubs', 'Une partie, club par club', '#mp');
+    await S.defiler('#mp', 'haut'); await S.$('#mp .mpRow').first().click();
+    await S.page.waitForFunction(() => document.body.classList.contains('review'), null, { timeout: 90000 }); await S.attendre(2500);
+    await S.photo('revoir-trou', 'Revoir un trou sur la carte');
+    await S.$('#revBack').click(); await S.$('#mp .mpRow').first().waitFor({ timeout: 60000 });
+    await S.$('#mpBack').click(); await S.$('#mpStats').click(); await S.$('#stBody .stL').first().waitFor({ timeout: 30000 }); await S.attendre(600);
+    await S.photos('statistiques-resume', 'Statistiques : résumé', '#st');
+    for (const [t, nom, titre] of [['clu', 'clubs', 'Statistiques : clubs'], ['tro', 'trous', 'Statistiques : trous'], ['evo', 'evolution', 'Statistiques : évolution']]) {
+      await S.$(`#st .stTab[data-t="${t}"]`).click(); await S.attendre(700);
+      await S.photos('statistiques-' + nom, titre, '#st');
+    }
+    await S.defiler('#st', 'haut'); await S.page.evaluate(() => document.querySelector('#stBody [data-pt]')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))); await S.attendre(400);
+    await S.photo('statistiques-evolution-point', 'Statistiques : une partie sur la courbe');
+    await S.$('#stBody [data-pc]').first().click(); await S.attendre(400);
+    await S.photo('statistiques-parcours', 'Statistiques : choisir un parcours');
+  } },
+
+  { id: 'clubs', titre: 'Pendant la partie', compte: 'alex', async jouer(S) {
+    await S.gps('phare', 1, 0);
+    await S.parcours('phare'); await S.partie(); await S.attendre(1200);
+    await S.gps('phare', 1, 215, 8); await S.avancer(4 * 6e4); await S.marquer(); await S.attendre(5300);
+    await S.page.evaluate(() => window.TEE_NAV.go({ ...window.TEE_NAV.snap(), t: 'shot0' })); await S.$('#shotClubs .g [data-k]').first().waitFor();
+    await S.photo('partie-club', 'Le club d’un coup (abonné)');
+    await S.$('#shotClubs .g [data-k="DR"]').click(); await S.attendre(400);
+    await S.photo('partie-club-choisi', 'Le club choisi');
+  } },
+
+  { id: 'vip', titre: 'VIP contributeur', compte: 'sam', async jouer(S) {
+    await S.gps('phare', 1, 0);
+    await S.accueil(); await S.$('#vipA').waitFor({ state: 'visible', timeout: 15000 }); await S.attendre(400);
+    await S.photo('vip-annonce', 'Annonce du statut VIP contributeur');
+    await S.$('#vALater').click(); await S.$('#pickVip .vBand').waitFor();
+    await S.photo('vip-accueil', 'Accueil : des relevés ont reçu une réponse');
+    await S.$('#pickVip .vBand').click(); await S.$('#vipM .vRow').first().waitFor(); await S.attendre(400);
+    await S.photos('vip-releves', 'Mes relevés', '#vipM');
+    await S.$('#vMX').click(); await S.compte();
+    await S.photo('vip-compte', 'Mon compte d’un VIP contributeur');
+    await S.$('#accX').click();
+    await S.parcours('phare'); await S.partie(); await S.attendre(1200);
+    await S.gps('phare', 1, -4, 2, 3);
+    await S.menu('edit'); await S.$('#vGo').waitFor(); await S.attendre(1200);
+    await S.photo('edition', 'Édition : choisir le repère');
+    await S.$('#vipSh [data-g="depart"]').first().click(); await S.attendre(1200);
+    await S.photo('edition-depart', 'Édition : un départ');
+    await S.$('#vipSh [data-g="drapeau"]').click(); await S.attendre(600);
+    // le relevé dure vingt secondes : le téléphone donne quelques positions, puis l'heure avance
+    await S.$('#vGo').click(); await S.attendre(600);
+    for (const [s, o] of [[-4.4, 2.3], [-3.7, 1.8], [-4.2, 2.1], [-3.9, 2.4]]) await S.gps('phare', 1, s, o, 3);
+    await S.avancer(12000); await S.attendre(900);
+    await S.photo('edition-mesure', 'Édition : relevé en cours');
+    await S.avancer(9000); await S.$('#vSend').waitFor(); await S.attendre(900);
+    await S.photo('edition-resultat', 'Édition : relevé terminé');
+    await S.$('#vSend').click(); await S.$('#vFin').waitFor();
+    await S.photo('edition-envoye', 'Édition : relevé envoyé');
+    await S.$('#vFin').click(); await S.attendre(500);
+    await S.menu('edit'); await S.$('#vGo').click(); await S.attendre(600);
+    for (const [s, o] of [[-4.4, 2.3], [-9, 7], [2, -6], [-7, -5]]) await S.gps('phare', 1, s, o, 24);
+    await S.avancer(21000); await S.$('#vRe').waitFor(); await S.attendre(700);
+    await S.photo('edition-imprecis', 'Édition : relevé trop imprécis');
+  } },
+
+  { id: 'master', titre: 'Espace master', compte: 'master', async jouer(S) {
+    await S.gps('phare', 1, 0);
+    await S.accueil(); await S.$('#pickVip .vBand').waitFor({ timeout: 15000 });
+    await S.photo('master-accueil', 'Accueil du master : relevés à valider');
+    await S.compte();
+    await S.photo('master-compte', 'Mon compte du master');
+    await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
+    await S.photos('master-demandes', 'Demandes de relevés', '#vipM');
+    await S.defiler('#vipM', 'haut'); await S.$('#vipM [data-r]').first().click(); await S.$('#vVal').waitFor(); await S.attendre(1500);
+    await S.photo('master-demande', 'Une demande de relevé');
+    await S.$('#vRef').click(); await S.$('#vRfT').waitFor(); await S.$('#vipM [data-rs]').first().click(); await S.attendre(300);
+    await S.photo('master-refuser', 'Refuser un relevé');
+    await S.$('#vRfNo').click(); await S.$('#vDB').click();
+    await S.$('#vipM [data-r="4"]').click(); await S.$('#vDB').waitFor(); await S.attendre(1500);
+    await S.photo('master-releve-refuse', 'Un relevé déjà refusé');
+    await S.$('#vDB').click();
+    await S.$('#vipM [data-t="ret"]').click(); await S.$('#vipM .vRet').first().waitFor();
+    await S.photo('master-retours', 'Retours des joueurs');
+    await S.$('#vipM [data-t="cpt"]').click(); await S.$('#vipM .vCand').first().waitFor();
+    await S.photos('master-joueurs', 'Joueurs et candidatures', '#vipM');
+    await S.$('#vipM [data-sw]:not(.on)').first().click(); await S.$('#vCfOk').waitFor();
+    await S.photo('master-nommer', 'Nommer un VIP contributeur');
+    await S.$('#vCfNo').click(); await S.$('#vipM [data-sw].on').first().click(); await S.$('#vCfOk').waitFor();
+    await S.photo('master-retirer', 'Retirer le statut');
+    await S.$('#vCfNo').click(); await S.$('#vQ').fill('zzz'); await S.$('#vipM .vEmpty').waitFor();
+    await S.photo('master-recherche-vide', 'Recherche d’un joueur sans résultat');
+    await S.$('#vMX').click(); await S.$('#accX').click().catch(() => {});
+    // en partie : le master peut poser un repère à la main, sans GPS
+    await S.parcours('phare'); await S.partie(); await S.attendre(1200);
+    await S.menu('edit'); await S.$('#vGo').click(); await S.$('#vipSh [data-m="main"]').click(); await S.attendre(1200);
+    await S.photo('edition-main', 'Édition à la main (master)');
+    await S.$('#vPose').click(); await S.$('#vSend').waitFor(); await S.attendre(900);
+    await S.photo('edition-main-resultat', 'Édition à la main : emplacement choisi');
+    await S.$('#vSend').click(); await S.$('#vFin').waitFor();
+    await S.photo('edition-applique', 'Édition : appliqué');
+  } },
 ];
+
+// accueil d'un joueur connecté : la ligne « Ton jeu » affiche sa dernière partie une fois relue sur le serveur
+async function dernierePartie(S) {
+  await S.page.waitForFunction(() => /\d/.test(document.querySelector('#pickList [data-act="jeu"] b')?.textContent || ''), null, { timeout: 15000 });
+  await S.attendre(400);
+}
