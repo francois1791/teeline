@@ -1,0 +1,59 @@
+{
+ "parcours": "saintnomrouge",
+ "nom": "Golf de Saint-Nom-la-Bretèche · Rouge",
+ "lieu": "Saint-Nom-la-Bretèche (Yvelines)",
+ "site": "https://www.golfdesaintnomlabreteche.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfdesaintnomlabreteche.com/",
+  "document": "https://www.golfdesaintnomlabreteche.com/wp-content/uploads/2023/08/Carte-score-Rouge.pdf",
+  "releve_le": "2026-12-21",
+  "note": "Carte du club. Les couleurs ne sont pas imprimées : blanc, jaune, bleu, rouge dans l'ordre des lignes."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3041,
+   3014
+  ],
+  "yellow": [
+   2838,
+   2818
+  ],
+  "blue": [
+   2636,
+   2655
+  ],
+  "red": [
+   2405,
+   2367
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 332, "yellow": 317, "blue": 307, "red": 297},
+  {"n": 2, "par": 4, "hcp": 11, "white": 362, "yellow": 336, "blue": 316, "red": 304},
+  {"n": 3, "par": 3, "hcp": 9, "white": 148, "yellow": 135, "blue": 124, "red": 96},
+  {"n": 4, "par": 4, "hcp": 3, "white": 365, "yellow": 349, "blue": 340, "red": 306},
+  {"n": 5, "par": 5, "hcp": 17, "white": 429, "yellow": 401, "blue": 369, "red": 321},
+  {"n": 6, "par": 4, "hcp": 1, "white": 369, "yellow": 338, "blue": 306, "red": 258},
+  {"n": 7, "par": 5, "hcp": 13, "white": 493, "yellow": 454, "blue": 426, "red": 395},
+  {"n": 8, "par": 4, "hcp": 5, "white": 375, "yellow": 359, "blue": 315, "red": 309},
+  {"n": 9, "par": 3, "hcp": 7, "white": 168, "yellow": 149, "blue": 133, "red": 119},
+  {"n": 10, "par": 4, "hcp": 4, "white": 362, "yellow": 339, "blue": 299, "red": 279},
+  {"n": 11, "par": 4, "hcp": 18, "white": 333, "yellow": 320, "blue": 309, "red": 286},
+  {"n": 12, "par": 5, "hcp": 14, "white": 495, "yellow": 447, "blue": 440, "red": 380},
+  {"n": 13, "par": 3, "hcp": 6, "white": 176, "yellow": 154, "blue": 134, "red": 106},
+  {"n": 14, "par": 4, "hcp": 10, "white": 324, "yellow": 314, "blue": 296, "red": 250},
+  {"n": 15, "par": 4, "hcp": 2, "white": 357, "yellow": 341, "blue": 328, "red": 312},
+  {"n": 16, "par": 3, "hcp": 8, "white": 170, "yellow": 154, "blue": 141, "red": 126},
+  {"n": 17, "par": 5, "hcp": 16, "white": 460, "yellow": 424, "blue": 415, "red": 355},
+  {"n": 18, "par": 4, "hcp": 12, "white": 337, "yellow": 325, "blue": 293, "red": 273}
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "chantilly",
+ "nom": "Golf de Chantilly",
+ "parcours": "Vineuil",
+ "court": "Chantilly Vineuil",
+ "ville": "Vineuil-Saint-Firmin",
+ "zone": "Oise",
+ "cle": "golfChantilly",
+ "osm": {
+  "fichier": "golf-de-chantilly-r19214277.osm",
+  "rel": "19214277"
+ },
+ "borner_departs": true
+}

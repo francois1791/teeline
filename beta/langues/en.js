@@ -113,6 +113,7 @@ TeeL.dico('en', {
 'TOUS': 'ALL',
 '{0}, {n} parcours|{0}, {n} parcours': ['{0}, {n} course', '{0}, {n} courses'],
 '{n} parcours|{n} parcours': ['{n} course', '{n} courses'],
+'Appeler': 'Call',
 'GOLFS': 'CLUBS',
 'Sources': 'Sources',
 "Vent : prévisions de MET Norway, l'institut météorologique norvégien (licence CC BY 4.0).": 'Wind: forecasts from MET Norway, the Norwegian Meteorological Institute (CC BY 4.0 licence).',
