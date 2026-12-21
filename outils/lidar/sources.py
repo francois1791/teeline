@@ -42,6 +42,9 @@ SOURCES = {
     'ni': dict(module='fetch_ni', photo='https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ni_dop20&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · LGLN (2026), CC BY 4.0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geoinformation und Landesvermessung Niedersachsen (LGLN (2026), CC BY 4.0 ; relief à la maille 1 m).",
                court='LGLN (DGM1, DOM1)', nom_photo='photo aérienne du LGLN'),
+    'sn': dict(module='fetch_sn', photo='https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sn_dop_020&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoSN, dl-de/by-2-0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geobasisinformation Sachsen (GeoSN, dl-de/by-2-0 ; relief à la maille 1 m).",
+               court='GeoSN (DGM1, DOM1)', nom_photo='photo aérienne du GeoSN'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

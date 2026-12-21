@@ -1,0 +1,18 @@
+{
+ "id": "elbflorenz",
+ "court": "Dresden Elbflorenz",
+ "cle": "golfElbflorenz",
+ "osm": {
+  "fichier": "golfclub-dresden-elbflorenz-e-v-w23423168.osm",
+  "way": "23423168"
+ },
+ "nom": "Golfclub Dresden Elbflorenz",
+ "club_court": "Dresden Elbflorenz",
+ "ville": "Possendorf",
+ "zone": "Saxe",
+ "pays": "Allemagne",
+ "region": "Saxe",
+ "relief": "sn",
+ "tel": "+49352062430",
+ "borner_departs": true
+}
