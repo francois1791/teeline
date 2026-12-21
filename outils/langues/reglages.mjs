@@ -35,4 +35,6 @@ export const IGNORER = [
   // rangement de la liste des parcours : le pays d'un parcours est une étiquette que le code compare, comme la table des parcours.
   // Son nom se traduit là où il s'affiche (TeeL.nom, par une retouche).
   { fichier: 'index.html', cle: 'Île Maurice', extrait: 'const HORS=' }, { fichier: 'index.html', cle: 'France', extrait: 'HORS.includes(c.zone)' },
+  // app Android : style de la barre d'état (SystemBars), une valeur technique
+  { fichier: 'index.html', cle: 'LIGHT', extrait: 'setStyle(' },
 ];
