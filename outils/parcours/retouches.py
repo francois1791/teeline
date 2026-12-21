@@ -25,9 +25,13 @@ for a in S.get('areas',[]):
     else: D['areas'].append(n);print('surface ajoutée',a['id'],a['k'],len(n['p']),'points')
 H={h['n']:h for h in D['holes']}
 for n,p in S.get('lines',{}).items():
-    h=H[int(n)];h['p']=[r1(q) for q in p];L=sum(math.dist(h['p'][i],h['p'][i+1]) for i in range(len(h['p'])-1))
+    h=H[int(n)];vieux=h['p'][-1];h['p']=[r1(q) for q in p];L=sum(math.dist(h['p'][i],h['p'][i+1]) for i in range(len(h['p'])-1))
     print('trou',n,'ligne',round(L),'m, carte',h['dist'])
-    if len(D.get('pins',[]))==len(D['holes']): D['pins'][D['holes'].index(h)]=h['p'][-1]
+    # les drapeaux ne suivent pas l'ordre des trous : on déplace celui qui était au bout de l'ancienne ligne
+    if D.get('pins'):
+        i=min(range(len(D['pins'])),key=lambda i:math.dist(D['pins'][i],vieux))
+        if math.dist(D['pins'][i],vieux)<15: D['pins'][i]=h['p'][-1]
+        else: print('trou',n,'drapeau introuvable près de l\'ancienne ligne, À VÉRIFIER')
 for n,t in S.get('tees',{}).items():
     D['tees']=[x for x in D['tees'] if x.get('h')!=int(n)]+[{'c':c,'p':r1(p),'h':int(n)} for c,p in t.items()]
     print('trou',n,'repères',list(t))

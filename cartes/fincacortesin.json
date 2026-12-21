@@ -1,0 +1,40 @@
+{
+ "parcours": "fincacortesin",
+ "nom": "Finca Cortesín Golf Club",
+ "lieu": "Casares (Andalousie), Espagne",
+ "site": "https://fincacortesin.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23404-finca-cortesin-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6351 / 5884 / 5215 / 4852 m). La série noire n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 395, "yellow": 374, "blue": 312, "red": 286},
+  {"n": 2, "par": 3, "hcp": 7, "white": 197, "yellow": 173, "blue": 148, "red": 125},
+  {"n": 3, "par": 5, "hcp": 3, "white": 457, "yellow": 450, "blue": 435, "red": 408},
+  {"n": 4, "par": 4, "hcp": 15, "white": 299, "yellow": 256, "blue": 215, "red": 192},
+  {"n": 5, "par": 5, "hcp": 11, "white": 516, "yellow": 462, "blue": 447, "red": 424},
+  {"n": 6, "par": 3, "hcp": 13, "white": 205, "yellow": 178, "blue": 151, "red": 122},
+  {"n": 7, "par": 4, "hcp": 1, "white": 429, "yellow": 409, "blue": 372, "red": 351},
+  {"n": 8, "par": 5, "hcp": 5, "white": 513, "yellow": 486, "blue": 445, "red": 430},
+  {"n": 9, "par": 4, "hcp": 17, "white": 322, "yellow": 311, "blue": 265, "red": 253},
+  {"n": 10, "par": 3, "hcp": 10, "white": 203, "yellow": 172, "blue": 140, "red": 107},
+  {"n": 11, "par": 5, "hcp": 2, "white": 548, "yellow": 510, "blue": 434, "red": 427},
+  {"n": 12, "par": 3, "hcp": 6, "white": 202, "yellow": 163, "blue": 140, "red": 118},
+  {"n": 13, "par": 4, "hcp": 16, "white": 335, "yellow": 322, "blue": 274, "red": 243},
+  {"n": 14, "par": 4, "hcp": 14, "white": 318, "yellow": 275, "blue": 235, "red": 221},
+  {"n": 15, "par": 4, "hcp": 4, "white": 408, "yellow": 393, "blue": 342, "red": 339},
+  {"n": 16, "par": 4, "hcp": 12, "white": 381, "yellow": 373, "blue": 306, "red": 283},
+  {"n": 17, "par": 3, "hcp": 18, "white": 144, "yellow": 127, "blue": 112, "red": 109},
+  {"n": 18, "par": 5, "hcp": 8, "white": 479, "yellow": 450, "blue": 442, "red": 414}
+ ]
+}

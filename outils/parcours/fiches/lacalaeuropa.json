@@ -1,0 +1,40 @@
+{
+ "id": "lacalaeuropa",
+ "nom": "La Cala Resort",
+ "ville": "Mijas",
+ "tel": "+34952669016",
+ "parcours": "Campo Europa",
+ "club_court": "La Cala",
+ "court": "La Cala Europa",
+ "cle": "golfLacalaeuropa",
+ "osm": {
+  "fichier": "la-cala-resort-r3308721.osm",
+  "way": "170989070"
+ },
+ "trous": {
+  "1": "170989066",
+  "2": "170989069",
+  "3": "170989083",
+  "4": "170989076",
+  "5": "170989074",
+  "6": "170989087",
+  "7": "170989073",
+  "8": "170989094",
+  "9": "170989075",
+  "10": "170989099",
+  "11": "170989085",
+  "12": "170989084",
+  "13": "170989091",
+  "14": "170989079",
+  "15": "170989081",
+  "16": "170989068",
+  "17": "170989065",
+  "18": "170989067"
+ },
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true
+}
