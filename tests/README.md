@@ -94,6 +94,7 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 | `e2e/09-robustesse.spec.mjs` | 300 gestes au hasard en pleine partie : touchers, appuis longs, glissés (le « singe ») |
 | `e2e/10-corrections.spec.mjs` | corrections P-01, P-03 et P-05 du rapport (GPS d'iOS avec un faux iPhone, liens dans l'app, raison du GPS sous la distance) ; sautés tant que l'app testée n'a pas ces corrections |
 | `e2e/11-catalogue.spec.mjs` | chaque parcours du catalogue : il s'ouvre avec sa carte, la partie démarre, la distance est juste, la balle se marque |
+| `e2e/12-app-legere.spec.mjs` | l'app iPhone ou Android légère (faux téléphone) : parcours absent de l'app téléchargé à la première ouverture, gardé, rejoué sans réseau, mis à jour quand le site change ; site web inchangé |
 | `base/` | base de test locale : ses règles d'accès (`regles-acces`), une ligne de vent par parcours (`vent`) |
 | `statique/` | contrôles des fichiers, sans navigateur : les 4 premiers parcours en détail (`donnees`), tous les parcours du catalogue (`catalogue`), secrets, projet iPhone |
 | `outils/` | le petit serveur local, le faux Supabase, le catalogue des parcours (`catalogue.mjs`), les fonctions communes (`aide.mjs`) |

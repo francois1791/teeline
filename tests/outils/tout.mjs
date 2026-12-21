@@ -14,7 +14,7 @@ const lancer = (titre, cmd, args) => {
 const installe = b => { try { return fs.existsSync(b.executablePath()); } catch (e) { return false; } };
 
 lancer('Base de données : règles d\'accès, vent de chaque parcours (base de test locale, rien sur le serveur réel)', 'node', ['--test', 'base/regles-acces.test.mjs', 'base/vent.test.mjs']);
-lancer('Fichiers : données des parcours, catalogue complet, secrets, app installée, projet iPhone', 'node', ['--test', 'statique/donnees.test.mjs', 'statique/catalogue.test.mjs', 'statique/securite.test.mjs', 'statique/fichiers.test.mjs']);
+lancer('Fichiers : données des parcours, catalogue complet, secrets, app installée, projet iPhone', 'node', ['--test', 'statique/donnees.test.mjs', 'statique/catalogue.test.mjs', 'statique/securite.test.mjs', 'statique/fichiers.test.mjs', 'statique/app-legere.test.mjs']);
 const projets = [];
 if (installe(chromium)) projets.push('--project=chromium'); else console.log('\nChromium absent : lancez une fois « npx playwright install chromium ».');
 if (installe(webkit)) projets.push('--project=webkit'); else console.log('\nWebKit (Safari) absent : sur le Mac, lancez une fois « npx playwright install webkit ».');
