@@ -16,6 +16,7 @@ court, ville, zone, cle (préfixe des réglages gardés dans le téléphone), pr
 import sys, os, re, json
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.normpath(ICI + '/../..')
+sys.path.insert(0, RAC + '/outils/lidar'); import sources
 FR = dict(white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange', black='noir')
 FRP = dict(white='blancs', yellow='jaunes', blue='bleus', red='rouges', orange='orange')
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
@@ -47,7 +48,8 @@ def entree(cid):
     sub = f'{ville} · {club} · {nh} trous · par {par}' if parc else f'{ville} · {nh} trous · par {par}'
     kinds = {a['k'] for a in D['areas']}
     quoi = ['Greens'] + [n for k, n in (('tee', 'départs'), ('bunker', 'bunkers'), ('fairway', 'fairways'), ('water', "obstacles d'eau")) if k in kinds]
-    notes = ["Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m)."]
+    S = sources.SOURCES.get(F.get('relief'), sources.IGN)
+    notes = [S['relief']]
     notes.append(f"{', '.join(quoi)} et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL)." + (' ' + F['note_trace'] if F.get('note_trace') else ''))
     coul = ', '.join(FR[c] for c in tees)
     a, m, j = K['source']['releve_le'].split('-'); date = f'{int(j)} {MOIS[int(m) - 1]} {a}'
@@ -68,8 +70,9 @@ def entree(cid):
     pr = D['proj']
     l1 = (f" {cid}:{{ll:[{pr['lat0']:.5f},{pr['lon0']:.5f}],lidar:'lidar/{cid}/',nh:{nh},par:{par},len:{js(milliers(total) + ' m')},lenT:{js(FRP[main])},"
           f"full:{js(club)},zone:{js(F['zone'])},pk:{js(pk)},file:'data-{cid}.json',name:{js(parc or club)},short:{js(court)},sub:{js(sub)},"
-          f"key:{js(F['cle'])},tees:[{','.join(js(t) for t in tees)}],main:{js(main)},")
-    l2 = '  notes:[' + ','.join(js(n) for n in notes) + ']},'
+          f"key:{js(F['cle'])},tees:[{','.join(js(t) for t in tees)}],main:{js(main)},"
+          + ''.join(f"{k}:{js(F[k])}," for k in ('pays', 'region') if F.get(k)))   # hors de France : pays et région forcés
+    l2 = '  ' + (f"cr:{js(S['cr'])}," if S['cr'] else '') + 'notes:[' + ','.join(js(n) for n in notes) + ']},'
     return F, D, l1 + '\n' + l2, [h['par'] for h in H]
 
 

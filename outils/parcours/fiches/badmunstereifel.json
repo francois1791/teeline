@@ -1,0 +1,17 @@
+{
+ "id": "badmunstereifel",
+ "nom": "Golfanlage Bad Münstereifel",
+ "court": "Bad Münstereifel",
+ "ville": "Bad Münstereifel",
+ "zone": "Rhénanie-du-Nord-Westphalie",
+ "pays": "Allemagne",
+ "region": "Rhénanie-du-Nord-Westphalie",
+ "cle": "golfBadMunstereifel",
+ "osm": {
+  "fichier": "golfanlage-bad-munstereifel-w108344718.osm",
+  "way": "108344718"
+ },
+ "relief": "nrw",
+ "tel": "+4922532714",
+ "borner_departs": true
+}
