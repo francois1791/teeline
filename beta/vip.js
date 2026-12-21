@@ -9,6 +9,7 @@ import {ON,client} from './compte.js';
 import {profilLocal} from './clubs.js';
 import {SUPABASE_URL,SUPABASE_KEY} from './config.js';
 import {nomParcours} from './parcours.js';
+import {lire} from './fichiers.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +67,7 @@ const ic=(n,s=18,w=2.4)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fi
 const PALC={course:'#e4dac2',fairway:'#ddd1b2',green:'#d4c6a3',tee:'#d4c6a3',bunker:'#f1eadb',water:'#c8d2cf',grove:'#dacfb5',wood:'#dacfb5',scrub:'#ded3ba'};
 const ORDRE=['course','grove','wood','scrub','fairway','water','tee','green','bunker'];
 const datas={};
-export async function donnees(g){if(datas[g])return datas[g];const r=await fetch(RACINE+FICHIER[g]);return datas[g]=await r.json();}
+export async function donnees(g){if(datas[g])return datas[g];const r=await lire(RACINE+FICHIER[g]);return datas[g]=await r.json();}
 export function memoriser(g,D){datas[g]=D;}
 // carte 2D d'un petit coin du parcours : le trou pointe vers le haut ; marqueurs en coordonnées locales
 function carte(cv,D,n,pts,{marge=26,min=50}={}){
