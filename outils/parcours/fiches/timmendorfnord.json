@@ -1,0 +1,40 @@
+{
+ "id": "timmendorfnord",
+ "parcours": "Nordplatz",
+ "court": "Timmendorfer Strand Nord",
+ "cle": "golfTimmendorfNord",
+ "osm": {
+  "fichier": "golfresort-strandgrun-timmendorfer-strand-w28196779.osm",
+  "way": "28196779"
+ },
+ "trous": {
+  "1": "1084719868",
+  "2": "1084724359",
+  "3": "1084724356",
+  "4": "1084724354",
+  "5": "1084724351",
+  "6": "1084724349",
+  "7": "1084724346",
+  "8": "1084724343",
+  "9": "1084726535",
+  "10": "1084726532",
+  "11": "1084726529",
+  "12": "1084726526",
+  "13": "1084726523",
+  "14": "1084726521",
+  "15": "1084727095",
+  "16": "1084727092",
+  "17": "1084727089",
+  "18": "1084727087"
+ },
+ "hors_contour": true,
+ "nom": "Golfresort Strandgrün Timmendorfer Strand",
+ "club_court": "Strandgrün",
+ "ville": "Timmendorfer Strand",
+ "zone": "Schleswig-Holstein",
+ "pays": "Allemagne",
+ "region": "Schleswig-Holstein",
+ "relief": "sh",
+ "tel": "+494503704400",
+ "borner_departs": true
+}
