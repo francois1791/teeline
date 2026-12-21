@@ -1,0 +1,39 @@
+{
+ "id": "langenstein",
+ "nom": "Country Club Schloss Langenstein",
+ "club_court": "Langenstein",
+ "court": "Langenstein",
+ "ville": "Orsingen-Nenzingen",
+ "zone": "Bade-Wurtemberg",
+ "pays": "Allemagne",
+ "region": "Bade-Wurtemberg",
+ "cle": "golfLangenstein",
+ "osm": {
+  "fichier": "golfplatz-schloss-langenstein-r1587257.osm",
+  "rel": "1587257"
+ },
+ "trous": {
+  "1": "1546799998",
+  "2": "1546805061",
+  "3": "1546791168",
+  "4": "1546796170",
+  "5": "1546796181",
+  "6": "1546796188",
+  "7": "1546796194",
+  "8": "1546799981",
+  "9": "1546799989",
+  "10": "1546805076",
+  "11": "1546805084",
+  "12": "1546783541",
+  "13": "1546791155",
+  "14": "1223301705",
+  "15": "1546783536",
+  "16": "1546783522",
+  "17": "1546783509",
+  "18": "1546780326"
+ },
+ "relief": "bw",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+49777450651"
+}

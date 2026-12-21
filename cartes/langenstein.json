@@ -1,0 +1,40 @@
+{
+ "parcours": "langenstein",
+ "nom": "Country Club Schloss Langenstein",
+ "lieu": "Orsingen-Nenzingen (Bade-Wurtemberg), Allemagne",
+ "site": "https://www.schloss-langenstein.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfpass.com/courses/30764-schloss-langenstein-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte du parcours de championnat relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6341 m blancs, 5961 m jaunes, 5268 m rouges). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 382, "yellow": 355, "blue": 332, "red": 332},
+  {"n": 2, "par": 4, "hcp": 3, "white": 396, "yellow": 372, "blue": 324, "red": 324},
+  {"n": 3, "par": 5, "hcp": 7, "white": 486, "yellow": 466, "blue": 466, "red": 413},
+  {"n": 4, "par": 4, "hcp": 13, "white": 346, "yellow": 319, "blue": 279, "red": 279},
+  {"n": 5, "par": 3, "hcp": 11, "white": 203, "yellow": 188, "blue": 154, "red": 154},
+  {"n": 6, "par": 4, "hcp": 9, "white": 364, "yellow": 333, "blue": 293, "red": 293},
+  {"n": 7, "par": 3, "hcp": 17, "white": 137, "yellow": 117, "blue": 96, "red": 96},
+  {"n": 8, "par": 4, "hcp": 1, "white": 360, "yellow": 343, "blue": 302, "red": 302},
+  {"n": 9, "par": 5, "hcp": 15, "white": 433, "yellow": 433, "blue": 411, "red": 380},
+  {"n": 10, "par": 4, "hcp": 6, "white": 399, "yellow": 374, "blue": 343, "red": 343},
+  {"n": 11, "par": 4, "hcp": 16, "white": 339, "yellow": 320, "blue": 275, "red": 275},
+  {"n": 12, "par": 4, "hcp": 8, "white": 391, "yellow": 372, "blue": 336, "red": 336},
+  {"n": 13, "par": 3, "hcp": 18, "white": 170, "yellow": 160, "blue": 136, "red": 136},
+  {"n": 14, "par": 5, "hcp": 10, "white": 467, "yellow": 452, "blue": 452, "red": 408},
+  {"n": 15, "par": 5, "hcp": 4, "white": 536, "yellow": 505, "blue": 443, "red": 443},
+  {"n": 16, "par": 3, "hcp": 14, "white": 201, "yellow": 180, "blue": 155, "red": 168},
+  {"n": 17, "par": 4, "hcp": 2, "white": 416, "yellow": 390, "blue": 346, "red": 346},
+  {"n": 18, "par": 4, "hcp": 12, "white": 317, "yellow": 304, "blue": 253, "red": 253}
+ ]
+}
