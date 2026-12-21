@@ -9,6 +9,7 @@
 // Le contrôle charge le vrai beta/langue.js : ce qu'il vérifie est ce que l'app exécute.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { RACINE, chargerLangue, enChaine } from './commun.mjs';
 import { recenser } from './recenser.mjs';
 
@@ -119,5 +120,14 @@ for (const code of codes) {
   if (a('--longs') && I.length) { console.log(`  ${I.length} traduction(s) nettement plus longue(s) que le français (lettres : français → traduction) :`); for (const [, x] of I.sort((x, y) => y[0] - x[0])) console.log('    ' + x); }
   if (a('--notes') && notes) for (const [id, fr, s] of notes) console.log(`  [${id}] ${fr}\n      → ${s}`);
   if (E.length) echec = true; else console.log(`  Tout est traduit${A.length ? '' : ', rien à signaler'}.`);
+}
+// Les quatre pages d'information ont leur outil (outils/pages/pages_info.py, anglais dans pages_en.py) : il dit si les
+// pages sont à refaire et si leur traduction suit. On le lance ici pour qu'un seul contrôle couvre tout ce qui se lit.
+const PAGES = path.join(APP, '..', 'outils', 'pages', 'pages_info.py');
+if (!opt('--langue') && fs.existsSync(PAGES)) {
+  const r = spawnSync('python3', [PAGES, '--controle'], { encoding: 'utf8' });
+  console.log(`\n== pages d'information`);
+  if (r.error) console.log('  python3 introuvable : contrôle des pages sauté.');
+  else { console.log('  ' + `${r.stdout}${r.stderr}`.trim().replace(/\n/g, '\n  ')); if (r.status) echec = true; }
 }
 process.exit(echec ? 1 : 0);
