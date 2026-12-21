@@ -53,6 +53,8 @@ def entree(cid):
     site = re.sub(r'^https?://(www[.])?|/$', '', K['site'])
     if K['source'].get('genre') == 'OpenStreetMap':
         notes.append(f"Par, handicaps et distances ({coul}) : relevés dans OpenStreetMap, à confirmer avec la carte de score du club.")
+    elif K['source'].get('genre') == 'page publique':
+        notes.append(f"Par, handicaps et distances ({coul}) : carte de score publique (relevée le {date}), à confirmer avec la carte du club." + (' ' + F['note_carte'] if F.get('note_carte') else ''))
     else:
         notes.append(f"Par, handicaps et distances ({coul}) : carte de score du club ({site}, relevée le {date})." + (' ' + F['note_carte'] if F.get('note_carte') else ''))
     est = sum(1 for t in D['tees'] if t.get('est')); tot = len(D['tees'])

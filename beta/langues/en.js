@@ -200,7 +200,6 @@ TeeL.dico('en', {
 'Drop noté': 'Drop recorded',
 '{0}{1} coup noté': 'Shot {0} recorded',
 'Annuler|défaire': 'Undo',
-'Maintenez le panneau pour marquer votre balle.': 'Press and hold the panel to mark your ball.',
 "Touchez d'abord la carte pour placer votre balle.": 'Tap the map first to place your ball.',
 "Hors limites ou perdue : rejouez de l'endroit précédent.": 'Out of bounds or lost: play again from the previous spot.',
 "Hors limites ou perdue : retournez à l'endroit du coup précédent pour rejouer.": 'Out of bounds or lost: go back to where you played your previous shot and play again.',
@@ -670,6 +669,7 @@ TeeL.dico('en', {
 'Départs dessinés en green dans OpenStreetMap : reclassés en départs.': 'Tees drawn as greens in OpenStreetMap: reclassified as tees.',
 'Trou 18 : départs blanc et jaune (163 m et 153 m) placés par estimation derrière le green du 17.': 'Hole 18: white and yellow tees (163 m and 153 m) placed by estimate behind the 17th green.',
 "Trous 6 et 18 : départs estimés, la ligne d'OpenStreetMap commence plus près du green que la carte.": 'Holes 6 and 18: tees estimated, the OpenStreetMap line starts closer to the green than the scorecard.',
+"Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Several OpenStreetMap lines of play are shorter than the scorecard: back tees placed at the start of the line.',
 }, {
 // Notes des parcours : phrases à trous, essayées dans cet ordre quand la phrase entière n'est pas dans la liste ci-dessus.
 // Les trous {0}, {1}… prennent une liste (« blanc, jaune et rouge »), une date, un nombre ou un nom ; chaque élément est
@@ -681,6 +681,10 @@ motifs: [
    'Par, stroke indexes and distances ({0}): club scorecard ({1}, read on {2}).'],
   ['Par, handicaps et distances ({0}) : carte de score {1} du club ({2}, relevée le {3}).',
    'Par, stroke indexes and distances ({0}): {1} club scorecard ({2}, read on {3}).'],
+  ['Par, handicaps et distances ({0}) : carte de score publique (relevée le {1}), à confirmer avec la carte du club.',
+   'Par, stroke indexes and distances ({0}): public scorecard (read on {1}), to be confirmed against the club scorecard.'],
+  ["Trous {0} : la ligne de jeu d'OpenStreetMap est plus courte que la carte ; départs arrière posés au début de la ligne.",
+   'Holes {0}: the OpenStreetMap line of play is shorter than the scorecard; back tees placed at the start of the line.'],
   ['Par, handicaps et distances ({0}) : relevés dans OpenStreetMap, à confirmer avec la carte de score du club.',
    'Par, stroke indexes and distances ({0}): taken from OpenStreetMap, to be confirmed against the club scorecard.'],
   ['Pas de repères de départ dans OpenStreetMap : {0} repères estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).',

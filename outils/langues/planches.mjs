@@ -260,17 +260,83 @@ RAPPORT.bilan = { manques: Object.fromEntries(bilan.manques), erreurs: bilan.err
 fs.writeFileSync(path.join(SORTIE, 'rapport.json'), JSON.stringify(RAPPORT));
 
 /* ---------- la planche : chaque écran, français à gauche, l'autre langue à droite ---------- */
-const NOMS = { fr: 'Français', en: 'English' };
+// Une page seule (planche.html) à côté des dossiers de photos : elle s'ouvre telle quelle, ou se publie avec ses photos.
+// « <!-- note --> » marque l'endroit où glisser un mot d'accompagnement avant de l'envoyer à quelqu'un.
+const NOMS = { fr: 'Français', en: 'English' }, EN_FRANCAIS = { fr: 'français', en: 'anglais' };
+const enLangues = LANGUES.map(l => 'en ' + (EN_FRANCAIS[l] || NOMS[l] || l)).join(' et ');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let html = '', groupe = '';
-for (const id of RAPPORT.ordre) { const e = RAPPORT.ecrans[id];
-  if (e.groupe !== groupe) { groupe = e.groupe; html += `<h2>${esc(groupe)}</h2>`; }
-  html += `<section><h3>${esc(e.titre)}</h3><div class="paire">${LANGUES.filter(l => e[l]).map(l => `<figure><img src="${l}/${id}.jpg" alt="${esc(e.titre)} (${NOMS[l] || l})" loading="lazy" width="393" height="852"><figcaption>${NOMS[l] || l}</figcaption></figure>`).join('')}</div></section>`; }
-fs.writeFileSync(path.join(SORTIE, 'planche.html'), `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tee Line : planches ${LANGUES.map(l => NOMS[l] || l).join(' / ')}</title>
-<style>body{margin:0;padding:24px 16px 64px;background:#f3eee2;color:#2b2a26;font:15px/1.5 system-ui,sans-serif}main{max-width:860px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 8px;color:#6b665a}
-h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid #2b2a26;border-bottom:1px solid #2b2a26;padding:8px 0;margin:48px 0 8px}h3{font-size:15px;font-weight:600;margin:24px 0 10px}
-.paire{display:grid;grid-template-columns:repeat(${LANGUES.length},minmax(0,1fr));gap:12px}figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid #2b2a26;background:#ece4d2}figcaption{font-size:12px;color:#6b665a;margin-top:4px}</style></head>
-<body><main><h1>Tee Line : ${LANGUES.map(l => NOMS[l] || l).join(' / ')}</h1><p>${RAPPORT.ordre.length} écrans, les mêmes dans chaque langue. Joueurs, parties et relevés sont inventés.</p>${html}</main></body></html>`);
+const ancre = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const groupes = []; for (const id of RAPPORT.ordre) { const g = RAPPORT.ecrans[id].groupe; (groupes.find(x => x.nom === g) || groupes[groupes.push({ nom: g, ids: [] }) - 1]).ids.push(id); }
+const nEcrans = n => `${n} écran${n > 1 ? 's' : ''}`, cote = 393, haut = 852;
+const figure = (id, e, l) => `<figure><img src="${l}/${id}.jpg" alt="${esc(e.titre)} (${NOMS[l] || l})" loading="lazy" decoding="async" width="${cote}" height="${haut}"><figcaption>${NOMS[l] || l}</figcaption></figure>`;
+const sommaire = groupes.map((g, i) => `<a href="#${ancre(g.nom)}"><b>${i + 1}</b><span>${esc(g.nom)}</span><em>${g.ids.length}</em></a>`).join('');
+const corps = groupes.map((g, i) => `<section id="${ancre(g.nom)}"><div class="tete"><b>${i + 1}</b><h2>${esc(g.nom)}</h2><em>${nEcrans(g.ids.length)}</em></div>${g.ids.map(id => { const e = RAPPORT.ecrans[id];
+  return `<article><h3>${esc(e.titre)}</h3><div class="paire">${LANGUES.filter(l => e[l]).map(l => figure(id, e, l)).join('')}</div></article>`; }).join('')}</section>`).join('\n');
+const titrePage = `Tee Line : tous les écrans, ${enLangues}`;
+fs.writeFileSync(path.join(SORTIE, 'planche.html'), `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(titrePage)}</title>
+<meta name="claude:search" content="Planches de contrôle de l'application de golf Tee Line : chaque écran de l'app photographié dans chaque langue, côte à côte, sur un écran de téléphone. Les écrans sont rangés par moment d'usage : accueil, avant la partie, pendant la partie, compte, statistiques, contributeurs. Sert à relire une traduction et sa mise en page avant de la mettre en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* le papier et l'encre de Tee Line, une seule ambiance comme l'app. Une colonne : sommaire, puis un chapitre par moment d'usage, une paire de téléphones par écran */
+  --papier:#f3eee2; --carte:#ece4d2; --encre:#2b2a26; --gris:#6b665a; --filet:#cfc6b1; --orange:#e4572e;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --texte:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--papier);color:var(--encre);font:400 17px/1.5 var(--texte);padding:32px 20px 72px}
+main{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+header{display:flex;flex-direction:column;gap:10px}
+.sur{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+h1{font:500 30px/1.15 var(--mono);margin:0;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:var(--gris)}
+.note{border-left:3px solid var(--orange);padding:2px 0 2px 14px;max-width:62ch}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.note b{font-weight:600}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--encre);border-left:1px solid var(--filet)}
+nav a{display:flex;align-items:baseline;gap:10px;padding:11px 12px;border-right:1px solid var(--filet);border-bottom:1px solid var(--filet);color:inherit;text-decoration:none}
+nav a:hover,nav a:focus-visible{background:var(--carte)}
+nav b{font:500 11px/1 var(--mono);color:var(--gris);min-width:1.6em}
+nav span{flex:1;font-weight:500}
+nav em{font:500 11px/1 var(--mono);font-style:normal;color:var(--gris)}
+section{display:flex;flex-direction:column;gap:28px;scroll-margin-top:16px}
+.tete{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);padding:10px 0}
+.tete b{font:500 13px/1 var(--mono);letter-spacing:.16em;color:var(--gris)}
+.tete h2{font:600 22px/1.2 var(--texte);margin:0}
+.tete em{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--gris);margin-left:auto}
+article{display:flex;flex-direction:column;gap:10px}
+h3{font:500 17px/1.3 var(--texte);margin:0}
+.paire{display:grid;grid-template-columns:repeat(${LANGUES.length},minmax(0,1fr));gap:16px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+img{display:block;width:100%;height:auto;border:1px solid var(--encre);background:var(--carte)}
+figcaption{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+footer{font:500 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--gris);border-top:1px solid var(--filet);padding-top:14px}
+@media (max-width:420px){body{padding:24px 16px 56px}h1{font-size:24px}.paire{gap:10px}main{gap:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="sur">Tee Line · ${LANGUES.map(l => esc(NOMS[l] || l)).join(' / ')} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })}</span>
+  <h1>Tous les écrans, ${esc(enLangues)}</h1>
+  <p>${nEcrans(RAPPORT.ordre.length)}, ${LANGUES.length > 1 ? `les mêmes dans chaque langue : ${LANGUES.map((l, i) => `${i ? (i === LANGUES.length - 1 ? 'à droite ' : 'puis ') : 'à gauche '}${l === 'fr' ? 'le français' : l === 'en' ? 'l’anglais' : esc(NOMS[l] || l)}`).join(', ')}` : 'dans l’ordre où un joueur les rencontre'}. Joueurs, parties et relevés sont inventés pour la photo.</p>
+</header>
+<!-- note -->
+<nav aria-label="Sommaire">${sommaire}</nav>
+${corps}
+<footer>Photos faites par outils/langues/planches.mjs sur un écran de ${393} × ${852} points. Heure de l’app fixée au ${new Date(MAINTENANT).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })}, GPS simulé.</footer>
+</main>
+</body>
+</html>
+`);
 
 /* ---------- le résumé ---------- */
 const B = RAPPORT.bilan, titre = (n, t) => console.log(`\n== ${t} : ${n}`);

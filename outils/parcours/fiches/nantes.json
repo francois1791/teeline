@@ -1,0 +1,16 @@
+{
+ "id": "nantes",
+ "nom": "Golf de Nantes",
+ "court": "Nantes",
+ "ville": "Vigneux-de-Bretagne",
+ "zone": "Loire-Atlantique",
+ "cle": "golfNantes",
+ "osm": {
+  "fichier": "golf-de-nantes-r2606662.osm",
+  "rel": "2606662"
+ },
+ "borner_departs": true,
+ "notes_plus": [
+  "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne."
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "bonduestj",
+ "nom": "Golf de Bondues · Trent Jones",
+ "lieu": "Bondues (Nord), France",
+ "site": "https://www.golfdebondues.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/f92a1ba7-c924-40b9-a8cc-31ec35b734fb",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 472, "yellow": 441, "blue": 409, "red": 381},
+  {"n": 2, "par": 3, "hcp": 11, "white": 176, "yellow": 150, "blue": 134, "red": 112},
+  {"n": 3, "par": 4, "hcp": 15, "white": 297, "yellow": 268, "blue": 246, "red": 227},
+  {"n": 4, "par": 5, "hcp": 9, "white": 465, "yellow": 426, "blue": 386, "red": 370},
+  {"n": 5, "par": 4, "hcp": 1, "white": 393, "yellow": 354, "blue": 326, "red": 294},
+  {"n": 6, "par": 3, "hcp": 17, "white": 123, "yellow": 109, "blue": 87, "red": 68},
+  {"n": 7, "par": 4, "hcp": 3, "white": 389, "yellow": 360, "blue": 340, "red": 313},
+  {"n": 8, "par": 4, "hcp": 5, "white": 382, "yellow": 348, "blue": 327, "red": 284},
+  {"n": 9, "par": 5, "hcp": 13, "white": 450, "yellow": 427, "blue": 411, "red": 363},
+  {"n": 10, "par": 5, "hcp": 2, "white": 480, "yellow": 450, "blue": 443, "red": 396},
+  {"n": 11, "par": 3, "hcp": 8, "white": 200, "yellow": 170, "blue": 149, "red": 121},
+  {"n": 12, "par": 4, "hcp": 10, "white": 329, "yellow": 299, "blue": 283, "red": 253},
+  {"n": 13, "par": 4, "hcp": 16, "white": 314, "yellow": 285, "blue": 263, "red": 240},
+  {"n": 14, "par": 3, "hcp": 18, "white": 147, "yellow": 129, "blue": 108, "red": 97},
+  {"n": 15, "par": 5, "hcp": 14, "white": 459, "yellow": 411, "blue": 375, "red": 364},
+  {"n": 16, "par": 3, "hcp": 12, "white": 174, "yellow": 142, "blue": 124, "red": 97},
+  {"n": 17, "par": 4, "hcp": 6, "white": 336, "yellow": 311, "blue": 262, "red": 235},
+  {"n": 18, "par": 4, "hcp": 4, "white": 423, "yellow": 390, "blue": 361, "red": 336}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "fontainebleau",
+ "nom": "Golf de Fontainebleau",
+ "court": "Fontainebleau",
+ "ville": "Fontainebleau",
+ "zone": "Seine-et-Marne",
+ "cle": "golfFontainebleau",
+ "osm": {
+  "fichier": "golf-de-fontainebleau-w42287906.osm",
+  "way": "42287906"
+ },
+ "notes_plus": [
+  "Trous 15, 16 et 18 : la ligne de jeu d'OpenStreetMap est plus courte que la carte ; départs arrière posés au début de la ligne."
+ ],
+ "borner_departs": true
+}

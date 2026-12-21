@@ -1,0 +1,16 @@
+{
+ "id": "aixmarseille",
+ "nom": "Golf Club d'Aix-Marseille",
+ "court": "Aix-Marseille",
+ "ville": "Aix-en-Provence",
+ "zone": "Bouches-du-Rhône",
+ "cle": "golfAixmarseille",
+ "osm": {
+  "fichier": "golf-club-aix-marseille-w60415536.osm",
+  "way": "60415536"
+ },
+ "borner_departs": true,
+ "notes_plus": [
+  "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne."
+ ]
+}
