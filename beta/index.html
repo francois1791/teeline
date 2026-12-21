@@ -1416,6 +1416,10 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hRow.hGf .hV svg{transition:transform .18s ease-out;transform:rotate(90deg)}.hRow.hGf.op .hV svg{transform:rotate(-90deg)}
 .home .hAll .hRow.hPc{height:48px;padding-left:16px;box-shadow:inset 2px 0 0 var(--ik)}.home .hRow.hPc.in{margin-left:16px;width:calc(100% - 16px)}
 @media (prefers-reduced-motion:reduce){.hRow.hGf .hV svg{transition:none}}
+/* 21 déc. · téléphone du golf à la place des km (hors « Près de toi ») */
+.home .hRow>.hTel{justify-content:center;padding:0;color:var(--mu);transition:background .18s ease-out,color .18s ease-out}
+.home .hRow.tel>.hTel{background:var(--ik);color:var(--pp)}.home .hRow.tel .hN>b{color:var(--ik)}.home .hRow.tel .hN>s{color:var(--ik);letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.home .hRow>.hTel{transition:none}}
 .hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 
 /* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
@@ -1989,24 +1993,42 @@ function pickCourse(){return new Promise(res=>{
     'Corse':['Corse','Corse-du-Sud','Haute-Corse']};
   const RG_DE={};for(const r in REGIONS)REGIONS[r].forEach(z=>RG_DE[z]=r);
   const HORS=['Île Maurice']; // zones qui sont un pays
+  /* téléphone de l'accueil de chaque golf (OpenStreetMap ou site du club, relevés le 21 déc. 2026) ; un parcours peut donner le sien avec tel: */
+  const TEL={'Golf du Phare':'+33559037180','Golf d\'Ilbarritz':'+33559438130','Golf de Chiberta':'+33559525110','Golf d\'Arcangues':'+33559431056','Golf d\'Hossegor':'+33558435699','Golf de Seignosse':'+33558416830',
+    'Golf de Moliets':'+33558485465','Golf de Chantaco':'+33559261422','Makila Golf Club':'+33559584242','Golf Epherra':'+33559938406','Golf de Pinsolle':'+33558480392','Golf du Médoc':'+33556701190',
+    'Golf International d\'Arcachon':'+33556544400','Golf de Saintes Louis Rouyer-Guillet':'+33546742761','Golf Bluegreen Bordeaux-Lac':'+33556509272','Golf de Bondues':'+33320232062','Racing Club de France La Boulie':'+33139505941',
+    'Golf Club de Toulouse':'+33561734548','Lourdes Pyrénées Golf Club':'+33562448259','Golf de Brive Planchetorte':'+33555875757','Golf de Montauban l\'Estang':'+33563202202','UGOLF Albi Château de Lasbordes':'+33532110924',
+    'Le Golf National':'+33130433600','Golf du Stade Français Courson':'+33164588080'};
+  const tel=i=>COURSES[i].tel||TEL[golf(i)]||'',telLu=t=>t.startsWith('+33')?('0'+t.slice(3)).replace(/(\d\d)(?=\d)/g,'$1 '):t;
+  const TELI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 6.1 6.1l1.5-2.1 4.2 1.6v3.2a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4 5.6a2 2 0 0 1 2-2.1z"/></svg>';
+  const telC=i=>{const t=tel(i);return t?`<span class="hC hTel" data-tel="${t}" role="link" aria-label="Appeler ${golf(i)}">${TELI}</span>`:'<span class="hC"></span>';};
   const pays=i=>{const c=COURSES[i];return c.pays||(HORS.includes(c.zone)?c.zone:'France');};
   const region=i=>{const c=COURSES[i];return c.region||(HORS.includes(c.zone)?c.zone:RG_DE[c.zone]||c.zone);};
   const golf=i=>COURSES[i].full.split(' · ')[0];
   const trous=i=>COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · ');
+  /* l'icône téléphone : un premier toucher affiche « Appeler » et le numéro pendant 4 s, un second toucher sur la même case lance l'appel ; toucher ailleurs annule */
+  let telR=null,telT=0;
+  function telOff(){clearTimeout(telT);if(telR&&telR.isConnected){telR.classList.remove('tel');telR.querySelector('.hN').innerHTML=telR._n;}telR=null;}
+  all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel'),r=c&&c.closest('.hRow');
+    if(!c){if(telR){const m=telR.contains(e.target);telOff();if(m){e.stopPropagation();e.preventDefault();}}return;}
+    e.stopPropagation();e.preventDefault();
+    if(telR===r){const t=c.dataset.tel;telOff();location.href='tel:'+t;return;}
+    telOff();telR=r;r._n=r.querySelector('.hN').innerHTML;r.classList.add('tel');
+    r.querySelector('.hN').innerHTML=`<b>Appeler</b><s>${telLu(c.dataset.tel)}</s>`;telT=setTimeout(telOff,4000);},true);
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q.trim()),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
     const surl=t=>{if(!f)return t;const k=plat(t).indexOf(f);return k<0?t:t.slice(0,k)+'<mark>'+t.slice(k,k+f.length)+'</mark>'+t.slice(k+f.length);};
-    const row=(i,d)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}">`
-      +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${surl(ville(i))}</s>`}</span><span class="hC">${km(i)}</span><span class="hV">${CHEV}</span></button>`;};
-    const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=r=>r.map((i,k)=>row(i,k===r.length-1)).join('');
+    const row=(i,d,k)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}">`
+      +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${surl(ville(i))}</s>`}</span>${k?`<span class="hC">${km(i)}</span>`:telC(i)}<span class="hV">${CHEV}</span></button>`;};
+    const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=(r,km)=>r.map((i,k)=>row(i,k===r.length-1,km)).join('');
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
     if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+golf(i)+' '+ville(i)+' '+COURSES[i].zone+' '+region(i)+' '+pays(i)).includes(f)));
       h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">Aucun parcours</div>`);pied=[r.length+' SUR '+NB,''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=joues().filter(i=>!p.includes(i)).slice(0,4);
-      if(p.length)h+=sec('PRÈS DE TOI','KM')+plate(p);
+      if(p.length)h+=sec('PRÈS DE TOI','KM')+plate(p,1);
       if(j.length)h+=sec('TES PARCOURS')+plate(j);
       if(p.length||j.length)h+=sec('TOUS');else h+=`<div class="hTop"></div>`;
       /* 21 déc. · pays, puis région, puis golf : un golf à plusieurs parcours s'ouvre sur place */
@@ -2014,16 +2036,16 @@ function pickCourse(){return new Promise(res=>{
       const pli=(cl,k,n,nb,mot)=>{const o=ouvertes.has(k);return `<button type="button" class="hRow hRg ${cl}${o?' op':''}" data-rg="${k}" aria-expanded="${o}" aria-label="${n}, ${nb} ${mot}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${n.toUpperCase()}</b></span><span class="hC">${nb}</span><span class="hV">${CHEV}</span></button>`;};
       const golfs=(r,cl)=>uniq(r.map(golf)).map((g,k,G)=>{const m=r.filter(i=>golf(i)===g),der=k===G.length-1?' der':'';
         if(m.length<2&&ids.filter(i=>golf(i)===g).length<2){const i=m[0],c=COURSES[i],tr=trouEnCours(i);
-          return `<button class="hRow ${cl}${der}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${ville(i)}${c.zone!==region(i)&&c.zone!==pays(i)?' · '+c.zone:''}</s>`}</span><span class="hC">${km(i)}</span><span class="hV">${CHEV}</span></button>`;}
+          return `<button class="hRow ${cl}${der}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${ville(i)}${pres(i)?', '+km(i)+' km':''}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${ville(i)}${c.zone!==region(i)&&c.zone!==pays(i)?' · '+c.zone:''}</s>`}</span>${telC(i)}<span class="hV">${CHEV}</span></button>`;}
         const kg='g:'+g,o=ouvertes.has(kg);
-        return `<button type="button" class="hRow hGf ${cl}${o?' op':der}" data-rg="${kg}" aria-expanded="${o}" aria-label="${g}, ${m.length} parcours"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b><s>${m.length} parcours · ${ville(m[0])}</s></span><span class="hC">${km(m[0])}</span><span class="hV">${CHEV}</span></button>`
+        return `<button type="button" class="hRow hGf ${cl}${o?' op':der}" data-rg="${kg}" aria-expanded="${o}" aria-label="${g}, ${m.length} parcours"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${g}</b><s>${m.length} parcours · ${ville(m[0])}</s></span>${telC(m[0])}<span class="hV">${CHEV}</span></button>`
           +(o?m.map((i,q2)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow hPc ${cl}${q2===m.length-1?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${g}, ${c.name}, ${trous(i)}"><span class="ov" aria-hidden="true"></span><span class="hN"><b>${c.name}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${trous(i)}</s>`}</span><span class="hC"></span><span class="hV">${CHEV}</span></button>`;}).join(''):'');}).join('');
       const regions=(r,cl)=>{const R=uniq(r.map(region));return R.length<2?golfs(r,cl):R.map(n=>{const m=r.filter(i=>region(i)===n),k='r:'+n;return pli('hRe '+cl,k,n,m.length,'parcours')+(ouvertes.has(k)?golfs(m,'in'):'');}).join('');};
       if(PY.length<2)h+=regions(T0,'');
       else h+=PY.map(n=>{const m=T0.filter(i=>pays(i)===n),k='p:'+n;return pli('hPy',k,n,m.length,'parcours')+(ouvertes.has(k)?regions(m,'in'):'');}).join('');
       pied=[NB+' PARCOURS',uniq(ids.map(golf)).length+' GOLFS'];}
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
-    T.innerHTML=h;brancher(T);
+    T.innerHTML=h;brancher(T);telOff();
     T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const n=b.dataset.rg;ouvertes.has(n)?ouvertes.delete(n):ouvertes.add(n);liste();});}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
   function armSwipe(){el.querySelectorAll('.hSw').forEach(w=>{const row=w.querySelector('.hRow,.hL'),x=w.querySelector('.hX');let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
