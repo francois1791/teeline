@@ -1,0 +1,35 @@
+{
+ "id": "saintnomrouge",
+ "nom": "Golf de Saint-Nom-la-Bretèche",
+ "parcours": "Rouge",
+ "club_court": "Saint-Nom",
+ "court": "Saint-Nom Rouge",
+ "ville": "Saint-Nom-la-Bretèche",
+ "zone": "Yvelines",
+ "cle": "golfSaintNomRouge",
+ "osm": {
+  "fichier": "golf-de-saint-nom-la-breteche-w22604082.osm",
+  "way": "22604082"
+ },
+ "trous": {
+  "1": "1350396740",
+  "2": "1350396745",
+  "3": "1590971647",
+  "4": "1590971646",
+  "5": "1350396751",
+  "6": "1350396755",
+  "7": "1350396757",
+  "8": "1350396761",
+  "9": "1350396764",
+  "10": "1350396766",
+  "11": "1350396769",
+  "12": "1350396771",
+  "13": "1350396773",
+  "14": "1350396775",
+  "15": "1350396753",
+  "16": "1350396777",
+  "17": "1590971645",
+  "18": "1350396781"
+ },
+ "borner_departs": true
+}

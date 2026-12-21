@@ -1,0 +1,48 @@
+{
+ "parcours": "chantilly",
+ "nom": "Golf de Chantilly · Vineuil",
+ "lieu": "Vineuil-Saint-Firmin (Oise)",
+ "site": "https://golfdechantilly.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golfdechantilly.com/",
+  "document": "https://golfdechantilly.com/models/gallerymedia/assets/9/94d4b0729bc56_carnet-parcous-vineuil.pdf",
+  "releve_le": "2026-12-21",
+  "note": "Carnet de parcours du club. Les couleurs des repères ne sont pas imprimées : ordre noir, blanc, jaune, bleu, rouge comme sur les autres cartes publiques."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "black": [
+   3260,
+   3140
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "black": 407, "white": 400, "yellow": 400, "blue": 375, "red": 354},
+  {"n": 2, "par": 4, "hcp": 9, "black": 339, "white": 312, "yellow": 284, "blue": 267, "red": 253},
+  {"n": 3, "par": 3, "hcp": 18, "black": 158, "white": 156, "yellow": 142, "blue": 132, "red": 132},
+  {"n": 4, "par": 4, "hcp": 13, "black": 338, "white": 330, "yellow": 297, "blue": 263, "red": 240},
+  {"n": 5, "par": 4, "hcp": 1, "black": 389, "white": 374, "yellow": 357, "blue": 328, "red": 287},
+  {"n": 6, "par": 3, "hcp": 17, "black": 186, "white": 176, "yellow": 160, "blue": 146, "red": 146},
+  {"n": 7, "par": 4, "hcp": 11, "black": 396, "white": 356, "yellow": 319, "blue": 292, "red": 265},
+  {"n": 8, "par": 5, "hcp": 3, "black": 561, "white": 482, "yellow": 472, "blue": 441, "red": 403},
+  {"n": 9, "par": 5, "hcp": 7, "black": 486, "white": 464, "yellow": 450, "blue": 413, "red": 406},
+  {"n": 10, "par": 4, "hcp": 12, "black": 366, "white": 356, "yellow": 316, "blue": 281, "red": 274},
+  {"n": 11, "par": 3, "hcp": 16, "black": 167, "white": 162, "yellow": 147, "blue": 137, "red": 137},
+  {"n": 12, "par": 5, "hcp": 2, "black": 439, "white": 414, "yellow": 393, "blue": 379, "red": 368},
+  {"n": 13, "par": 4, "hcp": 6, "black": 400, "white": 390, "yellow": 390, "blue": 355, "red": 326},
+  {"n": 14, "par": 4, "hcp": 8, "black": 407, "white": 354, "yellow": 320, "blue": 304, "red": 253},
+  {"n": 15, "par": 4, "hcp": 14, "black": 354, "white": 343, "yellow": 328, "blue": 290, "red": 283},
+  {"n": 16, "par": 4, "hcp": 4, "black": 420, "white": 397, "yellow": 379, "blue": 348, "red": 340},
+  {"n": 17, "par": 3, "hcp": 15, "black": 190, "white": 183, "yellow": 168, "blue": 168, "red": 146},
+  {"n": 18, "par": 4, "hcp": 10, "black": 397, "white": 378, "yellow": 378, "blue": 336, "red": 322}
+ ]
+}
