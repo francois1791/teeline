@@ -21,13 +21,18 @@ jobs:
           java-version: 21
       - run: npm ci
       - name: Fichiers de l'app (bêta) dans le projet Android
-        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs
-      - name: Construire l'app d'essai
+        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs --dans-app
+      - name: Construire l'app d'essai (cartes dans l'app)
         working-directory: android
-        run: ./gradlew assembleDebug bundleDebug --no-daemon
-      - name: Contrôles (les cartes sont dans l'app d'essai ; l'app sans les cartes tient sous 200 Mo)
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Construire le format du Play Store (cartes dans un paquet à part)
         run: |
-          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/tee-line-essai.apk"
+          node outils/android-cartes.mjs
+          cd android && ./gradlew bundleDebug --no-daemon
+      - name: Contrôles (cartes dans l'app d'essai ; pour le Play Store, l'app sans les cartes tient sous 200 Mo)
+        run: |
+          apk="$RUNNER_TEMP/tee-line-essai.apk"
           aab=android/app/build/outputs/bundle/debug/app-debug.aab
           ls -l "$apk" "$aab"
           echo "Cartes dans l'apk : $(unzip -l "$apk" | grep -c 'assets/public/lidar/')"
@@ -37,8 +42,9 @@ jobs:
           cartes=$(unzip -l "$aab" | awk '$4 ~ /^cartes\// {s+=$1} END {print int(s/1048576)}')
           echo "App seule : ${base} Mo (non compressé) ; cartes : ${cartes} Mo"
           [ "$base" -lt 200 ] || { echo "::error::l'app seule dépasse 200 Mo"; exit 1; }
+          [ "$cartes" -gt 0 ] || { echo "::error::paquet de cartes vide"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: tee-line-android-essai
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ runner.temp }}/tee-line-essai.apk
           retention-days: 7

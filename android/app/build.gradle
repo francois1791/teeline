@@ -16,8 +16,11 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Cartes LiDAR livrées à part de l'app (limite de 200 Mo du Play Store), installées en même temps qu'elle
-    assetPacks = [":cartes"]
+    // Pour le Play Store (limite de 200 Mo), les cartes LiDAR sont livrées dans un paquet à part, installé en même temps que l'app.
+    // Seulement quand « node outils/android-cartes.mjs » les y a mises (npm run android:store) ; pour un essai, elles restent dans l'app.
+    if (file('../cartes/src/main/assets/public/lidar').exists()) {
+        assetPacks = [":cartes"]
+    }
     buildTypes {
         release {
             minifyEnabled false
