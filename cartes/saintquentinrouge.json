@@ -1,0 +1,40 @@
+{
+ "parcours": "saintquentinrouge",
+ "nom": "Golf Bluegreen Saint-Quentin-en-Yvelines · Rouge",
+ "lieu": "Trappes (Yvelines), France",
+ "site": "https://bluegreen.fr/saint-quentin/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/6a380c7b-f5fd-4aa5-98ef-567e4721dbc2",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique (le club ne publie pas de carte en ligne), en mètres, repères blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 455, "yellow": 425, "blue": 403, "red": 372},
+  {"n": 2, "par": 4, "hcp": 4, "white": 331, "yellow": 322, "blue": 274, "red": 262},
+  {"n": 3, "par": 3, "hcp": 18, "white": 152, "yellow": 139, "blue": 117, "red": 113},
+  {"n": 4, "par": 5, "hcp": 14, "white": 444, "yellow": 426, "blue": 394, "red": 386},
+  {"n": 5, "par": 4, "hcp": 2, "white": 369, "yellow": 354, "blue": 311, "red": 306},
+  {"n": 6, "par": 4, "hcp": 10, "white": 281, "yellow": 267, "blue": 233, "red": 225},
+  {"n": 7, "par": 3, "hcp": 8, "white": 184, "yellow": 174, "blue": 150, "red": 150},
+  {"n": 8, "par": 4, "hcp": 6, "white": 375, "yellow": 330, "blue": 324, "red": 287},
+  {"n": 9, "par": 4, "hcp": 16, "white": 315, "yellow": 304, "blue": 280, "red": 273},
+  {"n": 10, "par": 3, "hcp": 15, "white": 141, "yellow": 130, "blue": 116, "red": 102},
+  {"n": 11, "par": 4, "hcp": 13, "white": 324, "yellow": 310, "blue": 303, "red": 276},
+  {"n": 12, "par": 4, "hcp": 3, "white": 322, "yellow": 291, "blue": 284, "red": 241},
+  {"n": 13, "par": 4, "hcp": 1, "white": 356, "yellow": 347, "blue": 340, "red": 334},
+  {"n": 14, "par": 5, "hcp": 7, "white": 481, "yellow": 467, "blue": 430, "red": 414},
+  {"n": 15, "par": 4, "hcp": 5, "white": 348, "yellow": 330, "blue": 292, "red": 283},
+  {"n": 16, "par": 3, "hcp": 17, "white": 155, "yellow": 145, "blue": 138, "red": 132},
+  {"n": 17, "par": 4, "hcp": 9, "white": 276, "yellow": 272, "blue": 252, "red": 246},
+  {"n": 18, "par": 5, "hcp": 11, "white": 478, "yellow": 423, "blue": 408, "red": 354}
+ ]
+}
