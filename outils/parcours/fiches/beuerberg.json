@@ -1,0 +1,16 @@
+{
+ "id": "beuerberg",
+ "nom": "Golfclub Beuerberg",
+ "court": "Beuerberg",
+ "ville": "Eurasburg",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "cle": "golfBeuerberg",
+ "osm": {
+  "fichier": "golfclub-beuerberg-w100602150.osm",
+  "way": "100602150"
+ },
+ "relief": "bayern",
+ "borner_departs": true
+}

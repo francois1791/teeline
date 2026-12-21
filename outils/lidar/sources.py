@@ -3,7 +3,7 @@
 La fiche d'un parcours (outils/parcours/fiches/<id>.json) porte `relief` : absent = IGN (France), sinon une clé de SOURCES.
 Chaque source donne :
   module   le module de outils/lidar qui sait lire le relief (fetch(data, id, out) et grille(S, W, N, E, largeur, hauteur)) ;
-  photo    l'adresse WMS de la photo aérienne (EPSG:4326, mêmes paramètres que l'IGN) ;
+  photo    l'adresse WMS de la photo aérienne (EPSG:4326, mêmes paramètres que l'IGN), ou 'module' : la fonction photo(s, w, n, e, W, H) du module ;
   cr       la légende sous la carte dans l'app ;
   relief   la phrase de la note « Sources » du parcours ;
   court    le nom court de la source dans le champ src des données ;
@@ -18,6 +18,10 @@ SOURCES = {
     'nrw': dict(module='fetch_nrw', photo='https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=nw_dop_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                 cr='© OpenStreetMap · Geobasis NRW', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).",
                 court='Geobasis NRW (DGM1, nDOM50)', nom_photo='photo aérienne de Geobasis NRW'),
+    # Bavière : Bayerische Vermessungsverwaltung, CC BY 4.0 (crédit obligatoire).
+    'bayern': dict(module='fetch_bayern', photo='module',
+                   cr='© OpenStreetMap · Bayerische Vermessungsverwaltung', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de la Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (relief à la maille 1 m, licence CC BY 4.0).",
+                   court='Bayerische Vermessungsverwaltung (DGM1, DOM20)', nom_photo='photo aérienne de la Bayerische Vermessungsverwaltung'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
@@ -27,3 +31,9 @@ def de_la_fiche(cid):
     f = f'{_RAC}/outils/parcours/fiches/{cid}.json'
     r = json.load(open(f, encoding='utf-8')).get('relief') if os.path.exists(f) else None
     return SOURCES.get(r, IGN)
+
+
+def photo(S, s, w, n, e, W, H):
+    """Pour une source sans WMS : la photo (BGR) lue par son module."""
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    return __import__(S['module']).photo(s, w, n, e, W, H)

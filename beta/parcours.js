@@ -67,5 +67,8 @@ export const PARCOURS={
   gutlarchenhof:{nom:'Gut Lärchenhof',par:[4,4,5,3,4,4,5,3,4,4,3,4,5,4,5,3,4,4]},
   koln:{nom:'Köln Refrath',par:[4,5,3,4,4,4,4,3,5,4,5,3,4,4,3,4,4,5]},
   badmunstereifel:{nom:'Bad Münstereifel',par:[3,4,5,4,4,4,4,4,5,3,3,4,4,3,4,5,4,4]},
+  beuerberg:{nom:'Beuerberg',par:[5,4,4,5,4,4,4,3,4,4,3,5,4,3,5,4,5,4]},
+  wurzburg:{nom:'Würzburg',par:[4,3,4,4,3,4,5,4,5,4,5,4,3,4,3,5,4,3]},
+  klingenburg:{nom:'Klingenburg',par:[4,4,5,3,4,5,4,3,4,5,3,4,3,5,4,5,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

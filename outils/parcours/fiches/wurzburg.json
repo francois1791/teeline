@@ -1,0 +1,16 @@
+{
+ "id": "wurzburg",
+ "nom": "Golf Club Würzburg",
+ "court": "Würzburg",
+ "ville": "Würzburg",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "cle": "golfWurzburg",
+ "osm": {
+  "fichier": "golf-club-wurzburg-w93640088.osm",
+  "way": "93640088"
+ },
+ "relief": "bayern",
+ "borner_departs": true
+}

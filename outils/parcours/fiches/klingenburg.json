@@ -1,0 +1,17 @@
+{
+ "id": "klingenburg",
+ "nom": "Golf Club Schloss Klingenburg",
+ "court": "Klingenburg",
+ "ville": "Jettingen-Scheppach",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "cle": "golfKlingenburg",
+ "osm": {
+  "fichier": "golf-club-schlo-klingenburg-e-v-w1241221530.osm",
+  "way": "1241221530"
+ },
+ "relief": "bayern",
+ "tel": "+4982253030",
+ "borner_departs": true
+}
