@@ -57,6 +57,11 @@ SOURCES = {
     'es2': dict(module='fetch_es', photo='https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                 cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 2 m).",
                 court='PNOA-LiDAR (MDT02)', nom_photo='photo aérienne du PNOA'),
+    # Portugal : Direção-Geral do Território, CC BY 4.0 (crédit obligatoire : « Fonte: Direção-Geral do Território (DGT) », licence, modifications).
+    # Le relief se télécharge à la main avec un compte gratuit (voir fetch_pt.py) ; la photo de 2025 est ouverte. L'image OrtoSat 2023 du même service est interdite d'usage commercial.
+    'pt': dict(module='fetch_pt', photo='https://cartografia.dgterritorio.gov.pt/wms/ortos2025?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ortos2025-RGB&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · Fonte: DGT, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : levé laser national du Portugal (Fonte: Direção-Geral do Território (DGT), CC BY 4.0, données transformées ; relief à la maille 0,5 m).",
+               court='DGT (MDT 0,5 m)', nom_photo='photo aérienne de la DGT'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

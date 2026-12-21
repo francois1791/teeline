@@ -1,0 +1,40 @@
+{
+ "parcours": "oldcoursevilamoura",
+ "nom": "Dom Pedro Golf, Old Course",
+ "lieu": "Vilamoura (Algarve), Portugal",
+ "site": "https://dompedrogolf.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25153-dom-pedro-golf-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 310, "yellow": 302, "blue": 296, "red": 282},
+  {"n": 2, "par": 5, "hcp": 5, "white": 435, "yellow": 417, "blue": 407, "red": 375},
+  {"n": 3, "par": 4, "hcp": 9, "white": 324, "yellow": 300, "blue": 290, "red": 252},
+  {"n": 4, "par": 3, "hcp": 15, "white": 163, "yellow": 149, "blue": 139, "red": 113},
+  {"n": 5, "par": 5, "hcp": 10, "white": 485, "yellow": 449, "blue": 440, "red": 400},
+  {"n": 6, "par": 3, "hcp": 11, "white": 212, "yellow": 196, "blue": 181, "red": 164},
+  {"n": 7, "par": 4, "hcp": 7, "white": 393, "yellow": 344, "blue": 334, "red": 312},
+  {"n": 8, "par": 4, "hcp": 1, "white": 419, "yellow": 400, "blue": 390, "red": 354},
+  {"n": 9, "par": 4, "hcp": 13, "white": 265, "yellow": 260, "blue": 250, "red": 245},
+  {"n": 10, "par": 3, "hcp": 18, "white": 153, "yellow": 148, "blue": 138, "red": 114},
+  {"n": 11, "par": 4, "hcp": 4, "white": 390, "yellow": 371, "blue": 357, "red": 329},
+  {"n": 12, "par": 5, "hcp": 6, "white": 487, "yellow": 482, "blue": 472, "red": 359},
+  {"n": 13, "par": 4, "hcp": 16, "white": 348, "yellow": 342, "blue": 332, "red": 296},
+  {"n": 14, "par": 5, "hcp": 8, "white": 440, "yellow": 426, "blue": 405, "red": 342},
+  {"n": 15, "par": 3, "hcp": 14, "white": 150, "yellow": 145, "blue": 135, "red": 106},
+  {"n": 16, "par": 5, "hcp": 2, "white": 514, "yellow": 494, "blue": 484, "red": 428},
+  {"n": 17, "par": 4, "hcp": 12, "white": 353, "yellow": 348, "blue": 338, "red": 312},
+  {"n": 18, "par": 4, "hcp": 3, "white": 413, "yellow": 340, "blue": 330, "red": 303}
+ ]
+}

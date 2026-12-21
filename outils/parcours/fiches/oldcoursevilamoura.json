@@ -1,0 +1,39 @@
+{
+ "id": "oldcoursevilamoura",
+ "nom": "Dom Pedro Golf Vilamoura",
+ "club_court": "Vilamoura",
+ "court": "Old Course",
+ "ville": "Vilamoura",
+ "cle": "golfOldCourseVilamoura",
+ "osm": {
+  "fichier": "dom-pedro-old-course-w107196460.osm",
+  "way": "107196460"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "parcours": "Old Course",
+ "tel": "+351289310341",
+ "trous": {
+  "1": "261313246",
+  "2": "261313256",
+  "3": "261313257",
+  "4": "261313258",
+  "5": "261313255",
+  "6": "261306252",
+  "7": "261307504",
+  "8": "261313260",
+  "9": "261313261",
+  "10": "261313247",
+  "11": "261313248",
+  "12": "261313249",
+  "13": "261313250",
+  "14": "261313251",
+  "15": "261313252",
+  "16": "261313253",
+  "17": "261313254",
+  "18": "261313259"
+ }
+}

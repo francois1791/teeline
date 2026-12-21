@@ -1,0 +1,18 @@
+{
+ "id": "sanlorenzo",
+ "nom": "San Lorenzo Golf Course",
+ "club_court": "San Lorenzo",
+ "court": "San Lorenzo",
+ "ville": "Almancil",
+ "cle": "golfSanLorenzo",
+ "osm": {
+  "fichier": "san-lorenzo-golf-course-r3517517.osm",
+  "rel": "3517517"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "tel": "+351289396522"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "troia",
+ "nom": "Troia Golf",
+ "club_court": "Troia",
+ "court": "Troia",
+ "ville": "Troia",
+ "cle": "golfTroia",
+ "osm": {
+  "fichier": "troia-golf-course-r9714146.osm",
+  "rel": "9714146"
+ },
+ "zone": "Alentejo",
+ "pays": "Portugal",
+ "region": "Alentejo",
+ "relief": "pt",
+ "borner_departs": true
+}
