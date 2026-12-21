@@ -1,0 +1,40 @@
+{
+ "parcours": "saintgermain",
+ "nom": "Golf de Saint-Germain · Grand Parcours",
+ "lieu": "Saint-Germain-en-Laye (Yvelines), France",
+ "site": "https://www.golfstg.org",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/caef82e3-93f2-477b-8f33-39be62c652d1",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 389, "yellow": 381, "blue": 360, "red": 338},
+  {"n": 2, "par": 5, "hcp": 15, "white": 452, "yellow": 438, "blue": 423, "red": 391},
+  {"n": 3, "par": 4, "hcp": 11, "white": 345, "yellow": 318, "blue": 300, "red": 288},
+  {"n": 4, "par": 4, "hcp": 1, "white": 417, "yellow": 405, "blue": 364, "red": 339},
+  {"n": 5, "par": 3, "hcp": 7, "white": 172, "yellow": 164, "blue": 157, "red": 153},
+  {"n": 6, "par": 5, "hcp": 9, "white": 522, "yellow": 504, "blue": 486, "red": 456},
+  {"n": 7, "par": 3, "hcp": 5, "white": 162, "yellow": 139, "blue": 133, "red": 126},
+  {"n": 8, "par": 4, "hcp": 13, "white": 326, "yellow": 313, "blue": 301, "red": 320},
+  {"n": 9, "par": 5, "hcp": 17, "white": 446, "yellow": 430, "blue": 416, "red": 382},
+  {"n": 10, "par": 4, "hcp": 10, "white": 332, "yellow": 285, "blue": 267, "red": 249},
+  {"n": 11, "par": 3, "hcp": 12, "white": 139, "yellow": 129, "blue": 123, "red": 117},
+  {"n": 12, "par": 4, "hcp": 4, "white": 399, "yellow": 362, "blue": 358, "red": 335},
+  {"n": 13, "par": 4, "hcp": 14, "white": 310, "yellow": 302, "blue": 294, "red": 288},
+  {"n": 14, "par": 4, "hcp": 2, "white": 421, "yellow": 358, "blue": 349, "red": 312},
+  {"n": 15, "par": 5, "hcp": 16, "white": 479, "yellow": 468, "blue": 453, "red": 448},
+  {"n": 16, "par": 4, "hcp": 18, "white": 291, "yellow": 277, "blue": 264, "red": 259},
+  {"n": 17, "par": 3, "hcp": 8, "white": 141, "yellow": 141, "blue": 134, "red": 114},
+  {"n": 18, "par": 4, "hcp": 6, "white": 404, "yellow": 379, "blue": 340, "red": 335}
+ ]
+}

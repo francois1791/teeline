@@ -1,0 +1,16 @@
+{
+ "id": "saintgermain",
+ "nom": "Golf de Saint-Germain",
+ "parcours": "Grand Parcours",
+ "club_court": "Saint-Germain",
+ "court": "Saint-Germain",
+ "ville": "Saint-Germain-en-Laye",
+ "zone": "Yvelines",
+ "cle": "golfSaintgermain",
+ "osm": {
+  "fichier": "golf-de-saint-germain-en-laye-w1350321773.osm",
+  "way": "1350321773"
+ },
+ "borner_departs": true,
+ "nom_trous": "grand parcours"
+}

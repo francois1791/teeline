@@ -1,0 +1,30 @@
+{
+ "parcours": "touquetmanoir",
+ "nom": "Golf du Touquet · Le Manoir",
+ "lieu": "Le Touquet-Paris-Plage (Pas-de-Calais), France",
+ "site": "https://www.resonance.golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.resonance.golf/",
+  "document": "https://www.resonance.golf/wp-content/uploads/2023/04/Carte-de-score_golf-du-touquet_le-manoir-9trous_resonance-golf-collection.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score de mars 2023 publiée par Resonance Golf Collection, l'exploitant. Distances en mètres. Jaune = repères messieurs, rouge = repères dames ; repères orange (enfants) non repris."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "yellow": 418, "red": 364},
+  {"n": 2, "par": 4, "hcp": 6, "yellow": 304, "red": 273},
+  {"n": 3, "par": 3, "hcp": 2, "yellow": 172, "red": 144},
+  {"n": 4, "par": 4, "hcp": 1, "yellow": 312, "red": 294},
+  {"n": 5, "par": 3, "hcp": 5, "yellow": 137, "red": 128},
+  {"n": 6, "par": 4, "hcp": 7, "yellow": 322, "red": 283},
+  {"n": 7, "par": 3, "hcp": 9, "yellow": 112, "red": 106},
+  {"n": 8, "par": 4, "hcp": 3, "yellow": 308, "red": 269},
+  {"n": 9, "par": 4, "hcp": 4, "yellow": 328, "red": 269}
+ ]
+}
