@@ -1,0 +1,40 @@
+{
+ "id": "badsaarowpalmer",
+ "parcours": "Arnold Palmer",
+ "court": "Bad Saarow Palmer",
+ "cle": "golfBadSaarowPalmer",
+ "osm": {
+  "fichier": "bad-saarow.osm",
+  "way": "95396767"
+ },
+ "trous": {
+  "1": "1099641729",
+  "2": "1099641728",
+  "3": "1099641727",
+  "4": "1099641726",
+  "5": "1099641725",
+  "6": "1099641724",
+  "7": "1099641723",
+  "8": "1099641722",
+  "9": "1099641721",
+  "10": "1099641720",
+  "11": "1099641719",
+  "12": "1099641718",
+  "13": "1099641717",
+  "14": "1099641716",
+  "15": "1099641715",
+  "16": "1099641714",
+  "17": "1099641713",
+  "18": "1099641712"
+ },
+ "nom": "Golf Club Bad Saarow",
+ "club_court": "Bad Saarow",
+ "ville": "Bad Saarow",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "relief": "brandenburg",
+ "tel": "+4933631458540",
+ "hors_contour": true,
+ "borner_departs": true
+}

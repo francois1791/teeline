@@ -1,0 +1,41 @@
+{
+ "parcours": "badsaarowfaldo",
+ "nom": "Golf Club Bad Saarow",
+ "lieu": "Bad Saarow (Brandebourg), Allemagne",
+ "site": "https://www.gcbadsaarow.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31125-bad-saarow-golf-club-nick-faldo-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6486 / 6095 / 5268 / 5722 / 4788 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 501, "yellow": 474, "blue": 420, "red": 447, "orange": 377},
+  {"n": 2, "par": 4, "hcp": 5, "white": 379, "yellow": 350, "blue": 318, "red": 342, "orange": 285},
+  {"n": 3, "par": 3, "hcp": 17, "white": 170, "yellow": 160, "blue": 118, "red": 138, "orange": 114},
+  {"n": 4, "par": 4, "hcp": 9, "white": 346, "yellow": 322, "blue": 272, "red": 303, "orange": 235},
+  {"n": 5, "par": 3, "hcp": 13, "white": 195, "yellow": 179, "blue": 127, "red": 157, "orange": 113},
+  {"n": 6, "par": 5, "hcp": 7, "white": 487, "yellow": 468, "blue": 448, "red": 448, "orange": 424},
+  {"n": 7, "par": 4, "hcp": 1, "white": 401, "yellow": 378, "blue": 317, "red": 356, "orange": 285},
+  {"n": 8, "par": 4, "hcp": 15, "white": 349, "yellow": 325, "blue": 287, "red": 306, "orange": 256},
+  {"n": 9, "par": 4, "hcp": 3, "white": 409, "yellow": 383, "blue": 326, "red": 357, "orange": 295},
+  {"n": 10, "par": 5, "hcp": 6, "white": 511, "yellow": 487, "blue": 434, "red": 459, "orange": 384},
+  {"n": 11, "par": 5, "hcp": 2, "white": 521, "yellow": 492, "blue": 437, "red": 466, "orange": 395},
+  {"n": 12, "par": 4, "hcp": 14, "white": 345, "yellow": 327, "blue": 283, "red": 306, "orange": 260},
+  {"n": 13, "par": 3, "hcp": 8, "white": 213, "yellow": 183, "blue": 139, "red": 163, "orange": 134},
+  {"n": 14, "par": 4, "hcp": 12, "white": 379, "yellow": 366, "blue": 318, "red": 348, "orange": 287},
+  {"n": 15, "par": 4, "hcp": 10, "white": 357, "yellow": 342, "blue": 294, "red": 317, "orange": 263},
+  {"n": 16, "par": 4, "hcp": 16, "white": 329, "yellow": 307, "blue": 260, "red": 284, "orange": 254},
+  {"n": 17, "par": 3, "hcp": 18, "white": 176, "yellow": 155, "blue": 122, "red": 150, "orange": 115},
+  {"n": 18, "par": 4, "hcp": 4, "white": 418, "yellow": 397, "blue": 348, "red": 375, "orange": 312}
+ ]
+}

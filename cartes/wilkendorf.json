@@ -1,0 +1,41 @@
+{
+ "parcours": "wilkendorf",
+ "nom": "Golfpark Schloss Wilkendorf",
+ "lieu": "Altlandsberg (Brandebourg), Allemagne",
+ "site": "https://www.golfpark-schloss-wilkendorf.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31131-schloss-wilkendorf-golf-club-sandy-lyle-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6517 / 6096 / 5582 / 5302 / 4921 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 368, "yellow": 345, "blue": 306, "red": 306, "orange": 277},
+  {"n": 2, "par": 3, "hcp": 15, "white": 187, "yellow": 162, "blue": 140, "red": 140, "orange": 117},
+  {"n": 3, "par": 4, "hcp": 11, "white": 322, "yellow": 322, "blue": 306, "red": 273, "orange": 240},
+  {"n": 4, "par": 5, "hcp": 9, "white": 509, "yellow": 473, "blue": 440, "red": 440, "orange": 407},
+  {"n": 5, "par": 4, "hcp": 5, "white": 404, "yellow": 377, "blue": 338, "red": 294, "orange": 294},
+  {"n": 6, "par": 4, "hcp": 13, "white": 347, "yellow": 323, "blue": 289, "red": 289, "orange": 262},
+  {"n": 7, "par": 3, "hcp": 17, "white": 160, "yellow": 160, "blue": 144, "red": 120, "orange": 120},
+  {"n": 8, "par": 4, "hcp": 1, "white": 424, "yellow": 388, "blue": 347, "red": 347, "orange": 310},
+  {"n": 9, "par": 5, "hcp": 7, "white": 509, "yellow": 489, "blue": 441, "red": 399, "orange": 368},
+  {"n": 10, "par": 4, "hcp": 16, "white": 379, "yellow": 347, "blue": 319, "red": 319, "orange": 278},
+  {"n": 11, "par": 4, "hcp": 6, "white": 406, "yellow": 370, "blue": 340, "red": 340, "orange": 300},
+  {"n": 12, "par": 4, "hcp": 2, "white": 417, "yellow": 402, "blue": 378, "red": 343, "orange": 343},
+  {"n": 13, "par": 5, "hcp": 8, "white": 465, "yellow": 446, "blue": 446, "red": 388, "orange": 388},
+  {"n": 14, "par": 3, "hcp": 18, "white": 205, "yellow": 177, "blue": 150, "red": 150, "orange": 150},
+  {"n": 15, "par": 4, "hcp": 14, "white": 316, "yellow": 296, "blue": 269, "red": 269, "orange": 233},
+  {"n": 16, "par": 5, "hcp": 4, "white": 519, "yellow": 488, "blue": 455, "red": 444, "orange": 417},
+  {"n": 17, "par": 3, "hcp": 12, "white": 175, "yellow": 159, "blue": 137, "red": 137, "orange": 113},
+  {"n": 18, "par": 4, "hcp": 10, "white": 405, "yellow": 372, "blue": 337, "red": 304, "orange": 304}
+ ]
+}
