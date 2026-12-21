@@ -681,6 +681,7 @@ TeeL.dico('en', {
 'Trou 18 : départs blanc et jaune (163 m et 153 m) placés par estimation derrière le green du 17.': 'Hole 18: white and yellow tees (163 m and 153 m) placed by estimate behind the 17th green.',
 "Trous 6 et 18 : départs estimés, la ligne d'OpenStreetMap commence plus près du green que la carte.": 'Holes 6 and 18: tees estimated, the OpenStreetMap line starts closer to the green than the scorecard.',
 "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Several OpenStreetMap lines of play are shorter than the scorecard: back tees placed at the start of the line.',
+'Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.': 'The club numbers its tees 64, 59, 57 and 52: they are filed under white, yellow, blue and red.',
 }, {
 // Notes des parcours : phrases à trous, essayées dans cet ordre quand la phrase entière n'est pas dans la liste ci-dessus.
 // Les trous {0}, {1}… prennent une liste (« blanc, jaune et rouge »), une date, un nombre ou un nom ; chaque élément est

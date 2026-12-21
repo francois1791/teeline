@@ -1,0 +1,18 @@
+{
+ "id": "sainteurach",
+ "nom": "St. Eurach Land- und Golfclub",
+ "court": "St. Eurach",
+ "ville": "Iffeldorf",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "cle": "golfSaintEurach",
+ "osm": {
+  "fichier": "st-eurach-land-und-golf-club-r3346902.osm",
+  "rel": "3346902"
+ },
+ "relief": "bayern",
+ "borner_departs": true,
+ "note_carte": "Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.",
+ "tel": "+498801915830"
+}
