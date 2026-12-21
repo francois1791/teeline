@@ -1,0 +1,40 @@
+{
+ "parcours": "hardelotpins",
+ "nom": "Golf d'Hardelot · Les Pins",
+ "lieu": "Neufchâtel-Hardelot (Pas-de-Calais), France",
+ "site": "https://www.hardelotgolfclub.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24700-hardelot-golf-club-the-pines-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 503, "yellow": 468, "blue": 434, "red": 390},
+  {"n": 2, "par": 4, "hcp": 3, "white": 419, "yellow": 393, "blue": 350, "red": 316},
+  {"n": 3, "par": 4, "hcp": 9, "white": 338, "yellow": 315, "blue": 297, "red": 285},
+  {"n": 4, "par": 4, "hcp": 7, "white": 355, "yellow": 335, "blue": 315, "red": 288},
+  {"n": 5, "par": 3, "hcp": 17, "white": 119, "yellow": 112, "blue": 112, "red": 95},
+  {"n": 6, "par": 5, "hcp": 5, "white": 457, "yellow": 437, "blue": 391, "red": 349},
+  {"n": 7, "par": 3, "hcp": 13, "white": 132, "yellow": 106, "blue": 91, "red": 86},
+  {"n": 8, "par": 4, "hcp": 15, "white": 307, "yellow": 292, "blue": 283, "red": 252},
+  {"n": 9, "par": 4, "hcp": 1, "white": 367, "yellow": 326, "blue": 319, "red": 310},
+  {"n": 10, "par": 5, "hcp": 14, "white": 472, "yellow": 445, "blue": 422, "red": 401},
+  {"n": 11, "par": 4, "hcp": 12, "white": 282, "yellow": 249, "blue": 230, "red": 210},
+  {"n": 12, "par": 3, "hcp": 16, "white": 155, "yellow": 146, "blue": 124, "red": 115},
+  {"n": 13, "par": 5, "hcp": 6, "white": 521, "yellow": 462, "blue": 447, "red": 419},
+  {"n": 14, "par": 3, "hcp": 18, "white": 148, "yellow": 123, "blue": 110, "red": 93},
+  {"n": 15, "par": 4, "hcp": 8, "white": 328, "yellow": 316, "blue": 292, "red": 278},
+  {"n": 16, "par": 4, "hcp": 2, "white": 425, "yellow": 384, "blue": 343, "red": 329},
+  {"n": 17, "par": 3, "hcp": 10, "white": 165, "yellow": 147, "blue": 147, "red": 111},
+  {"n": 18, "par": 4, "hcp": 4, "white": 426, "yellow": 406, "blue": 383, "red": 358}
+ ]
+}

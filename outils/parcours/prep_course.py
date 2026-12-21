@@ -50,6 +50,7 @@ def fiche(cid):
     La fiche : osm (fichier .osm, way ou rel du contour), nom_trous (début du nom des trous quand le golf a plusieurs parcours),
     sauf_nom_trous (début du nom des trous de l'autre parcours), trous ({"1": "id du way"} quand les numéros d'OpenStreetMap ne suffisent pas),
     hors_contour (le contour d'OpenStreetMap oublie des trous), reperes (couleurs de l'app), couleurs (couleur de l'app -> colonne de la carte),
+    borner_departs : un repère estimé ne recule jamais derrière le début de la ligne de jeu (ligne d'OSM plus courte que la carte).
     departs ("aires" par défaut : repères posés dans les aires de départ dessinées ; "centres" : l'ancienne règle)."""
     F = json.load(open(f'{RAC}/outils/parcours/fiches/{cid}.json', encoding='utf-8'))
     K = json.load(open(f'{RAC}/cartes/{cid}.json', encoding='utf-8'))
@@ -63,7 +64,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -216,7 +217,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
                     a = ch[0]; f = min(.88, max(.12, (want - a['lo']) / max(1e-6, a['hi'] - a['lo']))); q = Point(a['av'][0] + (a['ar'][0] - a['av'][0]) * f, a['av'][1] + (a['ar'][1] - a['av'][1]) * f)
                     if not a['t'].contains(q): q = a['t'].representative_point() if a['t'].distance(q) > 3 else q
                     tees.append(dict(c=c, p=[round(q.x, 1), round(q.y, 1)], h=h['n'])); continue
-                d = want; ok = lambda q: terrain.contains(q) and not interdit.buffer(4).contains(q)
+                d = min(want, L.length) if C.get('borner_departs') else want; ok = lambda q: terrain.contains(q) and not interdit.buffer(4).contains(q)
                 while d > L.length + 1 and not ok(Point(along(h['p'], d))): d -= 2   # jamais hors du golf, ni sur un green, un bunker ou l'eau
                 p = along(h['p'], d); t = dict(c=c, p=p, h=h['n'])
                 if abs(want - L.length) > 20 or aires[h['n']]: t['est'] = 1; est.append((h['n'], c))

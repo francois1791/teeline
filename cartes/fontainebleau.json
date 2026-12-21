@@ -1,0 +1,40 @@
+{
+ "parcours": "fontainebleau",
+ "nom": "Golf de Fontainebleau",
+ "lieu": "Fontainebleau (Seine-et-Marne), France",
+ "site": "https://www.golfdefontainebleau.org",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24376-fontainebleau-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 307, "yellow": 295, "blue": 272, "red": 263},
+  {"n": 2, "par": 3, "hcp": 5, "white": 162, "yellow": 158, "blue": 144, "red": 135},
+  {"n": 3, "par": 5, "hcp": 15, "white": 482, "yellow": 470, "blue": 433, "red": 392},
+  {"n": 4, "par": 4, "hcp": 1, "white": 376, "yellow": 365, "blue": 331, "red": 310},
+  {"n": 5, "par": 4, "hcp": 11, "white": 328, "yellow": 305, "blue": 269, "red": 254},
+  {"n": 6, "par": 4, "hcp": 3, "white": 392, "yellow": 376, "blue": 337, "red": 327},
+  {"n": 7, "par": 3, "hcp": 9, "white": 168, "yellow": 157, "blue": 126, "red": 116},
+  {"n": 8, "par": 5, "hcp": 7, "white": 519, "yellow": 501, "blue": 485, "red": 448},
+  {"n": 9, "par": 4, "hcp": 13, "white": 303, "yellow": 286, "blue": 271, "red": 232},
+  {"n": 10, "par": 3, "hcp": 12, "white": 175, "yellow": 151, "blue": 137, "red": 128},
+  {"n": 11, "par": 5, "hcp": 6, "white": 507, "yellow": 483, "blue": 448, "red": 411},
+  {"n": 12, "par": 5, "hcp": 16, "white": 416, "yellow": 389, "blue": 366, "red": 348},
+  {"n": 13, "par": 4, "hcp": 8, "white": 351, "yellow": 335, "blue": 312, "red": 264},
+  {"n": 14, "par": 3, "hcp": 14, "white": 145, "yellow": 137, "blue": 131, "red": 122},
+  {"n": 15, "par": 4, "hcp": 4, "white": 394, "yellow": 348, "blue": 305, "red": 296},
+  {"n": 16, "par": 4, "hcp": 2, "white": 346, "yellow": 336, "blue": 303, "red": 294},
+  {"n": 17, "par": 4, "hcp": 18, "white": 261, "yellow": 231, "blue": 207, "red": 190},
+  {"n": 18, "par": 4, "hcp": 10, "white": 384, "yellow": 344, "blue": 319, "red": 290}
+ ]
+}
