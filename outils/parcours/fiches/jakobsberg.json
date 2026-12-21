@@ -1,0 +1,18 @@
+{
+ "id": "jakobsberg",
+ "court": "Jakobsberg",
+ "cle": "golfJakobsberg",
+ "osm": {
+  "fichier": "jakobsberg-golfplatz-w133252543.osm",
+  "way": "133252543"
+ },
+ "nom": "Golfclub Jakobsberg",
+ "club_court": "Jakobsberg",
+ "ville": "Boppard",
+ "zone": "Rhénanie-Palatinat",
+ "pays": "Allemagne",
+ "region": "Rhénanie-Palatinat",
+ "relief": "rp",
+ "tel": "+496742808495",
+ "borner_departs": true
+}

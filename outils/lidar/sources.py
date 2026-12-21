@@ -45,6 +45,9 @@ SOURCES = {
     'sn': dict(module='fetch_sn', photo='https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sn_dop_020&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · GeoSN, dl-de/by-2-0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Geobasisinformation Sachsen (GeoSN, dl-de/by-2-0 ; relief à la maille 1 m).",
                court='GeoSN (DGM1, DOM1)', nom_photo='photo aérienne du GeoSN'),
+    'rp': dict(module='fetch_rp', photo='https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=rp_dop20&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoBasis-DE / LVermGeoRP 2026', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées ; relief à la maille 1 m).",
+               court='LVermGeoRP (DGM1, DOM1)', nom_photo='photo aérienne du LVermGeoRP'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

@@ -84,5 +84,7 @@ export const PARCOURS={
   greeneaglenord:{nom:'Green Eagle Nord',par:[4,3,4,5,3,4,4,3,5,4,5,4,4,3,5,5,3,5]},
   hardenbergniedersachsen:{nom:'Hardenberg Niedersachsen',par:[5,4,5,3,4,4,4,3,4,5,3,4,4,3,5,4,4,4]},
   elbflorenz:{nom:'Dresden Elbflorenz',par:[4,3,5,4,5,4,4,3,5,4,4,4,5,4,3,4,3,5]},
+  jakobsberg:{nom:'Jakobsberg',par:[5,4,3,4,4,4,4,3,5,4,4,5,4,3,4,3,4,5]},
+  rheinwied:{nom:'Rhein-Wied',par:[4,4,3,4,5,4,5,3,5,4,4,4,5,3,4,4,3,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
