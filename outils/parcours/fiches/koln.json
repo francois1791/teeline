@@ -1,0 +1,16 @@
+{
+ "id": "koln",
+ "nom": "Golf- und Land-Club Köln",
+ "court": "Köln Refrath",
+ "ville": "Bergisch Gladbach",
+ "zone": "Rhénanie-du-Nord-Westphalie",
+ "pays": "Allemagne",
+ "region": "Rhénanie-du-Nord-Westphalie",
+ "cle": "golfKoln",
+ "osm": {
+  "fichier": "golf-und-land-club-koln-e-v-w380663307.osm",
+  "way": "380663307"
+ },
+ "relief": "nrw",
+ "borner_departs": true
+}

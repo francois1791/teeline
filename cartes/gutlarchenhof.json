@@ -1,0 +1,39 @@
+{
+ "parcours": "gutlarchenhof",
+ "nom": "Golf Club Gut Lärchenhof",
+ "lieu": "Pulheim (Rhénanie-du-Nord-Westphalie), Allemagne",
+ "site": "https://www.gutlaerchenhof.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31414-gut-laerchenhof-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6356 / 6015 / 5052 m). Par et handicaps identiques à ceux d'OpenStreetMap. La série noire (5634 m) n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 326, "yellow": 308, "red": 276},
+  {"n": 2, "par": 4, "hcp": 13, "white": 353, "yellow": 333, "red": 270},
+  {"n": 3, "par": 5, "hcp": 11, "white": 500, "yellow": 478, "red": 385},
+  {"n": 4, "par": 3, "hcp": 17, "white": 173, "yellow": 162, "red": 121},
+  {"n": 5, "par": 4, "hcp": 5, "white": 377, "yellow": 350, "red": 295},
+  {"n": 6, "par": 4, "hcp": 3, "white": 398, "yellow": 370, "red": 308},
+  {"n": 7, "par": 5, "hcp": 1, "white": 528, "yellow": 503, "red": 459},
+  {"n": 8, "par": 3, "hcp": 9, "white": 197, "yellow": 186, "red": 141},
+  {"n": 9, "par": 4, "hcp": 7, "white": 379, "yellow": 358, "red": 283},
+  {"n": 10, "par": 4, "hcp": 8, "white": 381, "yellow": 354, "red": 306},
+  {"n": 11, "par": 3, "hcp": 16, "white": 144, "yellow": 144, "red": 105},
+  {"n": 12, "par": 4, "hcp": 12, "white": 354, "yellow": 333, "red": 288},
+  {"n": 13, "par": 5, "hcp": 14, "white": 475, "yellow": 459, "red": 395},
+  {"n": 14, "par": 4, "hcp": 2, "white": 416, "yellow": 391, "red": 326},
+  {"n": 15, "par": 5, "hcp": 18, "white": 475, "yellow": 454, "red": 396},
+  {"n": 16, "par": 3, "hcp": 10, "white": 177, "yellow": 165, "red": 133},
+  {"n": 17, "par": 4, "hcp": 6, "white": 320, "yellow": 304, "red": 254},
+  {"n": 18, "par": 4, "hcp": 4, "white": 383, "yellow": 363, "red": 311}
+ ]
+}

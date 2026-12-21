@@ -1,0 +1,50 @@
+{
+ "parcours": "badmunstereifel",
+ "nom": "Golfanlage Bad Münstereifel",
+ "lieu": "Bad Münstereifel (Rhénanie-du-Nord-Westphalie), Allemagne",
+ "site": "https://golfbadmuenstereifel.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31409-bad-muenstereifel-stockert-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en mètres (totaux 5474 / 4864 m). Les pars sont ceux d'OpenStreetMap ; les handicaps diffèrent de ceux d'OpenStreetMap sur quelques trous. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "yellow": [
+   2990,
+   2484,
+   5474
+  ],
+  "red": [
+   2675,
+   2189,
+   4864
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 17, "yellow": 147, "red": 112},
+  {"n": 2, "par": 4, "hcp": 11, "yellow": 358, "red": 317},
+  {"n": 3, "par": 5, "hcp": 1, "yellow": 451, "red": 420},
+  {"n": 4, "par": 4, "hcp": 3, "yellow": 336, "red": 294},
+  {"n": 5, "par": 4, "hcp": 7, "yellow": 335, "red": 323},
+  {"n": 6, "par": 4, "hcp": 15, "yellow": 305, "red": 271},
+  {"n": 7, "par": 4, "hcp": 9, "yellow": 306, "red": 288},
+  {"n": 8, "par": 4, "hcp": 5, "yellow": 327, "red": 279},
+  {"n": 9, "par": 5, "hcp": 13, "yellow": 425, "red": 371},
+  {"n": 10, "par": 3, "hcp": 14, "yellow": 129, "red": 99},
+  {"n": 11, "par": 3, "hcp": 8, "yellow": 162, "red": 111},
+  {"n": 12, "par": 4, "hcp": 12, "yellow": 292, "red": 249},
+  {"n": 13, "par": 4, "hcp": 16, "yellow": 250, "red": 241},
+  {"n": 14, "par": 3, "hcp": 18, "yellow": 170, "red": 169},
+  {"n": 15, "par": 4, "hcp": 10, "yellow": 323, "red": 280},
+  {"n": 16, "par": 5, "hcp": 6, "yellow": 479, "red": 431},
+  {"n": 17, "par": 4, "hcp": 4, "yellow": 317, "red": 283},
+  {"n": 18, "par": 4, "hcp": 2, "yellow": 362, "red": 326}
+ ]
+}

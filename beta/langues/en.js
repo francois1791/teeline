@@ -631,6 +631,7 @@ TeeL.dico('en', {
 'Drapeaux, personnage et numéros sont agrandis pour rester lisibles.': 'Pins, the player figure and numbers are enlarged to stay legible.',
 "Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).": 'Distance to the pin: as the crow flies, with the accuracy of the phone’s GPS (often 3 to 10 m).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m).": 'Relief, contour lines, trees and bunker banks: IGN LiDAR HD surveys (0.5 m grid).',
+"Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).": 'Relief, contour lines, trees and bunker banks: Geobasis NRW laser surveys (1 m grid, open data dl-de/zero-2-0).',
 "Les greens et départs du centre d'entraînement apparaissent aussi.": 'The greens and tees of the practice centre are shown too.',
 "Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d'Ilbarritz.": 'Par, stroke indexes and distances (white, yellow, blue, red): Golf d’Ilbarritz scorecard.',
 'Pas de repères de départ dans OpenStreetMap : départs placés sur les aires de départ cartographiées, sinon estimés sur la ligne de jeu à la distance de la carte (± 10 à 15 m).': 'No tee markers in OpenStreetMap: tees placed on the mapped teeing areas, otherwise estimated on the line of play at the scorecard distance (± 10 to 15 m).',
@@ -718,6 +719,7 @@ mots: {
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
   'Île Maurice': 'Mauritius', 'Pays basque': 'Pays Basque', 'Bretagne': 'Brittany', 'Normandie': 'Normandy', 'Corse': 'Corsica',
+  'Rhénanie-du-Nord-Westphalie': 'North Rhine-Westphalia', 'Bavière': 'Bavaria', 'Hesse': 'Hesse', 'Basse-Saxe': 'Lower Saxony',
   'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',

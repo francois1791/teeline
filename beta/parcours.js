@@ -64,5 +64,8 @@ export const PARCOURS={
   saintquentinbleu:{nom:'Saint-Quentin Bleu',par:[4,3,4,4,3,4,5,5,4,3,4,5,5,3,4,4,4,4]},
   cannesoldcourse:{nom:'Cannes Old Course',par:[4,3,5,4,3,3,4,4,5,4,5,4,5,4,4,3,3,4]},
   saintgermaingenets:{nom:'Saint-Germain Genêts',par:[3,4,3,4,3,4,4,4,4]},
+  gutlarchenhof:{nom:'Gut Lärchenhof',par:[4,4,5,3,4,4,5,3,4,4,3,4,5,4,5,3,4,4]},
+  koln:{nom:'Köln Refrath',par:[4,5,3,4,4,4,4,3,5,4,5,3,4,4,3,4,4,5]},
+  badmunstereifel:{nom:'Bad Münstereifel',par:[3,4,5,4,4,4,4,4,5,3,3,4,4,3,4,5,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

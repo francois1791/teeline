@@ -1,0 +1,56 @@
+{
+ "parcours": "koln",
+ "nom": "Golf- und Land-Club Köln",
+ "lieu": "Bergisch Gladbach (Rhénanie-du-Nord-Westphalie), Allemagne",
+ "site": "https://www.glckoeln.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31437-koeln-golf-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en mètres (totaux 6199 / 5980 / 5286 m). Les longueurs des blancs sont celles d'OpenStreetMap. La série bleue n'est pas reprise (total incohérent sur la page). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3114,
+   3085,
+   6199
+  ],
+  "yellow": [
+   2951,
+   3029,
+   5980
+  ],
+  "red": [
+   2589,
+   2697,
+   5286
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 341, "yellow": 310, "red": 287},
+  {"n": 2, "par": 5, "hcp": 9, "white": 433, "yellow": 433, "red": 377},
+  {"n": 3, "par": 3, "hcp": 13, "white": 167, "yellow": 167, "red": 149},
+  {"n": 4, "par": 4, "hcp": 15, "white": 305, "yellow": 291, "red": 255},
+  {"n": 5, "par": 4, "hcp": 7, "white": 380, "yellow": 346, "red": 297},
+  {"n": 6, "par": 4, "hcp": 3, "white": 401, "yellow": 372, "red": 299},
+  {"n": 7, "par": 4, "hcp": 1, "white": 410, "yellow": 396, "red": 359},
+  {"n": 8, "par": 3, "hcp": 17, "white": 144, "yellow": 144, "red": 134},
+  {"n": 9, "par": 5, "hcp": 5, "white": 533, "yellow": 492, "red": 432},
+  {"n": 10, "par": 4, "hcp": 10, "white": 355, "yellow": 345, "red": 323},
+  {"n": 11, "par": 5, "hcp": 14, "white": 455, "yellow": 438, "red": 389},
+  {"n": 12, "par": 3, "hcp": 16, "white": 139, "yellow": 139, "red": 128},
+  {"n": 13, "par": 4, "hcp": 2, "white": 384, "yellow": 384, "red": 338},
+  {"n": 14, "par": 4, "hcp": 8, "white": 386, "yellow": 369, "red": 313},
+  {"n": 15, "par": 3, "hcp": 18, "white": 153, "yellow": 153, "red": 131},
+  {"n": 16, "par": 4, "hcp": 4, "white": 376, "yellow": 376, "red": 342},
+  {"n": 17, "par": 4, "hcp": 6, "white": 362, "yellow": 362, "red": 318},
+  {"n": 18, "par": 5, "hcp": 12, "white": 475, "yellow": 463, "red": 415}
+ ]
+}

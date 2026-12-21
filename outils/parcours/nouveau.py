@@ -94,9 +94,9 @@ def main():
         etape('4. contour')
         subprocess.run([sys.executable, f'{ICI}/elargir_contour.py', data, '--marge', str(F.get('marge', 15))] + (['--eau', F['eau']] if F.get('eau') else []), check=True)
     if '--sans-lidar' not in a:
-        etape('5. relief LiDAR HD')
-        import fetch_lidar
-        fetch_lidar.fetch(data, cid, out=f'{ATELIER}/raw')
+        import sources; S = sources.SOURCES.get(F.get('relief'), sources.IGN)
+        etape('5. relief : ' + S['court'])
+        __import__(S['module']).fetch(data, cid, out=f'{ATELIER}/raw')
         if not prov:
             import prep_carte
             prep_carte.build(data, cid, f'{RAC}/lidar/{cid}')

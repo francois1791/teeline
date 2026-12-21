@@ -8,7 +8,7 @@ changer le texte ici, relancer, puis monter la version du cache (sw.js et beta/s
 Les textes de licence sont lus dans LICENSE et fonts/OFL.txt."""
 import html, os, re
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','')
-MAJ='20 décembre 2026'            # date affichée en bas des pages : à changer à chaque modification du texte
+MAJ='21 décembre 2026'            # date affichée en bas des pages : à changer à chaque modification du texte
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -121,11 +121,12 @@ credits=page('credits.html','Crédits','Crédits',
  '<p class="sub">Tee Line s\'appuie sur des données et des logiciels ouverts. Voici à qui on les doit.</p>'
  +d('Cartes des parcours',
    f'<p>Les contours des golfs, les greens, les fairways, les bunkers, les plans d\'eau et les lignes de jeu viennent d\'{ext("https://www.openstreetmap.org/copyright","OpenStreetMap")}. © les contributeurs d\'OpenStreetMap. Ces données sont disponibles sous la licence Open Database License (ODbL).</p>'
-   '<p>Là où OpenStreetMap était incomplet, le tracé est complété à la main d\'après les photos aériennes de l\'IGN en France, et d\'après la photo satellite Esri World Imagery à l\'île Maurice.</p>'
+   '<p>Là où OpenStreetMap était incomplet, le tracé est complété à la main d\'après les photos aériennes de l\'IGN en France, de Geobasis NRW en Allemagne, et d\'après la photo satellite Esri World Imagery à l\'île Maurice.</p>'
    '<p>Chaque parcours détaille ses sources : dans l\'app, touchez la ligne « © OpenStreetMap · IGN » sous la carte.</p>',True)
  +d('Relief',
    f'<p><b>France.</b> Le relief, les courbes de niveau, les arbres et les talus sont calculés à partir du LiDAR HD et du RGE ALTI de l\'{ext("https://geoservices.ign.fr/lidarhd","IGN")}, publiés sous {ext("https://www.etalab.gouv.fr/licence-ouverte-open-licence/","Licence Ouverte 2.0")}. Source : IGN, données téléchargées en décembre 2026.</p>'
-   '<p><b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d\'altitude 2021 de la Land Drainage Authority de Maurice.</p>')
+   '<p><b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d\'altitude 2021 de la Land Drainage Authority de Maurice.</p>'
+   f'<p><b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW")}, données ouvertes publiées sous la licence {ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0")}.</p>')
  +d('Cartes de score',
    '<p>Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.</p>'
    f'<p>Une erreur sur un parcours ? Écrivez à <a href="mailto:{MAIL}">{MAIL}</a>, ou utilisez « Signaler un problème » dans l\'espace membre.</p>')
