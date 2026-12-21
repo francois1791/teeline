@@ -28,6 +28,11 @@ struct EcranEnregistreur: View {
                 }
                 ligne("GPS", enr.points == 0 ? "—" : "\(enr.points) pts · ±\(Int(enr.precision)) m")
                 ligne("BATTERIE", enr.batterie < 0 ? "—" : "\(enr.batterie) %")
+                if enr.alerteCapteurs {
+                    Text("CAPTEURS ARRÊTÉS · LES SWINGS NE SONT PAS ENREGISTRÉS")
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .foregroundStyle(.white).padding(6).frame(maxWidth: .infinity).background(Color.red)
+                }
                 ligne("CAPTEURS", enr.capteurs)
                 ligne("SWINGS ?", "\(enr.candidats)")
                 ligne("À ENVOYER", "\(enr.aEnvoyer)")

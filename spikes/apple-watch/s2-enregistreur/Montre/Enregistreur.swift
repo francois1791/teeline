@@ -117,7 +117,7 @@ final class Enregistreur: NSObject, ObservableObject {
                 self.gps.activityType = .fitness
                 self.gps.startUpdatingLocation()
             }
-            ecouterCapteurs()
+            if s.state == .running { DispatchQueue.main.async { self.ecouterCapteurs() } }   // sinon : au passage à « active » (délégué de la séance)
             noterBatterie(force: true)
         } catch {
             demarrage = false
@@ -137,7 +137,8 @@ final class Enregistreur: NSObject, ObservableObject {
         guard enCours else { return }
         noterBatterie(force: true)
         noter("info", "arret")
-        taches.forEach { $0.cancel() }; taches = []
+        taches.forEach { $0.cancel() }; taches = []; ecoute = false; essais = 0
+        DispatchQueue.main.async { self.alerteCapteurs = false }
         gps.stopUpdatingLocation()
         let fin = Date()
         seance?.end()
@@ -218,26 +219,79 @@ final class Enregistreur: NSObject, ObservableObject {
 
     // MARK: Capteurs rapides
 
+    private var ecoute = false
+    private var essais = 0
+    @Published var alerteCapteurs = false
+
+    /// Toujours appelée sur le fil principal.
     private func ecouterCapteurs() {
         guard CMBatchedSensorManager.isAccelerometerSupported, CMBatchedSensorManager.isDeviceMotionSupported else {
             noter("info", "capteurs rapides absents sur cette montre")
             DispatchQueue.main.async { self.capteurs = "absents" }
             return
         }
+        guard !ecoute else { return }
+        ecoute = true
+        noter("info", "capteurs : ecoute (essai \(essais + 1)) ; economie d'energie \(ProcessInfo.processInfo.isLowPowerModeEnabled ? "OUI" : "non")")
         verrou.lock(); accel = []; mouv = []; nbA = 0; nbM = 0; debutMesure = Date(); finFenetre = 0; verrou.unlock()
         taches.append(Task { [weak self] in
             guard let self else { return }
             do {
                 for try await lot in self.rapides.accelerometerUpdates() { self.recevoir(accel: lot) }
-            } catch { self.noter("info", "accelerometre : \(error.localizedDescription)") }
+            } catch {
+                self.noter("info", "accelerometre : \(error.localizedDescription)")
+                self.reessayer()
+            }
         })
         taches.append(Task { [weak self] in
             guard let self else { return }
             do {
                 for try await lot in self.rapides.deviceMotionUpdates() { self.recevoir(mouv: lot) }
-            } catch { self.noter("info", "mouvement : \(error.localizedDescription)") }
+            } catch {
+                self.noter("info", "mouvement : \(error.localizedDescription)")
+                self.reessayer()
+            }
         })
+        if !surveille { surveille = true; surveiller() }
     }
+    private var surveille = false
+
+    /// Un flux a échoué : on coupe tout et on relance 3 secondes plus tard, tant que la séance tourne.
+    private func reessayer() {
+        DispatchQueue.main.async {
+            guard self.ecoute else { return }
+            self.ecoute = false
+            self.taches.forEach { $0.cancel() }; self.taches = []
+            self.essais += 1
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                guard self.enCours, self.seance?.state == .running else { return }
+                self.ecouterCapteurs()
+            }
+        }
+    }
+
+    /// Toutes les 5 secondes : si les capteurs ne donnent rien, alerte rouge et vibration (une fois par minute).
+    private var derniereVibration = Date.distantPast
+    private func surveiller() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            guard let self, self.enCours else { self?.surveille = false; return }
+            self.verrou.lock(); let recu = self.nbA > 0; self.verrou.unlock()
+            let dernierLot = self.dernierLot
+            let muet = !recu && Date().timeIntervalSince(dernierLot) > 5
+            self.alerteCapteurs = muet
+            if muet {
+                self.capteurs = "0 Hz"
+                if Date().timeIntervalSince(self.derniereVibration) > 60 {
+                    self.derniereVibration = Date()
+                    WKInterfaceDevice.current().play(.failure)
+                    self.noter("info", "capteurs muets")
+                }
+                if !self.ecoute { self.ecouterCapteurs() }
+            }
+            self.surveiller()
+        }
+    }
+    private var dernierLot = Date.distantPast
 
     private func recevoir(mouv lot: [CMDeviceMotion]) {
         verrou.lock()
@@ -273,6 +327,8 @@ final class Enregistreur: NSObject, ObservableObject {
             }
         }
         nbA += lot.count
+        let maintenant = Date()
+        DispatchQueue.main.async { self.dernierLot = maintenant }
         if accel.count > 6400 { accel.removeFirst(accel.count - 3200) }  // on garde environ 4 secondes
         verrou.unlock()
 
@@ -351,6 +407,8 @@ extension Enregistreur: HKWorkoutSessionDelegate {
     func workoutSession(_ workoutSession: HKWorkoutSession, didChangeTo toState: HKWorkoutSessionState,
                         from fromState: HKWorkoutSessionState, date: Date) {
         noter("info", "seance etat \(fromState.rawValue) vers \(toState.rawValue)")
+        // Les capteurs rapides n'existent que pendant une séance active (sinon erreur 109, « non disponible »).
+        if toState == .running { DispatchQueue.main.async { self.ecouterCapteurs() } }
     }
 
     func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
