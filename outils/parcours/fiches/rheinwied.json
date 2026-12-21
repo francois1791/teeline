@@ -1,0 +1,18 @@
+{
+ "id": "rheinwied",
+ "court": "Rhein-Wied",
+ "cle": "golfRheinWied",
+ "osm": {
+  "fichier": "golf-club-rhein-wied-e-v-w121080874.osm",
+  "way": "121080874"
+ },
+ "nom": "Golf Club Rhein-Wied",
+ "club_court": "Rhein-Wied",
+ "ville": "Neuwied",
+ "zone": "Rhénanie-Palatinat",
+ "pays": "Allemagne",
+ "region": "Rhénanie-Palatinat",
+ "relief": "rp",
+ "tel": "+49262283523",
+ "borner_departs": true
+}

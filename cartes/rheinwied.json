@@ -1,0 +1,40 @@
+{
+ "parcours": "rheinwied",
+ "nom": "Golf Club Rhein-Wied",
+ "lieu": "Neuwied (Rhénanie-Palatinat), Allemagne",
+ "site": "https://www.gc-rhein-wied.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31596-rhein-wied-golf-club",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : jaune 5629 m, rouge 5008 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "yellow": 361, "blue": 320, "red": 320, "orange": 320},
+  {"n": 2, "par": 4, "hcp": 1, "yellow": 357, "blue": 323, "red": 323, "orange": 323},
+  {"n": 3, "par": 3, "hcp": 15, "yellow": 184, "blue": 184, "red": 159, "orange": 159},
+  {"n": 4, "par": 4, "hcp": 9, "yellow": 335, "blue": 335, "red": 300, "orange": 300},
+  {"n": 5, "par": 5, "hcp": 13, "yellow": 454, "blue": 401, "red": 401, "orange": 401},
+  {"n": 6, "par": 4, "hcp": 7, "yellow": 351, "blue": 351, "red": 308, "orange": 308},
+  {"n": 7, "par": 5, "hcp": 11, "yellow": 451, "blue": 413, "red": 413, "orange": 413},
+  {"n": 8, "par": 3, "hcp": 17, "yellow": 159, "blue": 159, "red": 140, "orange": 140},
+  {"n": 9, "par": 5, "hcp": 3, "yellow": 457, "blue": 411, "red": 411, "orange": 411},
+  {"n": 10, "par": 4, "hcp": 8, "yellow": 303, "blue": 303, "red": 267, "orange": 267},
+  {"n": 11, "par": 4, "hcp": 6, "yellow": 302, "blue": 265, "red": 265, "orange": 141},
+  {"n": 12, "par": 4, "hcp": 12, "yellow": 279, "blue": 279, "red": 242, "orange": 242},
+  {"n": 13, "par": 5, "hcp": 2, "yellow": 445, "blue": 445, "red": 399, "orange": 399},
+  {"n": 14, "par": 3, "hcp": 14, "yellow": 151, "blue": 151, "red": 142, "orange": 142},
+  {"n": 15, "par": 4, "hcp": 10, "yellow": 301, "blue": 301, "red": 265, "orange": 242},
+  {"n": 16, "par": 4, "hcp": 4, "yellow": 346, "blue": 307, "red": 307, "orange": 307},
+  {"n": 17, "par": 3, "hcp": 18, "yellow": 131, "blue": 131, "red": 111, "orange": 111},
+  {"n": 18, "par": 4, "hcp": 16, "yellow": 262, "blue": 262, "red": 235, "orange": 235}
+ ]
+}

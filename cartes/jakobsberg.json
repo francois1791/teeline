@@ -1,0 +1,40 @@
+{
+ "parcours": "jakobsberg",
+ "nom": "Golfclub Jakobsberg",
+ "lieu": "Boppard (Rhénanie-Palatinat), Allemagne",
+ "site": "https://www.jakobsberg.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31615-jakobsberg-golf-resort",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6200 / 5950 / 5450 / 5195 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 474, "yellow": 474, "blue": 423, "red": 423},
+  {"n": 2, "par": 4, "hcp": 1, "white": 362, "yellow": 362, "blue": 312, "red": 312},
+  {"n": 3, "par": 3, "hcp": 11, "white": 192, "yellow": 155, "blue": 155, "red": 135},
+  {"n": 4, "par": 4, "hcp": 9, "white": 304, "yellow": 304, "blue": 239, "red": 239},
+  {"n": 5, "par": 4, "hcp": 13, "white": 298, "yellow": 298, "blue": 262, "red": 262},
+  {"n": 6, "par": 4, "hcp": 3, "white": 363, "yellow": 339, "blue": 339, "red": 286},
+  {"n": 7, "par": 4, "hcp": 7, "white": 340, "yellow": 340, "blue": 296, "red": 296},
+  {"n": 8, "par": 3, "hcp": 17, "white": 155, "yellow": 139, "blue": 139, "red": 122},
+  {"n": 9, "par": 5, "hcp": 5, "white": 468, "yellow": 468, "blue": 410, "red": 410},
+  {"n": 10, "par": 4, "hcp": 10, "white": 369, "yellow": 333, "blue": 295, "red": 295},
+  {"n": 11, "par": 4, "hcp": 6, "white": 367, "yellow": 351, "blue": 351, "red": 302},
+  {"n": 12, "par": 5, "hcp": 12, "white": 517, "yellow": 493, "blue": 451, "red": 439},
+  {"n": 13, "par": 4, "hcp": 8, "white": 348, "yellow": 348, "blue": 304, "red": 304},
+  {"n": 14, "par": 3, "hcp": 16, "white": 173, "yellow": 156, "blue": 156, "red": 142},
+  {"n": 15, "par": 4, "hcp": 2, "white": 420, "yellow": 394, "blue": 348, "red": 348},
+  {"n": 16, "par": 3, "hcp": 18, "white": 196, "yellow": 178, "blue": 170, "red": 150},
+  {"n": 17, "par": 4, "hcp": 4, "white": 367, "yellow": 359, "blue": 350, "red": 322},
+  {"n": 18, "par": 5, "hcp": 14, "white": 487, "yellow": 459, "blue": 450, "red": 408}
+ ]
+}
