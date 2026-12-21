@@ -20,31 +20,21 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-      - name: Fichiers de l'app (bêta) dans le projet Android
-        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs --dans-app
-      - name: Construire l'app d'essai (cartes dans l'app)
+      - name: Fichiers de l'app (bêta allégée) dans le projet Android
+        run: node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android
+      - name: Construire l'app d'essai et le format du Play Store
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
-      - name: Construire le format du Play Store (cartes dans un paquet à part)
+        run: ./gradlew assembleDebug bundleDebug --no-daemon
+      - name: Contrôle (l'app tient sous la limite de 200 Mo du Play Store)
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/tee-line-essai.apk"
-          node outils/android-cartes.mjs
-          cd android && ./gradlew bundleDebug --no-daemon
-      - name: Contrôles (cartes dans l'app d'essai ; pour le Play Store, l'app sans les cartes tient sous 200 Mo)
-        run: |
-          apk="$RUNNER_TEMP/tee-line-essai.apk"
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
           aab=android/app/build/outputs/bundle/debug/app-debug.aab
           ls -l "$apk" "$aab"
-          echo "Cartes dans l'apk : $(unzip -l "$apk" | grep -c 'assets/public/lidar/')"
-          unzip -l "$apk" | grep -q 'assets/public/lidar/' || { echo "::error::cartes absentes de l'apk"; exit 1; }
-          unzip -l "$aab" | awk '{print $4}' | cut -d/ -f1 | sort | uniq -c
-          base=$(unzip -l "$aab" | awk '$4 ~ /^base\// {s+=$1} END {print int(s/1048576)}')
-          cartes=$(unzip -l "$aab" | awk '$4 ~ /^cartes\// {s+=$1} END {print int(s/1048576)}')
-          echo "App seule : ${base} Mo (non compressé) ; cartes : ${cartes} Mo"
-          [ "$base" -lt 200 ] || { echo "::error::l'app seule dépasse 200 Mo"; exit 1; }
-          [ "$cartes" -gt 0 ] || { echo "::error::paquet de cartes vide"; exit 1; }
+          mo=$(( $(stat -c %s "$aab") / 1048576 ))
+          echo "Format Play Store : ${mo} Mo"
+          [ "$mo" -lt 150 ] || { echo "::error::l'app approche la limite de 200 Mo du Play Store"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: tee-line-android-essai
-          path: ${{ runner.temp }}/tee-line-essai.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 7

@@ -1,6 +1,4 @@
 include ':app'
-// Cartes LiDAR, livrées à part (voir cartes/build.gradle)
-include ':cartes'
 include ':capacitor-cordova-android-plugins'
 project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
 

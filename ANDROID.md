@@ -20,7 +20,7 @@ Le dossier `teeline` et Node.js sont déjà là pour l'iPhone.
    npm run android
    ```
 
-   Cette commande prépare les fichiers de l'app (la bêta, avec toutes les cartes), les copie dans le projet Android, puis ouvre Android Studio.
+   Cette commande prépare les fichiers de l'app (la bêta), les copie dans le projet Android, puis ouvre Android Studio.
 2. La première ouverture prend quelques minutes (« Gradle sync » en bas de la fenêtre). Attendre que ce soit fini.
 3. En haut de la fenêtre, choisir le téléphone virtuel, puis appuyer sur **▶**. L'émulateur s'ouvre et Tee Line se lance dedans.
 
@@ -44,7 +44,7 @@ Le dossier `teeline` et Node.js sont déjà là pour l'iPhone.
 ## À savoir
 
 - **Identifiant de l'app :** `fr.fls.teeline`, le même que sur iPhone. Il devient définitif à la création de la fiche Play Store.
-- **Taille :** le Play Store limite une app à 200 Mo, et les cartes LiDAR pèsent déjà plus. Pour le Play Store (`npm run android:store`), elles sont rangées dans un paquet à part (`android/cartes`, rempli par `outils/android-cartes.mjs`), que le Play Store installe en même temps que l'app : rien à télécharger ensuite, tout marche sans réseau. L'app seule pèse alors environ 70 Mo. Pour un essai (`npm run android`), les cartes restent dans l'app. Ce paquet a lui aussi un plafond, autour de 1 Go : vers 200 parcours, il faudra télécharger les cartes parcours par parcours.
+- **Taille :** comme prévu pour l'iPhone, l'app n'emporte que quelques parcours (`outils/www-leger.mjs`) ; les autres sont téléchargés sur teeline.eu à leur première ouverture, puis gardés dans le téléphone. L'app reste ainsi très loin de la limite de 200 Mo du Play Store, quel que soit le nombre de parcours. Un parcours jamais ouvert demande donc du réseau la première fois.
 - **Face ID / empreinte :** comme sur iPhone, la connexion par clé d'accès est cachée dans l'app ; la connexion par code email marche.
 - **Pas encore fait :** le bloc d'écran verrouillé (l'équivalent Android de la Live Activity) et l'app de montre Wear OS (Galaxy Watch).
 - **Publication :** compte Google Play au nom de la société (25 $ une fois, numéro D-U-N-S demandé). Un compte personnel récent impose un test fermé de 12 testeurs pendant 14 jours avant toute publication.
