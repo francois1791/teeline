@@ -5,6 +5,7 @@
 
 Écrit ou remplace, pour chaque parcours :
   - son entrée dans COURSES (beta/index.html), rangée avant les parcours de l'île Maurice ;
+  - le téléphone de l'accueil du golf dans TEL (beta/index.html), si la fiche porte `tel` ;
   - la taille de son fichier de données dans la table de getJSON (barre de chargement) ;
   - sa ligne dans beta/parcours.js (par de chaque trou), dans FICHIER et COURT de beta/statistiques.js, dans FICHIER de beta/vip.js.
 On peut relancer autant de fois qu'on veut. Reste à faire à la main : la version du cache (beta/sw.js et sw.js), le lot dans
@@ -104,6 +105,14 @@ def main():
         ss = remplacer_dict(ss, 'const FICHIER={', cid, js(f'data-{cid}.json')); ss = remplacer_dict(ss, 'const COURT={', cid, js(F['court']))
         sv = remplacer_dict(sv, 'const FICHIER={', cid, js(f'data-{cid}.json'))
         print(f"{cid} : {F['court']} ({F['zone']}), {len(pars)} trous, par {sum(pars)}, données {taille} octets")
+        if F.get('tel'):
+            # Téléphone de l'accueil du golf (format +33…), rangé dans TEL sous le nom du golf.
+            assert re.fullmatch(r'\+\d[\d ]{7,16}', F['tel']), 'tel : indicatif complet, par exemple +33559037180'
+            golf = F['nom'].split(' · ')[0]; i = s.index('const TEL={') + 11; j = s.index('};', i); cle = js(golf) + ':'
+            corps = s[i:j]; k = corps.find(cle)
+            if k >= 0: corps = re.sub(re.escape(cle) + r"'[^']*'", lambda m: cle + js(F['tel']), corps, count=1)
+            else: corps += ',' + cle + js(F['tel'])
+            s = s[:i] + corps + s[j:]
         if essai: print(bloc)
     if not essai:
         for q, t in ((p, s), (pj, sj), (ps, ss), (pv, sv)): open(q, 'w', encoding='utf-8').write(t)
