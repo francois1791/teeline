@@ -1,0 +1,41 @@
+{
+ "parcours": "budersand",
+ "nom": "Golfclub Budersand Sylt",
+ "lieu": "Hörnum, Sylt (Schleswig-Holstein), Allemagne",
+ "site": "https://www.gc-budersand.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31707-budersand-sylt-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6020 / 5915 / 5403 / 5292 / 4965 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 374, "yellow": 370, "blue": 332, "red": 325, "orange": 299},
+  {"n": 2, "par": 4, "hcp": 5, "white": 346, "yellow": 341, "blue": 312, "red": 306, "orange": 270},
+  {"n": 3, "par": 5, "hcp": 11, "white": 463, "yellow": 455, "blue": 422, "red": 417, "orange": 400},
+  {"n": 4, "par": 3, "hcp": 15, "white": 129, "yellow": 125, "blue": 120, "red": 116, "orange": 111},
+  {"n": 5, "par": 4, "hcp": 1, "white": 396, "yellow": 389, "blue": 347, "red": 342, "orange": 320},
+  {"n": 6, "par": 4, "hcp": 17, "white": 323, "yellow": 317, "blue": 270, "red": 264, "orange": 244},
+  {"n": 7, "par": 5, "hcp": 7, "white": 473, "yellow": 466, "blue": 432, "red": 425, "orange": 399},
+  {"n": 8, "par": 3, "hcp": 9, "white": 163, "yellow": 158, "blue": 145, "red": 139, "orange": 130},
+  {"n": 9, "par": 4, "hcp": 13, "white": 358, "yellow": 352, "blue": 339, "red": 332, "orange": 292},
+  {"n": 10, "par": 4, "hcp": 14, "white": 357, "yellow": 352, "blue": 325, "red": 314, "orange": 305},
+  {"n": 11, "par": 4, "hcp": 4, "white": 372, "yellow": 365, "blue": 325, "red": 318, "orange": 300},
+  {"n": 12, "par": 4, "hcp": 16, "white": 339, "yellow": 333, "blue": 309, "red": 302, "orange": 278},
+  {"n": 13, "par": 3, "hcp": 8, "white": 154, "yellow": 149, "blue": 143, "red": 139, "orange": 136},
+  {"n": 14, "par": 4, "hcp": 2, "white": 391, "yellow": 386, "blue": 341, "red": 335, "orange": 311},
+  {"n": 15, "par": 3, "hcp": 18, "white": 101, "yellow": 96, "blue": 92, "red": 87, "orange": 87},
+  {"n": 16, "par": 5, "hcp": 6, "white": 459, "yellow": 454, "blue": 415, "red": 409, "orange": 395},
+  {"n": 17, "par": 5, "hcp": 10, "white": 467, "yellow": 457, "blue": 413, "red": 407, "orange": 392},
+  {"n": 18, "par": 4, "hcp": 12, "white": 355, "yellow": 350, "blue": 321, "red": 315, "orange": 296}
+ ]
+}
