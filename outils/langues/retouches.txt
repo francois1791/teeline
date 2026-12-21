@@ -88,32 +88,10 @@ r.length+' SUR '+NB
 tt('{0} SUR {1}',r.length,NB)
 ??e r.length := n ; n=0,3 ; NB=17
 
-== index.html
-`${NB} parcours`
-=>
-tt('{0} parcours',NB)
-??e NB=1,17,104
-
-== index.html
-let sub='PAYS BASQUE';
-=>
-const SUB0=tt('PAYS BASQUE');let sub=SUB0;
-
-== index.html
-if(sub==='PAYS BASQUE')
-=>
-if(sub===SUB0)
-
 # ---------------------------------------------------------------- index.html : la liste des parcours (pays, région, golf)
 # La table des parcours reste en français : le code range, compare et cherche avec (zone, région, pays, « 18 trous »).
 # Un nom de lieu ou un sous-titre se traduit donc là où il s'affiche : TeeL.nom (« Île Maurice » → « Mauritius »), TeeL.sous
 # (« 18 trous » → « 18 holes »). Un nouvel endroit qui affiche c.zone, region(i), pays(i) ou c.sub : une retouche de plus ici.
-
-# ligne « JOUER » de l'accueil, sans position : la région du parcours habituel
-== index.html
-${d!=null?KM(d)+' '+TeeU.uk.toUpperCase():c.zone}
-=>
-${d!=null?KM(d)+' '+TeeU.uk.toUpperCase():TeeL.nom(c.zone)}
 
 # écran de départ : « Anglet · 18 trous · par 70 »
 == index.html
