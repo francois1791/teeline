@@ -55,5 +55,8 @@ export const PARCOURS={
   coursonorange:{nom:'Courson Orange',par:[5,4,4,4,3,4,4,3,5]},
   coursonvert:{nom:'Courson Vert',par:[4,3,4,4,5,4,4,3,5]},
   coursonnoir:{nom:'Courson Noir',par:[4,3,4,4,5,3,4,4,5]},
+  chantilly:{nom:'Chantilly Vineuil',par:[4,4,3,4,4,3,4,5,5,4,3,5,4,4,4,4,3,4]},
+  saintnomrouge:{nom:'Saint-Nom Rouge',par:[4,4,3,4,5,4,5,4,3,4,4,5,3,4,4,3,5,4]},
+  saintnombleu:{nom:'Saint-Nom Bleu',par:[4,4,3,4,4,5,3,4,4,5,3,4,5,4,4,5,3,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
