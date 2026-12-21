@@ -1,0 +1,38 @@
+{
+ "parcours": "badneuenahr",
+ "nom": "Golf- und Landclub Bad Neuenahr-Ahrweiler",
+ "lieu": "Bad Neuenahr-Ahrweiler (Rhénanie-Palatinat), Allemagne",
+ "site": "https://www.glc-badneuenahr.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31600-bad-neuenahr-golf-country-club-championship-course",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en mètres (totaux de la carte : jaune 5973 m, rouge 5293 m ; le tableau des départs de la page donne 6010 m pour les hommes). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "yellow": 269, "red": 257},
+  {"n": 2, "par": 4, "hcp": 3, "yellow": 371, "red": 330},
+  {"n": 3, "par": 5, "hcp": 7, "yellow": 446, "red": 382},
+  {"n": 4, "par": 4, "hcp": 9, "yellow": 303, "red": 273},
+  {"n": 5, "par": 3, "hcp": 13, "yellow": 172, "red": 155},
+  {"n": 6, "par": 5, "hcp": 15, "yellow": 462, "red": 391},
+  {"n": 7, "par": 3, "hcp": 17, "yellow": 146, "red": 132},
+  {"n": 8, "par": 4, "hcp": 5, "yellow": 409, "red": 343},
+  {"n": 9, "par": 4, "hcp": 1, "yellow": 398, "red": 375},
+  {"n": 10, "par": 3, "hcp": 16, "yellow": 131, "red": 120},
+  {"n": 11, "par": 5, "hcp": 18, "yellow": 457, "red": 372},
+  {"n": 12, "par": 4, "hcp": 6, "yellow": 324, "red": 308},
+  {"n": 13, "par": 4, "hcp": 14, "yellow": 379, "red": 326},
+  {"n": 14, "par": 3, "hcp": 10, "yellow": 165, "red": 146},
+  {"n": 15, "par": 4, "hcp": 8, "yellow": 318, "red": 280},
+  {"n": 16, "par": 4, "hcp": 2, "yellow": 383, "red": 351},
+  {"n": 17, "par": 5, "hcp": 4, "yellow": 534, "red": 473},
+  {"n": 18, "par": 4, "hcp": 12, "yellow": 306, "red": 279}
+ ]
+}
