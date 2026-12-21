@@ -7,6 +7,9 @@
 //   node planches.mjs --sortie <dossier>      où ranger les photos et le rapport
 //   node planches.mjs --app <racine du dépôt> travaille sur une autre copie de l'app (une autre branche)
 //   node planches.mjs --echelle 1             photos plus légères (2 par défaut : netteté d'un iPhone)
+//   node planches.mjs --telephone en-GB       le passage de cette langue se fait sur un téléphone réglé ainsi, sans choix au globe :
+//                                             l'app doit prendre la langue toute seule, et ses unités (yards, miles, mph au Royaume-Uni) ;
+//                                             un téléphone dans une langue que l'app n'a pas (de-DE) : c'est le passage anglais qui le prend
 //   node planches.mjs --comparer <dossier>    compare les textes français de cette sortie avec ceux d'une autre sortie
 //   node planches.mjs --bilan                 refait le contrôle et la planche d'un passage déjà fait (sans rouvrir l'app)
 //
@@ -37,6 +40,12 @@ const BILAN = process.argv.includes('--bilan');
 const LANGUES = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')).langues : (opt('--langues') || 'fr,en').split(',');
 const CHOIX = opt('--ecrans') ? opt('--ecrans').split(',') : null;
 const ECHELLE = +(opt('--echelle') || 2);
+// D'ordinaire le téléphone est français, et une autre langue est celle que le joueur a choisie au globe (gardée dans le téléphone).
+// Avec --telephone, le passage de la langue de ce téléphone se fait sans aucun choix : c'est l'app qui suit le téléphone.
+// Un téléphone dans une langue que l'app n'a pas (de-DE…) reçoit l'anglais : c'est le passage anglais qui se fait sur ce téléphone.
+const TELEPHONE = opt('--telephone');
+const TRADUITES = fs.existsSync(path.join(DEPOT, 'beta', 'langues')) ? fs.readdirSync(path.join(DEPOT, 'beta', 'langues')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)) : [];
+const telephone = (lg, t = TELEPHONE) => { if (!t) return null; const l = t.toLowerCase().split('-')[0]; return (l === 'fr' || TRADUITES.includes(l) ? l : 'en') === lg ? t : null; };
 // 20 décembre 2026, 15 h 30 à Paris : la nuit tombe pendant une partie de 18 trous, le bloc « Nuit » de la carte de score s'affiche
 const MAINTENANT = Date.UTC(2026, 11, 20, 14, 30, 0);
 
@@ -121,7 +130,7 @@ function releve() {
 
 /* ---------- le passage ---------- */
 fs.mkdirSync(SORTIE, { recursive: true });
-const RAPPORT = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')) : { app: DEPOT, date: new Date(MAINTENANT).toISOString(), langues: LANGUES, ordre: [], ecrans: {}, pannes: [] };
+const RAPPORT = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')) : { app: DEPOT, date: new Date(MAINTENANT).toISOString(), langues: LANGUES, ...(TELEPHONE ? { telephone: TELEPHONE } : {}), ordre: [], ecrans: {}, pannes: [] };
 if (BILAN) serveur.close();
 else {
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -136,14 +145,15 @@ for (const lg of LANGUES) {
   for (const E of faire) {
     const t0 = Date.now();
     const faux = fauxServeur({ maintenant: MAINTENANT, golfs: GOLFS });
-    const ctx = await nav.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: ECHELLE, isMobile: true, hasTouch: true, userAgent: UA, locale: 'fr-FR', timezoneId: 'Europe/Paris',
+    const ctx = await nav.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: ECHELLE, isMobile: true, hasTouch: true, userAgent: UA, locale: telephone(lg) || 'fr-FR', timezoneId: 'Europe/Paris',
       serviceWorkers: 'block', reducedMotion: 'reduce', ...(E.gps === false ? {} : { permissions: ['geolocation'], geolocation: { latitude: 48.8566, longitude: 2.3522, accuracy: 30 } }) });
     await ctx.route(/supabase\.co|open-meteo\.com|api\.met\.no/, r => r.abort('internetdisconnected'));
     await ctx.clock.setFixedTime(MAINTENANT);
     await ctx.exposeFunction('__teeFaux', st => faux.traiter(st));
     await ctx.addInitScript(CLIENT);
-    // la langue : comme si le joueur l'avait choisie sur l'accueil (le globe), gardée dans le téléphone
-    await ctx.addInitScript(l => { try { l === 'fr' ? localStorage.removeItem('tee.langue') : localStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
+    // la langue : comme si le joueur l'avait choisie sur l'accueil (le globe), gardée dans le téléphone. En français, et avec
+    // --telephone, rien n'est gardé : l'app suit le téléphone (le contrôle « la page est en … » dit si elle a pris la bonne langue).
+    if (!telephone(lg)) await ctx.addInitScript(l => { try { l === 'fr' ? localStorage.removeItem('tee.langue') : localStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
     if (E.compte) await ctx.addInitScript(u => { try { if (!localStorage.getItem('tee.test.vu')) { localStorage.setItem('tee.test.vu', '1'); localStorage.setItem('tee.test.session', JSON.stringify({ user: u })); } } catch (e) {} }, faux.utilisateur(E.compte));
     if (E.memoire) await ctx.addInitScript(m => { try { if (!localStorage.getItem('tee.test.mem')) { localStorage.setItem('tee.test.mem', '1'); for (const [k, v] of Object.entries(m)) localStorage.setItem(k, v); } } catch (e) {} }, E.memoire);
     const page = await ctx.newPage(), erreurs = [];
@@ -179,7 +189,8 @@ for (const lg of LANGUES) {
         const e = [r, ...r.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 24 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.checkVisibility())
           .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0]; if (!e) return 0;
         const max = e.scrollHeight - e.clientHeight, pas = Math.max(200, e.clientHeight - 110);
-        if (ou !== 'reste') e.scrollTop = ou === 'haut' ? 0 : ou === 'bas' ? max : Math.min(max, e.scrollTop + pas);
+        // « suite » : un écran plus bas ; s'il ne restait ensuite qu'un liseré (moins de 40 px), on va tout de suite au bout, sans photo de plus
+        if (ou !== 'reste') e.scrollTop = ou === 'haut' ? 0 : ou === 'bas' || max - (e.scrollTop + pas) < 40 ? max : e.scrollTop + pas;
         return Math.max(0, Math.round(max - e.scrollTop)); }, [racine, ou]); },
       // un écran plus haut que le téléphone : une photo par hauteur d'écran (id, id-2, id-3…)
       async photos(id, titre, racine, o = {}) { await S.defiler(racine, 'haut'); await S.photo(id, titre, o);
@@ -269,7 +280,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const ancre = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const groupes = []; for (const id of RAPPORT.ordre) { const g = RAPPORT.ecrans[id].groupe; (groupes.find(x => x.nom === g) || groupes[groupes.push({ nom: g, ids: [] }) - 1]).ids.push(id); }
 const nEcrans = n => `${n} écran${n > 1 ? 's' : ''}`, cote = 393, haut = 852;
-const figure = (id, e, l) => `<figure><img src="${l}/${id}.jpg" alt="${esc(e.titre)} (${NOMS[l] || l})" loading="lazy" decoding="async" width="${cote}" height="${haut}"><figcaption>${NOMS[l] || l}</figcaption></figure>`;
+const legende = l => (NOMS[l] || l) + (telephone(l, RAPPORT.telephone) ? ` · téléphone ${RAPPORT.telephone}, sans choix au globe` : '');
+const figure = (id, e, l) => `<figure><img src="${l}/${id}.jpg" alt="${esc(e.titre)} (${NOMS[l] || l})" loading="lazy" decoding="async" width="${cote}" height="${haut}"><figcaption>${esc(legende(l))}</figcaption></figure>`;
 const sommaire = groupes.map((g, i) => `<a href="#${ancre(g.nom)}"><b>${i + 1}</b><span>${esc(g.nom)}</span><em>${g.ids.length}</em></a>`).join('');
 const corps = groupes.map((g, i) => `<section id="${ancre(g.nom)}"><div class="tete"><b>${i + 1}</b><h2>${esc(g.nom)}</h2><em>${nEcrans(g.ids.length)}</em></div>${g.ids.map(id => { const e = RAPPORT.ecrans[id];
   return `<article><h3>${esc(e.titre)}</h3><div class="paire">${LANGUES.filter(l => e[l]).map(l => figure(id, e, l)).join('')}</div></article>`; }).join('')}</section>`).join('\n');

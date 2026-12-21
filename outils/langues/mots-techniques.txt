@@ -131,11 +131,13 @@ membre
 menu
 mes
 mesure
+mi
 mid
 minor
 mousse
 mow
 mp
+mph
 multiply
 mv
 nb
