@@ -209,15 +209,16 @@ await nav.close(); serveur.close();
 const autres = LANGUES.filter(l => l !== 'fr');
 // Textes qui ont le droit d'être les mêmes dans toutes les langues : la liste relue à la main (planches-pareils.txt),
 // les noms des golfs et des villes, et tout ce que les joueurs inventés ont écrit (pseudos, messages : on ne traduit pas un joueur).
-const PAREILS = new Set();
-try { for (const l of fs.readFileSync(new URL('./planches-pareils.txt', import.meta.url), 'utf8').split('\n')) if (l.trim() && !l.startsWith('#')) PAREILS.add(l.trim().toLowerCase()); } catch (e) {}
+// Un texte de l'écran est comparé morceau par morceau, sans ses chiffres ni sa ponctuation : la liste est rangée de la même façon.
+const morceaux = t => t.split(/\s[·:–—]\s|[,:]\s|\s?[«»“”()]\s?/).map(m => m.replace(/[\d±+−.,%/]+/g, ' ').replace(/\s+/g, ' ').trim()).filter(m => /[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2}/.test(m));
+const PAREILS = new Set(), pareil = v => { PAREILS.add(v.trim().toLowerCase()); for (const m of morceaux(v)) PAREILS.add(m.toLowerCase()); };
+try { for (const l of fs.readFileSync(new URL('./planches-pareils.txt', import.meta.url), 'utf8').split('\n')) if (l.trim() && !l.startsWith('#')) pareil(l); } catch (e) {}
 for (const src of [INDEX, fs.readFileSync(path.join(DEPOT, 'beta', 'parcours.js'), 'utf8')])
-  for (const m of src.matchAll(/\b(?:short|name|full|zone|sub|nom):(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) for (const x of (m[1] ?? m[2]).replace(/\\(.)/g, '$1').split(' · ')) PAREILS.add(x.trim().toLowerCase());
-{ const f = fauxServeur({ maintenant: MAINTENANT, golfs: GOLFS }); for (const t of Object.values(f.T)) for (const r of t) for (const v of Object.values(r)) if (typeof v === 'string' && /[A-Za-zÀ-ÿ]{2}/.test(v) && !/^\d{4}-\d\d-\d\dT/.test(v)) PAREILS.add(v.trim().toLowerCase()); }
+  for (const m of src.matchAll(/\b(?:short|name|full|zone|sub|nom):(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) for (const x of (m[1] ?? m[2]).replace(/\\(.)/g, '$1').split(' · ')) pareil(x);
+{ const f = fauxServeur({ maintenant: MAINTENANT, golfs: GOLFS }); for (const t of Object.values(f.T)) for (const r of t) for (const v of Object.values(r)) if (typeof v === 'string' && /[A-Za-zÀ-ÿ]{2}/.test(v) && !/^\d{4}-\d\d-\d\dT/.test(v)) pareil(v); }
 // ce que le dictionnaire de la langue sait écrire : un texte de l'écran fait de ces morceaux est bien dans la langue, même s'il s'écrit comme en français (« Birdie », « Distance »)
 function ecrits(lg) { if (!ecrits[lg]) { const s = new Set(); try { const D = chargerLangue(path.join(DEPOT, 'beta'), lg).__dico?.textes || {};
       for (const v of Object.values(D)) for (const w of [].concat(v && typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v)) if (typeof w === 'string') for (const m of w.replace(/<[^>]+>/g, ' ').split(/\{\d+\^?\}|\{n\}|\s[·:]\s|[,:.?!]\s|[.?!]$/)) if (m.trim()) s.add(m.trim().toLowerCase()); } catch (e) {} ecrits[lg] = s; } return ecrits[lg]; }
-const morceaux = t => t.split(/\s[·:–—]\s|[,:]\s|\s?[«»“”()]\s?/).map(m => m.replace(/[\d±+−.,%/]+/g, ' ').replace(/\s+/g, ' ').trim()).filter(m => /[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2}/.test(m));
 const bilan = { manques: new Map(), erreurs: [], debords: [], pareils: new Map() };
 for (const id of RAPPORT.ordre) {
   const e = RAPPORT.ecrans[id], fr = e.fr;

@@ -1,5 +1,5 @@
 # Textes de l'écran qui ont le droit d'être les mêmes en français et dans les autres langues.
-# planches.mjs signale tout texte identique dans deux langues ; une fois relu, on le range ici (un par ligne, sans les chiffres).
+# planches.mjs signale tout texte identique dans deux langues ; une fois relu, on le range ici (un par ligne ; chiffres et ponctuation ne comptent pas).
 # Les noms des golfs, des villes et des joueurs inventés sont reconnus tout seuls.
 
 # le logo
@@ -29,3 +29,13 @@ min
 # morceaux d'un nom, surlignés par la recherche
 Bia
 rritz
+# le menu des langues : chaque langue s'écrit dans sa propre langue
+FR
+EN
+Français
+English
+# club dont l'abréviation est la même partout
+LW
+# la joueuse inventée qui s'inscrit pendant le passage (planches-ecrans.mjs)
+Nora
+nora@exemple.fr
