@@ -1,0 +1,40 @@
+{
+ "parcours": "hubbelrathost",
+ "nom": "Golf Club Hubbelrath",
+ "lieu": "Düsseldorf (Rhénanie-du-Nord-Westphalie), Allemagne",
+ "site": "https://www.gc-hubbelrath.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfpass.com/courses/31415-hubbelrath-golf-club-east-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte du parcours Est relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6282 / 5980 / 5364 / 5269 m). La série noire (6 312 m) n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 391, "yellow": 377, "blue": 314, "red": 314},
+  {"n": 2, "par": 4, "hcp": 3, "white": 418, "yellow": 371, "blue": 321, "red": 321},
+  {"n": 3, "par": 4, "hcp": 11, "white": 324, "yellow": 312, "blue": 273, "red": 273},
+  {"n": 4, "par": 3, "hcp": 17, "white": 130, "yellow": 121, "blue": 106, "red": 106},
+  {"n": 5, "par": 4, "hcp": 9, "white": 360, "yellow": 360, "blue": 333, "red": 333},
+  {"n": 6, "par": 5, "hcp": 5, "white": 497, "yellow": 483, "blue": 426, "red": 426},
+  {"n": 7, "par": 3, "hcp": 13, "white": 186, "yellow": 148, "blue": 129, "red": 129},
+  {"n": 8, "par": 5, "hcp": 15, "white": 449, "yellow": 435, "blue": 435, "red": 375},
+  {"n": 9, "par": 4, "hcp": 1, "white": 363, "yellow": 338, "blue": 303, "red": 303},
+  {"n": 10, "par": 4, "hcp": 14, "white": 346, "yellow": 331, "blue": 303, "red": 303},
+  {"n": 11, "par": 3, "hcp": 6, "white": 200, "yellow": 189, "blue": 178, "red": 178},
+  {"n": 12, "par": 5, "hcp": 18, "white": 445, "yellow": 428, "blue": 428, "red": 393},
+  {"n": 13, "par": 4, "hcp": 16, "white": 349, "yellow": 339, "blue": 294, "red": 294},
+  {"n": 14, "par": 3, "hcp": 10, "white": 197, "yellow": 189, "blue": 151, "red": 151},
+  {"n": 15, "par": 4, "hcp": 4, "white": 383, "yellow": 372, "blue": 328, "red": 328},
+  {"n": 16, "par": 4, "hcp": 12, "white": 351, "yellow": 351, "blue": 306, "red": 306},
+  {"n": 17, "par": 5, "hcp": 8, "white": 520, "yellow": 496, "blue": 436, "red": 436},
+  {"n": 18, "par": 4, "hcp": 2, "white": 373, "yellow": 340, "blue": 300, "red": 300}
+ ]
+}
