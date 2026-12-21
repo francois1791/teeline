@@ -1,0 +1,39 @@
+{
+ "id": "hardenbergniedersachsen",
+ "parcours": "Niedersachsen Course",
+ "court": "Hardenberg Niedersachsen",
+ "cle": "golfHardenbergNiedersachsen",
+ "osm": {
+  "fichier": "golf-resort-hardenberg-r7663756.osm",
+  "way": "504621926"
+ },
+ "trous": {
+  "1": "504574139",
+  "10": "504574141",
+  "11": "504574147",
+  "2": "504579782",
+  "18": "504582165",
+  "3": "504588246",
+  "4": "504588252",
+  "5": "504588269",
+  "8": "504600385",
+  "7": "504600390",
+  "6": "504600394",
+  "13": "504618459",
+  "12": "504618460",
+  "16": "504618464",
+  "15": "504618465",
+  "9": "504618511",
+  "17": "504627158",
+  "14": "504627160"
+ },
+ "nom": "Golf Resort Hardenberg",
+ "club_court": "Hardenberg",
+ "ville": "Northeim",
+ "zone": "Basse-Saxe",
+ "pays": "Allemagne",
+ "region": "Basse-Saxe",
+ "relief": "ni",
+ "tel": "+495551908380",
+ "borner_departs": true
+}
