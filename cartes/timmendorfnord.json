@@ -1,0 +1,39 @@
+{
+ "parcours": "timmendorfnord",
+ "nom": "Golfresort Strandgrün Timmendorfer Strand · Nordplatz",
+ "lieu": "Timmendorfer Strand (Schleswig-Holstein), Allemagne",
+ "site": "https://www.strandgruen.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31736-seeschloesschen-timmendorfer-strand-golf-club-north-course",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6311 / 5937 / 5312 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 279, "yellow": 279, "red": 271},
+  {"n": 2, "par": 5, "hcp": 1, "white": 542, "yellow": 499, "red": 421},
+  {"n": 3, "par": 3, "hcp": 13, "white": 158, "yellow": 150, "red": 139},
+  {"n": 4, "par": 4, "hcp": 11, "white": 333, "yellow": 321, "red": 294},
+  {"n": 5, "par": 4, "hcp": 3, "white": 394, "yellow": 387, "red": 352},
+  {"n": 6, "par": 3, "hcp": 7, "white": 206, "yellow": 175, "red": 152},
+  {"n": 7, "par": 4, "hcp": 9, "white": 360, "yellow": 351, "red": 304},
+  {"n": 8, "par": 5, "hcp": 15, "white": 471, "yellow": 463, "red": 400},
+  {"n": 9, "par": 4, "hcp": 5, "white": 362, "yellow": 342, "red": 291},
+  {"n": 10, "par": 4, "hcp": 6, "white": 364, "yellow": 341, "red": 308},
+  {"n": 11, "par": 5, "hcp": 10, "white": 526, "yellow": 482, "red": 435},
+  {"n": 12, "par": 3, "hcp": 16, "white": 207, "yellow": 179, "red": 161},
+  {"n": 13, "par": 4, "hcp": 4, "white": 371, "yellow": 363, "red": 334},
+  {"n": 14, "par": 4, "hcp": 12, "white": 341, "yellow": 317, "red": 270},
+  {"n": 15, "par": 5, "hcp": 8, "white": 464, "yellow": 440, "red": 403},
+  {"n": 16, "par": 4, "hcp": 14, "white": 329, "yellow": 310, "red": 285},
+  {"n": 17, "par": 3, "hcp": 18, "white": 184, "yellow": 168, "red": 150},
+  {"n": 18, "par": 4, "hcp": 2, "white": 420, "yellow": 370, "red": 342}
+ ]
+}
