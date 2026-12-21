@@ -70,5 +70,10 @@ export const PARCOURS={
   beuerberg:{nom:'Beuerberg',par:[5,4,4,5,4,4,4,3,4,4,3,5,4,3,5,4,5,4]},
   wurzburg:{nom:'Würzburg',par:[4,3,4,4,3,4,5,4,5,4,5,4,3,4,3,5,4,3]},
   klingenburg:{nom:'Klingenburg',par:[4,4,5,3,4,5,4,3,4,5,3,4,3,5,4,5,4,4]},
+  wilkendorf:{nom:'Wilkendorf Sandy Lyle',par:[4,3,4,5,4,4,3,4,5,4,4,4,5,3,4,5,3,4]},
+  badsaarowfaldo:{nom:'Bad Saarow Faldo',par:[5,4,3,4,3,5,4,4,4,5,5,4,3,4,4,4,3,4]},
+  badsaarowpalmer:{nom:'Bad Saarow Palmer',par:[5,4,4,3,4,4,3,5,4,4,3,5,4,3,5,3,4,4]},
+  seddinersud:{nom:'Seddiner See Süd',par:[5,4,3,4,3,5,4,4,4,4,3,4,5,4,4,5,3,4]},
+  motzenersee:{nom:'Motzener See',par:[4,5,3,4,5,4,3,5,4,4,4,5,3,4,3,5,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

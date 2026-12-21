@@ -1,0 +1,20 @@
+{
+ "id": "wilkendorf",
+ "nom": "Golfpark Schloss Wilkendorf",
+ "parcours": "Sandy Lyle",
+ "club_court": "Wilkendorf",
+ "court": "Wilkendorf Sandy Lyle",
+ "ville": "Altlandsberg",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "cle": "golfWilkendorf",
+ "osm": {
+  "fichier": "golfpark-schloss-wilkendorf-w457622369.osm",
+  "way": "457622369"
+ },
+ "nom_trous": "Sandy Lyle",
+ "relief": "brandenburg",
+ "tel": "+493341330960",
+ "borner_departs": true
+}

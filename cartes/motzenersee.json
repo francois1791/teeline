@@ -1,0 +1,40 @@
+{
+ "parcours": "motzenersee",
+ "nom": "Berliner Golf & Country Club Motzener See",
+ "lieu": "Mittenwalde (Brandebourg), Allemagne",
+ "site": "https://www.golfclubmotzen.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31129-berliner-golf-country-club-motzener-see-a-b-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Parcours A + B (trous 1 à 9 = boucle A, 10 à 18 = boucle B). Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6418 / 6038 / 5675 / 5286 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 341, "yellow": 333, "blue": 293, "red": 284},
+  {"n": 2, "par": 5, "hcp": 15, "white": 479, "yellow": 456, "blue": 423, "red": 416},
+  {"n": 3, "par": 3, "hcp": 11, "white": 179, "yellow": 162, "blue": 162, "red": 141},
+  {"n": 4, "par": 4, "hcp": 5, "white": 368, "yellow": 343, "blue": 309, "red": 301},
+  {"n": 5, "par": 5, "hcp": 13, "white": 522, "yellow": 479, "blue": 478, "red": 424},
+  {"n": 6, "par": 4, "hcp": 1, "white": 383, "yellow": 350, "blue": 343, "red": 304},
+  {"n": 7, "par": 3, "hcp": 9, "white": 196, "yellow": 161, "blue": 171, "red": 131},
+  {"n": 8, "par": 5, "hcp": 3, "white": 441, "yellow": 439, "blue": 399, "red": 399},
+  {"n": 9, "par": 4, "hcp": 7, "white": 314, "yellow": 299, "blue": 277, "red": 261},
+  {"n": 10, "par": 4, "hcp": 12, "white": 366, "yellow": 337, "blue": 337, "red": 307},
+  {"n": 11, "par": 4, "hcp": 4, "white": 342, "yellow": 332, "blue": 282, "red": 274},
+  {"n": 12, "par": 5, "hcp": 16, "white": 603, "yellow": 562, "blue": 524, "red": 496},
+  {"n": 13, "par": 3, "hcp": 14, "white": 146, "yellow": 136, "blue": 121, "red": 113},
+  {"n": 14, "par": 4, "hcp": 6, "white": 360, "yellow": 339, "blue": 327, "red": 301},
+  {"n": 15, "par": 3, "hcp": 10, "white": 165, "yellow": 150, "blue": 136, "red": 124},
+  {"n": 16, "par": 5, "hcp": 8, "white": 463, "yellow": 451, "blue": 439, "red": 400},
+  {"n": 17, "par": 4, "hcp": 18, "white": 329, "yellow": 312, "blue": 287, "red": 259},
+  {"n": 18, "par": 4, "hcp": 2, "white": 421, "yellow": 397, "blue": 367, "red": 351}
+ ]
+}
