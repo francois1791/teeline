@@ -1,0 +1,40 @@
+{
+ "parcours": "songual",
+ "nom": "Golf Son Gual",
+ "lieu": "Palma (Majorque, Îles Baléares), Espagne",
+ "site": "https://son-gual.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/29490-golf-son-gual/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6257 / 5983 / 5475 / 4961 m). Les séries noire et verte ne sont pas reprises. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 401, "yellow": 373, "blue": 348, "red": 307},
+  {"n": 2, "par": 4, "hcp": 15, "white": 322, "yellow": 299, "blue": 272, "red": 261},
+  {"n": 3, "par": 4, "hcp": 13, "white": 307, "yellow": 299, "blue": 268, "red": 256},
+  {"n": 4, "par": 5, "hcp": 11, "white": 471, "yellow": 457, "blue": 414, "red": 383},
+  {"n": 5, "par": 3, "hcp": 5, "white": 119, "yellow": 112, "blue": 107, "red": 96},
+  {"n": 6, "par": 5, "hcp": 9, "white": 449, "yellow": 442, "blue": 420, "red": 411},
+  {"n": 7, "par": 4, "hcp": 1, "white": 429, "yellow": 381, "blue": 344, "red": 314},
+  {"n": 8, "par": 4, "hcp": 17, "white": 330, "yellow": 318, "blue": 294, "red": 273},
+  {"n": 9, "par": 3, "hcp": 3, "white": 190, "yellow": 170, "blue": 157, "red": 132},
+  {"n": 10, "par": 4, "hcp": 10, "white": 362, "yellow": 355, "blue": 286, "red": 250},
+  {"n": 11, "par": 4, "hcp": 4, "white": 418, "yellow": 410, "blue": 366, "red": 322},
+  {"n": 12, "par": 5, "hcp": 14, "white": 479, "yellow": 468, "blue": 412, "red": 376},
+  {"n": 13, "par": 4, "hcp": 12, "white": 377, "yellow": 369, "blue": 363, "red": 326},
+  {"n": 14, "par": 4, "hcp": 16, "white": 346, "yellow": 329, "blue": 323, "red": 277},
+  {"n": 15, "par": 3, "hcp": 18, "white": 167, "yellow": 147, "blue": 138, "red": 100},
+  {"n": 16, "par": 4, "hcp": 6, "white": 416, "yellow": 406, "blue": 364, "red": 344},
+  {"n": 17, "par": 3, "hcp": 8, "white": 177, "yellow": 166, "blue": 150, "red": 118},
+  {"n": 18, "par": 5, "hcp": 2, "white": 497, "yellow": 482, "blue": 449, "red": 415}
+ ]
+}

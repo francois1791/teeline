@@ -1,0 +1,40 @@
+{
+ "parcours": "lascolinas",
+ "nom": "Las Colinas Golf & Country Club",
+ "lieu": "Orihuela (Communauté valencienne), Espagne",
+ "site": "https://www.lascolinasgolf.es/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/35914-las-colinas-golf-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6033 / 5664 / 5159 / 4701 m). La série noire n'est pas reprise. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 392, "yellow": 352, "blue": 317, "red": 298},
+  {"n": 2, "par": 4, "hcp": 8, "white": 405, "yellow": 378, "blue": 335, "red": 306},
+  {"n": 3, "par": 5, "hcp": 10, "white": 510, "yellow": 481, "blue": 458, "red": 416},
+  {"n": 4, "par": 4, "hcp": 16, "white": 309, "yellow": 280, "blue": 240, "red": 208},
+  {"n": 5, "par": 3, "hcp": 4, "white": 173, "yellow": 158, "blue": 140, "red": 112},
+  {"n": 6, "par": 4, "hcp": 12, "white": 326, "yellow": 294, "blue": 260, "red": 233},
+  {"n": 7, "par": 3, "hcp": 18, "white": 108, "yellow": 105, "blue": 98, "red": 93},
+  {"n": 8, "par": 4, "hcp": 6, "white": 357, "yellow": 341, "blue": 275, "red": 260},
+  {"n": 9, "par": 4, "hcp": 14, "white": 323, "yellow": 309, "blue": 280, "red": 260},
+  {"n": 10, "par": 3, "hcp": 15, "white": 163, "yellow": 133, "blue": 112, "red": 90},
+  {"n": 11, "par": 5, "hcp": 1, "white": 566, "yellow": 536, "blue": 510, "red": 485},
+  {"n": 12, "par": 4, "hcp": 17, "white": 333, "yellow": 328, "blue": 308, "red": 283},
+  {"n": 13, "par": 4, "hcp": 9, "white": 358, "yellow": 338, "blue": 304, "red": 280},
+  {"n": 14, "par": 3, "hcp": 11, "white": 163, "yellow": 142, "blue": 131, "red": 97},
+  {"n": 15, "par": 5, "hcp": 5, "white": 524, "yellow": 498, "blue": 469, "red": 428},
+  {"n": 16, "par": 4, "hcp": 7, "white": 365, "yellow": 353, "blue": 323, "red": 288},
+  {"n": 17, "par": 3, "hcp": 3, "white": 199, "yellow": 190, "blue": 174, "red": 153},
+  {"n": 18, "par": 5, "hcp": 13, "white": 475, "yellow": 444, "blue": 414, "red": 384}
+ ]
+}
