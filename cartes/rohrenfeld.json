@@ -1,0 +1,40 @@
+{
+ "parcours": "rohrenfeld",
+ "nom": "Wittelsbacher Golfclub Rohrenfeld-Neuburg",
+ "lieu": "Neuburg an der Donau (Bavière), Allemagne",
+ "site": "https://www.wbgc.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31115-wittelsbacher-golf-club",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6816 / 6284 / 5898 / 5291 m). La page donne par 72 trou par trou mais par 71 (messieurs) et 73 (dames) dans son tableau des départs : le trou 17 est sans doute un par 5 pour les dames. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 510, "yellow": 490, "blue": 479, "red": 419},
+  {"n": 2, "par": 4, "hcp": 5, "white": 428, "yellow": 373, "blue": 336, "red": 316},
+  {"n": 3, "par": 4, "hcp": 11, "white": 388, "yellow": 320, "blue": 309, "red": 274},
+  {"n": 4, "par": 4, "hcp": 1, "white": 418, "yellow": 385, "blue": 307, "red": 295},
+  {"n": 5, "par": 4, "hcp": 7, "white": 395, "yellow": 371, "blue": 355, "red": 339},
+  {"n": 6, "par": 3, "hcp": 15, "white": 207, "yellow": 190, "blue": 176, "red": 134},
+  {"n": 7, "par": 4, "hcp": 13, "white": 383, "yellow": 344, "blue": 333, "red": 297},
+  {"n": 8, "par": 4, "hcp": 9, "white": 368, "yellow": 368, "blue": 339, "red": 339},
+  {"n": 9, "par": 4, "hcp": 17, "white": 317, "yellow": 304, "blue": 293, "red": 251},
+  {"n": 10, "par": 4, "hcp": 8, "white": 386, "yellow": 347, "blue": 308, "red": 289},
+  {"n": 11, "par": 3, "hcp": 10, "white": 206, "yellow": 172, "blue": 158, "red": 138},
+  {"n": 12, "par": 4, "hcp": 16, "white": 329, "yellow": 329, "blue": 316, "red": 267},
+  {"n": 13, "par": 4, "hcp": 4, "white": 424, "yellow": 372, "blue": 356, "red": 320},
+  {"n": 14, "par": 4, "hcp": 2, "white": 428, "yellow": 389, "blue": 335, "red": 298},
+  {"n": 15, "par": 5, "hcp": 12, "white": 467, "yellow": 457, "blue": 448, "red": 435},
+  {"n": 16, "par": 3, "hcp": 18, "white": 170, "yellow": 122, "blue": 114, "red": 107},
+  {"n": 17, "par": 4, "hcp": 14, "white": 442, "yellow": 427, "blue": 427, "red": 376},
+  {"n": 18, "par": 5, "hcp": 6, "white": 573, "yellow": 509, "blue": 509, "red": 397}
+ ]
+}
