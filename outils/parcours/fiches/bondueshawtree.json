@@ -1,0 +1,15 @@
+{
+ "id": "bondueshawtree",
+ "nom": "Golf de Bondues",
+ "parcours": "Hawtree",
+ "club_court": "Bondues",
+ "court": "Bondues Hawtree",
+ "ville": "Bondues",
+ "zone": "Nord",
+ "cle": "golfBondueshawtree",
+ "osm": {
+  "fichier": "golf-de-bondues-r2171032.osm",
+  "rel": "2171032"
+ },
+ "nom_trous": "Hawtree"
+}

@@ -37,5 +37,14 @@ export const PARCOURS={
   bordeauxetangs:{nom:'Bordeaux Étangs',par:[4,3,4,3,4,4,5,4,5,4,3,5,4,3,4,5,3,5]},
   saintcloudvert:{nom:'Saint-Cloud Vert',par:[4,4,5,4,4,3,4,3,4,4,3,4,3,4,5,4,5,4]},
   saintcloudjaune:{nom:'Saint-Cloud Jaune',par:[4,3,5,3,4,3,4,4,5,3,5,4,3,3,4,3,4,4]},
+  hardelotpins:{nom:'Hardelot Pins',par:[5,4,4,4,3,5,3,4,4,5,4,3,5,3,4,4,3,4]},
+  hardelotdunes:{nom:'Hardelot Dunes',par:[4,3,5,4,3,4,3,5,5,4,3,4,5,3,4,4,3,4]},
+  bonduestj:{nom:'Bondues Trent Jones',par:[5,3,4,5,4,3,4,4,5,5,3,4,4,3,5,3,4,4]},
+  bondueshawtree:{nom:'Bondues Hawtree',par:[5,4,3,5,4,3,4,4,5,3,4,5,4,3,4,4,4,5]},
+  fontainebleau:{nom:'Fontainebleau',par:[4,3,5,4,4,4,3,5,4,3,5,5,4,3,4,4,4,4]},
+  nantes:{nom:'Nantes',par:[4,4,4,3,4,4,3,4,5,4,5,3,4,4,5,3,4,5]},
+  aixmarseille:{nom:'Aix-Marseille',par:[4,5,3,4,3,4,5,3,4,4,5,4,5,3,4,3,4,5]},
+  terreblanchechateau:{nom:'Terre Blanche Château',par:[5,3,4,4,4,5,3,4,4,4,5,4,3,5,4,3,4,4]},
+  terreblancheriou:{nom:'Terre Blanche Riou',par:[4,4,3,5,4,5,4,3,4,5,3,4,4,3,4,4,4,5]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

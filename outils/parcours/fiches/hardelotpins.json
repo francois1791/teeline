@@ -1,0 +1,14 @@
+{
+ "id": "hardelotpins",
+ "nom": "Golf d'Hardelot",
+ "parcours": "Les Pins",
+ "club_court": "Hardelot",
+ "court": "Hardelot Pins",
+ "ville": "Neufchâtel-Hardelot",
+ "zone": "Pas-de-Calais",
+ "cle": "golfHardelotpins",
+ "osm": {
+  "fichier": "golf-dhardelot-les-pins-w44158407.osm",
+  "way": "44158407"
+ }
+}

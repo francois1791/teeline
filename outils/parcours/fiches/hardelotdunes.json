@@ -1,0 +1,14 @@
+{
+ "id": "hardelotdunes",
+ "nom": "Golf d'Hardelot",
+ "parcours": "Les Dunes",
+ "club_court": "Hardelot",
+ "court": "Hardelot Dunes",
+ "ville": "Neufchâtel-Hardelot",
+ "zone": "Pas-de-Calais",
+ "cle": "golfHardelotdunes",
+ "osm": {
+  "fichier": "golf-dhardelot-les-dunes-w641557141.osm",
+  "way": "641557141"
+ }
+}

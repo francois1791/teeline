@@ -1,0 +1,40 @@
+{
+ "parcours": "terreblancheriou",
+ "nom": "Terre Blanche · Le Riou",
+ "lieu": "Tourrettes (Var), France",
+ "site": "https://www.terre-blanche.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24468-terre-blanche-hotel-spa-golf-resort-le-riou-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 348, "yellow": 319, "blue": 295, "red": 289},
+  {"n": 2, "par": 4, "hcp": 7, "white": 345, "yellow": 318, "blue": 308, "red": 270},
+  {"n": 3, "par": 3, "hcp": 13, "white": 177, "yellow": 168, "blue": 159, "red": 138},
+  {"n": 4, "par": 5, "hcp": 1, "white": 483, "yellow": 444, "blue": 416, "red": 400},
+  {"n": 5, "par": 4, "hcp": 9, "white": 320, "yellow": 300, "blue": 290, "red": 273},
+  {"n": 6, "par": 5, "hcp": 3, "white": 460, "yellow": 451, "blue": 427, "red": 409},
+  {"n": 7, "par": 4, "hcp": 15, "white": 313, "yellow": 295, "blue": 287, "red": 258},
+  {"n": 8, "par": 3, "hcp": 17, "white": 150, "yellow": 131, "blue": 122, "red": 94},
+  {"n": 9, "par": 4, "hcp": 5, "white": 392, "yellow": 368, "blue": 349, "red": 327},
+  {"n": 10, "par": 5, "hcp": 4, "white": 443, "yellow": 443, "blue": 400, "red": 394},
+  {"n": 11, "par": 3, "hcp": 10, "white": 170, "yellow": 156, "blue": 147, "red": 121},
+  {"n": 12, "par": 4, "hcp": 14, "white": 355, "yellow": 335, "blue": 319, "red": 304},
+  {"n": 13, "par": 4, "hcp": 6, "white": 307, "yellow": 300, "blue": 290, "red": 281},
+  {"n": 14, "par": 3, "hcp": 12, "white": 148, "yellow": 138, "blue": 130, "red": 108},
+  {"n": 15, "par": 4, "hcp": 2, "white": 362, "yellow": 333, "blue": 320, "red": 296},
+  {"n": 16, "par": 4, "hcp": 18, "white": 298, "yellow": 287, "blue": 267, "red": 246},
+  {"n": 17, "par": 4, "hcp": 8, "white": 377, "yellow": 360, "blue": 345, "red": 328},
+  {"n": 18, "par": 5, "hcp": 16, "white": 445, "yellow": 445, "blue": 402, "red": 396}
+ ]
+}
