@@ -1,0 +1,18 @@
+{
+ "id": "altenhof",
+ "court": "Altenhof",
+ "cle": "golfAltenhof",
+ "osm": {
+  "fichier": "golf-club-altenhof-w59870317.osm",
+  "way": "59870317"
+ },
+ "nom": "Golf Club Altenhof",
+ "club_court": "Altenhof",
+ "ville": "Altenhof",
+ "zone": "Schleswig-Holstein",
+ "pays": "Allemagne",
+ "region": "Schleswig-Holstein",
+ "relief": "sh",
+ "tel": "+49435141227",
+ "borner_departs": true
+}

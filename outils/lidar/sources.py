@@ -34,6 +34,10 @@ SOURCES = {
     'mv': dict(module='fetch_mv', photo='https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=mv_dop&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · GeoBasis-DE/M-V', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés de GeoBasis-DE/M-V, le service de géoinformation du Mecklembourg-Poméranie-Occidentale (relief à la maille 1 m, licence CC BY 4.0).",
                court='GeoBasis-DE/M-V (DGM1, DOM1)', nom_photo='photo aérienne de GeoBasis-DE/M-V'),
+    # Schleswig-Holstein : LVermGeo SH, CC BY 4.0 (crédit obligatoire : © GeoBasis-DE/LVermGeo SH/CC BY 4.0).
+    'sh': dict(module='fetch_sh', photo='https://dienste.gdi-sh.de/WMS_SH_DOP20col_OpenGBD?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sh_dop20_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoBasis-DE/LVermGeo SH/CC BY 4.0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés du Landesamt für Vermessung und Geoinformation Schleswig-Holstein (© GeoBasis-DE/LVermGeo SH/CC BY 4.0 ; relief à la maille 1 m).",
+               court='LVermGeo SH (DGM1, bDOM)', nom_photo='photo aérienne du LVermGeo SH'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

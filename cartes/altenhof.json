@@ -1,0 +1,40 @@
+{
+ "parcours": "altenhof",
+ "nom": "Golf Club Altenhof",
+ "lieu": "Altenhof, Eckernförde (Schleswig-Holstein), Allemagne",
+ "site": "https://www.gc-altenhof.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31697-altenhof-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5813 / 5770 / 5397 / 5078 m). Par et handicap d'après OpenStreetMap (la page inverse le par des trous 16 et 17). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 451, "yellow": 435, "blue": 423, "red": 407},
+  {"n": 2, "par": 4, "hcp": 3, "white": 388, "yellow": 380, "blue": 353, "red": 353},
+  {"n": 3, "par": 3, "hcp": 17, "white": 110, "yellow": 110, "blue": 110, "red": 97},
+  {"n": 4, "par": 4, "hcp": 7, "white": 381, "yellow": 373, "blue": 338, "red": 333},
+  {"n": 5, "par": 5, "hcp": 11, "white": 428, "yellow": 471, "blue": 435, "red": 420},
+  {"n": 6, "par": 4, "hcp": 13, "white": 371, "yellow": 364, "blue": 345, "red": 345},
+  {"n": 7, "par": 4, "hcp": 1, "white": 373, "yellow": 373, "blue": 358, "red": 303},
+  {"n": 8, "par": 3, "hcp": 15, "white": 161, "yellow": 161, "blue": 143, "red": 125},
+  {"n": 9, "par": 4, "hcp": 5, "white": 397, "yellow": 388, "blue": 322, "red": 322},
+  {"n": 10, "par": 3, "hcp": 18, "white": 171, "yellow": 157, "blue": 153, "red": 150},
+  {"n": 11, "par": 5, "hcp": 6, "white": 441, "yellow": 430, "blue": 415, "red": 390},
+  {"n": 12, "par": 4, "hcp": 4, "white": 287, "yellow": 277, "blue": 268, "red": 259},
+  {"n": 13, "par": 3, "hcp": 16, "white": 143, "yellow": 143, "blue": 126, "red": 106},
+  {"n": 14, "par": 4, "hcp": 14, "white": 314, "yellow": 314, "blue": 314, "red": 278},
+  {"n": 15, "par": 5, "hcp": 10, "white": 455, "yellow": 445, "blue": 415, "red": 396},
+  {"n": 16, "par": 5, "hcp": 12, "white": 411, "yellow": 428, "blue": 418, "red": 377},
+  {"n": 17, "par": 4, "hcp": 2, "white": 342, "yellow": 332, "blue": 279, "red": 263},
+  {"n": 18, "par": 3, "hcp": 8, "white": 189, "yellow": 189, "blue": 182, "red": 154}
+ ]
+}
