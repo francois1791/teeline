@@ -97,5 +97,6 @@ export const PARCOURS={
   hubbelrathost:{nom:'Hubbelrath Ost',par:[4,4,4,3,4,5,3,5,4,4,3,5,4,3,4,4,5,4]},
   hittfeld:{nom:'Hittfeld',par:[4,4,3,4,5,5,3,4,4,3,4,4,3,5,5,3,4,4]},
   langenstein:{nom:'Langenstein',par:[4,4,5,4,3,4,3,4,5,4,4,4,3,5,5,3,4,4]},
+  camiralstadium:{nom:'Camiral Stadium',par:[4,4,5,4,3,4,5,3,4,4,3,5,4,4,5,3,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
