@@ -1,0 +1,39 @@
+{
+ "parcours": "elbflorenz",
+ "nom": "Golfclub Dresden Elbflorenz",
+ "lieu": "Possendorf, Bannewitz (Saxe), Allemagne",
+ "site": "https://www.golfclub-dresden.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31651-dresden-elbflorenz-golf-club",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. Les longueurs retenues sont celles dont le total s'accorde avec les totaux en mètres de la page (jaune 5996, rouge 5384, bleu 4994 m) ; les départs blancs (6201 m) n'y sont pas détaillés. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "yellow": 304, "red": 277, "blue": 277},
+  {"n": 2, "par": 3, "hcp": 17, "yellow": 140, "red": 129, "blue": 129},
+  {"n": 3, "par": 5, "hcp": 3, "yellow": 488, "red": 444, "blue": 403},
+  {"n": 4, "par": 4, "hcp": 1, "yellow": 425, "red": 345, "blue": 270},
+  {"n": 5, "par": 5, "hcp": 5, "yellow": 455, "red": 423, "blue": 358},
+  {"n": 6, "par": 4, "hcp": 9, "yellow": 346, "red": 328, "blue": 328},
+  {"n": 7, "par": 4, "hcp": 7, "yellow": 331, "red": 301, "blue": 301},
+  {"n": 8, "par": 3, "hcp": 15, "yellow": 135, "red": 122, "blue": 122},
+  {"n": 9, "par": 5, "hcp": 13, "yellow": 444, "red": 387, "blue": 341},
+  {"n": 10, "par": 4, "hcp": 8, "yellow": 332, "red": 320, "blue": 272},
+  {"n": 11, "par": 4, "hcp": 12, "yellow": 317, "red": 282, "blue": 282},
+  {"n": 12, "par": 4, "hcp": 2, "yellow": 399, "red": 353, "blue": 322},
+  {"n": 13, "par": 5, "hcp": 4, "yellow": 431, "red": 400, "blue": 400},
+  {"n": 14, "par": 4, "hcp": 16, "yellow": 340, "red": 306, "blue": 274},
+  {"n": 15, "par": 3, "hcp": 6, "yellow": 185, "red": 152, "blue": 152},
+  {"n": 16, "par": 4, "hcp": 18, "yellow": 306, "red": 256, "blue": 256},
+  {"n": 17, "par": 3, "hcp": 14, "yellow": 174, "red": 165, "blue": 165},
+  {"n": 18, "par": 5, "hcp": 10, "yellow": 444, "red": 394, "blue": 342}
+ ]
+}
