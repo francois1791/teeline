@@ -43,7 +43,7 @@ def fin(crs, e0, n0, e1, n1):
     """Le relief fin sur [e0, e1] x [n0, n1] (mètres du système crs), ramené à 0,5 m, nord en haut ; None si les fichiers déposés ne couvrent pas tout.
     Le fichier le plus fin gagne là où plusieurs se recouvrent."""
     import tifffile
-    W, H = int(round((e1 - e0) * 2)), int(round((n1 - n0) * 2)); A = np.full((H, W), np.nan, np.float32); pas_max = 0
+    W, H = int(round((e1 - e0) * 2)), int(round((n1 - n0) * 2)); A = np.full((H, W), np.nan, np.float32); vu = np.zeros((H, W), bool); pas_max = 0
     for f, c, a0, b0, a1, b1, pas in sorted(fins(), key=lambda x: -x[6]):
         if c != crs or a1 <= e0 or a0 >= e1 or b1 <= n0 or b0 >= n1: continue
         x0 = max(e0, a0); x1 = min(e1, a1); y0 = max(n0, b0); y1 = min(n1, b1)
@@ -57,7 +57,13 @@ def fin(crs, e0, n0, e1, n1):
         if not ok.any() or not okv.any(): continue
         mx, my = np.meshgrid(u[ok].astype(np.float32), v[okv].astype(np.float32))
         B = cv2.remap(m, mx, my, cv2.INTER_LINEAR if pas <= .5 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        S = A[np.ix_(okv, ok)]; S[~np.isnan(B)] = B[~np.isnan(B)]; A[np.ix_(okv, ok)] = S; pas_max = max(pas_max, pas)
+        S = A[np.ix_(okv, ok)]; S[~np.isnan(B)] = B[~np.isnan(B)]; A[np.ix_(okv, ok)] = S; vu[np.ix_(okv, ok)] = True; pas_max = max(pas_max, pas)
+    if (~vu).mean() > 0.02: return None
+    # un grand trou dans une dalle déposée est la mer (le relevé s'arrête au rivage) : niveau zéro
+    trou = (np.isnan(A) & vu).astype(np.uint8); nb, lab, st, _ = cv2.connectedComponentsWithStats(trou, connectivity=8)
+    bas = np.nanpercentile(A, 5) if np.isfinite(A).any() else 0
+    for k in range(1, nb):
+        if st[k, cv2.CC_STAT_AREA] * .25 > 5000 and bas < 15: A[lab == k] = 0
     if np.isnan(A).mean() > 0.02: return None
     return A, pas_max
 

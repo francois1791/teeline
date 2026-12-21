@@ -105,5 +105,6 @@ export const PARCOURS={
   lacalaasia:{nom:'La Cala Asia',par:[4,4,3,4,5,4,3,4,5,5,3,4,4,4,4,5,3,4]},
   lacalaamerica:{nom:'La Cala América',par:[5,4,4,3,4,5,4,3,5,4,3,4,4,3,5,3,4,5]},
   lacalaeuropa:{nom:'La Cala Europa',par:[4,4,3,4,4,4,4,5,3,3,5,4,4,3,5,3,5,4]},
+  elsaler:{nom:'El Saler',par:[4,4,5,3,5,4,4,4,3,4,5,3,4,4,5,4,3,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
