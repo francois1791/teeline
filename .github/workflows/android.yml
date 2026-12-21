@@ -1,0 +1,32 @@
+# Construit l'app Android (version d'essai) dès qu'un fichier qui la concerne change dans une pull request.
+# Sert de contrôle (le projet Android compile) et donne un fichier .apk à installer sur un téléphone Android,
+# à télécharger en bas de la page de l'exécution, rubrique « Artifacts ».
+name: App Android
+on:
+  pull_request:
+    paths: ['android/**', 'capacitor.config.json', 'package.json', 'package-lock.json', 'outils/www*.mjs', '.github/workflows/android.yml']
+  workflow_dispatch:
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Fichiers de l'app (bêta) dans le projet Android
+        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android
+      - name: Construire l'app d'essai
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tee-line-android-essai
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7

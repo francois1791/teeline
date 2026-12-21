@@ -14,7 +14,7 @@ jobs:
       - name: sw.js suit les fichiers de l'app
         run: |
           base=$(git merge-base origin/${{ github.base_ref }} HEAD)
-          app=$(git diff --name-only "$base" HEAD | grep -vE '^(supabase/|\.github/|README|.*\.md$)' || true)
+          app=$(git diff --name-only "$base" HEAD | grep -vE '^(supabase/|android/|\.github/|README|.*\.md$)' || true)
           if [ -z "$app" ]; then echo "Aucun fichier de l'app modifié."; exit 0; fi
           if git diff "$base" HEAD -- sw.js | grep -qE "^\+const C='golf-phare-v[0-9]+'"; then echo "Version du cache changée."; exit 0; fi
           echo "Fichiers de l'app modifiés sans changer la version du cache dans sw.js :"; echo "$app"

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tee Line : papier (#ece4d2) partout, pour qu'aucun blanc n'apparaisse avant la première image de l'app. -->
+    <color name="papier">#ECE4D2</color>
+    <color name="encre">#2B2A27</color>
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/papier</item>
+        <item name="colorPrimaryDark">@color/papier</item>
+        <item name="colorAccent">@color/encre</item>
+        <item name="android:windowBackground">@color/papier</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/papier</item>
+    </style>
+
+    <!-- Écran de lancement : le symbole sur papier, rien d'autre. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/papier</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
