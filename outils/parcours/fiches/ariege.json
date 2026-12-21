@@ -1,0 +1,12 @@
+{
+ "id": "ariege",
+ "nom": "Ecogolf Ariège-Pyrénées",
+ "court": "Ariège",
+ "ville": "La Bastide-de-Sérou",
+ "zone": "Ariège",
+ "cle": "golfAriege",
+ "osm": {
+  "fichier": "ecogolf-ariege-pyrenees-r19230614.osm",
+  "rel": "19230614"
+ }
+}

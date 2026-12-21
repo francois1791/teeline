@@ -1,0 +1,15 @@
+{
+ "id": "terreblancheriou",
+ "nom": "Terre Blanche",
+ "parcours": "Le Riou",
+ "club_court": "Terre Blanche",
+ "court": "Terre Blanche Riou",
+ "ville": "Tourrettes",
+ "zone": "Var",
+ "cle": "golfTerreblancheriou",
+ "osm": {
+  "fichier": "terre-blanche-w383943911.osm",
+  "way": "383943911"
+ },
+ "nom_trous": "Terre Blanche Riou"
+}

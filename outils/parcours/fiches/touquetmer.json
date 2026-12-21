@@ -1,0 +1,15 @@
+{
+ "id": "touquetmer",
+ "nom": "Golf du Touquet",
+ "parcours": "La Mer",
+ "club_court": "Le Touquet",
+ "court": "Touquet La Mer",
+ "ville": "Le Touquet-Paris-Plage",
+ "zone": "Pas-de-Calais",
+ "cle": "golfTouquetmer",
+ "osm": {
+  "fichier": "golf-du-touquet-r12773558.osm",
+  "rel": "12773558"
+ },
+ "nom_trous": "La Mer"
+}

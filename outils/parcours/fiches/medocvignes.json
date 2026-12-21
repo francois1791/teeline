@@ -1,0 +1,15 @@
+{
+ "id": "medocvignes",
+ "nom": "Golf du Médoc",
+ "parcours": "Les Vignes",
+ "club_court": "Médoc",
+ "court": "Médoc Vignes",
+ "ville": "Le Pian-Médoc",
+ "zone": "Gironde",
+ "cle": "golfMedocvignes",
+ "osm": {
+  "fichier": "golf-du-medoc-w28089239.osm",
+  "way": "788140254"
+ },
+ "nom_trous": "Trou n°"
+}

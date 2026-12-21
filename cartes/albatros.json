@@ -1,0 +1,81 @@
+{
+ "parcours": "albatros",
+ "nom": "Le Golf National · L'Albatros",
+ "lieu": "Guyancourt (Yvelines), France",
+ "site": "https://www.golf-national.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.resonance.golf/",
+  "document": "https://www.resonance.golf/wp-content/uploads/2020/07/2020_Albatros_scorecard.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score 2020 du Golf National, publiée sur le site de Resonance Golf. Distances en mètres. Par 71 messieurs (le 18 est un par 5 pour les dames, par 72). Repères noirs non repris."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3202,
+   3043
+  ],
+  "yellow": [
+   3013,
+   2841
+  ],
+  "blue": [
+   2697,
+   2549
+  ],
+  "red": [
+   2578,
+   2460
+  ]
+ },
+ "slope": {
+  "white": 155,
+  "yellow": 141,
+  "blue": 135,
+  "red": 134
+ },
+ "sss": {
+  "white": 73.8,
+  "yellow": 71.6,
+  "blue": 68.9,
+  "red": 68.1
+ },
+ "slope_dames": {
+  "yellow": 155,
+  "blue": 148,
+  "red": 141
+ },
+ "sss_dames": {
+  "yellow": 78.3,
+  "blue": 75.1,
+  "red": 74.2
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 353, "yellow": 318, "blue": 287, "red": 273},
+  {"n": 2, "par": 3, "hcp": 6, "white": 171, "yellow": 141, "blue": 130, "red": 120},
+  {"n": 3, "par": 5, "hcp": 12, "white": 475, "yellow": 456, "blue": 437, "red": 408},
+  {"n": 4, "par": 4, "hcp": 8, "white": 399, "yellow": 385, "blue": 355, "red": 338},
+  {"n": 5, "par": 4, "hcp": 16, "white": 351, "yellow": 339, "blue": 291, "red": 281},
+  {"n": 6, "par": 4, "hcp": 18, "white": 328, "yellow": 295, "blue": 286, "red": 280},
+  {"n": 7, "par": 4, "hcp": 2, "white": 418, "yellow": 411, "blue": 359, "red": 346},
+  {"n": 8, "par": 3, "hcp": 14, "white": 178, "yellow": 169, "blue": 147, "red": 134},
+  {"n": 9, "par": 5, "hcp": 10, "white": 529, "yellow": 499, "blue": 405, "red": 398},
+  {"n": 10, "par": 4, "hcp": 9, "white": 321, "yellow": 298, "blue": 286, "red": 279},
+  {"n": 11, "par": 3, "hcp": 17, "white": 153, "yellow": 132, "blue": 125, "red": 113},
+  {"n": 12, "par": 4, "hcp": 7, "white": 375, "yellow": 337, "blue": 304, "red": 304},
+  {"n": 13, "par": 4, "hcp": 3, "white": 351, "yellow": 339, "blue": 311, "red": 299},
+  {"n": 14, "par": 5, "hcp": 11, "white": 497, "yellow": 437, "blue": 370, "red": 361},
+  {"n": 15, "par": 4, "hcp": 1, "white": 362, "yellow": 345, "blue": 320, "red": 301},
+  {"n": 16, "par": 3, "hcp": 13, "white": 151, "yellow": 137, "blue": 112, "red": 112},
+  {"n": 17, "par": 4, "hcp": 5, "white": 424, "yellow": 405, "blue": 329, "red": 321},
+  {"n": 18, "par": 4, "hcp": 15, "white": 409, "yellow": 411, "blue": 392, "red": 370}
+ ]
+}

@@ -43,7 +43,7 @@ function carte(g){const b=bilan(g),n=g.trous??b.n,full=PARCOURS[g.parcours]?.par
 // symbole du score : rond birdie, double rond eagle, carré bogey, double carré au-delà
 const symb=(s,p,fini)=>{if(!fini)return `<span class="mpS">${s||'·'}</span>`;const x=s-p;return `<span class="mpS ${x<=-2?'e':x===-1?'b':x===1?'o':x>=2?'d':''}">${s}</span>`;};
 function pastille(c){
-  const m=c.metres!=null?`${c.metres}`:'';
+  const m=c.metres!=null?`${window.TeeU?TeeU.n(c.metres):c.metres}`:'';
   if(c.genre==='penalite')return `<span class="mpC"><span class="mpP pen">+1</span><small>pén.</small></span>`;
   if(c.genre==='drop')return `<span class="mpC"><span class="mpP drop">D</span><small>drop</small></span>`;
   if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||'perdue'}</small></span>`;

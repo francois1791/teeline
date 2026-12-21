@@ -186,6 +186,7 @@ function draw(){
     const tete=`<div class="accMe ${st[0]}"><span class="accIni">${esc(ini)}</span><span class="accWho"><b>${esc(prof?.pseudo||'Sans pseudo')}</b><span class="accSt">${st[0]?`<i>${st[1]}</i>`:`${st[1]}${dep?' · ':''}`}${dep?`<span>Depuis ${esc(dep)}</span>`:''}</span></span></div>`;
     const rSty=li('accSty','Style de la carte',esc(STY[styleChoisi()].nom));
     const rSv=sw('accSv','Survol au début des trous',survolActif());
+    const rUn=li('accUn','Distances',window.TeeU&&TeeU.yd?'Yards':'Mètres',false); // un toucher bascule mètres / yards
     const rCtb=mst?li('accVM','Espace master',nT?String(nT):'',true,' acc'):vip?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):'';
     const rPs=li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'));
     const rBug=li('accBug','Signaler un problème');
@@ -201,7 +202,7 @@ function draw(){
     <button id="accST" type="button" class="accPorte">${ic('chart',26,1.3)}<i class="accCh"></i><b>Statistiques</b></button>
     </div>
     <div class="accLines accB">
-    ${sec('Carte',rSty+rSv)}
+    ${sec('Carte',rSty+rSv+rUn)}
     ${rCtb?sec(mst?'Master':'Contribution',rCtb):''}
     ${sec('Compte',rPs+rPk)}
     ${sec('Aide',rBug+rConf)}
@@ -240,6 +241,7 @@ function draw(){
   on('accHome',()=>{view='';msg='';draw();});
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accSty',()=>{view='sty';msg='';draw();});
+  on('accUn',()=>{if(!window.TeeU)return;TeeU.set(TeeU.yd?'m':'yd');const e=$('accUn').querySelector('em');if(e)e.textContent=TeeU.yd?'Yards':'Mètres';});
   on('accSv',()=>{choisirSurvol(!survolActif());$('accSv').setAttribute('aria-checked',survolActif());}); // l'interrupteur bascule sur place, la page ne remonte pas
   on('accPkOn',()=>{pkInfo=!pkInfo;const y=$('acc').scrollTop;draw();$('acc').scrollTop=y;}); // Face ID déjà activé : on explique qu'il reste activé
   b.querySelectorAll('[data-sty]').forEach(x=>x.onclick=()=>{choisirStyle(x.dataset.sty);draw();});

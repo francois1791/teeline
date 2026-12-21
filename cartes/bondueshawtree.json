@@ -1,0 +1,40 @@
+{
+ "parcours": "bondueshawtree",
+ "nom": "Golf de Bondues · Hawtree",
+ "lieu": "Bondues (Nord), France",
+ "site": "https://www.golfdebondues.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24740-bondues-golf-club-the-hawtree-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club. Les handicaps diffèrent d'une page à l'autre."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 443, "yellow": 431, "blue": 368, "red": 355},
+  {"n": 2, "par": 4, "hcp": 7, "white": 326, "yellow": 294, "blue": 281, "red": 252},
+  {"n": 3, "par": 3, "hcp": 13, "white": 164, "yellow": 152, "blue": 139, "red": 127},
+  {"n": 4, "par": 5, "hcp": 9, "white": 469, "yellow": 449, "blue": 399, "red": 385},
+  {"n": 5, "par": 4, "hcp": 3, "white": 418, "yellow": 384, "blue": 356, "red": 323},
+  {"n": 6, "par": 3, "hcp": 11, "white": 144, "yellow": 136, "blue": 129, "red": 106},
+  {"n": 7, "par": 4, "hcp": 5, "white": 350, "yellow": 323, "blue": 308, "red": 277},
+  {"n": 8, "par": 4, "hcp": 1, "white": 392, "yellow": 378, "blue": 339, "red": 315},
+  {"n": 9, "par": 5, "hcp": 15, "white": 457, "yellow": 439, "blue": 406, "red": 387},
+  {"n": 10, "par": 3, "hcp": 18, "white": 146, "yellow": 137, "blue": 128, "red": 120},
+  {"n": 11, "par": 4, "hcp": 4, "white": 375, "yellow": 350, "blue": 314, "red": 301},
+  {"n": 12, "par": 5, "hcp": 16, "white": 456, "yellow": 417, "blue": 392, "red": 350},
+  {"n": 13, "par": 4, "hcp": 2, "white": 387, "yellow": 322, "blue": 310, "red": 298},
+  {"n": 14, "par": 3, "hcp": 10, "white": 183, "yellow": 155, "blue": 146, "red": 137},
+  {"n": 15, "par": 4, "hcp": 12, "white": 326, "yellow": 302, "blue": 284, "red": 247},
+  {"n": 16, "par": 4, "hcp": 8, "white": 346, "yellow": 336, "blue": 300, "red": 286},
+  {"n": 17, "par": 4, "hcp": 6, "white": 366, "yellow": 350, "blue": 313, "red": 304},
+  {"n": 18, "par": 5, "hcp": 14, "white": 463, "yellow": 446, "blue": 427, "red": 388}
+ ]
+}

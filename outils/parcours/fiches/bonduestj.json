@@ -1,0 +1,15 @@
+{
+ "id": "bonduestj",
+ "nom": "Golf de Bondues",
+ "parcours": "Trent Jones",
+ "club_court": "Bondues",
+ "court": "Bondues Trent Jones",
+ "ville": "Bondues",
+ "zone": "Nord",
+ "cle": "golfBonduestj",
+ "osm": {
+  "fichier": "golf-de-bondues-r2171032.osm",
+  "rel": "2171032"
+ },
+ "nom_trous": "Trent Jones"
+}

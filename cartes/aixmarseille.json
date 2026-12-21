@@ -1,0 +1,40 @@
+{
+ "parcours": "aixmarseille",
+ "nom": "Golf Club d'Aix-Marseille",
+ "lieu": "Les Milles, Aix-en-Provence (Bouches-du-Rhône), France",
+ "site": "https://www.golfaixmarseille.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24491-aix-marseille-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 360, "yellow": 342, "blue": 334, "red": 328},
+  {"n": 2, "par": 5, "hcp": 8, "white": 461, "yellow": 442, "blue": 410, "red": 401},
+  {"n": 3, "par": 3, "hcp": 14, "white": 137, "yellow": 132, "blue": 124, "red": 118},
+  {"n": 4, "par": 4, "hcp": 4, "white": 399, "yellow": 375, "blue": 313, "red": 302},
+  {"n": 5, "par": 3, "hcp": 13, "white": 164, "yellow": 152, "blue": 136, "red": 108},
+  {"n": 6, "par": 4, "hcp": 3, "white": 401, "yellow": 385, "blue": 336, "red": 283},
+  {"n": 7, "par": 5, "hcp": 15, "white": 456, "yellow": 446, "blue": 409, "red": 364},
+  {"n": 8, "par": 3, "hcp": 17, "white": 112, "yellow": 106, "blue": 98, "red": 91},
+  {"n": 9, "par": 4, "hcp": 7, "white": 348, "yellow": 323, "blue": 289, "red": 261},
+  {"n": 10, "par": 4, "hcp": 6, "white": 369, "yellow": 356, "blue": 301, "red": 292},
+  {"n": 11, "par": 5, "hcp": 18, "white": 454, "yellow": 421, "blue": 385, "red": 370},
+  {"n": 12, "par": 4, "hcp": 9, "white": 383, "yellow": 373, "blue": 350, "red": 337},
+  {"n": 13, "par": 5, "hcp": 11, "white": 459, "yellow": 443, "blue": 429, "red": 390},
+  {"n": 14, "par": 3, "hcp": 10, "white": 181, "yellow": 167, "blue": 160, "red": 122},
+  {"n": 15, "par": 4, "hcp": 2, "white": 343, "yellow": 329, "blue": 315, "red": 302},
+  {"n": 16, "par": 3, "hcp": 12, "white": 170, "yellow": 157, "blue": 138, "red": 127},
+  {"n": 17, "par": 4, "hcp": 1, "white": 387, "yellow": 349, "blue": 312, "red": 305},
+  {"n": 18, "par": 5, "hcp": 16, "white": 461, "yellow": 434, "blue": 383, "red": 376}
+ ]
+}

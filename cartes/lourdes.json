@@ -1,0 +1,75 @@
+{
+ "parcours": "lourdes",
+ "nom": "Lourdes Pyrénées Golf Club",
+ "lieu": "Lourdes (Hautes-Pyrénées), France",
+ "site": "https://www.lpgc.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.lpgc.fr/",
+  "document": "https://www.lpgc.fr/assets/carte_a4.pdf",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score A4 du club (PDF, image), non datée. Slope et SSS : messieurs en blanc et jaune, dames en bleu et rouge, comme imprimés."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2836,
+   2545
+  ],
+  "yellow": [
+   2614,
+   2359
+  ],
+  "blue": [
+   2384,
+   2115
+  ],
+  "red": [
+   2273,
+   2026
+  ]
+ },
+ "slope": {
+  "white": 138,
+  "yellow": 132
+ },
+ "sss": {
+  "white": 71.1,
+  "yellow": 69.4
+ },
+ "slope_dames": {
+  "blue": 129,
+  "red": 124
+ },
+ "sss_dames": {
+  "blue": 71.8,
+  "red": 70.7
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 315, "yellow": 294, "blue": 259, "red": 259},
+  {"n": 2, "par": 3, "hcp": 13, "white": 134, "yellow": 134, "blue": 117, "red": 117},
+  {"n": 3, "par": 4, "hcp": 9, "white": 277, "yellow": 272, "blue": 222, "red": 218},
+  {"n": 4, "par": 3, "hcp": 15, "white": 117, "yellow": 104, "blue": 95, "red": 95},
+  {"n": 5, "par": 5, "hcp": 11, "white": 434, "yellow": 397, "blue": 347, "red": 339},
+  {"n": 6, "par": 5, "hcp": 5, "white": 462, "yellow": 437, "blue": 426, "red": 397},
+  {"n": 7, "par": 4, "hcp": 17, "white": 251, "yellow": 242, "blue": 235, "red": 222},
+  {"n": 8, "par": 4, "hcp": 1, "white": 391, "yellow": 315, "blue": 282, "red": 253},
+  {"n": 9, "par": 5, "hcp": 7, "white": 455, "yellow": 419, "blue": 401, "red": 373},
+  {"n": 10, "par": 4, "hcp": 4, "white": 378, "yellow": 360, "blue": 343, "red": 304},
+  {"n": 11, "par": 4, "hcp": 14, "white": 266, "yellow": 266, "blue": 219, "red": 219},
+  {"n": 12, "par": 3, "hcp": 10, "white": 176, "yellow": 156, "blue": 127, "red": 120},
+  {"n": 13, "par": 4, "hcp": 8, "white": 333, "yellow": 290, "blue": 233, "red": 226},
+  {"n": 14, "par": 4, "hcp": 16, "white": 236, "yellow": 230, "blue": 208, "red": 208},
+  {"n": 15, "par": 4, "hcp": 2, "white": 323, "yellow": 296, "blue": 275, "red": 275},
+  {"n": 16, "par": 4, "hcp": 6, "white": 288, "yellow": 266, "blue": 231, "red": 231},
+  {"n": 17, "par": 5, "hcp": 12, "white": 426, "yellow": 386, "blue": 376, "red": 345},
+  {"n": 18, "par": 3, "hcp": 18, "white": 119, "yellow": 109, "blue": 103, "red": 98}
+ ]
+}

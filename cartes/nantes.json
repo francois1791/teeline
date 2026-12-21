@@ -1,0 +1,40 @@
+{
+ "parcours": "nantes",
+ "nom": "Golf de Nantes",
+ "lieu": "Vigneux-de-Bretagne (Loire-Atlantique), France",
+ "site": "https://www.golfclubdenantes.com",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24915-nantes-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Carte relevée sur une page publique d'annuaire (le club ne publie pas de carte en ligne). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 309, "yellow": 294, "blue": 287, "red": 281},
+  {"n": 2, "par": 4, "hcp": 3, "white": 355, "yellow": 327, "blue": 315, "red": 304},
+  {"n": 3, "par": 4, "hcp": 17, "white": 258, "yellow": 253, "blue": 230, "red": 220},
+  {"n": 4, "par": 3, "hcp": 15, "white": 125, "yellow": 110, "blue": 103, "red": 98},
+  {"n": 5, "par": 4, "hcp": 7, "white": 350, "yellow": 340, "blue": 293, "red": 285},
+  {"n": 6, "par": 4, "hcp": 1, "white": 422, "yellow": 369, "blue": 296, "red": 286},
+  {"n": 7, "par": 3, "hcp": 11, "white": 159, "yellow": 135, "blue": 125, "red": 119},
+  {"n": 8, "par": 4, "hcp": 9, "white": 362, "yellow": 344, "blue": 332, "red": 326},
+  {"n": 9, "par": 5, "hcp": 5, "white": 440, "yellow": 405, "blue": 385, "red": 286},
+  {"n": 10, "par": 4, "hcp": 14, "white": 285, "yellow": 273, "blue": 262, "red": 255},
+  {"n": 11, "par": 5, "hcp": 10, "white": 471, "yellow": 439, "blue": 421, "red": 411},
+  {"n": 12, "par": 3, "hcp": 16, "white": 139, "yellow": 127, "blue": 107, "red": 97},
+  {"n": 13, "par": 4, "hcp": 4, "white": 411, "yellow": 393, "blue": 344, "red": 338},
+  {"n": 14, "par": 4, "hcp": 12, "white": 288, "yellow": 283, "blue": 269, "red": 261},
+  {"n": 15, "par": 5, "hcp": 2, "white": 506, "yellow": 475, "blue": 422, "red": 415},
+  {"n": 16, "par": 3, "hcp": 6, "white": 189, "yellow": 184, "blue": 156, "red": 151},
+  {"n": 17, "par": 4, "hcp": 8, "white": 359, "yellow": 349, "blue": 340, "red": 330},
+  {"n": 18, "par": 5, "hcp": 18, "white": 423, "yellow": 415, "blue": 404, "red": 396}
+ ]
+}

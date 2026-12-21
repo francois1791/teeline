@@ -1,0 +1,17 @@
+{
+ "id": "saintes",
+ "nom": "Golf de Saintes Louis Rouyer-Guillet",
+ "court": "Saintes",
+ "ville": "Fontcouverte",
+ "zone": "Charente-Maritime",
+ "cle": "golfSaintes",
+ "osm": {
+  "fichier": "golf-louis-rouyer-guillet-r3777465.osm",
+  "rel": "3777465"
+ },
+ "greens_departs": true,
+ "notes_plus": [
+  "Départs dessinés en green dans OpenStreetMap : reclassés en départs.",
+  "Trou 18 : départs blanc et jaune (163 m et 153 m) placés par estimation derrière le green du 17."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "bordeauxetangs",
+ "nom": "Golf Bluegreen Bordeaux-Lac",
+ "parcours": "Les Étangs",
+ "club_court": "Bordeaux-Lac",
+ "court": "Bordeaux Étangs",
+ "ville": "Bordeaux",
+ "zone": "Gironde",
+ "cle": "golfBordeauxetangs",
+ "osm": {
+  "fichier": "golf-blue-green-bordeaux-lac-w25856208.osm",
+  "way": "25856208"
+ },
+ "parcours_osm": "Les Etangs",
+ "ways_en_plus": [
+  "169044933"
+ ]
+}

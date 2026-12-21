@@ -1,0 +1,75 @@
+{
+ "parcours": "bordeauxetangs",
+ "nom": "Golf Bluegreen Bordeaux-Lac · Les Étangs",
+ "lieu": "Bordeaux (Gironde), France",
+ "site": "https://bluegreen.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://bluegreen.fr/bordeaux-lac/",
+  "document": "https://bluegreen.fr/wp-content/uploads/2026/02/carte-de-score-etangs-1.jpg",
+  "releve_le": "2026-12-20",
+  "note": "Carte de score (image, 2026) publiée par Bluegreen, l'exploitant. Distances en mètres. Bleu et rouge = repères dames."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   2945,
+   3092
+  ],
+  "yellow": [
+   2847,
+   2974
+  ],
+  "blue": [
+   2740,
+   2819
+  ],
+  "red": [
+   2569,
+   2602
+  ]
+ },
+ "slope": {
+  "white": 123,
+  "yellow": 122
+ },
+ "sss": {
+  "white": 71.6,
+  "yellow": 70.5
+ },
+ "slope_dames": {
+  "blue": 129,
+  "red": 122
+ },
+ "sss_dames": {
+  "blue": 75.1,
+  "red": 73.2
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 327, "yellow": 321, "blue": 309, "red": 276},
+  {"n": 2, "par": 3, "hcp": 4, "white": 184, "yellow": 173, "blue": 162, "red": 152},
+  {"n": 3, "par": 4, "hcp": 6, "white": 368, "yellow": 357, "blue": 345, "red": 335},
+  {"n": 4, "par": 3, "hcp": 14, "white": 129, "yellow": 123, "blue": 115, "red": 108},
+  {"n": 5, "par": 4, "hcp": 8, "white": 302, "yellow": 293, "blue": 285, "red": 274},
+  {"n": 6, "par": 4, "hcp": 2, "white": 369, "yellow": 357, "blue": 344, "red": 331},
+  {"n": 7, "par": 5, "hcp": 16, "white": 486, "yellow": 472, "blue": 455, "red": 414},
+  {"n": 8, "par": 4, "hcp": 12, "white": 341, "yellow": 326, "blue": 314, "red": 299},
+  {"n": 9, "par": 5, "hcp": 18, "white": 439, "yellow": 425, "blue": 411, "red": 380},
+  {"n": 10, "par": 4, "hcp": 9, "white": 358, "yellow": 347, "blue": 336, "red": 314},
+  {"n": 11, "par": 3, "hcp": 5, "white": 173, "yellow": 162, "blue": 152, "red": 141},
+  {"n": 12, "par": 5, "hcp": 13, "white": 488, "yellow": 477, "blue": 466, "red": 430},
+  {"n": 13, "par": 4, "hcp": 3, "white": 373, "yellow": 363, "blue": 348, "red": 319},
+  {"n": 14, "par": 3, "hcp": 11, "white": 152, "yellow": 143, "blue": 137, "red": 127},
+  {"n": 15, "par": 4, "hcp": 1, "white": 411, "yellow": 398, "blue": 385, "red": 349},
+  {"n": 16, "par": 5, "hcp": 15, "white": 468, "yellow": 454, "blue": 438, "red": 393},
+  {"n": 17, "par": 3, "hcp": 7, "white": 201, "yellow": 188, "blue": 177, "red": 165},
+  {"n": 18, "par": 5, "hcp": 17, "white": 468, "yellow": 442, "blue": 380, "red": 364}
+ ]
+}
