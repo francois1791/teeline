@@ -596,6 +596,16 @@ html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-
 #load polyline.on{stroke-dashoffset:0}
 #load circle{fill:var(--ac);opacity:0;transition:opacity .25s}#load circle.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#load polyline,#load circle{transition:none!important}}
+/* 21 déc. · chargement global (piste D) : le pointillé du trait de suivi devient trait plein, puis le plein s'en va ; rien d'écrit */
+.teeFil{position:relative;display:block;width:128px;height:8px;margin:0 auto;color:var(--ik)}
+.teeFil::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) -1px 50%/10px 8px repeat-x}
+.mpVide .teeFil,.vEmpty .teeFil{margin:14px auto}
+.teeFil>i{position:absolute;left:4px;right:4px;top:3px;height:2px;background:currentColor;animation:teeFil 2.8s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes teeFil{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@media (prefers-reduced-motion:reduce){.teeFil>i{animation:none;clip-path:inset(0 50% 0 0)}}
+#load #lLines{display:none!important}
+#teeAtt{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:var(--pp);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
+#teeAtt.on{opacity:1;pointer-events:auto}
 /* barre du bas */
 #gBot{align-items:center!important}
 #gBot .cnt{border-right:0!important}
@@ -1617,7 +1627,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div id="pickAll" class="hAll" hidden></div>
  <nav class="hLeg" aria-label="Informations"><a href="credits.html" target="_blank">Crédits</a><a href="mentions-legales.html" target="_blank">Mentions légales</a><a href="confidentialite.html" target="_blank">Confidentialité</a></nav>
 </div></div>
-<div id="load" role="status" aria-label="Chargement"><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
+<div id="load" role="status" aria-label="Chargement"><span class="teeFil" aria-hidden="true"><i></i></span><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
 <div id="view"></div>
 <button id="chg" class="mCorner mBack" aria-label="Retour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button id="explore" class="mCorner mRep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true"><circle class="jR" cx="20" cy="20" r="19.5" stroke-width="1"/><g stroke-width="1.15" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg><span>Repérage</span></button>
@@ -2094,12 +2104,15 @@ function pickCourse(){return new Promise(res=>{
     const bar=f.firstChild;let cur=0;
     const mettre=(v,ms,ease)=>{v=Math.max(cur,Math.min(1,v));cur=v;bar.style.transition=calme()?'none':`transform ${ms}ms ${ease||'cubic-bezier(.2,.7,.2,1)'}`;bar.style.transform=`scaleX(${v})`;};
     requestAnimationFrame(()=>mettre(.12,400));
+    /* si le parcours met plus de 0,7 s à venir (premier téléchargement), l'écran de chargement global passe devant l'accueil */
+    let voile=null;const vT=setTimeout(()=>{voile=document.createElement('div');voile.id='teeAtt';voile.setAttribute('aria-hidden','true');voile.innerHTML='<span class="teeFil"><i></i></span>';document.body.appendChild(voile);requestAnimationFrame(()=>requestAnimationFrame(()=>voile&&voile.classList.add('on')));},700);
+    const sansVoile=()=>{clearTimeout(vT);const v=voile;voile=null;if(v){v.classList.remove('on');setTimeout(()=>v.remove(),calme()?0:320);}};
     window.teeAttente={
       prog(x){if(x>=1)return;if(x<=.9){mettre(.12+.58*x/.9,350);return;}
         mettre(.72,300);setTimeout(()=>mettre(.94,3200,'cubic-bezier(.1,.6,.3,1)'),320);}, // données reçues : la carte se construit
-      pret(){window.teeAttente=null;mettre(1,200,'ease-out');
+      pret(){window.teeAttente=null;sansVoile();mettre(1,200,'ease-out');
         setTimeout(()=>requestAnimationFrame(()=>{pk.removeAttribute('aria-busy');tableOuvre(row);}),calme()?0:230);},
-      annule(){window.teeAttente=null;pk.hidden=true;pk.classList.remove('busy');pk.removeAttribute('aria-busy');}};}
+      annule(){window.teeAttente=null;sansVoile();pk.hidden=true;pk.classList.remove('busy');pk.removeAttribute('aria-busy');}};}
   /* 3D · La table s'ouvre : le haut monte, le bas descend, la ligne touchée s'efface ; derrière, la carte est déjà prête */
   function tableOuvre(row){
     if(calme()){pk.hidden=true;return;}
