@@ -17,7 +17,7 @@ RACINE = os.path.dirname(ICI)
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
        'conditions.html', 'mesparties.js', 'nav.js', 'langue.js', 'langues/en.js',
-       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js',
+       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js',
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES]
 
 # dans la bêta, les données, les tracés, les polices et les bibliothèques sont un cran plus haut
@@ -47,7 +47,7 @@ CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js'
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
-         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js'] + \
+         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
         [f'lidar/phare/{f}' for f in ('dem_mesh.f32', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json')]
 
