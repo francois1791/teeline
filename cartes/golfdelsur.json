@@ -1,0 +1,39 @@
+{
+ "parcours": "golfdelsur",
+ "nom": "Golf del Sur",
+ "lieu": "San Miguel de Abona (Tenerife, Îles Canaries), Espagne",
+ "site": "https://www.golfdelsur.es/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://bilyanagolf.com/course-details/spain/tenerife/golf-del-sur",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur des pages publiques, en mètres : boucle Links (trous 1 à 9) puis boucle Norte (trous 10 à 18), les deux boucles en service. Trous 1 et 5 des blancs pris sur une seconde page (337 et 330 m), qui colle au terrain. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 337, "yellow": 329, "red": 305},
+  {"n": 2, "par": 3, "hcp": 17, "white": 130, "yellow": 130, "red": 128},
+  {"n": 3, "par": 5, "hcp": 11, "white": 459, "yellow": 447, "red": 417},
+  {"n": 4, "par": 5, "hcp": 3, "white": 469, "yellow": 457, "red": 417},
+  {"n": 5, "par": 4, "hcp": 9, "white": 330, "yellow": 316, "red": 294},
+  {"n": 6, "par": 4, "hcp": 1, "white": 352, "yellow": 342, "red": 310},
+  {"n": 7, "par": 4, "hcp": 7, "white": 352, "yellow": 342, "red": 296},
+  {"n": 8, "par": 4, "hcp": 13, "white": 236, "yellow": 236, "red": 211},
+  {"n": 9, "par": 3, "hcp": 15, "white": 170, "yellow": 170, "red": 143},
+  {"n": 10, "par": 4, "hcp": 6, "white": 341, "yellow": 327, "red": 306},
+  {"n": 11, "par": 3, "hcp": 16, "white": 142, "yellow": 134, "red": 120},
+  {"n": 12, "par": 5, "hcp": 4, "white": 480, "yellow": 472, "red": 416},
+  {"n": 13, "par": 4, "hcp": 10, "white": 251, "yellow": 244, "red": 227},
+  {"n": 14, "par": 5, "hcp": 14, "white": 485, "yellow": 477, "red": 387},
+  {"n": 15, "par": 4, "hcp": 12, "white": 330, "yellow": 320, "red": 303},
+  {"n": 16, "par": 4, "hcp": 2, "white": 337, "yellow": 326, "red": 312},
+  {"n": 17, "par": 3, "hcp": 18, "white": 185, "yellow": 175, "red": 127},
+  {"n": 18, "par": 4, "hcp": 8, "white": 360, "yellow": 324, "red": 309}
+ ]
+}
