@@ -1,0 +1,39 @@
+{
+ "parcours": "greeneaglenord",
+ "nom": "Green Eagle Golf Courses",
+ "lieu": "Winsen (Luhe) (Basse-Saxe), Allemagne",
+ "site": "https://www.greeneagle.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31311-green-eagle-golf-club-north-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6538 / 5902 / 5307 m). À confirmer avec la carte du club. Les départs noirs (7 057 m) ne sont pas repris."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 318, "yellow": 295, "red": 276},
+  {"n": 2, "par": 3, "hcp": 15, "white": 161, "yellow": 145, "red": 123},
+  {"n": 3, "par": 4, "hcp": 3, "white": 329, "yellow": 291, "red": 264},
+  {"n": 4, "par": 5, "hcp": 17, "white": 446, "yellow": 415, "red": 381},
+  {"n": 5, "par": 3, "hcp": 9, "white": 157, "yellow": 131, "red": 108},
+  {"n": 6, "par": 4, "hcp": 1, "white": 397, "yellow": 368, "red": 336},
+  {"n": 7, "par": 4, "hcp": 13, "white": 314, "yellow": 292, "red": 268},
+  {"n": 8, "par": 3, "hcp": 5, "white": 155, "yellow": 137, "red": 75},
+  {"n": 9, "par": 5, "hcp": 7, "white": 562, "yellow": 526, "red": 476},
+  {"n": 10, "par": 4, "hcp": 2, "white": 415, "yellow": 352, "red": 305},
+  {"n": 11, "par": 5, "hcp": 16, "white": 510, "yellow": 443, "red": 406},
+  {"n": 12, "par": 4, "hcp": 12, "white": 394, "yellow": 372, "red": 338},
+  {"n": 13, "par": 4, "hcp": 8, "white": 411, "yellow": 363, "red": 307},
+  {"n": 14, "par": 3, "hcp": 6, "white": 131, "yellow": 111, "red": 96},
+  {"n": 15, "par": 5, "hcp": 14, "white": 543, "yellow": 504, "red": 465},
+  {"n": 16, "par": 5, "hcp": 4, "white": 606, "yellow": 561, "red": 527},
+  {"n": 17, "par": 3, "hcp": 18, "white": 138, "yellow": 123, "red": 117},
+  {"n": 18, "par": 5, "hcp": 10, "white": 551, "yellow": 473, "red": 439}
+ ]
+}

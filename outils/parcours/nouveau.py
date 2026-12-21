@@ -91,6 +91,8 @@ def main():
         if colores >= 9 and not F.get('sans_rattacher'):
             etape(f'3. repères ({colores} repères de couleur dans OpenStreetMap)')
             subprocess.run([sys.executable, f'{ICI}/rattacher_reperes.py', data, cols, '--osm', chemin_osm(F)], check=True)
+            if os.path.exists(f'{ICI}/retouches/{cid}.json'):   # les repères retouchés à la main passent après ceux d'OpenStreetMap
+                subprocess.run([sys.executable, f'{ICI}/retouches.py', cid], check=True)
         etape('4. contour')
         subprocess.run([sys.executable, f'{ICI}/elargir_contour.py', data, '--marge', str(F.get('marge', 15))] + (['--eau', F['eau']] if F.get('eau') else []), check=True)
     if '--sans-lidar' not in a:

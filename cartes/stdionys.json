@@ -1,0 +1,41 @@
+{
+ "parcours": "stdionys",
+ "nom": "Golf-Club St. Dionys",
+ "lieu": "St. Dionys, Barum (Basse-Saxe), Allemagne",
+ "site": "https://www.golfclub-st-dionys.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31295-st-dionys-golf-club",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6264 / 6040 / 5658 / 5100 / 4928 m). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 368, "yellow": 361, "blue": 356, "red": 301, "orange": 296},
+  {"n": 2, "par": 4, "hcp": 11, "white": 349, "yellow": 344, "blue": 332, "red": 288, "orange": 278},
+  {"n": 3, "par": 4, "hcp": 5, "white": 345, "yellow": 322, "blue": 309, "red": 286, "orange": 266},
+  {"n": 4, "par": 5, "hcp": 3, "white": 513, "yellow": 495, "blue": 438, "red": 405, "orange": 397},
+  {"n": 5, "par": 4, "hcp": 1, "white": 408, "yellow": 372, "blue": 323, "red": 318, "orange": 313},
+  {"n": 6, "par": 3, "hcp": 15, "white": 175, "yellow": 157, "blue": 157, "red": 143, "orange": 143},
+  {"n": 7, "par": 4, "hcp": 7, "white": 343, "yellow": 319, "blue": 281, "red": 274, "orange": 266},
+  {"n": 8, "par": 3, "hcp": 17, "white": 195, "yellow": 183, "blue": 161, "red": 153, "orange": 135},
+  {"n": 9, "par": 5, "hcp": 13, "white": 476, "yellow": 467, "blue": 429, "red": 390, "orange": 381},
+  {"n": 10, "par": 4, "hcp": 4, "white": 351, "yellow": 344, "blue": 337, "red": 287, "orange": 282},
+  {"n": 11, "par": 5, "hcp": 12, "white": 456, "yellow": 449, "blue": 433, "red": 375, "orange": 362},
+  {"n": 12, "par": 3, "hcp": 18, "white": 134, "yellow": 127, "blue": 115, "red": 109, "orange": 99},
+  {"n": 13, "par": 5, "hcp": 14, "white": 502, "yellow": 495, "blue": 486, "red": 413, "orange": 405},
+  {"n": 14, "par": 4, "hcp": 8, "white": 368, "yellow": 350, "blue": 327, "red": 305, "orange": 291},
+  {"n": 15, "par": 4, "hcp": 6, "white": 383, "yellow": 366, "blue": 326, "red": 306, "orange": 273},
+  {"n": 16, "par": 3, "hcp": 16, "white": 166, "yellow": 157, "blue": 148, "red": 131, "orange": 124},
+  {"n": 17, "par": 4, "hcp": 10, "white": 352, "yellow": 345, "blue": 336, "red": 289, "orange": 281},
+  {"n": 18, "par": 4, "hcp": 2, "white": 391, "yellow": 383, "blue": 375, "red": 319, "orange": 313}
+ ]
+}
