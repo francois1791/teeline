@@ -1,0 +1,40 @@
+{
+ "id": "travemundebc",
+ "parcours": "B + C",
+ "court": "Travemünde B + C",
+ "cle": "golfTravemundeBC",
+ "osm": {
+  "fichier": "lubeck-travemunder-golfclub-e-v-w32271567.osm",
+  "way": "32271567"
+ },
+ "trous": {
+  "1": "991277328",
+  "2": "991277331",
+  "3": "991258539",
+  "4": "314879147",
+  "5": "314878816",
+  "6": "314890017",
+  "7": "991481933",
+  "8": "991481928",
+  "9": "991481927",
+  "10": "991483592",
+  "11": "991483589",
+  "12": "314948079",
+  "13": "880304121",
+  "14": "880308529",
+  "15": "880308524",
+  "16": "880308520",
+  "17": "314948080",
+  "18": "880555405"
+ },
+ "hors_contour": true,
+ "nom": "Lübeck-Travemünder Golf-Klub",
+ "club_court": "Lübeck-Travemünde",
+ "ville": "Travemünde",
+ "zone": "Schleswig-Holstein",
+ "pays": "Allemagne",
+ "region": "Schleswig-Holstein",
+ "relief": "sh",
+ "tel": "+49450274018",
+ "borner_departs": true
+}
