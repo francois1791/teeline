@@ -1,0 +1,273 @@
+"""L'anglais britannique des pages d'information (Crédits, Mentions légales, Confidentialité, Conditions).
+
+Même principe que beta/langues/en.js pour l'app : d'abord le texte français, tel qu'il est écrit dans pages_info.py,
+puis sa traduction. {0}, {1}… sont les liens, les adresses et les noms que pages_info.py y place.
+Après tout changement : python3 outils/pages/pages_info.py, qui dit ce qui manque et ce qui ne sert plus.
+Un texte sans traduction reste en français dans la page anglaise.
+
+Écriture, comme dans l'app : orthographe britannique (licence, colour, metres), apostrophes et guillemets
+typographiques (’ “ ”), pas d'espace avant : ; ? !, et les mots de l'app pour ses écrans et ses boutons :
+Members (espace membre), My account, Delete my account, Report a problem, Round (partie), Tee (départ),
+Pin (drapeau), Reading (relevé), Display name (pseudo), sign-in (connexion), Relief, banks (talus)."""
+MOIS={'janvier':'January','février':'February','mars':'March','avril':'April','mai':'May','juin':'June','juillet':'July',
+      'août':'August','septembre':'September','octobre':'October','novembre':'November','décembre':'December'}
+DATE='{j} {m} {a}'          # « 21 décembre 2026 » → « 21 December 2026 »
+# En tête des trois pages traduites qui engagent, avant le lien vers le français (relecture juridique du 21 décembre 2026).
+# 'information' (mentions, données) : une information doit être comprise de qui la lit, on ne dit pas que seul le français compte.
+# 'contrat' (conditions) : le français l'emporte, mais seulement là où les deux versions diffèrent.
+NOTES={'information':'Translated from the French original.',
+       'contrat':'This is a translation. If the two versions differ, the French version applies.'}
+VOIR='Read it in French'
+RETOUR='Back to the English translation'
+
+TEXTES={
+ # ---------------------------------------------------------------- Crédits
+ 'Crédits':
+   'Credits',
+ "Tee Line s'appuie sur des données et des logiciels ouverts. Voici à qui on les doit.":
+   'Tee Line is built on open data and open-source software. Here is who we owe them to.',
+ 'Cartes des parcours':
+   'Course maps',
+ "Les contours des golfs, les greens, les fairways, les bunkers, les plans d'eau et les lignes de jeu viennent d'{0}. © les contributeurs d'OpenStreetMap. Ces données sont disponibles sous la licence Open Database License (ODbL).":
+   'The outlines of the golf courses, the greens, fairways, bunkers, water features and lines of play come from {0}. © OpenStreetMap contributors. This data is available under the Open Database License (ODbL).',
+ "Là où OpenStreetMap était incomplet, le tracé est complété à la main d'après les photos aériennes de l'IGN en France, de Geobasis NRW, de la Bayerische Vermessungsverwaltung, de GeoBasis-DE / LGB et du LGL en Allemagne, et d'après la photo satellite Esri World Imagery à l'île Maurice.":
+   'Where OpenStreetMap was incomplete, the layout has been completed by hand from aerial photographs from IGN in France and from Geobasis NRW, the Bayerische Vermessungsverwaltung, GeoBasis-DE / LGB and the LGL in Germany, and from Esri World Imagery satellite imagery in Mauritius.',
+ "Chaque parcours détaille ses sources : dans l'app, touchez la ligne « © OpenStreetMap · IGN » sous la carte.":
+   'Each course lists its sources: in the app, tap the “© OpenStreetMap · IGN” line under the map.',
+ 'Relief':
+   'Relief',
+ "<b>France.</b> Le relief, les courbes de niveau, les arbres et les talus sont calculés à partir du LiDAR HD et du RGE ALTI de l'{0}, publiés sous {1}. Source : IGN, données téléchargées en décembre 2026.":
+   '<b>France.</b> The relief, contour lines, trees and banks are computed from the LiDAR HD and RGE ALTI data of {0}, published under the {1} open licence. Source: IGN, data downloaded in December 2026.',
+ "<b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d'altitude 2021 de la Land Drainage Authority de Maurice.":
+   '<b>Mauritius.</b> The relief of Heritage, Mont Choisy and Anahita comes from the 2021 elevation survey by the Land Drainage Authority of Mauritius.',
+ 'https://creativecommons.org/licenses/by/4.0/deed.fr':
+   'https://creativecommons.org/licenses/by/4.0/deed.en',
+ '<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Ils sont transformés de la même façon.':
+   '<b>Germany.</b> In North Rhine-Westphalia, the relief, the trees and the aerial photographs used to check the layouts come from {0}, open data published under the {1} licence. In Bavaria, they come from the {2} (www.geodaten.bayern.de), under the {3} licence; Tee Line derives the contour lines, banks and tree heights from them. In Brandenburg, they come from {4} (Landesvermessung und Geobasisinformation Brandenburg), under the {5} licence. In Baden-Württemberg, they come from the {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), under the same licence. They are processed in the same way.',
+ 'Cartes de score':
+   'Scorecards',
+ 'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
+   'Par, stroke indexes and hole lengths come from the scorecards published by the clubs. For a few courses, they were taken from golf directories until the club’s own card is available. The source of each scorecard is given in the course’s sources.',
+ "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'espace membre.":
+   'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in Members.',
+ 'Vent':
+   'Wind',
+ "Prévisions de {0}, l'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l'axe du trou.":
+   'Forecasts from {0}, the Norwegian Meteorological Institute, under the {1} licence. Tee Line converts the speed to km/h or mph and gives the direction relative to the line of the hole.',
+ 'Clubs de golf':
+   'Golf clubs',
+ "Tee Line est une application indépendante. Elle n'est liée à aucun des clubs affichés, et aucun ne la parraine. Les noms des clubs et des parcours servent seulement à désigner les lieux.":
+   'Tee Line is an independent app. It is not affiliated with any of the clubs shown, and none of them endorses it. The names of clubs and courses are used only to identify the places.',
+ 'Licence de Tee Line':
+   'Tee Line licence',
+ '<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.':
+   '<b>The code</b> of Tee Line is open source, under the MIT licence. © {0}.',
+ "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
+   '<b>The course files</b> of Tee Line are shared under the {0}, the same licence as OpenStreetMap: you may reuse them as long as you credit the sources and share your own improvements under the same licence. They are freely available at the same address as the app, one file per course. To receive the list, write to us. The relief of Mauritius is not included.',
+ 'Logiciels libres utilisés':
+   'Open-source software used',
+ '<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.':
+   '<b>three.js</b> (3D display of the map), with its OrbitControls and BufferGeometryUtils modules. © 2010-2024 three.js authors. MIT licence.',
+ '<b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.':
+   '<b>supabase-js</b> (connection to the account server). © 2020 Supabase. MIT licence. It includes <b>tslib</b>, © Microsoft Corporation, 0BSD licence.',
+ '<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.':
+   '<b>Capacitor</b> (iPhone app). © 2017-present Drifty Co. MIT licence.',
+ 'Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :':
+   'The text of the MIT licence is the same as the one shown under “Tee Line licence”. 0BSD licence:',
+ 'Polices':
+   'Fonts',
+ 'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
+   'IBM Plex Mono and IBM Plex Sans Condensed. © 2017 IBM Corp., with Reserved Font Name “Plex”. Licensed under the {0}.',
+ # ---------------------------------------------------------------- Communs aux quatre pages : leurs noms, le retour, la ligne de contact
+ 'Mentions légales':
+   'Legal notice',
+ 'Confidentialité':
+   'Privacy',
+ 'Conditions':
+   'Terms',
+ 'Retour':
+   'Back',
+ 'Autres informations':
+   'Other information',
+ 'Contact : {0} · mise à jour le {1}':
+   'Contact: {0} · updated {1}',
+ # ---------------------------------------------------------------- Mentions légales
+ 'Éditeur':
+   'Publisher',
+ 'Siège social : {0}.':
+   'Registered office: {0}, France.',
+ 'Registre du commerce et des sociétés de {0}, numéro {1}.':
+   'Trade and Companies Register (RCS) of {0}, number {1}.',
+ 'TVA : {0}.':
+   'VAT number: {0}.',
+ 'Téléphone : {0}.':
+   'Phone: {0}.',
+ 'Email : {0}.':
+   'Email: {0}.',
+ 'société par actions simplifiée à associé unique':
+   'a French single-shareholder simplified joint-stock company (société par actions simplifiée à associé unique)',
+ 'euro':
+   'euro',
+ 'Tee Line est éditée par <b>{0}</b>, {1} au capital de {2} {3}.':
+   'Tee Line is published by <b>{0}</b>, {1} with a share capital of {2} {3}.',
+ 'Directeur de la publication : {0}.':
+   'Publication director: {0}.',
+ 'Hébergement':
+   'Hosting',
+ "<b>Le site et l'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. {0}.":
+   '<b>The site and the app</b> (teeline.eu) are hosted by GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. {0}.',
+ '<b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. {0}.':
+   '<b>Accounts and rounds</b> are hosted by Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513, on servers located in Paris. {0}.',
+ 'Propriété intellectuelle':
+   'Intellectual property',
+ 'Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.':
+   'The code of Tee Line is open source (MIT licence) and the course files are shared under the ODbL licence. Details of the sources and licences are in the <a href="credits.html">Credits</a>.',
+ 'Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.':
+   'The name “Tee Line” and its logo identify this app: please do not reuse them for another app without permission.',
+ 'Exactitude des cartes':
+   'Accuracy of the maps',
+ 'Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.':
+   'Maps, distances and relief are given for guidance only. They depend on the data available and on the accuracy of your phone’s GPS. On the course, the club’s markers and your own eyes come first.',
+ 'Vos données':
+   'Your data',
+ 'Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d\'usage de l\'app sont dans les <a href="conditions.html">Conditions</a>.':
+   'Everything is explained on the <a href="confidentialite.html">Privacy</a> page. The rules for using the app are in the <a href="conditions.html">Terms</a>.',
+ # ---------------------------------------------------------------- Confidentialité
+ 'Sans compte, vos parties restent dans le téléphone':
+   'Without an account, your rounds stay on your phone',
+ "Votre position aussi. L'app télécharge seulement les cartes et le vent du parcours.":
+   'So does your location. The app only downloads the course’s maps and wind.',
+ 'Ni pub, ni suivi, ni revente':
+   'No ads, no tracking, no selling of data',
+ "Aucun outil de mesure d'audience, aucun cookie de suivi.":
+   'No analytics tools, no tracking cookies.',
+ 'Tout effacer en un geste':
+   'Erase everything in one go',
+ '« Supprimer mon compte » efface tout, tout de suite et définitivement.':
+   '“Delete my account” erases everything, immediately and permanently.',
+ 'Qui est responsable':
+   'Who is responsible',
+ "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
+   'The data controller is {0}, {1}, {2}, France, the publisher of Tee Line. For any question or request: {3}.',
+ 'Ce que le compte enregistre':
+   'What the account stores',
+ "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
+   '<b>Your email address</b>, only to send you the sign-in code. It is neither shown to other players nor used for advertising.',
+ '<b>Votre pseudo</b>, si vous en choisissez un.':
+   '<b>Your display name</b>, if you choose one.',
+ '<b>Le type de compte</b> (gratuit, abonné, VIP).':
+   '<b>The account type</b> (free, subscriber, VIP).',
+ "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
+   '<b>A Face ID / Touch ID passkey</b>, if you turn it on. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
+ '<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.':
+   '<b>The names of your guests</b>, if you are a subscriber and add any.',
+ "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
+   '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance and where the ball came to rest.',
+ "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
+   '<b>Your “Report a problem” messages</b>, with the course that was open, the app version and the phone’s system version. They are read only by the app’s publisher.',
+ '<b>Votre demande pour devenir contributeur</b>, si vous en faites une.':
+   '<b>Your request to become a contributor</b>, if you make one.',
+ '<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.':
+   '<b>Your tee and pin readings</b>, if you are a VIP contributor: the GPS position of each reading, its accuracy and your note.',
+ 'Pourquoi, et de quel droit':
+   'Why, and on what legal basis',
+ '<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.':
+   '<b>Running your account</b> (sign-in, rounds, statistics): this is the service you ask for when you create an account. The legal basis is the performance of the contract, that is, the app’s <a href="conditions.html">Terms</a>.',
+ "<b>Corriger les cartes</b> avec vos signalements et vos relevés : c'est l'intérêt légitime de l'éditeur et des joueurs d'avoir des cartes justes.":
+   '<b>Correcting the maps</b> with your reports and readings: the publisher and the players have a legitimate interest in accurate maps.',
+ "<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C'est aussi un intérêt légitime.":
+   '<b>Protecting the service</b>: the hosting providers keep technical logs (IP address, date, page requested) for security. This is also a legitimate interest.',
+ "Vos données ne servent à rien d'autre : pas de publicité, pas de profilage, pas de décision automatique.":
+   'Your data is used for nothing else: no advertising, no profiling, no automated decisions.',
+ "Ce que Tee Line n'enregistre pas":
+   'What Tee Line does not store',
+ "Pas de suivi de votre position en continu : la position sert à l'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.":
+   'No continuous tracking of your location: your location is used on screen to work out distances, and only the position of each shot you record yourself is kept.',
+ 'Pas de mot de passe.':
+   'No password.',
+ "Pas de publicité, pas d'outil de mesure d'audience, pas de revente de données.":
+   'No advertising, no analytics tools, no selling of data.',
+ "Pas de cookies de suivi. L'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n'est donc nécessaire.":
+   'No tracking cookies. The app only uses the phone’s storage in order to work (round in progress, settings, sign-in session), so no consent banner is needed.',
+ 'Qui reçoit les données':
+   'Who receives the data',
+ '<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.':
+   '<b>Supabase</b> (Supabase Pte. Ltd.) hosts the accounts and rounds on servers located in <b>Paris</b>.',
+ '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
+   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and hosts the contact mailbox. It sees your email address and the content of those messages.',
+ "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
+   '<b>GitHub</b> (GitHub, Inc.) hosts the site and the app. Like any hosting provider, it sees the IP address of the device that loads the app. It also keeps an encrypted backup copy of the database for 30 days.',
+ '<b>Les autres joueurs</b> ne voient rien de vous.':
+   '<b>Other players</b> see nothing about you.',
+ "Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.":
+   'The wind is requested from MET Norway by Tee Line’s server, for the location of the course: your phone does not call this service and no data about you is sent to it.',
+ "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires.":
+   'Your data is not sold, rented or passed on to any company other than these three providers.',
+ "Hors de l'Union européenne":
+   'Outside the European Union',
+ "Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l'Union européenne, par exemple pour l'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.":
+   'Accounts are stored in Paris. However, Supabase (Singapore, United States) and GitHub (United States) may process data outside the European Union, for example for technical support or backups. These transfers are covered by safeguards: the European Commission’s standard contractual clauses for Supabase, and the EU-U.S. Data Privacy Framework and standard contractual clauses for GitHub.',
+ 'Combien de temps':
+   'For how long',
+ '<b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.':
+   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. The <b>Delete my account</b> button (in “My account”) erases them immediately and permanently.',
+ "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
+   '<b>Backup copies</b>: 30 days at most, then they are erased.',
+ "<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n'est pas envoyée.":
+   '<b>A round played without an account</b>: it stays on the phone and is not sent anywhere.',
+ 'Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.':
+   'Tee and pin positions that have already been approved stay in the maps after the account is deleted, with no link to you.',
+ 'Vos droits':
+   'Your rights',
+ 'Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à {0}. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, ou l\'autorité de protection des données du pays où vous vivez.':
+   'At any time you can access, correct, obtain a copy of or erase your data, restrict its use or object to its use, by writing to {0}. You will receive a reply within one month. If you are not satisfied with it, you can lodge a complaint with the <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, the French data protection authority, or with the data protection authority of the country where you live.',
+ # ---------------------------------------------------------------- Conditions
+ "Conditions d'utilisation":
+   'Terms of use',
+ "Les règles du jeu de Tee Line, en clair. Utiliser l'app, c'est les accepter.":
+   'The rules of Tee Line, in plain words. By using the app, you accept them.',
+ 'Le service':
+   'The service',
+ "Tee Line affiche la carte de parcours de golf, la distance au drapeau avec le GPS du téléphone, et garde vos parties. L'app est éditée par {0}. Elle est gratuite et s'utilise sans compte.":
+   'Tee Line shows maps of golf courses and the distance to the pin using your phone’s GPS, and keeps your rounds. The app is published by {0}. It is free and can be used without an account.',
+ 'Le compte':
+   'The account',
+ "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.":
+   'The account is optional. It is used to keep your rounds and statistics across your devices. It is created with an email address that is your own. An account is personal.',
+ "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
+   'If you are under 16, ask a parent for permission before creating an account.',
+ "Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
+   'You can delete your account at any time, in “My account”. The publisher may close an account that is used to harm the service or other players.',
+ 'Sur le parcours':
+   'On the course',
+ 'Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.':
+   'Maps, distances, relief and wind are given for guidance only. They depend on the data available and on GPS accuracy (often 3 to 10 metres). The club’s markers, its local rules and safety instructions always come first.',
+ "Regardez autour de vous avant de jouer : l'app ne voit ni les autres joueurs, ni les travaux, ni l'orage.":
+   'Look around you before you play: the app cannot see other players, maintenance work or thunderstorms.',
+ "En compétition, vérifiez que l'usage d'un appareil de mesure est autorisé par le règlement.":
+   'In competition, check that the rules allow the use of a distance-measuring device.',
+ 'Vos contributions':
+   'Your contributions',
+ 'Quand vous signalez une erreur ou envoyez un relevé de départ ou de drapeau, vous acceptez qu\'il serve à corriger les cartes et qu\'il soit publié avec elles sous la licence ouverte ODbL (voir les <a href="credits.html">Crédits</a>). Envoyez seulement des relevés que vous avez faits vous-même.':
+   'When you report a mistake or send a tee or pin reading, you agree that it may be used to correct the maps and published with them under the ODbL open licence (see the <a href="credits.html">Credits</a>). Only send readings you have taken yourself.',
+ "Ce qui n'est pas permis":
+   'What is not allowed',
+ "Chercher à accéder aux données d'autres joueurs, perturber le service, ou envoyer de faux relevés.":
+   'Trying to access other players’ data, disrupting the service, or sending false readings.',
+ 'Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.':
+   'The code and the course files, on the other hand, are open: their licences are in the <a href="credits.html">Credits</a>.',
+ 'Disponibilité et responsabilité':
+   'Availability and liability',
+ "Tee Line est fournie telle quelle. L'éditeur fait de son mieux pour qu'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s'interrompre, changer ou s'arrêter.":
+   'Tee Line is provided as is. The publisher does its best to keep it accurate and available, but cannot guarantee it: a map may contain a mistake, and the service may be interrupted, change or stop.',
+ "L'éditeur ne peut pas être tenu responsable d'un score, d'une balle perdue ou d'un dommage lié à une distance ou une carte inexacte. Cette limite ne joue pas en cas de faute lourde ou intentionnelle de l'éditeur, ni pour un dommage corporel dû à sa faute, ni dans les cas où la loi interdit de limiter la responsabilité. Rien dans ces conditions ne retire les droits que la loi vous donne.":
+   'The publisher cannot be held liable for a score, a lost ball or any damage resulting from an inaccurate distance or map. This limit does not apply to gross negligence or wilful misconduct by the publisher, to death or personal injury caused by its negligence, or wherever the law does not allow liability to be limited. Nothing in these terms takes away the rights the law gives you.',
+ 'Changements':
+   'Changes',
+ "Ces conditions peuvent évoluer avec l'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l'app.":
+   'These terms may change as the app evolves. The date of the last update is at the bottom of the page. If a change is significant, it is announced in the app.',
+ 'Droit applicable':
+   'Governing law',
+ "Ces conditions suivent le droit français. En cas de désaccord, écrivez d'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents. Si vous êtes un consommateur et vivez dans un autre pays, vous gardez la protection des règles impératives de ce pays et vous pouvez aussi saisir les tribunaux du lieu où vous vivez.":
+   'These terms are governed by French law. If a dispute arises, first write to the contact address below: most problems are settled that way. Failing that, the French courts have jurisdiction. If you are a consumer living in another country, you keep the protection of the mandatory rules of that country and you may also bring your case before the courts of the place where you live.',
+}
