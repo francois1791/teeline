@@ -1,7 +1,8 @@
 # Tests automatiques de Tee Line
 
 Ces tests jouent à Tee Line à votre place, dans un navigateur piloté par un programme.
-Un joueur virtuel marche sur les 4 parcours, tape ses coups, coupe le réseau, crée un compte, ferme l'app en pleine partie…
+Un joueur virtuel marche sur les 4 premiers parcours, marque ses balles, coupe le réseau, crée un compte, ferme l'app en pleine partie…
+Puis il ouvre un par un tous les parcours du catalogue (45 le 21 décembre) et y joue un coup.
 À la fin, un bilan en français dit ce qui marche et ce qui ne marche pas.
 
 Le rapport complet (problèmes trouvés, gravité, pistes de correction) est dans
@@ -30,10 +31,10 @@ cd tests
 npm test
 ```
 
-Comptez 10 à 15 minutes. La commande lance, dans l'ordre :
+Comptez 20 minutes pour 45 parcours sur la machine de test en ligne, moins sur le Mac (le 19 décembre, avec 4 parcours : 11 minutes). La commande lance, dans l'ordre :
 
-1. les règles d'accès de la base de données (sur une base de test, jamais sur le vrai serveur) ;
-2. les contrôles des fichiers (données des parcours, secrets, app installable, projet iPhone) ;
+1. les règles d'accès de la base de données et le vent de chaque parcours (sur une base de test, jamais sur le vrai serveur) ;
+2. les contrôles des fichiers (données de tous les parcours, secrets, app installable, projet iPhone) ;
 3. l'app dans le navigateur : Chromium (le moteur de Chrome), et WebKit (le moteur de Safari) s'il est installé.
 
 Le bilan s'affiche à la fin. `npm run rapport` ouvre ensuite le détail dans le navigateur, avec les captures des tests ratés.
@@ -42,8 +43,10 @@ Le bilan s'affiche à la fin. `npm run rapport` ouvre ensuite le détail dans le
 
 | Commande | Ce qu'elle teste |
 | --- | --- |
-| `npm run test:base` | les règles d'accès de la base (qui peut lire ou écrire quoi) |
-| `npm run test:statique` | les fichiers : données des parcours, secrets, app installable, projet iPhone |
+| `npm run test:base` | les règles d'accès de la base (qui peut lire ou écrire quoi), le vent de chaque parcours |
+| `npm run test:statique` | les fichiers : données de tous les parcours, secrets, app installable, projet iPhone |
+| `node --test statique/catalogue.test.mjs` | tous les parcours du catalogue, en une seconde, sans navigateur (à lancer après chaque parcours ajouté) |
+| `npx playwright test e2e/11-catalogue.spec.mjs --project=chromium` | tous les parcours ouverts un par un dans le navigateur (7 minutes pour 45 parcours) |
 | `npm run test:chromium` | l'app dans Chromium |
 | `npm run test:webkit` | l'app dans WebKit, le moteur de l'iPhone (sur le Mac) |
 | `npx playwright test e2e/04-partie.spec.mjs` | un seul fichier |
@@ -80,19 +83,20 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 
 | Dossier ou fichier | Rôle |
 | --- | --- |
-| `e2e/01-accueil.spec.mjs` | accueil, polices, recherche de parcours, mode sombre, bouton retour |
+| `e2e/01-accueil.spec.mjs` | accueil, polices, liste des parcours (les plus proches, puis par région), recherche, mode sombre, bouton retour |
 | `e2e/02-parcours.spec.mjs` | écran de départ et Repérage des 18 trous, sur chaque parcours |
-| `e2e/03-gps.spec.mjs` | GPS simulé : distance au drapeau à 1 m près, coups au bon endroit, GPS imprécis, refusé, perdu, qui saute |
-| `e2e/04-partie.spec.mjs` | partie complète de 9 trous, fermeture brutale, appuis répétés, partie de 5 h, fuseau horaire, mode avion |
+| `e2e/03-gps.spec.mjs` | GPS simulé : distance au drapeau à 1 m près, coups au bon endroit, mètres ou yards, GPS imprécis, refusé, perdu, qui saute |
+| `e2e/04-partie.spec.mjs` | partie complète de 9 trous, gestes du panneau (touchers courts, appui long, « Annuler », glissé, double toucher), fermeture brutale, partie de 5 h, fuseau horaire, mode avion |
 | `e2e/05-compte.spec.mjs` | compte : code par e-mail, envoi des parties, mode avion, serveur en panne, déconnexion, suppression du compte |
 | `e2e/06-vitesse.spec.mjs` | temps de chargement en 4G lente, images par seconde (batterie), mémoire, réseau au repos |
-| `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau, y compris un parcours jamais ouvert |
+| `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau : parcours jamais ouvert (message « Pas de réseau »), parcours déjà ouvert (gardé avec sa carte), liste hors ligne de la future bascule |
 | `e2e/08-ecrans.spec.mjs` | 3 tailles d'iPhone, paysage, 4 styles de carte, captures de tous les écrans |
-| `e2e/09-robustesse.spec.mjs` | 300 appuis au hasard en pleine partie (le « singe ») |
+| `e2e/09-robustesse.spec.mjs` | 300 gestes au hasard en pleine partie : touchers, appuis longs, glissés (le « singe ») |
 | `e2e/10-corrections.spec.mjs` | corrections P-01, P-03 et P-05 du rapport (GPS d'iOS avec un faux iPhone, liens dans l'app, raison du GPS sous la distance) ; sautés tant que l'app testée n'a pas ces corrections |
-| `base/` | base de test locale et ses règles d'accès |
-| `statique/` | contrôles des fichiers, sans navigateur |
-| `outils/` | le petit serveur local, le faux Supabase, les fonctions communes |
+| `e2e/11-catalogue.spec.mjs` | chaque parcours du catalogue : il s'ouvre avec sa carte, la partie démarre, la distance est juste, la balle se marque |
+| `base/` | base de test locale : ses règles d'accès (`regles-acces`), une ligne de vent par parcours (`vent`) |
+| `statique/` | contrôles des fichiers, sans navigateur : les 4 premiers parcours en détail (`donnees`), tous les parcours du catalogue (`catalogue`), secrets, projet iPhone |
+| `outils/` | le petit serveur local, le faux Supabase, le catalogue des parcours (`catalogue.mjs`), les fonctions communes (`aide.mjs`) |
 
 Les tests écrivent aussi dans `docs/tests/` :
 
@@ -101,6 +105,27 @@ Les tests écrivent aussi dans `docs/tests/` :
 
 Ces fichiers sont réécrits à chaque lancement. Les chiffres de vitesse dépendent de l'ordinateur : comparez-les entre deux lancements sur la même machine.
 
+Le rapport du 19 décembre s'appuie sur les captures et les mesures de ce jour-là. Pour les garder après un lancement :
+
+```sh
+git checkout -- docs/tests/captures docs/tests/mesures
+```
+
+Pour garder les chiffres d'une nouvelle série de tests, copiez-les avant dans un dossier daté. Exemple : `docs/tests/mesures/2026-12-21/`
+(45 parcours, nouveau panneau de jeu).
+
+## Quand l'app change
+
+Deux choses changent souvent dans Tee Line. Les tests sont écrits pour suivre sans retouche.
+
+- **Le nombre de parcours.** Les tests ne connaissent pas la liste par cœur : `outils/catalogue.mjs` la lit dans la page de l'app
+  (le bloc `const COURSES={…}` de `index.html`). Un parcours ajouté dans l'app est donc contrôlé tout seul : sa fiche contre son
+  fichier de données, « Mes parties », ses drapeaux, sa carte LiDAR, sa ligne de vent dans la base, puis son ouverture dans le navigateur.
+  L'accueil (nombre de parcours, régions, recherche) est vérifié contre ce même catalogue.
+- **Les gestes de partie.** Ils sont écrits une seule fois, dans `outils/aide.mjs` : `coup()` (appui long sur le panneau du bas : la balle
+  est marquée), `dansLeTrou()` (panneau glissé à gauche, puis drapeau vert), `appuiPanneau()` et `glisserPanneau()` pour les cas particuliers.
+  Si le geste change dans l'app, c'est le seul endroit à reprendre ; tous les tests de partie suivent.
+
 ## Sécurité : ce que les tests ne font jamais
 
 - **Le vrai serveur Supabase n'est jamais contacté.** Toute requête vers lui est bloquée.
@@ -108,7 +133,9 @@ Ces fichiers sont réécrits à chaque lancement. Les chiffres de vitesse dépen
   construite avec `supabase/schema.sql` et toutes les migrations du dépôt. Elle est effacée à la fin de chaque test.
 - **Aucun e-mail n'est envoyé.** Les adresses de test finissent par `.invalid`, une fin d'adresse qui ne peut pas exister.
   Le code de connexion des tests est toujours `123456`.
-- **Le service météo (Open-Meteo) est remplacé** par un vent fixe (14 km/h d'ouest), pour que les tests ne dépendent pas d'Internet.
+- **Aucun service météo n'est appelé.** Depuis le 20 décembre, l'app lit le vent dans la base (table `vent`, remplie côté serveur par MET Norway).
+  Comme le vrai serveur est coupé pendant les tests, l'app joue sans vent, comme sans réseau. La présence d'une ligne de vent pour chaque parcours
+  est vérifiée dans la base de test (`base/vent.test.mjs`). L'ancien service (Open-Meteo), s'il était encore appelé, recevrait un vent fixe.
 - **Rien n'est publié** : ni site, ni App Store Connect, ni TestFlight.
 - **Aucun fichier de l'app n'est modifié.** Les tests lisent l'app ; ils n'écrivent que dans `tests/` et `docs/tests/`.
 - Les identifiants éventuels de comptes de test iraient dans un fichier `tests/.env`, que Git ignore. Les tests actuels n'en ont pas besoin.

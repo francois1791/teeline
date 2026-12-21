@@ -1,9 +1,9 @@
-// Une partie de bout en bout, comme sur le parcours : GPS simulé, « Coup » à chaque balle,
-// appui long = balle dans le trou, trou suivant, carte de score, fin de partie.
+// Une partie de bout en bout, comme sur le parcours : GPS simulé, appui long sur le panneau du bas à chaque balle,
+// panneau glissé à gauche puis drapeau vert = balle dans le trou, trou suivant, carte de score, fin de partie.
 // Puis les situations qui cassent les apps : fermeture brutale, appuis répétés, changements de trou rapides,
 // partie de 5 heures, changement de fuseau horaire, perte du réseau.
 import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
-  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisserPanneau } from '../outils/aide.mjs';
 
 test.use(rapide);
 
@@ -61,18 +61,87 @@ test('fermeture brutale en pleine partie : tout est retrouvé à la réouverture
   sansErreur(journal);
 });
 
-test('appuis répétés sur « Coup » : un seul coup enregistré', async ({ page, journal }) => {
+test('touchers courts répétés sur le panneau : rien n\'est noté ; un appui long = un seul coup', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
-  await page.waitForTimeout(1100);
-  for (let i = 0; i < 6; i++) await page.locator('#ball').click({ delay: 10 });
+  const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
+  // six touchers courts de suite, comme un doigt nerveux ou un téléphone qui frotte dans la poche
+  for (let i = 0; i < 6; i++) await appuiPanneau(page, 40);
+  await expect(page.locator('#toast')).toContainText('Maintenez le panneau');
+  expect(await notes(), 'un toucher court ne note rien').toBe(0);
+  await coup(page);
+  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  expect(await notes()).toBe(1);
+  // tant que « 1er coup noté » est affiché (5 secondes), un nouvel appui long ne compte pas un 2e coup
+  await appuiPanneau(page, 950);
   await page.waitForTimeout(300);
-  expect((await etatPartie(page, 'phare')).shots[1].length).toBe(1);
-  // un 2e appui au même endroit, plus tard : l'app demande confirmation au lieu de compter un coup de plus
+  expect(await notes(), 'pas de 2e coup pendant que « coup noté » est affiché').toBe(1);
+  // plus tard, au même endroit : l'app demande confirmation au lieu de compter un coup de plus
   await coup(page);
   await expect(page.locator('#toast')).toContainText(/déjà enregistrée ici/);
-  expect((await etatPartie(page, 'phare')).shots[1].length).toBe(1);
+  expect(await notes()).toBe(1);
+  sansErreur(journal);
+});
+
+test('« Annuler » juste après un coup noté : le coup est retiré, puis on peut le marquer à nouveau', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
+  const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
+  await coup(page);
+  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(page.locator('#sVal')).toHaveText('1');
+  await expect(page.locator('#undoB')).toBeVisible();
+  await page.locator('#undoB').click();
+  await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/);
+  await expect(page.locator('#sVal')).toHaveText('0');
+  expect(await notes(), 'coup retiré').toBe(0);
+  await coup(page);
+  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  expect(await notes()).toBe(1);
+  // sans « Annuler », le coup reste et le bouton s'efface tout seul
+  await expect(page.locator('#undoB')).toBeHidden({ timeout: 8000 });
+  expect(await notes()).toBe(1);
+  sansErreur(journal);
+});
+
+test('panneau glissé sans toucher le drapeau vert : il revient seul et le trou n\'est pas fini', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
+  await coup(page);
+  await glisserPanneau(page);
+  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
+  await expect(page.locator('#finB')).toBeVisible();
+  await expect(page.locator('#gBot')).not.toHaveClass(/\bfin\b/, { timeout: 8000 }); // 4 secondes sans rien toucher
+  const G = await etatPartie(page, 'phare');
+  expect(G.done?.[1], 'trou 1 pas fini').toBeFalsy();
+  expect(G.shots[1].length, 'le coup noté est gardé').toBe(1);
+  await expect(page.locator('#nextTee')).toBeHidden();
+  sansErreur(journal);
+});
+
+test('double toucher sur le drapeau vert : le trou est fini une fois, le trou suivant n\'est pas passé', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
+  await coup(page);
+  await glisserPanneau(page);
+  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
+  // le point touché : en bas du drapeau vert, là où « Trou 2 » apparaît dès que le trou est fini
+  const b = await page.locator('#finB').boundingBox(), x = Math.round(b.x + 36), y = Math.round(b.y + b.height - 52);
+  await page.mouse.click(x, y);
+  await page.mouse.click(x, y); // 2e toucher au même endroit, tout de suite
+  await expect(page.locator('#nextTee')).toBeVisible();
+  const s = await page.locator('#nextTee').boundingBox();
+  expect(x > s.x && x < s.x + s.width && y > s.y && y < s.y + s.height, 'le 2e toucher tombe bien sur « Trou 2 » (sinon : déplacer le point de ce test)').toBe(true);
+  await page.waitForTimeout(700);
+  await expect(page.locator('#gTagT')).toHaveText(/Trou 1$/i);
+  const G = await etatPartie(page, 'phare');
+  expect(G.i, 'toujours sur le 1er trou').toBe(0);
+  expect(G.done?.[1], 'trou 1 fini').toBeTruthy();
+  expect(G.strokes[1], '1 coup noté + la balle dans le trou').toBe(2);
   sansErreur(journal);
 });
 

@@ -3,6 +3,109 @@
 19 décembre 2026. Version testée : `main` au commit `f14aa24`, c'est-à-dire la bêta v34 (teeline.eu/beta) et l'app principale v60 (teeline.eu), celle que l'app iPhone emporte.
 Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modifié.
 
+**Mise à jour du 21 décembre.** Depuis ce rapport, P-01, P-03, P-05 et P-10 sont corrigés, P-07 en partie, et l'app est passée de 4 à 45 parcours. Le point à jour est dans la partie qui suit. Le reste du rapport décrit l'app du 19 décembre ; chaque problème corrigé y porte une ligne « Corrigé ».
+
+## Mise à jour du 21 décembre 2026
+
+Version relue : `main` au commit `9154ccf`, bêta v64. Ce qui a changé dans l'app depuis le 19 décembre : 45 parcours dans 20 régions (4 avant), un nouveau panneau de jeu (appui long pour marquer la balle, panneau glissé pour finir le trou), les distances en mètres ou en yards, le vent lu dans la base, les pages légales.
+
+### Où en est-on, en 4 lignes
+
+1. **Deux des trois bloquants sont corrigés** (P-01 et P-03). Il reste P-02, les e-mails de connexion, que vous avez reporté à juste avant le lancement.
+2. **Le jeu reste solide avec 45 parcours et le nouveau panneau.** Dernier passage complet du banc : 216 contrôles, 199 réussis, 17 échecs attendus (les problèmes déjà connus), aucun vrai échec. Les 45 parcours s'ouvrent, la partie démarre et la distance du trou 1 est juste, à l'écart connu de P-04 près. Aucune erreur, même après 300 gestes au hasard.
+3. **Un nouveau sujet est à trancher avant l'App Store** : le poids des cartes dans l'app iPhone (P-24, plus bas).
+4. **Trois vérifications vous attendent sur votre iPhone**, pour confirmer P-01, P-03 et P-05 (liste « À tester par François », points 1 et 2).
+
+### Ce qui est corrigé
+
+| N° | Ce qui a changé | Comment c'est vérifié |
+| --- | --- | --- |
+| P-01 | Dans l'app iPhone, la position passe par le GPS d'iOS : une seule demande, celle d'iOS, avec votre phrase. En cas de refus, le panneau écrit « position refusée · réglages » ; un toucher court dessus ouvre les réglages de l'app. Bêta v58, 20 décembre. | 6 tests avec un faux iPhone (`10-corrections`). **À confirmer sur votre iPhone.** |
+| P-03 | Dans l'app iPhone, « Vos données », Crédits, Mentions légales et Conditions s'ouvrent dans l'app, et ‹ ramène à Tee Line. Bêta v58. | 2 tests. **À confirmer sur votre iPhone.** |
+| P-05 | En partie, la raison s'écrit sous la distance, avec un carré vermillon devant : « position approximative », « hors du golf · 650 km », « position refusée », « GPS indisponible ». Bêta v58. | 9 tests (`03-gps`, `10-corrections`). |
+| P-07, en partie | Les 9 repères de départ qui manquaient au Phare et le green du trou 5 de Chiberta sont dans les données. Les longueurs à plus de 5 % de la carte de score restent à reprendre. | Contrôles des fichiers (`statique/donnees`). |
+| P-10 | La page « Vos données » a été réécrite le 20 décembre : raison de chaque usage, hébergeurs (Supabase, GitHub), transferts hors de l'Union européenne, durées, droits, CNIL. Les pages Mentions légales, Conditions et Crédits existent. Il restera à y nommer Brevo quand les e-mails seront branchés (P-02). | Lecture de la page. |
+
+### Ce qui reste du rapport du 19 décembre
+
+- **Bloquant** : P-02 (e-mails de connexion), reporté par vous.
+- **Importants** : P-06 (saut de GPS), P-07 (longueurs des trous), P-08 (3D redessinée au repos), P-09 (app déclarée pour l'iPad).
+- **Mineurs** : P-04, P-11 à P-18. **Idées** : P-19 à P-21.
+
+Chacun garde son test « échec attendu », qui passera au rouge le jour où il sera corrigé.
+
+Trois précisions sur des points déjà connus :
+
+- **P-04 (distances un peu courtes).** Avec les parcours du nord, l'écart atteint 0,6 %, comme annoncé : à Bondues, au Touquet et à Hardelot, 2,7 m sur 450 m. Toujours mineur tant que l'app ne connaît pas le drapeau du jour. Le banc accepte cet écart sur tous les parcours et signale tout ce qui le dépasse.
+- **P-15 (premier chargement lourd).** Tous les parcours ont maintenant leur carte LiDAR, de 1,5 à 5,8 Mo. Conséquence, mesurée en 4G lente à la première ouverture : Ilbarritz passe de 5,9 à 14,6 s (2,2 Mo à charger), Chiberta de 7,4 à 28,9 s (4,8 Mo), L'Impératrice de 5,4 à 11,2 s (1,6 Mo). Le Phare ne change pas (16,4 s). Cela ne touche que le site web, et la première ouverture : ensuite, la carte vient du téléphone. Alléger les cartes (P-24, piste 1) règle aussi ce point. Mesures : [chargement-4g-lente.json](mesures/2026-12-21/chargement-4g-lente.json).
+- **P-16 (boutons un peu petits).** Les liens arrivés avec les pages légales sont sous les 44 points conseillés par Apple pour le doigt : « Crédits », « Mentions légales » et « Confidentialité », en bas de l'accueil, font 34 points de haut ; « Sources de la carte », sur l'écran de départ, 22. On les touche rarement : mineur. Sur le nouveau panneau sombre, la distance et les textes sont très lisibles : contraste de 11 pour 1, pour 4,5 demandé. Mesures : [ecrans.json](mesures/2026-12-21/ecrans.json).
+
+### Nouveaux constats
+
+| N° | Gravité | Ce qui se passe | Piste de correction |
+| --- | --- | --- | --- |
+| P-22 | Mineur | La recherche de parcours ne connaît pas le nom du club, et un trait d'union oublié suffit à ne rien trouver. | `beta/index.html`, fonction `liste()` : chercher aussi dans le nom du club ; traiter tirets et apostrophes comme des espaces. |
+| P-23 | Mineur | Sur le site web, un parcours ne marche sans réseau qu'après une première ouverture avec du réseau. | Le dire sur l'écran du parcours, ou garder d'avance les parcours proches. |
+| P-24 | Important | Les cartes des 45 parcours pèsent 221 Mo. L'app iPhone est trop lourde si elle les emporte toutes ; sinon, les parcours non emportés ne s'ouvrent pas. | À décider : alléger les cartes, ou les télécharger à la première ouverture. Mettre `beta/bascule.py` et `outils/www.mjs` d'accord avec ce choix. |
+
+#### P-22 · Mineur · La recherche ne connaît pas le nom du club
+
+**Ce qui se passe.** Dans la liste des parcours, la recherche regarde le nom court, le nom du parcours, la ville et la région. Elle ne regarde pas le nom du club. Essais faits dans l'app du 21 décembre :
+
+| Texte tapé | Résultat |
+| --- | --- |
+| « golf national » | Aucun parcours. L'Albatros est rangé sous « Albatros », à Guyancourt. |
+| « national » | Arcachon seulement (« Golf International d'Arcachon »). |
+| « golf du médoc », « golf du touquet », « golf de bondues », « golf d'hardelot », « golf de saint-cloud » | Aucun parcours. « médoc », « touquet », « bondues », « hardelot » marchent. |
+| « saint cloud », « vieille toulouse » (sans trait d'union) | Aucun parcours. Avec le trait d'union, ça marche. |
+| « limperatrice », « l imperatrice » | Aucun parcours. « l'imperatrice » marche. |
+| « paris » | Les deux parcours du Touquet (« Le Touquet-Paris-Plage »), aucun parcours de la région parisienne. |
+
+**Pourquoi c'est gênant.** Avec 45 parcours, et 100 bientôt, la recherche devient la porte d'entrée. Un golfeur tape le nom qu'il connaît : « Golf National », « Golf du Médoc ». « Aucun parcours » lui fait croire que le parcours n'est pas dans l'app.
+
+**Comment corriger.** Dans `beta/index.html`, fonction `liste()` (vers la ligne 1946), ajouter le nom du club (`COURSES[i].full`) au texte cherché. Dans `plat()`, juste au-dessus, remplacer les traits d'union et les apostrophes par des espaces, pour le texte tapé comme pour les noms. Le test « recherche : le nom du club et les mots sans trait d'union » (`01-accueil`) est un échec attendu : il passera au rouge une fois corrigé.
+
+#### P-23 · Mineur · Site web : un parcours ne marche sans réseau qu'après une première ouverture
+
+**Ce qui se passe.** Sur teeline.eu, l'app garde dans le téléphone ce qu'elle a déjà chargé. Un parcours ouvert une fois avec du réseau s'ouvre ensuite sans réseau, avec sa carte : c'est testé. Un parcours jamais ouvert affiche « Pas de réseau », avec « Réessayer » et « Accueil » : le message est clair, c'est testé aussi. Le 19 décembre, j'écrivais « app complète hors ligne » : c'était vrai avec 4 parcours, ça ne l'est plus avec 45.
+
+Pour la bascule (le jour où la bêta devient l'app principale), la liste des fichiers gardés d'avance (`beta/bascule.py`) contient l'accueil, la carte du Phare et les données de 4 parcours. Rien du code de l'app n'y manque : c'est testé.
+
+**Pourquoi c'est gênant.** Un golfeur qui découvre un parcours sans réseau au départ du 1 n'a pas de carte. Sur le site web seulement.
+
+**Comment corriger.** Garder d'avance tous les parcours pèserait 221 Mo : ce n'est pas une solution. Deux pistes simples : écrire sur l'écran du parcours « carte gardée pour jouer sans réseau » une fois le chargement fini ; garder d'avance les trois parcours les plus proches du joueur, à l'accueil.
+
+#### P-24 · Important · Les cartes de 45 parcours : trop lourdes si l'app iPhone les emporte toutes, absentes sinon
+
+**Ce qui se passe.** Chaque parcours pèse 4,8 Mo en moyenne : 3,8 Mo de carte LiDAR et 1,1 Mo de données.
+
+| | Aujourd'hui, 45 parcours | À 100 parcours (au même poids) |
+| --- | --- | --- |
+| Fichiers sur le téléphone | 221 Mo | environ 480 Mo |
+| À télécharger (estimation, fichiers compressés) | environ 130 Mo | environ 280 Mo |
+
+L'app d'essai de votre iPhone emporte toutes les cartes (son outil de construction, `www-beta.mjs`, copie tout le dossier `lidar/`) : 17 parcours le 20 décembre, 221 Mo si vous la reconstruisez aujourd'hui. À l'inverse, l'outil de construction du dépôt (`outils/www.mjs`) n'emporte que la liste hors ligne de `sw.js`. Après la bascule, cette liste ne contiendra que la carte du Phare et les données de 4 parcours. Or l'app iPhone lit ses fichiers en elle-même : elle ne va pas les chercher sur teeline.eu. D'après le code, les 41 autres parcours y afficheraient « Pas de réseau », même avec du réseau. Non essayé sur iPhone.
+
+**Pourquoi c'est important.** L'App Store limite la taille des apps qu'on peut installer sur le réseau mobile. Au-dessus (200 Mo d'après l'annonce d'Apple de 2019), l'iPhone demande une confirmation ou le Wi-Fi. Un golfeur qui installe l'app sur le parking du golf peut renoncer. App Store Connect affiche le poids exact de l'app et prévient si la limite est dépassée. À ce rythme, la limite est franchie vers 70 parcours.
+
+**Comment corriger.** C'est un choix à faire avant l'App Store.
+
+1. **Alléger les cartes.** Relief en 16 bits au lieu de 32 (66 Mo deviennent 33) et ombrage en JPEG ou WebP au lieu de PNG (44 Mo deviennent une dizaine). Environ un tiers de poids en moins. Déjà proposé en P-15.
+2. **Télécharger la carte à la première ouverture.** L'app n'emporte que l'accueil et quelques parcours ; les autres se téléchargent depuis teeline.eu quand on les ouvre, puis restent dans le téléphone. C'est ce que fait déjà le site web. Il faut l'écrire pour l'app iPhone.
+3. **Dans les deux cas**, mettre `beta/bascule.py` et `outils/www.mjs` d'accord avec ce choix avant la bascule, puis le vérifier sur l'iPhone en mode avion.
+
+Sources : [Reducing your app's size](https://developer.apple.com/documentation/xcode/reducing-your-app-s-size) (Apple, la limite sur le réseau mobile et l'avertissement d'App Store Connect) ; [Maximum build file sizes](https://developer.apple.com/help/app-store-connect/reference/maximum-build-file-sizes/) (Apple, 4 Go au plus) ; [annonce des 200 Mo](https://www.macrumors.com/2019/05/31/app-store-download-limit-upped-to-200mb/) (MacRumors, 2019).
+
+### Le banc de tests, remis à jour
+
+- **Il suit le nombre de parcours tout seul.** Il lit le catalogue dans la page de l'app. Pour chaque parcours, sans navigateur : la fiche de l'accueil contre le fichier de données (trous, par, longueur, couleurs de départ), « Mes parties », un drapeau dans chaque green, l'échelle de la carte, la carte LiDAR, la ligne de vent dans la base. Puis, dans le navigateur : le parcours s'ouvre, la partie démarre, la distance est juste au milieu du trou 1, la balle se marque. Les 45 parcours passent.
+- **Il connaît le nouveau panneau.** Appui long pour marquer la balle, « Annuler » pendant 5 secondes, panneau glissé puis drapeau vert pour finir le trou. Nouveaux tests : six touchers courts ne notent rien ; un appui long note un seul coup ; « Annuler » retire le coup ; le panneau glissé revient seul au bout de 4 secondes ; un double toucher sur le drapeau vert ne saute pas le trou suivant. Le test des 300 gestes au hasard fait maintenant aussi des appuis longs et des glissés.
+- **Nouveaux tests** : distances en yards (1 yard = 0,9144 m), liste des parcours par région, parcours jamais ouvert sans réseau.
+- **La mesure des contrastes connaît le panneau sombre.** Le fond de la distance est maintenant un bouton sombre posé sous le texte. La mesure lit donc le fond réellement peint derrière chaque texte, et ne compte plus les chiffres cachés des rouleaux. Résultat : 0 texte trop pâle sur l'accueil, l'écran de départ et la partie.
+- **Dernier passage complet, le 21 décembre** (Chromium, 20 minutes sur la machine de test) : base 13 réussis et 1 échec attendu ; fichiers 75 réussis et 8 échecs attendus ; navigateur 111 réussis et 8 échecs attendus. Bilan : OK. Les 17 échecs attendus sont les problèmes connus : P-04, P-06, P-07, P-08, P-09, P-11, P-12, P-13, P-14 et P-22. La mesure des contrastes a été reprise après ce passage : seul son fichier (`08-ecrans`, 7 tests) a été relancé, 7 réussis.
+- **WebKit (le moteur de l'iPhone) n'a pas été relancé** depuis le 19 décembre : il ne tourne que sur votre Mac. À refaire avant l'envoi à Apple (`npm run test:webkit`).
+- **Les captures et les mesures du 19 décembre restent en place**, parce que le rapport d'origine s'y réfère. Les mesures du 21 décembre sont à part, dans `docs/tests/mesures/2026-12-21/`.
+
 ## Verdict en 5 lignes
 
 1. **Le jeu lui-même est solide.** Partie complète, reprise après une fermeture brutale, mode avion, compte et suppression du compte : tout marche, sans aucune erreur, même après 300 appuis au hasard.
@@ -45,16 +148,16 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 
 | N° | Gravité | Zone | Étapes pour reproduire | Résultat attendu | Résultat obtenu | Capture | Piste de correction (fichier · idée) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P-01 | Bloquant | App iPhone · position | Ouvrir l'app iPhone, lancer un parcours, accepter la demande d'iOS. Relancer l'app. Puis tout refuser. | Une seule demande, en français. Si refus : un message et un lien vers Réglages. | 2e demande en anglais : « “localhost” would like to use your current location », à chaque lancement. Si refus : « — m · ATTENTE DU GPS » sans fin. | [2e demande](captures/iphone/2-deuxieme-demande-localhost-en-anglais.png), [refus](captures/iphone/3-refus-ecran-attente-du-gps.png) | `index.html` `startGps()` l. 1987 (bêta l. 2201) · dans l'app iPhone, passer par le GPS natif (`@capacitor/geolocation`) ; message de refus + bouton Réglages. |
+| P-01 | Bloquant, **corrigé le 20 décembre** | App iPhone · position | Ouvrir l'app iPhone, lancer un parcours, accepter la demande d'iOS. Relancer l'app. Puis tout refuser. | Une seule demande, en français. Si refus : un message et un lien vers Réglages. | 2e demande en anglais : « “localhost” would like to use your current location », à chaque lancement. Si refus : « — m · ATTENTE DU GPS » sans fin. | [2e demande](captures/iphone/2-deuxieme-demande-localhost-en-anglais.png), [refus](captures/iphone/3-refus-ecran-attente-du-gps.png) | `index.html` `startGps()` l. 1987 (bêta l. 2201) · dans l'app iPhone, passer par le GPS natif (`@capacitor/geolocation`) ; message de refus + bouton Réglages. |
 | P-02 | Bloquant | Compte · App Store | Espace membre, une adresse hors de l'équipe Supabase, « Recevoir le code ». | Le code arrive en moins d'une minute, pour toute adresse. | Expéditeur de test de Supabase : membres de l'équipe seulement, 2 e-mails par heure (`supabase/LISEZMOI.md`). Non envoyé en vrai (règle du test). | — | Supabase › Authentication › Emails › SMTP Settings : brancher Brevo avec une adresse @teeline.eu ; compte de démonstration pour Apple. |
-| P-03 | Bloquant | App iPhone · confidentialité | App iPhone, Espace membre, « Vos données » ; ou Mon compte, « Confidentialité ». | La politique de confidentialité s'ouvre. | Rien ne se passe. | [lien](captures/iphone/4-lien-vos-donnees-sans-effet.png) | `compte.js` l. 130 et 187 (bêta 131 et 192) · ouvrir `https://teeline.eu/confidentialite.html` avec `@capacitor/browser`, ou ouvrir la page dans l'app sans `target="_blank"`. |
+| P-03 | Bloquant, **corrigé le 20 décembre** | App iPhone · confidentialité | App iPhone, Espace membre, « Vos données » ; ou Mon compte, « Confidentialité ». | La politique de confidentialité s'ouvre. | Rien ne se passe. | [lien](captures/iphone/4-lien-vos-donnees-sans-effet.png) | `compte.js` l. 130 et 187 (bêta 131 et 192) · ouvrir `https://teeline.eu/confidentialite.html` avec `@capacitor/browser`, ou ouvrir la page dans l'app sans `target="_blank"`. |
 | P-04 | Mineur (pour l'instant) | GPS · distances | Test `03-gps` : un joueur marche sur chaque trou, 5 points par trou, comparés à un calcul géodésique exact. | La distance au drapeau à 1 m près. | 23 mesures sur 270 trop courtes de plus de 1 m. Pire : −2,0 m (Chiberta 12, 448 m). Peu gênant tant que le drapeau du jour n'est pas connu. | [mesures](mesures/) `distances-*.json` | `data*.json` : `proj.my` = 110 574, la valeur de l'équateur · une seule fonction de distance juste, utilisée partout. |
-| P-05 | Important | GPS · partie | En partie : « Position exacte » coupée, ou joueur loin du golf, ou position refusée. | Un message dit pourquoi la distance est fausse. | Aucun message. La balle est posée au départ et l'écran affiche par exemple « 444 m AU DRAPEAU ». | [P-05](captures/problemes/P-05-position-approximative-444m-au-drapeau.png) | l. 1270 (bêta l. 1295) `body.game #gpsPill{display:none!important}` · afficher la raison sous la distance en mode démo. |
+| P-05 | Important, **corrigé le 20 décembre** | GPS · partie | En partie : « Position exacte » coupée, ou joueur loin du golf, ou position refusée. | Un message dit pourquoi la distance est fausse. | Aucun message. La balle est posée au départ et l'écran affiche par exemple « 444 m AU DRAPEAU ». | [P-05](captures/problemes/P-05-position-approximative-444m-au-drapeau.png) | l. 1270 (bêta l. 1295) `body.game #gpsPill{display:none!important}` · afficher la raison sous la distance en mode démo. |
 | P-06 | Important | GPS · partie | En partie avec un bon GPS, un seul point arrive hors du golf, puis on touche la carte. | Le point aberrant est ignoré ; la balle ne bouge pas. | Mode démo ; le toucher déplace la balle : 227 m puis 66 m au drapeau. | — | `startGps()` bêta l. 2211 · après un bon point, ignorer les points hors du golf qui ne durent pas. |
-| P-07 | Important | Données | `npm run test:statique` | Un repère par couleur, un drapeau dans un green, longueurs à 5 % de la carte de score. | Phare : 9 repères absents (trous 2, 3, 4, 10, 17). Chiberta 5 : pas de green. 65 longueurs hors tolérance (pire : Impératrice 7 orange, 178 m contre 90 m). | [liste](mesures/longueurs-des-trous.md) | `data*.json` · replacer les repères, sur place avec l'outil de relevé VIP ; garder ce test pour chaque nouveau parcours. |
+| P-07 | Important, **corrigé en partie** | Données | `npm run test:statique` | Un repère par couleur, un drapeau dans un green, longueurs à 5 % de la carte de score. | Phare : 9 repères absents (trous 2, 3, 4, 10, 17). Chiberta 5 : pas de green. 65 longueurs hors tolérance (pire : Impératrice 7 orange, 178 m contre 90 m). | [liste](mesures/longueurs-des-trous.md) | `data*.json` · replacer les repères, sur place avec l'outil de relevé VIP ; garder ce test pour chaque nouveau parcours. |
 | P-08 | Important | Batterie | Partie lancée, téléphone posé, 20 s sans toucher. | Aucune image dessinée quand rien ne bouge. | Environ 18 images par seconde, même carte de score ouverte. Sur le Mac : 20 % d'un cœur du processeur. | [mesures](mesures/images-par-seconde.json) | `renderer.setAnimationLoop` l. 3056 (bêta l. 3356) · dessiner seulement quand quelque chose change. |
 | P-09 | Important | App Store | Ouvrir le projet iPhone dans Xcode. | App pour iPhone seulement. | Déclarée pour iPhone et iPad (`TARGETED_DEVICE_FAMILY = "1,2"`). | — | Xcode › General › Supported Destinations : retirer l'iPad. |
-| P-10 | Important | RGPD | Lire teeline.eu/confidentialite.html | Base légale, hébergeurs, mentions légales, contact clair. | Pas de base légale, pas d'hébergeur du site (GitHub), pas de mentions légales ; « contact ci-dessus » alors qu'il est en dessous. | — | `confidentialite.html` · compléter (détail plus bas). |
+| P-10 | Important, **corrigé le 20 décembre** | RGPD | Lire teeline.eu/confidentialite.html | Base légale, hébergeurs, mentions légales, contact clair. | Pas de base légale, pas d'hébergeur du site (GitHub), pas de mentions légales ; « contact ci-dessus » alors qu'il est en dessous. | — | `confidentialite.html` · compléter (détail plus bas). |
 | P-11 | Mineur | Navigation (bêta) | Accueil, PARCOURS (la liste), puis le geste ou le bouton « retour ». | Retour à l'accueil. | On quitte Tee Line (Chromium et WebKit). | — | `nav.js` · inscrire la liste dans l'historique, comme les autres écrans. |
 | P-12 | Mineur | Premier lancement | Ouvrir l'app pour la première fois. | Un carton de bienvenue : « Visite guidée » ou « Plus tard ». | Rien. | — | à créer (les planches du tutoriel en bulles existent). |
 | P-13 | Mineur | Sécurité | Appeler `creer_salon` avec un compte connecté (test `base/`). | Fonctions du jeu à plusieurs fermées tant qu'il est en pause. | Encore appelables. | — | une migration `revoke execute` sur les 7 fonctions. |
@@ -71,6 +174,8 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 
 ### P-01 · Bloquant · La position est demandée deux fois, la 2e en anglais, et un refus fige l'écran
 
+> **Corrigé le 20 décembre (bêta v58).** L'app iPhone demande la position au GPS d'iOS. En cas de refus : « position refusée · réglages » sous la distance, et un toucher ouvre les réglages. À confirmer sur votre iPhone. Voir « Mise à jour du 21 décembre ».
+
 **Ce qui se passe.** Dans l'app iPhone, iOS demande d'abord la position avec votre phrase en français. Puis le moteur web de l'app en redemande une seconde, en anglais : « “localhost” would like to use your current location. This website will use your precise location because “Tee Line” currently has access to your precise location. » Cette 2e demande revient à chaque lancement. Si on refuse, l'écran de partie reste sur « — m » et « ATTENTE DU GPS », sans explication ni porte de sortie.
 
 **Pourquoi c'est grave.** Le relecteur d'Apple voit « localhost », un mot de développeur, et comprend que c'est un site emballé (règle 4.2 : l'app doit faire plus qu'un site). Il teste presque toujours le refus de la position : un écran figé est un motif de refus (règle 2.1).
@@ -86,6 +191,8 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 **Comment corriger.** Brancher Brevo (français, 300 e-mails par jour gratuits) dans Supabase › Authentication › Emails › SMTP Settings, avec une adresse @teeline.eu. Déclarer Brevo chez OVHcloud (enregistrements SPF et DKIM), sinon les e-mails partent en indésirables. Relever la limite d'envoi dans Supabase. Créer une boîte e-mail pour le relecteur (par exemple revue@teeline.eu) et donner son mot de passe dans les notes pour Apple. Profitez-en pour passer la durée du code de 1 heure à 15 minutes (prévu dans l'audit du 14 décembre).
 
 ### P-03 · Bloquant · Les liens vers la confidentialité ne s'ouvrent pas dans l'app iPhone
+
+> **Corrigé le 20 décembre (bêta v58).** Dans l'app iPhone, ces liens ouvrent la page dans l'app, et ‹ ramène à Tee Line. À confirmer sur votre iPhone.
 
 **Ce qui se passe.** « Vos données » (sous l'adresse e-mail) et « Confidentialité » (Mon compte) ouvrent `confidentialite.html` dans un nouvel onglet. L'app iPhone n'a pas d'onglets : le toucher ne fait rien.
 
@@ -115,6 +222,8 @@ Le test `03-gps` vérifiera la correction : il passera à 1 m près sur les 4 pa
 
 ### P-05 · Important · En partie, les messages du GPS sont invisibles
 
+> **Corrigé le 20 décembre (bêta v58).** La raison s'écrit sous la distance, dans le panneau sombre, avec un carré vermillon devant.
+
 **Ce qui se passe.** L'app sait dire « Activez la position exacte », « GPS à 650 km du golf : touchez la carte » ou « Localisation refusée ». Mais ces messages sont dans la pastille GPS, cachée pendant la partie (`body.game #gpsPill{display:none!important}`, l. 1270 ; bêta l. 1295). L'app passe en mode démo sans rien dire : la balle est posée au départ, et l'écran affiche une vraie distance, par exemple « 444 m AU DRAPEAU », alors que le joueur est ailleurs.
 
 **Pourquoi c'est grave.** Le joueur croit que la distance est la sienne. Le relecteur d'Apple, qui teste loin de Biarritz, voit une app qui semble fausse.
@@ -137,6 +246,8 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 ```
 
 ### P-07 · Important · Des repères de départ manquent ou sont mal placés
+
+> **Corrigé en partie (relevé le 21 décembre).** Les 9 repères du Phare et le green du trou 5 de Chiberta sont maintenant dans les données. Les longueurs à plus de 5 % de la carte de score restent.
 
 **Ce qui se passe.** Au Phare, 9 repères manquent : trou 2 bleu et rouge, trou 3 bleu et rouge, trou 4 bleu et rouge, trou 10 bleu, trou 17 bleu et rouge. L'app prend alors le début de la ligne de jeu, souvent le départ du fond. À Chiberta, le trou 5 n'a pas de green dans les données. Et 65 longueurs mesurées sur la carte s'écartent de plus de 5 % de la carte de score : 23 au Phare, 22 à Chiberta, 12 à L'Impératrice, 8 à Ilbarritz. Les pires : L'Impératrice 7 orange (178 m contre 90 m), Le Phare 7 rouge (381 m contre 282 m), Le Phare 16 rouge (484 m contre 411 m). Liste complète : [`mesures/longueurs-des-trous.md`](mesures/longueurs-des-trous.md).
 
@@ -161,6 +272,8 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 **Comment corriger.** Dans Xcode, cible App › General › Supported Destinations : retirer l'iPad. L'app restera installable sur iPad, en format iPhone.
 
 ### P-10 · Important · La page de confidentialité est incomplète
+
+> **Corrigé le 20 décembre.** La page a été réécrite et les pages Mentions légales, Conditions et Crédits ajoutées. Reste à y nommer Brevo quand les e-mails seront branchés (P-02).
 
 **Ce qui se passe.** La page (mise à jour le 17 décembre) est claire et honnête, mais il lui manque :
 
@@ -264,30 +377,33 @@ La machine de test n'a pas de carte graphique : en Repérage et sur l'écran de 
 
 Ce qu'un navigateur ne peut pas vérifier. Chaque point prend quelques minutes sur le parcours ou avec l'iPhone.
 
-1. **Demande de position** : installer l'app iPhone, accepter, relancer. Combien de demandes, et dans quelle langue ? Puis refuser : que voit-on ?
-2. **Distances contre un télémètre ou les plaques** : un trou nord-sud long (Chiberta 12, Le Phare 18), un trou est-ouest, un dogleg. Noter l'écart.
-3. **Batterie** : 18 trous complets, écran allumé. Noter le pourcentage au départ et à l'arrivée.
-4. **Soleil** : lire la distance en plein soleil avec les 4 styles de carte.
-5. **Une main, avec un gant** : le coup et l'appui long « balle dans le trou ».
-6. **Mode avion** sur les trous 3 à 6, puis réseau revenu : la partie part-elle toute seule dans Mes parties ?
-7. **Écran verrouillé 10 minutes, puis app en arrière-plan 30 minutes** : la partie et la position reviennent-elles ?
-8. **Sous les arbres** : le GPS perd-il le signal, et la balle reste-t-elle en place ?
-9. **Code par e-mail** vers une adresse extérieure (Gmail, Outlook), une fois Brevo branché : délai, dossier indésirables.
-10. **Le parcours du relecteur** : depuis chez vous, loin du golf, ouvrir l'app comme un inconnu, créer un compte, jouer en mode démo, supprimer le compte.
-11. **VoiceOver** : la distance est-elle lue « 444 mètres » ?
+1. **Demande de position (P-01 corrigé, à confirmer)** : ouvrir l'app iPhone et lancer un parcours. Il ne doit plus y avoir de demande avec le mot « localhost ». Puis, dans Réglages › Tee Line › Position, choisir « Jamais » et revenir dans la partie : le panneau doit écrire « position refusée · réglages ». Un toucher court dessus doit ouvrir les réglages. Remettre « Lorsque l'app est active » : la distance doit revenir.
+2. **Pages d'information (P-03 corrigé, à confirmer)** : dans l'app iPhone, Espace membre, « Vos données », puis Crédits. Chaque page doit s'ouvrir dans l'app, et ‹ doit ramener à Tee Line.
+3. **Distances contre un télémètre ou les plaques** : un trou nord-sud long (Chiberta 12, Le Phare 18), un trou est-ouest, un dogleg. Noter l'écart.
+4. **Batterie** : 18 trous complets, écran allumé. Noter le pourcentage au départ et à l'arrivée.
+5. **Soleil** : lire la distance en plein soleil avec les 4 styles de carte.
+6. **Une main, avec un gant** : l'appui long sur le panneau pour marquer la balle (0,7 seconde), puis le panneau glissé à gauche et le drapeau vert pour finir le trou. À essayer aussi juste après avoir marqué une balle : pendant 5 secondes, « Annuler » occupe le bas du panneau, et glisser en partant de ce bouton ne découvre pas le drapeau.
+7. **Mode avion** sur les trous 3 à 6, puis réseau revenu : la partie part-elle toute seule dans Mes parties ?
+8. **Écran verrouillé 10 minutes, puis app en arrière-plan 30 minutes** : la partie et la position reviennent-elles ?
+9. **Sous les arbres** : le GPS perd-il le signal, et la balle reste-t-elle en place ?
+10. **Code par e-mail** vers une adresse extérieure (Gmail, Outlook), une fois Brevo branché : délai, dossier indésirables.
+11. **Le parcours du relecteur** : depuis chez vous, loin du golf, ouvrir l'app comme un inconnu, créer un compte, jouer en mode démo, supprimer le compte.
+12. **VoiceOver** : la distance est-elle lue « 444 mètres » ?
 
 ## Les 10 corrections à faire en premier
 
-1. **P-01** · GPS natif dans l'app iPhone : une seule demande, en français, et un message en cas de refus.
-2. **P-02** · Brancher Brevo et le domaine teeline.eu pour les e-mails ; préparer le compte de démonstration d'Apple.
-3. **P-03** · Liens vers la confidentialité qui s'ouvrent dans l'app iPhone.
-4. **P-05** · En mode démo, dire pourquoi sous la distance.
+1. **P-01** · GPS natif dans l'app iPhone : une seule demande, en français, et un message en cas de refus. **Fait le 20 décembre.**
+2. **P-02** · Brancher Brevo et le domaine teeline.eu pour les e-mails ; préparer le compte de démonstration d'Apple. Reporté par vous à avant le lancement.
+3. **P-03** · Liens vers la confidentialité qui s'ouvrent dans l'app iPhone. **Fait le 20 décembre.**
+4. **P-05** · En mode démo, dire pourquoi sous la distance. **Fait le 20 décembre.**
 5. **P-06** · Ignorer les sauts de GPS hors du golf.
-6. **P-07** · Replacer les 9 repères absents du Phare, le green du trou 5 de Chiberta, puis les longueurs les plus fausses.
+6. **P-07** · Replacer les 9 repères absents du Phare, le green du trou 5 de Chiberta, puis les longueurs les plus fausses. **Repères et green faits ; restent les longueurs.**
 7. **P-08** · Ne plus dessiner la 3D quand rien ne bouge.
 8. **P-09 et P-14** · App iPhone : iPhone seulement, français, chiffrement déclaré, portrait.
-9. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur.
+9. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur. **Page faite le 20 décembre ; reste App Store Connect.**
 10. **P-13** · Fermer côté serveur les fonctions du jeu à plusieurs, tant qu'il est en pause.
+
+Ajouté le 21 décembre : **P-24** · Décider comment l'app iPhone reçoit les cartes des parcours (les alléger, ou les télécharger à la première ouverture), avant la bascule.
 
 La correction des distances (P-04) viendra avec le drapeau du jour.
 

@@ -1,4 +1,5 @@
-// Données des 4 parcours : contrôles sans navigateur (node --test).
+// Données des 4 premiers parcours, contrôlées en détail, sans navigateur (node --test).
+// Les autres parcours du catalogue : statique/catalogue.test.mjs.
 // Pars, numéros, handicaps, départs de chaque couleur, drapeau dans un green, longueur des trous
 // comparée à la carte de score, relief (IGN et LiDAR) sans trou ni valeur absurde.
 import { test } from 'node:test';
@@ -48,7 +49,8 @@ for (const [id, P] of Object.entries(PARCOURS)) {
     assert.equal(new Set(hcp).size, hcp.length, `handicaps en double : ${hcp}`);
   });
 
-  test(`${id} : chaque trou a une ligne de jeu, et un départ pour chaque couleur proposée dans l'app`, { todo: id === 'phare' ? 'Rapport P-07 : départs bleus et rouges absents sur 5 trous' : false }, () => {
+  // Rapport P-07 : le 19 décembre, 9 repères bleus et rouges manquaient au Phare. Ajoutés depuis : ce contrôle passe.
+  test(`${id} : chaque trou a une ligne de jeu, et un départ pour chaque couleur proposée dans l'app`, () => {
     const manque = [];
     for (const h of D.holes) {
       assert.ok(h.p?.length >= 2, `trou ${h.n} : ligne de jeu`);
@@ -58,7 +60,8 @@ for (const [id, P] of Object.entries(PARCOURS)) {
     assert.deepEqual(manque, [], `départs absents : ${manque.join(', ')}`);
   });
 
-  test(`${id} : le drapeau de chaque trou est dans un green`, { todo: id === 'chiberta' ? 'Rapport P-07 : drapeau hors green (voir message)' : false }, () => {
+  // Rapport P-07 : le 19 décembre, le trou 5 de Chiberta n'avait pas de green. Ajouté depuis : ce contrôle passe.
+  test(`${id} : le drapeau de chaque trou est dans un green`, () => {
     const greens = D.areas.filter(a => a.k === 'green').map(a => a.p);
     const hors = D.holes.filter(h => !greens.some(g => dedans(h.p.at(-1), g))).map(h => h.n);
     assert.deepEqual(hors, [], `trous dont le drapeau n'est dans aucun green : ${hors.join(', ')}`);

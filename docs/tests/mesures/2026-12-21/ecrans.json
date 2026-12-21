@@ -1,0 +1,206 @@
+{
+ "iPhone SE": {
+  "accueil": {
+   "petits": [
+    {
+     "nom": "Crédits",
+     "l": 49,
+     "h": 34
+    },
+    {
+     "nom": "Mentions légales",
+     "l": 112,
+     "h": 34
+    },
+    {
+     "nom": "Confidentialité",
+     "l": 105,
+     "h": 34
+    }
+   ],
+   "contrastes": []
+  },
+  "depart": {
+   "petits": [
+    {
+     "nom": "18",
+     "l": 111,
+     "h": 43
+    },
+    {
+     "nom": "9",
+     "l": 112,
+     "h": 43
+    },
+    {
+     "nom": "1",
+     "l": 111,
+     "h": 43
+    },
+    {
+     "nom": "10",
+     "l": 112,
+     "h": 43
+    },
+    {
+     "nom": "Repères blancs : changer",
+     "l": 222,
+     "h": 43
+    },
+    {
+     "nom": "Sources de la carte : © OpenStreetMap · ",
+     "l": 132,
+     "h": 22
+    }
+   ],
+   "contrastes": []
+  },
+  "partie": {
+   "petits": [
+    {
+     "nom": "Recentrer la vue sur ma position (GPS à ",
+     "l": 70,
+     "h": 42
+    }
+   ],
+   "contrastes": []
+  },
+  "tailleDistance": "104px"
+ },
+ "iPhone 15": {
+  "accueil": {
+   "petits": [
+    {
+     "nom": "Crédits",
+     "l": 49,
+     "h": 34
+    },
+    {
+     "nom": "Mentions légales",
+     "l": 112,
+     "h": 34
+    },
+    {
+     "nom": "Confidentialité",
+     "l": 105,
+     "h": 34
+    }
+   ],
+   "contrastes": []
+  },
+  "depart": {
+   "petits": [
+    {
+     "nom": "18",
+     "l": 120,
+     "h": 43
+    },
+    {
+     "nom": "9",
+     "l": 121,
+     "h": 43
+    },
+    {
+     "nom": "1",
+     "l": 120,
+     "h": 43
+    },
+    {
+     "nom": "10",
+     "l": 121,
+     "h": 43
+    },
+    {
+     "nom": "Repères blancs : changer",
+     "l": 240,
+     "h": 43
+    },
+    {
+     "nom": "Sources de la carte : © OpenStreetMap · ",
+     "l": 132,
+     "h": 22
+    }
+   ],
+   "contrastes": []
+  },
+  "partie": {
+   "petits": [
+    {
+     "nom": "Recentrer la vue sur ma position (GPS à ",
+     "l": 70,
+     "h": 42
+    }
+   ],
+   "contrastes": []
+  },
+  "tailleDistance": "104px"
+ },
+ "iPhone 15 Pro Max": {
+  "accueil": {
+   "petits": [
+    {
+     "nom": "Crédits",
+     "l": 49,
+     "h": 34
+    },
+    {
+     "nom": "Mentions légales",
+     "l": 112,
+     "h": 34
+    },
+    {
+     "nom": "Confidentialité",
+     "l": 105,
+     "h": 34
+    }
+   ],
+   "contrastes": []
+  },
+  "depart": {
+   "petits": [
+    {
+     "nom": "18",
+     "l": 138,
+     "h": 43
+    },
+    {
+     "nom": "9",
+     "l": 139,
+     "h": 43
+    },
+    {
+     "nom": "1",
+     "l": 138,
+     "h": 43
+    },
+    {
+     "nom": "10",
+     "l": 139,
+     "h": 43
+    },
+    {
+     "nom": "Repères blancs : changer",
+     "l": 277,
+     "h": 43
+    },
+    {
+     "nom": "Sources de la carte : © OpenStreetMap · ",
+     "l": 132,
+     "h": 22
+    }
+   ],
+   "contrastes": []
+  },
+  "partie": {
+   "petits": [
+    {
+     "nom": "Recentrer la vue sur ma position (GPS à ",
+     "l": 70,
+     "h": 42
+    }
+   ],
+   "contrastes": []
+  },
+  "tailleDistance": "104px"
+ }
+}

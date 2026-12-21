@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect, sansErreur, BANC, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
-  distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices, coup } from '../outils/aide.mjs';
 
 test.use(rapide);
 
@@ -59,15 +59,41 @@ test('un coup est enregistré à l\'endroit donné par le GPS, et le premier cou
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page, { trou: 1 });
   const [depart, , milieu] = marche('phare', 1, 5);
+  const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
   await gps(page, versLatLon('phare', depart));
-  await page.locator('#ball').click();
+  await coup(page); // appui long sur le panneau, encore au départ : l'app prévient au lieu de noter
   await expect(page.locator('#toast')).toContainText(/encore au départ/);
+  expect(await notes(), 'rien de noté au départ').toBe(0);
   await gps(page, versLatLon('phare', milieu));
-  await page.waitForTimeout(1100); // l'app ignore un 2e appui dans la même seconde
-  await page.locator('#ball').click();
-  await expect.poll(async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0).toBe(1);
-  const coup = (await etatPartie(page, 'phare')).shots[1][0];
-  expect(Math.hypot(coup[0] - milieu[0], coup[1] - milieu[1]), 'position du coup (m)').toBeLessThan(0.5);
+  await coup(page);
+  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect.poll(notes).toBe(1);
+  const balle = (await etatPartie(page, 'phare')).shots[1][0];
+  expect(Math.hypot(balle[0] - milieu[0], balle[1] - milieu[1]), 'position du coup (m)').toBeLessThan(0.5);
+  sansErreur(journal);
+});
+
+// Depuis le 20 décembre (bêta v61), « Mon compte › Distances » bascule entre mètres et yards. Les données restent en mètres.
+test('réglage « Distances : yards » : la distance au drapeau est convertie (1 yard = 0,9144 m), puis revient en mètres', async ({ page, journal }) => {
+  // le réglage est gardé dans le téléphone (tee.unite) : on le pose avant d'ouvrir l'app, comme s'il avait été choisi la veille
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem('pose')) { localStorage.setItem('tee.unite', 'yd'); sessionStorage.setItem('pose', '1'); } } catch (e) {} });
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page, { trou: 1 });
+  const ici = versLatLon('phare', marche('phare', 1, 5)[2]);
+  const vrai = distanceVraie(ici, versLatLon('phare', drapeau('phare', 1)));
+  await gps(page, ici);
+  const el = page.locator('#remV');
+  const yards = async () => +((await el.getAttribute('aria-label')) || '').match(/(\d+) yards/)?.[1];
+  await expect.poll(async () => Math.abs(await yards() - vrai / 0.9144), { message: `${Math.round(vrai / 0.9144)} yards attendus`, timeout: 8000 }).toBeLessThanOrEqual(2);
+  const yd = await yards();
+  await expect(el).toContainText('yd');
+  // retour en mètres, par la même fonction que la ligne « Distances » de Mon compte : l'écran change tout de suite
+  await page.evaluate(() => window.TeeU.set('m'));
+  await expect(el).toHaveAttribute('aria-label', /\d+ mètres/);
+  const m = await distanceAffichee(page);
+  expect(Math.abs(m - vrai), `${m} m affichés, ${vrai.toFixed(1)} m en vrai`).toBeLessThanOrEqual(2);
+  expect(Math.abs(yd - m / 0.9144), 'yards et mètres d\'accord entre eux').toBeLessThanOrEqual(1);
+  await expect(el).not.toContainText('yd');
   sansErreur(journal);
 });
 
@@ -84,16 +110,15 @@ test('GPS imprécis : la précision s\'affiche et la couleur passe au rouge', as
   sansErreur(journal);
 });
 
-test('position approximative (« Position exacte » coupée sur l\'iPhone) : le joueur doit le voir', async ({ page, journal }) => {
+// Rapport P-05, corrigé le 20 décembre (bêta v58) : la raison s'écrit sous la distance, dans le panneau sombre.
+// Le détail (mise en avant, carré vermillon, lien « réglages » de l'app iPhone) est vérifié dans 10-corrections.spec.mjs.
+test('position approximative (« Position exacte » coupée sur l\'iPhone) : le joueur le voit', async ({ page, journal }) => {
   await page.context().setGeolocation({ latitude: 43.4918, longitude: -1.545, accuracy: 3000 });
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/); // rond vide : pas de GPS utilisable
+  await expect(texteVisible(page, /position approximative/i)).toBeVisible({ timeout: 3000 });
   sansErreur(journal);
-  // Rapport P-05 : le message « Activez la position exacte » existe dans la page mais n'est jamais affiché
-  // (la bulle #gpsPill est masquée en partie par la feuille de style). L'écran montre « 444 m AU DRAPEAU » depuis le départ.
-  test.fail(true, 'Rapport P-05 : aucun message visible quand la position est approximative');
-  await expect(texteVisible(page, /position exacte/i)).toBeVisible({ timeout: 3000 });
 });
 
 test('joueur loin de tout parcours : pas de distance calculée depuis sa vraie position, et un message visible', async ({ page, journal }) => {
@@ -102,9 +127,8 @@ test('joueur loin de tout parcours : pas de distance calculée depuis sa vraie p
   await demarrerPartie(page);
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
   expect(await distanceAffichee(page), 'distance depuis une balle posée au départ, pas depuis Paris').toBeLessThan(1000);
+  await expect(texteVisible(page, /hors du golf · \d+ km/i)).toBeVisible({ timeout: 3000 });
   sansErreur(journal);
-  test.fail(true, 'Rapport P-05 : « GPS à 650 km du golf : touchez la carte » n\'est jamais affiché en partie');
-  await expect(texteVisible(page, /km du golf/i)).toBeVisible({ timeout: 3000 });
 });
 
 test('signal GPS perdu en pleine partie : la dernière position est gardée', async ({ page, journal }) => {
@@ -124,18 +148,17 @@ test('signal GPS perdu en pleine partie : la dernière position est gardée', as
   sansErreur(journal);
 });
 
-test('localisation refusée : la partie reste jouable, et le joueur doit savoir pourquoi', async ({ browser }) => {
+test('localisation refusée : la partie reste jouable, et le joueur sait pourquoi', async ({ browser }) => {
   const ctx = await browser.newContext({ ...test.info().project.use, permissions: [], reducedMotion: 'reduce', serviceWorkers: 'block' });
   await couperServices(ctx);
   const page = await ctx.newPage();
   const erreurs = []; page.on('pageerror', e => erreurs.push(e.message));
-  await ouvrirParcours(page, 'phare');
-  await demarrerPartie(page);
-  await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
-  expect(erreurs).toEqual([]);
   try {
-    test.fail(true, 'Rapport P-05 : « Localisation refusée… touchez la carte » n\'est jamais affiché en partie');
-    await expect(texteVisible(page, /démo|touchez la carte|localisation/i)).toBeVisible({ timeout: 3000 });
+    await ouvrirParcours(page, 'phare');
+    await demarrerPartie(page);
+    await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
+    await expect(texteVisible(page, /position refusée/i)).toBeVisible({ timeout: 3000 });
+    expect(erreurs).toEqual([]);
   } finally { await ctx.close(); }
 });
 

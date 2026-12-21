@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import geo from 'geographiclib-geodesic';
+import { catalogue, ville, sansAccent } from './catalogue.mjs';
 
 export { expect };
 // BANC : la copie du dépôt où sont ces tests. Les captures et les mesures s'y écrivent (docs/tests/).
@@ -25,9 +26,13 @@ export const GOLFS = {
   imperatrice: { fichier: 'data-imperatrice.json', nom: "L'Impératrice", cle: 'golfImperatrice', trous: 9, par: 29, depart: 'yellow' },
 };
 
+// Le catalogue des parcours de l'app (nombre, noms, villes, régions) : voir outils/catalogue.mjs
+export { catalogue, ville, sansAccent };
+
+// Les données d'un parcours : les 4 premiers (GOLFS, contrôlés en détail) ou n'importe quel parcours du catalogue
 const memo = {};
 export function donnees(id) {
-  return (memo[id] ||= JSON.parse(fs.readFileSync(path.join(DEPOT, GOLFS[id].fichier), 'utf8')));
+  return (memo[id] ||= JSON.parse(fs.readFileSync(path.join(DEPOT, GOLFS[id]?.fichier || catalogue()[id].file), 'utf8')));
 }
 export const trou = (id, n) => donnees(id).holes.find(h => h.n === n);
 // Le drapeau d'un trou, tel que l'app le place : le dernier point de la ligne de jeu
@@ -125,7 +130,7 @@ export async function distanceAffichee(page) {
 }
 
 export async function etatPartie(page, id) {
-  return page.evaluate(k => JSON.parse(localStorage.getItem(k)), `${GOLFS[id].cle}.partie.v1`);
+  return page.evaluate(k => JSON.parse(localStorage.getItem(k)), `${GOLFS[id]?.cle || catalogue()[id].key}.partie.v1`);
 }
 
 export async function menuPartie(page, action) {
@@ -154,19 +159,38 @@ export async function espionGps(page) {
 }
 
 // ---------- Gestes de partie ----------
-// « Coup » : l'app ignore un 2e appui dans la même seconde, on attend donc un peu plus d'une seconde
-export async function coup(page) {
-  await page.waitForTimeout(1100);
-  await page.locator('#ball').click();
+// Depuis le 20 décembre (bêta v54), tout le panneau sombre du bas est le bouton :
+// - appui long (0,7 s) = la balle est marquée là où se trouve le joueur ; « 1er coup noté » reste 5 secondes, avec « Annuler » ;
+// - glisser le panneau vers la gauche découvre le drapeau vert ; le toucher = balle dans le trou ;
+// - un toucher court ne note rien (l'app rappelle le geste).
+// Le point d'appui : le haut du panneau, sur la distance. Pas le bas : « Annuler » s'y affiche 5 secondes après chaque coup noté.
+export async function pointPanneau(page) {
+  const b = await page.locator('#gBot').boundingBox();
+  return [Math.round(b.x + b.width / 2), Math.round(b.y + 60)];
 }
-// Appui long (0,7 s) sur « Coup » = balle dans le trou
+export async function appuiPanneau(page, ms) {
+  const [x, y] = await pointPanneau(page);
+  await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
+}
+// Marquer la balle. Tant que « coup noté » est affiché (5 s), un nouvel appui long ne marque rien :
+// on attend qu'il parte, comme un joueur qui marche jusqu'à sa balle. Après l'appui long, l'app ignore tout lâcher pendant 0,4 s.
+export async function coup(page) {
+  await page.waitForFunction(() => !document.getElementById('gBot').classList.contains('note'), null, { timeout: 8000 });
+  await appuiPanneau(page, 950);
+  await page.waitForTimeout(450);
+}
+// Glisser le panneau vers la gauche : le drapeau vert apparaît à droite (il repart seul au bout de 4 secondes)
+export async function glisserPanneau(page) {
+  const [x, y] = await pointPanneau(page);
+  await page.mouse.move(x + 70, y); await page.mouse.down(); await page.mouse.move(x - 90, y, { steps: 8 }); await page.mouse.up();
+}
+// Balle dans le trou : glisser le panneau à gauche, puis toucher le drapeau vert
 export async function dansLeTrou(page) {
-  const b = await page.locator('#ball').boundingBox();
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-  await page.mouse.down();
-  await page.waitForTimeout(950);
-  await page.mouse.up();
+  await glisserPanneau(page);
+  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
+  await page.locator('#finB').click();
   await expect(page.locator('#nextTee')).toBeVisible();
+  await page.waitForTimeout(450); // l'app ignore tout toucher pendant 0,4 s : le doigt qui vient de finir le trou ne passe pas au suivant
 }
 // Réouverture de l'app : l'écran du parcours propose « Reprendre » (partie en cours).
 // Après un simple rechargement de la page, l'app revient directement dans la partie : les deux sont acceptés.

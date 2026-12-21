@@ -5,7 +5,7 @@
 // remplace le module Geolocation d'iOS, pour vérifier que la page ne touche plus au GPS du navigateur.
 import fs from 'node:fs';
 import path from 'node:path';
-import { test, expect, sansErreur, couperServices, ouvrirParcours, ouvrirAccueil, demarrerPartie, versLatLon, marche, gps, distanceAffichee, etatPartie, rapide, CHEMIN, DEPOT, enregistrerCapture } from '../outils/aide.mjs';
+import { test, expect, sansErreur, couperServices, ouvrirParcours, ouvrirAccueil, demarrerPartie, versLatLon, marche, gps, distanceAffichee, etatPartie, rapide, CHEMIN, DEPOT, enregistrerCapture, appuiPanneau } from '../outils/aide.mjs';
 
 // Ces essais visent l'app corrigée (PR 37). Une copie de l'app sans ces corrections n'a pas « window.TeeGeo » dans sa page :
 // les essais sont alors sautés, avec cette raison, au lieu d'échouer. Pour tester la branche de correction avant sa fusion :
@@ -55,13 +55,11 @@ test.describe('navigateur (P-05)', () => {
     await demarrerPartie(page);
     await gps(page, surLeTrou());
     await expect(sous(page)).toHaveText('au drapeau');
-    const p = await page.locator('#gBot').boundingBox(), x = p.x + p.width / 2, y = p.y + p.height - 40;
-    const appui = async ms => { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
     await page.waitForTimeout(1100);
-    await appui(60);
+    await appuiPanneau(page, 60);
     await expect(page.locator('#toast')).toContainText('Maintenez le panneau');
     expect((await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0, 'un toucher court ne note rien').toBe(0);
-    await appui(950);
+    await appuiPanneau(page, 950);
     await expect(page.locator('#remN')).toHaveText('1er coup noté');
     await expect.poll(async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0).toBe(1);
     sansErreur(journal);

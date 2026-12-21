@@ -1,4 +1,4 @@
-// Test « singe » : des centaines d'appuis au hasard (toujours la même suite, pour pouvoir rejouer un bug),
+// Test « singe » : des centaines de gestes au hasard, touchers, appuis longs et glissés (toujours la même suite, pour pouvoir rejouer un bug),
 // sur l'accueil, l'écran de départ et la partie. Aucune erreur JavaScript, et la partie reste cohérente.
 import { test, expect, ouvrirParcours, demarrerPartie, rapide, gps, versLatLon, marche, etatPartie, CHEMIN } from '../outils/aide.mjs';
 
@@ -18,7 +18,7 @@ async function retourPartie(page) {
   }
 }
 
-test('300 appuis au hasard en partie et dans les menus : aucune erreur, partie cohérente', async ({ page, journal }) => {
+test('300 gestes au hasard (touchers, appuis longs, glissés) en partie et dans les menus : aucune erreur, partie cohérente', async ({ page, journal }) => {
   test.setTimeout(480_000);
   const r = hasard(20261219);
   await ouvrirParcours(page, 'phare');
@@ -28,7 +28,12 @@ test('300 appuis au hasard en partie et dans les menus : aucune erreur, partie c
   for (let i = 0; i < 300; i++) {
     if (i % 25 === 0) await gps(page, versLatLon('phare', pts[Math.floor(r() * pts.length)]));
     const x = Math.floor(r() * vp.width), y = Math.floor(r() * vp.height);
-    if (r() < 0.1) { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up(); }
+    const geste = r();
+    if (geste < 0.1) { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up(); } // appui long : sur le panneau du bas, il marque la balle
+    else if (geste < 0.22) { // glissé, surtout vers la gauche : sur le panneau du bas il découvre le drapeau vert, sur l'accueil la sortie de la partie en cours
+      const dx = (r() < 0.7 ? -1 : 1) * (40 + Math.floor(r() * 160)), dy = Math.floor((r() - 0.5) * 30);
+      await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 5 }); await page.mouse.up();
+    }
     else await page.mouse.click(x, y);
     if (r() < 0.05) await page.keyboard.press('Escape');
     // si un geste a quitté la partie (accueil, liste, Repérage…), on y retourne

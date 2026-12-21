@@ -30,26 +30,61 @@ const petitsBoutons = page => page.evaluate(() => {
     .filter(b => b.l < 44 || b.h < 44);
 });
 
-// Textes visibles dont le contraste avec le fond est sous 4,5 : 1 (règle WCAG ; au soleil, plus c'est haut, mieux c'est)
+// Textes visibles dont le contraste avec le fond est sous 4,5 : 1 (règle WCAG ; au soleil, plus c'est haut, mieux c'est).
+// Le fond retenu est celui qui est peint derrière le texte. C'est souvent un parent du texte, mais pas toujours :
+// le panneau sombre de la partie est un bouton posé SOUS la distance (un voisin, pas un parent).
+// Ne sont pas comptés : les textes coupés par leur cadre (la distance est faite de rouleaux de 10 chiffres,
+// un seul est visible par colonne) et les textes recouverts par un autre élément.
 const contrastesFaibles = page => page.evaluate(() => {
   const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const alpha = c => { const m = c.match(/[\d.]+/g); return m.length > 3 ? +m[3] : 1; };
-  const fond = e => { for (let x = e; x; x = x.parentElement) { const b = getComputedStyle(x).backgroundColor; if (b && alpha(b) > 0.9) return b; } return 'rgb(236,228,210)'; };
+  const opaque = x => alpha(getComputedStyle(x).backgroundColor) > 0.9;
+  // Ordre de peinture, en simplifié, entre deux éléments qui ne sont pas parents l'un de l'autre :
+  // on compare leurs branches sous le parent commun (z-index, puis « positionné », puis ordre dans la page).
+  const auDessus = (a, b, commun) => {
+    const branche = v => { while (v.parentElement !== commun) v = v.parentElement; return v; };
+    const rang = v => { const s = getComputedStyle(v), pos = s.position !== 'static'; return [pos && s.zIndex !== 'auto' ? +s.zIndex : 0, pos ? 1 : 0]; };
+    const A = branche(a), B = branche(b), [za, pa] = rang(A), [zb, pb] = rang(B);
+    if (za !== zb) return za > zb;
+    if (pa !== pb) return pa > pb;
+    return !!(B.compareDocumentPosition(A) & Node.DOCUMENT_POSITION_FOLLOWING);
+  };
+  // La couleur de fond derrière le texte e, au point (x, y) ; null si le texte est recouvert
+  const fond = (e, x, y) => {
+    let parent = null;
+    for (let v = e; v; v = v.parentElement) if (opaque(v)) { parent = v; break; }
+    const haut = document.elementsFromPoint(x, y).find(v => opaque(v) && !e.contains(v));
+    if (!haut || haut.contains(e)) return parent ? getComputedStyle(parent).backgroundColor : 'rgb(236,228,210)';
+    let commun = haut.parentElement;
+    while (!commun.contains(e)) commun = commun.parentElement;
+    if (auDessus(haut, e, commun)) return null;
+    return getComputedStyle(parent && parent !== commun && commun.contains(parent) ? parent : haut).backgroundColor;
+  };
   const res = [];
   for (const e of document.querySelectorAll('body *')) {
     const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').trim();
     if (!t) continue;
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-    if (!r.width || !r.height || s.visibility === 'hidden' || +s.opacity === 0 || r.bottom < 0 || r.top > innerHeight) continue;
+    if (!r.width || !r.height || s.visibility === 'hidden' || r.bottom < 0 || r.top > innerHeight) continue;
     if (alpha(s.color) < 0.2) continue;
-    const a = lum(s.color), b = lum(fond(e)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    let cache = x < 0 || x > innerWidth || y < 0 || y > innerHeight;
+    for (let v = e; v && !cache; v = v.parentElement) {
+      const sv = getComputedStyle(v);
+      if (+sv.opacity === 0) cache = true;
+      else if (v !== e && (sv.overflowX !== 'visible' || sv.overflowY !== 'visible')) { const q = v.getBoundingClientRect(); cache = x < q.left || x > q.right || y < q.top || y > q.bottom; }
+    }
+    if (cache) continue;
+    const f = fond(e, x, y);
+    if (!f) continue;
+    const a = lum(s.color), b = lum(f), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     const grand = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && +s.fontWeight >= 700);
     if (ratio < (grand ? 3 : 4.5)) res.push({ texte: t.slice(0, 40), ratio: +ratio.toFixed(2), taille: s.fontSize });
   }
   return res;
 });
 
-test('trois tailles d\'iPhone : rien ne déborde, « Coup » et la distance restent visibles ; boutons et contrastes relevés', async ({ browser }) => {
+test('trois tailles d\'iPhone : rien ne déborde, le panneau du bas et la distance restent visibles ; boutons et contrastes relevés', async ({ browser }) => {
   test.setTimeout(300_000);
   const bilan = {};
   for (const [nom, vp] of Object.entries(TAILLES)) {

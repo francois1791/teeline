@@ -1,0 +1,152 @@
+{
+ "accueil · processeur ×1": {
+  "secondes": 2.5,
+  "requetes": 17,
+  "kilo_octets": 385,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "122 Ko  /beta/",
+   "21 Ko  /beta/vip.js",
+   "15 Ko  /fonts/IBMPlexSansCondensed-600.woff2",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "7 Ko  /vendor/BufferGeometryUtils.js"
+  ]
+ },
+ "phare · processeur ×1": {
+  "secondes": 16.4,
+  "requetes": 27,
+  "kilo_octets": 2471,
+  "plus_gros": [
+   "1055 Ko  /lidar/phare/dem_mesh.f32",
+   "587 Ko  /lidar/phare/ao.png",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/phare/hachures.json",
+   "135 Ko  /data.json",
+   "122 Ko  /beta/?golf=phare",
+   "52 Ko  /lidar/phare/contours.json",
+   "43 Ko  /lidar/phare/canopy_vec.json"
+  ]
+ },
+ "ilbarritz · processeur ×1": {
+  "secondes": 14.6,
+  "requetes": 27,
+  "kilo_octets": 2156,
+  "plus_gros": [
+   "797 Ko  /lidar/ilbarritz/dem_mesh.f32",
+   "457 Ko  /lidar/ilbarritz/ao.png",
+   "202 Ko  /lidar/ilbarritz/hachures.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "162 Ko  /data-ilbarritz.json",
+   "122 Ko  /beta/?golf=ilbarritz",
+   "66 Ko  /lidar/ilbarritz/contours.json",
+   "28 Ko  /lidar/ilbarritz/greenbook.json"
+  ]
+ },
+ "chiberta · processeur ×1": {
+  "secondes": 28.9,
+  "requetes": 27,
+  "kilo_octets": 4830,
+  "plus_gros": [
+   "2020 Ko  /lidar/chiberta/dem_mesh.f32",
+   "1630 Ko  /lidar/chiberta/ao.png",
+   "360 Ko  /data-chiberta.json",
+   "214 Ko  /lidar/chiberta/hachures.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "122 Ko  /beta/?golf=chiberta",
+   "102 Ko  /lidar/chiberta/contours.json",
+   "40 Ko  /lidar/chiberta/canopy_vec.json"
+  ]
+ },
+ "imperatrice · processeur ×1": {
+  "secondes": 11.2,
+  "requetes": 27,
+  "kilo_octets": 1550,
+  "plus_gros": [
+   "750 Ko  /lidar/imperatrice/dem_mesh.f32",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/imperatrice/ao.png",
+   "136 Ko  /lidar/imperatrice/hachures.json",
+   "122 Ko  /beta/?golf=imperatrice",
+   "70 Ko  /data-imperatrice.json",
+   "24 Ko  /beta/carte.js",
+   "21 Ko  /beta/vip.js"
+  ]
+ },
+ "accueil · processeur ×4": {
+  "secondes": 2.7,
+  "requetes": 17,
+  "kilo_octets": 385,
+  "plus_gros": [
+   "169 Ko  /vendor/three.module.min.js",
+   "122 Ko  /beta/",
+   "21 Ko  /beta/vip.js",
+   "15 Ko  /fonts/IBMPlexSansCondensed-600.woff2",
+   "11 Ko  /beta/compte.js",
+   "10 Ko  /fonts/IBMPlexMono-600.woff2",
+   "10 Ko  /fonts/IBMPlexMono-500.woff2",
+   "7 Ko  /vendor/BufferGeometryUtils.js"
+  ]
+ },
+ "phare · processeur ×4": {
+  "secondes": 19.6,
+  "requetes": 27,
+  "kilo_octets": 2471,
+  "plus_gros": [
+   "1055 Ko  /lidar/phare/dem_mesh.f32",
+   "587 Ko  /lidar/phare/ao.png",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/phare/hachures.json",
+   "135 Ko  /data.json",
+   "122 Ko  /beta/?golf=phare",
+   "52 Ko  /lidar/phare/contours.json",
+   "43 Ko  /lidar/phare/canopy_vec.json"
+  ]
+ },
+ "ilbarritz · processeur ×4": {
+  "secondes": 17.3,
+  "requetes": 27,
+  "kilo_octets": 2156,
+  "plus_gros": [
+   "797 Ko  /lidar/ilbarritz/dem_mesh.f32",
+   "457 Ko  /lidar/ilbarritz/ao.png",
+   "202 Ko  /lidar/ilbarritz/hachures.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "162 Ko  /data-ilbarritz.json",
+   "122 Ko  /beta/?golf=ilbarritz",
+   "66 Ko  /lidar/ilbarritz/contours.json",
+   "28 Ko  /lidar/ilbarritz/greenbook.json"
+  ]
+ },
+ "chiberta · processeur ×4": {
+  "secondes": 33.3,
+  "requetes": 27,
+  "kilo_octets": 4830,
+  "plus_gros": [
+   "2020 Ko  /lidar/chiberta/dem_mesh.f32",
+   "1630 Ko  /lidar/chiberta/ao.png",
+   "360 Ko  /data-chiberta.json",
+   "214 Ko  /lidar/chiberta/hachures.json",
+   "169 Ko  /vendor/three.module.min.js",
+   "122 Ko  /beta/?golf=chiberta",
+   "102 Ko  /lidar/chiberta/contours.json",
+   "40 Ko  /lidar/chiberta/canopy_vec.json"
+  ]
+ },
+ "imperatrice · processeur ×4": {
+  "secondes": 13.7,
+  "requetes": 27,
+  "kilo_octets": 1550,
+  "plus_gros": [
+   "750 Ko  /lidar/imperatrice/dem_mesh.f32",
+   "169 Ko  /vendor/three.module.min.js",
+   "146 Ko  /lidar/imperatrice/ao.png",
+   "136 Ko  /lidar/imperatrice/hachures.json",
+   "122 Ko  /beta/?golf=imperatrice",
+   "70 Ko  /data-imperatrice.json",
+   "24 Ko  /beta/carte.js",
+   "21 Ko  /beta/vip.js"
+  ]
+ }
+}
