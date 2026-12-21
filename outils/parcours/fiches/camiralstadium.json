@@ -1,0 +1,41 @@
+{
+ "id": "camiralstadium",
+ "nom": "Camiral Golf & Wellness",
+ "parcours": "Stadium Course",
+ "club_court": "Camiral",
+ "court": "Camiral Stadium",
+ "ville": "Caldes de Malavella",
+ "zone": "Catalogne",
+ "pays": "Espagne",
+ "region": "Catalogne",
+ "cle": "golfCamiralStadium",
+ "osm": {
+  "fichier": "stadium-course-at-camiral-golf-wellness-w1165605014.osm",
+  "way": "1165605014"
+ },
+ "trous": {
+  "1": "679897179",
+  "2": "679897180",
+  "3": "679897181",
+  "4": "679897182",
+  "5": "691255873",
+  "6": "679897184",
+  "7": "679897185",
+  "8": "679897186",
+  "9": "679897187",
+  "10": "679897188",
+  "11": "691268247",
+  "12": "679897190",
+  "13": "679897191",
+  "14": "679897192",
+  "15": "679897193",
+  "16": "679897194",
+  "17": "679897195",
+  "18": "679897196"
+ },
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+34972472577",
+ "note_carte": "Le club numérote ses départs 65, 60, 56 et 49 : ils sont rangés sous blanc, jaune, bleu et rouge."
+}
