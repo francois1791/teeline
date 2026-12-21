@@ -1,0 +1,40 @@
+{
+ "parcours": "sainteurach",
+ "nom": "St. Eurach Land- und Golfclub",
+ "lieu": "Iffeldorf (Bavière), Allemagne",
+ "site": "https://www.eurach.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31112-st-eurach-golf-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6379 / 5933 / 5732 / 5273 m). Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés ici sous blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 390, "yellow": 383, "blue": 384, "red": 347},
+  {"n": 2, "par": 3, "hcp": 17, "white": 173, "yellow": 166, "blue": 160, "red": 137},
+  {"n": 3, "par": 4, "hcp": 1, "white": 396, "yellow": 388, "blue": 365, "red": 334},
+  {"n": 4, "par": 4, "hcp": 7, "white": 419, "yellow": 373, "blue": 373, "red": 329},
+  {"n": 5, "par": 4, "hcp": 9, "white": 338, "yellow": 313, "blue": 313, "red": 287},
+  {"n": 6, "par": 4, "hcp": 15, "white": 341, "yellow": 313, "blue": 310, "red": 286},
+  {"n": 7, "par": 5, "hcp": 5, "white": 530, "yellow": 475, "blue": 472, "red": 426},
+  {"n": 8, "par": 3, "hcp": 13, "white": 204, "yellow": 196, "blue": 182, "red": 137},
+  {"n": 9, "par": 4, "hcp": 11, "white": 397, "yellow": 347, "blue": 347, "red": 310},
+  {"n": 10, "par": 5, "hcp": 12, "white": 454, "yellow": 447, "blue": 414, "red": 397},
+  {"n": 11, "par": 4, "hcp": 10, "white": 399, "yellow": 365, "blue": 358, "red": 325},
+  {"n": 12, "par": 3, "hcp": 16, "white": 154, "yellow": 146, "blue": 146, "red": 139},
+  {"n": 13, "par": 4, "hcp": 14, "white": 347, "yellow": 322, "blue": 322, "red": 298},
+  {"n": 14, "par": 4, "hcp": 2, "white": 424, "yellow": 401, "blue": 368, "red": 354},
+  {"n": 15, "par": 4, "hcp": 6, "white": 362, "yellow": 322, "blue": 318, "red": 301},
+  {"n": 16, "par": 4, "hcp": 4, "white": 392, "yellow": 375, "blue": 319, "red": 294},
+  {"n": 17, "par": 3, "hcp": 18, "white": 177, "yellow": 164, "blue": 159, "red": 153},
+  {"n": 18, "par": 5, "hcp": 8, "white": 482, "yellow": 437, "blue": 422, "red": 379}
+ ]
+}
