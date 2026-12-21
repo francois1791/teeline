@@ -16,6 +16,8 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Cartes LiDAR livrées à part de l'app (limite de 200 Mo du Play Store), installées en même temps qu'elle
+    assetPacks = [":cartes"]
     buildTypes {
         release {
             minifyEnabled false

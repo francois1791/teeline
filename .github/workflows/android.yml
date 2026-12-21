@@ -21,10 +21,22 @@ jobs:
           java-version: 21
       - run: npm ci
       - name: Fichiers de l'app (bêta) dans le projet Android
-        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android
+        run: node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs
       - name: Construire l'app d'essai
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug bundleDebug --no-daemon
+      - name: Contrôles (les cartes sont dans l'app d'essai ; l'app sans les cartes tient sous 200 Mo)
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          aab=android/app/build/outputs/bundle/debug/app-debug.aab
+          ls -l "$apk" "$aab"
+          echo "Cartes dans l'apk : $(unzip -l "$apk" | grep -c 'assets/public/lidar/')"
+          unzip -l "$apk" | grep -q 'assets/public/lidar/' || { echo "::error::cartes absentes de l'apk"; exit 1; }
+          unzip -l "$aab" | awk '{print $4}' | cut -d/ -f1 | sort | uniq -c
+          base=$(unzip -l "$aab" | awk '$4 ~ /^base\// {s+=$1} END {print int(s/1048576)}')
+          cartes=$(unzip -l "$aab" | awk '$4 ~ /^cartes\// {s+=$1} END {print int(s/1048576)}')
+          echo "App seule : ${base} Mo (non compressé) ; cartes : ${cartes} Mo"
+          [ "$base" -lt 200 ] || { echo "::error::l'app seule dépasse 200 Mo"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: tee-line-android-essai

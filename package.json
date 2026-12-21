@@ -7,8 +7,8 @@
   "scripts": {
     "www": "node outils/www.mjs",
     "ios": "node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs && npx cap open ios",
-    "android": "node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && npx cap open android",
-    "android:apk": "node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "android": "node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs && npx cap open android",
+    "android:apk": "node outils/www.mjs && node outils/www-beta.mjs && npx cap sync android && node outils/android-cartes.mjs && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
