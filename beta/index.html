@@ -2060,7 +2060,7 @@ function pickCourse(){return new Promise(res=>{
   const jourL=d=>new Date(d).toLocaleDateString(TeeL.loc,{weekday:'short',day:'numeric',month:'short'});
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office, plus de « Ton jeu » (les parties sont dans l'espace membre). */
-  const DECOUVRIR=true; // la page Découvrir n'existe pas encore (beta/decouvrir.js, ouvrir()) : en attendant, le mot est là et n'ouvre rien
+  const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
     +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
