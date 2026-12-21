@@ -1,0 +1,40 @@
+{
+ "id": "semlin",
+ "nom": "Golf Resort Semlin am See",
+ "parcours": "A + B",
+ "club_court": "Semlin",
+ "court": "Semlin",
+ "ville": "Semlin",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "cle": "golfSemlin",
+ "osm": {
+  "fichier": "golf-resort-semlin-am-see-w102024399.osm",
+  "way": "102024399"
+ },
+ "trous": {
+  "1": "1532735902",
+  "2": "1532735901",
+  "3": "1532735900",
+  "4": "1532735903",
+  "5": "1532735904",
+  "6": "1532735905",
+  "7": "1532735906",
+  "8": "1532735907",
+  "9": "1532735908",
+  "10": "1532735909",
+  "11": "1532735910",
+  "12": "1532735911",
+  "13": "1532735912",
+  "14": "1532735913",
+  "15": "1532735914",
+  "16": "1532735915",
+  "17": "1532735916",
+  "18": "1532735917"
+ },
+ "relief": "brandenburg",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+4933855540"
+}

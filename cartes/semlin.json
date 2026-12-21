@@ -1,0 +1,38 @@
+{
+ "parcours": "semlin",
+ "nom": "Golf Resort Semlin am See",
+ "lieu": "Semlin (Brandebourg), Allemagne",
+ "site": "https://www.golfresort-semlin.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfpass.com/courses/31135-semlin-am-see-golf-resort-a-course/scorecard-and-layout",
+  "releve_le": "2026-12-20",
+  "note": "Boucles A (trous 1 à 9) et B (trous 10 à 18), relevées sur deux pages publiques, en yards convertis en mètres (totaux des pages : 3 049 + 2 885 m jaunes, 2 738 + 2 538 m rouges). Handicaps : ceux de chaque boucle, impairs pour A, pairs pour B. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "yellow": 298, "red": 286},
+  {"n": 2, "par": 5, "hcp": 9, "yellow": 430, "red": 398},
+  {"n": 3, "par": 4, "hcp": 3, "yellow": 393, "red": 350},
+  {"n": 4, "par": 3, "hcp": 11, "yellow": 192, "red": 170},
+  {"n": 5, "par": 4, "hcp": 7, "yellow": 341, "red": 295},
+  {"n": 6, "par": 4, "hcp": 5, "yellow": 402, "red": 349},
+  {"n": 7, "par": 3, "hcp": 17, "yellow": 163, "red": 138},
+  {"n": 8, "par": 5, "hcp": 15, "yellow": 459, "red": 409},
+  {"n": 9, "par": 4, "hcp": 1, "yellow": 371, "red": 343},
+  {"n": 10, "par": 4, "hcp": 4, "yellow": 316, "red": 278},
+  {"n": 11, "par": 5, "hcp": 10, "yellow": 451, "red": 399},
+  {"n": 12, "par": 3, "hcp": 14, "yellow": 152, "red": 130},
+  {"n": 13, "par": 4, "hcp": 12, "yellow": 332, "red": 287},
+  {"n": 14, "par": 4, "hcp": 8, "yellow": 325, "red": 283},
+  {"n": 15, "par": 5, "hcp": 16, "yellow": 471, "red": 422},
+  {"n": 16, "par": 3, "hcp": 18, "yellow": 119, "red": 106},
+  {"n": 17, "par": 4, "hcp": 6, "yellow": 395, "red": 336},
+  {"n": 18, "par": 4, "hcp": 2, "yellow": 324, "red": 297}
+ ]
+}
