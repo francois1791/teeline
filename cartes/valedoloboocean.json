@@ -1,0 +1,39 @@
+{
+ "parcours": "valedoloboocean",
+ "nom": "Vale do Lobo Golf Club, Ocean Course",
+ "lieu": "Almancil (Algarve), Portugal",
+ "site": "https://www.valedolobo.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25167-vale-do-lobo-golf-club-ocean-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 429, "yellow": 399, "red": 359},
+  {"n": 2, "par": 4, "hcp": 13, "white": 349, "yellow": 279, "red": 251},
+  {"n": 3, "par": 5, "hcp": 1, "white": 497, "yellow": 457, "red": 409},
+  {"n": 4, "par": 4, "hcp": 7, "white": 381, "yellow": 339, "red": 257},
+  {"n": 5, "par": 3, "hcp": 17, "white": 192, "yellow": 163, "red": 140},
+  {"n": 6, "par": 5, "hcp": 9, "white": 416, "yellow": 410, "red": 358},
+  {"n": 7, "par": 3, "hcp": 15, "white": 171, "yellow": 166, "red": 149},
+  {"n": 8, "par": 5, "hcp": 11, "white": 385, "yellow": 374, "red": 305},
+  {"n": 9, "par": 4, "hcp": 3, "white": 347, "yellow": 326, "red": 304},
+  {"n": 10, "par": 5, "hcp": 10, "white": 436, "yellow": 425, "red": 413},
+  {"n": 11, "par": 4, "hcp": 2, "white": 413, "yellow": 386, "red": 355},
+  {"n": 12, "par": 4, "hcp": 6, "white": 378, "yellow": 283, "red": 265},
+  {"n": 13, "par": 3, "hcp": 18, "white": 144, "yellow": 135, "red": 101},
+  {"n": 14, "par": 4, "hcp": 8, "white": 346, "yellow": 344, "red": 332},
+  {"n": 15, "par": 3, "hcp": 12, "white": 195, "yellow": 178, "red": 137},
+  {"n": 16, "par": 5, "hcp": 4, "white": 483, "yellow": 429, "red": 404},
+  {"n": 17, "par": 3, "hcp": 16, "white": 144, "yellow": 135, "red": 126},
+  {"n": 18, "par": 5, "hcp": 14, "white": 416, "yellow": 367, "red": 340}
+ ]
+}

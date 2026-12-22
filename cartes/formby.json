@@ -1,0 +1,40 @@
+{
+ "parcours": "formby",
+ "nom": "Formby Golf Club",
+ "lieu": "Formby (Merseyside), Angleterre",
+ "site": "https://www.formbygolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33054-formby-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "blue": 395, "white": 376, "yellow": 360, "red": 336},
+  {"n": 2, "par": 4, "hcp": 9, "blue": 366, "white": 348, "yellow": 340, "red": 302},
+  {"n": 3, "par": 5, "hcp": 3, "blue": 496, "white": 474, "yellow": 456, "red": 442},
+  {"n": 4, "par": 4, "hcp": 15, "blue": 285, "white": 285, "yellow": 283, "red": 280},
+  {"n": 5, "par": 3, "hcp": 17, "blue": 167, "white": 148, "yellow": 140, "red": 135},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 393, "white": 370, "yellow": 352, "red": 340},
+  {"n": 7, "par": 4, "hcp": 13, "blue": 383, "white": 345, "yellow": 336, "red": 320},
+  {"n": 8, "par": 5, "hcp": 1, "blue": 442, "white": 442, "yellow": 430, "red": 391},
+  {"n": 9, "par": 4, "hcp": 5, "blue": 411, "white": 411, "yellow": 406, "red": 375},
+  {"n": 10, "par": 3, "hcp": 16, "blue": 197, "white": 172, "yellow": 163, "red": 155},
+  {"n": 11, "par": 4, "hcp": 12, "blue": 386, "white": 351, "yellow": 344, "red": 336},
+  {"n": 12, "par": 4, "hcp": 4, "blue": 385, "white": 370, "yellow": 352, "red": 293},
+  {"n": 13, "par": 4, "hcp": 10, "blue": 394, "white": 375, "yellow": 338, "red": 326},
+  {"n": 14, "par": 4, "hcp": 6, "blue": 391, "white": 376, "yellow": 376, "red": 308},
+  {"n": 15, "par": 4, "hcp": 2, "blue": 366, "white": 366, "yellow": 359, "red": 346},
+  {"n": 16, "par": 3, "hcp": 18, "blue": 127, "white": 116, "yellow": 110, "red": 105},
+  {"n": 17, "par": 5, "hcp": 8, "blue": 443, "white": 443, "yellow": 436, "red": 402},
+  {"n": 18, "par": 4, "hcp": 14, "blue": 402, "white": 381, "yellow": 351, "red": 338}
+ ]
+}

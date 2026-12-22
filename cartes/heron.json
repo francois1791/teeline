@@ -1,0 +1,39 @@
+{
+ "parcours": "heron",
+ "nom": "The Heron Country Club (Heron + Hawk)",
+ "lieu": "Brentwood (Essex), Angleterre",
+ "site": "https://www.heroncountryclub.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34080-the-heron-country-club-heron-hawk/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 524, "yellow": 502, "red": 422},
+  {"n": 2, "par": 4, "hcp": 11, "white": 351, "yellow": 301, "red": 274},
+  {"n": 3, "par": 4, "hcp": 1, "white": 419, "yellow": 398, "red": 386},
+  {"n": 4, "par": 3, "hcp": 15, "white": 145, "yellow": 135, "red": 107},
+  {"n": 5, "par": 5, "hcp": 3, "white": 524, "yellow": 508, "red": 419},
+  {"n": 6, "par": 4, "hcp": 13, "white": 348, "yellow": 335, "red": 287},
+  {"n": 7, "par": 4, "hcp": 7, "white": 347, "yellow": 326, "red": 292},
+  {"n": 8, "par": 3, "hcp": 5, "white": 224, "yellow": 174, "red": 138},
+  {"n": 9, "par": 4, "hcp": 17, "white": 325, "yellow": 275, "red": 255},
+  {"n": 10, "par": 5, "hcp": 18, "white": 466, "yellow": 454, "red": 389},
+  {"n": 11, "par": 4, "hcp": 14, "white": 293, "yellow": 281, "red": 254},
+  {"n": 12, "par": 4, "hcp": 6, "white": 339, "yellow": 330, "red": 308},
+  {"n": 13, "par": 4, "hcp": 10, "white": 351, "yellow": 333, "red": 300},
+  {"n": 14, "par": 4, "hcp": 4, "white": 412, "yellow": 387, "red": 358},
+  {"n": 15, "par": 3, "hcp": 16, "white": 143, "yellow": 134, "red": 117},
+  {"n": 16, "par": 4, "hcp": 2, "white": 380, "yellow": 363, "red": 318},
+  {"n": 17, "par": 3, "hcp": 12, "white": 158, "yellow": 137, "red": 129},
+  {"n": 18, "par": 5, "hcp": 8, "white": 490, "yellow": 475, "red": 416}
+ ]
+}

@@ -109,5 +109,14 @@ export const PARCOURS={
   golfdelsur:{nom:'Golf del Sur',par:[4,3,5,5,4,4,4,4,3,4,3,5,4,5,4,4,3,4]},
   valderrama:{nom:'Valderrama',par:[4,4,3,5,4,3,4,4,4,4,5,3,4,4,3,4,5,4]},
   lareservasotogrande:{nom:'La Reserva',par:[4,5,4,4,3,5,3,4,4,4,4,4,5,4,3,5,3,4]},
+  oldcoursevilamoura:{nom:'Old Course',par:[4,5,4,3,5,3,4,4,4,3,4,5,4,5,3,5,4,4]},
+  quintadolagosouth:{nom:'Quinta do Lago South',par:[4,5,4,3,5,4,3,4,4,4,3,5,4,4,3,4,5,4]},
+  comportadunas:{nom:'Comporta Dunas',par:[4,5,3,4,4,3,4,4,4,4,4,5,4,3,5,4,3,4]},
+  westcliffs:{nom:'West Cliffs',par:[4,3,4,4,3,5,5,4,4,4,4,3,5,4,5,3,4,4]},
+  monterei:{nom:'Monte Rei',par:[4,5,4,4,3,5,3,5,3,4,3,4,4,3,4,5,4,5]},
+  oitavosdunes:{nom:'Oitavos Dunes',par:[4,4,3,4,4,4,5,5,3,4,4,3,5,3,3,5,4,4]},
+  valedoloboocean:{nom:'Ocean',par:[4,4,5,4,3,5,3,5,4,5,4,4,3,4,3,5,3,5]},
+  valedoloboroyal:{nom:'Royal',par:[5,4,4,4,5,4,3,4,3,4,5,4,4,4,4,3,4,4]},
+  praiadelrey:{nom:'Praia D\'El Rey',par:[4,5,3,4,4,4,5,3,4,5,3,5,4,3,4,4,5,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

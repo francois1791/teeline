@@ -1,0 +1,38 @@
+{
+ "id": "royalstgeorges",
+ "nom": "Royal St George's Golf Club",
+ "club_court": "Royal St George's",
+ "court": "Royal St George's",
+ "ville": "Sandwich",
+ "zone": "Kent",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfRoyalstgeorges",
+ "osm": {
+  "fichier": "the-royal-st-george-s-golf-club-w24494194.osm",
+  "way": "24494194"
+ },
+ "trous": {
+  "1": "178718533",
+  "2": "178718551",
+  "3": "178718552",
+  "4": "178718553",
+  "5": "769727454",
+  "6": "178718559",
+  "7": "178718560",
+  "8": "178718561",
+  "9": "178718563",
+  "10": "178718536",
+  "11": "178718538",
+  "12": "178718540",
+  "13": "178718541",
+  "14": "178718543",
+  "15": "178718545",
+  "16": "178718546",
+  "17": "178718547",
+  "18": "178718549"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441304613090"
+}

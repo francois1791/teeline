@@ -1,0 +1,38 @@
+{
+ "id": "manorhouse",
+ "nom": "The Manor House Golf Club",
+ "club_court": "The Manor House",
+ "court": "The Manor House",
+ "ville": "Castle Combe",
+ "zone": "Wiltshire",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfManorhouse",
+ "osm": {
+  "fichier": "the-manor-house-golf-club-w92905481.osm",
+  "way": "92905481"
+ },
+ "trous": {
+  "1": "922444637",
+  "2": "922444642",
+  "3": "922444647",
+  "4": "922444653",
+  "5": "922444659",
+  "6": "922444666",
+  "7": "922444677",
+  "8": "922444689",
+  "9": "922444695",
+  "10": "922455819",
+  "11": "922455825",
+  "12": "922455832",
+  "13": "922455837",
+  "14": "922455838",
+  "15": "922455846",
+  "16": "922455852",
+  "17": "922455855",
+  "18": "922461506"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441249782982"
+}

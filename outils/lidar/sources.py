@@ -57,6 +57,16 @@ SOURCES = {
     'es2': dict(module='fetch_es', photo='https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                 cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 2 m).",
                 court='PNOA-LiDAR (MDT02)', nom_photo='photo aérienne du PNOA'),
+    # Portugal : Direção-Geral do Território, CC BY 4.0 (crédit obligatoire : « Fonte: Direção-Geral do Território (DGT) », licence, modifications).
+    # Le relief est lu chez Mapterhorn, qui redistribue ce modèle ; la photo de 2025 est ouverte. L'image OrtoSat 2023 du même service est interdite d'usage commercial.
+    'pt': dict(module='fetch_mapterhorn', photo='https://cartografia.dgterritorio.gov.pt/wms/ortos2025?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ortos2025-RGB&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · Fonte: DGT, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : levé laser national du Portugal (Fonte: Direção-Geral do Território (DGT), CC BY 4.0, données transformées ; relief à la maille 0,5 m).",
+               court='DGT (MDT 0,5 m)', nom_photo='photo aérienne de la DGT'),
+    # Angleterre : Environment Agency, Open Government Licence v3.0 (crédit obligatoire : « © Environment Agency copyright and/or database right 2022 »).
+    # Relief lu chez Mapterhorn, qui redistribue ce modèle. Pas de photo aérienne libre couvrant tout le pays : le contrôle se fait sur le relief ombré.
+    'uk': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · Environment Agency, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de l'Environment Agency (© Environment Agency copyright and/or database right 2022, Open Government Licence v3.0 ; relief à la maille 1 m).",
+               court='Environment Agency (DTM 1 m)', nom_photo="relief laser de l'Environment Agency"),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

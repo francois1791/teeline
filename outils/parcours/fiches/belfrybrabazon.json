@@ -1,0 +1,40 @@
+{
+ "id": "belfrybrabazon",
+ "nom": "The Belfry",
+ "parcours": "The Brabazon",
+ "club_court": "The Belfry",
+ "court": "The Brabazon",
+ "ville": "Wishaw",
+ "zone": "Warwickshire",
+ "pays": "Angleterre",
+ "region": "Midlands de l'Ouest",
+ "cle": "golfBelfrybrabazon",
+ "osm": {
+  "fichier": "the-belfry-w4367849.osm",
+  "way": "4367849"
+ },
+ "trous": {
+  "1": "393408269",
+  "2": "393408271",
+  "3": "393408272",
+  "4": "393408273",
+  "5": "393408274",
+  "6": "393408275",
+  "7": "393408276",
+  "8": "393408277",
+  "9": "393408270",
+  "10": "393408279",
+  "11": "393408280",
+  "12": "393408281",
+  "13": "393408282",
+  "14": "393586597",
+  "15": "393408284",
+  "16": "393408285",
+  "17": "393408286",
+  "18": "393408278"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441675238600"
+}
