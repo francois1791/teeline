@@ -21,6 +21,8 @@ final class TeeViewController: CAPBridgeViewController {
     // L'écran de lancement (le papier et le trait) reste posé sur la page jusqu'à ce qu'elle ait dessiné les siens, au même endroit.
     override func viewDidLoad() {
         super.viewDidLoad()
+        // iOS 26 et plus floute ce qui passe sous l'heure : le trait y passe, il doit rester net
+        if #available(iOS 26, *) { webView?.scrollView.topEdgeEffect.isHidden = true }
         guard let v = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()?.view else { return }
         v.frame = view.bounds
         v.autoresizingMask = [.flexibleWidth, .flexibleHeight]
