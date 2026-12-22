@@ -744,7 +744,6 @@ TeeL.dico('en', {
 'Mesurer': 'Measure',
 'Le Repérage': 'The course guide',
 'Le style de la carte': 'The map style',
-'Abonnés': 'Subscribers',
 'Fast play': 'Fast play',
 'L’écran verrouillé': 'The lock screen',
 'En préparation': 'In progress',
