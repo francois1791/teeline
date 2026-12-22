@@ -1,0 +1,37 @@
+{
+ "id": "gouverneurbreuil",
+ "nom": "Golf du Gouverneur",
+ "parcours": "Le Breuil",
+ "club_court": "Gouverneur",
+ "court": "Gouverneur Le Breuil",
+ "ville": "Monthieux",
+ "zone": "Ain",
+ "cle": "golfGouverneurbreuil",
+ "osm": {
+  "fichier": "golf-du-gouverneur-r8362488.osm",
+  "rel": "8362488"
+ },
+ "trous": {
+  "1": "595067858",
+  "2": "595067808",
+  "3": "595067855",
+  "4": "595067854",
+  "5": "595067853",
+  "6": "595067859",
+  "7": "595067852",
+  "8": "595067851",
+  "9": "595067850",
+  "10": "595067834",
+  "11": "595067833",
+  "12": "595067857",
+  "13": "595067856",
+  "14": "595067807",
+  "15": "595067832",
+  "16": "595067824",
+  "17": "595067835",
+  "18": "595067836"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33472264034"
+}

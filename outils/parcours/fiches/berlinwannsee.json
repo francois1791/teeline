@@ -1,0 +1,39 @@
+{
+ "id": "berlinwannsee",
+ "nom": "Golf- und Land-Club Berlin-Wannsee",
+ "club_court": "Berlin-Wannsee",
+ "court": "Berlin-Wannsee",
+ "ville": "Berlin",
+ "zone": "Berlin",
+ "pays": "Allemagne",
+ "region": "Berlin",
+ "cle": "golfBerlinwannsee",
+ "osm": {
+  "fichier": "golf-und-land-club-berlin-wannsee-r3117415.osm",
+  "rel": "3117415"
+ },
+ "trous": {
+  "1": "182835131",
+  "2": "279031987",
+  "3": "279031988",
+  "4": "279031994",
+  "5": "987121169",
+  "6": "987121168",
+  "7": "987121164",
+  "8": "987121165",
+  "9": "987121167",
+  "10": "279031989",
+  "11": "279031990",
+  "12": "279031991",
+  "13": "987121166",
+  "14": "1568773187",
+  "15": "279031992",
+  "16": "249305187",
+  "17": "279031993",
+  "18": "182835130"
+ },
+ "relief": "be",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+49308067060"
+}

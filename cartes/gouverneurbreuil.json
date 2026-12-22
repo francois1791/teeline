@@ -1,0 +1,42 @@
+{
+ "parcours": "gouverneurbreuil",
+ "nom": "Golf du Gouverneur (Le Breuil)",
+ "lieu": "Monthieux (Ain), France",
+ "site": "https://www.domainedugouverneur.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24757-gouverneur-golf-club-the-breuil-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "black": 377, "white": 358, "yellow": 345, "blue": 324, "red": 258, "orange": 140},
+  {"n": 2, "par": 3, "hcp": 12, "black": 166, "white": 166, "yellow": 139, "blue": 119, "red": 101, "orange": 85},
+  {"n": 3, "par": 5, "hcp": 18, "black": 462, "white": 457, "yellow": 422, "blue": 387, "red": 351, "orange": 170},
+  {"n": 4, "par": 3, "hcp": 10, "black": 186, "white": 165, "yellow": 154, "blue": 154, "red": 144, "orange": 50},
+  {"n": 5, "par": 4, "hcp": 2, "black": 408, "white": 387, "yellow": 363, "blue": 340, "red": 271, "orange": 150},
+  {"n": 6, "par": 4, "hcp": 6, "black": 396, "white": 374, "yellow": 352, "blue": 330, "red": 259, "orange": 130},
+  {"n": 7, "par": 4, "hcp": 14, "black": 376, "white": 358, "yellow": 341, "blue": 317, "red": 283, "orange": 140},
+  {"n": 8, "par": 5, "hcp": 16, "black": 482, "white": 453, "yellow": 436, "blue": 417, "red": 385, "orange": 190},
+  {"n": 9, "par": 4, "hcp": 4, "black": 358, "white": 349, "yellow": 333, "blue": 302, "red": 292, "orange": 155},
+  {"n": 10, "par": 4, "hcp": 11, "black": 355, "white": 338, "yellow": 329, "blue": 306, "red": 300, "orange": 130},
+  {"n": 11, "par": 3, "hcp": 17, "black": 175, "white": 158, "yellow": 143, "blue": 134, "red": 103, "orange": 50},
+  {"n": 12, "par": 4, "hcp": 3, "black": 386, "white": 347, "yellow": 323, "blue": 304, "red": 240, "orange": 120},
+  {"n": 13, "par": 4, "hcp": 13, "black": 340, "white": 319, "yellow": 301, "blue": 295, "red": 277, "orange": 140},
+  {"n": 14, "par": 4, "hcp": 1, "black": 401, "white": 382, "yellow": 362, "blue": 319, "red": 291, "orange": 130},
+  {"n": 15, "par": 5, "hcp": 9, "black": 484, "white": 463, "yellow": 443, "blue": 422, "red": 399, "orange": 200},
+  {"n": 16, "par": 3, "hcp": 7, "black": 198, "white": 181, "yellow": 159, "blue": 137, "red": 107, "orange": 50},
+  {"n": 17, "par": 5, "hcp": 15, "black": 495, "white": 468, "yellow": 447, "blue": 421, "red": 401, "orange": 190},
+  {"n": 18, "par": 4, "hcp": 5, "black": 405, "white": 384, "yellow": 366, "blue": 345, "red": 297, "orange": 150}
+ ]
+}

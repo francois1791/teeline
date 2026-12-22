@@ -1,0 +1,41 @@
+{
+ "parcours": "hofhausen",
+ "nom": "Golf-Club Hof Hausen vor der Sonne",
+ "lieu": "Hofheim am Taunus (Hesse), Allemagne",
+ "site": "https://www.hofhausen.golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31207-hof-hausen-vor-der-sonne-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 347, "yellow": 330, "blue": 283, "red": 283, "orange": 266},
+  {"n": 2, "par": 4, "hcp": 11, "white": 339, "yellow": 323, "blue": 323, "red": 292, "orange": 279},
+  {"n": 3, "par": 3, "hcp": 15, "white": 178, "yellow": 178, "blue": 162, "red": 162, "orange": 162},
+  {"n": 4, "par": 4, "hcp": 9, "white": 352, "yellow": 331, "blue": 331, "red": 310, "orange": 268},
+  {"n": 5, "par": 3, "hcp": 17, "white": 176, "yellow": 166, "blue": 166, "red": 147, "orange": 136},
+  {"n": 6, "par": 4, "hcp": 5, "white": 386, "yellow": 376, "blue": 376, "red": 320, "orange": 320},
+  {"n": 7, "par": 5, "hcp": 1, "white": 520, "yellow": 496, "blue": 456, "red": 456, "orange": 456},
+  {"n": 8, "par": 5, "hcp": 7, "white": 483, "yellow": 464, "blue": 464, "red": 403, "orange": 383},
+  {"n": 9, "par": 4, "hcp": 3, "white": 381, "yellow": 360, "blue": 309, "red": 309, "orange": 291},
+  {"n": 10, "par": 4, "hcp": 18, "white": 295, "yellow": 281, "blue": 281, "red": 264, "orange": 255},
+  {"n": 11, "par": 3, "hcp": 16, "white": 144, "yellow": 135, "blue": 127, "red": 127, "orange": 116},
+  {"n": 12, "par": 5, "hcp": 4, "white": 519, "yellow": 494, "blue": 403, "red": 403, "orange": 385},
+  {"n": 13, "par": 4, "hcp": 14, "white": 343, "yellow": 330, "blue": 330, "red": 290, "orange": 273},
+  {"n": 14, "par": 4, "hcp": 8, "white": 355, "yellow": 343, "blue": 343, "red": 301, "orange": 289},
+  {"n": 15, "par": 4, "hcp": 2, "white": 402, "yellow": 383, "blue": 318, "red": 318, "orange": 300},
+  {"n": 16, "par": 3, "hcp": 10, "white": 197, "yellow": 178, "blue": 168, "red": 168, "orange": 147},
+  {"n": 17, "par": 4, "hcp": 6, "white": 357, "yellow": 347, "blue": 293, "red": 293, "orange": 284},
+  {"n": 18, "par": 5, "hcp": 12, "white": 441, "yellow": 431, "blue": 431, "red": 373, "orange": 365}
+ ]
+}

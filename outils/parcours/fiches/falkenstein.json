@@ -1,0 +1,39 @@
+{
+ "id": "falkenstein",
+ "nom": "Hamburger Golf-Club Falkenstein",
+ "club_court": "Falkenstein",
+ "court": "Hamburg Falkenstein",
+ "ville": "Hambourg",
+ "zone": "Hambourg",
+ "pays": "Allemagne",
+ "region": "Hambourg",
+ "cle": "golfFalkenstein",
+ "osm": {
+  "fichier": "hamburger-golfclub-e-v-falkenstein-w25201108.osm",
+  "way": "25201108"
+ },
+ "trous": {
+  "1": "885121342",
+  "2": "885121343",
+  "3": "885121344",
+  "4": "885121345",
+  "5": "885121346",
+  "6": "885121347",
+  "7": "885121348",
+  "8": "885121349",
+  "9": "885121350",
+  "10": "885121351",
+  "11": "885121352",
+  "12": "885121353",
+  "13": "885121354",
+  "14": "885121355",
+  "15": "885121356",
+  "16": "885121357",
+  "17": "885121358",
+  "18": "885121359"
+ },
+ "relief": "hh",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4940812177"
+}

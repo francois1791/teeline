@@ -1,0 +1,40 @@
+{
+ "parcours": "bethemont",
+ "nom": "Golf de Béthemont",
+ "lieu": "Poissy (Yvelines), France",
+ "site": "https://www.golfbethemont.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24254-bethemont-golf-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 351, "yellow": 324, "blue": 311, "red": 286},
+  {"n": 2, "par": 3, "hcp": 13, "white": 173, "yellow": 137, "blue": 125, "red": 107},
+  {"n": 3, "par": 4, "hcp": 1, "white": 371, "yellow": 356, "blue": 298, "red": 290},
+  {"n": 4, "par": 4, "hcp": 3, "white": 353, "yellow": 317, "blue": 303, "red": 265},
+  {"n": 5, "par": 3, "hcp": 15, "white": 145, "yellow": 119, "blue": 107, "red": 81},
+  {"n": 6, "par": 5, "hcp": 9, "white": 496, "yellow": 461, "blue": 450, "red": 419},
+  {"n": 7, "par": 3, "hcp": 17, "white": 144, "yellow": 131, "blue": 115, "red": 107},
+  {"n": 8, "par": 5, "hcp": 11, "white": 462, "yellow": 443, "blue": 425, "red": 403},
+  {"n": 9, "par": 5, "hcp": 5, "white": 438, "yellow": 419, "blue": 406, "red": 372},
+  {"n": 10, "par": 4, "hcp": 14, "white": 329, "yellow": 300, "blue": 285, "red": 220},
+  {"n": 11, "par": 5, "hcp": 8, "white": 470, "yellow": 455, "blue": 422, "red": 418},
+  {"n": 12, "par": 4, "hcp": 6, "white": 313, "yellow": 290, "blue": 274, "red": 244},
+  {"n": 13, "par": 3, "hcp": 12, "white": 145, "yellow": 144, "blue": 131, "red": 124},
+  {"n": 14, "par": 5, "hcp": 16, "white": 481, "yellow": 471, "blue": 456, "red": 417},
+  {"n": 15, "par": 4, "hcp": 2, "white": 351, "yellow": 337, "blue": 298, "red": 298},
+  {"n": 16, "par": 4, "hcp": 10, "white": 393, "yellow": 380, "blue": 372, "red": 339},
+  {"n": 17, "par": 3, "hcp": 18, "white": 155, "yellow": 140, "blue": 127, "red": 104},
+  {"n": 18, "par": 4, "hcp": 4, "white": 347, "yellow": 320, "blue": 274, "red": 270}
+ ]
+}

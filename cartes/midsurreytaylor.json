@@ -1,0 +1,39 @@
+{
+ "parcours": "midsurreytaylor",
+ "nom": "Royal Mid-Surrey Golf Club (J.H. Taylor)",
+ "lieu": "Richmond (Grand Londres), Angleterre",
+ "site": "https://www.rmsgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/33937-royal-mid-surrey-golf-club-j-h-taylor-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "red",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 10, "white": 200, "red": 183, "yellow": 160},
+  {"n": 2, "par": 5, "hcp": 6, "white": 486, "red": 465, "yellow": 459},
+  {"n": 3, "par": 4, "hcp": 12, "white": 336, "red": 325, "yellow": 313},
+  {"n": 4, "par": 4, "hcp": 8, "white": 339, "red": 332, "yellow": 326},
+  {"n": 5, "par": 3, "hcp": 18, "white": 133, "red": 126, "yellow": 120},
+  {"n": 6, "par": 4, "hcp": 2, "white": 369, "red": 347, "yellow": 315},
+  {"n": 7, "par": 4, "hcp": 14, "white": 313, "red": 303, "yellow": 293},
+  {"n": 8, "par": 3, "hcp": 16, "white": 169, "red": 169, "yellow": 152},
+  {"n": 9, "par": 4, "hcp": 4, "white": 390, "red": 375, "yellow": 351},
+  {"n": 10, "par": 4, "hcp": 5, "white": 401, "red": 361, "yellow": 347},
+  {"n": 11, "par": 3, "hcp": 17, "white": 137, "red": 129, "yellow": 122},
+  {"n": 12, "par": 4, "hcp": 1, "white": 416, "red": 410, "yellow": 386},
+  {"n": 13, "par": 4, "hcp": 15, "white": 290, "red": 280, "yellow": 251},
+  {"n": 14, "par": 5, "hcp": 13, "white": 477, "red": 448, "yellow": 434},
+  {"n": 15, "par": 4, "hcp": 3, "white": 417, "red": 401, "yellow": 385},
+  {"n": 16, "par": 3, "hcp": 11, "white": 189, "red": 175, "yellow": 156},
+  {"n": 17, "par": 4, "hcp": 7, "white": 385, "red": 375, "yellow": 365},
+  {"n": 18, "par": 4, "hcp": 9, "white": 368, "red": 358, "yellow": 297}
+ ]
+}

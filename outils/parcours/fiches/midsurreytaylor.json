@@ -1,0 +1,41 @@
+{
+ "id": "midsurreytaylor",
+ "nom": "Royal Mid-Surrey Golf Club",
+ "parcours": "J.H. Taylor",
+ "club_court": "Royal Mid-Surrey",
+ "court": "Mid-Surrey J.H. Taylor",
+ "ville": "Richmond",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfMidsurreytaylor",
+ "osm": {
+  "fichier": "royal-mid-surrey-golf-club-w4794012.osm",
+  "way": "4794012"
+ },
+ "trous": {
+  "1": "893423496",
+  "2": "893560233",
+  "3": "893560235",
+  "4": "893560236",
+  "5": "893692553",
+  "6": "893560239",
+  "7": "893560246",
+  "8": "893560253",
+  "9": "893554839",
+  "10": "893692554",
+  "11": "893692555",
+  "12": "893554820",
+  "13": "893554832",
+  "14": "893380459",
+  "15": "893380460",
+  "16": "893380465",
+  "17": "893380462",
+  "18": "893692548"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442089401894",
+ "note_carte": "Sur place, les départs blancs de cette carte sont noirs, les jaunes sont verts et les rouges sont bordeaux."
+}

@@ -1,0 +1,40 @@
+{
+ "id": "hanau",
+ "nom": "Golf-Club Hanau-Wilhelmsbad",
+ "club_court": "Hanau",
+ "court": "Hanau",
+ "ville": "Hanau",
+ "zone": "Hesse",
+ "pays": "Allemagne",
+ "region": "Hesse",
+ "cle": "golfHanau",
+ "osm": {
+  "fichier": "golf-club-hanau-wilhelmsbad-w186770916.osm",
+  "way": "186770916"
+ },
+ "trous": {
+  "1": "1570393446",
+  "2": "1570393447",
+  "3": "1570393448",
+  "4": "1570393449",
+  "5": "1570393450",
+  "6": "1570393451",
+  "7": "1570393452",
+  "8": "1570393457",
+  "9": "1570393469",
+  "10": "1570647887",
+  "11": "1570657661",
+  "12": "1570670736",
+  "13": "1570761884",
+  "14": "1570767793",
+  "15": "1570816462",
+  "16": "1570829313",
+  "17": "1570869567",
+  "18": "1570890651"
+ },
+ "relief": "he",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+496181180190",
+ "note_carte": "Des départs blancs, les trous 4 et 15 se jouent en par 4."
+}

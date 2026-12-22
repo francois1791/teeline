@@ -1,0 +1,39 @@
+{
+ "parcours": "coombehill",
+ "nom": "Coombe Hill Golf Club",
+ "lieu": "Kingston upon Thames (Grand Londres), Angleterre",
+ "site": "https://www.coombehillgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/32812-coombe-hill-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 289, "yellow": 265, "blue": 258},
+  {"n": 2, "par": 4, "hcp": 7, "white": 333, "yellow": 311, "blue": 283},
+  {"n": 3, "par": 4, "hcp": 3, "white": 375, "yellow": 366, "blue": 345},
+  {"n": 4, "par": 5, "hcp": 9, "white": 450, "yellow": 419, "blue": 386},
+  {"n": 5, "par": 5, "hcp": 5, "white": 412, "yellow": 407, "blue": 401},
+  {"n": 6, "par": 3, "hcp": 15, "white": 161, "yellow": 147, "blue": 128},
+  {"n": 7, "par": 4, "hcp": 11, "white": 317, "yellow": 302, "blue": 289},
+  {"n": 8, "par": 4, "hcp": 1, "white": 378, "yellow": 362, "blue": 351},
+  {"n": 9, "par": 3, "hcp": 13, "white": 168, "yellow": 150, "blue": 135},
+  {"n": 10, "par": 4, "hcp": 6, "white": 399, "yellow": 388, "blue": 374},
+  {"n": 11, "par": 4, "hcp": 2, "white": 372, "yellow": 358, "blue": 313},
+  {"n": 12, "par": 3, "hcp": 12, "white": 171, "yellow": 151, "blue": 134},
+  {"n": 13, "par": 4, "hcp": 16, "white": 308, "yellow": 293, "blue": 283},
+  {"n": 14, "par": 4, "hcp": 8, "white": 309, "yellow": 288, "blue": 279},
+  {"n": 15, "par": 5, "hcp": 14, "white": 452, "yellow": 445, "blue": 433},
+  {"n": 16, "par": 4, "hcp": 4, "white": 362, "yellow": 347, "blue": 313},
+  {"n": 17, "par": 3, "hcp": 18, "white": 130, "yellow": 117, "blue": 101},
+  {"n": 18, "par": 4, "hcp": 10, "white": 354, "yellow": 339, "blue": 328}
+ ]
+}

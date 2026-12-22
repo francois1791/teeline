@@ -1,0 +1,40 @@
+{
+ "id": "royalwimbledon",
+ "nom": "Royal Wimbledon Golf Club",
+ "club_court": "Royal Wimbledon",
+ "court": "Royal Wimbledon",
+ "ville": "Londres",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfRoyalwimbledon",
+ "osm": {
+  "fichier": "royal-wimbledon-golf-course-w5228072.osm",
+  "way": "5228072"
+ },
+ "trous": {
+  "1": "756336219",
+  "2": "756336227",
+  "3": "756336222",
+  "4": "756336223",
+  "5": "756336228",
+  "6": "756336221",
+  "7": "756336215",
+  "8": "756336213",
+  "9": "756336212",
+  "10": "756336214",
+  "11": "756336216",
+  "12": "756336224",
+  "13": "756336230",
+  "14": "756336226",
+  "15": "756336225",
+  "16": "756336217",
+  "17": "756336218",
+  "18": "756336229"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442089462125",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts et les rouges sont violets."
+}
