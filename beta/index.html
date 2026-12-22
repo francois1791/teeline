@@ -2249,12 +2249,14 @@ function pickCourse(){return new Promise(res=>{
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  const e0=history.state&&history.state.d;
-  if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
-  else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
-  else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
-  else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
-  if(window.TeeTel)TeeTel.pret(); // app iPhone : l'écran de lancement (le même trait) peut partir
+  const e0=history.state&&history.state.d,entree=()=>{
+    if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
+    else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
+    else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
+    else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
+  };
+  if(window.TeeTel)TeeTel.bords().then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
+  else entree();
   });}
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}

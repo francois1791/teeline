@@ -4,6 +4,14 @@ const dire = m => webkit.messageHandlers.tee.postMessage(m);
 
 /* Ce que la page demande au téléphone (index.html) */
 window.TeeTel = {
+  // la page apprend la place de l'heure (env(safe-area-inset-top)) quelques images après sa première ligne : on l'attend, une demi-seconde au plus, pour ne pas la dessiner trop haut (défaut 191872 de WebKit)
+  bords: () => new Promise(ok => {
+    const e = document.createElement('div'), fin = performance.now() + 500;
+    e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)';
+    document.documentElement.append(e);
+    const voir = () => (e.offsetHeight || performance.now() > fin ? (e.remove(), ok()) : requestAnimationFrame(voir));
+    voir();
+  }),
   pret: () => requestAnimationFrame(() => requestAnimationFrame(() => dire({ pret: true }))), // le premier écran est dessiné : celui de lancement peut partir
   trou: () => dire({ trou: true }), // la balle tombe dans le trou
 };
