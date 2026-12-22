@@ -2581,9 +2581,10 @@ function updateDist0(){
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');
   // pas de distance à montrer : les colonnes de chiffres partent, avec ce que VoiceOver en lisait (tant qu'il y en a une, on les garde : c'est elles qui roulent)
   const sans=t=>{remV.dataset.v='';remV.removeAttribute('role');remV.removeAttribute('aria-label');if(t)remV.textContent=t;else remV.innerHTML='<span class="n">—</span><span class="u">'+TeeU.u+'</span>';};
-  // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05) ;
+  // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05), jusqu'à ce que
+  // la balle soit posée au doigt : la distance est juste alors, et « position refusée » laissé là se lisait comme une balle refusée (francois, 22 déc.) ;
   // dans l'app iPhone, si la position est refusée, « · réglages » la suit : un toucher court dessus ouvre les réglages de Tee Line
-  const raison=mode==='game'&&demoOn&&!REV?gpsRaison:'';
+  const raison=mode==='game'&&demoOn&&!REV&&!auDoigt?gpsRaison:'';
   const sous=(t,ko)=>{const r=!!ko&&gpsReg;remS.textContent=t;if(r){const a=document.createElement('span');a.className='regl';a.textContent=tt('réglages');remS.append(' · ',a);}
     remS.classList.toggle('gpsKo',!!ko);remS.classList.toggle('gpsReg',r);};
   sous(REV?tt('trou pas fini'):raison||(demoOn?tt('touchez la carte'):tt('attente du GPS')),raison);
@@ -2593,10 +2594,11 @@ function updateDist0(){
    sous(raison||(onHole()?tt('au drapeau'):tt('hors du golf')),raison);}
   updatePlayer();if(mode==='game')gameCam();
 }
-let demoOn=false,gpsRaison='',gpsReg=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
+let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
+// auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
 function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
 let gpsFix=0; // heure du dernier bon point GPS (0 : aucun encore)
-/* app iPhone, position refusée ou localisation coupée : un toucher court sur la raison (« position refusée · réglages ») ouvre les réglages de Tee Line.
+/* app iPhone, GPS refusé ou coupé : un toucher court sur la raison (« GPS refusé · réglages ») ouvre les réglages de Tee Line.
    Appelée par le panneau-bouton, qui reçoit tous les touchers (la raison est posée dessus, sans les prendre) : l'appui long et le glisser marchent partout. */
 function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
   const el=document.getElementById('remS'),lien=el.querySelector('.regl');if(!lien)return false;
@@ -2610,20 +2612,20 @@ function startGps(){
   const ok=pos=>{
     const {longitude:lon,latitude:lat,accuracy}=pos.coords;
     // « Position exacte » coupée dans les réglages de l'iPhone : le point est à plusieurs centaines de mètres près, inutilisable pour jouer
-    if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison=tt('position approximative');gpsReg=false;gpsCell('demo');if(mode==='game')updateDist();}return;}
+    if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison=tt('GPS approximatif');gpsReg=false;gpsCell('demo');if(mode==='game')updateDist();}return;}
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
     if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
     if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk);gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
-    gpsFix=Date.now();demoOn=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
+    gpsFix=Date.now();demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
   };
   const ko=err=>{
     // signal perdu en cours de route (sous les arbres, téléphone en poche) : on garde la dernière position, sans passer en démo,
     // sinon un simple toucher sur la carte déplacerait la balle
     if(gpsFix&&err.code!==1){gpsAcc=null;gpsCell('');return;}
-    if(err.code===1)demo(err.coupee?tt('localisation coupée'):tt('position refusée'),GEO.natif);
+    if(err.code===1)demo(err.coupee?tt('GPS coupé'):tt('GPS refusé'),GEO.natif);
     else demo(tt('GPS indisponible'));
   };
   try{GEO.suivre(ok,ko,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
@@ -2662,7 +2664,7 @@ renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(
   if(!demoOn){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
 });
 let tapXY=null;
-function tryPlace(x,z){if(mode==='game'&&!inCourse(x,z)){toast(tt('Hors du golf : touchez un endroit du parcours.'));return false;}placePlayer(x,z,0);return true;}
+function tryPlace(x,z){if(mode==='game'&&!inCourse(x,z)){toast(tt('Hors du golf : touchez un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;toastEl.hidden=true;}placePlayer(x,z,0);return true;}
 
 function setAll(){setTerrain();uE.value=E;setHoles();updatePlayer();}
 setAll();
@@ -2760,9 +2762,10 @@ addEventListener('pointerdown',()=>{if(TR.on&&mode==='game'){trPhoto(350,0);TR.o
 /* 17 déc. (soir) : toucher le point GPS de l'en-tête pose la vue sur toi et la rapproche, comme « recentrer » sur une carte ; le retoucher rend la vue du trou */
 {const g=document.getElementById('gTagG');
  g.addEventListener('click',()=>{if(mode!=='game'||!G||REV||(VED&&VED.on)||MES.on)return;
+   const decale=GC.ox||GC.oz||GC.zm!==ZDEF,sansGps=demoOn&&gpsRaison;
+   if(sansGps)toast(gpsRaison[0].toUpperCase()+gpsRaison.slice(1),gpsReg&&window.TeeGeo.reglages?tt('Réglages'):'',()=>window.TeeGeo.reglages()); // pourquoi il manque
    if(GC.serre){serreFin();gameCam();return;}
-   const decale=GC.ox||GC.oz||GC.zm!==ZDEF;
-   if(GC.me&&!decale)GC.me=false;else{camReset();GC.me=true;if(!(player.visible&&avatar.visible))toast(tt('Pas de position GPS : la vue se pose sur la balle'));}
+   if(GC.me&&!decale)GC.me=false;else{camReset();GC.me=true;if(!sansGps&&!(player.visible&&avatar.visible))toast(tt('Pas de position GPS : la vue se pose sur la balle'));}
    camGlisse(650);gameCam();});
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.click();}});}
 
@@ -2831,7 +2834,7 @@ function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textConten
 document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
 cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
-function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
+function newGame(){auDoigt=false;G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
 startB.onclick=()=>{const old=load();if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox(tt('Nouvelle partie'),`${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?','Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?',h)} ${lostTxt(old)}`,old.owner?tt('Oui, recommencer'):tt('Oui, effacer et recommencer'),newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
@@ -2943,6 +2946,7 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast(tt("Balle droppée. Jouez, puis marquez la balle là où elle s'arrête."));return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
+  if(demoOn&&!auDoigt&&!sh.length){toast(tt('Touchez la carte pour placer votre balle.'));return;}
   if(!force&&!sh.length&&dd<10){toast(tt("Vous êtes encore au départ. Marquez la balle là où elle s'est arrêtée."),tt('Enregistrer quand même'),()=>addShot(true));return;}
   if(!force&&sh.length&&dd<5){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
   sh.push([...pos,'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
@@ -2974,7 +2978,7 @@ function noteOff(){if(noteOff.f)noteOff.f();}
  noteOff.f=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
  const marque=()=>{const n=curHole();if(G.done&&G.done[n])return;
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
-  noteOff();addShot(false);
+  noteOff();toastEl.hidden=true;addShot(false); // un message d'avant ne reste pas à côté du coup noté
   if(JSON.stringify(G.shots[n]||[])===av)return; // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
   const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;
   undoB.replaceChildren(ttc('défaire','Annuler'),document.createElement('i'));gb.classList.add('note');tNote=setTimeout(noteOff,5000);aidePlus('m');aide();};

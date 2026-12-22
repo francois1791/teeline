@@ -22,7 +22,7 @@ export const TECHNIQUES = /^(#|\.)[A-Za-z]|^(mailto|tel):|^[a-z]+[A-Z][A-Za-z0-9
 // textes tout en minuscules sans accent : ils ressemblent à des chaînes techniques, il faut les nommer un à un
 export const MINUSCULES_VUES = new Set(['+1 coup', '1 an', '1er trou', '3 mois', '6 mois', 'au drapeau', 'aucun refus', 'dans le dos', 'de droite', 'de face', 'de gauche',
   'encre seule, talus au trait', 'encre verte, liseré de couleur', 'hors du golf', 'hors du golf · km', 'il y a h', 'il y a min', 'le contributeur', 'le drapeau',
-  'le plus lisible au soleil', 'par défaut · relief vert sauge', 'position approximative', 'pour le prochain coup.', 'touchez la carte', 'trou pas fini',
+  'le plus lisible au soleil', 'par défaut · relief vert sauge', 'GPS approximatif', 'pour le prochain coup.', 'touchez la carte', 'trou pas fini',
   'haut · bas · cm', 'moy. % · 90 % sous %', 'coups sur trou']);
 // Un seul mot en minuscules sans accent ('coup', 'drapeau', 'par'…) : l'outil ne le balise jamais, car le même mot sert le plus
 // souvent de valeur technique. Quand il est affiché, on le balise à la main (retouches.txt). L'outil tient la liste des mots
