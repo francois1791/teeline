@@ -19,8 +19,8 @@ ICI=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
-MAJ={'credits.html':'21 décembre 2026','mentions-legales.html':'20 décembre 2026',
-     'confidentialite.html':'21 décembre 2026','conditions.html':'21 décembre 2026'}
+MAJ={'credits.html':'22 décembre 2026','mentions-legales.html':'20 décembre 2026',
+     'confidentialite.html':'22 décembre 2026','conditions.html':'22 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -235,7 +235,7 @@ def credits(langues=()):
          T('<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.',ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW"),ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0"),ext("https://www.geodaten.bayern.de","Bayerische Vermessungsverwaltung"),ccby(),ext("https://data.geobasis-bb.de/geobasis/daten/","GeoBasis-DE / LGB"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lgl-bw.de","LGL"),ext("https://www.geoportal-mv.de","GeoBasis-DE/M-V"),ccby(),ext("https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/","Landesamt für Vermessung und Geoinformation Schleswig-Holstein"),ext("https://opendata.lgln.niedersachsen.de","Landesamt für Geoinformation und Landesvermessung Niedersachsen"),ext("https://www.geodaten.sachsen.de","Landesamt für Geobasisinformation Sachsen"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lvermgeo.rlp.de","Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz"))))
      +d(T('Cartes de score'),
        P(T('Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.'),
-         T('Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l\'espace membre.',LIEN_MAIL)))
+         T('Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l\'app.',LIEN_MAIL)))
      +d(T('Vent'),
        P(T('Prévisions de {0}, l\'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l\'axe du trou.',ext("https://api.met.no/","MET Norway"),ccby())))
      +d(T('Clubs de golf'),
@@ -294,15 +294,15 @@ def conf(langues=()):
     return T('Confidentialité'),corps('confidentialite.html',T('Vos données'),
      ess((I_TEL,T('Sans compte, vos parties restent dans le téléphone'),T('Votre position aussi. L\'app télécharge seulement les cartes et le vent du parcours.')),
          (I_NON,T('Ni pub, ni suivi, ni revente'),T('Aucun outil de mesure d\'audience, aucun cookie de suivi.')),
-         (I_SUP,T('Tout effacer en un geste'),T('« Supprimer mon compte » efface tout, tout de suite et définitivement.')))
+         (I_SUP,T('Tout effacer en un geste'),T('Supprimer le compte efface tout, tout de suite et définitivement.')))
      +d(T('Qui est responsable'),
        responsable())
      +d(T('Ce que le compte enregistre'),UL(
        T('<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
        T('<b>Votre pseudo</b>, si vous en choisissez un.'),
-       T('<b>Le type de compte</b> (gratuit, abonné, VIP).'),
+       T('<b>Le type de compte</b> (membre ou contributeur VIP).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
-       T('<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.'),
+       T('<b>Les noms de vos invités</b>, si vous en ajoutez.'),
        T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.'),
        T('<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.'),
        T('<b>Votre demande pour devenir contributeur</b>, si vous en faites une.'),
@@ -327,7 +327,7 @@ def conf(langues=()):
      +d(T('Hors de l\'Union européenne'),
        P(T('Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.')))
      +d(T('Combien de temps'),UL(
-       T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.'),
+       T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l\'app, les efface immédiatement et définitivement.'),
        T('<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s\'effacent.'),
        T('<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.'))
        +P(T('Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.')))
@@ -344,7 +344,7 @@ def cond(langues=()):
      +d(T('Le compte'),
        P(T('Le compte est facultatif. Il sert à garder vos parties et vos statistiques d\'un appareil à l\'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.'),
          T('Si vous avez moins de 16 ans, demandez l\'accord d\'un parent avant de créer un compte.'),
-         T('Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L\'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.')))
+         T('Vous pouvez supprimer votre compte à tout moment, dans l\'app. L\'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.')))
      +d(T('Sur le parcours'),
        P(T('Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.'),
          T('Regardez autour de vous avant de jouer : l\'app ne voit ni les autres joueurs, ni les travaux, ni l\'orage.'),
