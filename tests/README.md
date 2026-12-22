@@ -46,7 +46,7 @@ Le bilan s'affiche à la fin. `npm run rapport` ouvre ensuite le détail dans le
 | `npm run test:base` | les règles d'accès de la base (qui peut lire ou écrire quoi), le vent de chaque parcours |
 | `npm run test:statique` | les fichiers : données de tous les parcours, secrets, app installable, projet iPhone |
 | `node --test statique/catalogue.test.mjs` | tous les parcours du catalogue, en une seconde, sans navigateur (à lancer après chaque parcours ajouté) |
-| `npx playwright test e2e/11-catalogue.spec.mjs --project=chromium` | tous les parcours ouverts un par un dans le navigateur (4 minutes pour 54 parcours) |
+| `npx playwright test e2e/11-catalogue.spec.mjs --project=chromium` | tous les parcours ouverts un par un dans le navigateur (7 minutes pour 161 parcours, trois à la fois) |
 | `npm run test:chromium` | l'app dans Chromium |
 | `npm run test:webkit` | l'app dans WebKit, le moteur de l'iPhone (sur le Mac) |
 | `npx playwright test e2e/04-partie.spec.mjs` | un seul fichier |
@@ -59,6 +59,10 @@ TEE_CHEMIN=/ npm test
 ```
 
 Autres réglages : `TEE_WORKERS=3` lance 3 tests en même temps (2 par défaut) ; `TEE_PORT` change le port du petit serveur local (8765 par défaut).
+`TEE_GPS=continu` : le faux GPS renvoie sa position deux fois par seconde, à 2 cm près, comme un vrai téléphone. Sans lui, un seul point est envoyé
+et les bugs que chaque nouveau point provoque ne se voient pas. `TEE_ANIM=1` : garde les animations
+(coupées d'habitude, pour aller plus vite). `TEE_GARDE` : pendant combien de secondes le navigateur peut garder un fichier
+sans le redemander (600 par défaut, comme GitHub Pages).
 
 ### Tester une autre copie de l'app
 
@@ -89,13 +93,18 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 | `e2e/04-partie.spec.mjs` | partie complète de 9 trous, gestes du panneau (touchers courts et bulle d'aide, appui long, « Annuler », glissé, double toucher), fermeture brutale, partie de 5 h, fuseau horaire, mode avion |
 | `e2e/05-compte.spec.mjs` | compte : code par e-mail, envoi des parties, mode avion, serveur en panne, déconnexion, suppression du compte |
 | `e2e/06-vitesse.spec.mjs` | temps de chargement en 4G lente, images par seconde (batterie), mémoire, réseau au repos |
-| `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau : parcours jamais ouvert (message « Pas de réseau »), parcours déjà ouvert (gardé avec sa carte), liste hors ligne de la future bascule |
+| `e2e/07-hors-ligne.spec.mjs` | l'app sans réseau : parcours jamais ouvert (message « Pas de réseau »), parcours déjà ouvert (gardé avec sa carte), liste hors ligne de la future bascule, mises en ligne pendant qu'on joue (`outils/site-modifiable.mjs`) |
 | `e2e/08-ecrans.spec.mjs` | 3 tailles d'iPhone, paysage, 4 styles de carte, captures de tous les écrans |
 | `e2e/09-robustesse.spec.mjs` | 300 gestes au hasard en pleine partie : touchers, appuis longs, glissés (le « singe ») |
 | `e2e/10-corrections.spec.mjs` | corrections P-01, P-03 et P-05 du rapport (GPS d'iOS avec un faux iPhone, liens dans l'app, raison du GPS sous la distance) ; sautés tant que l'app testée n'a pas ces corrections |
 | `e2e/11-catalogue.spec.mjs` | chaque parcours du catalogue : il s'ouvre avec sa carte, la partie démarre, la distance est juste, la balle se marque |
 | `e2e/12-app-legere.spec.mjs` | l'app iPhone ou Android légère (faux téléphone) : parcours absent de l'app téléchargé à la première ouverture, gardé, rejoué sans réseau, mis à jour quand le site change ; site web inchangé |
-| `base/` | base de test locale : ses règles d'accès (`regles-acces`), une ligne de vent par parcours (`vent`) |
+| `e2e/13-reperage-gps.spec.mjs` | avec un GPS qui n'arrête pas : Repérage, Mesurer, un coup qu'on déplace ; rien ne bouge tout seul |
+| `e2e/14-penalites.spec.mjs` | balle perdue, zone à pénalité, drop (compté, effacé, redemandé), balle déplacée avec sa pénalité |
+| `e2e/15-releves-revoir.spec.mjs` | à plusieurs téléphones : un drapeau relevé par un contributeur, validé ou refusé par le master, reçu par un joueur ; devenir contributeur ; revoir une partie sur la carte |
+| `e2e/16-chiffres.spec.mjs` | les chiffres de l'espace membre (fairways, greens, putts, drive, clubs) comparés à un calcul indépendant |
+| `e2e/17-reglages.spec.mjs` | mon sac et le club d'un coup, favoris, langue, style de la carte |
+| `base/` | base de test locale : ses règles d'accès (`regles-acces`), une ligne de vent par parcours (`vent`), chaque demande de l'app comparée au schéma (`demandes-app`) |
 | `statique/` | contrôles des fichiers, sans navigateur : les 4 premiers parcours en détail (`donnees`), tous les parcours du catalogue (`catalogue`), secrets, projet iPhone |
 | `outils/` | le petit serveur local, le faux Supabase, le catalogue des parcours (`catalogue.mjs`), les fonctions communes (`aide.mjs`) |
 
@@ -127,6 +136,19 @@ Deux choses changent souvent dans Tee Line. Les tests sont écrits pour suivre s
   est marquée), `dansLeTrou()` (panneau glissé à gauche, puis drapeau vert), `appuiPanneau()` et `glisserPanneau()` pour les cas particuliers,
   `rappelDuGeste()` (après un simple toucher, la bulle d'aide rappelle le geste).
   Si le geste change dans l'app, c'est le seul endroit à reprendre ; tous les tests de partie suivent.
+
+## Pièges déjà rencontrés
+
+- `page.waitForFunction` avec une fonction `async` rend la main tout de suite : utiliser `expect.poll`.
+- `context.route` coupe la copie des fichiers par le navigateur : les bugs de mise à jour sont alors invisibles. Pour eux, `outils/site-modifiable.mjs`,
+  dont la copie de l'app ne contient plus l'adresse du vrai serveur.
+- Un deuxième `goto` à la même adresse, ou un rechargement, rouvre le dernier écran (historique de `nav.js`).
+- Un lancement interrompu laisse son petit serveur ouvert. Le suivant refuse alors de partir (« port already used ») : fermer l'ancien, ou changer `TEE_PORT`.
+  Avant, il s'en servait sans le dire, et testait parfois une autre copie de l'app.
+- Lire ce qui se voit (`toBeVisible`), jamais un élément caché : des tests ont vérifié pendant des jours des textes que personne ne voyait.
+- Comparer les photos avant et après un ménage (`outils/langues/planches.mjs`, même échelle des deux côtés), et pas seulement les textes.
+- Pour compter les images de la carte, compter les passages où WebGL dessine, pas les effacements (deux par image).
+- Dans Chromium sans écran, le haut de la carte paraît coupé sur les captures seulement.
 
 ## Sécurité : ce que les tests ne font jamais
 

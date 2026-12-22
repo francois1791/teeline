@@ -5,6 +5,16 @@ Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modi
 
 **Mise à jour du 21 décembre.** Depuis ce rapport, P-01, P-03, P-05 et P-10 sont corrigés, P-07 en partie, et l'app est passée de 4 à 54 parcours. Le point à jour est dans la partie qui suit. Le reste du rapport décrit l'app du 19 décembre ; chaque problème corrigé y porte une ligne « Corrigé ».
 
+**Mise à jour du 22 décembre.** Nuit de contrôle sur la bêta v120 (161 parcours) : 25 corrections, prêtes dans la PR 87 (bêta v122, lot 101), ménage et état de la mémoire. Le rapport est dans [rapport-nuit-2026-12-22.md](rapport-nuit-2026-12-22.md).
+
+| État au 22 décembre | Points |
+| --- | --- |
+| Corrigés avec la PR 87 | P-04, P-06, P-08, P-09, P-11, P-14 (sauf la question du chiffrement, au premier envoi), P-16, P-17, P-18, P-22 |
+| Corrigés avant | P-01, P-03, P-05, P-10, P-12 (la page « Découvrir »), P-23 (réponse donnée), P-24 |
+| Mieux | P-15 : Le Phare en 4G lente, de 16,3 à 9,8 s |
+| Fermé | P-20 : le dessin des pentes, jamais allumé, est retiré |
+| Restent | P-02 (e-mails), P-07 (longueurs des trous), P-13 et P-21 (serveur), P-19 (choix de François) |
+
 ## Mise à jour du 21 décembre 2026
 
 Version relue : `main` au commit `1611276`, bêta v66 (nuit du 20 au 21 décembre). Ce qui a changé dans l'app depuis le 19 décembre : 54 parcours dans 21 régions (4 avant), un nouveau panneau de jeu (appui long pour marquer la balle, panneau glissé pour finir le trou, une bulle d'aide qui rappelle le geste), les distances en mètres ou en yards, le vent lu dans la base, les pages légales.

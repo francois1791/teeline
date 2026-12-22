@@ -293,6 +293,38 @@ test('serveur en panne, app laissée ouverte : nouvel essai après 1, puis 5, pu
   sansErreur(journal);
 });
 
+test('partie supprimée pendant une panne alors que son début est déjà sur le serveur : elle ne revient pas', async ({ page, journal }) => {
+  const faux = await fauxSupabase();
+  const { id: moi, user } = await faux.compte('oubli@test.invalid', { pseudo: 'Oubli' });
+  await faux.brancher(page);
+  await connecter(page, user);
+  await ouvrirParcours(page, 'imperatrice');
+  await demarrerPartie(page);
+  await jouerTrou(page, 'imperatrice', 1);
+  await expect.poll(async () => (await parties(faux, moi))[0]?.trous, { timeout: 15000, message: 'le trou 1 est arrivé' }).toBe(1);
+  const [p] = await parties(faux, moi);
+  // la panne arrive pendant le trou 2 : la suite attend dans le téléphone
+  faux.panne = true;
+  await page.locator('#nextTee').click();
+  await jouerTrou(page, 'imperatrice', 2);
+  await expect.poll(() => enFile(page)).toEqual([p.id]);
+  await page.goto(CHEMIN);
+  await ouvrirPartie(page, p.id);
+  await page.locator('#mpDelA').click();
+  await page.locator('#mpDelOk').click();
+  await expect(page.locator('#mp')).toBeHidden();
+  await expect(page.locator('#pickMb .mbP[data-a="partie"]')).toHaveCount(0);
+  expect(await parties(faux, moi), 'le serveur en a encore le début').toHaveLength(1);
+  // le serveur répond de nouveau : la partie s'efface là-bas aussi, et ne se montre pas entre-temps
+  faux.panne = false;
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect.poll(async () => (await parties(faux, moi)).length, { timeout: 15000, message: 'effacée du serveur' }).toBe(0);
+  await expect(page.locator('#pickMb .mbP[data-a="partie"]')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('tee.effacees')), 'plus rien à retenir').toBeNull();
+  sansAvertissementEnvoi(journal);
+  sansErreur(journal);
+});
+
 test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'espace membre', async ({ page, journal }) => {
   const faux = await fauxSupabase();
   const { id: moi, user } = await faux.compte('abandon@test.invalid', { pseudo: 'Abandon' });

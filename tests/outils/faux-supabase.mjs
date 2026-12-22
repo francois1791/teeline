@@ -71,8 +71,13 @@ export async function fauxSupabase() {
     if (!types[st.table]) throw Object.assign(new Error(`relation "public.${st.table}" does not exist`), { code: '42P01' });
     const t = `public.${nom(st.table)}`, vals = [];
     if (st.op === 'select') {
-      if (/[()!:]/.test(st.sel || '')) throw new Error(`le faux serveur ne gère pas les jointures : ${st.sel}`);
-      const cols = !st.sel || st.sel.trim() === '*' ? '*' : st.sel.split(',').map(x => nom(x.trim())).join(', ');
+      // la seule jointure de l'app : profils(colonnes), le joueur qui a écrit la ligne (colonne « auteur »), avec les règles de profils
+      const joint = x => {
+        const m = /^profils\(([\w, ]+)\)$/.exec(x);
+        if (!m) throw new Error(`le faux serveur ne gère pas cette jointure : ${x}`);
+        return `(select row_to_json(j) from (select ${m[1].split(',').map(c => nom(c.trim())).join(', ')} from public.profils q where q.id = ${t}.auteur) j) as profils`;
+      };
+      const cols = (st.sel || '*').split(/,(?![^(]*\))/).map(x => x.trim()).map(x => x === '*' ? '*' : /[()!:]/.test(x) ? joint(x) : nom(x)).join(', ');
       const where = filtres(st, vals);
       if (st.compte) {
         const n = Number((await tx.query(`select count(*) n from ${t}${where}`, vals)).rows[0].n);

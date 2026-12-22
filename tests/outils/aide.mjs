@@ -148,8 +148,9 @@ export async function menuPartie(page, action) {
   await page.locator(`#gMenu [data-m="${action}"]`).click();
 }
 
-// Mouvement réduit (préférence d'accessibilité de l'iPhone) : les animations sont sautées, les tests vont plus vite
-export const rapide = { reducedMotion: 'reduce' };
+// Mouvement réduit (préférence d'accessibilité de l'iPhone) : les animations sont sautées, les tests vont plus vite.
+// TEE_ANIM=1 les garde toutes (survol du trou, trait qui se dessine, chiffres qui roulent), comme sur le téléphone de la plupart des joueurs.
+export const rapide = { reducedMotion: process.env.TEE_ANIM ? 'no-preference' : 'reduce' };
 
 export function enregistrerCapture(nom) {
   fs.mkdirSync(CAPTURES, { recursive: true });

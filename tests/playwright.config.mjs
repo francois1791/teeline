@@ -31,5 +31,6 @@ export default defineConfig({
       launchOptions: { args: process.platform === 'linux' ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] } } },
     { name: 'webkit', use: { ...IPHONE } },
   ],
-  webServer: { command: 'node outils/serveur.mjs', url: `http://127.0.0.1:${PORT}/beta/`, reuseExistingServer: true, timeout: 20_000 },
+  // jamais un serveur déjà ouvert : il pourrait servir une autre copie de l'app, et les tests réussiraient sur la mauvaise version
+  webServer: { command: 'node outils/serveur.mjs', url: `http://127.0.0.1:${PORT}/beta/`, reuseExistingServer: false, timeout: 20_000 },
 });
