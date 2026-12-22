@@ -12,11 +12,12 @@
 // La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, etat?, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
 import {SCENES,CSS,poser as poserScene} from './decouvrir-scenes.js';
 import {profilLocal} from './clubs.js';
+import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 // guillemets et ponctuation double ne se séparent jamais de leur mot en fin de ligne
 const lie=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1');
 const DOC=()=>[
  {mot:tt('Jouer'),sujets:[
-  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris.')]},
+  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris.'),tt('Pour revenir à l’écran d’avant, tirez le trait vers la droite, ou touchez la flèche.')]},
   {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où vous jouez. Les distances suivent cette couleur.')]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est vous. Le grand chiffre, c’est la distance jusqu’au drapeau. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touchez « GPS » pour recentrer la carte sur vous.')]},
@@ -45,8 +46,6 @@ const connecte=()=>{const p=profilLocal();return !!p&&!p.anon;};
 const corps=s=>{const A=s.scenes||[s.id],p=t=>t?`<p>${lie(t)}</p>`:'';return A.map((a,i)=>`<div class="dScene" data-s="${a}"></div>${p(s.texte[i])}`).join('')+s.texte.slice(A.length).map(p).join('');};
 
 const $=id=>document.getElementById(id);
-const DOUX='cubic-bezier(.45,0,.25,1)';
-const calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate;
 const motAccueil=()=>document.querySelector('#pickList [data-act="decouvrir"] .hT');
 
 function style(){
@@ -71,7 +70,7 @@ function style(){
 .hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Mono",monospace;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
 .hDec .dFinS{height:34px}
 .hDec .dC:focus-visible,.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}
-.home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:52px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:50px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:14px!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:600 21px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
 .hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Mono",monospace}
@@ -111,7 +110,7 @@ const place=d=>{const b=[...d.querySelectorAll('.dU[aria-expanded="true"]')].fin
 function basculer(b){
   if(finir)finir();
   const pk=$('pick'),d=$('pickDec'),bi=d.querySelector('.dBi'),cat=b.classList.contains('dC'),etait=d.classList.contains('clos'),ouvrirB=b.getAttribute('aria-expanded')!=='true',net=calme();
-  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,avant=new Map(lignes().map(e=>[e,haut(e)])),b0=place(d);
+  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.filM,.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,avant=new Map(lignes().map(e=>[e,haut(e)])),b0=place(d);
   // ce qui se ferme : la catégorie ouverte avec tout ce qu'elle contient, ou le sujet ouvert
   const ferme=[...d.querySelectorAll(cat?'.dC[aria-expanded="true"]':'.dU[aria-expanded="true"]')].map(v=>{const z=zone(v),q=z.getBoundingClientRect();return {v,z,y:q.top,h:q.height};}),vieilles=scenes;scenes=[];
   vieilles.forEach(({s,oeil})=>{if(oeil)oeil.disconnect();s.arreter();});const jeter=()=>vieilles.forEach(({s})=>s.enlever());if(net)jeter();
@@ -130,38 +129,23 @@ function basculer(b){
 
 export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (nav.js)
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
-  style();const d=page(),el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
-  const poser=()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;
-    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div><button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
+  style();const d=page();
+  ouvrirPage(motAccueil(),net===true,()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));
+    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
-    d.querySelector('.hAllX').onclick=fermer;
+    d.querySelectorAll('.hAllX,.filF,.filM').forEach(b=>b.onclick=fermer);
     d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));b.dataset.gar==='0'?ranger():fermer();}); // l'accueil se redessine dessous, puis la page se ferme
     const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
-    poserOuv();
-    if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
-    ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-    d.querySelector('.dOuv').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:820,easing:DOUX,fill:'backwards'});
-    [...d.querySelectorAll('.dC,.dGar')].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:720+k*70,easing:'ease-out',fill:'backwards'}));};
-  if(!de){poser();return;}
-  pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
-  autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
-  setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
+    poserOuv();return d;},
+    ms=>{d.querySelector('.dOuv').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:ms+100,easing:DOUX,fill:'backwards'});sortir(d.querySelectorAll('.dC,.dGar'),ms,70);});}
 
+RENTRE.pickDec=()=>[...$('pickDec').children].filter(e=>!/hTi|filR|filM/.test(e.className)); // la balle orange aussi
 export function fermer(net){
-  const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden)return;if(finir)finir();d.classList.remove('loin');
-  const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient en fondu, sans le faire redescendre
-  const doux=net!==true&&!calme();
-  const poser=()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;
-    if(!de){if(doux)[...el.children].forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out',fill:'backwards'}));return;}const m=motAccueil();if(!m)return;const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
-    b.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-    const autres=[...el.children].filter(e=>e!==b);
-    autres.forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
-  if(!doux){poser();return;}
-  [...d.children].filter(e=>!de||!e.classList.contains('hTi')).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
-  setTimeout(poser,150);}
+  const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;if(finir)finir();d.classList.remove('loin');
+  fermerPage(d,net===true,RENTRE.pickDec(),motAccueil,()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;});}
 /* « Cacher » : la page se range. De bas en haut, chaque ligne rentre dans le trait, puis le titre dans son point ;
    le point descend jusqu'au premier mot de l'accueil, et les mots ressortent du trait un par un. */
 function ranger(){
@@ -169,7 +153,7 @@ function ranger(){
   pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
   const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
   const L=[...d.querySelectorAll('.dOuv,.dC,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
-  L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
+  replier(d);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
   const t1=260+Math.max(0,L.length-1)*50;
   if(haut)mot.animate([{clipPath:'inset(0 0 0 0)',transform:'none'},{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'}],{duration:340,delay:t1,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{const y=haut?pt.getBoundingClientRect().top:0; // page descendue : le point part du haut du trait
