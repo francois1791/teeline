@@ -56,8 +56,8 @@ TEXTES={
    'Scorecards',
  'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
    'Par, stroke indexes and hole lengths come from the scorecards published by the clubs. For a few courses, they were taken from golf directories until the club’s own card is available. The source of each scorecard is given in the course’s sources.',
- "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'espace membre.":
-   'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in Members.',
+ "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'app.":
+   'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in the app.',
  'Vent':
    'Wind',
  "Prévisions de {0}, l'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l'axe du trou.":
@@ -151,8 +151,8 @@ TEXTES={
    'No analytics tools, no tracking cookies.',
  'Tout effacer en un geste':
    'Erase everything in one go',
- '« Supprimer mon compte » efface tout, tout de suite et définitivement.':
-   '“Delete my account” erases everything, immediately and permanently.',
+ 'Supprimer le compte efface tout, tout de suite et définitivement.':
+   'Deleting your account erases everything, immediately and permanently.',
  'Qui est responsable':
    'Who is responsible',
  "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
@@ -163,12 +163,12 @@ TEXTES={
    '<b>Your email address</b>, only to send you the sign-in code. It is neither shown to other players nor used for advertising.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Your display name</b>, if you choose one.',
- '<b>Le type de compte</b> (gratuit, abonné, VIP).':
-   '<b>The account type</b> (free, subscriber, VIP).',
+ '<b>Le type de compte</b> (membre ou contributeur VIP).':
+   '<b>The account type</b> (member or VIP contributor).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
    '<b>A Face ID / Touch ID passkey</b>, if you turn it on. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
- '<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.':
-   '<b>The names of your guests</b>, if you are a subscriber and add any.',
+ '<b>Les noms de vos invités</b>, si vous en ajoutez.':
+   '<b>The names of your guests</b>, if you add any.',
  "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
    '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance and where the ball came to rest.',
  "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
@@ -217,8 +217,8 @@ TEXTES={
    'Accounts are stored in Paris. However, Supabase (Singapore, United States) and GitHub (United States) may process data outside the European Union, for example for technical support or backups. These transfers are covered by safeguards: the European Commission’s standard contractual clauses for Supabase, and the EU-U.S. Data Privacy Framework and standard contractual clauses for GitHub.',
  'Combien de temps':
    'For how long',
- '<b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.':
-   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. The <b>Delete my account</b> button (in “My account”) erases them immediately and permanently.',
+ "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement.":
+   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. <b>Deleting your account</b>, in the app, erases them immediately and permanently.',
  "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
    '<b>Backup copies</b>: 30 days at most, then they are erased.',
  "<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n'est pas envoyée.":
@@ -244,8 +244,8 @@ TEXTES={
    'The account is optional. It is used to keep your rounds and statistics across your devices. It is created with an email address that is your own. An account is personal.',
  "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
    'If you are under 16, ask a parent for permission before creating an account.',
- "Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
-   'You can delete your account at any time, in “My account”. The publisher may close an account that is used to harm the service or other players.',
+ "Vous pouvez supprimer votre compte à tout moment, dans l'app. L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
+   'You can delete your account at any time, in the app. The publisher may close an account that is used to harm the service or other players.',
  'Sur le parcours':
    'On the course',
  'Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.':
