@@ -22,6 +22,9 @@ export async function siteModifiable(use, { garde = 600 } = {}) {
     else if (/\.(html|js|png|webmanifest)$/.test(f)) fs.copyFileSync(de, vers);
     else if (/^(lidar|vendor|fonts|traces|data.*\.json)$/.test(f)) fs.symlinkSync(de, vers);
   }
+  // le vrai serveur des comptes n'est plus nulle part dans la copie : même un navigateur qui passerait par un autre chemin ne peut pas l'appeler
+  for (const d of [dossier, path.join(dossier, 'beta')]) for (const f of fs.readdirSync(d)) if (/\.(html|js)$/.test(f)) {
+    const p = path.join(d, f), t = fs.readFileSync(p, 'utf8'), n = t.replace(/[a-z]{20}\.supabase\.co/g, 'banc.invalid'); if (n !== t) fs.writeFileSync(p, n); }
   const port = await portLibre();
   const serveur = spawn('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), 'serveur.mjs')],
     { env: { ...process.env, TEE_APP: dossier, TEE_PORT: String(port), TEE_GARDE: String(garde) }, stdio: ['ignore', 'pipe', 'ignore'] });
