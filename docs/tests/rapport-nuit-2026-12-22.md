@@ -105,7 +105,7 @@ L'ancien relief et les pentes des greens ne servent plus à la bêta de cette nu
 
 - **Aujourd'hui : rien.** Tu es à la moitié de la place sur le site et à 3 % de la base.
 - **À l'ouverture au public : Supabase Pro, 25 $ par mois.** La version gratuite n'a pas de sauvegarde et se met en pause après une semaine sans visite. Nous avons monté notre propre sauvegarde. J'ai vérifié : elle réussit chaque matin, et chaque copie est gardée 30 jours.
-- **Le site et les cartes : chez OVH, offre Perso, 2,99 € HT par mois pour 100 Go.** À faire avant de vendre quoi que ce soit, car [GitHub interdit d'y héberger un commerce](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), ou quand le site dépassera 800 Mo.
+- **Le site et les cartes : chez OVH, offre Perso, 2,99 € HT par mois la première année (43 € TTC), puis environ 86 € TTC par an, pour 100 Go.** À faire avant de vendre quoi que ce soit, car [GitHub interdit d'y héberger un commerce](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), ou quand le site dépassera 800 Mo.
 
 ## Ce qui reste
 
