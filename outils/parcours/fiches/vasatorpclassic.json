@@ -1,0 +1,41 @@
+{
+ "id": "vasatorpclassic",
+ "nom": "Vasatorps Golfklubb",
+ "parcours": "Classic Course",
+ "club_court": "Vasatorp",
+ "court": "Vasatorp Classic",
+ "ville": "Helsingborg",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfVasatorpclassic",
+ "osm": {
+  "fichier": "vasatorps-golfklubb-r6003428.osm",
+  "rel": "6003428"
+ },
+ "trous": {
+  "1": "1144194100",
+  "2": "1144194364",
+  "3": "1144477988",
+  "4": "1144481668",
+  "5": "1144507388",
+  "6": "1144507398",
+  "7": "1144964242",
+  "8": "1144516073",
+  "9": "1144520145",
+  "10": "1144532632",
+  "11": "1144936248",
+  "12": "1144940954",
+  "13": "1144945757",
+  "14": "1144949063",
+  "15": "1144951727",
+  "16": "1144959034",
+  "17": "1144962043",
+  "18": "1144964243"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46424508500",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 58, bleus = 54, rouges = 47."
+}

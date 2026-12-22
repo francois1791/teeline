@@ -1,0 +1,40 @@
+{
+ "parcours": "kristianstadostra",
+ "nom": "Kristianstads Golfklubb (Östra banan)",
+ "lieu": "Åhus (Scanie), Suède",
+ "site": "https://www.kristianstadsgk.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37266-kristianstads-golf-club-east-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 455, "yellow": 442, "blue": 393, "red": 361},
+  {"n": 2, "par": 4, "hcp": 3, "white": 411, "yellow": 365, "blue": 353, "red": 299},
+  {"n": 3, "par": 3, "hcp": 11, "white": 192, "yellow": 170, "blue": 160, "red": 143},
+  {"n": 4, "par": 4, "hcp": 5, "white": 352, "yellow": 337, "blue": 324, "red": 278},
+  {"n": 5, "par": 4, "hcp": 7, "white": 358, "yellow": 324, "blue": 316, "red": 278},
+  {"n": 6, "par": 3, "hcp": 13, "white": 169, "yellow": 150, "blue": 139, "red": 115},
+  {"n": 7, "par": 4, "hcp": 15, "white": 308, "yellow": 308, "blue": 277, "red": 277},
+  {"n": 8, "par": 5, "hcp": 9, "white": 486, "yellow": 461, "blue": 419, "red": 391},
+  {"n": 9, "par": 4, "hcp": 1, "white": 367, "yellow": 347, "blue": 339, "red": 306},
+  {"n": 10, "par": 5, "hcp": 18, "white": 441, "yellow": 441, "blue": 421, "red": 411},
+  {"n": 11, "par": 3, "hcp": 2, "white": 161, "yellow": 138, "blue": 138, "red": 110},
+  {"n": 12, "par": 4, "hcp": 16, "white": 392, "yellow": 359, "blue": 326, "red": 285},
+  {"n": 13, "par": 4, "hcp": 10, "white": 294, "yellow": 278, "blue": 272, "red": 237},
+  {"n": 14, "par": 3, "hcp": 8, "white": 164, "yellow": 140, "blue": 117, "red": 92},
+  {"n": 15, "par": 4, "hcp": 4, "white": 294, "yellow": 273, "blue": 239, "red": 218},
+  {"n": 16, "par": 4, "hcp": 14, "white": 354, "yellow": 336, "blue": 311, "red": 299},
+  {"n": 17, "par": 4, "hcp": 6, "white": 349, "yellow": 341, "blue": 305, "red": 263},
+  {"n": 18, "par": 5, "hcp": 12, "white": 492, "yellow": 483, "blue": 423, "red": 418}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "sand",
+ "nom": "Sand Golf Club",
+ "lieu": "Bankeryd (Småland), Suède",
+ "site": "https://www.sandgolfclub.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37447-sand-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 400, "yellow": 366, "blue": 327, "red": 265},
+  {"n": 2, "par": 4, "hcp": 13, "white": 428, "yellow": 392, "blue": 345, "red": 313},
+  {"n": 3, "par": 4, "hcp": 5, "white": 355, "yellow": 316, "blue": 265, "red": 239},
+  {"n": 4, "par": 4, "hcp": 7, "white": 343, "yellow": 316, "blue": 286, "red": 255},
+  {"n": 5, "par": 4, "hcp": 17, "white": 311, "yellow": 296, "blue": 268, "red": 201},
+  {"n": 6, "par": 3, "hcp": 1, "white": 205, "yellow": 182, "blue": 150, "red": 113},
+  {"n": 7, "par": 5, "hcp": 3, "white": 529, "yellow": 491, "blue": 460, "red": 433},
+  {"n": 8, "par": 3, "hcp": 15, "white": 159, "yellow": 133, "blue": 123, "red": 97},
+  {"n": 9, "par": 5, "hcp": 11, "white": 495, "yellow": 450, "blue": 396, "red": 392},
+  {"n": 10, "par": 4, "hcp": 12, "white": 351, "yellow": 317, "blue": 297, "red": 261},
+  {"n": 11, "par": 5, "hcp": 6, "white": 446, "yellow": 416, "blue": 393, "red": 373},
+  {"n": 12, "par": 3, "hcp": 14, "white": 187, "yellow": 155, "blue": 127, "red": 98},
+  {"n": 13, "par": 4, "hcp": 18, "white": 317, "yellow": 292, "blue": 270, "red": 248},
+  {"n": 14, "par": 4, "hcp": 4, "white": 363, "yellow": 327, "blue": 295, "red": 264},
+  {"n": 15, "par": 4, "hcp": 2, "white": 350, "yellow": 320, "blue": 265, "red": 235},
+  {"n": 16, "par": 4, "hcp": 16, "white": 323, "yellow": 297, "blue": 252, "red": 224},
+  {"n": 17, "par": 3, "hcp": 8, "white": 152, "yellow": 137, "blue": 128, "red": 119},
+  {"n": 18, "par": 5, "hcp": 10, "white": 488, "yellow": 463, "blue": 430, "red": 409}
+ ]
+}

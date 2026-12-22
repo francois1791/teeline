@@ -1,0 +1,41 @@
+{
+ "id": "osterakeroster",
+ "nom": "Österåkers Golfklubb",
+ "parcours": "Öster by Stenson",
+ "club_court": "Österåker",
+ "court": "Österåker Öster",
+ "ville": "Åkersberga",
+ "zone": "Uppland",
+ "pays": "Suède",
+ "region": "Région de Stockholm",
+ "cle": "golfOsterakeroster",
+ "osm": {
+  "fichier": "osterakers-golfklubb-w122227918.osm",
+  "way": "122227918"
+ },
+ "trous": {
+  "1": "1563344469",
+  "2": "1563345310",
+  "3": "1563462737",
+  "4": "1563478947",
+  "5": "1563487462",
+  "6": "1563487475",
+  "7": "1563498944",
+  "8": "1563498959",
+  "9": "1563500286",
+  "10": "1563505105",
+  "11": "1563505120",
+  "12": "1563505129",
+  "13": "1563511025",
+  "14": "1563513587",
+  "15": "1563513595",
+  "16": "1563513608",
+  "17": "1563518134",
+  "18": "1563518152"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46854085165",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = V, jaunes = IV, bleus = III, rouges = II, orange = FT."
+}

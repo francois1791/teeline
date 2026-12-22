@@ -1,0 +1,41 @@
+{
+ "parcours": "linkoping",
+ "nom": "Linköpings Golfklubb",
+ "lieu": "Linköping (Östergötland), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37306-linkopings-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 316, "yellow": 310, "blue": 287, "red": 276, "orange": 220},
+  {"n": 2, "par": 4, "hcp": 6, "white": 384, "yellow": 351, "blue": 345, "red": 298, "orange": 268},
+  {"n": 3, "par": 3, "hcp": 16, "white": 153, "yellow": 136, "blue": 129, "red": 91, "orange": 78},
+  {"n": 4, "par": 5, "hcp": 8, "white": 456, "yellow": 446, "blue": 415, "red": 406, "orange": 353},
+  {"n": 5, "par": 3, "hcp": 18, "white": 155, "yellow": 135, "blue": 121, "red": 121, "orange": 85},
+  {"n": 6, "par": 5, "hcp": 2, "white": 468, "yellow": 459, "blue": 423, "red": 423, "orange": 304},
+  {"n": 7, "par": 3, "hcp": 14, "white": 172, "yellow": 155, "blue": 141, "red": 116, "orange": 100},
+  {"n": 8, "par": 4, "hcp": 12, "white": 344, "yellow": 325, "blue": 311, "red": 281, "orange": 242},
+  {"n": 9, "par": 4, "hcp": 4, "white": 362, "yellow": 357, "blue": 351, "red": 287, "orange": 241},
+  {"n": 10, "par": 5, "hcp": 3, "white": 482, "yellow": 454, "blue": 443, "red": 376, "orange": 359},
+  {"n": 11, "par": 3, "hcp": 15, "white": 111, "yellow": 111, "blue": 111, "red": 103, "orange": 100},
+  {"n": 12, "par": 4, "hcp": 11, "white": 296, "yellow": 296, "blue": 291, "red": 238, "orange": 164},
+  {"n": 13, "par": 4, "hcp": 7, "white": 393, "yellow": 369, "blue": 359, "red": 311, "orange": 245},
+  {"n": 14, "par": 5, "hcp": 1, "white": 520, "yellow": 511, "blue": 432, "red": 387, "orange": 351},
+  {"n": 15, "par": 4, "hcp": 13, "white": 352, "yellow": 342, "blue": 298, "red": 257, "orange": 227},
+  {"n": 16, "par": 3, "hcp": 17, "white": 145, "yellow": 135, "blue": 114, "red": 114, "orange": 114},
+  {"n": 17, "par": 4, "hcp": 5, "white": 347, "yellow": 337, "blue": 331, "red": 268, "orange": 268},
+  {"n": 18, "par": 4, "hcp": 9, "white": 387, "yellow": 387, "blue": 324, "red": 324, "orange": 324}
+ ]
+}

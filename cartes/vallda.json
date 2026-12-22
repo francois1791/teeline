@@ -1,0 +1,40 @@
+{
+ "parcours": "vallda",
+ "nom": "Vallda Golf & Country Club",
+ "lieu": "Vallda (Halland), Suède",
+ "site": "http://www.valldagolf.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37581-vallda-golf-country-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 340, "yellow": 305, "blue": 305, "red": 275},
+  {"n": 2, "par": 4, "hcp": 10, "white": 360, "yellow": 325, "blue": 325, "red": 295},
+  {"n": 3, "par": 4, "hcp": 14, "white": 335, "yellow": 325, "blue": 325, "red": 260},
+  {"n": 4, "par": 5, "hcp": 4, "white": 480, "yellow": 440, "blue": 440, "red": 415},
+  {"n": 5, "par": 3, "hcp": 18, "white": 115, "yellow": 115, "blue": 115, "red": 85},
+  {"n": 6, "par": 5, "hcp": 2, "white": 465, "yellow": 465, "blue": 420, "red": 410},
+  {"n": 7, "par": 4, "hcp": 6, "white": 380, "yellow": 355, "blue": 355, "red": 305},
+  {"n": 8, "par": 3, "hcp": 8, "white": 160, "yellow": 150, "blue": 120, "red": 120},
+  {"n": 9, "par": 4, "hcp": 16, "white": 320, "yellow": 310, "blue": 235, "red": 235},
+  {"n": 10, "par": 5, "hcp": 11, "white": 465, "yellow": 455, "blue": 455, "red": 430},
+  {"n": 11, "par": 3, "hcp": 5, "white": 160, "yellow": 140, "blue": 120, "red": 120},
+  {"n": 12, "par": 4, "hcp": 1, "white": 355, "yellow": 345, "blue": 345, "red": 295},
+  {"n": 13, "par": 4, "hcp": 17, "white": 405, "yellow": 370, "blue": 340, "red": 315},
+  {"n": 14, "par": 4, "hcp": 15, "white": 305, "yellow": 290, "blue": 290, "red": 215},
+  {"n": 15, "par": 3, "hcp": 13, "white": 150, "yellow": 135, "blue": 135, "red": 100},
+  {"n": 16, "par": 5, "hcp": 3, "white": 450, "yellow": 440, "blue": 405, "red": 375},
+  {"n": 17, "par": 4, "hcp": 9, "white": 375, "yellow": 350, "blue": 350, "red": 315},
+  {"n": 18, "par": 4, "hcp": 7, "white": 350, "yellow": 320, "blue": 320, "red": 290}
+ ]
+}

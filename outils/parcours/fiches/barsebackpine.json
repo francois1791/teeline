@@ -1,0 +1,44 @@
+{
+ "id": "barsebackpine",
+ "nom": "Barsebäck Resort",
+ "parcours": "Pine Course",
+ "club_court": "Barsebäck",
+ "court": "Barsebäck Pine",
+ "ville": "Löddeköpinge",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfBarsebackpine",
+ "osm": {
+  "fichier": "barsebacks-g-cc-r3145703.osm",
+  "rel": "3145703"
+ },
+ "trous": {
+  "1": "1068215778",
+  "2": "1068215782",
+  "3": "1068215786",
+  "4": "1068215790",
+  "5": "1068215794",
+  "6": "1068215813",
+  "7": "1068215809",
+  "8": "1068215812",
+  "9": "1068215811",
+  "10": "1068332957",
+  "11": "1068332962",
+  "12": "1068332966",
+  "13": "1068332971",
+  "14": "1068332980",
+  "15": "1068332983",
+  "16": "1068332987",
+  "17": "1068332990",
+  "18": "1068332994"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4646777060",
+ "decalage": [
+  5.5,
+  5
+ ]
+}
