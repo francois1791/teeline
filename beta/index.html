@@ -3271,7 +3271,7 @@ function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selSho
   shotBar.hidden=false;renderShots();}
 document.getElementById('shotX').onclick=()=>selectShot(-1);
 document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);openClub(i);};
-/* ---------- club du prochain coup : facultatif, choisi AVANT de taper (abonnés) ----------
+/* ---------- club du prochain coup : facultatif, choisi AVANT de taper (membres connectés) ----------
    petit rond sous le bouton nuit -> les clubs tombent en cascade ; le prochain « Coup » prend ce club */
 const clubFab=document.getElementById('clubFab'),clubVeil=document.getElementById('clubVeil'),clubMenu=document.getElementById('clubMenu');
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];

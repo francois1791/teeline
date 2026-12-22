@@ -11,7 +11,7 @@ export const OBJETS_HORS_BALISES = ['COURSES', 'COURT', 'REGIONS'];
 // cartouches d'étude des pistes de carte (carte.js) : aucun des quatre styles livrés ne les affiche
 export const FONCTIONS_HORS_BALISES = ['mesCard', 'profileBand', 'landingCard', 'blindDraw', 'greenBunkers'];
 // valeurs techniques comparées dans le code, qui s'écrivent comme un texte affiché ailleurs (genre d'un coup : 'drop')
-export const COMPARAISONS_TECHNIQUES = ['drop'];
+export const COMPARAISONS_TECHNIQUES = ['drop', 'DR', 'PT'];
 
 // noms propres : jamais traduits, jamais balisés
 export const NOMS_PROPRES = /^(Tee Line( β)?|Face ID|MET Norway|© OpenStreetMap( · IGN)?|OpenStreetMap|Apple|VIP|Master|GPS|Driver|Putter|(Pitching|Gap|Sand|Lob) wedge)$/;

@@ -17,9 +17,9 @@ RACINE = os.path.dirname(ICI)
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
        'conditions.html', 'membre.js', 'mesparties.js', 'nav.js', 'langue.js', 'langues/en.js',
-       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js',
+       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js',
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES] + \
-      [f'img/decouvrir/{n}-{lg}.jpg' for n in ('trou', 'coups', 'membre') for lg in ('fr', 'en')]  # images de la page Découvrir
+      [f'img/decouvrir/{n}.jpg' for n in ('trou', 'green', 'parcours', 'style-sauge', 'style-carnet', 'style-lisere', 'style-talus')]  # images de la page Découvrir
 
 # dans la bêta, les données, les tracés, les polices et les bibliothèques sont un cran plus haut
 CHEMINS = {
@@ -48,7 +48,7 @@ CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js'
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
-         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js'] + \
+         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
         [f'lidar/phare/{f}' for f in ('dem_mesh.f32', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json')]
 
