@@ -1,14 +1,13 @@
 // Tee Line : les scènes animées de « Découvrir ». Une scène = un petit écran de 317 points de large et ce qui s'y passe.
 // Rien n'est filmé : tout est dessiné à chaque image par decouvrir-toile.js, à partir de nos cartes (decouvrir-carte.js).
-// Une seule scène sert donc à toutes les langues et aux deux unités. Les statistiques sont à part : decouvrir-stats.js.
+// Une seule scène sert donc à toutes les langues et aux deux unités.
 // Deux cadres seulement, à la proportion de la page (1,35, voir decouvrir.js) : HAUT = 317 × 428, PETIT = 317 × 317. Une scène prend l'un des deux.
 import {W,HAUT,PETIT,IK,PP,AC,MU,GRIS,VERT,LN,borne,sort,entre1,droit,va,la,ressort,mix,suite,dist,des,DROIT,m15,vue,vues,ecran,cadre,boite,rond,trait,filet,double,mot,cap,large,roule,compteur,
-  carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,panneau,bouton,toile,projeter} from './decouvrir-toile.js';
+  CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,panneau,bouton,toile,projeter} from './decouvrir-toile.js';
 import {TROUS,DEPARTS1,LONG1,COS,ICI} from './decouvrir-carte.js';
-import {SCENES_STATS,filmer,DEP15,APP15,CSS} from './decouvrir-stats.js';
-export {CSS};
 const u=()=>TeeU.u,IMG='img/decouvrir/';
-export const SCENES={...SCENES_STATS};
+export {CSS};
+export const SCENES={};
 /* ---------- les scènes dessinées image par image (moteur : decouvrir-toile.js) ---------- */
 // Une scène montre UNE idée : un geste et ce qu'il produit. Le reste se lit dans le texte du sujet.
 // Écrire une scène : SCENES.nom = () => ({h: HAUT ou PETIT, T: durée de la boucle, fixe: instant montré si les animations sont coupées,
@@ -186,7 +185,7 @@ SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de
     const sens=i%2,x=W*(sens?1-k:k),p=(i+3)%4;cadre(0,0,W,h,()=>im(p));cadre(sens?x:0,0,sens?W-x:x,h,()=>im(i));if(k<1)filet(x-.75,0,1.5,1,IK,h);
     filet(0,h,W);roule(t+P,[[0,S[3][1]],...S.map((q,j)=>[P*(j+1)+.55,q[1]])],18,h+35,{s:18,f:1});S.forEach((_,j)=>{const a=j===i?k:j===p?1-k:0;boite(W-18-(4-j)*22,h+26,14,3+a*3,`rgba(43,42,38,${.25+.75*a})`);});}};};
 
-/* 3 · Compte (les statistiques, « impacts » et « clubs », sont plus bas) */
+/* 3 · Compte */
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   return {h:PETIT,T,fixe:10.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
@@ -225,6 +224,50 @@ SCENES.drapeau=()=>{const h=PETIT-58,V=vue(m15(-2,386),8,W/2,h/2+12),N=[-6.6,392
       rond(e[0]+2,e[1]+1,3+3*sa,'rgba(43,42,38,.2)');drapeau([e[0],e[1]-sa*34],t);});
     filet(0,h,W);roule(t,[[0,tt('Au drapeau du jour')],[2.9,tt('Le téléphone relève sa place')],[7.4,tt('Le drapeau bouge pour tous')],[11.6,tt('Au drapeau du jour')]],18,h+35,{s:18,f:1});}};};
 
+/* les statistiques : les impacts, puis les clubs */
+// les coups de toutes les parties sur le trou 15, inventés : x, y en mètres, et 1 si le coup est au bon endroit (fairway ou green)
+const DEP15=[[-17,205,1],[-29,243,1],[-23,203,1],[-8,234,0],[-39,205,1],[-16,238,1],[-9,252,1],[-26,224,1],[-26,270,1],[-37,213,1],[-20,228,1],[-23,220,1],[-13,231,1],[-19,245,1],[-13,196,0],[-24,202,1]],
+  APP15=[[-12,371.1,0],[3.7,360.2,0],[-3.2,360.6,0],[7.4,383.9,1],[9.5,377.2,0],[1.4,379.3,1],[-8.3,383.4,1],[-12.7,378.6,0],[3.9,382.5,1],[-5.5,402.8,0],[-1.5,376.4,1],[-0.6,377,1],[-5.3,378.7,1],[15.2,382.2,0],[-0.5,388.4,1],[15.1,379.9,0]];
+// quand le coup i se pose, pour N coups qui tombent en d secondes, de plus en plus serrés
+const pluie=(a,d,N,e)=>Array.from({length:N},(_,i)=>a+d*(i/N)**e);
+
+// chaque balle part, vole et laisse sa marque ; la vue suit le fairway jusqu'au green, où tombent les approches
+SCENES.impacts=()=>{const h=HAUT-44,A=vue(m15(0,0),.86,182,h-14),B=vue(m15(-2,384),4.8,W/2,196),T=15.6,L=[[0,0],[-23.7,242.4],PIN],
+    dD=1,dA=.95,tD=pluie(.4,3.6,DEP15.length,.82),tA=pluie(6.6,2.9,APP15.length,.85),n=(P,t0,d,t,bon)=>P.reduce((a,q,i)=>a+(q[2]===bon?va(t,t0[i]+d,t0[i]+d+.22):0),0);
+  return {h:HAUT,T,fixe:11.4,alt:tt('Tous vos départs tombent un à un sur le trou, puis la vue descend sur le green où tombent vos approches.'),
+  dessin(t){const v=vues(t,[[5.3,A],[7.3,B],[11.9,B],[13.9,A]]),e=q=>ecran(v,m15(q[0],q[1])),O=e(L[0]);
+    // la marque : elle s'écrase, un cercle s'en va ; à la fin elle se retire, la première arrivée d'abord
+    const marques=(P,t0,d,fin,pas,carre)=>P.forEach((q,i)=>{const a=t0[i]+d,s=ressort(t,a,.5)*(1-va(t,fin+i*pas,fin+i*pas+.34));if(s<=0)return;const [x,y]=e(q),c=q[2]?IK:AC,o=va(t,a,a+.6,sort);
+      if(o<1)rond(x,y,4+17*o,null,q[2]?`rgba(43,42,38,${.5*(1-o)})`:`rgba(228,87,46,${1-o})`,1.4);if(carre){const z=5*s;boite(x-z,y-z,2*z,2*z,c,PP);}else rond(x,y,6*s,c,PP,1.6);});
+    cadre(0,0,W,h,()=>{carte(v);for(let i=1;i<3;i++)trait(e(L[i-1]),e(L[i]),1,{e:1,tirets:[2,5]});
+      marques(DEP15,tD,dD,13.9,.045);marques(APP15,tA,dA,11.5,.03,1);drapeau(e(PIN),t);
+      DEP15.forEach((q,i)=>vol(O,e(q),va(t,tD[i],tD[i]+dD,k=>1-(1-k)**1.5),{h:62+26*des(i),s:.85,dev:(des(i+40)-.5)*46}));
+      // l'approche vient de là où son départ s'est arrêté, sous le bord de l'image
+      APP15.forEach((q,i)=>vol(e(DEP15[i]),e(q),va(t,tA[i],tA[i]+dA,k=>1-(1-k)**1.3),{h:150,s:1.15,dev:(des(i+70)-.5)*90}));});
+    etiquette(12,12,TI(15,4));filet(0,h,W);
+    // dessous, le compte : les départs, puis les approches prennent leur place
+    const b=va(t,5.9,6.7)*(1-va(t,12.4,13.2)),reD=1-va(t,13.9,14.9),reA=1-va(t,11.5,12.3);
+    const ligne=(y,carre,noms,N)=>noms.forEach((m,i)=>{const x=i?168:24,c=i?AC:IK;if(carre)boite(x-5,y-9,10,10,c,PP);else rond(x,y-4,6,c,PP,1.6);const l=cap(x+12,y,m,{s:9.5,k:.1});compteur(x+22+l,y+.6,N[i],14,IK,600);});
+    cadre(0,h+1,W,43,()=>{if(b<1)ligne(h+27-b*44,0,[tt('Fairway'),tt('à côté')],[n(DEP15,tD,dD,t,1)*reD,n(DEP15,tD,dD,t,0)*reD]);if(b>0)ligne(h+27+(1-b)*44,1,[tt('Green'),tt('à côté')],[n(APP15,tA,dA,t,1)*reA,n(APP15,tA,dA,t,0)*reA]);});}};};
+
+// les clubs : chaque coup file sur la ligne de son club, puis la barre l'absorbe ; la moyenne et le plus long coup suivent
+SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybride 4'),165,186],[tt('Fer 5'),155,171],[tt('Fer 7'),139,152],[tt('Fer 9'),119,130],['Pitching wedge',98,109],['Sand wedge',62,78]],N=C.length,R=30.5,y0=56,x0=122,k=.46,T=12.4,
+    // la moyenne après chaque coup, en part de la moyenne finale ; et le coup lui-même (le quatrième est le plus long)
+    MO=[.72,.8,.86,.92,.96,1],CO=[.72,.88,.98,1.1,1.04,1],V=.5,quand=(r,i)=>.6+i*1.08+((r*5)%8)*.125,fin=r=>10+r*.07,
+    D=C.map(([,mo,mx],r)=>{let plus=0;return MO.map((q,i)=>{const d=i===3?mx:Math.min(mx,mo*CO[i]),L=[plus,plus=Math.max(plus,d)];return {t:quand(r,i),d,q:mo*q,avant:i?mo*MO[i-1]:0,L};});}),
+    mots=n=>ttcn('club',n,'{n} coup','{n} coups').replace(String(n),'').trim();
+  return {h:PETIT,T,fixe:8.8,alt:tt('Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.'),
+  dessin(t){mot(18,36,tt('Clubs'),{s:20,f:1});
+    const nb=D.flat().reduce((a,q)=>a+va(t,q.t+V-.04,q.t+V+.1),0)*(1-va(t,10,11.2)),n0=Math.round(nb),l=mot(W-18,35,mots(n0),{s:12,r:1,col:MU});compteur(W-18-l-7-6.876*String(n0).length,35,nb,12,MU);
+    double(18,y0-8,W-36);
+    C.forEach(([nom],r)=>{const y=y0+r*R,m=y+15,re=1-va(t,fin(r),fin(r)+.85),Q=D[r];if(r<N-1)filet(18,y+R-1,W-36,1,LN);mot(18,y+19.5,nom,{s:nom.length>12?11:12.5});
+      let mo=0,mx=0,v=0;for(const q of Q){const a=q.t+V;if(t<=a)break;mo=mix(q.avant,q.q,ressort(t,a,.62));mx=mix(q.L[0],q.L[1],va(t,a-.02,a+.34,sort));v=mix(rd(q.avant||q.q),rd(q.q),va(t,a,a+.42));}
+      mo*=re;mx=Math.max(mx*re,mo);boite(x0,m-6,mo*k,12,IK);if(mx*k>1){filet(x0,m,mx*k);filet(x0+mx*k,m-4,1,1,IK,9);}
+      for(const q of Q){const a=q.t+V;if(t<q.t||t>a+.5)continue;const f=va(t,q.t,a,sort),g=va(t,a+.12,a+.5),x=x0+k*mix(q.d*f,q.q,g),s=4.4*Math.min(1,(t-q.t)/.08)*(1-g),tr=(1-f)*46;if(tr>1)filet(Math.max(x0,x-tr),m-1,x-Math.max(x0,x-tr),1,'rgba(228,87,46,.55)',2);boite(x-s,m-s,2*s,2*s,AC,PP);}
+      // la distance prend la place du tiret, et la lui rend
+      const p=va(t,Q[0].t+V-.05,Q[0].t+V+.35)*(1-va(t,fin(r),fin(r)+.5));cadre(W-80,y+3,64,24,()=>{const Y=y+19.5,o=7.1625;if(p<1)mot(W-18,Y-24*p,'–',{s:12.5,w:600,r:1});if(p>0){const w=mot(W-18,Y+24*(1-p),u(),{s:12.5,w:600,r:1});compteur(W-18-w-o-o*String(Math.round(v)).length,Y+24*(1-p),v,12.5,IK,600);}});});
+    filet(x0,y0,1,1,IK,N*R-1);double(18,y0+N*R,W-36);}};};
+
 /* 4 · Fast play */
 SCENES.verrou=()=>{const T=11,k=t=>va(t,1,8.2,entre1)*(1-va(t,9.2,10.6));
   return {h:PETIT,T,fixe:5,alt:tt('L’écran verrouillé de l’iPhone : la distance au drapeau descend pendant que le joueur marche.'),
@@ -248,4 +291,4 @@ SCENES.ouverture=(h=600)=>{const k=Math.min(1.45,(h-52)/400),o=[W-3-21.2*k,h-12-
       if(t>=t3&&t<t3+1){const r=va(t,t3+.25,t3+.85),b=mix(A,P,r);balle(b,1-va(t,t3+.82,t3+1));}});}};};
 
 // pose une scène dans « ou » (val : ce que la scène attend, la hauteur pour l'ouverture) ; rend de quoi la lancer, l'arrêter et l'enlever
-export function poser(ou,nom,calme,val){const s=SCENES[nom]&&SCENES[nom](val);return s?(s.dessin?projeter:filmer)(ou,s,calme):null;}
+export function poser(ou,nom,calme,val){const s=SCENES[nom]&&SCENES[nom](val);return s?projeter(ou,s,calme):null;}
