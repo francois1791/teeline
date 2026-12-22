@@ -180,6 +180,7 @@ export function fauxServeur({ maintenant, golfs }) {
       if (st.token !== CODE) return { data: { user: null, session: null }, error: { message: 'Token has expired or is invalid', status: 403, code: 'otp_expired' } };
       let u = T.users.find(x => (x.email || '').toLowerCase() === String(st.email).toLowerCase());
       if (!u) { u = { id: uid(9), email: st.email, is_anonymous: false, created_at: iso(maintenant) }; T.users.push(u); T.profils.push({ id: u.id, pseudo: null, type_compte: 'gratuit', contributeur: false, vip_depuis: null, cree_le: iso(maintenant) }); }
+      if (st.op === 'apple') u.app_metadata = { providers: ['apple'] };
       return { data: { user: { ...u }, session: { user: { ...u } } }, error: null };
     }
     if (st.op === 'utilisateur') { const u = T.users.find(x => x.id === st.uid); return { data: { user: u ? { ...u } : null }, error: u ? null : { message: 'User not found', status: 404 } }; }

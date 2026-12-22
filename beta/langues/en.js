@@ -290,6 +290,7 @@ TeeL.dico('en', {
 'Pour confirmer, tape <b>SUPPRIMER</b> :': 'To confirm, type <b>DELETE</b>:',
 'Tape SUPPRIMER pour confirmer': 'Type DELETE to confirm',
 'Ton compte a été supprimé.': 'Your account has been deleted.',
+'Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».': 'Your account has been deleted. To remove it from Apple too: iPhone Settings, your name, “Sign in with Apple”, Tee Line, “Delete”.',
 'Apple ne répond pas. Ton iPhone est-il connecté à ton compte Apple ?': 'Apple is not responding. Is your iPhone signed in to Apple?',
 'La connexion Apple n’est pas encore en service.': 'Signing in with Apple is not available yet.',
 'Trop de demandes. Attends une minute puis réessaie.': 'Too many requests. Wait a minute, then try again.',
