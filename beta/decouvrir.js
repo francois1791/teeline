@@ -31,7 +31,7 @@ const DOC=()=>[
  {mot:tt('Compte'),sujets:[
   {id:'stats',scenes:['impacts','clubs'],mot:tt('Statistiques'),texte:[tt('Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.'),tt('Touchez un coup pour choisir son club : vos distances se précisent à chaque partie. Plus vous jouez, plus les statistiques en disent.')]},
   {id:'devenir',compte:1,mot:tt('Ouvrir un compte'),texte:[tt('Une adresse e-mail, un code à six chiffres. Pas de mot de passe. « Statistiques » arrive sur l’accueil, et vos parties y sont gardées.'),tt('Sans compte, vous jouez partout : la partie reste 24 heures dans le téléphone.')]},
-  {id:'message',mot:tt('Signaler un problème'),texte:[tt('Un bunker qui a disparu, un départ déplacé, une idée : écrivez-nous quelques mots depuis Réglages. Nous vérifions, puis la carte est corrigée.')]},
+  {id:'message',mot:tt('Problème ou suggestion'),texte:[tt('Un bunker qui a disparu, un départ déplacé : écrivez-nous quelques mots depuis Réglages, « Signaler un problème ». Nous vérifions, puis la carte est corrigée.'),tt('Une idée, un parcours à ajouter : c’est au même endroit.')]},
   {id:'drapeau',mot:tt('Le mode contributeur'),texte:[tt('Le contributeur place les drapeaux et les départs du jour. Nous validons, et ils bougent pour tous les joueurs.'),tt('La demande se fait dans Réglages, « Signaler un problème », puis « Devenir contributeur ».')]}]},
  {mot:tt('Fast play'),sujets:[
   {id:'verrou',mot:tt('L’écran verrouillé'),etat:tt('En préparation'),texte:[tt('Sur iPhone, la distance au drapeau, le nombre de coups et le vent se liront sans ouvrir l’app.')]},

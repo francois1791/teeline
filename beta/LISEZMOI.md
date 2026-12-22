@@ -329,7 +329,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Les statistiques** (`impacts`, `clubs`) gardent leur moteur d'avant, dans `decouvrir-stats.js` : francois les aime telles quelles.
   - **Ouvrir, fermer** (`basculer()`) : les lignes s'écartent d'un seul mouvement et le contenu se découvre entre elles. La balle orange roule sur le trait jusqu'au mot ouvert ; le tiret des sous-catégories est retiré.
   - **L'ouverture** (`SCENES.ouverture`, dans `.dOuv`) : tant qu'aucune catégorie n'est ouverte (classe `clos`), un trou se joue à droite des mots. Elle se retire sur un téléphone couché.
-  - **Ne montrer que ce qui existe** : « Améliorer les parcours » montrait une carte jointe à un message, ce que l'app ne fait pas. Le sujet s'appelle « Signaler un problème » (`message`) et montre le vrai formulaire.
+  - **Ne montrer que ce qui existe** : « Améliorer les parcours » montrait une carte jointe à un message, ce que l'app ne fait pas. Le sujet s'appelle « Problème ou suggestion » (`message`) et montre le vrai formulaire, « Signaler un problème », avec deux messages : un bunker disparu, puis un parcours demandé.
   - Cache v136, racine v122.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
