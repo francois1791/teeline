@@ -233,10 +233,9 @@ export const ECRANS = [
     await S.$('#accMoi').click(); await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
     await S.photo('supprimer-compte', 'Supprimer le compte');
     await S.$('#accDelNo').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' });
-    await membre(S, '#mb-je .mbAb');
+    await membre(S, '#mbTr .mbBa');
     await S.photos('membre', 'Espace membre d’un membre', '#pick');
-    await S.$('#mb-je [data-a="abo"]').click(); await S.attendre(300);
-    await S.photo('membre-abonnement', 'Espace membre : l’abonnement');
+    await S.defiler('#pick', 'haut');
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail', 'Une partie, trou par trou', '#mp');
     await S.$('#mpDelA').click(); await S.$('#mpDelNo').waitFor();

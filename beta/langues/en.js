@@ -460,8 +460,6 @@ TeeL.dico('en', {
 'Approches': 'Approaches',
 'Départs': 'Tee shots',
 'Petit jeu': 'Short game',
-'Abonne-toi pour voir plus': 'Subscribe to see more',
-'Tes courbes, tes clubs, tes impacts sur chaque trou.': 'Your trends, your clubs, where your shots land on every hole.',
 'Gauche': 'Left',
 'Droite': 'Right',
 'Perdues': 'Lost',
@@ -503,8 +501,6 @@ TeeL.dico('en', {
 'Birdies ou mieux': 'Birdies or better',
 'Plus long putt rentré': 'Longest putt holed',
 'Records': 'Records',
-'Devenir abonné': 'Subscribe',
-'L’abonnement arrive bientôt.': 'Subscriptions are coming soon.',
 
 /* ---------- styles.js · styles de carte ---------- */
 'Sauge complet': 'Full sage',

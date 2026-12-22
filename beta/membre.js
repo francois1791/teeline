@@ -5,7 +5,7 @@
 // Les calculs sont dans statistiques.js, la carte de score d'une partie (« Voir les coups ») dans mesparties.js.
 // La rubrique Swing (montre) viendra quand on saura quelles mesures elle donne.
 import {ON} from './compte.js';
-import {profilLocal,estAbonne,CLUB} from './clubs.js';
+import {profilLocal,peutChoisirClub,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 
@@ -29,7 +29,8 @@ const U=()=>TeeU.yd?.9144:1; // mètres dans une unité affichée (mètre ou yar
 let D=null,L=317,tour=0,sig='';            // les parties lues, la largeur utile, la dernière lecture demandée
 const V={golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null};
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
-const abonne=()=>estAbonne(profilLocal());
+// tout est ouvert à tous les membres (22 déc.) ; la rubrique Clubs attend qu'on puisse choisir ses clubs, ou qu'il y en ait déjà
+const avecClubs=v=>peutChoisirClub(profilLocal())||parClub(v.ts).length>0;
 const page=()=>$('pickMb');
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
 function vue(){
@@ -90,10 +91,9 @@ function filtres(v){
     +(V.menu==='golf'&&g1?`<div class="mbO mbM">${opt('golf','',tt('Tous les parcours'),!V.golf,D.parties.length)}${golfs.map(id=>opt('golf',id,esc(nomParcours(id)),V.golf===id,nb(id))).join('')}</div>`:'')
     +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'');}
 function score(v){
-  const P=v.W.filter(p=>p.e18!=null),nt=v.W.reduce((a,p)=>a+p.finis.length,0),abo=abonne();
+  const P=v.W.filter(p=>p.e18!=null),nt=v.W.reduce((a,p)=>a+p.finis.length,0);
   const m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0),k=v.W.length;
   let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}<span>${!P.length?ttn(nt,'{n} trou joué','{n} trous joués'):v.n==='an'?tt('Les douze derniers mois'):typeof v.n==='number'?ttn(k,'Dernière partie','{n} dernières parties'):ttn(k,'{n} partie','{n} parties')}</span></p></div>`;
-  if(!abo)return h;
   const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
   if(C.length>1)h+=titre(C.length>2?epais(5):'',tendance(C,5,nf),'sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
   const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
@@ -136,14 +136,12 @@ function lesRecords(v){
 const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v),1],['pen',tt('Pénalités'),v=>nf(v,1),.1]];
 const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():s[k];
 function jeu(v){
-  const abo=abonne(),sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
+  const sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
   const li=([k,n,f,min],i)=>{const P=C.filter(x=>val(k,x.s)!=null).map(x=>({v:val(k,x.s),d:x.p.date,t:`<b>${f(val(k,x.s))}</b> · ${esc(nomParcours(x.p.cid))} · ${jour(x.p.date)}`})),o=V.jeu===k&&P.length>1;
-    if(!abo&&i>1)return `<div class="mbR mbJ${seul?' un':''}" aria-hidden="true"><span>${n}</span><span></span>${seul?'':'<span></span>'}<span></span></div>`;
-    return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1&&abo?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
+    return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
       +(o?`<div class="mbO">${titre(P.length>2?epais(5):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
-  let h=h2(tt('Jeu'))+`<div class="mbTb${abo?'':' vo'}"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${tt('Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
-  if(!abo)return h+`<div class="mbAb"><b>${tt('Abonne-toi pour voir plus')}</b><p>${tt('Tes courbes, tes clubs, tes impacts sur chaque trou.')}</p><button type="button" class="mbBt" data-a="abo">${tt('Devenir abonné')}</button><p id="mbAm" role="status" hidden>${tt('L’abonnement arrive bientôt.')}</p></div>`;
+  let h=h2(tt('Jeu'))+`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${tt('Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
   if(!v.tw.length)return h;
   const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
   return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`;}
@@ -239,7 +237,7 @@ const COUL={water:'#c6d3cf',fairway:'#e0d6bd',tee:'#e0d6bd',bunker:'#f5efdf',gre
 const terrain=(pl,f)=>pl.zones.map(z=>`<path d="M${z.p.map(p=>f(p).map(f1).join(' ')).join('L')}Z" fill="${COUL[z.k]}" stroke="${INK}" stroke-linejoin="round"/>`).join('');
 
 /* ---------- la page ---------- */
-const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:v=>abonne()?lesRecords(v):'',je:jeu,de:v=>abonne()?departs(v):'',ap:v=>abonne()?approches(v):'',cl:v=>abonne()?clubs(v):'',tr:()=>abonne()?trous():''};
+const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:lesRecords,je:jeu,de:departs,ap:approches,cl:v=>avecClubs(v)?clubs(v):'',tr:trous};
 // redessine un bloc (ou tous) ; la ligne touchée reste sous le doigt et garde le focus
 function dessiner(ids,garde){
   const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
@@ -265,7 +263,6 @@ const ACTES={
   club(v,b){const o=V.club===v;V.club=o?null:v;dessiner(['cl'],b);if(!o)deplier($('mb-cl').querySelector('.mbO'));},
   gt(v){V.gt=v;V.menu=null;dessiner(['tr']);},
   trou(v){choisirTrou(+v);$('mb-tr').scrollIntoView({behavior:calme()?'auto':'smooth'});},
-  abo(){$('mbAm').hidden=false;},
   parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
   retour(){fermer();}};
 function choisirTrou(n){const {cid}=golfTrous();if(V.trou[cid]===n)return;V.trou[cid]=n;const e=$('mbTr');if(e)e.innerHTML=leTrou(cid);}
@@ -391,11 +388,9 @@ function style(){
 .mbLg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 .mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:#b63b17}.mbLg .v i{background:var(--ac)}
 .hMb .mbTs{margin-top:26px}.home .hMb .mbTs .mbR{min-height:38px}
-/* messages, abonnement, retour */
+/* messages, retour */
 .mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
 .home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
-.vo{-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.12));mask-image:linear-gradient(#000 45%,rgba(0,0,0,.12))}
-.mbAb{margin:26px 0 0}.mbAb b{font-weight:600}.mbAb p{margin:8px 0 18px;line-height:1.5;color:var(--mu)}
 .home .hMb .mbRe{display:block;width:100%;height:48px;margin:44px 0 0;color:var(--mu);font-size:11px;letter-spacing:.18em;text-align:center;text-transform:uppercase}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
 @media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
