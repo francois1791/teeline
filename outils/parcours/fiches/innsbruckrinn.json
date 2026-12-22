@@ -1,0 +1,40 @@
+{
+ "id": "innsbruckrinn",
+ "nom": "Golfclub Innsbruck-Igls",
+ "parcours": "Rinn",
+ "club_court": "Innsbruck-Igls",
+ "court": "Innsbruck Rinn",
+ "ville": "Rinn",
+ "zone": "Tyrol",
+ "pays": "Autriche",
+ "region": "Tyrol",
+ "cle": "golfInnsbruckrinn",
+ "osm": {
+  "fichier": "golfclub-innsbruck-igls-kurs-rinn-w146743251.osm",
+  "way": "146743251"
+ },
+ "trous": {
+  "1": "1426600631",
+  "2": "1426600643",
+  "3": "1426600650",
+  "4": "1426600661",
+  "5": "1426633879",
+  "6": "1426633902",
+  "7": "1426633871",
+  "8": "1426633861",
+  "9": "1426633855",
+  "10": "1210788629",
+  "11": "1426600672",
+  "12": "1426600671",
+  "13": "1426633885",
+  "14": "1426633894",
+  "15": "1426633914",
+  "16": "1426633916",
+  "17": "1426600620",
+  "18": "1426600617"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43522378177"
+}

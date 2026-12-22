@@ -1,0 +1,41 @@
+{
+ "parcours": "lubker",
+ "nom": "Lübker Golf Resort (Sand et Sky)",
+ "lieu": "Nimtofte (Jutland), Danemark",
+ "site": "https://www.lubker.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26136-lubker-golf-resort-sky-sand-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "black",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "blue": 536, "black": 520, "white": 497, "yellow": 495, "red": 475},
+  {"n": 2, "par": 3, "hcp": 17, "blue": 147, "black": 125, "white": 124, "yellow": 107, "red": 90},
+  {"n": 3, "par": 4, "hcp": 11, "blue": 286, "black": 274, "white": 253, "yellow": 236, "red": 216},
+  {"n": 4, "par": 3, "hcp": 13, "blue": 222, "black": 198, "white": 174, "yellow": 156, "red": 107},
+  {"n": 5, "par": 5, "hcp": 1, "blue": 579, "black": 564, "white": 534, "yellow": 506, "red": 487},
+  {"n": 6, "par": 3, "hcp": 15, "blue": 179, "black": 173, "white": 167, "yellow": 150, "red": 133},
+  {"n": 7, "par": 4, "hcp": 7, "blue": 455, "black": 439, "white": 387, "yellow": 385, "red": 354},
+  {"n": 8, "par": 5, "hcp": 5, "blue": 456, "black": 426, "white": 425, "yellow": 401, "red": 378},
+  {"n": 9, "par": 4, "hcp": 9, "blue": 418, "black": 406, "white": 365, "yellow": 328, "red": 248},
+  {"n": 10, "par": 5, "hcp": 4, "blue": 492, "black": 467, "white": 444, "yellow": 421, "red": 340},
+  {"n": 11, "par": 4, "hcp": 6, "blue": 362, "black": 332, "white": 331, "yellow": 299, "red": 277},
+  {"n": 12, "par": 4, "hcp": 12, "blue": 329, "black": 291, "white": 289, "yellow": 260, "red": 241},
+  {"n": 13, "par": 3, "hcp": 18, "blue": 143, "black": 141, "white": 120, "yellow": 105, "red": 88},
+  {"n": 14, "par": 4, "hcp": 14, "blue": 366, "black": 307, "white": 305, "yellow": 303, "red": 265},
+  {"n": 15, "par": 4, "hcp": 10, "blue": 400, "black": 374, "white": 356, "yellow": 332, "red": 315},
+  {"n": 16, "par": 3, "hcp": 16, "blue": 128, "black": 126, "white": 108, "yellow": 93, "red": 74},
+  {"n": 17, "par": 4, "hcp": 8, "blue": 400, "black": 384, "white": 369, "yellow": 349, "red": 333},
+  {"n": 18, "par": 5, "hcp": 2, "blue": 578, "black": 556, "white": 522, "yellow": 489, "red": 420}
+ ]
+}

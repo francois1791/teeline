@@ -1,0 +1,41 @@
+{
+ "parcours": "lausanne",
+ "nom": "Golf Club de Lausanne",
+ "lieu": "Lausanne (Vaud), Suisse",
+ "site": "https://golflausanne.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golflausanne.ch/en/the-18-holes",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 382, "yellow": 372, "blue": 353, "red": 303, "orange": 303},
+  {"n": 2, "par": 4, "hcp": 5, "white": 379, "yellow": 349, "blue": 330, "red": 314, "orange": 221},
+  {"n": 3, "par": 3, "hcp": 17, "white": 124, "yellow": 120, "blue": 110, "red": 104, "orange": 104},
+  {"n": 4, "par": 4, "hcp": 3, "white": 396, "yellow": 355, "blue": 320, "red": 316, "orange": 250},
+  {"n": 5, "par": 4, "hcp": 1, "white": 399, "yellow": 377, "blue": 343, "red": 305, "orange": 245},
+  {"n": 6, "par": 5, "hcp": 9, "white": 502, "yellow": 476, "blue": 439, "red": 434, "orange": 335},
+  {"n": 7, "par": 4, "hcp": 15, "white": 314, "yellow": 307, "blue": 290, "red": 271, "orange": 271},
+  {"n": 8, "par": 3, "hcp": 11, "white": 184, "yellow": 157, "blue": 151, "red": 143, "orange": 143},
+  {"n": 9, "par": 5, "hcp": 13, "white": 480, "yellow": 446, "blue": 426, "red": 390, "orange": 390},
+  {"n": 10, "par": 4, "hcp": 2, "white": 401, "yellow": 368, "blue": 353, "red": 329, "orange": 329},
+  {"n": 11, "par": 3, "hcp": 18, "white": 134, "yellow": 126, "blue": 114, "red": 109, "orange": 109},
+  {"n": 12, "par": 4, "hcp": 12, "white": 320, "yellow": 302, "blue": 290, "red": 277, "orange": 277},
+  {"n": 13, "par": 5, "hcp": 14, "white": 431, "yellow": 420, "blue": 372, "red": 364, "orange": 311},
+  {"n": 14, "par": 4, "hcp": 4, "white": 364, "yellow": 331, "blue": 311, "red": 305, "orange": 195},
+  {"n": 15, "par": 4, "hcp": 6, "white": 373, "yellow": 334, "blue": 322, "red": 306, "orange": 260},
+  {"n": 16, "par": 4, "hcp": 8, "white": 365, "yellow": 347, "blue": 335, "red": 321, "orange": 230},
+  {"n": 17, "par": 3, "hcp": 10, "white": 152, "yellow": 146, "blue": 140, "red": 128, "orange": 128},
+  {"n": 18, "par": 5, "hcp": 16, "white": 497, "yellow": 460, "blue": 426, "red": 420, "orange": 339}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "andermatt",
+ "nom": "Andermatt Swiss Alps Golf Course",
+ "lieu": "Andermatt (Uri), Suisse",
+ "site": "https://andermatt-golf.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/andermatt-golf-course-pure-alpine-golf/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "black": 392, "white": 386, "yellow": 367, "blue": 337, "red": 319},
+  {"n": 2, "par": 5, "hcp": 10, "black": 509, "white": 509, "yellow": 473, "blue": 420, "red": 410},
+  {"n": 3, "par": 4, "hcp": 16, "black": 275, "white": 269, "yellow": 241, "blue": 218, "red": 213},
+  {"n": 4, "par": 4, "hcp": 14, "black": 361, "white": 327, "yellow": 309, "blue": 270, "red": 265},
+  {"n": 5, "par": 3, "hcp": 18, "black": 148, "white": 148, "yellow": 142, "blue": 117, "red": 97},
+  {"n": 6, "par": 4, "hcp": 12, "black": 384, "white": 380, "yellow": 360, "blue": 338, "red": 322},
+  {"n": 7, "par": 4, "hcp": 2, "black": 389, "white": 367, "yellow": 360, "blue": 324, "red": 317},
+  {"n": 8, "par": 5, "hcp": 8, "black": 514, "white": 498, "yellow": 470, "blue": 411, "red": 399},
+  {"n": 9, "par": 3, "hcp": 6, "black": 178, "white": 171, "yellow": 161, "blue": 157, "red": 148},
+  {"n": 10, "par": 4, "hcp": 7, "black": 357, "white": 353, "yellow": 345, "blue": 312, "red": 304},
+  {"n": 11, "par": 4, "hcp": 5, "black": 415, "white": 405, "yellow": 381, "blue": 366, "red": 332},
+  {"n": 12, "par": 4, "hcp": 11, "black": 345, "white": 335, "yellow": 317, "blue": 290, "red": 279},
+  {"n": 13, "par": 3, "hcp": 17, "black": 120, "white": 120, "yellow": 120, "blue": 113, "red": 107},
+  {"n": 14, "par": 5, "hcp": 9, "black": 507, "white": 481, "yellow": 456, "blue": 409, "red": 391},
+  {"n": 15, "par": 4, "hcp": 3, "black": 383, "white": 374, "yellow": 369, "blue": 351, "red": 327},
+  {"n": 16, "par": 3, "hcp": 15, "black": 150, "white": 145, "yellow": 135, "blue": 129, "red": 122},
+  {"n": 17, "par": 4, "hcp": 1, "black": 429, "white": 411, "yellow": 399, "blue": 374, "red": 356},
+  {"n": 18, "par": 5, "hcp": 13, "black": 478, "white": 474, "yellow": 438, "blue": 419, "red": 375}
+ ]
+}

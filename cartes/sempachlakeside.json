@@ -1,0 +1,40 @@
+{
+ "parcours": "sempachlakeside",
+ "nom": "Golf Sempach (Lakeside)",
+ "lieu": "Hildisrieden (Lucerne), Suisse",
+ "site": "https://www.golf-sempachersee.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25095-golf-sempachersee-lakeside-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 490, "yellow": 481, "blue": 419, "red": 409},
+  {"n": 2, "par": 4, "hcp": 3, "white": 379, "yellow": 342, "blue": 319, "red": 304},
+  {"n": 3, "par": 4, "hcp": 11, "white": 327, "yellow": 317, "blue": 286, "red": 281},
+  {"n": 4, "par": 3, "hcp": 13, "white": 183, "yellow": 169, "blue": 159, "red": 141},
+  {"n": 5, "par": 4, "hcp": 7, "white": 386, "yellow": 370, "blue": 349, "red": 333},
+  {"n": 6, "par": 4, "hcp": 15, "white": 305, "yellow": 300, "blue": 272, "red": 266},
+  {"n": 7, "par": 3, "hcp": 17, "white": 154, "yellow": 152, "blue": 131, "red": 109},
+  {"n": 8, "par": 5, "hcp": 1, "white": 448, "yellow": 433, "blue": 397, "red": 384},
+  {"n": 9, "par": 4, "hcp": 9, "white": 348, "yellow": 312, "blue": 300, "red": 290},
+  {"n": 10, "par": 5, "hcp": 4, "white": 490, "yellow": 470, "blue": 433, "red": 423},
+  {"n": 11, "par": 3, "hcp": 14, "white": 168, "yellow": 158, "blue": 144, "red": 132},
+  {"n": 12, "par": 5, "hcp": 2, "white": 510, "yellow": 473, "blue": 455, "red": 428},
+  {"n": 13, "par": 3, "hcp": 16, "white": 180, "yellow": 165, "blue": 165, "red": 159},
+  {"n": 14, "par": 3, "hcp": 18, "white": 113, "yellow": 113, "blue": 103, "red": 103},
+  {"n": 15, "par": 4, "hcp": 8, "white": 329, "yellow": 321, "blue": 300, "red": 300},
+  {"n": 16, "par": 4, "hcp": 6, "white": 338, "yellow": 306, "blue": 286, "red": 268},
+  {"n": 17, "par": 4, "hcp": 10, "white": 300, "yellow": 271, "blue": 262, "red": 235},
+  {"n": 18, "par": 3, "hcp": 12, "white": 143, "yellow": 143, "blue": 131, "red": 131}
+ ]
+}
