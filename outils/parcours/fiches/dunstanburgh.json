@@ -1,0 +1,39 @@
+{
+ "id": "dunstanburgh",
+ "nom": "Dunstanburgh Castle Golf Club",
+ "club_court": "Dunstanburgh",
+ "court": "Dunstanburgh",
+ "ville": "Embleton",
+ "zone": "Northumberland",
+ "pays": "Angleterre",
+ "region": "Nord-Est de l'Angleterre",
+ "cle": "golfDunstanburgh",
+ "osm": {
+  "fichier": "dunstanburgh-castle-golf-course-w130627326.osm",
+  "way": "130627326"
+ },
+ "trous": {
+  "1": "1222887268",
+  "2": "1222887275",
+  "3": "1222887281",
+  "4": "1222887286",
+  "5": "1222893178",
+  "6": "1222893185",
+  "7": "1222893190",
+  "8": "1222895727",
+  "9": "1222895736",
+  "10": "1222895745",
+  "11": "1222895753",
+  "12": "1222895759",
+  "13": "1222895760",
+  "14": "1222895770",
+  "15": "1222902263",
+  "16": "1222902269",
+  "17": "1222902279",
+  "18": "1222902290"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441665576562"
+}

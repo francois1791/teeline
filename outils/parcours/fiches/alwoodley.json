@@ -1,0 +1,39 @@
+{
+ "id": "alwoodley",
+ "nom": "Alwoodley Golf Club",
+ "club_court": "Alwoodley",
+ "court": "Alwoodley",
+ "ville": "Leeds",
+ "zone": "Yorkshire de l'Ouest",
+ "pays": "Angleterre",
+ "region": "Yorkshire",
+ "cle": "golfAlwoodley",
+ "osm": {
+  "fichier": "alwoodley-golf-club-w164023842.osm",
+  "way": "164023842"
+ },
+ "trous": {
+  "1": "1020208186",
+  "2": "1020208187",
+  "3": "1020208188",
+  "4": "1020208189",
+  "5": "1020208190",
+  "6": "1020223761",
+  "7": "1020223762",
+  "8": "1020223773",
+  "9": "1020223776",
+  "10": "1020223781",
+  "11": "1020230263",
+  "12": "1020251901",
+  "13": "1020254076",
+  "14": "1020256430",
+  "15": "1020284870",
+  "16": "1020353849",
+  "17": "1020363125",
+  "18": "1020363154"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441132681680"
+}

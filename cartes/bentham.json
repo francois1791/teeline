@@ -1,0 +1,39 @@
+{
+ "parcours": "bentham",
+ "nom": "Bentham Golf Club",
+ "lieu": "Bentham (Yorkshire du Nord), Angleterre",
+ "site": "https://www.benthamgolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/32487-bentham-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 354, "yellow": 341, "red": 341},
+  {"n": 2, "par": 5, "hcp": 5, "white": 473, "yellow": 467, "red": 417},
+  {"n": 3, "par": 4, "hcp": 15, "white": 265, "yellow": 222, "red": 215},
+  {"n": 4, "par": 5, "hcp": 9, "white": 446, "yellow": 443, "red": 428},
+  {"n": 5, "par": 4, "hcp": 13, "white": 305, "yellow": 301, "red": 296},
+  {"n": 6, "par": 3, "hcp": 11, "white": 161, "yellow": 121, "red": 112},
+  {"n": 7, "par": 4, "hcp": 7, "white": 322, "yellow": 281, "red": 274},
+  {"n": 8, "par": 3, "hcp": 17, "white": 134, "yellow": 130, "red": 124},
+  {"n": 9, "par": 4, "hcp": 1, "white": 371, "yellow": 367, "red": 298},
+  {"n": 10, "par": 3, "hcp": 14, "white": 126, "yellow": 119, "red": 105},
+  {"n": 11, "par": 4, "hcp": 10, "white": 350, "yellow": 350, "red": 336},
+  {"n": 12, "par": 4, "hcp": 18, "white": 289, "yellow": 284, "red": 280},
+  {"n": 13, "par": 4, "hcp": 16, "white": 270, "yellow": 265, "red": 261},
+  {"n": 14, "par": 5, "hcp": 8, "white": 468, "yellow": 402, "red": 393},
+  {"n": 15, "par": 4, "hcp": 6, "white": 302, "yellow": 298, "red": 248},
+  {"n": 16, "par": 4, "hcp": 2, "white": 398, "yellow": 306, "red": 301},
+  {"n": 17, "par": 3, "hcp": 12, "white": 134, "yellow": 129, "red": 117},
+  {"n": 18, "par": 4, "hcp": 4, "white": 381, "yellow": 369, "red": 356}
+ ]
+}

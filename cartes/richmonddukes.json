@@ -1,0 +1,38 @@
+{
+ "parcours": "richmonddukes",
+ "nom": "Richmond Park Golf Course (Duke's)",
+ "lieu": "Londres (Grand Londres), Angleterre",
+ "site": "https://www.richmondparkgolfclub.org.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/33886-richmond-park-golf-club-dukes-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 330, "red": 271},
+  {"n": 2, "par": 4, "hcp": 18, "white": 278, "red": 268},
+  {"n": 3, "par": 4, "hcp": 10, "white": 281, "red": 273},
+  {"n": 4, "par": 4, "hcp": 4, "white": 374, "red": 334},
+  {"n": 5, "par": 4, "hcp": 2, "white": 369, "red": 336},
+  {"n": 6, "par": 4, "hcp": 12, "white": 304, "red": 296},
+  {"n": 7, "par": 3, "hcp": 16, "white": 162, "red": 154},
+  {"n": 8, "par": 4, "hcp": 6, "white": 375, "red": 370},
+  {"n": 9, "par": 4, "hcp": 14, "white": 317, "red": 294},
+  {"n": 10, "par": 3, "hcp": 11, "white": 173, "red": 112},
+  {"n": 11, "par": 4, "hcp": 15, "white": 289, "red": 281},
+  {"n": 12, "par": 5, "hcp": 7, "white": 475, "red": 469},
+  {"n": 13, "par": 4, "hcp": 3, "white": 396, "red": 390},
+  {"n": 14, "par": 4, "hcp": 1, "white": 396, "red": 391},
+  {"n": 15, "par": 4, "hcp": 5, "white": 352, "red": 279},
+  {"n": 16, "par": 3, "hcp": 17, "white": 144, "red": 137},
+  {"n": 17, "par": 5, "hcp": 13, "white": 447, "red": 363},
+  {"n": 18, "par": 4, "hcp": 9, "white": 317, "red": 234}
+ ]
+}

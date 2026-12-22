@@ -1,0 +1,39 @@
+{
+ "id": "braidhills",
+ "nom": "Braid Hills Golf Course",
+ "club_court": "Braid Hills",
+ "court": "Braid Hills",
+ "ville": "Édimbourg",
+ "zone": "Édimbourg",
+ "pays": "Écosse",
+ "region": "Lothian",
+ "cle": "golfBraidhills",
+ "osm": {
+  "fichier": "braid-hills-golf-course-w26208798.osm",
+  "way": "26208798"
+ },
+ "trous": {
+  "1": "213502498",
+  "2": "214206885",
+  "3": "214206874",
+  "4": "214206867",
+  "5": "214206878",
+  "6": "214206877",
+  "7": "214206882",
+  "8": "214206875",
+  "9": "214206883",
+  "10": "214206876",
+  "11": "214206884",
+  "12": "214206887",
+  "13": "214206879",
+  "14": "214206869",
+  "15": "214206870",
+  "16": "214206871",
+  "17": "214206873",
+  "18": "214206881"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441314476666"
+}

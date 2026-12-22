@@ -1,0 +1,38 @@
+{
+ "parcours": "alwoodley",
+ "nom": "Alwoodley Golf Club",
+ "lieu": "Leeds (Yorkshire de l'Ouest), Angleterre",
+ "site": "https://alwoodleygolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://alwoodleygolfclub.com/no-1/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "blue": 369, "white": 369},
+  {"n": 2, "par": 4, "hcp": 6, "blue": 279, "white": 279},
+  {"n": 3, "par": 5, "hcp": 10, "blue": 470, "white": 470},
+  {"n": 4, "par": 4, "hcp": 3, "blue": 437, "white": 437},
+  {"n": 5, "par": 4, "hcp": 16, "blue": 338, "white": 338},
+  {"n": 6, "par": 4, "hcp": 8, "blue": 416, "white": 386},
+  {"n": 7, "par": 3, "hcp": 18, "blue": 131, "white": 129},
+  {"n": 8, "par": 5, "hcp": 1, "blue": 534, "white": 497},
+  {"n": 9, "par": 3, "hcp": 12, "blue": 215, "white": 175},
+  {"n": 10, "par": 5, "hcp": 5, "blue": 477, "white": 441},
+  {"n": 11, "par": 3, "hcp": 17, "blue": 164, "white": 152},
+  {"n": 12, "par": 4, "hcp": 2, "blue": 334, "white": 334},
+  {"n": 13, "par": 4, "hcp": 11, "blue": 368, "white": 361},
+  {"n": 14, "par": 3, "hcp": 9, "blue": 188, "white": 187},
+  {"n": 15, "par": 4, "hcp": 15, "blue": 374, "white": 374},
+  {"n": 16, "par": 4, "hcp": 4, "blue": 379, "white": 379},
+  {"n": 17, "par": 4, "hcp": 13, "blue": 398, "white": 398},
+  {"n": 18, "par": 4, "hcp": 7, "blue": 441, "white": 409}
+ ]
+}

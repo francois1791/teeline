@@ -1,0 +1,41 @@
+{
+ "parcours": "seilhrouge",
+ "nom": "UGOLF Toulouse-Seilh (Rouge)",
+ "lieu": "Seilh (Haute-Garonne), France",
+ "site": "https://jouer.golf/golf/ugolf-toulouse-seilh/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24557-toulouse-seilh-golf-club-rouge-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "black": 336, "white": 336, "yellow": 288, "blue": 262, "red": 246},
+  {"n": 2, "par": 4, "hcp": 18, "black": 359, "white": 359, "yellow": 313, "blue": 265, "red": 255},
+  {"n": 3, "par": 3, "hcp": 10, "black": 162, "white": 162, "yellow": 125, "blue": 111, "red": 111},
+  {"n": 4, "par": 4, "hcp": 2, "black": 425, "white": 393, "yellow": 380, "blue": 330, "red": 310},
+  {"n": 5, "par": 5, "hcp": 16, "black": 490, "white": 490, "yellow": 445, "blue": 435, "red": 403},
+  {"n": 6, "par": 3, "hcp": 4, "black": 183, "white": 183, "yellow": 173, "blue": 143, "red": 135},
+  {"n": 7, "par": 4, "hcp": 12, "black": 334, "white": 334, "yellow": 318, "blue": 278, "red": 243},
+  {"n": 8, "par": 5, "hcp": 14, "black": 447, "white": 447, "yellow": 437, "blue": 410, "red": 395},
+  {"n": 9, "par": 4, "hcp": 8, "black": 334, "white": 313, "yellow": 304, "blue": 270, "red": 255},
+  {"n": 10, "par": 3, "hcp": 13, "black": 145, "white": 145, "yellow": 120, "blue": 120, "red": 110},
+  {"n": 11, "par": 5, "hcp": 17, "black": 512, "white": 512, "yellow": 462, "blue": 397, "red": 385},
+  {"n": 12, "par": 4, "hcp": 11, "black": 365, "white": 365, "yellow": 330, "blue": 295, "red": 295},
+  {"n": 13, "par": 4, "hcp": 1, "black": 405, "white": 380, "yellow": 350, "blue": 326, "red": 306},
+  {"n": 14, "par": 5, "hcp": 15, "black": 536, "white": 522, "yellow": 480, "blue": 440, "red": 390},
+  {"n": 15, "par": 3, "hcp": 7, "black": 150, "white": 150, "yellow": 135, "blue": 102, "red": 73},
+  {"n": 16, "par": 4, "hcp": 9, "black": 394, "white": 359, "yellow": 326, "blue": 310, "red": 272},
+  {"n": 17, "par": 5, "hcp": 3, "black": 521, "white": 521, "yellow": 486, "blue": 445, "red": 425},
+  {"n": 18, "par": 3, "hcp": 5, "black": 184, "white": 170, "yellow": 165, "blue": 138, "red": 123}
+ ]
+}

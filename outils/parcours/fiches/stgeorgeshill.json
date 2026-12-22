@@ -1,0 +1,40 @@
+{
+ "id": "stgeorgeshill",
+ "nom": "St George's Hill Golf Club",
+ "parcours": "Red et Blue",
+ "club_court": "St George's Hill",
+ "court": "St George's Hill",
+ "ville": "Weybridge",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfStgeorgeshill",
+ "osm": {
+  "fichier": "st-george-s-hill-golf-club-r2712842.osm",
+  "rel": "2712842"
+ },
+ "trous": {
+  "1": "732421126",
+  "2": "732421127",
+  "3": "732421128",
+  "4": "732421129",
+  "5": "732421130",
+  "6": "732421131",
+  "7": "732421132",
+  "8": "732421133",
+  "9": "732421134",
+  "10": "732421135",
+  "11": "732421136",
+  "12": "732421137",
+  "13": "732421138",
+  "14": "732421139",
+  "15": "732421140",
+  "16": "732421141",
+  "17": "732421426",
+  "18": "732421427"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441932847758"
+}
