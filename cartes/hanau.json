@@ -1,0 +1,41 @@
+{
+ "parcours": "hanau",
+ "nom": "Golf-Club Hanau-Wilhelmsbad",
+ "lieu": "Hanau (Hesse), Allemagne",
+ "site": "https://www.golfclub-hanau.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://offcourse.co/courses/scorecard/golf-club-hanau-wilhelmsbad",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 258, "yellow": 258, "blue": 243, "red": 234, "orange": 227},
+  {"n": 2, "par": 4, "hcp": 7, "white": 315, "yellow": 304, "blue": 278, "red": 278, "orange": 272},
+  {"n": 3, "par": 3, "hcp": 13, "white": 175, "yellow": 166, "blue": 155, "red": 142, "orange": 131},
+  {"n": 4, "par": 5, "hcp": 15, "white": 411, "yellow": 433, "blue": 433, "red": 386, "orange": 375},
+  {"n": 5, "par": 4, "hcp": 9, "white": 334, "yellow": 322, "blue": 313, "red": 297, "orange": 285},
+  {"n": 6, "par": 3, "hcp": 11, "white": 184, "yellow": 175, "blue": 165, "red": 136, "orange": 136},
+  {"n": 7, "par": 5, "hcp": 1, "white": 556, "yellow": 523, "blue": 479, "red": 418, "orange": 418},
+  {"n": 8, "par": 4, "hcp": 5, "white": 357, "yellow": 347, "blue": 336, "red": 321, "orange": 296},
+  {"n": 9, "par": 4, "hcp": 3, "white": 368, "yellow": 358, "blue": 347, "red": 308, "orange": 299},
+  {"n": 10, "par": 4, "hcp": 14, "white": 336, "yellow": 327, "blue": 317, "red": 293, "orange": 284},
+  {"n": 11, "par": 4, "hcp": 4, "white": 394, "yellow": 378, "blue": 364, "red": 341, "orange": 324},
+  {"n": 12, "par": 3, "hcp": 10, "white": 194, "yellow": 184, "blue": 171, "red": 171, "orange": 161},
+  {"n": 13, "par": 4, "hcp": 6, "white": 378, "yellow": 371, "blue": 343, "red": 331, "orange": 331},
+  {"n": 14, "par": 5, "hcp": 12, "white": 458, "yellow": 442, "blue": 442, "red": 401, "orange": 388},
+  {"n": 15, "par": 5, "hcp": 16, "white": 425, "yellow": 448, "blue": 437, "red": 405, "orange": 394},
+  {"n": 16, "par": 4, "hcp": 2, "white": 397, "yellow": 385, "blue": 342, "red": 304, "orange": 304},
+  {"n": 17, "par": 3, "hcp": 18, "white": 143, "yellow": 137, "blue": 128, "red": 119, "orange": 115},
+  {"n": 18, "par": 5, "hcp": 8, "white": 455, "yellow": 419, "blue": 385, "red": 372, "orange": 372}
+ ]
+}

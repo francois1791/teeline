@@ -1,0 +1,41 @@
+{
+ "parcours": "falkenstein",
+ "nom": "Hamburger Golf-Club Falkenstein",
+ "lieu": "Hambourg (Hambourg), Allemagne",
+ "site": "https://www.golfclub-falkenstein.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfclub-falkenstein.de/",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 293, "yellow": 293, "blue": 287, "red": 287, "orange": 282},
+  {"n": 2, "par": 5, "hcp": 3, "white": 510, "yellow": 490, "blue": 418, "red": 418, "orange": 415},
+  {"n": 3, "par": 3, "hcp": 9, "white": 213, "yellow": 196, "blue": 174, "red": 174, "orange": 162},
+  {"n": 4, "par": 5, "hcp": 17, "white": 432, "yellow": 432, "blue": 398, "red": 384, "orange": 353},
+  {"n": 5, "par": 4, "hcp": 1, "white": 365, "yellow": 357, "blue": 337, "red": 321, "orange": 321},
+  {"n": 6, "par": 4, "hcp": 5, "white": 375, "yellow": 375, "blue": 328, "red": 328, "orange": 328},
+  {"n": 7, "par": 4, "hcp": 11, "white": 324, "yellow": 324, "blue": 302, "red": 280, "orange": 280},
+  {"n": 8, "par": 3, "hcp": 15, "white": 162, "yellow": 162, "blue": 147, "red": 128, "orange": 126},
+  {"n": 9, "par": 4, "hcp": 7, "white": 385, "yellow": 376, "blue": 326, "red": 323, "orange": 323},
+  {"n": 10, "par": 3, "hcp": 12, "white": 156, "yellow": 156, "blue": 136, "red": 136, "orange": 113},
+  {"n": 11, "par": 4, "hcp": 2, "white": 400, "yellow": 391, "blue": 340, "red": 340, "orange": 315},
+  {"n": 12, "par": 4, "hcp": 8, "white": 366, "yellow": 366, "blue": 323, "red": 323, "orange": 320},
+  {"n": 13, "par": 4, "hcp": 10, "white": 332, "yellow": 314, "blue": 298, "red": 279, "orange": 279},
+  {"n": 14, "par": 4, "hcp": 6, "white": 328, "yellow": 318, "blue": 275, "red": 275, "orange": 255},
+  {"n": 15, "par": 3, "hcp": 18, "white": 142, "yellow": 142, "blue": 130, "red": 130, "orange": 130},
+  {"n": 16, "par": 4, "hcp": 14, "white": 301, "yellow": 301, "blue": 280, "red": 263, "orange": 263},
+  {"n": 17, "par": 5, "hcp": 16, "white": 437, "yellow": 431, "blue": 382, "red": 365, "orange": 325},
+  {"n": 18, "par": 4, "hcp": 4, "white": 343, "yellow": 335, "blue": 306, "red": 306, "orange": 272}
+ ]
+}

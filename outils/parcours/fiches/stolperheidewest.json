@@ -1,0 +1,40 @@
+{
+ "id": "stolperheidewest",
+ "nom": "Berliner Golfclub Stolper Heide",
+ "parcours": "Westplatz",
+ "club_court": "Stolper Heide",
+ "court": "Stolper Heide West",
+ "ville": "Hohen Neuendorf",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "cle": "golfStolperheidewest",
+ "osm": {
+  "fichier": "berliner-golfclub-stolper-heide-w184044593.osm",
+  "way": "184044593"
+ },
+ "trous": {
+  "1": "989914117",
+  "2": "989914116",
+  "3": "989914115",
+  "4": "989914114",
+  "5": "989914113",
+  "6": "989914112",
+  "7": "989914111",
+  "8": "989914110",
+  "9": "989914109",
+  "10": "989914108",
+  "11": "989914107",
+  "12": "989914106",
+  "13": "989914105",
+  "14": "989914104",
+  "15": "989914103",
+  "16": "989914102",
+  "17": "989914101",
+  "18": "989914100"
+ },
+ "relief": "brandenburg",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+493303549214"
+}

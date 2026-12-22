@@ -1,0 +1,39 @@
+{
+ "id": "llavaneras",
+ "nom": "Club de Golf Llavaneras",
+ "club_court": "Llavaneras",
+ "court": "Llavaneras",
+ "ville": "Sant Andreu de Llavaneres",
+ "zone": "Catalogne",
+ "pays": "Espagne",
+ "region": "Catalogne",
+ "cle": "golfLlavaneras",
+ "osm": {
+  "fichier": "club-de-golf-llavaneres-w172545406.osm",
+  "way": "172545406"
+ },
+ "trous": {
+  "1": "845189730",
+  "2": "845189743",
+  "3": "845189723",
+  "4": "845189729",
+  "5": "845189725",
+  "6": "845189734",
+  "7": "845189728",
+  "8": "845189740",
+  "9": "845189733",
+  "10": "845189736",
+  "11": "845189739",
+  "12": "845189741",
+  "13": "845189731",
+  "14": "845189744",
+  "15": "845189724",
+  "16": "845189726",
+  "17": "845189732",
+  "18": "845189735"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34937926050"
+}

@@ -1,0 +1,42 @@
+{
+ "parcours": "nippenburg",
+ "nom": "Golf Nippenburg",
+ "lieu": "Schwieberdingen (Bade-Wurtemberg), Allemagne",
+ "site": "https://www.golfnippenburg.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/30884-schloss-nippenburg-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "black",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 491, "yellow": 471, "blue": 449, "black": 449, "red": 421, "orange": 393},
+  {"n": 2, "par": 4, "hcp": 13, "white": 349, "yellow": 337, "blue": 314, "black": 314, "red": 287, "orange": 268},
+  {"n": 3, "par": 4, "hcp": 11, "white": 338, "yellow": 315, "blue": 303, "black": 303, "red": 280, "orange": 258},
+  {"n": 4, "par": 5, "hcp": 7, "white": 524, "yellow": 524, "blue": 503, "black": 476, "red": 476, "orange": 448},
+  {"n": 5, "par": 3, "hcp": 9, "white": 167, "yellow": 154, "blue": 154, "black": 141, "red": 141, "orange": 133},
+  {"n": 6, "par": 4, "hcp": 1, "white": 400, "yellow": 380, "blue": 348, "black": 348, "red": 338, "orange": 298},
+  {"n": 7, "par": 4, "hcp": 17, "white": 304, "yellow": 304, "blue": 273, "black": 273, "red": 273, "orange": 245},
+  {"n": 8, "par": 3, "hcp": 15, "white": 173, "yellow": 159, "blue": 141, "black": 151, "red": 141, "orange": 116},
+  {"n": 9, "par": 4, "hcp": 5, "white": 356, "yellow": 356, "blue": 329, "black": 312, "red": 322, "orange": 287},
+  {"n": 10, "par": 3, "hcp": 14, "white": 150, "yellow": 150, "blue": 125, "black": 125, "red": 125, "orange": 100},
+  {"n": 11, "par": 4, "hcp": 6, "white": 388, "yellow": 388, "blue": 359, "black": 337, "red": 337, "orange": 311},
+  {"n": 12, "par": 3, "hcp": 8, "white": 158, "yellow": 158, "blue": 147, "black": 130, "red": 130, "orange": 111},
+  {"n": 13, "par": 5, "hcp": 10, "white": 463, "yellow": 450, "blue": 416, "black": 416, "red": 416, "orange": 391},
+  {"n": 14, "par": 4, "hcp": 4, "white": 419, "yellow": 394, "blue": 378, "black": 378, "red": 341, "orange": 313},
+  {"n": 15, "par": 4, "hcp": 16, "white": 307, "yellow": 307, "blue": 278, "black": 278, "red": 261, "orange": 233},
+  {"n": 16, "par": 4, "hcp": 2, "white": 421, "yellow": 395, "blue": 369, "black": 369, "red": 343, "orange": 343},
+  {"n": 17, "par": 3, "hcp": 18, "white": 171, "yellow": 171, "blue": 152, "black": 152, "red": 133, "orange": 118},
+  {"n": 18, "par": 5, "hcp": 12, "white": 466, "yellow": 453, "blue": 436, "black": 407, "red": 397, "orange": 367}
+ ]
+}

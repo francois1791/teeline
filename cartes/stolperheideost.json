@@ -1,0 +1,40 @@
+{
+ "parcours": "stolperheideost",
+ "nom": "Berliner Golfclub Stolper Heide (Ostplatz)",
+ "lieu": "Hohen Neuendorf (Brandebourg), Allemagne",
+ "site": "https://www.golfclub-stolperheide.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/30782-stolper-heide-golf-club-east-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 352, "yellow": 340, "blue": 301, "red": 293},
+  {"n": 2, "par": 4, "hcp": 7, "white": 382, "yellow": 359, "blue": 330, "red": 312},
+  {"n": 3, "par": 3, "hcp": 15, "white": 168, "yellow": 156, "blue": 156, "red": 142},
+  {"n": 4, "par": 5, "hcp": 5, "white": 487, "yellow": 478, "blue": 427, "red": 409},
+  {"n": 5, "par": 4, "hcp": 11, "white": 340, "yellow": 323, "blue": 299, "red": 286},
+  {"n": 6, "par": 4, "hcp": 13, "white": 374, "yellow": 350, "blue": 315, "red": 306},
+  {"n": 7, "par": 4, "hcp": 1, "white": 411, "yellow": 389, "blue": 351, "red": 341},
+  {"n": 8, "par": 3, "hcp": 3, "white": 183, "yellow": 155, "blue": 155, "red": 136},
+  {"n": 9, "par": 5, "hcp": 17, "white": 462, "yellow": 438, "blue": 401, "red": 375},
+  {"n": 10, "par": 4, "hcp": 2, "white": 417, "yellow": 395, "blue": 354, "red": 333},
+  {"n": 11, "par": 4, "hcp": 14, "white": 352, "yellow": 331, "blue": 306, "red": 298},
+  {"n": 12, "par": 5, "hcp": 18, "white": 469, "yellow": 445, "blue": 409, "red": 387},
+  {"n": 13, "par": 4, "hcp": 4, "white": 401, "yellow": 395, "blue": 374, "red": 341},
+  {"n": 14, "par": 3, "hcp": 12, "white": 197, "yellow": 184, "blue": 184, "red": 158},
+  {"n": 15, "par": 4, "hcp": 16, "white": 329, "yellow": 315, "blue": 285, "red": 279},
+  {"n": 16, "par": 4, "hcp": 6, "white": 394, "yellow": 371, "blue": 348, "red": 329},
+  {"n": 17, "par": 3, "hcp": 8, "white": 155, "yellow": 138, "blue": 136, "red": 107},
+  {"n": 18, "par": 5, "hcp": 10, "white": 482, "yellow": 461, "blue": 420, "red": 400}
+ ]
+}

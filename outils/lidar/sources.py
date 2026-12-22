@@ -79,6 +79,21 @@ SOURCES = {
     'ga': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Welsh Government, Natural Resources Wales, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du gouvernement gallois et de Natural Resources Wales (Contains Natural Resources Wales information © Natural Resources Wales and Database Right, Open Government Licence v3.0 ; relief à la maille 1 m).",
                court='Pays de Galles (DTM 1 m)', nom_photo='relief laser du pays de Galles'),
+    # Espagne sans fichier à la main : le modèle de terrain à 0,5 m du PNOA (3e couverture, 2022-2025, CC BY 4.0) est redistribué par Mapterhorn.
+    'esm': dict(module='fetch_mapterhorn', photo='https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+                cr='© OpenStreetMap · PNOA CC-BY 4.0 scne.es', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du PNOA, le plan national espagnol d'observation du territoire (œuvre dérivée de PNOA-LiDAR CC-BY 4.0 scne.es ; relief à la maille 0,5 m).",
+                court='PNOA-LiDAR (MDT 0,5 m)', nom_photo='photo aérienne du PNOA'),
+    # Hesse, Berlin et Hambourg : modèles à 1 m redistribués par Mapterhorn. Licences relues le 22/12/2026 : Hesse et Berlin dl-de/zero-2-0
+    # (opendata.hessen.de, gdi.berlin.de), Hambourg dl-de/by-2-0 (gdk.gdi-de.org), mention imposée du LGV.
+    'he': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · HVBG', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de la Hessische Verwaltung für Bodenmanagement und Geoinformation (relief à la maille 1 m, données ouvertes dl-de/zero-2-0).",
+               court='HVBG (DGM1)', nom_photo='relief laser de la Hesse'),
+    'be': dict(module='fetch_mapterhorn', photo='https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=bebb_dop20c&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · Berlin', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de la Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin (relief à la maille 1 m, données ouvertes dl-de/zero-2-0).",
+               court='Berlin (ATKIS DGM1)', nom_photo='photo aérienne de GeoBasis-DE / LGB'),
+    'hh': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · LGV Hamburg', relief="Relief, courbes de niveau et talus des bunkers : Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV) (relief à la maille 1 m, licence dl-de/by-2-0).",
+               court='LGV Hamburg (DGM1)', nom_photo='relief laser de Hambourg'),
     'se': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · ©Lantmäteriet, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de Lantmäteriet (©Lantmäteriet, CC BY 4.0, données modifiées ; relief à la maille 1 m).",
                court='Lantmäteriet (relief 1 m)', nom_photo='relief laser de Lantmäteriet'),
