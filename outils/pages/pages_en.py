@@ -151,8 +151,8 @@ TEXTES={
    'No analytics tools, no tracking cookies.',
  'Tout effacer en un geste':
    'Erase everything in one go',
- 'Supprimer le compte efface tout, tout de suite et définitivement.':
-   'Deleting your account erases everything, immediately and permanently.',
+ 'Supprimer le compte efface vos données du serveur, tout de suite et définitivement.':
+   'Deleting your account erases your data from the server, immediately and permanently.',
  'Qui est responsable':
    'Who is responsible',
  "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
@@ -201,8 +201,8 @@ TEXTES={
    'Who receives the data',
  '<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.':
    '<b>Supabase</b> (Supabase Pte. Ltd.) hosts the accounts and rounds on servers located in <b>Paris</b>.',
- '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
-   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and hosts the contact mailbox. It sees your email address and the content of those messages.',
+ '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
+   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and your “Report a problem” messages, and hosts the contact mailbox. It sees your email address and the content of those messages.',
  "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
    '<b>GitHub</b> (GitHub, Inc.) hosts the site and the app. Like any hosting provider, it sees the IP address of the device that loads the app. It also keeps an encrypted backup copy of the database for 30 days.',
  '<b>Les autres joueurs</b> ne voient rien de vous.':
@@ -219,6 +219,8 @@ TEXTES={
    'For how long',
  "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement.":
    '<b>Account, rounds, messages, readings</b>: for as long as the account exists. <b>Deleting your account</b>, in the app, erases them immediately and permanently.',
+ "<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.":
+   '<b>“Report a problem” messages</b>: a copy is emailed to the contact mailbox, with your display name and address so that we can reply. It stays there for one year at most, even if the account is deleted. To have it erased sooner, write to {0}.',
  "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
    '<b>Backup copies</b>: 30 days at most, then they are erased.',
  "<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n'est pas envoyée.":
