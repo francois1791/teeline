@@ -157,6 +157,7 @@ inv
 je
 jeu
 jo
+js
 keydown
 km
 last
@@ -195,6 +196,7 @@ mp
 mph
 multiply
 mv
+na
 nb
 none
 nouveau
@@ -227,6 +229,7 @@ ph
 phone
 photo
 pick
+pl
 plan
 po
 pointercancel
@@ -287,6 +290,7 @@ soft
 sources
 spots
 st
+stats
 stipple
 sty
 style
