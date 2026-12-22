@@ -5,15 +5,16 @@ Tests et rapport : branche `test/complet`. Aucun fichier de l'app n'a été modi
 
 **Mise à jour du 21 décembre.** Depuis ce rapport, P-01, P-03, P-05 et P-10 sont corrigés, P-07 en partie, et l'app est passée de 4 à 54 parcours. Le point à jour est dans la partie qui suit. Le reste du rapport décrit l'app du 19 décembre ; chaque problème corrigé y porte une ligne « Corrigé ».
 
-**Mise à jour du 22 décembre.** Nuit de contrôle sur la bêta v120 (161 parcours) : 25 corrections, prêtes dans la PR 87 (bêta v122, lot 101), ménage et état de la mémoire. Le rapport est dans [rapport-nuit-2026-12-22.md](rapport-nuit-2026-12-22.md).
+**Mise à jour du 22 décembre.** Nuit de contrôle sur la bêta v120 (161 parcours) : 25 corrections, en ligne depuis le 22 décembre (PR 87, bêta v122, lot 101), ménage et état de la mémoire. Le jeu à plusieurs est fermé sur le serveur (PR 88). Le rapport est dans [rapport-nuit-2026-12-22.md](rapport-nuit-2026-12-22.md).
 
 | État au 22 décembre | Points |
 | --- | --- |
 | Corrigés avec la PR 87 | P-04, P-06, P-08, P-09, P-11, P-14 (sauf la question du chiffrement, au premier envoi), P-16, P-17, P-18, P-22 |
+| Corrigé avec la PR 88 | P-13 (le jeu à plusieurs, sur le serveur) |
 | Corrigés avant | P-01, P-03, P-05, P-10, P-12 (la page « Découvrir »), P-23 (réponse donnée), P-24 |
 | Mieux | P-15 : Le Phare en 4G lente, de 16,3 à 9,8 s |
 | Fermé | P-20 : le dessin des pentes, jamais allumé, est retiré |
-| Restent | P-02 (e-mails), P-07 (longueurs des trous), P-13 et P-21 (serveur), P-19 (choix de François) |
+| Restent | P-02 (e-mails), P-07 (longueurs des trous), P-21 (serveur), P-19 (choix de François) |
 
 ## Mise à jour du 21 décembre 2026
 
@@ -173,7 +174,7 @@ Gravité : **Bloquant** = Apple refusera, ou le joueur ne peut pas jouer. **Impo
 | P-10 | Important, **corrigé le 20 décembre** | RGPD | Lire teeline.eu/confidentialite.html | Base légale, hébergeurs, mentions légales, contact clair. | Pas de base légale, pas d'hébergeur du site (GitHub), pas de mentions légales ; « contact ci-dessus » alors qu'il est en dessous. | — | `confidentialite.html` · compléter (détail plus bas). |
 | P-11 | Mineur | Navigation (bêta) | Accueil, PARCOURS (la liste), puis le geste ou le bouton « retour ». | Retour à l'accueil. | On quitte Tee Line (Chromium et WebKit). | — | `nav.js` · inscrire la liste dans l'historique, comme les autres écrans. |
 | P-12 | Mineur | Premier lancement | Ouvrir l'app pour la première fois. | Un carton de bienvenue : « Visite guidée » ou « Plus tard ». | Rien. | — | à créer (les planches du tutoriel en bulles existent). |
-| P-13 | Mineur | Sécurité | Appeler `creer_salon` avec un compte connecté (test `base/`). | Fonctions du jeu à plusieurs fermées tant qu'il est en pause. | Encore appelables. | — | une migration `revoke execute` sur les 7 fonctions. |
+| P-13 | Corrigé le 22 décembre | Sécurité | Appeler `creer_salon` avec un compte connecté (test `base/`). | Fonctions du jeu à plusieurs fermées tant qu'il est en pause. | Elles répondaient encore. | — | fait : migration `20261224010000_fermer_multijoueur.sql` (PR 88). |
 | P-14 | Mineur | App iPhone | Lire `ios/App/App/Info.plist` | Langue française, chiffrement déclaré, portrait seulement. | Langue `en`, pas de `ITSAppUsesNonExemptEncryption`, paysage autorisé, `armv7` demandé. | — | `outils/ios-reglages.mjs` · poser ces clés à chaque construction. |
 | P-15 | Mineur | Vitesse | 1re ouverture du Phare en 4G lente. | Moins de 8 s. | 16,5 s pour 2,4 Mo (relief LiDAR 1 Mo, ombrage 587 Ko). L'accueil charge aussi la 3D (169 Ko) sans s'en servir. | [mesures](mesures/chargement-4g-lente.json) | `lidar/phare/` · relief en 16 bits, ombrage en JPEG ou WebP ; three.js chargé à l'ouverture d'un parcours. |
 | P-16 | Mineur | Accessibilité | VoiceOver sur la distance ; boutons de l'écran de départ. | « 444 mètres » lu ; boutons d'au moins 44 points. | La distance contient 10 chiffres par colonne (risque de lecture « 0 1 2 3… », à vérifier) ; 5 boutons à 43 points, pastille GPS à 42. | [mesures](mesures/ecrans.json) | `rouleau()` bêta l. 2181 · cacher les rouleaux à VoiceOver et ajouter un texte caché ; 1 point de plus aux boutons. |
@@ -306,7 +307,7 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 
 - **P-11 · Retour depuis la liste des parcours.** Dans la bêta, le geste « retour » depuis la liste quitte Tee Line au lieu de revenir à l'accueil, sous Chromium comme sous WebKit. `nav.js` doit inscrire la liste dans l'historique, comme les autres écrans.
 - **P-12 · Pas de carton de bienvenue.** Au tout premier lancement, rien n'explique l'app. Un carton « Visite guidée » ou « Plus tard » aiderait le joueur, et le relecteur d'Apple. Les planches du tutoriel en bulles existent déjà.
-- **P-13 · Jeu à plusieurs encore ouvert côté serveur.** Il est éteint dans l'app, mais ses 7 fonctions (`creer_salon`, `rejoindre_salon`, `publier_etat`, `lancer_salon`, `quitter_salon`, `etat_salon`, `infos_salon`) restent appelables par tout compte connecté. Une migration les ferme : `revoke execute on function public.creer_salon, … from anon, authenticated, public;`. Attention : une migration placée dans `supabase/migrations` part toute seule sur le vrai serveur.
+- **P-13 · Jeu à plusieurs encore ouvert côté serveur : fermé le 22 décembre**, à la demande de François (PR 88, migration `20261224010000_fermer_multijoueur.sql`). Ses 7 fonctions, les 2 qui ne servent qu'à elles et la lecture de ses 2 tables sont refusées à tout le monde. Rien n'est effacé ; les lignes pour le rallumer sont dans `supabase/LISEZMOI.md`, et un test de `base/regles-acces` les joue.
 - **P-14 · Fiche d'identité de l'app iPhone.** Langue déclarée : anglais (`CFBundleDevelopmentRegion = en`), d'où des textes d'iOS en anglais. Chiffrement non déclaré (`ITSAppUsesNonExemptEncryption` absent : App Store Connect posera la question à chaque envoi). Paysage autorisé alors que l'app est faite pour le vertical. Processeur `armv7` demandé (ancien ; `arm64` suffit). Le projet n'a pas son propre fichier de confidentialité (`PrivacyInfo.xcprivacy`) et ceux de Capacitor sont vides : à vérifier avec la page « Privacy Manifest » de la documentation Capacitor. Tout cela se pose dans `outils/ios-reglages.mjs`, qui passe à chaque construction.
 - **P-15 · Le Phare est lourd au premier chargement.** 2,4 Mo et 16,5 s en 4G lente (20 s sur un téléphone 4 fois plus lent). Le relief LiDAR (`dem_mesh.f32`, 1 Mo) peut passer en 16 bits, et l'ombrage (`ao.png`, 587 Ko) en JPEG ou WebP. L'accueil charge aussi la 3D (`three.module.min.js`, 169 Ko) sans s'en servir. Les fois suivantes, tout vient du téléphone.
 - **P-16 · Accessibilité.** Chaque chiffre de la distance est un rouleau qui contient les 10 chiffres. L'étiquette « 444 mètres » est posée sur un élément que VoiceOver peut ignorer : risque de lecture « 0 1 2 3 4… » (à vérifier sur l'iPhone). Cacher les rouleaux à VoiceOver (`aria-hidden`) et ajouter un texte caché. 5 boutons de l'écran de départ font 43 points de haut et la pastille GPS 42, pour 44 conseillés par Apple. Les contrastes sont bons sur tous les écrans mesurés.
@@ -328,7 +329,7 @@ if (x < x0 || x > x1 || z < z0 || z > z1) {
 | 6. Écrans | iPhone SE, 15 et 15 Pro Max, paysage, 4 styles de carte, contrastes, taille des boutons, mode sombre | automatique, avec captures | bon, sauf P-16 |
 | 7. App web installée | manifeste, icônes, service worker, liens internes | automatique | bon, sauf P-17 |
 | 8. App iPhone | construction, simulateur, position, liens, arrière-plan, app tuée et rouverte, Mesurer, paysage, mode sombre | simulateur Xcode sur le Mac, et lecture du projet | P-01, P-03, P-09, P-14 |
-| 9. Sécurité | 11 règles d'accès sur la base de test, suppression de compte, secrets dans tout l'historique Git, clé publique, conseils de Supabase | base de test, et lecture seule du vrai serveur | bon, sauf P-13 et P-21 |
+| 9. Sécurité | 11 règles d'accès sur la base de test, suppression de compte, secrets dans tout l'historique Git, clé publique, conseils de Supabase | base de test, et lecture seule du vrai serveur | bon, sauf P-21 (P-13 corrigé le 22 décembre) |
 | 10. App Store et RGPD | règles d'Apple 2.1, 2.3, 4.2, 4.8, 5.1.1, 5.1.5 ; page de confidentialité ; obligations européennes (DSA) | lecture | P-02, P-03, P-09, P-10, P-14 |
 | 11. Robustesse | 300 appuis au hasard, fermeture brutale, appuis répétés, trous changés très vite, partie de 5 heures, changement de fuseau, mode avion, serveur en panne | automatique (Chromium et WebKit) | bon, sauf P-18 |
 
@@ -414,7 +415,7 @@ Ce qu'un navigateur ne peut pas vérifier. Chaque point prend quelques minutes s
 7. **P-08** · Ne plus dessiner la 3D quand rien ne bouge.
 8. **P-09 et P-14** · App iPhone : iPhone seulement, français, chiffrement déclaré, portrait.
 9. **P-10** · Compléter la page de confidentialité ; puis, dans App Store Connect, les étiquettes de confidentialité, le statut de commerçant et les notes pour le relecteur. **Page faite le 20 décembre ; reste App Store Connect.**
-10. **P-13** · Fermer côté serveur les fonctions du jeu à plusieurs, tant qu'il est en pause.
+10. **P-13** · Fermer côté serveur les fonctions du jeu à plusieurs, tant qu'il est en pause. *Fait le 22 décembre.*
 
 Ajouté le 21 décembre : **P-24** · Décider comment l'app iPhone reçoit les cartes des parcours (les alléger, ou les télécharger à la première ouverture), avant la bascule.
 

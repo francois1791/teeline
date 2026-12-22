@@ -1,17 +1,16 @@
 # Rapport de nuit du 22 décembre : bugs, ménage, mémoire
 
-J'ai trouvé et corrigé 25 bugs dans la bêta, dont 5 vraiment gênants. J'ai retiré le code qui ne servait plus. La mémoire va bien : rien à payer et rien à déménager aujourd'hui. Rien n'est en ligne, tout attend ton oui : c'est [la mise en ligne 87](https://github.com/francois1791/teeline/pull/87).
+J'ai trouvé et corrigé 25 bugs dans la bêta, dont 5 vraiment gênants. J'ai retiré le code qui ne servait plus. La mémoire va bien : rien à payer et rien à déménager aujourd'hui. Tout est en ligne depuis le 22 décembre à 10 h 08 : c'est [la mise en ligne 87](https://github.com/francois1791/teeline/pull/87).
 
 ## Ce que j'attends de toi
 
-1. Dire oui ou non à la mise en ligne, sur la carte du fil TEST AUDIT.
-2. Une fois en ligne, essayer ces points sur ton iPhone :
+1. Essayer ces points sur ton iPhone :
     - Choisis un parcours dans la liste, puis touche la flèche ‹. Tu retombes sur la liste, comme tu l'avais laissée. Avant, tu retombais sur l'accueil. Dis-moi si tu préférais avant.
     - Ouvre Repérage, puis un trou. La croix en haut à droite est entière.
     - Sur le parcours, en Repérage, touche le trou où tu te trouves. Il s'ouvre.
     - Ouvre un parcours avec du réseau, ferme l'app, passe en mode avion, puis rouvre-le. La carte s'affiche.
     - Sur le parcours, regarde la batterie au début et à la fin d'une partie.
-3. Dans Xcode, à la prochaine construction de l'app iPhone : elle est maintenant réglée pour l'iPhone seul, et toujours verticale.
+2. Dans Xcode, à la prochaine construction de l'app iPhone : elle est maintenant réglée pour l'iPhone seul, et toujours verticale.
 
 ## Les 5 bugs les plus gênants
 
@@ -63,7 +62,7 @@ J'ai trouvé et corrigé 25 bugs dans la bêta, dont 5 vraiment gênants. J'ai r
 - **Ancienne interface.** Sous l'interface que tu connais, l'ancienne était encore là, cachée mais chargée à chaque ouverture. Je l'ai retirée. La page principale passe de 586 à 532 Ko, et le code qui dessine la carte de 80 à 17 Ko.
 - **Dessins inutiles.** 159 dessins de parcours que plus aucun écran ne lisait : 9,4 Mo.
 - **Une erreur de ma part, rattrapée.** En nettoyant, j'avais retiré le grand score affiché à la fin d'un trou. La comparaison des 130 écrans avant et après me l'a montré. Il est remis, et un essai automatique le surveille.
-- **Gardé exprès.** Le jeu à plusieurs, mis de côté mais pas abandonné.
+- **Gardé exprès.** Le jeu à plusieurs, mis de côté mais pas abandonné. Le 22 décembre, à ta demande, je l'ai aussi fermé sur le serveur : plus personne ne peut l'appeler, et rien n'est effacé.
 
 L'ouverture d'un parcours est plus rapide, grâce à ce ménage et aux cartes allégées par le fil PARCOURT. Voici le temps en 4G lente, pour une première ouverture :
 
@@ -98,7 +97,7 @@ L'ouverture d'un parcours est plus rapide, grâce à ce ménage et aux cartes al
 
 L'ancien relief et les pentes des greens ne servent plus à la bêta de cette nuit. Les retirer ferait descendre le site vers 320 Mo, avec de la place pour environ 330 parcours de plus. Il faut respecter l'ordre, parce que l'app déjà installée sur ton iPhone les lit encore :
 
-1. Mettre en ligne la version de cette nuit.
+1. Mettre en ligne la version de cette nuit : c'est fait.
 2. Reconstruire l'app iPhone dans Xcode.
 3. Alléger les fichiers (le fil PARCOURT peut le faire).
 
@@ -112,7 +111,6 @@ L'ancien relief et les pentes des greens ne servent plus à la bêta de cette nu
 
 - **Les e-mails de connexion.** Le code n'arrive qu'à ton adresse. C'est toujours bloquant pour ouvrir au public. Tu m'as demandé d'attendre.
 - **Des longueurs de trous.** Au Phare surtout, une vingtaine de départs sont à plus de 5 % de la carte de score. Il faut reprendre leur position sur la carte.
-- **Le serveur.** Les 7 fonctions du jeu à plusieurs répondent encore, alors que le jeu est éteint. À fermer avant l'ouverture au public. Ça change la vraie base, donc j'attends ton oui.
 - **« Devenez membre » en fin de partie.** Le bouton existe mais il est caché depuis ta piste 3C. Maintenant que l'app est gratuite, tu peux vouloir le remettre. À toi de choisir.
 - **Premier envoi à Apple.** Xcode demandera si l'app utilise du chiffrement. Réponds qu'elle n'utilise que le HTTPS normal de l'iPhone.
 
@@ -120,7 +118,7 @@ L'ancien relief et les pentes des greens ne servent plus à la bêta de cette nu
 
 - 130 écrans photographiés avant et après, comparés point par point.
 - Les 161 parcours ouverts un par un : la carte s'affiche, la distance est juste, la balle se marque.
-- 496 contrôles automatiques : 490 réussis, 6 échecs déjà connus (les points de « Ce qui reste »), aucun nouveau.
+- 496 contrôles automatiques : 490 réussis, 6 échecs déjà connus, aucun nouveau. Un des six, le jeu à plusieurs encore ouvert sur le serveur, est réglé depuis.
 - La mise en ligne jouée pour de vrai : la version d'aujourd'hui ouverte dans un téléphone simulé, une partie en cours, puis la version de cette nuit qui sort. L'app s'ouvre en 3 secondes, la partie continue et les cartes gardées sont là, même sans réseau.
 - Nouveau cette nuit : le faux GPS envoie sa position sans arrêt, comme un vrai téléphone. C'est ce qui a révélé le bug de Repérage.
 - Nouveau aussi, des chemins jamais essayés de bout en bout : un drapeau relevé par un contributeur, que tu valides, et qui arrive chez un autre joueur ; devenir contributeur ; revoir une partie ; ton sac et tes clubs ; les favoris ; la langue ; le style de carte.

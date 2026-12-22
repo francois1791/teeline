@@ -2,7 +2,9 @@
 // Lancer : npm run test:base   (aucun réseau, aucune écriture sur le vrai serveur)
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { nouvelleBase, avecJoueurs, en, admin, J, partie } from './base-locale.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { nouvelleBase, avecJoueurs, en, admin, J, partie, DEPOT } from './base-locale.mjs';
 
 let db;
 const lignes = async (sql, p) => (await db.query(sql, p)).rows;
@@ -30,7 +32,7 @@ test('toutes les tables publiques ont leurs règles d\'accès (RLS) activées', 
 
 test('sans compte : aucune donnée personnelle lisible, seules les corrections de drapeaux le sont', async () => {
   await en(db, null);
-  for (const t of ['profils', 'parties', 'coups', 'releves', 'invites', 'salons', 'salon_joueurs']) {
+  for (const t of ['profils', 'parties', 'coups', 'releves', 'invites']) {
     assert.equal(await nb(`select count(*) n from public.${t}`), 0, `table ${t} lisible sans compte`);
   }
   await refuse(db.query('select count(*) from public.retours'), /permission denied/);
@@ -138,10 +140,65 @@ test('« Supprimer mon compte » efface tout ce qui appartient au joueur, et seu
   assert.equal(await nb('select count(*) n from public.parties where id=$1', [PB]), 1, 'la partie de B a disparu');
 });
 
-// Le jeu à plusieurs est éteint dans l'app, mais ses fonctions restent appelables sur le serveur.
-// Ce test décrit ce qu'on attend (fonctions fermées tant que le jeu à plusieurs est en pause) :
-// il est marqué « à faire » tant que la correction n'est pas appliquée (rapport, problème P-13).
-test('jeu à plusieurs en pause : ses fonctions ne sont plus appelables', { todo: 'rapport P-13 : révoquer EXECUTE sur creer_salon, rejoindre_salon, publier_etat…' }, async () => {
-  await en(db, J.ABO);
-  await refuse(db.query(`select * from public.creer_salon('phare',1,'Abo','#e4572e','white')`), /permission denied/);
+// Le jeu à plusieurs est en pause : éteint dans l'app depuis le 17 décembre, fermé sur le serveur depuis le 22
+// (rapport P-13, migration 20261224010000). Seuls les droits sont retirés : rien n'est effacé.
+const ID = '99999999-9999-4999-8999-999999999999';
+const JEU = [
+  `creer_salon('phare',1,'Abo','#e4572e','white')`, `infos_salon('1234')`, `rejoindre_salon('1234','Al','#e4572e','white')`,
+  `lancer_salon('${ID}')`, `quitter_salon('${ID}')`, `etat_salon('${ID}')`, `publier_etat('${ID}','{}'::jsonb)`,
+  `est_membre('${ID}')`, `etat_valide('{}'::jsonb)`,
+];
+async function jeuFerme(base) {
+  for (const qui of [null, J.X, J.A, J.ABO, J.M]) {
+    await en(base, qui);
+    for (const f of JEU) await refuse(base.query(`select * from public.${f}`), /permission denied for function/);
+    for (const t of ['salons', 'salon_joueurs']) await refuse(base.query(`select * from public.${t}`), /permission denied for table/);
+  }
+  await admin(base);
+}
+
+test('jeu à plusieurs en pause : aucune de ses fonctions ne répond, ses tables ne se lisent pas', async () => {
+  await jeuFerme(db);
+});
+
+test('un joueur ne peut appeler que les fonctions dont l\'app se sert', async () => {
+  await admin(db);
+  const ouvertes = async role => (await lignes(`select p.proname f from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.prokind = 'f' and has_function_privilege($1, p.oid, 'execute') order by 1`, [role])).map(r => r.f);
+  assert.deepEqual(await ouvertes('authenticated'), ['comptes_master', 'decider_candidature', 'decider_releve', 'demander_contributeur',
+    'donner_statut', 'enregistrer_partie', 'est_abonne', 'est_master', 'mon_type', 'proposer_releve', 'releves_vus', 'suis_anonyme', 'supprimer_mon_compte']);
+  assert.deepEqual(await ouvertes('anon'), ['suis_anonyme']);
+});
+
+// Ce test joue les lignes écrites dans supabase/LISEZMOI.md : si elles vieillissent, il le dit.
+test('jeu à plusieurs : les lignes de supabase/LISEZMOI.md le rallument, la migration le referme sans rien effacer', async () => {
+  const base = await nouvelleBase();
+  await avecJoueurs(base);
+  const lit = async (sql, p) => (await base.query(sql, p)).rows;
+  const doc = fs.readFileSync(path.join(DEPOT, 'supabase', 'LISEZMOI.md'), 'utf8');
+  const bloc = doc.split('## Jouer à plusieurs')[1].split(/\n## /)[0].match(/```sql\n([\s\S]*?)```/)[1];
+  await admin(base); await base.exec(bloc);
+
+  // une partie entière : créer, regarder avant de se connecter, rejoindre (membre, puis invité), lancer, partager, relire
+  await en(base, J.ABO);
+  const { id, code } = (await lit(`select * from public.creer_salon('phare',1,'Abo','#e4572e','white')`))[0];
+  await en(base, null); assert.equal((await lit('select * from public.infos_salon($1)', [code]))[0].hote_prenom, 'Abo');
+  for (const qui of [J.A, J.X]) { await en(base, qui); await base.query(`select * from public.rejoindre_salon($1,'Al','#2e7de4','yellow')`, [code]); }
+  await en(base, J.ABO); await base.query('select public.lancer_salon($1)', [id]);
+  await en(base, J.A); await base.query('select public.publier_etat($1,$2::jsonb)', [id, '{"s":{"1":4},"t":2,"k":4,"f":false}']);
+  assert.equal((await lit('select public.etat_salon($1) e', [id]))[0].e.joueurs.length, 3);
+  assert.equal((await lit('select * from public.salon_joueurs')).length, 3, 'les joueurs de la partie se voient (direct)');
+  await en(base, J.B); assert.equal((await lit('select * from public.salons')).length, 0, 'une partie se voit sans en faire partie');
+
+  // refermé : plus rien ne répond, la partie est toujours dans la base
+  await admin(base); await base.exec(fs.readFileSync(path.join(DEPOT, 'supabase', 'migrations', '20261224010000_fermer_multijoueur.sql'), 'utf8'));
+  await jeuFerme(base);
+  assert.equal((await lit('select * from public.salon_joueurs')).length, 3, 'la fermeture a effacé des joueurs');
+
+  // et le reste vit sa vie : la purge des invités de la nuit, la suppression d'un compte qui avait créé une partie
+  await base.query(`update auth.users set created_at = now() - interval '8 days' where id = $1`, [J.X]);
+  await base.query('select public.purger_invites_anonymes()');
+  assert.equal((await lit('select * from public.salon_joueurs')).length, 2, 'invité de plus de 7 jours');
+  await en(base, J.ABO); await base.query('select public.supprimer_mon_compte()');
+  await admin(base); assert.equal((await lit('select * from public.salons')).length, 0, 'partie du compte supprimé');
 });
