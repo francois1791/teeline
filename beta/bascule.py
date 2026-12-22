@@ -49,6 +49,7 @@ CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js'
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
          'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
+        [f'img/decouvrir/{n}.jpg' for n in ('trou', 'green', 'parcours', 'style-sauge', 'style-carnet', 'style-lisere', 'style-talus')] + \
         [f'lidar/phare/{f}' for f in ('relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json')]
 
 
@@ -64,7 +65,8 @@ def main():
             s = s.replace(avant, apres)
         open(p, 'w', encoding='utf-8').write(s)
     for f in APP:
-        if f.endswith(('.html', '.js')) and '../' in open(os.path.join(RACINE, f), encoding='utf-8').read():
+        # « ../version.txt » reste : compte.js ne le lit que depuis la bêta (dans l'app iPhone d'essai)
+        if f.endswith(('.html', '.js')) and '../' in open(os.path.join(RACINE, f), encoding='utf-8').read().replace("'../version.txt'", ''):
             sys.exit(f'Arrêt : il reste un chemin « ../ » dans {f}.')
     # le manifeste : celui de la bêta, avec le nom de l'app principale
     m = open(os.path.join(ICI, 'manifest.webmanifest'), encoding='utf-8').read().replace('Tee Line β', 'Tee Line')
