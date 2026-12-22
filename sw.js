@@ -1,4 +1,4 @@
-const C='golf-phare-v111';
+const C='golf-phare-v112';
 const FONTS=['IBMPlexMono-500','IBMPlexMono-600','IBMPlexSansCondensed-500','IBMPlexSansCondensed-600','IBMPlexSansCondensed-700'].map(f=>`fonts/${f}.woff2`);
 const FILES=['./','index.html','nav.js','compte.js','clubs.js','parties.js','mesparties.js','statistiques.js','vip.js','parcours.js','vendor/supabase.js','config.js','confidentialite.html','credits.html','mentions-legales.html','conditions.html','traces/phare.svg','traces/ilbarritz.svg','traces/chiberta.svg','traces/imperatrice.svg','fonts/fonts.css',...FONTS,'data.json','data-imperatrice.json','data-ilbarritz.json','data-chiberta.json','vendor/three.module.min.js','vendor/OrbitControls.js','vendor/BufferGeometryUtils.js','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
 // Les parcours sont gardés à part, sans numéro de version : une mise à jour de l'app ne les efface pas du téléphone.
