@@ -288,7 +288,6 @@ export function brancher(h){H=h;style();memoriser(h.golf,h.D);
   addEventListener('tee:compte',maj);addEventListener('tee:mode',e=>{if(M&&e.detail!=='game')fermerSh();maj();});maj();
   setInterval(surveiller,window.__teeVipPoll||60000);surveiller();}
 export function ouvrirReleve(){if(!H||!ON||!estVip(profilLocal()))return;mesure('drapeau');}
-export const enEdition=()=>!!M;
 export function fermer(){fermerSh();}
 
 // mesure GPS moyennée

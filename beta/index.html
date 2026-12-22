@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tee Line β</title>
-<meta name="claude:search" content="Tee Line, application façon jeu de golf pour quatre parcours de la côte basque (Le Phare et Ilbarritz à Biarritz, Chiberta et l Impératrice à Anglet), pensée pour le téléphone. L accueil range les parcours par zone ; on lance une partie, on suit chaque trou en 3D et on note ses coups. Style carte topographique, papier crème et encre.">
 <meta name="theme-color" content="#ece4d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tee Line β">
+<script>
+/* Juste après une mise en ligne, le navigateur peut mélanger deux versions de l'app (il garde chaque fichier 10 minutes) : un module réclame alors
+   à un autre une fonction qu'il n'a pas, et rien ne s'ouvre. On redemande les modules au site, puis on recharge la page, une fois. */
+window.teeMelange=x=>{if(!(x instanceof SyntaxError)||!/module|export|import|binding/i.test(x.message))return;
+  try{if(Date.now()-sessionStorage.getItem('tee.melange')<6e4)return;sessionStorage.setItem('tee.melange',Date.now());}catch(e){return;}
+  const L=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&/\.js$/.test(u));
+  Promise.all(L.map(u=>fetch(u,{cache:'reload'}))).then(()=>location.reload(),()=>{});};
+addEventListener('error',e=>teeMelange(e.error));addEventListener('unhandledrejection',e=>teeMelange(e.reason));
+</script>
 <script src="langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -97,8 +105,7 @@ body.game #view canvas{touch-action:none}
 #sTot{font-size:14px;color:var(--mut)}#sTot b{font:600 22px "IBM Plex Mono",monospace;color:var(--ink);margin-right:8px}
 body.menu #panel{display:none}
 body:not(.menu) #menu{display:none}
-.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.gh h1{margin:0}#gSub{color:var(--mut);font-size:13.5px}
+#gSub{color:var(--mut);font-size:13.5px}
 .strokes{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.07);margin-bottom:8px}
 .strokes button{width:52px;min-height:52px;font:600 26px "IBM Plex Mono",monospace;border-radius:12px}
 .sv{text-align:center;min-width:54px}.sv b{display:block;font:600 30px/1 "IBM Plex Mono",monospace}.sv small{color:var(--mut);font-size:11.5px}
@@ -113,9 +120,6 @@ body:not(.menu) #menu{display:none}
 #ball.done{opacity:.4}
 #ball.no{opacity:.45}
 .rem{flex:1;text-align:right}.rem b{display:block;font:600 44px/1 "IBM Plex Mono",monospace;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
-.teeRow{display:flex;gap:6px;margin-bottom:8px}
-.teeRow button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;min-height:40px}
-.teeRow i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.7)}
 body.game #dist{display:none}
 #score{margin-top:6px;overflow-x:auto}
 #score table{border-collapse:collapse;width:100%;font-size:12.5px;text-align:center}
@@ -135,7 +139,6 @@ body.game #dist{display:none}
  body.game #panel{padding-top:10px}
  #ball{width:76px;min-height:76px} #ball svg{width:44px;height:44px}
  .rem b{font-size:36px}
- .gh{margin-bottom:4px} .teeRow button{min-height:36px}
  body.game #gps{margin-right:84px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -248,7 +251,6 @@ button.ghost{border-color:transparent}
 .lab,.sub,#gSub,.sv small,.rem small,#sLab,#remS,.stats small{font-family:"IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em!important;font-weight:600!important;color:var(--mu)!important;font-style:normal}
 #menu{background:color-mix(in srgb,var(--pp) 55%,transparent)}
 #menu .mc,#panel,.sh{background:var(--pp)!important;color:var(--ik);border-radius:0!important;border:1px solid var(--ik)!important;border-top:4px solid var(--ik)!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.teeRow i{border-color:var(--ik)}
 #gps{background:var(--soft)!important;border:1px solid var(--ln)}
 #card{background:var(--soft);border-radius:0}
 /* top bar */
@@ -309,11 +311,9 @@ button.ghost{border-color:transparent}
 /* la table commence à la section d'or de l'écran (38,2 % de la hauteur), sans jamais toucher le bouton du bas */
 .hTab{position:absolute;left:24px;right:24px;top:max(calc(max(16px,env(safe-area-inset-top)) + 68px),min(38.2%,calc(100% - 392px - max(24px,env(safe-area-inset-bottom) + 8px))))}
 .hTop{height:3px;border-top:1px solid var(--ik)}
-.hBot{height:3px;border-bottom:1px solid var(--ik)}
-.hHead,.home .hRow{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;align-items:stretch}
-.hHead{height:28px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.16em;color:var(--mu)}
-.hHead>span,.home .hRow>span:not(.ov){display:flex;align-items:center;min-width:0}
-.hHead>span+span,.home .hRow>.hC,.home .hRow>.hV{border-left:1px solid var(--ln);padding-left:10px}
+.home .hRow{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;align-items:stretch}
+.home .hRow>span:not(.ov){display:flex;align-items:center;min-width:0}
+.home .hRow>.hC,.home .hRow>.hV{border-left:1px solid var(--ln);padding-left:10px}
 .home .hRow{position:relative;isolation:isolate;width:100%;height:64px;min-height:0;box-sizing:border-box;margin:0;padding:0;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;
   border-radius:0;background:none!important;color:var(--mu)!important;font:500 14px/1.2 "IBM Plex Mono",monospace;text-align:left;-webkit-tap-highlight-color:transparent}
 .home .hRow.der{border-bottom-color:var(--ik)!important}
@@ -367,7 +367,7 @@ button.ghost{border-color:transparent}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
 .joinB span{flex:1;display:grid}.joinB b{font:600 16px "IBM Plex Mono",monospace}.joinB small{font:500 12.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}.joinB em{font-style:normal;font:600 22px "IBM Plex Mono",monospace}
-.pTop,.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mTop{margin-top:-6px}.mTop #chg{margin:0}
 /* fin de partie sans compte : « Devenez membre Tee Line » (la partie est gardée) */
 #sheet.invite.end .shf{display:none!important}
@@ -445,7 +445,6 @@ body:has(#gBot.done) #clubFab,body:has(#sheet:not([hidden])) #clubFab{display:no
 #startGrid button{min-height:36px!important;padding:0!important;font-size:14px}
 #teeMenu button{font-size:12.5px;min-height:34px!important}
 #explore{display:inline-block!important;width:auto!important;min-height:40px!important;margin:6px 0 0!important;padding:0 6px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.mLinks{display:flex;justify-content:center;gap:22px}
 #gpsPill.demo{display:none!important}
 #pen svg path{fill:none;stroke:currentColor}#pen svg rect,#pen svg circle{fill:currentColor}
 #gBot.done #ball,#gBot.done #pen,#gBot.done .rem{display:none!important}
@@ -461,8 +460,6 @@ body:has(#gBot.done) #clubFab,body:has(#sheet:not([hidden])) #clubFab{display:no
 .sc9 b.s{font-weight:600}.sc9 .e{color:var(--ln)}
 .scTot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .scTot b{font:600 28px "IBM Plex Mono",monospace;color:var(--ik);letter-spacing:0}
-.shRow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin-top:14px;padding:0 2px!important;background:transparent!important;border:0!important;border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;color:var(--ik)!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important}
-.shRow i{width:42px;height:24px;border-radius:12px;background:var(--ln);position:relative}.shRow i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--pp);transition:left .2s}
 .shf{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
 .shf button{flex:1;min-height:48px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .shf #bNew{color:var(--ac)!important}
@@ -682,7 +679,6 @@ body.inGame #repCard{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .shSt b{font:600 19px "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap;color:var(--ik)}.shSt b.acc{color:var(--ac)}
 #sheet #sTot,#sheet #endBox,#sheet .scTot{display:none!important}
 #sheet .sc9{margin:10px 0 2px}
-#sheet .shRow{margin-top:8px}
 #sheet .shf{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 #sheet .shf button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px!important;padding:0 12px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:transparent!important;color:var(--ik)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap}
 #sheet .shf button svg{flex:none}
@@ -1149,6 +1145,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
 .accPied.bas{margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
+#acc .accPied.bas a{margin-top:-14px;padding-top:24px}
 #acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
 #acc .accLk:disabled{text-decoration:none}
 /* les pages : une phrase, un champ, un bouton */
@@ -1246,12 +1243,6 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 #menu .mAct button.big.go::before{display:block!important;content:""!important;position:absolute;inset:0;z-index:-1;background:var(--ac);animation:depGo .3s cubic-bezier(.2,.7,.2,1) both}
 #menu .mAct button.big.go,#menu .mAct button.big.go:active{background:var(--ik)!important}
 @keyframes depGo{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.hSw{position:relative;overflow:hidden}
-.hSw .hRow{z-index:1;background:var(--pp)!important;touch-action:pan-y}
-.hSw .hX{position:absolute;right:0;top:0;bottom:0;width:56px;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;
-  border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:var(--pp)!important;color:var(--ac)!important;display:grid!important;place-items:center;box-sizing:border-box}
-.hSw:has(.der) .hX{border-bottom-color:var(--ik)!important}
-.hSw.gone{opacity:0;transition:opacity .18s linear}
 /* Accueil D « Trois lignes » (19 déc. 2026) : JOUER, TON JEU, PARCOURS ; la ligne JOUER passe à l'encre quand elle a quelque chose à dire */
 .hL{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr) 32px;align-items:center;width:100%;min-height:0!important;box-sizing:border-box;margin:0!important;padding:20px 0!important;
   border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
@@ -1274,12 +1265,6 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hL.ink k,.hL.ink s,.hL.ink>.hV{color:rgba(236,228,210,.72)}
 .hL.ink .ov{left:0;right:0;background:rgba(236,228,210,.12)}
 .hL.ink k u{box-shadow:0 0 0 2px var(--ik),0 0 0 3px rgba(236,228,210,.7)}
-.hL .hBar{display:flex;gap:2px;margin-top:12px;height:12px}
-.hL .hBar>em{width:6px;border:1px solid rgba(236,228,210,.5);box-sizing:border-box}
-.hL .hBar>em.f{background:var(--pp);border-color:var(--pp)}
-.hL .hBar>em.c{background:var(--ac);border-color:var(--ac)}
-.hSw .hL.ink{z-index:1;touch-action:pan-y}
-.hSw .hL:not(.ink){z-index:1;background:var(--pp)!important;touch-action:pan-y}
 /* la liste des parcours : recherche, puis une table PARCOURS | KM (ou VILLE sans GPS), rangée par région sans GPS */
 .home.all .hTab,.home.all .hVip{display:none!important}
 .hAll{position:relative;min-height:100%;box-sizing:border-box;padding:calc(max(16px,env(safe-area-inset-top)) + 76px) 24px max(24px,env(safe-area-inset-bottom)) 52px}
@@ -1288,7 +1273,6 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hFind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ik);font:500 16px "IBM Plex Mono",monospace;padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none;border-radius:0}
 .hFind input::-webkit-search-cancel-button,.hFind input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .hFind input::placeholder{color:var(--mu);opacity:.8}
-.hReg{padding:16px 0 8px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--mu);border-bottom:1px solid var(--ik)}
 .hAll .hRow .hN>s{font-size:11px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
 .hAll .hRow>.hC{justify-content:flex-end;padding-right:12px}
 .hAll .hRow mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--ac)}
@@ -2010,7 +1994,7 @@ function pickCourse(){return new Promise(res=>{
      +(DECOUVRIR&&montrer()?mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++):'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armAb();};
-  const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
+  const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;noter();
       AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   function brancher(root){
@@ -2018,20 +2002,23 @@ function pickCourse(){return new Promise(res=>{
     root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
       if(a==='all')ouvrirListe();
       else if(a==='membre')import('./membre.js').then(m=>m.ouvrir());
-      else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir()).catch(()=>{});});}
+      else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir());});}
   /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
   const all=document.getElementById('pickAll');
-  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase(); // autant de lettres qu'avant : la recherche surligne à la même place
   let q='';
+  /* un parcours choisi dans la liste : au retour, nav.js la rouvre comme on l'avait laissée (recherche, régions ouvertes, hauteur) */
+  const noter=()=>{if(all.hidden)return;try{sessionStorage.setItem('tee.liste',JSON.stringify({q,o:[...ouvertes],y:pk.scrollTop}));}catch(_){}};
+  const laissee=()=>{try{const g=JSON.parse(sessionStorage.getItem('tee.liste'));sessionStorage.removeItem('tee.liste');return g;}catch(_){return null;}};
   /* Transition A (21 déc.) : le mot touché remonte le long du trait et devient le titre de la page ; le trait reste, la liste sort du trait, ligne après ligne.
      Toucher le titre (ou le retour du téléphone) : le mot redescend à sa place. La même règle servira à « Découvrir » et « Reprendre ». */
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
-  function ouvrirListe(){if(pk.classList.contains('all'))return;const m=motListe(),de=m&&!calme()?m.getBoundingClientRect():null;
-    const poser=()=>{q='';ouvertes.clear();pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
+  function ouvrirListe(net){if(pk.classList.contains('all'))return;const m=motListe(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null; // net : tout de suite, sans faire monter le mot (nav.js)
+    const poser=()=>{const g=laissee(),r=net===true&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
       all.innerHTML=`<button type="button" class="hAllX hTi" aria-label="${tt('Les parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Les parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
       all.querySelector('.hAllX').onclick=fermerListe;
-      const inp=all.querySelector('input');inp.oninput=()=>{q=inp.value;liste();};
-      liste();
+      const inp=all.querySelector('input');inp.value=q;inp.oninput=()=>{q=inp.value;liste();};
+      liste();if(r)pk.scrollTop=g.y;
       if(!de)return;const ti=all.querySelector('.hTi'),d=de.top-ti.querySelector('span').getBoundingClientRect().top;
       ti.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
       [all.querySelector('.hFind'),...all.querySelector('.hAllT').children].slice(0,16).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*45,easing:'ease-out',fill:'backwards'}));};
@@ -2039,7 +2026,7 @@ function pickCourse(){return new Promise(res=>{
     pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
     autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
     setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
-  function fermerListe(){if(!pk.classList.contains('all'))return;const ti=all.querySelector('.hTi span'),de=ti&&!calme()?ti.getBoundingClientRect():null;
+  function fermerListe(net){if(!pk.classList.contains('all'))return;const ti=all.querySelector('.hTi span'),de=ti&&net!==true&&!calme()?ti.getBoundingClientRect():null;
     const poser=()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;
       if(!de)return;const m=motListe();if(!m)return;const b=m.closest('.hL'),d=de.top-m.getBoundingClientRect().top;
       b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
@@ -2047,6 +2034,7 @@ function pickCourse(){return new Promise(res=>{
     if(!de){poser();return;}
     const reste=[...all.children].filter(e=>!e.classList.contains('hTi'));reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
     setTimeout(poser,150);}
+  window.TEE_LISTE={ouvrir:ouvrirListe,fermer:fermerListe}; // précédent / suivant (nav.js)
   /* 2 · Près de toi, puis régions (20 déc.) : les trois plus proches (à moins de 300 km), tes parcours joués, puis les régions fermées ; la recherche cherche partout */
   const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
   const ouvertes=new Set();
@@ -2100,16 +2088,19 @@ function pickCourse(){return new Promise(res=>{
   /* l'icône téléphone : un toucher ouvre le lien tel:, c'est le téléphone qui demande la confirmation ; refuser laisse la liste telle quelle */
   all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel');if(!c)return;
     e.stopPropagation();e.preventDefault();location.href='tel:'+c.dataset.tel.replace(/ /g,'');},true);
+  /* ce qu'on cherche : les noms du parcours et du golf, la ville, le département, la région, le pays (dans les deux langues) ; chaque mot tapé doit s'y trouver, dans n'importe quel ordre */
+  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));return t.includes('saint')?t+' st ste':t;};
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
-    const f=plat(q.trim()),gps=parDistance().length>0;
+    const f=plat(q).trim().replace(/ +/g,' '),mots=f.split(' '),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
-    const surl=t=>{if(!f)return t;const k=plat(t).indexOf(f);return k<0?t:t.slice(0,k)+'<mark>'+t.slice(k,k+f.length)+'</mark>'+t.slice(k+f.length);};
+    const surl=t=>{if(!f)return t;const p=plat(t),L=[];for(const m of p.includes(f)?[f]:mots){const k=p.indexOf(m);if(k>=0&&!L.some(([a,b])=>k<b&&k+m.length>a))L.push([k,k+m.length]);}
+      return L.sort((x,y)=>y[0]-x[0]).reduce((r,[a,b])=>r.slice(0,a)+'<mark>'+r.slice(a,b)+'</mark>'+r.slice(b),t);};
     const row=(i,d,k)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${ville(i)}${pres(i)?', '+km(i)+' '+TeeU.uk:''}">`
       +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>${tt('TROU')} ${tr}</span>`:`<s>${surl(ville(i))}</s>`}</span>${k===2?`<span class="hC hEt" aria-hidden="true">${ETOILE(1)}</span>`:k?`<span class="hC">${km(i)}</span>`:telC(i)}<span class="hV">${CHEV}</span></button>`;};
     const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=(r,km)=>r.map((i,k)=>row(i,k===r.length-1,km)).join('');
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
-    if(f){const r=tri(ids.filter(i=>plat(COURSES[i].short+' '+COURSES[i].name+' '+golf(i)+' '+ville(i)+' '+COURSES[i].zone+' '+region(i)+' '+pays(i)+TeeL.noms(COURSES[i].zone,region(i),pays(i))).includes(f)));
+    if(f){const r=tri(ids.filter(i=>{const t=fiche(i);return mots.every(m=>t.includes(m));}));
       h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div>`);pied=[tt('{0} SUR {1}',r.length,NB),''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=favoris();
@@ -2281,7 +2272,7 @@ function drawContours(g,cx,cz,sx,col,al){g.save();g.strokeStyle=col;g.lineCap='r
 /* nouvelle carte d'après les relevés LiDAR, en quatre styles (carte.js, styles.js) : sur les parcours qui ont leurs relevés (Le Phare pour l'instant).
    Si quelque chose manque ou échoue, on garde la carte d'avant. */
 let CARTE=null;
-if(CO.lidar){try{const [m,s]=await Promise.all([import('./carte.js'),import('./styles.js')]);CARTE=await m.init({D,dem,x0,z0,WM,HM,THREE,base:RACINE+CO.lidar,style:s.styleChoisi()});}catch(e){console.warn('carte LiDAR indisponible',e);CARTE=null;}}
+if(CO.lidar){try{const [m,s]=await Promise.all([import('./carte.js'),import('./styles.js')]);CARTE=await m.init({D,dem,x0,z0,WM,HM,THREE,base:RACINE+CO.lidar,style:s.styleChoisi()});}catch(e){console.warn('carte LiDAR indisponible',e);teeMelange(e);CARTE=null;}}
 document.documentElement.classList.toggle('carteL',!!CARTE); // sur <html> : setMode() remplace les classes de <body>
 const FU={uFull:{value:null},uRO:{value:new THREE.Vector4(1,1,0,0)},uHasFull:{value:0},uBg:{value:new THREE.Vector3(...K.fade)},uFocus:{value:0},uP:{value:[0,1,2,3].map(()=>new THREE.Vector2())},uR:{value:40},uX:{value:new THREE.Vector2()},uXo:{value:0}};
 /* trou joué net et en couleur ; autour, le parcours reste visible en couleurs éteintes (on voit le trou d'à côté où l'on peut déborder).
@@ -2537,24 +2528,26 @@ function updatePlayer(){redessiner();if(!player.visible)return;player.position.s
   if(mode==='game'&&G){const off=sh&&!nearHoleAt(P.x,P.z);FU.uXo.value=off?1:0;FU.uX.value.set(P.x,P.z);const want=off?tex:holeTexture(holeBy(curHole()));if(terrain.material.map!==want)terrain.material.map=want;
     for(const m of teeMs)if(m.userData.hole===sel&&m.userData.c===teeC)m.visible=!(sh&&Math.hypot(P.x-m.userData.p[0],P.z-m.userData.p[1])<7);}}
 /* 2B · Rouleau : chaque chiffre est une colonne 0 à 9 qui glisse (160 ms) ; nombre de chiffres différent = sans rouler */
-function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.querySelector('.rl'))return;el.dataset.v=s;
+function rouleau(el,v){const s=String(v),old=el.dataset.u===TeeU.u?el.dataset.v||'':'';if(old===s&&el.querySelector('.rl'))return;el.dataset.v=s;el.dataset.u=TeeU.u;
+  el.setAttribute('role','img');el.setAttribute('aria-label',`${s} ${TeeU.mot}`); // VoiceOver lit « 444 mètres », pas les dix chiffres de chaque colonne
   const col=c=>`translateY(${-(+c)*10}%)`;
   if(old.length!==s.length||!/^\d+$/.test(old)||!el.querySelector('.rl')){
-    el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">${TeeU.u}</span>`;
-    el.setAttribute('aria-label',`${s} ${TeeU.mot}`);return;}
-  el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} ${tt('mètres')}`);}
+    el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">${TeeU.u}</span>`;return;}
+  el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});}
 function updateDist(){updateDist0();aide();}
 function updateDist0(){
   const h=holeBy(sel);distEl.textContent='';
-  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">'+TeeU.u+'</span>';
+  const remV=document.getElementById('remV'),remS=document.getElementById('remS');
+  // pas de distance à montrer : les colonnes de chiffres partent, avec ce que VoiceOver en lisait (tant qu'il y en a une, on les garde : c'est elles qui roulent)
+  const sans=t=>{remV.dataset.v='';remV.removeAttribute('role');remV.removeAttribute('aria-label');if(t)remV.textContent=t;else remV.innerHTML='<span class="n">—</span><span class="u">'+TeeU.u+'</span>';};
   // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05) ;
   // dans l'app iPhone, si la position est refusée, « · réglages » la suit : un toucher court dessus ouvre les réglages de Tee Line
   const raison=mode==='game'&&demoOn&&!REV?gpsRaison:'';
   const sous=(t,ko)=>{const r=!!ko&&gpsReg;remS.textContent=t;if(r){const a=document.createElement('span');a.className='regl';a.textContent=tt('réglages');remS.append(' · ',a);}
     remS.classList.toggle('gpsKo',!!ko);remS.classList.toggle('gpsReg',r);};
   sous(REV?tt('trou pas fini'):raison||(demoOn?tt('touchez la carte'):tt('attente du GPS')),raison);
-  if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent=tt('Trou fini');sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();drawStrip();return;}
-  if(!player.visible||!h)return;
+  if(mode==='game'&&G&&G.done&&G.done[curHole()]){sans(tt('Trou fini'));sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();drawStrip();return;}
+  if(!player.visible||!h){sans();return;}
   {const [px,pz]=pinOf(h);const d=TeeU.n(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);
    sous(raison||(onHole()?tt('au drapeau'):tt('hors du golf')),raison);}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));

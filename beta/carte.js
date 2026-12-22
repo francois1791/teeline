@@ -6,7 +6,6 @@ import {lire,adresse} from './fichiers.js';
 export async function init(C){
 const {D,dem,x0,z0,WM,HM,THREE}=C;const BASE=C.base;let STYLE=STY[C.style]?C.style:'sauge';const TMP=[];
 const PAPER='#ece4d2',INK='#2b2a26',VERT='#1f3a2b';
-const SEP='#6d5f45';
 /* ---------- les quatre styles ----------
    Un trait = [couleur, épaisseur en mètres, opacité vu de près, opacité vu de loin]. */
 const F1='#3f5236',F2='#5b6e4c'; // les deux verts de Sauge

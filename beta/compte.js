@@ -20,6 +20,13 @@ let view='',direct=false,html='',arrive=false,loc='';
 const PARENT={moi:'',login:'',code:'',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
 let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
 
+// la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
+async function version(){
+  const beta=location.pathname.includes('/beta/');
+  try{const k=(await caches.keys()).find(k=>k.startsWith(beta?'tee-line-beta-':'golf-phare-'));if(k)return k;}catch(e){}
+  if(window.Capacitor?.isNativePlatform?.())try{const r=await fetch(beta?'../version.txt':'version.txt');if(r.ok)return (await r.text()).trim().slice(0,80);}catch(e){}
+  return '';}
+
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));}catch(e){return false;}};
 export async function client(){
@@ -266,7 +273,7 @@ function brancher(b){
     const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='moi';}));
   const bt=$('accBugT');if(bt)bt.oninput=()=>{bugTxt=bt.value;};
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg=tt('Écris quelques mots.');return;}
-    const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),(document.querySelector('script[data-v]')?.dataset.v)||''].filter(Boolean).join(' · ');
+    const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),await version()].filter(Boolean).join(' · ');
     const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
     bugTxt='';view='';msg=tt('Merci, c’est envoyé.');good=true;}));
   if($('accDemo')){$('accDemo').onclick=()=>{clearInterval(demoT);demoGo(demoI+1);};b.querySelectorAll('[data-dm]').forEach(x=>x.onclick=()=>{clearInterval(demoT);demoGo(+x.dataset.dm);});
