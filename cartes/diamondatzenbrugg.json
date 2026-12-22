@@ -1,0 +1,41 @@
+{
+ "parcours": "diamondatzenbrugg",
+ "nom": "Diamond Country Club (Diamond Course)",
+ "lieu": "Atzenbrugg (Basse-Autriche), Autriche",
+ "site": "https://www.countryclub.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25252-diamond-country-club-diamond-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 463, "yellow": 444, "blue": 405, "red": 395, "orange": 361},
+  {"n": 2, "par": 3, "hcp": 9, "white": 175, "yellow": 169, "blue": 154, "red": 131, "orange": 105},
+  {"n": 3, "par": 4, "hcp": 11, "white": 322, "yellow": 316, "blue": 284, "red": 279, "orange": 257},
+  {"n": 4, "par": 5, "hcp": 15, "white": 498, "yellow": 469, "blue": 442, "red": 395, "orange": 386},
+  {"n": 5, "par": 4, "hcp": 13, "white": 370, "yellow": 351, "blue": 335, "red": 297, "orange": 278},
+  {"n": 6, "par": 3, "hcp": 7, "white": 145, "yellow": 140, "blue": 128, "red": 109, "orange": 109},
+  {"n": 7, "par": 4, "hcp": 3, "white": 354, "yellow": 331, "blue": 289, "red": 257, "orange": 235},
+  {"n": 8, "par": 4, "hcp": 1, "white": 428, "yellow": 403, "blue": 352, "red": 352, "orange": 333},
+  {"n": 9, "par": 4, "hcp": 5, "white": 403, "yellow": 378, "blue": 318, "red": 318, "orange": 295},
+  {"n": 10, "par": 4, "hcp": 4, "white": 398, "yellow": 379, "blue": 332, "red": 308, "orange": 298},
+  {"n": 11, "par": 4, "hcp": 2, "white": 400, "yellow": 374, "blue": 362, "red": 335, "orange": 314},
+  {"n": 12, "par": 4, "hcp": 10, "white": 400, "yellow": 377, "blue": 333, "red": 324, "orange": 291},
+  {"n": 13, "par": 4, "hcp": 18, "white": 314, "yellow": 310, "blue": 285, "red": 281, "orange": 255},
+  {"n": 14, "par": 3, "hcp": 8, "white": 199, "yellow": 189, "blue": 163, "red": 148, "orange": 135},
+  {"n": 15, "par": 5, "hcp": 16, "white": 518, "yellow": 487, "blue": 467, "red": 450, "orange": 418},
+  {"n": 16, "par": 5, "hcp": 12, "white": 500, "yellow": 468, "blue": 456, "red": 418, "orange": 381},
+  {"n": 17, "par": 4, "hcp": 6, "white": 418, "yellow": 393, "blue": 368, "red": 340, "orange": 340},
+  {"n": 18, "par": 3, "hcp": 14, "white": 168, "yellow": 152, "blue": 138, "red": 134, "orange": 134}
+ ]
+}

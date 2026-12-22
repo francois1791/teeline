@@ -1,0 +1,41 @@
+{
+ "id": "eugendorf",
+ "nom": "Golfclub Salzburg",
+ "parcours": "Eugendorf",
+ "club_court": "Salzburg-Eugendorf",
+ "court": "Salzburg-Eugendorf",
+ "ville": "Eugendorf",
+ "zone": "Salzbourg",
+ "pays": "Autriche",
+ "region": "Salzbourg",
+ "cle": "golfEugendorf",
+ "osm": {
+  "fichier": "golfanlage-eugendorf-w67182440.osm",
+  "way": "67182440"
+ },
+ "trous": {
+  "1": "891947603",
+  "2": "892005231",
+  "3": "892005228",
+  "4": "892236512",
+  "5": "892244634",
+  "6": "892624491",
+  "7": "892624488",
+  "8": "892624486",
+  "9": "892624482",
+  "10": "892641720",
+  "11": "894535399",
+  "12": "894535396",
+  "13": "894535392",
+  "14": "894637239",
+  "15": "894637236",
+  "16": "894637234",
+  "17": "894637233",
+  "18": "894637232"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43622570000",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont dorés."
+}

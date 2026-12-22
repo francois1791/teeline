@@ -1,0 +1,40 @@
+{
+ "parcours": "geneve",
+ "nom": "Golf Club de Genève",
+ "lieu": "Cologny (Genève), Suisse",
+ "site": "https://www.golfgeneve.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25073-geneva-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 292, "yellow": 280, "blue": 258, "red": 248},
+  {"n": 2, "par": 4, "hcp": 5, "white": 358, "yellow": 342, "blue": 304, "red": 297},
+  {"n": 3, "par": 3, "hcp": 9, "white": 163, "yellow": 154, "blue": 134, "red": 115},
+  {"n": 4, "par": 4, "hcp": 15, "white": 315, "yellow": 299, "blue": 289, "red": 273},
+  {"n": 5, "par": 5, "hcp": 13, "white": 443, "yellow": 432, "blue": 420, "red": 404},
+  {"n": 6, "par": 4, "hcp": 1, "white": 378, "yellow": 366, "blue": 336, "red": 315},
+  {"n": 7, "par": 3, "hcp": 7, "white": 196, "yellow": 184, "blue": 164, "red": 153},
+  {"n": 8, "par": 5, "hcp": 11, "white": 466, "yellow": 448, "blue": 404, "red": 398},
+  {"n": 9, "par": 4, "hcp": 3, "white": 389, "yellow": 374, "blue": 339, "red": 324},
+  {"n": 10, "par": 4, "hcp": 16, "white": 337, "yellow": 323, "blue": 311, "red": 293},
+  {"n": 11, "par": 3, "hcp": 18, "white": 180, "yellow": 135, "blue": 117, "red": 102},
+  {"n": 12, "par": 4, "hcp": 6, "white": 377, "yellow": 365, "blue": 340, "red": 325},
+  {"n": 13, "par": 5, "hcp": 8, "white": 512, "yellow": 497, "blue": 467, "red": 434},
+  {"n": 14, "par": 4, "hcp": 2, "white": 411, "yellow": 400, "blue": 370, "red": 348},
+  {"n": 15, "par": 5, "hcp": 4, "white": 513, "yellow": 500, "blue": 486, "red": 471},
+  {"n": 16, "par": 4, "hcp": 14, "white": 337, "yellow": 306, "blue": 287, "red": 281},
+  {"n": 17, "par": 3, "hcp": 12, "white": 160, "yellow": 150, "blue": 134, "red": 113},
+  {"n": 18, "par": 4, "hcp": 10, "white": 401, "yellow": 355, "blue": 315, "red": 311}
+ ]
+}

@@ -57,6 +57,14 @@ TEXTES={
   "<b>Netherlands.</b> The terrain and tree heights come from {0} (Actueel Hoogtebestand Nederland), public domain {1}. The aerial photo used to check the course outlines comes from {2}, under the {3} licence.",
  "<b>Belgique.</b> En Flandre et à Bruxelles, le relief vient du Digitaal Hoogtemodel Vlaanderen II de l'{0}, sous sa licence de réutilisation gratuite. En Wallonie, il vient des relevés laser du {1}, sous licence {2}. Les deux sont redistribués par {3}. Données modifiées : Tee Line en tire les courbes de niveau et les talus. Les photos aériennes qui servent à compléter les tracés viennent des mêmes services, sous les mêmes licences (Flandre : bevat overheidsinformatie, verkregen onder de modellicentie voor gratis hergebruik Vlaanderen v1.0).":
   "<b>Belgium.</b> In Flanders and Brussels, the terrain comes from the Digitaal Hoogtemodel Vlaanderen II by the {0}, under its free reuse licence. In Wallonia, it comes from laser surveys by the {1}, under the {2} licence. Both are redistributed by {3}. Modified data: Tee Line derives contour lines and slopes from them. The aerial photographs used to complete the layouts come from the same agencies, under the same licences (Flanders: bevat overheidsinformatie, verkregen onder de modellicentie voor gratis hergebruik Vlaanderen v1.0).",
+ "<b>Danemark.</b> Le relief vient du Danmarks Højdemodel de {0}, sous licence {1}, redistribué par {2}. Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Denmark.</b> The terrain comes from the Danmarks Højdemodel by {0}, under the {1} licence, redistributed by {2}. Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Suisse.</b> Le relief vient de swissALTI3D, redistribué par {0}. Source : {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Switzerland.</b> The terrain comes from swissALTI3D, redistributed by {0}. Source: {1}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "Office fédéral de topographie swisstopo":
+  "Federal Office of Topography swisstopo",
+ "<b>Autriche.</b> Le relief vient des relevés laser du {0} et du Land Salzburg, sous licence {1}, redistribués par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Austria.</b> The terrain comes from laser surveys by the {0} and Land Salzburg, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from them.",
  "modèle numérique d'élévation à haute résolution": "High Resolution Digital Elevation Model",
  "Licence du gouvernement ouvert - Canada": "Open Government Licence - Canada",
  "<b>Canada.</b> Le relief et la hauteur des arbres viennent du {0} de Ressources naturelles Canada. Contient de l'information visée par la {1}.":

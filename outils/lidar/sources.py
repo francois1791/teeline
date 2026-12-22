@@ -97,6 +97,17 @@ SOURCES = {
     'se': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · ©Lantmäteriet, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de Lantmäteriet (©Lantmäteriet, CC BY 4.0, données modifiées ; relief à la maille 1 m).",
                court='Lantmäteriet (relief 1 m)', nom_photo='relief laser de Lantmäteriet'),
+    # Danemark, Suisse et Autriche : modèles redistribués par Mapterhorn. Licences relues le 22/12/2026 : Danmarks Højdemodel, CC BY 4.0
+    # (usage commercial permis) ; swissALTI3D, usage libre « for all purposes », source obligatoire (swisstopo.admin.ch) ; ALS-DGM du BEV et Land Salzburg, CC BY 4.0.
+    'dk': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · Klimadatastyrelsen, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : Danmarks Højdemodel (Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025, CC BY 4.0, données modifiées ; relief à la maille 0,4 m).",
+               court='Danmarks Højdemodel (0,4 m)', nom_photo='relief laser du Danemark'),
+    'ch': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · swisstopo', relief="Relief, courbes de niveau et talus des bunkers : swissALTI3D (source : Office fédéral de topographie swisstopo, données modifiées ; relief à la maille 0,5 m).",
+               court='swisstopo (swissALTI3D 0,5 m)', nom_photo='relief laser de swisstopo'),
+    'at': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · BEV, Land Salzburg, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Bundesamt für Eich- und Vermessungswesen (BEV) et du Land Salzburg (CC BY 4.0, données modifiées ; relief à la maille 1 m).",
+               court='BEV (ALS-DGM 1 m)', nom_photo='relief laser du BEV'),
     # Pays-Bas : AHN (Actueel Hoogtebestand Nederland), domaine public CC0 1.0 ; photo Beeldmateriaal Nederland, CC BY 4.0, servies par PDOK.
     'nl': dict(module='fetch_nl', photo='https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Actueel_orthoHR&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · AHN', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de l'AHN, le modèle altimétrique national des Pays-Bas (Actueel Hoogtebestand Nederland, domaine public CC0 ; relief à la maille 0,5 m).",

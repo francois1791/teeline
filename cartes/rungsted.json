@@ -1,0 +1,40 @@
+{
+ "parcours": "rungsted",
+ "nom": "Rungsted Golf Klub",
+ "lieu": "Rungsted (Seeland), Danemark",
+ "site": "https://www.rungstedgolfklub.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/rungsted-golf-klub/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 383, "yellow": 371, "blue": 338, "red": 338},
+  {"n": 2, "par": 4, "hcp": 5, "white": 361, "yellow": 339, "blue": 328, "red": 316},
+  {"n": 3, "par": 3, "hcp": 17, "white": 165, "yellow": 149, "blue": 134, "red": 107},
+  {"n": 4, "par": 4, "hcp": 1, "white": 406, "yellow": 372, "blue": 372, "red": 293},
+  {"n": 5, "par": 4, "hcp": 7, "white": 348, "yellow": 330, "blue": 293, "red": 293},
+  {"n": 6, "par": 3, "hcp": 15, "white": 160, "yellow": 139, "blue": 139, "red": 127},
+  {"n": 7, "par": 4, "hcp": 11, "white": 382, "yellow": 366, "blue": 354, "red": 283},
+  {"n": 8, "par": 4, "hcp": 3, "white": 365, "yellow": 339, "blue": 325, "red": 312},
+  {"n": 9, "par": 4, "hcp": 13, "white": 347, "yellow": 330, "blue": 307, "red": 295},
+  {"n": 10, "par": 4, "hcp": 2, "white": 365, "yellow": 359, "blue": 332, "red": 332},
+  {"n": 11, "par": 5, "hcp": 10, "white": 442, "yellow": 408, "blue": 381, "red": 365},
+  {"n": 12, "par": 4, "hcp": 16, "white": 293, "yellow": 280, "blue": 280, "red": 261},
+  {"n": 13, "par": 4, "hcp": 14, "white": 295, "yellow": 295, "blue": 274, "red": 255},
+  {"n": 14, "par": 4, "hcp": 6, "white": 326, "yellow": 315, "blue": 287, "red": 287},
+  {"n": 15, "par": 3, "hcp": 18, "white": 112, "yellow": 99, "blue": 88, "red": 88},
+  {"n": 16, "par": 5, "hcp": 8, "white": 472, "yellow": 463, "blue": 438, "red": 438},
+  {"n": 17, "par": 4, "hcp": 4, "white": 378, "yellow": 358, "blue": 338, "red": 275},
+  {"n": 18, "par": 5, "hcp": 12, "white": 440, "yellow": 431, "blue": 403, "red": 403}
+ ]
+}

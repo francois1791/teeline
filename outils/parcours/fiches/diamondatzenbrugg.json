@@ -1,0 +1,41 @@
+{
+ "id": "diamondatzenbrugg",
+ "nom": "Diamond Country Club",
+ "parcours": "Diamond Course",
+ "club_court": "Diamond",
+ "court": "Diamond",
+ "ville": "Atzenbrugg",
+ "zone": "Basse-Autriche",
+ "pays": "Autriche",
+ "region": "Basse-Autriche",
+ "cle": "golfDiamondatzenbrugg",
+ "osm": {
+  "fichier": "diamond-country-club-w31289726.osm",
+  "way": "31289726"
+ },
+ "trous": {
+  "1": "1582172968",
+  "2": "1582172969",
+  "3": "1582172970",
+  "4": "1582172971",
+  "5": "1582172972",
+  "6": "1582172973",
+  "7": "1582172974",
+  "8": "1582172975",
+  "9": "1582172976",
+  "10": "1582172977",
+  "11": "1582172978",
+  "12": "1582172979",
+  "13": "1582172980",
+  "14": "1582172981",
+  "15": "1582172982",
+  "16": "1582172983",
+  "17": "1582172984",
+  "18": "1582172985"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43227520075",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 65, jaunes = 61, bleus = 56, rouges = 53, orange = 49."
+}

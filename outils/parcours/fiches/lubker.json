@@ -1,0 +1,41 @@
+{
+ "id": "lubker",
+ "nom": "Lübker Golf Resort",
+ "parcours": "Sand et Sky",
+ "club_court": "Lübker",
+ "court": "Lübker",
+ "ville": "Nimtofte",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfLubker",
+ "osm": {
+  "fichier": "lubker-golf-spa-resort-r20379995.osm",
+  "rel": "20379995"
+ },
+ "trous": {
+  "1": "1493373545",
+  "2": "1493373551",
+  "3": "1493373546",
+  "4": "1493373550",
+  "5": "1493373548",
+  "6": "1493373549",
+  "7": "1493373547",
+  "8": "1493373543",
+  "9": "1493373544",
+  "10": "1549624254",
+  "11": "1549624265",
+  "12": "1493358028",
+  "13": "1493358027",
+  "14": "1493358026",
+  "15": "1493358025",
+  "16": "1549921557",
+  "17": "1549928265",
+  "18": "1549970415"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4538408000",
+ "note_carte": "Sur place, les départs bleus de cette carte sont dorés."
+}

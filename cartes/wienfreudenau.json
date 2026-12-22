@@ -1,0 +1,41 @@
+{
+ "parcours": "wienfreudenau",
+ "nom": "Golf-Club Wien",
+ "lieu": "Vienne (Vienne), Autriche",
+ "site": "https://gcwien.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25402-wien-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 296, "yellow": 292, "blue": 267, "red": 267, "orange": 267},
+  {"n": 2, "par": 4, "hcp": 3, "white": 403, "yellow": 389, "blue": 371, "red": 366, "orange": 351},
+  {"n": 3, "par": 5, "hcp": 11, "white": 470, "yellow": 452, "blue": 396, "red": 396, "orange": 396},
+  {"n": 4, "par": 4, "hcp": 1, "white": 381, "yellow": 375, "blue": 348, "red": 325, "orange": 325},
+  {"n": 5, "par": 3, "hcp": 15, "white": 160, "yellow": 155, "blue": 150, "red": 150, "orange": 111},
+  {"n": 6, "par": 4, "hcp": 9, "white": 318, "yellow": 318, "blue": 318, "red": 292, "orange": 292},
+  {"n": 7, "par": 3, "hcp": 13, "white": 180, "yellow": 171, "blue": 171, "red": 142, "orange": 142},
+  {"n": 8, "par": 5, "hcp": 5, "white": 547, "yellow": 526, "blue": 522, "red": 478, "orange": 478},
+  {"n": 9, "par": 3, "hcp": 7, "white": 192, "yellow": 185, "blue": 181, "red": 181, "orange": 145},
+  {"n": 10, "par": 4, "hcp": 18, "white": 312, "yellow": 310, "blue": 308, "red": 283, "orange": 283},
+  {"n": 11, "par": 4, "hcp": 6, "white": 375, "yellow": 358, "blue": 334, "red": 334, "orange": 320},
+  {"n": 12, "par": 5, "hcp": 12, "white": 466, "yellow": 466, "blue": 461, "red": 416, "orange": 416},
+  {"n": 13, "par": 4, "hcp": 8, "white": 340, "yellow": 330, "blue": 320, "red": 294, "orange": 286},
+  {"n": 14, "par": 3, "hcp": 16, "white": 130, "yellow": 130, "blue": 126, "red": 122, "orange": 122},
+  {"n": 15, "par": 4, "hcp": 4, "white": 370, "yellow": 343, "blue": 343, "red": 331, "orange": 319},
+  {"n": 16, "par": 4, "hcp": 2, "white": 381, "yellow": 362, "blue": 362, "red": 350, "orange": 303},
+  {"n": 17, "par": 3, "hcp": 14, "white": 166, "yellow": 160, "blue": 154, "red": 131, "orange": 131},
+  {"n": 18, "par": 4, "hcp": 10, "white": 379, "yellow": 373, "blue": 373, "red": 270, "orange": 270}
+ ]
+}

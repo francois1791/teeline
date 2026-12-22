@@ -1,0 +1,41 @@
+{
+ "parcours": "himmerland",
+ "nom": "HimmerLand (New Course)",
+ "lieu": "Farsø (Jutland), Danemark",
+ "site": "https://himmerland.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/7797f4d4-18a2-409e-aaba-65bc67d327ea",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "black": 355, "white": 337, "yellow": 328, "blue": 316, "red": 280},
+  {"n": 2, "par": 3, "hcp": 15, "black": 186, "white": 170, "yellow": 159, "blue": 125, "red": 97},
+  {"n": 3, "par": 4, "hcp": 9, "black": 325, "white": 313, "yellow": 303, "blue": 293, "red": 266},
+  {"n": 4, "par": 5, "hcp": 11, "black": 517, "white": 465, "yellow": 447, "blue": 429, "red": 378},
+  {"n": 5, "par": 4, "hcp": 3, "black": 397, "white": 382, "yellow": 359, "blue": 339, "red": 325},
+  {"n": 6, "par": 4, "hcp": 1, "black": 432, "white": 382, "yellow": 356, "blue": 330, "red": 313},
+  {"n": 7, "par": 3, "hcp": 17, "black": 170, "white": 138, "yellow": 121, "blue": 114, "red": 99},
+  {"n": 8, "par": 4, "hcp": 7, "black": 381, "white": 347, "yellow": 327, "blue": 327, "red": 306},
+  {"n": 9, "par": 5, "hcp": 5, "black": 528, "white": 470, "yellow": 462, "blue": 449, "red": 430},
+  {"n": 10, "par": 3, "hcp": 18, "black": 142, "white": 125, "yellow": 115, "blue": 115, "red": 96},
+  {"n": 11, "par": 6, "hcp": 10, "black": 602, "white": 590, "yellow": 583, "blue": 508, "red": 503},
+  {"n": 12, "par": 4, "hcp": 6, "black": 406, "white": 397, "yellow": 354, "blue": 343, "red": 314},
+  {"n": 13, "par": 5, "hcp": 2, "black": 602, "white": 575, "yellow": 533, "blue": 462, "red": 462},
+  {"n": 14, "par": 4, "hcp": 4, "black": 457, "white": 384, "yellow": 361, "blue": 341, "red": 329},
+  {"n": 15, "par": 4, "hcp": 12, "black": 359, "white": 355, "yellow": 347, "blue": 335, "red": 328},
+  {"n": 16, "par": 3, "hcp": 14, "black": 133, "white": 117, "yellow": 110, "blue": 102, "red": 84},
+  {"n": 17, "par": 4, "hcp": 16, "black": 375, "white": 363, "yellow": 354, "blue": 345, "red": 318},
+  {"n": 18, "par": 4, "hcp": 8, "black": 384, "white": 358, "yellow": 331, "blue": 325, "red": 287}
+ ]
+}

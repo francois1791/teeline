@@ -1,0 +1,41 @@
+{
+ "id": "scandinaviannew",
+ "nom": "The Scandinavian Golf Club",
+ "parcours": "New Course",
+ "club_court": "The Scandinavian",
+ "court": "The Scandinavian New",
+ "ville": "Farum",
+ "zone": "Seeland",
+ "pays": "Danemark",
+ "region": "Seeland",
+ "cle": "golfScandinaviannew",
+ "osm": {
+  "fichier": "the-scandinavian-golf-club-w188036291.osm",
+  "way": "188036291"
+ },
+ "trous": {
+  "1": "1410518333",
+  "2": "1410521776",
+  "3": "1410528836",
+  "4": "1411944483",
+  "5": "1411939706",
+  "6": "1412234459",
+  "7": "1412243316",
+  "8": "1410513239",
+  "9": "1410507406",
+  "10": "1564863277",
+  "11": "1564863279",
+  "12": "1564863281",
+  "13": "1564863282",
+  "14": "1564863284",
+  "15": "1564863286",
+  "16": "1564863288",
+  "17": "1564863290",
+  "18": "1564863292"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4548174020",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 64, jaunes = 60, bleus = 57, rouges = 53, orange = 46."
+}

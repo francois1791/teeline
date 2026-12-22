@@ -1,0 +1,41 @@
+{
+ "parcours": "zurichzumikon",
+ "nom": "Golf & Country Club Zürich",
+ "lieu": "Zumikon (Zurich), Suisse",
+ "site": "https://www.gccz.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25009-zurich-golf-and-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 404, "yellow": 346, "blue": 346, "red": 284, "orange": 258},
+  {"n": 2, "par": 4, "hcp": 9, "white": 392, "yellow": 346, "blue": 346, "red": 288, "orange": 288},
+  {"n": 3, "par": 5, "hcp": 15, "white": 509, "yellow": 437, "blue": 436, "red": 397, "orange": 367},
+  {"n": 4, "par": 3, "hcp": 11, "white": 169, "yellow": 160, "blue": 149, "red": 128, "orange": 128},
+  {"n": 5, "par": 4, "hcp": 17, "white": 322, "yellow": 281, "blue": 275, "red": 237, "orange": 237},
+  {"n": 6, "par": 5, "hcp": 1, "white": 515, "yellow": 490, "blue": 488, "red": 412, "orange": 412},
+  {"n": 7, "par": 3, "hcp": 13, "white": 184, "yellow": 162, "blue": 166, "red": 143, "orange": 115},
+  {"n": 8, "par": 4, "hcp": 3, "white": 377, "yellow": 356, "blue": 348, "red": 315, "orange": 315},
+  {"n": 9, "par": 4, "hcp": 5, "white": 361, "yellow": 349, "blue": 349, "red": 306, "orange": 257},
+  {"n": 10, "par": 4, "hcp": 18, "white": 292, "yellow": 263, "blue": 260, "red": 242, "orange": 242},
+  {"n": 11, "par": 4, "hcp": 10, "white": 388, "yellow": 340, "blue": 340, "red": 288, "orange": 288},
+  {"n": 12, "par": 5, "hcp": 12, "white": 478, "yellow": 451, "blue": 411, "red": 372, "orange": 372},
+  {"n": 13, "par": 4, "hcp": 2, "white": 348, "yellow": 312, "blue": 305, "red": 261, "orange": 231},
+  {"n": 14, "par": 3, "hcp": 16, "white": 128, "yellow": 120, "blue": 113, "red": 108, "orange": 103},
+  {"n": 15, "par": 4, "hcp": 4, "white": 362, "yellow": 355, "blue": 302, "red": 302, "orange": 302},
+  {"n": 16, "par": 4, "hcp": 6, "white": 371, "yellow": 333, "blue": 333, "red": 282, "orange": 247},
+  {"n": 17, "par": 3, "hcp": 8, "white": 197, "yellow": 184, "blue": 176, "red": 138, "orange": 138},
+  {"n": 18, "par": 5, "hcp": 14, "white": 455, "yellow": 455, "blue": 431, "red": 365, "orange": 359}
+ ]
+}

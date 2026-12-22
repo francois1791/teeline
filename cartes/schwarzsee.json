@@ -1,0 +1,41 @@
+{
+ "parcours": "schwarzsee",
+ "nom": "Golfclub Kitzbühel-Schwarzsee-Reith",
+ "lieu": "Kitzbühel (Tyrol), Autriche",
+ "site": "https://www.golf-schwarzsee.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://kitzbuehel.com/fileadmin/userdaten/docs/Score_Karte.pdf",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 490, "yellow": 467, "blue": 454, "red": 423, "orange": 415},
+  {"n": 2, "par": 4, "hcp": 1, "white": 414, "yellow": 388, "blue": 370, "red": 360, "orange": 348},
+  {"n": 3, "par": 4, "hcp": 11, "white": 353, "yellow": 338, "blue": 328, "red": 293, "orange": 293},
+  {"n": 4, "par": 4, "hcp": 17, "white": 292, "yellow": 292, "blue": 263, "red": 263, "orange": 247},
+  {"n": 5, "par": 4, "hcp": 15, "white": 346, "yellow": 316, "blue": 269, "red": 269, "orange": 260},
+  {"n": 6, "par": 4, "hcp": 9, "white": 376, "yellow": 376, "blue": 313, "red": 313, "orange": 301},
+  {"n": 7, "par": 3, "hcp": 5, "white": 183, "yellow": 183, "blue": 148, "red": 148, "orange": 140},
+  {"n": 8, "par": 4, "hcp": 3, "white": 403, "yellow": 380, "blue": 346, "red": 308, "orange": 308},
+  {"n": 9, "par": 3, "hcp": 7, "white": 187, "yellow": 168, "blue": 138, "red": 128, "orange": 128},
+  {"n": 10, "par": 4, "hcp": 16, "white": 307, "yellow": 307, "blue": 272, "red": 262, "orange": 250},
+  {"n": 11, "par": 4, "hcp": 6, "white": 348, "yellow": 348, "blue": 304, "red": 304, "orange": 270},
+  {"n": 12, "par": 4, "hcp": 8, "white": 324, "yellow": 324, "blue": 309, "red": 309, "orange": 293},
+  {"n": 13, "par": 5, "hcp": 14, "white": 475, "yellow": 461, "blue": 443, "red": 380, "orange": 380},
+  {"n": 14, "par": 3, "hcp": 18, "white": 155, "yellow": 135, "blue": 124, "red": 124, "orange": 124},
+  {"n": 15, "par": 5, "hcp": 2, "white": 438, "yellow": 438, "blue": 375, "red": 375, "orange": 335},
+  {"n": 16, "par": 3, "hcp": 12, "white": 137, "yellow": 137, "blue": 127, "red": 127, "orange": 97},
+  {"n": 17, "par": 4, "hcp": 4, "white": 361, "yellow": 352, "blue": 275, "red": 232, "orange": 232},
+  {"n": 18, "par": 5, "hcp": 10, "white": 515, "yellow": 497, "blue": 476, "red": 429, "orange": 429}
+ ]
+}

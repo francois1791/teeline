@@ -1,0 +1,40 @@
+{
+ "parcours": "luzern",
+ "nom": "Lucerne Golf Club",
+ "lieu": "Lucerne (Lucerne), Suisse",
+ "site": "https://www.golfclubluzern.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25093-lucerne-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 288, "yellow": 274, "blue": 262, "red": 243},
+  {"n": 2, "par": 4, "hcp": 17, "white": 296, "yellow": 264, "blue": 255, "red": 240},
+  {"n": 3, "par": 3, "hcp": 11, "white": 163, "yellow": 155, "blue": 155, "red": 151},
+  {"n": 4, "par": 5, "hcp": 3, "white": 463, "yellow": 454, "blue": 412, "red": 405},
+  {"n": 5, "par": 5, "hcp": 5, "white": 469, "yellow": 423, "blue": 423, "red": 381},
+  {"n": 6, "par": 4, "hcp": 7, "white": 376, "yellow": 360, "blue": 338, "red": 300},
+  {"n": 7, "par": 3, "hcp": 9, "white": 166, "yellow": 165, "blue": 152, "red": 152},
+  {"n": 8, "par": 4, "hcp": 1, "white": 399, "yellow": 367, "blue": 333, "red": 302},
+  {"n": 9, "par": 4, "hcp": 13, "white": 349, "yellow": 335, "blue": 305, "red": 305},
+  {"n": 10, "par": 5, "hcp": 14, "white": 457, "yellow": 413, "blue": 401, "red": 330},
+  {"n": 11, "par": 3, "hcp": 6, "white": 213, "yellow": 204, "blue": 192, "red": 170},
+  {"n": 12, "par": 5, "hcp": 2, "white": 542, "yellow": 518, "blue": 471, "red": 425},
+  {"n": 13, "par": 4, "hcp": 10, "white": 325, "yellow": 319, "blue": 293, "red": 254},
+  {"n": 14, "par": 5, "hcp": 8, "white": 437, "yellow": 435, "blue": 362, "red": 324},
+  {"n": 15, "par": 4, "hcp": 16, "white": 310, "yellow": 285, "blue": 261, "red": 233},
+  {"n": 16, "par": 4, "hcp": 4, "white": 351, "yellow": 325, "blue": 279, "red": 272},
+  {"n": 17, "par": 3, "hcp": 18, "white": 124, "yellow": 118, "blue": 99, "red": 99},
+  {"n": 18, "par": 4, "hcp": 12, "white": 352, "yellow": 347, "blue": 335, "red": 328}
+ ]
+}
