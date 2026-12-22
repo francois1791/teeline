@@ -1,0 +1,41 @@
+{
+ "parcours": "egccsea",
+ "nom": "Estonian Golf & Country Club (Sea Course)",
+ "lieu": "Jõelähtme (Tallinn), Estonie",
+ "site": "https://egcc.ee/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24814-estonian-golf-country-club-sea-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 530, "yellow": 500, "blue": 455, "red": 416, "orange": 414},
+  {"n": 2, "par": 4, "hcp": 13, "white": 350, "yellow": 346, "blue": 298, "red": 294, "orange": 266},
+  {"n": 3, "par": 4, "hcp": 11, "white": 352, "yellow": 348, "blue": 310, "red": 284, "orange": 282},
+  {"n": 4, "par": 4, "hcp": 1, "white": 444, "yellow": 426, "blue": 380, "red": 334, "orange": 330},
+  {"n": 5, "par": 3, "hcp": 17, "white": 158, "yellow": 154, "blue": 140, "red": 136, "orange": 110},
+  {"n": 6, "par": 5, "hcp": 9, "white": 520, "yellow": 488, "blue": 466, "red": 462, "orange": 428},
+  {"n": 7, "par": 4, "hcp": 3, "white": 406, "yellow": 370, "blue": 346, "red": 342, "orange": 342},
+  {"n": 8, "par": 3, "hcp": 15, "white": 192, "yellow": 188, "blue": 166, "red": 162, "orange": 136},
+  {"n": 9, "par": 4, "hcp": 7, "white": 346, "yellow": 342, "blue": 315, "red": 280, "orange": 275},
+  {"n": 10, "par": 3, "hcp": 18, "white": 155, "yellow": 144, "blue": 140, "red": 124, "orange": 106},
+  {"n": 11, "par": 4, "hcp": 8, "white": 402, "yellow": 398, "blue": 354, "red": 334, "orange": 330},
+  {"n": 12, "par": 4, "hcp": 16, "white": 340, "yellow": 336, "blue": 306, "red": 302, "orange": 278},
+  {"n": 13, "par": 4, "hcp": 4, "white": 380, "yellow": 328, "blue": 324, "red": 290, "orange": 286},
+  {"n": 14, "par": 4, "hcp": 14, "white": 360, "yellow": 356, "blue": 322, "red": 290, "orange": 286},
+  {"n": 15, "par": 5, "hcp": 2, "white": 524, "yellow": 490, "blue": 456, "red": 420, "orange": 416},
+  {"n": 16, "par": 4, "hcp": 10, "white": 338, "yellow": 332, "blue": 308, "red": 304, "orange": 276},
+  {"n": 17, "par": 3, "hcp": 12, "white": 180, "yellow": 176, "blue": 156, "red": 126, "orange": 122},
+  {"n": 18, "par": 5, "hcp": 6, "white": 526, "yellow": 526, "blue": 448, "red": 418, "orange": 414}
+ ]
+}

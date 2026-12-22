@@ -1,0 +1,41 @@
+{
+ "parcours": "hrubaborsa",
+ "nom": "Golf Club Borša",
+ "lieu": "Hrubá Borša (Bratislava), Slovaquie",
+ "site": "https://golfborsa.sk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33319-golf-club-borsa-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "black": 372, "white": 347, "yellow": 326, "blue": 305, "red": 283},
+  {"n": 2, "par": 3, "hcp": 5, "black": 224, "white": 195, "yellow": 177, "blue": 153, "red": 150},
+  {"n": 3, "par": 5, "hcp": 9, "black": 561, "white": 515, "yellow": 460, "blue": 443, "red": 397},
+  {"n": 4, "par": 4, "hcp": 17, "black": 362, "white": 340, "yellow": 327, "blue": 291, "red": 251},
+  {"n": 5, "par": 4, "hcp": 3, "black": 434, "white": 401, "yellow": 376, "blue": 358, "red": 320},
+  {"n": 6, "par": 4, "hcp": 7, "black": 402, "white": 379, "yellow": 344, "blue": 318, "red": 288},
+  {"n": 7, "par": 3, "hcp": 15, "black": 224, "white": 204, "yellow": 161, "blue": 136, "red": 115},
+  {"n": 8, "par": 5, "hcp": 1, "black": 618, "white": 566, "yellow": 539, "blue": 524, "red": 500},
+  {"n": 9, "par": 4, "hcp": 11, "black": 336, "white": 312, "yellow": 276, "blue": 262, "red": 247},
+  {"n": 10, "par": 4, "hcp": 14, "black": 306, "white": 297, "yellow": 258, "blue": 227, "red": 196},
+  {"n": 11, "par": 4, "hcp": 8, "black": 409, "white": 387, "yellow": 355, "blue": 308, "red": 243},
+  {"n": 12, "par": 3, "hcp": 6, "black": 190, "white": 172, "yellow": 137, "blue": 117, "red": 92},
+  {"n": 13, "par": 4, "hcp": 12, "black": 387, "white": 371, "yellow": 339, "blue": 320, "red": 289},
+  {"n": 14, "par": 5, "hcp": 2, "black": 530, "white": 498, "yellow": 464, "blue": 433, "red": 379},
+  {"n": 15, "par": 4, "hcp": 18, "black": 305, "white": 296, "yellow": 281, "blue": 248, "red": 206},
+  {"n": 16, "par": 3, "hcp": 16, "black": 137, "white": 131, "yellow": 123, "blue": 110, "red": 70},
+  {"n": 17, "par": 4, "hcp": 4, "black": 403, "white": 382, "yellow": 337, "blue": 321, "red": 299},
+  {"n": 18, "par": 5, "hcp": 10, "black": 492, "white": 460, "yellow": 434, "blue": 398, "red": 354}
+ ]
+}

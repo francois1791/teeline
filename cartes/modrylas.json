@@ -1,0 +1,41 @@
+{
+ "parcours": "modrylas",
+ "nom": "Modry Las Golf Club",
+ "lieu": "Choszczno (Poméranie-Occidentale), Pologne",
+ "site": "https://www.modrylas.pl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24358-modry-las-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 402, "white": 386, "yellow": 361, "blue": 329, "red": 304},
+  {"n": 2, "par": 5, "hcp": 1, "black": 505, "white": 492, "yellow": 463, "blue": 445, "red": 406},
+  {"n": 3, "par": 4, "hcp": 7, "black": 410, "white": 378, "yellow": 330, "blue": 307, "red": 277},
+  {"n": 4, "par": 4, "hcp": 11, "black": 383, "white": 373, "yellow": 345, "blue": 321, "red": 303},
+  {"n": 5, "par": 3, "hcp": 17, "black": 192, "white": 169, "yellow": 158, "blue": 148, "red": 128},
+  {"n": 6, "par": 4, "hcp": 3, "black": 422, "white": 405, "yellow": 393, "blue": 366, "red": 347},
+  {"n": 7, "par": 5, "hcp": 5, "black": 540, "white": 526, "yellow": 468, "blue": 448, "red": 422},
+  {"n": 8, "par": 4, "hcp": 13, "black": 334, "white": 309, "yellow": 291, "blue": 268, "red": 233},
+  {"n": 9, "par": 3, "hcp": 15, "black": 209, "white": 183, "yellow": 150, "blue": 128, "red": 111},
+  {"n": 10, "par": 4, "hcp": 16, "black": 334, "white": 309, "yellow": 285, "blue": 262, "red": 238},
+  {"n": 11, "par": 4, "hcp": 10, "black": 419, "white": 398, "yellow": 355, "blue": 337, "red": 307},
+  {"n": 12, "par": 4, "hcp": 14, "black": 355, "white": 351, "yellow": 334, "blue": 309, "red": 283},
+  {"n": 13, "par": 3, "hcp": 18, "black": 159, "white": 144, "yellow": 132, "blue": 118, "red": 105},
+  {"n": 14, "par": 4, "hcp": 6, "black": 381, "white": 376, "yellow": 348, "blue": 317, "red": 295},
+  {"n": 15, "par": 3, "hcp": 8, "black": 202, "white": 163, "yellow": 142, "blue": 120, "red": 106},
+  {"n": 16, "par": 5, "hcp": 2, "black": 520, "white": 504, "yellow": 486, "blue": 466, "red": 433},
+  {"n": 17, "par": 4, "hcp": 12, "black": 371, "white": 351, "yellow": 331, "blue": 310, "red": 258},
+  {"n": 18, "par": 5, "hcp": 4, "black": 511, "white": 488, "yellow": 444, "blue": 427, "red": 407}
+ ]
+}

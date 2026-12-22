@@ -1,0 +1,41 @@
+{
+ "id": "oslo",
+ "nom": "Oslo Golfklubb",
+ "parcours": "Bogstad",
+ "club_court": "Oslo",
+ "court": "Oslo",
+ "ville": "Oslo",
+ "zone": "Oslo",
+ "pays": "Norvège",
+ "region": "Oslo",
+ "cle": "golfOslo",
+ "osm": {
+  "fichier": "oslo-golfklubb-bogstad-r21105600.osm",
+  "rel": "21105600"
+ },
+ "trous": {
+  "1": "1539654833",
+  "2": "1539654832",
+  "3": "1539654836",
+  "4": "1539654835",
+  "5": "1539654834",
+  "6": "1539654838",
+  "7": "1539654839",
+  "8": "1539654840",
+  "9": "1539654841",
+  "10": "1539662703",
+  "11": "1539662704",
+  "12": "1539662705",
+  "13": "1539662706",
+  "14": "1539662707",
+  "15": "1539662710",
+  "16": "1539662714",
+  "17": "1539662715",
+  "18": "1539662716"
+ },
+ "relief": "no",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4722510560",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 61, bleus = 58, rouges = 54, orange = 49."
+}

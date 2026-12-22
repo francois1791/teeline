@@ -1,0 +1,40 @@
+{
+ "parcours": "tapiola",
+ "nom": "Tapiola Golf",
+ "lieu": "Espoo (Helsinki), Finlande",
+ "site": "https://www.tapiolagolf.fi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36590-tapiola-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 14, "white": 466, "yellow": 448, "blue": 420, "red": 369},
+  {"n": 2, "par": 3, "hcp": 18, "white": 144, "yellow": 112, "blue": 91, "red": 73},
+  {"n": 3, "par": 4, "hcp": 12, "white": 307, "yellow": 287, "blue": 269, "red": 251},
+  {"n": 4, "par": 3, "hcp": 8, "white": 187, "yellow": 167, "blue": 129, "red": 105},
+  {"n": 5, "par": 5, "hcp": 6, "white": 469, "yellow": 445, "blue": 407, "red": 362},
+  {"n": 6, "par": 4, "hcp": 10, "white": 324, "yellow": 312, "blue": 274, "red": 256},
+  {"n": 7, "par": 4, "hcp": 4, "white": 349, "yellow": 317, "blue": 298, "red": 260},
+  {"n": 8, "par": 4, "hcp": 16, "white": 280, "yellow": 268, "blue": 244, "red": 231},
+  {"n": 9, "par": 4, "hcp": 2, "white": 424, "yellow": 399, "blue": 376, "red": 339},
+  {"n": 10, "par": 4, "hcp": 3, "white": 403, "yellow": 358, "blue": 341, "red": 309},
+  {"n": 11, "par": 5, "hcp": 17, "white": 455, "yellow": 418, "blue": 384, "red": 350},
+  {"n": 12, "par": 4, "hcp": 11, "white": 309, "yellow": 293, "blue": 267, "red": 244},
+  {"n": 13, "par": 3, "hcp": 9, "white": 136, "yellow": 119, "blue": 96, "red": 70},
+  {"n": 14, "par": 4, "hcp": 15, "white": 321, "yellow": 292, "blue": 272, "red": 249},
+  {"n": 15, "par": 4, "hcp": 1, "white": 419, "yellow": 394, "blue": 354, "red": 333},
+  {"n": 16, "par": 4, "hcp": 7, "white": 426, "yellow": 394, "blue": 354, "red": 334},
+  {"n": 17, "par": 4, "hcp": 13, "white": 277, "yellow": 264, "blue": 248, "red": 190},
+  {"n": 18, "par": 4, "hcp": 5, "white": 365, "yellow": 342, "blue": 303, "red": 367}
+ ]
+}
