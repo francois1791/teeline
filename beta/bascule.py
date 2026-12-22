@@ -44,13 +44,12 @@ CHEMINS = {
 POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700']
 CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js', 'clubs.js', 'parties.js', 'membre.js', 'mesparties.js', 'statistiques.js', 'vip.js',
          'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
-         'traces/phare.svg', 'traces/ilbarritz.svg', 'traces/chiberta.svg', 'traces/imperatrice.svg',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
          'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
-        [f'lidar/phare/{f}' for f in ('relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json')]
+        [f'lidar/phare/{f}' for f in ('relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json')]
 
 
 def main():

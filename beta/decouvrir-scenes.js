@@ -25,7 +25,6 @@ const BTN=(x,y,w,h,txt,noir,cl='')=>B(x,y,w,h,cl,`border:1px solid ${IK};backgro
 const TAG=(x,y,cells,cl='')=>`<div class="dTag ${cl}" style="left:${x}px;top:${y}px">${cells.map(c=>`<span>${c}</span>`).join('')}</div>`;
 const GPS=(c='#4f8a3c')=>`<b style="background:${c};border-color:${c}"></b>GPS`;
 const PLUS=(y=10,html='···')=>B(W-46,y,34,34,'dPl',`border:1px solid ${IK};background:${PP}`,html);
-const CROIX='<svg width="12" height="12" viewBox="0 0 12 12" stroke="#2b2a26" stroke-width="1.2"><path d="M1 1l10 10M11 1 1 11"/></svg>';
 const JOUEUR='<div class="dJo"></div>',BALLE='<div class="dBa"></div>';
 const DRAP=(x,y,cl='',c=AC)=>`<svg class="${cl}" width="26" height="36" viewBox="0 0 26 36" style="left:${x-4}px;top:${y-32}px"><ellipse cx="4" cy="32" rx="3" ry="1.4" fill="${IK}"/><path d="M4 32V3" stroke="${IK}" stroke-width="1.4"/><path d="M4.6 3c4-2 7 2 13 0v9c-6 2-9-2-13 0z" fill="${c}"/></svg>`;
 const PIQUET=(x,y,cl,c)=>`<svg class="${cl}" width="16" height="30" viewBox="0 0 16 30" style="left:${x-8}px;top:${y-27}px"><path d="M1 27h14" stroke="${MU}"/><path d="M4.5 1h7v21L8 27l-3.5-5z" fill="${c}" stroke="${IK}" stroke-width="1.1" stroke-linejoin="round"/></svg>`;

@@ -7,3 +7,6 @@ ios/DerivedData/
 *.xcuserstate
 xcuserdata/
 .DS_Store
+
+# Python : fichiers refaits à chaque lancement
+__pycache__/
