@@ -272,7 +272,9 @@ export const aAccueillir=()=>ON&&(rejouer()||!retenu('tee.bienvenue')&&!retenu('
 export function bienvenue(){
   const a=$('acc');bv=true;rejeu=rejouer();direct=false;view='bv';msg='';a.classList.add('bv');draw();a.hidden=false;a.scrollTop=0;if(calme())return;
   const p=point();pas++;finA=performance.now()+1900;
-  a.querySelector('.hLn').animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:DOUX,fill:'backwards'});
+  // dans l'app iPhone, le trait est déjà là, posé par l'écran de lancement à la place de celui de l'accueil : il monte jusqu'en haut
+  const la=window.TeeTel?`inset(${$('pick').querySelector('.hLn').getBoundingClientRect().top}px 0 0 0)`:'inset(0 0 100% 0)';
+  a.querySelector('.hLn').animate([{clipPath:la},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:DOUX,fill:'backwards'});
   p.animate([{transform:`translateY(${-p.getBoundingClientRect().bottom}px)`},{transform:'none'}],{duration:840,delay:100,easing:DOUX,fill:'backwards'});
   sortir(a.querySelector('.tlLogo').children,480,60);sortir(titre().querySelectorAll('i'),920,90);sortir(lignes(),1120,70);}
 /* Le choix est fait (compte ou pas) : la page rentre dans le trait, le logo va à sa place, en haut, le point descend jusqu'au premier mot de l'accueil, et les mots sortent du trait */

@@ -33,6 +33,14 @@ Si le dossier a été copié sous son ancien nom (`golf-du-phare`), il marche to
 
 **Après un changement du code :** `git pull`, puis `npm run ios`, puis **▶** dans Xcode.
 
+## Ce que l'iPhone fait lui-même
+
+L'écran de l'app est `TeeViewController.swift` : la page web de Capacitor, plus trois choses. La page et le téléphone se parlent par `telephone.js`, que l'app ajoute avant la première ligne de chaque page ; le site ne le reçoit jamais.
+
+- **La mémoire** (`Memoire.swift`) : la partie en cours, les favoris, le sac, les réglages et la connexion vivent dans la mémoire de la page (`localStorage`), qu'iOS peut effacer quand la place manque. L'app en garde une copie dans un fichier (`Library/Application Support/memoire.json`) et la connexion dans le trousseau. La page reste la référence ; elle envoie tout à chaque chargement, puis chaque changement. Un compte (`tee.memoire`) dit qui est le plus récent : si la page revient avec un compte plus petit, la copie prend sa place. Une app supprimée puis réinstallée s'ouvre sans l'ancien compte.
+- **La vibration du trou** (`VibrationDuTrou.swift`) : dessinée avec Core Haptics. Elle ne se sent que sur un vrai iPhone, pas dans le simulateur.
+- **L'écran de lancement** (`LaunchScreen.storyboard`) : le papier et le trait de l'accueil, au point près. Il reste posé sur la page jusqu'à ce qu'elle dise que l'accueil est dessiné, cinq secondes au plus. iOS garde en réserve l'ancien écran de lancement : après une mise à jour d'essai, supprimer l'app et redémarrer l'iPhone s'il montre encore l'ancien.
+
 ## À savoir
 
 - `www/` n'est qu'une copie des fichiers de l'app, refaite à chaque `npm run ios`. La liste des fichiers vient de `sw.js` (`FILES`), seule liste à tenir à jour.

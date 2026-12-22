@@ -18,6 +18,10 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		7E11A0012F00000100000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 7E11A0022F00000100000001 /* InfoPlist.strings */; };
 		7E11A0052F00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E11A0062F00000100000001 /* PrivacyInfo.xcprivacy */; };
+		7E11B0012F00000100000001 /* TeeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0112F00000100000001 /* TeeViewController.swift */; };
+		7E11B0022F00000100000001 /* Memoire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0122F00000100000001 /* Memoire.swift */; };
+		7E11B0032F00000100000001 /* VibrationDuTrou.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0132F00000100000001 /* VibrationDuTrou.swift */; };
+		7E11B0042F00000100000001 /* telephone.js in Resources */ = {isa = PBXBuildFile; fileRef = 7E11B0142F00000100000001 /* telephone.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +39,10 @@
 		7E11A0032F00000100000001 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		7E11A0042F00000100000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		7E11A0062F00000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7E11B0112F00000100000001 /* TeeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeeViewController.swift; sourceTree = "<group>"; };
+		7E11B0122F00000100000001 /* Memoire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Memoire.swift; sourceTree = "<group>"; };
+		7E11B0132F00000100000001 /* VibrationDuTrou.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibrationDuTrou.swift; sourceTree = "<group>"; };
+		7E11B0142F00000100000001 /* telephone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = telephone.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,6 +80,10 @@
 				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
+				7E11B0112F00000100000001 /* TeeViewController.swift */,
+				7E11B0122F00000100000001 /* Memoire.swift */,
+				7E11B0132F00000100000001 /* VibrationDuTrou.swift */,
+				7E11B0142F00000100000001 /* telephone.js */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -158,6 +170,7 @@
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				7E11A0012F00000100000001 /* InfoPlist.strings in Resources */,
 				7E11A0052F00000100000001 /* PrivacyInfo.xcprivacy in Resources */,
+				7E11B0042F00000100000001 /* telephone.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -170,6 +183,9 @@
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
+				7E11B0012F00000100000001 /* TeeViewController.swift in Sources */,
+				7E11B0022F00000100000001 /* Memoire.swift in Sources */,
+				7E11B0032F00000100000001 /* VibrationDuTrou.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
