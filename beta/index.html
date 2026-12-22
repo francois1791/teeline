@@ -1710,7 +1710,7 @@ function pickCourse(){return new Promise(res=>{
     GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
       if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
-     Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Espace membre » (parties et statistiques, membre.js) vient en premier (lot du 22/12). */
+     Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Les parcours (22/12). */
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
@@ -1724,8 +1724,8 @@ function pickCourse(){return new Promise(res=>{
     const r=partieEnCours();let n=0;el.classList.add('hLi');el.classList.toggle('trois',!!r);
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
-     +(membre()?mot({act:'membre',b:tt('Espace membre'),aria:tt('Espace membre')},n++):'')
      +mot({act:'all',b:tt('Les parcours'),aria:tt('Les parcours')},n++)
+     +(membre()?mot({act:'membre',b:tt('Statistiques'),aria:tt('Statistiques')},n++):'')
      +(DECOUVRIR&&montrer()?mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++):'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armAb();};
@@ -1745,7 +1745,7 @@ function pickCourse(){return new Promise(res=>{
   /* un parcours choisi dans la liste : au retour, nav.js la rouvre comme on l'avait laissée (recherche, régions ouvertes, hauteur) */
   const noter=()=>{if(all.hidden)return;try{sessionStorage.setItem('tee.liste',JSON.stringify({q,o:[...ouvertes],y:pk.scrollTop}));}catch(_){}};
   const laissee=()=>{try{const g=JSON.parse(sessionStorage.getItem('tee.liste'));sessionStorage.removeItem('tee.liste');return g;}catch(_){return null;}};
-  /* Transition A (21 déc.) : le mot touché remonte le long du trait et devient le titre de la page ; le trait reste, la liste sort du trait, ligne après ligne.
+  /* Transition A (21 déc.) : le mot touché remonte le long du trait et devient le titre de la page ; le trait reste ; une fois le point arrivé, pas avant, la liste sort du trait, ligne après ligne.
      Toucher le titre (ou le retour du téléphone) : le mot redescend à sa place. La même règle servira à « Découvrir » et « Reprendre ». */
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
   function ouvrirListe(net){if(pk.classList.contains('all'))return;const m=motListe(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null; // net : tout de suite, sans faire monter le mot (nav.js)
@@ -1756,7 +1756,7 @@ function pickCourse(){return new Promise(res=>{
       liste();if(r)pk.scrollTop=g.y;
       if(!de)return;const ti=all.querySelector('.hTi'),d=de.top-ti.querySelector('span').getBoundingClientRect().top;
       ti.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-      [all.querySelector('.hFind'),...all.querySelector('.hAllT').children].slice(0,16).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*45,easing:'ease-out',fill:'backwards'}));};
+      [all.querySelector('.hFind'),...all.querySelector('.hAllT').children].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:720+Math.min(k,16)*40,easing:'ease-out',fill:'backwards'}));};
     if(!de){poser();return;}
     pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
     autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
@@ -1765,7 +1765,7 @@ function pickCourse(){return new Promise(res=>{
     const poser=()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;
       if(!de)return;const m=motListe();if(!m)return;const b=m.closest('.hL'),d=de.top-m.getBoundingClientRect().top;
       b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-      [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,easing:'ease-out',fill:'backwards'}));};
+      [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
     if(!de){poser();return;}
     const reste=[...all.children].filter(e=>!e.classList.contains('hTi'));reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
     setTimeout(poser,150);}
@@ -1867,13 +1867,14 @@ function pickCourse(){return new Promise(res=>{
   const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
   const DOUX='cubic-bezier(.45,0,.25,1)';
   function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
-  /* un mot arrive en haut de la ligne (« Reprendre » pendant une partie, « Espace membre » après la connexion) : le point vermillon descend le trait, le mot sort du point, les autres s'écartent */
+  /* un mot arrive sur la ligne : « Reprendre » en haut pendant une partie (le point vermillon descend le trait), « Statistiques » après la connexion (son point descend depuis celui du mot d'au-dessus) ; le mot sort du point, les autres s'écartent */
   function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
     x.style.display='none';if(rp)el.classList.remove('trois');const av=hauts(L);x.style.display='';if(rp)el.classList.add('trois');glisser(av,200,1300,L);
-    const pt=x.querySelector('.hPt'),ln=pk.querySelector('.hLn'),d=ln.getBoundingClientRect().top-pt.getBoundingClientRect().top;
+    const pt=x.querySelector('.hPt'),i=L.findIndex(b=>b.compareDocumentPosition(x)&2)<0?L.length-1:L.findIndex(b=>b.compareDocumentPosition(x)&2)-1; // i : le mot d'au-dessus, s'il y en a un
+    const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top:av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
     pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
     x.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:1800,easing:'ease-out',fill:'backwards'}));
-    const p2=L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
+    const p2=(rp||i<0)&&L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
@@ -1914,11 +1915,11 @@ function pickCourse(){return new Promise(res=>{
     setTimeout(()=>enlever(m),560);}
   /* retour d'un parcours : la table se referme sur la ligne qu'on avait ouverte */
   draw();
-  /* connexion, déconnexion : la partie en cours et « Espace membre » suivent le compte. Tout se passe dans les réglages, par-dessus l'accueil :
-     il se redessine à leur fermeture, et « Espace membre » arrive alors sous les yeux du joueur */
+  /* connexion, déconnexion : la partie en cours et « Statistiques » suivent le compte. Tout se passe dans les réglages, par-dessus l'accueil :
+     il se redessine à leur fermeture, et « Statistiques » arrive alors sous les yeux du joueur */
   const acc=document.getElementById('acc');
   function compte(){if(!acc.hidden)return;const avait=el.querySelector('[data-act="membre"]');draw();const m=el.querySelector('[data-act="membre"]');
-    if(m&&!avait&&m===el.querySelector('.hL')&&!pk.classList.contains('all')&&!pk.classList.contains('casc'))arrivee(m);}
+    if(m&&!avait&&!pk.classList.contains('all')&&!pk.classList.contains('casc'))arrivee(m);}
   const veille=new MutationObserver(compte);veille.observe(acc,{attributes:true,attributeFilter:['hidden']});
   addEventListener('tee:compte',compte);
   addEventListener('tee:accueil',draw);       // Découvrir caché ou montré dans Réglages
@@ -2491,7 +2492,7 @@ function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))s
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
 // message quand une partie en cours va être remplacée
-const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans ton espace membre.'):tt('Elle sera effacée.');
+const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
 const GL=()=>(G&&G.nb)||NH; // trous à jouer
 const order=()=>Array.from({length:GL()},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
