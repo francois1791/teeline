@@ -1,0 +1,39 @@
+{
+ "id": "hofhausen",
+ "nom": "Golf-Club Hof Hausen vor der Sonne",
+ "club_court": "Hof Hausen",
+ "court": "Hof Hausen",
+ "ville": "Hofheim am Taunus",
+ "zone": "Hesse",
+ "pays": "Allemagne",
+ "region": "Hesse",
+ "cle": "golfHofhausen",
+ "osm": {
+  "fichier": "hof-hausen-vor-der-sonne-golf-club-w207593688.osm",
+  "way": "207593688"
+ },
+ "trous": {
+  "1": "1004038080",
+  "2": "1004038077",
+  "3": "1004038063",
+  "4": "1004038076",
+  "5": "1004038078",
+  "6": "1004038075",
+  "7": "1004038074",
+  "8": "1004038079",
+  "9": "1004038064",
+  "10": "1004038072",
+  "11": "1004038073",
+  "12": "1004038071",
+  "13": "1004038070",
+  "14": "1004038069",
+  "15": "1004038066",
+  "16": "1004038065",
+  "17": "1004038067",
+  "18": "1004038068"
+ },
+ "relief": "he",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4961929391680"
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "realsevilla",
+ "nom": "Real Club de Golf de Sevilla",
+ "lieu": "Alcalá de Guadaíra (Andalousie), Espagne",
+ "site": "https://www.sevillagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23545-real-club-de-golf-de-sevilla/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 364, "yellow": 346, "blue": 312, "red": 292, "orange": 280},
+  {"n": 2, "par": 4, "hcp": 2, "white": 413, "yellow": 388, "blue": 346, "red": 331, "orange": 229},
+  {"n": 3, "par": 3, "hcp": 12, "white": 154, "yellow": 148, "blue": 135, "red": 121, "orange": 115},
+  {"n": 4, "par": 4, "hcp": 6, "white": 399, "yellow": 390, "blue": 350, "red": 328, "orange": 317},
+  {"n": 5, "par": 5, "hcp": 18, "white": 470, "yellow": 438, "blue": 396, "red": 370, "orange": 273},
+  {"n": 6, "par": 4, "hcp": 4, "white": 413, "yellow": 384, "blue": 360, "red": 342, "orange": 332},
+  {"n": 7, "par": 3, "hcp": 8, "white": 211, "yellow": 185, "blue": 160, "red": 145, "orange": 139},
+  {"n": 8, "par": 4, "hcp": 16, "white": 347, "yellow": 328, "blue": 299, "red": 279, "orange": 269},
+  {"n": 9, "par": 5, "hcp": 10, "white": 499, "yellow": 485, "blue": 421, "red": 403, "orange": 342},
+  {"n": 10, "par": 4, "hcp": 11, "white": 386, "yellow": 360, "blue": 328, "red": 308, "orange": 301},
+  {"n": 11, "par": 3, "hcp": 9, "white": 181, "yellow": 164, "blue": 144, "red": 130, "orange": 123},
+  {"n": 12, "par": 4, "hcp": 15, "white": 347, "yellow": 330, "blue": 305, "red": 288, "orange": 278},
+  {"n": 13, "par": 5, "hcp": 17, "white": 473, "yellow": 453, "blue": 427, "red": 406, "orange": 305},
+  {"n": 14, "par": 4, "hcp": 5, "white": 392, "yellow": 376, "blue": 356, "red": 340, "orange": 331},
+  {"n": 15, "par": 4, "hcp": 1, "white": 400, "yellow": 388, "blue": 375, "red": 356, "orange": 254},
+  {"n": 16, "par": 5, "hcp": 13, "white": 478, "yellow": 460, "blue": 408, "red": 389, "orange": 382},
+  {"n": 17, "par": 3, "hcp": 7, "white": 207, "yellow": 195, "blue": 172, "red": 157, "orange": 147},
+  {"n": 18, "par": 4, "hcp": 3, "white": 395, "yellow": 367, "blue": 343, "red": 320, "orange": 209}
+ ]
+}

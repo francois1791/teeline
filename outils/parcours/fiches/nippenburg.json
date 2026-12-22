@@ -1,0 +1,39 @@
+{
+ "id": "nippenburg",
+ "nom": "Golf Nippenburg",
+ "club_court": "Nippenburg",
+ "court": "Nippenburg",
+ "ville": "Schwieberdingen",
+ "zone": "Bade-Wurtemberg",
+ "pays": "Allemagne",
+ "region": "Bade-Wurtemberg",
+ "cle": "golfNippenburg",
+ "osm": {
+  "fichier": "golf-nippenburg-w7893269.osm",
+  "way": "7893269"
+ },
+ "trous": {
+  "1": "1452570697",
+  "2": "1452580588",
+  "3": "1452586310",
+  "4": "1452892219",
+  "5": "1452892208",
+  "6": "1452895023",
+  "7": "1452902566",
+  "8": "1452908622",
+  "9": "1452915390",
+  "10": "1452918250",
+  "11": "1452921974",
+  "12": "1453372114",
+  "13": "1453375084",
+  "14": "1453377365",
+  "15": "1453410026",
+  "16": "1453413055",
+  "17": "1453415854",
+  "18": "1453421415"
+ },
+ "relief": "bw",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+49715039530"
+}

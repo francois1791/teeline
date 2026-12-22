@@ -1,0 +1,41 @@
+{
+ "parcours": "gouverneurmontaplan",
+ "nom": "Golf du Gouverneur (Montaplan)",
+ "lieu": "Monthieux (Ain), France",
+ "site": "https://www.domainedugouverneur.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24758-gouverneur-golf-club-the-montaplan-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "black": 333, "white": 333, "yellow": 312, "blue": 304, "red": 284},
+  {"n": 2, "par": 4, "hcp": 6, "black": 356, "white": 356, "yellow": 321, "blue": 312, "red": 285},
+  {"n": 3, "par": 5, "hcp": 2, "black": 457, "white": 457, "yellow": 432, "blue": 406, "red": 380},
+  {"n": 4, "par": 3, "hcp": 12, "black": 187, "white": 161, "yellow": 133, "blue": 122, "red": 111},
+  {"n": 5, "par": 4, "hcp": 14, "black": 328, "white": 328, "yellow": 300, "blue": 300, "red": 272},
+  {"n": 6, "par": 5, "hcp": 18, "black": 476, "white": 476, "yellow": 443, "blue": 416, "red": 397},
+  {"n": 7, "par": 3, "hcp": 16, "black": 160, "white": 160, "yellow": 144, "blue": 144, "red": 117},
+  {"n": 8, "par": 5, "hcp": 10, "black": 465, "white": 465, "yellow": 423, "blue": 423, "red": 395},
+  {"n": 9, "par": 4, "hcp": 4, "black": 389, "white": 389, "yellow": 350, "blue": 350, "red": 321},
+  {"n": 10, "par": 3, "hcp": 13, "black": 185, "white": 185, "yellow": 173, "blue": 167, "red": 152},
+  {"n": 11, "par": 4, "hcp": 1, "black": 425, "white": 425, "yellow": 391, "blue": 352, "red": 305},
+  {"n": 12, "par": 4, "hcp": 9, "black": 335, "white": 335, "yellow": 320, "blue": 282, "red": 258},
+  {"n": 13, "par": 4, "hcp": 3, "black": 377, "white": 377, "yellow": 355, "blue": 355, "red": 335},
+  {"n": 14, "par": 3, "hcp": 17, "black": 133, "white": 133, "yellow": 112, "blue": 112, "red": 91},
+  {"n": 15, "par": 4, "hcp": 7, "black": 306, "white": 306, "yellow": 286, "blue": 259, "red": 230},
+  {"n": 16, "par": 4, "hcp": 11, "black": 372, "white": 372, "yellow": 336, "blue": 327, "red": 297},
+  {"n": 17, "par": 4, "hcp": 5, "black": 349, "white": 349, "yellow": 314, "blue": 306, "red": 279},
+  {"n": 18, "par": 4, "hcp": 15, "black": 302, "white": 302, "yellow": 302, "blue": 283, "red": 254}
+ ]
+}

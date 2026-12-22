@@ -1,0 +1,41 @@
+{
+ "parcours": "morfontaine",
+ "nom": "Golf de Morfontaine (Grand Parcours)",
+ "lieu": "Mortefontaine (Oise), France",
+ "site": "https://www.golfdemorfontaine.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24764-morfontaine-golf-club-the-morfontaine-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "black": 419, "white": 413, "yellow": 389, "blue": 384, "red": 362},
+  {"n": 2, "par": 3, "hcp": 13, "black": 185, "white": 176, "yellow": 171, "blue": 153, "red": 129},
+  {"n": 3, "par": 5, "hcp": 7, "black": 454, "white": 439, "yellow": 423, "blue": 379, "red": 363},
+  {"n": 4, "par": 3, "hcp": 9, "black": 159, "white": 152, "yellow": 140, "blue": 137, "red": 108},
+  {"n": 5, "par": 4, "hcp": 11, "black": 326, "white": 300, "yellow": 291, "blue": 273, "red": 242},
+  {"n": 6, "par": 4, "hcp": 15, "black": 370, "white": 370, "yellow": 350, "blue": 328, "red": 320},
+  {"n": 7, "par": 4, "hcp": 1, "black": 391, "white": 384, "yellow": 353, "blue": 335, "red": 307},
+  {"n": 8, "par": 4, "hcp": 5, "black": 392, "white": 379, "yellow": 359, "blue": 346, "red": 336},
+  {"n": 9, "par": 4, "hcp": 17, "black": 333, "white": 333, "yellow": 303, "blue": 267, "red": 240},
+  {"n": 10, "par": 4, "hcp": 6, "black": 377, "white": 369, "yellow": 315, "blue": 293, "red": 267},
+  {"n": 11, "par": 3, "hcp": 18, "black": 136, "white": 136, "yellow": 126, "blue": 126, "red": 99},
+  {"n": 12, "par": 5, "hcp": 2, "black": 563, "white": 511, "yellow": 478, "blue": 478, "red": 447},
+  {"n": 13, "par": 3, "hcp": 16, "black": 129, "white": 129, "yellow": 118, "blue": 114, "red": 112},
+  {"n": 14, "par": 4, "hcp": 12, "black": 336, "white": 336, "yellow": 322, "blue": 317, "red": 314},
+  {"n": 15, "par": 4, "hcp": 8, "black": 413, "white": 413, "yellow": 392, "blue": 345, "red": 345},
+  {"n": 16, "par": 4, "hcp": 4, "black": 422, "white": 415, "yellow": 401, "blue": 392, "red": 354},
+  {"n": 17, "par": 3, "hcp": 14, "black": 152, "white": 144, "yellow": 136, "blue": 130, "red": 108},
+  {"n": 18, "par": 5, "hcp": 10, "black": 444, "white": 437, "yellow": 423, "blue": 418, "red": 397}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "midsurreybarton",
+ "nom": "Royal Mid-Surrey Golf Club",
+ "parcours": "Pam Barton",
+ "club_court": "Royal Mid-Surrey",
+ "court": "Mid-Surrey Pam Barton",
+ "ville": "Richmond",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfMidsurreybarton",
+ "osm": {
+  "fichier": "royal-mid-surrey-golf-club-w4794012.osm",
+  "way": "4794012"
+ },
+ "trous": {
+  "1": "893560230",
+  "2": "893692558",
+  "3": "893692559",
+  "4": "893540007",
+  "5": "893540018",
+  "6": "893560254",
+  "7": "893540009",
+  "8": "893560231",
+  "9": "893560232",
+  "10": "893692556",
+  "11": "893692560",
+  "12": "893560269",
+  "13": "893560270",
+  "14": "893560218",
+  "15": "893692561",
+  "16": "893380493",
+  "17": "893380491",
+  "18": "893560268"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442089401894",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts et les rouges sont bordeaux."
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "fregate",
+ "nom": "Golf Frégate Provence (Frégate)",
+ "lieu": "Saint-Cyr-sur-Mer (Var), France",
+ "site": "https://www.fregate-provence.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24442-fregate-golf-club-provence-fregate-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "black": 368, "white": 345, "yellow": 304, "blue": 285, "red": 267},
+  {"n": 2, "par": 5, "hcp": 17, "black": 477, "white": 451, "yellow": 422, "blue": 395, "red": 374},
+  {"n": 3, "par": 3, "hcp": 11, "black": 155, "white": 155, "yellow": 153, "blue": 150, "red": 134},
+  {"n": 4, "par": 4, "hcp": 5, "black": 374, "white": 336, "yellow": 316, "blue": 294, "red": 262},
+  {"n": 5, "par": 4, "hcp": 3, "black": 336, "white": 313, "yellow": 296, "blue": 253, "red": 242},
+  {"n": 6, "par": 4, "hcp": 15, "black": 303, "white": 252, "yellow": 224, "blue": 198, "red": 176},
+  {"n": 7, "par": 5, "hcp": 9, "black": 511, "white": 501, "yellow": 465, "blue": 445, "red": 414},
+  {"n": 8, "par": 3, "hcp": 13, "black": 176, "white": 155, "yellow": 138, "blue": 123, "red": 106},
+  {"n": 9, "par": 4, "hcp": 1, "black": 391, "white": 370, "yellow": 344, "blue": 319, "red": 296},
+  {"n": 10, "par": 4, "hcp": 6, "black": 421, "white": 397, "yellow": 376, "blue": 362, "red": 338},
+  {"n": 11, "par": 5, "hcp": 12, "black": 458, "white": 443, "yellow": 414, "blue": 369, "red": 348},
+  {"n": 12, "par": 4, "hcp": 2, "black": 409, "white": 400, "yellow": 374, "blue": 323, "red": 304},
+  {"n": 13, "par": 3, "hcp": 8, "black": 209, "white": 199, "yellow": 173, "blue": 147, "red": 146},
+  {"n": 14, "par": 5, "hcp": 10, "black": 451, "white": 430, "yellow": 408, "blue": 380, "red": 358},
+  {"n": 15, "par": 4, "hcp": 18, "black": 328, "white": 299, "yellow": 273, "blue": 244, "red": 227},
+  {"n": 16, "par": 3, "hcp": 16, "black": 123, "white": 123, "yellow": 107, "blue": 92, "red": 77},
+  {"n": 17, "par": 4, "hcp": 4, "black": 401, "white": 386, "yellow": 356, "blue": 339, "red": 317},
+  {"n": 18, "par": 3, "hcp": 14, "black": 176, "white": 134, "yellow": 134, "blue": 112, "red": 91}
+ ]
+}
