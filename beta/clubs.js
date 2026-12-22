@@ -17,10 +17,8 @@ export const court=c=>c==='DR'?'Dr':c==='PT'?'Pt':ABR[c]||c;
 const PK='tee.profil';
 export function profilLocal(){try{return JSON.parse(localStorage.getItem(PK))||null;}catch(e){return null;}}
 export function setProfilLocal(p){try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK);}catch(e){}}
-// niveaux : invité (pas de compte) < membre (gratuit) < abonné ; master et VIP contributeur ont tout ce qu'a l'abonné
-export const estAbonne=p=>!!p&&(['abonne','master'].includes(p.type)||!!p.vip);
-// choix du club : abonnés (master et VIP compris)
-export const peutChoisirClub=estAbonne;
+// l'app est gratuite (22 déc.) : tout membre connecté choisit ses clubs ; l'invité (pas de compte, ou connexion anonyme) non
+export const peutChoisirClub=p=>!!p&&!p.anon;
 
 // le sac : les clubs qu'on a, gardés dans ce téléphone (tee.sac) ; sans choix, tous
 export function monSac(){let l=null;try{l=JSON.parse(localStorage.getItem('tee.sac'));}catch(e){}const S=CLUBS.map(c=>c[0]);l=Array.isArray(l)?S.filter(k=>l.includes(k)):[];return l.length?l:S;}
