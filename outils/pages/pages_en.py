@@ -169,8 +169,8 @@ TEXTES={
    'The data controller is {0}, {1}, {2}, France, the publisher of Tee Line. For any question or request: {3}.',
  'Ce que le compte enregistre':
    'What the account stores',
- "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
-   '<b>Your email address</b>, only to send you the sign-in code. It is neither shown to other players nor used for advertising.',
+ "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
+   '<b>Your email address</b>, only to send you the sign-in code and to reply to your “Report a problem” messages. It is neither shown to other players nor used for advertising.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Your display name</b>, if you choose one.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':

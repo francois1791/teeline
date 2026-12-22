@@ -302,7 +302,7 @@ def conf(langues=()):
      +d(T('Qui est responsable'),
        responsable())
      +d(T('Ce que le compte enregistre'),UL(
-       T('<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
+       T('<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
        T('<b>Votre pseudo</b>, si vous en choisissez un.'),
        T('<b>Le type de compte</b> (membre ou contributeur VIP).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
