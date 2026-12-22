@@ -30,7 +30,7 @@ J'ai trouvé et corrigé 25 bugs dans la bêta, dont 5 vraiment gênants. J'ai r
 **Pendant la partie**
 
 - Un saut du GPS hors du golf déplaçait ta balle si tu touchais la carte. Un point isolé est maintenant ignoré pendant 30 secondes.
-- La carte se redessinait environ 18 fois par seconde, même téléphone posé. Elle se redessine quand quelque chose change, sinon une fois par seconde. C'est de la batterie gagnée.
+- La carte se redessinait environ 18 fois par seconde, même téléphone posé. Elle se redessine quand quelque chose change, sinon une fois par seconde. Une animation cachée tournait aussi sans fin sous l'accueil : arrêtée. C'est de la batterie gagnée.
 - Une balle déplacée laissait sa pénalité à l'ancienne place. La pénalité suit.
 - « Annuler », juste après un coup, pouvait effacer aussi la pénalité notée entre-temps.
 - « Pénalité » ne faisait rien sur un trou fini, sans le dire. Le bouton est grisé.
