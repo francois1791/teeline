@@ -357,5 +357,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
     - **Vibration du trou** (`teeTrou()`) : quand le tracé du trou arrive au drapeau, la balle touche le bord, tombe et se cale. Sur Android, le même dessin par `navigator.vibrate`.
     - **Écran de lancement** : le papier et le trait de l'accueil dès la première image. `TeeTel.bords()` attend que la page connaisse la place de l'heure (iOS la donne avec un peu de retard), puis `TeeTel.pret()` prévient que l'accueil est dessiné, et l'écran de lancement s'en va sans qu'on le voie. À la bienvenue, le trait déjà là monte jusqu'en haut. Si `.hLn` change de place ou de couleur, changer aussi `LaunchScreen.storyboard`.
   - Cache v143, racine v129.
+- **Lot 124 · L'app principale s'ouvre de nouveau sans réseau** (22 décembre 2026, audit du soir) : la bascule du matin (lot 111) avait effacé une ligne de `sw.js`, celle qui dit où ranger les parcours ouverts (`PARC`). Sans elle, chaque demande tombait en erreur et teeline.eu ne gardait plus rien pour le mode avion ; la bêta et l'app iPhone n'étaient pas touchées. La ligne est revenue, et `bascule.py` l'écrit désormais avec le reste. Racine v131.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
