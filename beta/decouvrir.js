@@ -1,6 +1,6 @@
 // Tee Line : « Découvrir », la documentation de l'app (piste 4, puis la documentation complète du 21/12 au soir).
 // Chaque grande catégorie est un point du trait ; la toucher l'ouvre sur ses sujets ; toucher un sujet ouvre sa scène animée
-// (decouvrir-scenes.js) et son texte. Une seule catégorie et un seul sujet ouverts à la fois.
+// (decouvrir-scenes.js, redessinée à chaque image par decouvrir-toile.js) et son texte. Une seule catégorie et un seul sujet ouverts à la fois.
 // Elle s'ouvre comme la liste des parcours : le mot touché remonte le long du trait et devient le titre.
 //
 // RÈGLE : quand un écran, un geste, une couleur ou un texte de l'app change, le sujet correspondant change dans la même livraison
@@ -31,7 +31,7 @@ const DOC=()=>[
  {mot:tt('Compte'),sujets:[
   {id:'stats',scenes:['impacts','clubs'],mot:tt('Statistiques'),texte:[tt('Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.'),tt('Touchez un coup pour choisir son club : vos distances se précisent à chaque partie. Plus vous jouez, plus les statistiques en disent.')]},
   {id:'devenir',compte:1,mot:tt('Ouvrir un compte'),texte:[tt('Une adresse e-mail, un code à six chiffres. Pas de mot de passe. « Statistiques » arrive sur l’accueil, et vos parties y sont gardées.'),tt('Sans compte, vous jouez partout : la partie reste 24 heures dans le téléphone.')]},
-  {id:'ameliorer',mot:tt('Améliorer les parcours'),texte:[tt('Un bunker qui a disparu, un départ déplacé, une idée : écrivez-nous dans Réglages, « Signaler un problème ». Nous vérifions, puis la carte est corrigée.')]},
+  {id:'message',mot:tt('Signaler un problème'),texte:[tt('Un bunker qui a disparu, un départ déplacé, une idée : écrivez-nous quelques mots depuis Réglages. Nous vérifions, puis la carte est corrigée.')]},
   {id:'drapeau',mot:tt('Le mode contributeur'),texte:[tt('Le contributeur place les drapeaux et les départs du jour. Nous validons, et ils bougent pour tous les joueurs.'),tt('La demande se fait dans Réglages, « Signaler un problème », puis « Devenir contributeur ».')]}]},
  {mot:tt('Fast play'),sujets:[
   {id:'verrou',mot:tt('L’écran verrouillé'),etat:tt('En préparation'),texte:[tt('Sur iPhone, la distance au drapeau, le nombre de coups et le vent se liront sans ouvrir l’app.')]},
@@ -56,22 +56,21 @@ function style(){
 .home .hDec .dC,.home .hDec .dU{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dC{padding:13px 0!important;font:600 26px/1.1 "IBM Plex Sans Condensed",sans-serif!important}
 .home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif!important;border-top:1px solid var(--ln)!important}
-.hDec .dU::before{content:"";position:absolute;left:-22px;top:23px;width:9px;height:1px;background:var(--ik);transition:width .25s}
-.hDec .dU[aria-expanded="true"]::before{width:16px;height:2px;background:var(--ac)}
+.hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
+.hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
 .hDec .dU small{flex:none;font:500 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
 .home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/4,113px) - 28.6px)/2) 0!important}
-.hDec .dP{display:none}.hDec .dP.op{display:block}
-.hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;opacity:0;transition:opacity .2s}
-.hDec.clos .dOuv{opacity:1;transition:opacity .5s .3s}.hDec .dOuv .dS{border:0;background:none}
-.hDec .dG{padding:2px 0 22px}
+.hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
+.hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;clip-path:inset(0 0 0 100%)}
+.hDec.clos .dOuv{clip-path:inset(0 0 0 0)}.hDec .dOuv .dS{border:0;background:none}
+.hDec .dG{position:relative;padding:2px 0 22px}
 .hDec .dT{padding:5px 0 26px}
 .hDec .dScene+p{margin-top:19px!important}.hDec .dT p+.dScene{margin-top:26px}
 .hDec .dT p{margin:14px 0 0;font:500 14px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
 .hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Mono",monospace;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
 .hDec .dFinS{height:34px}
 .hDec .dC:focus-visible,.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.hDec .dOuv,.hDec.clos .dOuv,.hDec .dU::before{transition:none}}
 .home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:52px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
@@ -103,36 +102,37 @@ let tR=0;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{cons
 
 const zone=b=>document.getElementById(b.getAttribute('aria-controls'));
 function plier(b,ouvert){zone(b).classList.toggle('op',ouvert);b.setAttribute('aria-expanded',String(ouvert));}
-/* Ouvrir ou fermer un point : tout bouge en UN mouvement. On note où est chaque ligne, on change la page et sa hauteur de défilement d'un coup,
-   puis chaque ligne glisse de son ancienne place à la nouvelle ; ce qui est nouveau sort du trait quand le mot touché est arrivé. */
-const DUREE=460;let vols=[],part=false;
-function basculer(b){ // un sujet est ouvert et va se fermer : il s'efface d'abord, puis tout bouge
-  if(part)return;const vieux=calme()?null:[...$('pickDec').querySelectorAll('.dU[aria-expanded="true"]')].map(v=>zone(v).firstChild)[0];
-  if(!vieux){bouger(b);return;}
-  part=true;const a=vieux.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'});
-  setTimeout(()=>{part=false;if(b.isConnected)bouger(b);a.cancel();},130);}
-function bouger(b){
-  const pk=$('pick'),d=$('pickDec'),cat=b.classList.contains('dC'),ouvrirB=b.getAttribute('aria-expanded')!=='true';
-  const lignes=()=>[...d.querySelectorAll('.hTi,.dC,.dU,.dGar')].filter(e=>e.offsetHeight),avant=new Map(lignes().map(e=>[e,e.getBoundingClientRect().top]));
-  vols.forEach(a=>a.cancel());vols=[];quitterScene();
-  const ici=cat?d:b.closest('.dG');ici.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));
-  if(cat)d.querySelectorAll('.dC[aria-expanded="true"]').forEach(v=>plier(v,false));
-  if(ouvrirB){plier(b,true);if(!cat)lancerScene(zone(b),calme()?0:DUREE);}
-  d.classList.toggle('clos',!d.querySelector('.dC[aria-expanded="true"]'));jouerOuv();
+/* Ouvrir ou fermer un point : tout bouge en UN mouvement, sans fondu. On note où est chaque ligne, on change la page et sa hauteur de défilement
+   d'un coup, puis chaque ligne glisse de son ancienne place à la nouvelle. Ce qui s'ouvre se découvre derrière la ligne du dessous à mesure qu'elle
+   descend, ce qui se ferme se range de la même façon. La balle orange roule le long du trait jusqu'au mot ouvert. */
+const DUREE=520;let vols=[],finir=null;
+// où est la balle : devant le sujet ouvert, sinon la catégorie, sinon le titre
+const place=d=>{const b=[...d.querySelectorAll('.dU[aria-expanded="true"]')].find(e=>!e.closest('.part'))||d.querySelector('.dC[aria-expanded="true"]')||d.querySelector('.hTi'),r=b.getBoundingClientRect();return r.top+r.height/2;};
+function basculer(b){
+  if(finir)finir();
+  const pk=$('pick'),d=$('pickDec'),bi=d.querySelector('.dBi'),cat=b.classList.contains('dC'),etait=d.classList.contains('clos'),ouvrirB=b.getAttribute('aria-expanded')!=='true',net=calme();
+  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,avant=new Map(lignes().map(e=>[e,haut(e)])),b0=place(d);
+  // ce qui se ferme : la catégorie ouverte avec tout ce qu'elle contient, ou le sujet ouvert
+  const ferme=[...d.querySelectorAll(cat?'.dC[aria-expanded="true"]':'.dU[aria-expanded="true"]')].map(v=>{const z=zone(v),q=z.getBoundingClientRect();return {v,z,y:q.top,h:q.height};}),vieilles=scenes;scenes=[];
+  vieilles.forEach(({s,oeil})=>{if(oeil)oeil.disconnect();s.arreter();});const jeter=()=>vieilles.forEach(({s})=>s.enlever());if(net)jeter();
+  ferme.forEach(({v,z,h})=>{plier(v,false);if(!net){z.classList.add('part');z.style.cssText=`top:${v.offsetTop+v.offsetHeight}px;left:${v.offsetLeft}px;width:${v.offsetWidth}px;height:${h}px`;}});
+  if(ouvrirB){plier(b,true);if(!cat)lancerScene(zone(b),net?0:DUREE-60);}
+  const clos=!d.querySelector('.dC[aria-expanded="true"]');d.classList.toggle('clos',clos);jouerOuv();
   // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut
-  const y=b.getBoundingClientRect().top+pk.scrollTop,but=cat?96:84,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
+  const y=haut(b)+pk.scrollTop,but=cat?96:84,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
   pk.scrollTop=ouvrirB?(cat&&fond<innerHeight-24?0:y-but):Math.min(pk.scrollTop,Math.max(0,y-but));
-  if(calme())return;const H=innerHeight;let k=0;
-  for(const e of lignes()){const t=e.getBoundingClientRect().top,de=avant.get(e);
-    if(de!=null){const dy=Math.max(-H,Math.min(H,de-t));if(Math.abs(dy)>.5&&(t>-60&&t<H||de>-60&&de<H))vols.push(e.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:DUREE,easing:DOUX}));}
-    else vols.push(e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:320,delay:DUREE-120+k++*36,easing:'ease-out',fill:'backwards'}));}
-  if(ouvrirB&&!cat)vols.push(zone(b).firstChild.animate([{opacity:0},{opacity:1}],{duration:320,delay:DUREE-160,easing:'ease-out',fill:'backwards'}));}
+  const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
+  if(net){range();return;}
+  const H=innerHeight,dyB=(avant.get(b)??haut(b))-haut(b),L=lignes().map(e=>[e,avant.get(e),haut(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
+  for(const [e,de,t] of L)if(de!=null&&Math.abs(de-t)>.5&&(t>-60&&t<H||de>-60&&de<H))va(e,de-t);
+  ferme.forEach(({z,y:de})=>va(z,de-haut(z),plein,vide));if(ouvrirB)va(zone(b),dyB,vide,plein);if(clos!==etait)vols.push(d.querySelector('.dOuv').animate([{clipPath:etait?'inset(0 0 0 0)':'inset(0 0 0 100%)'},{clipPath:clos?'inset(0 0 0 0)':'inset(0 0 0 100%)'}],{duration:DUREE,easing:DOUX,fill:'both'}));va(bi,b0-b1);
+  const mes=vols,tm=setTimeout(()=>finir&&finir(),DUREE+30);finir=()=>{finir=null;clearTimeout(tm);mes.forEach(a=>a.cancel());vols=[];if(d.isConnected&&!d.hidden)range();};}
 
 export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (nav.js)
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
   style();const d=page(),el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
   const poser=()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;
-    d.innerHTML=`<div class="dOuv"></div><button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
+    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div><button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
@@ -143,7 +143,7 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
     poserOuv();
     if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
     ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-    d.querySelector('.dOuv').animate([{opacity:0},{opacity:1}],{duration:600,delay:1000,easing:'ease-out',fill:'backwards'});
+    d.querySelector('.dOuv').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:820,easing:DOUX,fill:'backwards'});
     [...d.querySelectorAll('.dC,.dGar')].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:720+k*70,easing:'ease-out',fill:'backwards'}));};
   if(!de){poser();return;}
   pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
@@ -151,7 +151,7 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
   setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
 
 export function fermer(net){
-  const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden)return;
+  const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden)return;if(finir)finir();d.classList.remove('loin');
   const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient en fondu, sans le faire redescendre
   const doux=net!==true&&!calme();
   const poser=()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;
@@ -165,7 +165,7 @@ export function fermer(net){
 /* « Cacher » : la page se range. De bas en haut, chaque ligne rentre dans le trait, puis le titre dans son point ;
    le point descend jusqu'au premier mot de l'accueil, et les mots ressortent du trait un par un. */
 function ranger(){
-  const pk=$('pick'),d=$('pickDec'),el=$('pickList');if(calme()){fermer(true);return;}
+  const pk=$('pick'),d=$('pickDec'),el=$('pickList');if(finir)finir();d.classList.remove('loin');if(calme()){fermer(true);return;}
   pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
   const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
   const L=[...d.querySelectorAll('.dOuv,.dC,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
