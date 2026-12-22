@@ -1,0 +1,41 @@
+{
+ "id": "vasatorptournament",
+ "nom": "Vasatorps Golfklubb",
+ "parcours": "Tournament Course",
+ "club_court": "Vasatorp",
+ "court": "Vasatorp Tournament",
+ "ville": "Helsingborg",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfVasatorptournament",
+ "osm": {
+  "fichier": "vasatorps-golfklubb-r6003428.osm",
+  "rel": "6003428"
+ },
+ "trous": {
+  "1": "1135532120",
+  "2": "1135534756",
+  "3": "1135540960",
+  "4": "1135543419",
+  "5": "1135544897",
+  "6": "1135628086",
+  "7": "1135631322",
+  "8": "1135635810",
+  "9": "1135867579",
+  "10": "1135876088",
+  "11": "1135879987",
+  "12": "1135885524",
+  "13": "1135889407",
+  "14": "1135960334",
+  "15": "1135965013",
+  "16": "1136020198",
+  "17": "1136021416",
+  "18": "1136024138"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46424508500",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 60, bleus = 57, rouges = 51, orange = 47."
+}

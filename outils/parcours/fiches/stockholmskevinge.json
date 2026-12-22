@@ -1,0 +1,40 @@
+{
+ "id": "stockholmskevinge",
+ "nom": "Stockholms Golfklubb",
+ "club_court": "Stockholms GK",
+ "court": "Stockholm Kevinge",
+ "ville": "Danderyd",
+ "zone": "Uppland",
+ "pays": "Suède",
+ "region": "Région de Stockholm",
+ "cle": "golfStockholmskevinge",
+ "osm": {
+  "fichier": "stockholms-golfklubb-r3928713.osm",
+  "rel": "3928713"
+ },
+ "trous": {
+  "1": "1419042042",
+  "2": "1419042043",
+  "3": "1419042044",
+  "4": "1419042045",
+  "5": "1419042046",
+  "6": "1419042047",
+  "7": "1419042048",
+  "8": "1419042049",
+  "9": "1419042050",
+  "10": "1419123193",
+  "11": "1419123194",
+  "12": "1419123195",
+  "13": "1419123196",
+  "14": "1419123197",
+  "15": "1419123198",
+  "16": "1419123199",
+  "17": "1419123200",
+  "18": "1419123201"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "tel": "+46854490710",
+ "note_carte": "Les départs noirs du club, les plus courts, sont rangés sous orange.",
+ "attente": "Dans OSM, le fairway du trou 5 et le départ du trou 7 sont dessinés comme des greens, et le fairway du trou 2 manque : à redessiner avant de le publier."
+}

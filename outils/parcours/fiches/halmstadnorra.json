@@ -1,0 +1,40 @@
+{
+ "id": "halmstadnorra",
+ "nom": "Halmstad Golfklubb",
+ "parcours": "Norra banan",
+ "club_court": "Halmstad",
+ "court": "Halmstad Norra",
+ "ville": "Tylösand",
+ "zone": "Halland",
+ "pays": "Suède",
+ "region": "Halland",
+ "cle": "golfHalmstadnorra",
+ "osm": {
+  "fichier": "halmstad-golfklubb-tylosands-r2384348.osm",
+  "rel": "2384348"
+ },
+ "trous": {
+  "1": "1007494847",
+  "2": "1009326151",
+  "3": "1009339866",
+  "4": "1009339244",
+  "5": "1009362465",
+  "6": "1009362469",
+  "7": "1009362474",
+  "8": "1009368202",
+  "9": "1009370584",
+  "10": "1009380666",
+  "11": "1009678381",
+  "12": "1009690726",
+  "13": "1009719288",
+  "14": "1009719293",
+  "15": "1009722865",
+  "16": "1009727611",
+  "17": "1009728686",
+  "18": "1009731630"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4635176800"
+}

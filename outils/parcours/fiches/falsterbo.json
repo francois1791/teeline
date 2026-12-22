@@ -1,0 +1,40 @@
+{
+ "id": "falsterbo",
+ "nom": "Falsterbo Golfklubb",
+ "club_court": "Falsterbo",
+ "court": "Falsterbo",
+ "ville": "Falsterbo",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfFalsterbo",
+ "osm": {
+  "fichier": "falsterbo-golfklubb-r6118977.osm",
+  "rel": "6118977"
+ },
+ "trous": {
+  "1": "908095390",
+  "2": "908095391",
+  "3": "900016498",
+  "4": "908095392",
+  "5": "908095393",
+  "6": "908095394",
+  "7": "908095395",
+  "8": "908095396",
+  "9": "908095397",
+  "10": "908095398",
+  "11": "908095399",
+  "12": "908095400",
+  "13": "908095401",
+  "14": "908095402",
+  "15": "908095403",
+  "16": "900016497",
+  "17": "908095404",
+  "18": "908095405"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4640475252",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 59, bleus = 54, rouges = 50."
+}

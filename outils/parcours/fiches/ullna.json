@@ -1,0 +1,39 @@
+{
+ "id": "ullna",
+ "nom": "Ullna Golf & Country Club",
+ "club_court": "Ullna",
+ "court": "Ullna",
+ "ville": "Åkersberga",
+ "zone": "Uppland",
+ "pays": "Suède",
+ "region": "Région de Stockholm",
+ "cle": "golfUllna",
+ "osm": {
+  "fichier": "ullna-golf-club-w23401492.osm",
+  "way": "23401492"
+ },
+ "trous": {
+  "1": "1527309585",
+  "2": "1527309586",
+  "3": "1527309587",
+  "4": "1527309588",
+  "5": "1527309589",
+  "6": "1527309590",
+  "7": "1527309591",
+  "8": "1527309592",
+  "9": "1527309593",
+  "10": "1527309594",
+  "11": "1527309595",
+  "12": "1527309596",
+  "13": "1527309597",
+  "14": "1527309598",
+  "15": "1527309599",
+  "16": "1527309600",
+  "17": "1527309601",
+  "18": "1527309602"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "tel": "+46851441230",
+ "note_carte": "Les départs or du club sont rangés sous bleu."
+}

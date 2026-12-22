@@ -1,0 +1,41 @@
+{
+ "id": "nationallakes",
+ "nom": "The National",
+ "parcours": "Lakes Course",
+ "club_court": "The National",
+ "court": "The National Lakes",
+ "ville": "Bara",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfNationallakes",
+ "osm": {
+  "fichier": "the-national-w34563422.osm",
+  "way": "34563422"
+ },
+ "trous": {
+  "1": "1564032166",
+  "2": "1564032167",
+  "3": "1564032168",
+  "4": "1564032169",
+  "5": "1564032170",
+  "6": "1564032171",
+  "7": "1564032172",
+  "8": "1564032173",
+  "9": "1564032174",
+  "10": "1564032175",
+  "11": "1564032176",
+  "12": "1564032177",
+  "13": "1564032178",
+  "14": "1564032179",
+  "15": "1564032180",
+  "16": "1564032181",
+  "17": "1564032182",
+  "18": "1564032183"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46406355100",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 59, bleus = 54, rouges = 51, orange = 48."
+}

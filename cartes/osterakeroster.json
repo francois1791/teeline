@@ -1,0 +1,41 @@
+{
+ "parcours": "osterakeroster",
+ "nom": "Österåkers Golfklubb (Öster by Stenson)",
+ "lieu": "Åkersberga (Uppland), Suède",
+ "site": "https://ostgk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/39584-osterakers-golf-club-east-by-stenson-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 375, "yellow": 335, "blue": 295, "red": 295, "orange": 260},
+  {"n": 2, "par": 4, "hcp": 15, "white": 325, "yellow": 325, "blue": 285, "red": 235, "orange": 175},
+  {"n": 3, "par": 4, "hcp": 1, "white": 360, "yellow": 325, "blue": 290, "red": 290, "orange": 260},
+  {"n": 4, "par": 3, "hcp": 17, "white": 145, "yellow": 130, "blue": 115, "red": 100, "orange": 100},
+  {"n": 5, "par": 5, "hcp": 7, "white": 490, "yellow": 465, "blue": 465, "red": 375, "orange": 350},
+  {"n": 6, "par": 4, "hcp": 3, "white": 335, "yellow": 335, "blue": 310, "red": 275, "orange": 230},
+  {"n": 7, "par": 3, "hcp": 13, "white": 165, "yellow": 145, "blue": 110, "red": 110, "orange": 90},
+  {"n": 8, "par": 5, "hcp": 9, "white": 475, "yellow": 435, "blue": 435, "red": 385, "orange": 345},
+  {"n": 9, "par": 4, "hcp": 5, "white": 390, "yellow": 325, "blue": 325, "red": 285, "orange": 255},
+  {"n": 10, "par": 4, "hcp": 18, "white": 390, "yellow": 360, "blue": 310, "red": 310, "orange": 275},
+  {"n": 11, "par": 3, "hcp": 2, "white": 120, "yellow": 110, "blue": 110, "red": 90, "orange": 75},
+  {"n": 12, "par": 4, "hcp": 12, "white": 425, "yellow": 390, "blue": 335, "red": 305, "orange": 305},
+  {"n": 13, "par": 5, "hcp": 14, "white": 515, "yellow": 465, "blue": 465, "red": 405, "orange": 355},
+  {"n": 14, "par": 4, "hcp": 4, "white": 395, "yellow": 350, "blue": 350, "red": 290, "orange": 255},
+  {"n": 15, "par": 3, "hcp": 16, "white": 160, "yellow": 145, "blue": 145, "red": 110, "orange": 80},
+  {"n": 16, "par": 4, "hcp": 8, "white": 235, "yellow": 235, "blue": 215, "red": 195, "orange": 175},
+  {"n": 17, "par": 4, "hcp": 6, "white": 335, "yellow": 320, "blue": 255, "red": 255, "orange": 220},
+  {"n": 18, "par": 5, "hcp": 10, "white": 490, "yellow": 440, "blue": 390, "red": 390, "orange": 340}
+ ]
+}

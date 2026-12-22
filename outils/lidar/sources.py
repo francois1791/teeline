@@ -67,6 +67,9 @@ SOURCES = {
     'uk': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Environment Agency, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de l'Environment Agency (© Environment Agency copyright and/or database right 2022, Open Government Licence v3.0 ; relief à la maille 1 m).",
                court='Environment Agency (DTM 1 m)', nom_photo="relief laser de l'Environment Agency"),
+    'se': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · ©Lantmäteriet, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de Lantmäteriet (©Lantmäteriet, CC BY 4.0, données modifiées ; relief à la maille 1 m).",
+               court='Lantmäteriet (relief 1 m)', nom_photo='relief laser de Lantmäteriet'),
 }
 _RAC = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 

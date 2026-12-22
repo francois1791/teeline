@@ -1,0 +1,44 @@
+{
+ "id": "barsebackocean",
+ "nom": "Barsebäck Resort",
+ "parcours": "Ocean Course",
+ "club_court": "Barsebäck",
+ "court": "Barsebäck Ocean",
+ "ville": "Löddeköpinge",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfBarsebackocean",
+ "osm": {
+  "fichier": "barsebacks-g-cc-r3145703.osm",
+  "rel": "3145703"
+ },
+ "trous": {
+  "1": "786473122",
+  "2": "786473129",
+  "3": "786473140",
+  "4": "786473146",
+  "5": "786473153",
+  "6": "786479491",
+  "7": "786479498",
+  "8": "786479504",
+  "9": "786479514",
+  "10": "786493929",
+  "11": "786493945",
+  "12": "786493949",
+  "13": "788158654",
+  "14": "786493958",
+  "15": "786493963",
+  "16": "786493979",
+  "17": "786496772",
+  "18": "786496780"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4646777060",
+ "decalage": [
+  5.5,
+  5
+ ]
+}

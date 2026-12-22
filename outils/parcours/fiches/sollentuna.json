@@ -1,0 +1,40 @@
+{
+ "id": "sollentuna",
+ "nom": "Sollentuna Golfklubb",
+ "club_court": "Sollentuna",
+ "court": "Sollentuna",
+ "ville": "Sollentuna",
+ "zone": "Uppland",
+ "pays": "Suède",
+ "region": "Région de Stockholm",
+ "cle": "golfSollentuna",
+ "osm": {
+  "fichier": "sollentuna-gk-r4425551.osm",
+  "rel": "4425551"
+ },
+ "trous": {
+  "1": "505616624",
+  "2": "505616628",
+  "3": "505616634",
+  "4": "505644439",
+  "5": "505644452",
+  "6": "505644463",
+  "7": "505855400",
+  "8": "1419387315",
+  "9": "1419387316",
+  "10": "1419387317",
+  "11": "1419387318",
+  "12": "1419387319",
+  "13": "1419387320",
+  "14": "1419387321",
+  "15": "1419387322",
+  "16": "1419387323",
+  "17": "1419387324",
+  "18": "1419387325"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46859470990",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 59, bleus = 54, rouges = 49, orange = 43."
+}

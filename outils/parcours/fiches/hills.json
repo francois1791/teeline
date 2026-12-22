@@ -1,0 +1,40 @@
+{
+ "id": "hills",
+ "nom": "Hills Golf & Sports Club",
+ "club_court": "Hills",
+ "court": "Hills",
+ "ville": "Mölndal",
+ "zone": "Västergötland",
+ "pays": "Suède",
+ "region": "Région de Göteborg",
+ "cle": "golfHills",
+ "osm": {
+  "fichier": "hills-golf-country-club-r10480238.osm",
+  "rel": "10480238"
+ },
+ "trous": {
+  "1": "886524044",
+  "2": "886524045",
+  "3": "886524046",
+  "4": "886524047",
+  "5": "886524048",
+  "6": "886524049",
+  "7": "886524050",
+  "8": "886524051",
+  "9": "886524052",
+  "10": "886524053",
+  "11": "886524054",
+  "12": "886524055",
+  "13": "886524056",
+  "14": "886524057",
+  "15": "886524058",
+  "16": "886524059",
+  "17": "886524060",
+  "18": "886524061"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46317271500",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 58, bleus = 54, rouges = 50, orange = 45."
+}

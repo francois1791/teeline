@@ -1,1 +1,54 @@
-{"areas": [], "lines": {"6": [[72.8, -86.1], [-127, -225], [-250, -290], [-296.6, -287.7]]}, "tees": {"16": {"white": [309.3, 24.7], "yellow": [288.1, 62.2], "red": [264.6, 89.7]}}, "src": "Ligne de jeu du trou 6 et départs du trou 16 replacés d'après la photo aérienne du LGLN."}
+{
+ "areas": [],
+ "lines": {
+  "6": [
+   [
+    72.8,
+    -86.1
+   ],
+   [
+    -127,
+    -225
+   ],
+   [
+    -250,
+    -290
+   ],
+   [
+    -296.6,
+    -287.7
+   ]
+  ]
+ },
+ "tees": {
+  "16": {
+   "white": [
+    309.3,
+    24.7
+   ],
+   "yellow": [
+    288.1,
+    62.2
+   ],
+   "red": [
+    264.6,
+    89.7
+   ]
+  },
+  "8": {
+   "white": [
+    -407.1,
+    -656.4
+   ],
+   "yellow": [
+    -386.6,
+    -639.3
+   ],
+   "red": [
+    -306.0,
+    -650.7
+   ]
+  }
+ },
+ "src": "Ligne de jeu du trou 6 et départs du trou 16 replacés d'après la photo aérienne du LGLN."
+}
