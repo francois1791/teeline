@@ -27,6 +27,7 @@ beach
 blind
 bois
 bords
+both
 bug
 bunk
 bunker
@@ -56,6 +57,8 @@ club
 clubs
 co
 code
+conditions
+confidentialite
 cont
 cote
 cotes
@@ -65,15 +68,18 @@ course
 court
 cpt
 cred
+credits
 ctb
 cu
 cur
 de
+dec
 decoupe
 decouvrir
 del
 dem
 demo
+denied
 dep
 depart
 departs
@@ -133,6 +139,7 @@ gol
 golf
 gps
 grain
+granted
 grass
 gratuit
 gravure
@@ -168,6 +175,7 @@ li
 lidar
 ligne
 line
+linear
 lisere
 list
 liste
@@ -190,6 +198,7 @@ mi
 mid
 middle
 minor
+moi
 mousse
 mow
 mp
@@ -242,6 +251,7 @@ pq
 pr
 preparer
 pret
+prompt
 provisoire
 ps
 pt
@@ -263,6 +273,7 @@ res
 resume
 ret
 rev
+reverse
 rive
 rm
 rock
@@ -270,6 +281,7 @@ roll
 rough
 rp
 rs
+sac
 sand
 sans
 sauge
@@ -298,6 +310,7 @@ su
 sx
 sy
 ta
+sv
 talus
 tanaka
 td
