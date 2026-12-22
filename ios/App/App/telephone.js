@@ -4,12 +4,19 @@ const dire = m => webkit.messageHandlers.tee.postMessage(m);
 
 /* Ce que la page demande au téléphone (index.html) */
 window.TeeTel = {
-  // la page apprend la place de l'heure (env(safe-area-inset-top)) quelques images après sa première ligne : on l'attend, une demi-seconde au plus, pour ne pas la dessiner trop haut (défaut 191872 de WebKit)
+  /* La page n'apprend la place de l'heure (env(safe-area-inset-top)) que quelques images après sa première ligne (défaut 191872 de WebKit) :
+     on l'attend, sinon le premier écran se dessine trop haut. Une seconde et demie au plus, et une seule fois si l'appareil n'a pas de marge. */
   bords: () => new Promise(ok => {
-    const e = document.createElement('div'), fin = performance.now() + 500;
+    const S = sessionStorage, e = document.createElement('div'), fin = performance.now() + (S.getItem('tee.bords') ? 0 : 1500);
     e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)';
     document.documentElement.append(e);
-    const voir = () => (e.offsetHeight || performance.now() > fin ? (e.remove(), ok()) : requestAnimationFrame(voir));
+    const voir = () => {
+      const la = e.offsetHeight > 0, tard = performance.now() > fin;
+      if (!la && !tard) return requestAnimationFrame(voir);
+      if (!la) S.setItem('tee.bords', 'non');
+      e.remove();
+      ok();
+    };
     voir();
   }),
   pret: () => requestAnimationFrame(() => requestAnimationFrame(() => dire({ pret: true }))), // le premier écran est dessiné : celui de lancement peut partir
