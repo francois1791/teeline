@@ -288,7 +288,7 @@ TeeL.dico('en', {
 'Trop de demandes. Attends une minute puis réessaie.': 'Too many requests. Wait a minute, then try again.',
 'Code incorrect ou expiré. Redemande un code.': 'Incorrect or expired code. Request a new one.',
 'Cette adresse a déjà un compte Tee Line : quitte le mode invité pour t’y connecter.': 'This address already has a Tee Line account: leave guest mode to sign in to it.',
-'Cette adresse ne peut pas encore recevoir d’e-mail (phase de test).': 'This address cannot receive emails yet (test phase).',
+'Cette adresse ne peut pas recevoir d’e-mail pour le moment.': 'This address cannot receive emails at the moment.',
 'Face ID n’est pas encore activé sur le serveur.': 'Face ID is not enabled on the server yet.',
 'Aucune clé d’accès reconnue pour Tee Line sur cet appareil.': 'No passkey recognised for Tee Line on this device.',
 'Ça n’a pas marché. Vérifie la connexion internet et réessaie.': 'That didn’t work. Check your internet connection and try again.',

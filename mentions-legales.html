@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mentions légales · Tee Line</title>
+<script src="langue.js"></script>
+<script>
+// La page porte plusieurs langues et montre celle de l'app (langue.js : le choix du globe, sinon le téléphone).
+(function(){var L=["fr", "en"],T={"fr": "Mentions légales", "en": "Legal notice"},h=document.documentElement,l='fr';
+try{l=(window.TeeL&&TeeL.langue)||'fr';}catch(e){}
+if(L.indexOf(l)<0)l=L.indexOf('en')<0?'fr':'en';
+h.setAttribute('data-app',l);
+window.pageLangue=function(c){h.setAttribute('data-page',c);h.lang=c;document.title=T[c]+' · Tee Line';};
+pageLangue(l);})();
+</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
@@ -34,15 +44,33 @@ pre{margin:8px 0 0;padding:12px;border:1px solid var(--ln);font:500 11.5px/1.5 "
 .autres a{color:var(--mu);text-decoration:none;padding:10px 0}.autres a[aria-current]{color:var(--ik)}
 @media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
+<style>
+/* une seule langue à l'écran ; sans script, le français */
+html:not([data-page]) [data-lg]:not([data-lg=fr]),html[data-page=fr] [data-lg]:not([data-lg=fr]),html[data-page=en] [data-lg]:not([data-lg=en]){display:none}
+/* le retour vers une traduction ne se montre que si l'app est dans cette langue */
+[data-pour]{display:none}html[data-app=en] [data-pour=en]{display:block}
+</style>
 </head>
 <body>
+<div data-lg="fr" lang="fr">
 <header class="top"><a class="back" href="./" aria-label="Retour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><h1>Mentions légales</h1></header>
+<p class="sub" data-pour="en" lang="en"><a href="#" data-voir="en">Back to the English translation</a></p>
 <details open><summary>Éditeur</summary><div><p>Tee Line est éditée par <b>FLS</b>, société par actions simplifiée à associé unique au capital de 1 euro.</p><p>Siège social : 22 boulevard de Notary, 64200 Biarritz.<br>Registre du commerce et des sociétés de Bayonne, numéro 905 348 611.<br>TVA : FR61905348611.<br>Téléphone : 06 33 19 19 39.<br>Email : <a href="mailto:contact@teeline.eu">contact@teeline.eu</a>.</p><p>Directeur de la publication : François Flous.</p></div></details><details open><summary>Hébergement</summary><div><p><b>Le site et l'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a>.</p><p><b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</p></div></details><details><summary>Propriété intellectuelle</summary><div><p>Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.</p><p>Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.</p></div></details><details><summary>Exactitude des cartes</summary><div><p>Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.</p></div></details><details><summary>Vos données</summary><div><p>Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d'usage de l'app sont dans les <a href="conditions.html">Conditions</a>.</p></div></details>
 <nav class="autres" aria-label="Autres informations"><a href="credits.html">Crédits</a><a href="mentions-legales.html" aria-current="page">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
 <p class="contact">Contact : <a href="mailto:contact@teeline.eu">contact@teeline.eu</a> · mise à jour le 20 décembre 2026</p>
+</div>
+<div data-lg="en" lang="en">
+<header class="top"><a class="back" href="./" aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><h1>Legal notice</h1></header>
+<p class="sub">Translated from the French original. <a href="#" data-voir="fr">Read it in French</a></p>
+<details open><summary>Publisher</summary><div><p>Tee Line is published by <b>FLS</b>, a French single-shareholder simplified joint-stock company (société par actions simplifiée à associé unique) with a share capital of 1 euro.</p><p>Registered office: 22 boulevard de Notary, 64200 Biarritz, France.<br>Trade and Companies Register (RCS) of Bayonne, number 905 348 611.<br>VAT number: FR61905348611.<br>Phone: +33 6 33 19 19 39.<br>Email: <a href="mailto:contact@teeline.eu">contact@teeline.eu</a>.</p><p>Publication director: François Flous.</p></div></details><details open><summary>Hosting</summary><div><p><b>The site and the app</b> (teeline.eu) are hosted by GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. <a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a>.</p><p><b>Accounts and rounds</b> are hosted by Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513, on servers located in Paris. <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</p></div></details><details><summary>Intellectual property</summary><div><p>The code of Tee Line is open source (MIT licence) and the course files are shared under the ODbL licence. Details of the sources and licences are in the <a href="credits.html">Credits</a>.</p><p>The name “Tee Line” and its logo identify this app: please do not reuse them for another app without permission.</p></div></details><details><summary>Accuracy of the maps</summary><div><p>Maps, distances and relief are given for guidance only. They depend on the data available and on the accuracy of your phone’s GPS. On the course, the club’s markers and your own eyes come first.</p></div></details><details><summary>Your data</summary><div><p>Everything is explained on the <a href="confidentialite.html">Privacy</a> page. The rules for using the app are in the <a href="conditions.html">Terms</a>.</p></div></details>
+<nav class="autres" aria-label="Other information"><a href="credits.html">Credits</a><a href="mentions-legales.html" aria-current="page">Legal notice</a><a href="confidentialite.html">Privacy</a><a href="conditions.html">Terms</a></nav>
+<p class="contact">Contact: <a href="mailto:contact@teeline.eu">contact@teeline.eu</a> · updated 20 December 2026</p>
+</div>
 <script>
 // ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
-document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);});
+document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);}));
+// « lire la version française » d'une page traduite, et son retour : change la langue montrée, pas le choix fait dans l'app
+document.querySelectorAll('[data-voir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pageLangue(a.getAttribute('data-voir'));scrollTo(0,0);}));
 </script>
 </body>
 </html>
