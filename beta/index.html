@@ -489,11 +489,6 @@ html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-
 /* chargement neutre */
 #load{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--pp)!important;color:var(--ik)!important;transition:opacity .4s}
 #load.out{opacity:0;pointer-events:none;transition:opacity .5s}
-#load #lLines{width:min(80vw,360px);height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#load polyline{stroke:var(--ik);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease-out}
-#load polyline.on{stroke-dashoffset:0}
-#load circle{fill:var(--ac);opacity:0;transition:opacity .25s}#load circle.on{opacity:1}
-@media (prefers-reduced-motion:reduce){#load polyline,#load circle{transition:none!important}}
 /* 21 déc. · chargement global (piste D) : le pointillé du trait de suivi devient trait plein, puis le plein s'en va ; rien d'écrit */
 .teeFil{position:relative;display:block;width:128px;height:8px;margin:0 auto;color:var(--ik)}
 .teeFil::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) -1px 50%/10px 8px repeat-x}
@@ -501,7 +496,6 @@ html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-
 .teeFil>i{position:absolute;left:4px;right:4px;top:3px;height:2px;background:currentColor;animation:teeFil 2.8s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes teeFil{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 @media (prefers-reduced-motion:reduce){.teeFil>i{animation:none;clip-path:inset(0 50% 0 0)}}
-#load #lLines{display:none!important}
 #teeAtt{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:var(--pp);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
 #teeAtt.on{opacity:1;pointer-events:auto}
 /* barre du bas */
@@ -978,6 +972,9 @@ body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4
 .tlTop .sp{flex:1 1 auto;pointer-events:none}
 .tlTop .sq,#mTop .mCorner{position:static!important;flex:none;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--mu)!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;font-size:0!important;gap:0!important;opacity:1}
 .tlTop .sq[hidden]{display:none!important}
+/* 22 déc. · Repérage, un trou ouvert : quatre boutons et « Trou 12 · Par 5 » demandent 434 points de large ; en dessous, tout se resserre un peu, sinon la croix sort de l'écran */
+@media (max-width:433px){#rpTop{gap:6px}#rpTop .tlTag{letter-spacing:.1em}#rpTop .tlTag span{padding:0 6px}}
+@media (max-width:390px){#rpTop{gap:4px}#rpTop .tlTag{letter-spacing:.06em}#rpTop .tlTag span{padding:0 5px}}
 .tlTop .sq:active,#mTop .mCorner:active{background:#e2d9c4!important}
 .tlTag{display:flex;flex:none;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .tlTag>span{display:flex;align-items:center;padding:0 12px}.tlTag>span+span{border-left:1px solid var(--ik)}.tlTag>span:empty{display:none}
@@ -1500,7 +1497,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div id="pickList" class="hTab"></div>
  <div id="pickAll" class="hAll" hidden></div>
 </div></div>
-<div id="load" role="status" aria-label="Chargement"><span class="teeFil" aria-hidden="true"><i></i></span><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
+<div id="load" role="status" aria-label="Chargement"><span class="teeFil" aria-hidden="true"><i></i></span><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
 <div id="view"></div>
 <button id="chg" class="mCorner mBack" aria-label="Retour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button id="explore" class="mCorner mRep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true"><circle class="jR" cx="20" cy="20" r="19.5" stroke-width="1"/><g stroke-width="1.15" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg><span>Repérage</span></button>
@@ -1637,19 +1634,7 @@ import {lire} from './fichiers.js'; // dans l'app iPhone : parcours télécharg�
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
-/* chargement : les lignes de jeu du parcours se tracent une à une, au rythme des données reçues ;
-   écran de transition : il joue toujours en entier (tous les trous tracés) avant de s'effacer, même si les données arrivent avant */
-let LL=[],llOn=0,llT=0;const LL_DUREE=1500,LL_CALME=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f); // 4A : le filet vermillon de la ligne touchée
-  const k=Math.round(Math.max(0,Math.min(1,f))*LL.length);const now=performance.now();llT=Math.max(llT,now);
-  for(;llOn<k;llOn++){const p=LL[llOn];p.style.transitionDelay=`${Math.round(llT-now)}ms`;p.classList.add("on");llT+=LL_DUREE/LL.length;}};
-const loadEnd=()=>LL_CALME?300:Math.max(0,llT+800-performance.now()); // dernière ligne + son point + un temps d'arrêt
-async function drawLines(id){try{const t=await (await lire(`${RACINE}traces/${id}.svg`)).text();const doc=new DOMParser().parseFromString(t,'image/svg+xml'),sv=document.getElementById('lLines');
-  sv.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'));
-  sv.innerHTML=[...doc.querySelectorAll('polyline')].map(p=>`<polyline points="${p.getAttribute('points')}" pathLength="1"/>`).join('')+[...doc.querySelectorAll('polyline')].map(p=>{const q=p.getAttribute('points').trim().split(/\s+/).at(-1).split(',');return `<circle cx="${+q[0]}" cy="${+q[1]}" r="1.6"/>`;}).join('');
-  LL=[...sv.querySelectorAll('polyline')];const C=[...sv.querySelectorAll('circle')];LL.forEach((p,i)=>p.dot=C[i]);
-  new MutationObserver(m=>m.forEach(r=>{const p=r.target;if(p.dot&&p.classList.contains('on')){p.dot.style.transitionDelay=`calc(${p.style.transitionDelay} + .38s)`;p.dot.classList.add('on');}})).observe(sv,{subtree:true,attributes:true,attributeFilter:['class']});
-  setLoad(.06);}catch(e){}}
+const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 async function getJSON(url,total){
   const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
@@ -1954,7 +1939,7 @@ function pickCourse(){return new Promise(res=>{
   /* trou où en est la partie gardée sur ce téléphone (une partie finie ne compte plus) */
   const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));},ICI=1.5; // « tu es ici » : à moins de 1,5 km du centre du parcours
+  const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));};
   let POS=null;try{POS=JSON.parse(sessionStorage.getItem('tee.pos'))||null;}catch(_){}
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
@@ -2182,8 +2167,6 @@ function pickCourse(){return new Promise(res=>{
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
-const LL_P=window.teeAttente?Promise.resolve():drawLines(CID); // 4A : l'accueil attend, l'écran de chargement ne sert pas
-if(!window.teeAttente)await Promise.race([LL_P,new Promise(r=>setTimeout(r,400))]);
 document.title=`${CO.short||CO.name} · Tee Line`;
 for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.short||CO.name;
 document.getElementById('mS').textContent=TeeL.sous(CO.sub);
@@ -2223,12 +2206,14 @@ function hAt(x,z){
   return (a*(1-fu)+b*fu)*(1-fv)+(c*(1-fu)+d*fu)*fv;
 }
 const H=(x,z)=>hAt(x,z)*E;
-const BASE=-14;
 /* ===== thème Carte topo : papier ===== */
 const K={};
 function setK(){Object.assign(K,{ink:'#2b2a26',paper:'#ece4d2',acc:'#e4572e',fade:[0.925,0.894,0.824]});
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=K.paper;}
 setK();
+/* l'ancienne carte sert encore si les relevés LiDAR ne se chargent pas : son relief adouci, ses courbes et son ombrage ne sont calculés qu'à ce moment-là */
+let ANC=null;
+function ancienne(){if(ANC)return ANC;
 // smoothed relief for contour lines and hillshade
 const demS=(()=>{let a=Float32Array.from(dem);for(let it=0;it<3;it++){const b=new Float32Array(a.length);for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){let s=0,n=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=dw||jj>=dh)continue;s+=a[jj*dw+ii];n++;}b[j*dw+i]=s/n;}a=b;}return a;})();
 const CONT=(()=>{const step=1,out=[];let lo=1e9,hi=-1e9;for(const v of demS){if(v>0.5){lo=Math.min(lo,v);hi=Math.max(hi,v);}}
@@ -2242,9 +2227,6 @@ const CONT=(()=>{const step=1,out=[];let lo=1e9,hi=-1e9;for(const v of demS){if(
       for(let k=0;k<E.length;k+=2)seg.push(E[k][0],E[k][1],E[k+1][0],E[k+1][1]);}
     out.push({L,major:L%5===0,seg:new Float32Array(seg)});}
   return out;})();
-function drawContours(g,cx,cz,sx,col,al){g.save();g.strokeStyle=col;g.lineCap='round';
-  for(const c of CONT){g.globalAlpha=al*(c.major?1:0.6);g.lineWidth=Math.max(0.6,(c.major?0.32:0.18)*sx);g.beginPath();const s=c.seg;for(let k=0;k<s.length;k+=4){g.moveTo(cx(s[k]),cz(s[k+1]));g.lineTo(cx(s[k+2]),cz(s[k+3]));}g.stroke();}
-  g.restore();}
 const hsC=(()=>{const w=dw*2,h=dh*2,c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),im=q.createImageData(w,h);
   const gx=WM/(dw-1),gz=HM/(dh-1),ex=3,az=315*Math.PI/180,alt=38*Math.PI/180,ref=Math.sin(alt);
   const at=(u,v)=>{u=Math.min(Math.max(u,0),dw-1.001);v=Math.min(Math.max(v,0),dh-1.001);const i=u|0,j=v|0,fu=u-i,fv=v-j;return (demS[j*dw+i]*(1-fu)+demS[j*dw+i+1]*fu)*(1-fv)+(demS[(j+1)*dw+i]*(1-fu)+demS[(j+1)*dw+i+1]*fu)*fv;};
@@ -2252,6 +2234,10 @@ const hsC=(()=>{const w=dw*2,h=dh*2,c=document.createElement('canvas');c.width=w
     const sl=Math.atan(Math.hypot(dx,dz)),asp=Math.atan2(dz,-dx);const sh=Math.sin(alt)*Math.cos(sl)+Math.cos(alt)*Math.sin(sl)*Math.cos(az-asp);
     const g8=Math.max(0,Math.min(255,128+(sh-ref)*260));const o=(y*w+x)*4;im.data[o]=im.data[o+1]=im.data[o+2]=g8;im.data[o+3]=255;}
   q.putImageData(im,0,0);return c;})();
+return ANC={CONT,hsC};}
+function drawContours(g,cx,cz,sx,col,al){g.save();g.strokeStyle=col;g.lineCap='round';
+  for(const c of ancienne().CONT){g.globalAlpha=al*(c.major?1:0.6);g.lineWidth=Math.max(0.6,(c.major?0.32:0.18)*sx);g.beginPath();const s=c.seg;for(let k=0;k<s.length;k+=4){g.moveTo(cx(s[k]),cz(s[k+1]));g.lineTo(cx(s[k+2]),cz(s[k+3]));}g.stroke();}
+  g.restore();}
 /* nouvelle carte d'après les relevés LiDAR, en quatre styles (carte.js, styles.js) : sur les parcours qui ont leurs relevés (Le Phare pour l'instant).
    Si quelque chose manque ou échoue, on garde la carte d'avant. */
 let CARTE=null;
@@ -2274,7 +2260,7 @@ const view=document.getElementById('view');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+let sale=true;const redessiner=()=>{sale=true;}; // une image à redessiner tout de suite (voir la boucle de dessin, « batterie »)
 renderer.toneMapping=THREE.NoToneMapping;
 view.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
@@ -2283,9 +2269,7 @@ const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=30;controls.maxDistance=5200;
 scene.add(new THREE.HemisphereLight('#ffffff','#d8d2c0',2.35));
 const sun=new THREE.DirectionalLight('#fffaf0',2.0);
-sun.position.set(XC-500,700,ZC+350);sun.target.position.set(XC,0,ZC);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-800,right:800,top:650,bottom:-650,near:100,far:2000});
-sun.shadow.mapSize.set(Math.min(innerWidth,innerHeight)<700?2048:4096,Math.min(innerWidth,innerHeight)<700?2048:4096);sun.shadow.bias=-0.0004;sun.shadow.normalBias=1.2;
+sun.position.set(XC-500,700,ZC+350);sun.target.position.set(XC,0,ZC);
 scene.add(sun,sun.target);if(CARTE)CARTE.lights(scene);
 
 /* ---------- ground texture, toy style ---------- */
@@ -2297,10 +2281,6 @@ const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;
 const g=cv.getContext('2d');
 const sx=CW/WM, sz=CH/HM;
 const cx=x=>(x-x0)*sx, cz=z=>(z-z0)*sz;
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const demC=document.createElement('canvas');demC.width=dw;demC.height=dh;{const im=new ImageData(dw,dh);
- for(let i=0;i<dw*dh;i++){const sea=dem[i]<=0.3;im.data.set(sea?[72,196,230,255]:[214,234,172,255],i*4);}demC.getContext('2d').putImageData(im,0,0);}
-const meadow=document.createElement('canvas');meadow.width=dw*2;meadow.height=dh*2;{const q=meadow.getContext('2d');q.imageSmoothingEnabled=true;q.drawImage(demC,0,0,dw*2,dh*2);}
 function paintGround(g,cx,cz,sx,CW,CH,grav){
 if(CARTE){try{return CARTE.paint(g,cx,cz,sx,CW,CH);}catch(e){console.warn('carte LiDAR : retour à la carte d\'avant',e);CARTE=null;document.documentElement.classList.remove('carteL');g.clearRect(0,0,CW,CH);}}
 // H2b (18 déc.) : aplats « tonte marquée » : fairways sauge avec des bandes de tonte, greens plus soutenus, bunkers clairs, eau gris-bleu
@@ -2317,7 +2297,7 @@ const ORDER=['scrub','wood','grove','beach','rock','rough','fairway','driving_ra
 g.lineJoin=g.lineCap='round';
 for(const k of ORDER){const st=ST[k];for(const a of D.areas) if(a.k===k){path(a);g.fillStyle=st.f;g.fill('evenodd');if(st.s){g.lineWidth=Math.max(0.8,st.w*sx)*LW;g.strokeStyle=st.s;g.globalAlpha=grav?.95:.8;g.stroke();g.globalAlpha=1;}}}
 for(const l of D.lines){if(l.k!=='path')continue;g.beginPath();l.p.forEach(([x,z],i)=>i?g.lineTo(cx(x),cz(z)):g.moveTo(cx(x),cz(z)));g.setLineDash([1.6*sx,1.2*sx]);g.lineWidth=Math.max(0.8,0.5*sx);g.strokeStyle=PAL.path;g.stroke();g.setLineDash([]);}
-g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=0.22;g.drawImage(hsC,cx(x0),cz(z0),WM*sx,HM*sx);g.restore(); // relief à peine ombré, comme sur le papier
+g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=0.22;g.drawImage(ancienne().hsC,cx(x0),cz(z0),WM*sx,HM*sx);g.restore(); // relief à peine ombré, comme sur le papier
 drawContours(g,cx,cz,sx,PAL.cont,0.55);
 
 // keep only the course: everything outside its outline becomes transparent
@@ -2335,7 +2315,7 @@ function holeTexture(h){hLast=h;const key=h.n+teeC;if(hTex&&hKey===key)return hT
   const line=playLine(h),m=FU.uR.value+40;let xa=1e9,xb=-1e9,za=1e9,zb=-1e9;for(const [x,z] of line){xa=Math.min(xa,x-m);xb=Math.max(xb,x+m);za=Math.min(za,z-m);zb=Math.max(zb,z+m);}
   const w=xb-xa,d=zb-za,lim=Math.min(4096,maxT),sc=Math.min(14,lim/Math.max(w,d),Math.sqrt((small?7e6:12e6)/(w*d)));
   const c=document.createElement('canvas');c.width=Math.ceil(w*sc);c.height=Math.ceil(d*sc);const q=c.getContext('2d');
-  seed=11;paintGround(q,x=>(x-xa)*sc,z=>(z-za)*sc,sc,c.width,c.height,true);
+  paintGround(q,x=>(x-xa)*sc,z=>(z-za)*sc,sc,c.width,c.height,true);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
   t.repeat.set(WM/w,HM/d);t.offset.set(-(xa-x0)/w,-(1-(zb-z0)/HM)*HM/d);hTex=t;hKey=key;FU.uFull.value=tex;FU.uRO.value.set(t.repeat.x,t.repeat.y,t.offset.x,t.offset.y);FU.uHasFull.value=1;return t;}
 
@@ -2343,39 +2323,15 @@ function themeUI(){FU.uBg.value.set(...K.fade);}
 themeUI();
 /* style de la carte choisi dans le menu ···, au départ ou en repérage : on repeint la carte du parcours et celle du trou affiché */
 function carteStyle(id){if(!CARTE||id===CARTE.style||!CARTE.setStyle(id))return;
-  seed=11;paintGround(g,cx,cz,sx,CW,CH,true);tex.needsUpdate=true;
+  paintGround(g,cx,cz,sx,CW,CH,true);tex.needsUpdate=true;
   if(hTex){const h=hLast,was=terrain.material.map===hTex,im=hTex.image;hTex.dispose();hTex=null;hKey='';if(im)im.width=im.height=0;if(h&&was)terrain.material.map=holeTexture(h);}
-  terrain.material.needsUpdate=true;}
+  terrain.material.needsUpdate=true;redessiner();}
 addEventListener('tee:carte',e=>carteStyle(e.detail));
 /* ---------- terrain block (game board) ---------- */
 const tg=new THREE.PlaneGeometry(WM,HM,dw-1,dh-1);tg.rotateX(-Math.PI/2);tg.translate(XC,0,ZC);
 const terrain=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({map:tex,alphaTest:0.5,side:THREE.DoubleSide}));if(CARTE)CARTE.terrain(terrain);
-terrain.receiveShadow=true;scene.add(terrain);
-// earth sides
-const sideMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
-const side=new THREE.Mesh(new THREE.BufferGeometry(),sideMat);
-const edges=[];for(let i=0;i<dw;i++)edges.push([i,0]);for(let j=1;j<dh;j++)edges.push([dw-1,j]);for(let i=dw-2;i>=0;i--)edges.push([i,dh-1]);for(let j=dh-2;j>0;j--)edges.push([0,j]);edges.push([0,0]);
-function setSides(){
-  const pos=[],col=[];const top=new THREE.Color('#7b5a3a'),bot=new THREE.Color('#6a4b30');
-  for(let k=1;k<edges.length;k++){
-    const [i1,j1]=edges[k-1],[i2,j2]=edges[k];
-    const ax=x0+i1/(dw-1)*WM,az=z0+j1/(dh-1)*HM,bx=x0+i2/(dw-1)*WM,bz=z0+j2/(dh-1)*HM;
-    const ha=dem[j1*dw+i1]*E,hb=dem[j2*dw+i2]*E;
-    pos.push(ax,ha,az, ax,BASE,az, bx,hb,bz, bx,hb,bz, ax,BASE,az, bx,BASE,bz);
-    for(const c of [top,bot,top,top,bot,bot])col.push(c.r,c.g,c.b);
-  }
-  side.geometry.dispose();const sg=new THREE.BufferGeometry();
-  sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));sg.computeVertexNormals();side.geometry=sg;
-}
-const bottom=new THREE.Mesh(new THREE.PlaneGeometry(WM,HM),new THREE.MeshLambertMaterial({color:'#5b3f28'}));bottom.rotation.x=Math.PI/2;bottom.position.set(XC,BASE,ZC);
-// water layer inside the board
-const water=new THREE.Mesh(new THREE.BoxGeometry(WM-0.4,0.01,HM-0.4),new THREE.MeshStandardMaterial({color:'#38b6e0',roughness:0.25,metalness:0.05,transparent:true,opacity:0.85}));
-water.position.set(XC,0.15,ZC);
-// soft shadow under the board
-const shadowC=document.createElement('canvas');shadowC.width=shadowC.height=128;{const q=shadowC.getContext('2d');const gr=q.createRadialGradient(64,64,10,64,64,64);gr.addColorStop(0,'rgba(0,40,60,.35)');gr.addColorStop(1,'rgba(0,40,60,0)');q.fillStyle=gr;q.fillRect(0,0,128,128);}
-const shadowM=new THREE.Mesh(new THREE.PlaneGeometry(WM*1.5,HM*1.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowC),transparent:true,depthWrite:false}));
-shadowM.rotation.x=-Math.PI/2;shadowM.position.set(XC,BASE-6,ZC);
-function setTerrain(){const p=tg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,dem[i]*E);p.needsUpdate=true;tg.computeVertexNormals();setSides();}
+scene.add(terrain);
+function setTerrain(){const p=tg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,dem[i]*E);p.needsUpdate=true;if(!CARTE)tg.computeVertexNormals();} // la nouvelle carte n'est pas éclairée : pas de normales à calculer
 
 /* ---------- buildings: clubhouse and the few inside the course ---------- */
 const uE={value:1};
@@ -2392,40 +2348,11 @@ const bMat=new THREE.MeshLambertMaterial({color:'#fff7ea'});
 const bPatch=s=>{s.uniforms.uE=uE;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aBase;uniform float uE;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=aBase*uE-0.6;');};
 bMat.onBeforeCompile=bPatch;
 let bldMesh=null;
-if(bGeos.length){const blds=new THREE.Mesh(mergeGeometries(bGeos),bMat);bldMesh=blds;blds.castShadow=blds.receiveShadow=true;
-  blds.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});blds.customDepthMaterial.onBeforeCompile=bPatch;scene.add(blds);}
+if(bGeos.length){const blds=new THREE.Mesh(mergeGeometries(bGeos),bMat);bldMesh=blds;scene.add(blds);}
 
-/* ---------- trees: round toy trees and a few pines ---------- */
 function inPoly(x,z,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,zi]=r[i],[xj,zj]=r[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;}
 const COURSE=D.areas.filter(a=>a.k==='course');
 function inCourse(x,z){return !COURSE.length||COURSE.some(a=>inPoly(x,z,a.p)&&!(Array.isArray(a.h)&&a.h.some(r=>inPoly(x,z,r))));}
-const treePts=[];
-const DENS={wood:1/45,grove:1/38,scrub:1/140};
-for(const a of D.areas){ const dn=DENS[a.k];if(!dn)continue;
-  let mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;for(const [x,z] of a.p){mnx=Math.min(mnx,x);mxx=Math.max(mxx,x);mnz=Math.min(mnz,z);mxz=Math.max(mxz,z);}
-  mnx=Math.max(mnx,x0+2);mxx=Math.min(mxx,x1-2);mnz=Math.max(mnz,z0+2);mxz=Math.min(mxz,z1-2);
-  const area=(mxx-mnx)*(mxz-mnz);if(area<=0)continue;
-  const n=Math.max(1,Math.min(5000,area*dn|0));
-  for(let i=0;i<n;i++){const x=mnx+rnd()*(mxx-mnx),z=mnz+rnd()*(mxz-mnz);
-    if(inPoly(x,z,a.p)&&hAt(x,z)>0.5)treePts.push([x,z,0.75+rnd()*0.6,rnd()<0.22?1:0,a.k==='scrub'?0.55:1]);}
-}
-for(const [x,z] of D.trees)if(x>x0&&x<x1&&z>z0&&z<z1)treePts.push([x,z,0.9+rnd()*0.4,0,1]);
-treePts.length=0; // trees removed at the user's request
-const nI=x=>x.toNonIndexed();
-const trunkG=nI(new THREE.CylinderGeometry(0.45,0.6,3.6,6).translate(0,1.8,0));
-const crowns=[nI(new THREE.SphereGeometry(3.4,14,10).scale(1,0.95,1).translate(0,6.2,0)),
-  mergeGeometries([new THREE.ConeGeometry(3.4,5,10).translate(0,5,0),new THREE.ConeGeometry(2.6,4.2,10).translate(0,7.6,0),new THREE.ConeGeometry(1.7,3.4,10).translate(0,9.9,0)].map(nI))];
-const trunkM=new THREE.MeshLambertMaterial({color:'#b7a88c'}),leafM=new THREE.MeshLambertMaterial({color:'#ffffff'});
-const kinds=[];
-crowns.forEach((geo,k)=>{const pts=treePts.filter(t=>t[3]===k);if(!pts.length)return;
-  const im=new THREE.InstancedMesh(geo,leafM,pts.length),tr=new THREE.InstancedMesh(trunkG,trunkM,pts.length);
-  im.castShadow=tr.castShadow=true;im.receiveShadow=true;
-  const c=new THREE.Color();pts.forEach((t,i)=>{c.setHSL(0.11+rnd()*0.02,0.2,k?0.74+rnd()*0.04:0.78+rnd()*0.04);/* arbres couleur papier (carte topo) */im.setColorAt(i,c);});
-  scene.add(im,tr);kinds.push({im,tr,pts});});
-const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),V=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
-function segD(x,z){const ax=FU.uA.value.x,az=FU.uA.value.y,bx=FU.uB.value.x,bz=FU.uB.value.y,dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/Math.max(dx*dx+dz*dz,1)));return Math.hypot(ax+dx*t-x,az+dz*t-z);}
-let treeCut=false;
-function setTrees(){for(const {im,tr,pts} of kinds){pts.forEach(([x,z,s,,k],i)=>{Q.setFromAxisAngle(Y,(x*13+z*7)%6.28);const v=treeCut&&segD(x,z)>FU.uR.value+12?0.0001:1;S.set(s*v,s*k*v,s*v);V.set(x,H(x,z)-0.3,z);M.compose(V,Q,S);im.setMatrixAt(i,M);tr.setMatrixAt(i,M);});im.instanceMatrix.needsUpdate=tr.instanceMatrix.needsUpdate=true;}}
 
 /* ---------- holes: lines, numbered flags, cups, tees, labels ---------- */
 const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a'};
@@ -2438,9 +2365,6 @@ const NUMV=.026; // taille à l'écran du numéro d'un trou voisin, en partie (l
 const holeGrp=new THREE.Group(),numGrp=new THREE.Group();scene.add(holeGrp,numGrp);
 const lineMat=new THREE.LineDashedMaterial({color:'#ffffff',dashSize:5,gapSize:4,transparent:true,opacity:0.95,depthTest:false});
 const lineSel=new THREE.LineDashedMaterial({color:'#2b2a26',dashSize:1.1,gapSize:2.6,depthTest:false});
-const poleG=new THREE.CylinderGeometry(0.3,0.3,13,8);poleG.translate(0,6.5,0);
-const flagG=new THREE.PlaneGeometry(7,4.6);flagG.translate(3.5,10.6,0);
-const poleM=new THREE.MeshLambertMaterial({color:'#ffffff'});
 const cupG=new THREE.CircleGeometry(1.4,20);cupG.rotateX(-Math.PI/2);
 const cupM=new THREE.MeshBasicMaterial({color:'#1d3b2c'});
 /* charte Trait fin : drapeau debout (mât fin à l'encre, fanion vermillon) */
@@ -2474,21 +2398,19 @@ const DRP=(()=>{
     repos:()=>tex(21,0),
     // le drapeau du trou joué vient d'être placé
     joue(o){cur=o;o.pin.material.map=tex(vn,0);},
-    // à chaque image que la carte dessine de toute façon : choisit le modèle et la pose, sans forcer aucun dessin
-    tick(now){if(!cur||!cur.pin.visible||mode!=='game')return;
+    // le modèle et la pose du moment (pose fixe si « dort ») ; dit s'ils viennent de changer : c'est tout ce qui bouge sur la carte au repos
+    tick(now,dort){if(!cur||!cur.pin.visible||mode!=='game')return false;
       vn=(MES.on&&MES.mode==='game')||(VED&&VED.on)?28:21;
-      const i=reduce?0:Math.floor(now/1000*FPS)%NF;
-      const m=cur.pin.material,w=tex(vn,i);if(m.map!==w)m.map=w;}};
+      const i=reduce||dort?0:Math.floor(now/1000*FPS)%NF;
+      const m=cur.pin.material,w=tex(vn,i);if(m.map===w)return false;m.map=w;return true;}};
 })();
 const H18=D.holes.map(h=>{
-  const flagT=canvasTex(q=>{q.fillStyle=K.acc;q.fillRect(0,0,160,104);},160,104);
   const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};o.texN=o.lab.material.map;o.texA=label(String(h.n),K.acc).material.map;
-  const fl=new THREE.Mesh(flagG,new THREE.MeshLambertMaterial({map:flagT,side:THREE.DoubleSide}));
-  o.flag.add(new THREE.Mesh(poleG,poleM),fl,new THREE.Mesh(cupG,cupM));o.flag.children.forEach(m=>m.castShadow=true);o.flagMesh=fl;
+  o.cup=new THREE.Mesh(cupG,cupM);o.flag.add(o.cup);
   o.pin=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:DRP.repos(),depthTest:false,transparent:true,sizeAttenuation:false}));o.pin.center.set(26/96,24/136);o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=12;o.pin.visible=false;o.flag.add(o.pin);
   holeGrp.add(o.flag);numGrp.add(o.lab);return o;});
 const teeGeo=new THREE.BoxGeometry(1.6,1.6,1.6);
-const teeMs=D.tees.filter(t=>TEEC[t.c]).map(t=>{const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);return m;});
+const teeMs=D.tees.filter(t=>TEEC[t.c]).map(t=>{const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.userData=t;holeGrp.add(m);return m;});
 function densify(p){const out=[];for(let i=1;i<p.length;i++){const [ax,az]=p[i-1],[bx,bz]=p[i];const L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/4));for(let k=0;k<n;k++)out.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n]);}out.push(p[p.length-1]);return out;}
 let sel=0;          // hole shown in the panel / being played
 const TEES=CO.tees;
@@ -2512,7 +2434,7 @@ function setHoles(){
     o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),o.h.n===sel?lineSel:lineMat);o.line.computeLineDistances();o.line.renderOrder=5;holeGrp.add(o.line);
     const gm=focusOn&&document.body.classList.contains('game'),nb=gm&&o.h.n!==sel; // 19 déc. : en partie, seul le trou joué a son drapeau ; ni drapeau ni numéro pour les autres trous
     o.line.visible=show;o.flag.visible=show;
-    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14;/* le drapeau du trou joué passe devant les numéros voisins */if(gm&&!nb)DRP.joue(o);o.flag.children[0].visible=o.flag.children[1].visible=o.flag.children[2].visible=!gm;
+    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14;/* le drapeau du trou joué passe devant les numéros voisins */if(gm&&!nb)DRP.joue(o);o.cup.visible=!gm;
     const [px,pz]=pinOf(o.h);o.flag.position.set(px,H(px,pz)+0.05,pz);
     const [tx,tz]=o.h.p[0];
     if(focusOn&&o.h.n===sel)o.lab.position.set(px,H(px,pz)+24,pz);else o.lab.position.set(tx,H(tx,tz)+20,tz);
@@ -2527,7 +2449,7 @@ function setHoles(){
     else if(fix){o.lab.scale.set(.032,.032,1);m.map=ex&&(o.h.n===sel||o.h.n===REP)?o.texA:o.texN;m.opacity=ex&&sel&&o.h.n!==sel?.6:1;if(mn)o.lab.visible=o.h.n===sel;}else m.map=o.texN;}}
   if(focusOn&&document.body.classList.contains('game')){numGrp.visible=true;for(const o of H18)if(o.h.n===sel)o.lab.visible=false;}
   for(const m of teeMs){const [x,z]=m.userData.p;m.position.set(x,H(x,z)+0.7,z);m.visible=!focusOn||(m.userData.hole===sel&&m.userData.c===teeC);}
-  {const bc=document.body.classList;if(bc.contains('explore')||bc.contains('menu')){numGrp.visible=false;for(const o of H18){if(o.line)o.line.visible=false;const on=bc.contains('explore')&&!!sel&&o.h.n===sel;o.flag.visible=on;o.flag.children[0].visible=o.flag.children[1].visible=false;o.pin.visible=on;if(on){o.pin.material.map=DRP.repos();o.pin.scale.set(.0128,.0256,1);}}for(const m of teeMs)m.visible=false;}}
+  {const bc=document.body.classList;if(bc.contains('explore')||bc.contains('menu')){numGrp.visible=false;for(const o of H18){if(o.line)o.line.visible=false;const on=bc.contains('explore')&&!!sel&&o.h.n===sel;o.flag.visible=on;o.pin.visible=on;if(on){o.pin.material.map=DRP.repos();o.pin.scale.set(.0128,.0256,1);}}for(const m of teeMs)m.visible=false;}}
   if(!focusOn){const L=H18.map(o=>o.lab.position),MIN=28;for(let it=0;it<6;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<MIN){if(d<0.01){dx=1;dz=0;d=1;}const k=(MIN-d)/2/d;a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
 }
 /* focus: fade the board away from the hole being played */
@@ -2535,7 +2457,7 @@ function setFocus(on){focusOn=on;const h=holeBy(sel);
   if(h){const L=[teeOf(h),...apres(h)];FU.uP.value.forEach((v,i)=>{const q=L[Math.min(i,L.length-1)];v.set(q[0],q[1]);});FU.uR.value=h.par===3?24:28;}
   focusT=on?1:0;controls.maxDistance=on?1600:5200;setHoles();}
 let focusT=0;
-focusPatch(terrain.material,true);focusPatch(leafM);focusPatch(trunkM);focusPatch(bMat,true);
+focusPatch(terrain.material,true);focusPatch(bMat,true);
 
 /* ---------- player ---------- */
 const player=new THREE.Group();player.visible=false;scene.add(player);
@@ -2546,18 +2468,10 @@ const acc=new THREE.Mesh(new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),new 
 const accEdge=new THREE.Mesh(new THREE.RingGeometry(.96,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:BLEU,transparent:true,opacity:.55,depthTest:false,depthWrite:false}));accEdge.renderOrder=4;accEdge.userData.t=.04;acc.add(accEdge);
 function accBord(r){let p=2;try{p=PPM||2;}catch(e){}const t=Math.min(.35,Math.max(.004,1.3/(p*Math.max(r,1))));
   if(Math.abs(t-accEdge.userData.t)>t*.12){accEdge.geometry.dispose();accEdge.geometry=new THREE.RingGeometry(1-t,1,64).rotateX(-Math.PI/2);accEdge.userData.t=t;}}
-const discM=new THREE.MeshLambertMaterial({color:'#ffffff'});
-const disc=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,1.2,32).translate(0,0.8,0),discM);disc.castShadow=true;
-const discEdge=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.32,8,40).rotateX(Math.PI/2).translate(0,1.4,0),new THREE.MeshLambertMaterial({color:K.ink}));
-const hitDisc=new THREE.Mesh(new THREE.CylinderGeometry(9,9,6,16),new THREE.MeshBasicMaterial({visible:false}));
-const avatar=new THREE.Group();avatar.add(disc,discEdge);avatar.scale.setScalar(2.2);disc.visible=discEdge.visible=false;
+const avatar=new THREE.Group();avatar.scale.setScalar(2.2);
 {const rond=(r,c,o)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:c,depthTest:false,depthWrite:false}));m.renderOrder=o;m.position.y=1.5;return m;};
  avatar.add(rond(5.4,'#ece4d2',7),rond(3.6,BLEU,8));} // 10,5 px de papier, 7 px de bleu
-function remLabel(){const c=document.createElement('canvas');c.width=256;c.height=96;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:t,depthTest:false,transparent:true}));sp.renderOrder=11;sp.material.sizeAttenuation=false;sp.scale.set(0.1,0.0375,1);sp.center.set(0.5,-0.5);sp.position.y=4;
-  sp.userData.draw=txt=>{const q=c.getContext('2d');q.clearRect(0,0,256,96);q.font='600 50px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';q.strokeStyle=K.paper;q.lineWidth=12;q.strokeText(txt,128,52);q.fillStyle=K.acc;q.fillText(txt,128,52);t.needsUpdate=true;};return sp;}
-const remSp=remLabel();
-player.add(acc,ring,avatar,hitDisc,remSp);
+player.add(acc,ring,avatar);
 const P={x:0,z:0,acc:0};
 const proj=D.proj;
 const toLocal=(lon,lat)=>[(lon-proj.lon0)*proj.mx,-(lat-proj.lat0)*proj.my];
@@ -2578,8 +2492,8 @@ function placePlayer(x,z,accM){if(REV)return;
 }
 function nearHoleAt(x,z){const h=holeBy(curHole());return distToHole({p:playLine(h)},x,z)<=FU.uR.value+12;}
 function onHole(){if(mode!=='game'||!player.visible)return mode!=='game';return inCourse(P.x,P.z);}
-function updatePlayer(){if(!player.visible)return;player.position.set(P.x,H(P.x,P.z)+0.1,P.z);const r=Math.max(P.acc,4);acc.scale.set(r,1,r);accBord(r);
-  const sh=onHole();acc.visible=ring.visible=avatar.visible=sh;if(!sh)remSp.visible=false;
+function updatePlayer(){redessiner();if(!player.visible)return;player.position.set(P.x,H(P.x,P.z)+0.1,P.z);const r=Math.max(P.acc,4);acc.scale.set(r,1,r);accBord(r);
+  const sh=onHole();acc.visible=ring.visible=avatar.visible=sh;
   if(mode==='game'&&G){const off=sh&&!nearHoleAt(P.x,P.z);FU.uXo.value=off?1:0;FU.uX.value.set(P.x,P.z);const want=off?tex:holeTexture(holeBy(curHole()));if(terrain.material.map!==want)terrain.material.map=want;
     for(const m of teeMs)if(m.userData.hole===sel&&m.userData.c===teeC)m.visible=!(sh&&Math.hypot(P.x-m.userData.p[0],P.z-m.userData.p[1])<7);}}
 /* 2B · Rouleau : chaque chiffre est une colonne 0 à 9 qui glisse (160 ms) ; nombre de chiffres différent = sans rouler */
@@ -2591,7 +2505,7 @@ function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.que
   el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} ${tt('mètres')}`);}
 function updateDist(){updateDist0();aide();}
 function updateDist0(){
-  const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
+  const h=holeBy(sel);distEl.textContent='';
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">'+TeeU.u+'</span>';
   // en partie sans GPS fiable (mode démo), la raison s'écrit à la place de « au drapeau », mise en avant (test complet, P-05) ;
   // dans l'app iPhone, si la position est refusée, « · réglages » la suit : un toucher court dessus ouvre les réglages de Tee Line
@@ -2601,7 +2515,7 @@ function updateDist0(){
   sous(REV?tt('trou pas fini'):raison||(demoOn?tt('touchez la carte'):tt('attente du GPS')),raison);
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent=tt('Trou fini');sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
-  {const [px,pz]=pinOf(h);const d=TeeU.n(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);remSp.visible=false;
+  {const [px,pz]=pinOf(h);const d=TeeU.n(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);
    sous(raison||(onHole()?tt('au drapeau'):tt('hors du golf')),raison);}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));
   distEl.append(TeeU.f(d));const sm=document.createElement('small');sm.textContent=`${tt('drapeau')} ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
@@ -2628,6 +2542,8 @@ function startGps(){
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
     const [x,z]=toLocal(lon,lat);
+    // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
+    if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
     if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(Math.hypot(x-XC,z-ZC)/1000),km=TeeL.dec(d.toFixed(1)),uk=TeeU.uk;demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?km:Math.round(d),uk);gpsReg=false;
       setStatus('live',tt('GPS actif, hors du golf'),tt('Vous êtes à {0} {1}. Touchez la carte pour simuler.',km,uk),tt('GPS à {0} {1} du golf : touchez la carte',km,uk));if(mode==='game')updateDist();return;}
     gpsFix=Date.now();demoOn=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;setStatus('live',tt('GPS actif'),tt('Précision ± {0} m',Math.round(accuracy)),tt('GPS ± {0} m',Math.round(accuracy)));placePlayer(x,z,accuracy);
@@ -2694,7 +2610,7 @@ try{if(localStorage.getItem('tee.strip')==='off')document.documentElement.classL
    if(moving&&selShot>=0){moveSel(hit.point.x,hit.point.z);return;}
    if(demoOn)tryPlace(hit.point.x,hit.point.z);});}
 
-function setAll(){setTerrain();uE.value=E;setTrees();setHoles();updatePlayer();}
+function setAll(){setTerrain();uE.value=E;setHoles();updatePlayer();}
 setAll();
 
 /* ---------- camera moves ---------- */
@@ -2713,7 +2629,7 @@ function topView(n){const h=holeBy(n);const [tx,tz]=teeOf(h),[px,pz]=pinOf(h);co
   const c=new THREE.Vector3(tx+dx/2,0,tz+dz/2);c.y=H(c.x,c.z);
   fly(new THREE.Vector3(c.x-ux*d*0.03,c.y+d,c.z-uz*d*0.03),c);}
 /* game camera: fixed top view that follows the player, pin towards the top of the screen */
-let RB=1,MAINH=0,PPM=2,GLIDE=false,TRACE=null,FULLH=false;/* FULLH : la carte de partie se dessine sur tout l'écran (mesure, passage en Repérage) */const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45,me:false,tw:null,serre:0};
+let MAINH=0,PPM=2,GLIDE=false,TRACE=null,FULLH=false;/* FULLH : la carte de partie se dessine sur tout l'écran (mesure, passage en Repérage) */const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45,me:false,tw:null,serre:0};
 const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut rater
 function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;GC.me=false;}
 function freeH(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,st=document.getElementById('strip').getBoundingClientRect(),g=document.getElementById('gBot').getBoundingClientRect();
@@ -2739,7 +2655,7 @@ function gameCam(snap){if(mode!=='game'||!G||(VED&&VED.on))return;const h=holeBy
     else{ux=tx/LT;uz=tz/LT;dist=serreH();cx=T[0]+ux*TR.M*.3;cz=T[1]+uz*TR.M*.3;}}
   cx+=GC.ox;cz+=GC.oz;dist*=GC.zm; // vue déplacée à la main (un ou deux doigts)
   GC.gt.set(cx,H(cx,cz),cz);GC.gp.set(cx,GC.gt.y+dist,cz);GC.gu.set(ux,0,uz);
-  {const ppm=Hc/(2*dist*tf),sc=7/ppm/3.6;avatar.scale.setScalar(sc);RB=sc/1.2;PPM=ppm;accBord(Math.max(P.acc,4));}
+  {const ppm=Hc/(2*dist*tf),sc=7/ppm/3.6;avatar.scale.setScalar(sc);PPM=ppm;accBord(Math.max(P.acc,4));}
   if(snap||GC.snap){GC.tw=null;GC.tgt.copy(GC.gt);GC.pos.copy(GC.gp);GC.up.copy(GC.gu);GC.snap=false;}}
 function stepGameCam(dt){
   if(TR.on)trStep(performance.now());
@@ -2754,39 +2670,19 @@ function camGlisse(ms){GC.tw=reduce?null:{s:performance.now(),d:ms,t0:GC.tgt.clo
 /* ───── 19 déc. : LE SURVOL D'ARRIVÉE SUR UN TROU (au Départ et à chaque trou pas encore commencé), fait avec Fable ─────
    1. On arrive sur le green en plan serré : depuis le ciel au Départ, par un court voyage depuis le trou d'avant ensuite.
    2. Un temps sur le green. 3. La caméra descend le long du trou jusqu'au départ, à vitesse constante, en plan serré
-   (50 m de terrain), en passant des bornes de distance au drapeau : 50, 100, 150, 200 et 300 m.
+   (50 m de terrain).
    On le coupe dans Réglages (« Survol des trous », tee.survol) : on retrouve alors le saut d'avant. */
 const TR={on:false,go:false,M:180/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles pendant le survol, avant le zoom de base (× 1,45 = 180 m ; 50 m jusqu'au 19 déc., trop près et trop lent sur iPhone)
-const SV={fixe:400,rampe:300,v:80,v45:110,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (80 sur les par 3, 110 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
+const SV={fixe:400,rampe:300,v:80,v45:110,min:2200,max:16000}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (80 sur les par 3, 110 sur les par 4 et 5) et sa durée (ms)
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
 const serreH=()=>{const Hc=MAINH||innerHeight,[t]=freeH();return TR.M*Hc/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(150,Hc-t));}; // hauteur de caméra du plan serré
-function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle (les bornes restent)
+function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle
 /* le fondu : une photo de la carte posée par-dessus, qui s'efface. Ne coûte qu'une copie d'image. */
 function trPhoto(ms,attente=2){const c=renderer.domElement;if(!TR.f){TR.f=document.createElement('canvas');TR.f.style.cssText='position:absolute;left:0;top:0;pointer-events:none';c.after(TR.f);}
   dessine();TR.f.width=c.width;TR.f.height=c.height;TR.f.style.width=c.style.width;TR.f.style.height=c.style.height;const x=TR.f.getContext('2d');x.fillStyle=getComputedStyle(document.body).backgroundColor;x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0); // fond du papier d'abord : la photo ne laisse rien voir à travers
   TR.f.style.opacity=1;TR.f.style.display='block';TR.fd=ms;TR.fn=attente;TR.f0=performance.now();}
 function trFondu(now){if(!TR.fd)return;if(TR.fn>0){TR.fn--;TR.f0=now;return;} // les 2 premières images servent à peindre le trou : le fondu ne démarre qu'après
   const u=(now-TR.f0)/TR.fd;if(u>=1){TR.fd=0;TR.f.style.display='none';TR.f.width=TR.f.height=0;}else TR.f.style.opacity=1-u*u*(3-2*u);}
-/* les bornes de distance au drapeau, posées sur la ligne du trou joué (taille fixe à l'écran, comme le drapeau) : pendant le survol puis toute la partie, trou par trou */
-const marqGrp=new THREE.Group();scene.add(marqGrp);const MQ={o:0,c:0};
-const BW=19,BHt=19,BX=9.5; // une borne : un plot rond de 19 points à l'écran, centré sur la ligne (plot « ton sur ton » choisi par François le 19 déc.)
-function borneTex(D){return canvasTex(q=>{const c=48;q.beginPath();q.arc(c,c,38,0,7);q.fillStyle='#c9d3b0';q.fill();q.lineWidth=3.5;q.strokeStyle='rgba(43,42,38,.55)';q.stroke(); // vert du fairway un peu plus soutenu, bord fin, sans ombre
-  q.font=`600 ${String(D).length>2?27:31}px "IBM Plex Mono", monospace`;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#2b2a26';q.fillText(String(D),c,c+2);},96,96);}
-function borne(pts,P,D){for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dA=Math.hypot(A[0]-P[0],A[1]-P[1]),dB=Math.hypot(B[0]-P[0],B[1]-P[1]);
-  if(dA<D&&dB>=D){const ux=B[0]-A[0],uz=B[1]-A[1],fx=A[0]-P[0],fz=A[1]-P[1],a=ux*ux+uz*uz,b=2*(fx*ux+fz*uz),c=fx*fx+fz*fz-D*D,t=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);
-    return [A[0]+ux*t,A[1]+uz*t];}}return null;} // le point de la ligne du trou à D mètres du drapeau, à vol d'oiseau
-const BORNES=false;
-function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.material.dispose();}marqGrp.clear();MQ.o=MQ.c=0;if(!BORNES||!h||h.par<4)return; // 20 déc. : François ne veut plus de bornes de fairway (BORNES=false) ; jamais sur les par 3
-  const Pn=pinOf(h),T=teeOf(h),pts=[Pn,...apres(h).slice(0,-1).reverse(),T],k=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(MAINH||innerHeight);
-  for(const D of SV.bornes){const p=borne(pts,Pn,D);if(!p||Math.hypot(p[0]-T[0],p[1]-T[1])<15)continue; // pas de borne collée au départ
-    const m=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:borneTex(D),depthTest:false,transparent:true,sizeAttenuation:false,opacity:0}));
-    m.center.set(BX/BW,.5);m.scale.set(BW*k,BHt*k,1);m.renderOrder=11;m.userData.D=D;m.position.set(p[0],H(p[0],p[1])+.5,p[1]);marqGrp.add(m);}}
-function marquesVis(on){MQ.c=on?1:0;if(reduce)MQ.o=MQ.c;}
-function marqFondu(dt){if(!marqGrp.children.length)return;const c=VED&&VED.on?0:MQ.c; // cachées pendant qu'on déplace un drapeau ou un départ
-  if(MQ.o!==c)MQ.o=reduce?c:c>MQ.o?Math.min(1,MQ.o+dt/.3):Math.max(0,MQ.o-dt/.6);
-  const pm=((FULLH?innerHeight:MAINH)||innerHeight)/(2*camera.position.distanceTo(GC.tgt)*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))),loin=50*pm<44; // vue large : 50 m font moins de 44 points, on ne garde que 100 et 200 m
-  for(const m of marqGrp.children){const t=MQ.o*(loin&&m.userData.D%100?0:1),o=m.material.opacity;if(o!==t)m.material.opacity=reduce?t:t>o?Math.min(t,o+dt/.3):Math.max(t,o-dt/.4);}}
-addEventListener('tee:mode',()=>{if(mode!=='game')marques(null);});
 /* vitesse constante, avec une mise en route et un arrêt d'un tiers de seconde : la part du trajet faite au temps t, sur une durée d */
 function lin(t,d,r){t=Math.max(0,Math.min(d,t));const v=1/(d-r);return t<r?v*t*t/(2*r):t>d-r?1-v*(d-t)*(d-t)/(2*r):v*(r/2+t-r);}
 /* où regarde la caméra en ce moment : point visé au sol, distance, hauteur angulaire (π/2 = vue de dessus) et cap */
@@ -2794,18 +2690,18 @@ function poseCam(y){const p=camera.position.clone(),d=camera.getWorldDirection(n
   const t=d.y<-.05?p.clone().addScaledVector(d,(y-p.y)/d.y):p.clone().addScaledVector(d,800),o=p.clone().sub(t),R=Math.max(1,o.length()),hz=Math.hypot(o.x,o.z);
   return {t,R,el:Math.asin(Math.max(-1,Math.min(1,o.y/R))),a:hz>R*.02?Math.atan2(-o.x,-o.z):Math.atan2(camera.up.x,camera.up.z)};}
 /* lance le survol du trou h ; renvoie false s'il n'y en a pas (coupé dans Réglages, trou déjà commencé, partie relue) */
-function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre=0;marques(null);
+function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre=0;
   if(!survolOn()||!veut||REV||shotsOf(h.n).length||(G.done&&G.done[h.n]))return false;
   const T=teeOf(h),Pn=pinOf(h),y0=H(Pn[0],Pn[1]),s0=poseCam(y0); // d'où part la caméra : la vue du menu au Départ, celle du trou d'avant ensuite
   s0.R*=(FULLH?innerHeight:MAINH)/(VHvu||innerHeight); // la carte du menu prend tout l'écran, celle de la partie le haut seulement : on garde la même taille à l'écran
-  GC.serre=1;gameCam(true);marques(h);if(reduce){marquesVis(1);return true;} // « moins d'animations » : directement le plan serré sur le départ
+  GC.serre=1;gameCam(true);if(reduce)return true; // « moins d'animations » : directement le plan serré sur le départ
   const E=GC.gt,Y=p=>new THREE.Vector3(p[0],0,p[1]),loin=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])>50;
   const mid=apres(h).slice(0,-1).reverse().filter(p=>loin(p,Pn)&&loin(p,[E.x,E.z])); // le trajet suit le dessin du trou (coudes compris)
   const path=new THREE.CatmullRomCurve3([Y(Pn),...mid.map(Y),new THREE.Vector3(E.x,0,E.z)],false,'centripetal'),L=path.getLength(),a0=Math.atan2(Pn[0]-T[0],Pn[1]-T[1]);
   let da=Math.atan2(GC.gu.x,GC.gu.z)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));
   const h0=serreH()*ZDEF,Pg=new THREE.Vector3(Pn[0],y0,Pn[1]),d=Math.hypot(s0.t.x-Pn[0],s0.t.z-Pn[1]);
   const A=depart?{...s0,d:2200}:{...s0,d:3200,hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
-  Object.assign(TR,{on:true,n:0,mv:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/(h.par>=4?SV.v45:SV.v)*1000))}); // 3. la descente, à vitesse constante (environ 3 s sur un par 3, 8 s sur le par 5 du 1)
+  Object.assign(TR,{on:true,n:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/(h.par>=4?SV.v45:SV.v)*1000))}); // 3. la descente, à vitesse constante (environ 3 s sur un par 3, 8 s sur le par 5 du 1)
   trStep(performance.now());return true;}
 function trStep(now){const w=TR,A=w.A;if(w.n<2){w.n++;w.s=now;} // l'horloge part à la 3e image : la peinture du trou est finie, rien ne saute
   const e=now-w.s,E=GC.gt,h1=GC.gp.y-E.y;let ht,a;
@@ -2813,14 +2709,13 @@ function trStep(now){const w=TR,A=w.A;if(w.n<2){w.n++;w.s=now;} // l'horloge par
     GC.tgt.lerpVectors(A.t,w.Pg,k);const R=Math.exp((1-k)*(1-k)*l0+2*k*(1-k)*lm+k*k*l1),el=A.el+(Math.PI/2-A.el)*Math.min(1,k*1.25); // à plat un peu avant d'arriver
     let r=w.a0-A.a;r=Math.atan2(Math.sin(r),Math.cos(r));a=A.a+r*k;const c=Math.cos(el);
     GC.up.set(Math.sin(a),0,Math.cos(a));GC.pos.set(GC.tgt.x-c*R*GC.up.x,GC.tgt.y+Math.sin(el)*R,GC.tgt.z-c*R*GC.up.z);return;}
-  if(!w.mv){w.mv=1;marquesVis(1);} // les bornes apparaissent sur le green
   if(e<A.d+SV.fixe){GC.tgt.copy(w.Pg);ht=w.h0;a=w.a0;} // 2. un temps sur le green
   else{const t=e-A.d-SV.fixe; // 3. la descente, à vitesse constante
     if(t>=w.dd){w.on=false;GC.tgt.copy(E);GC.pos.copy(GC.gp);GC.up.copy(GC.gu);return;}
     const k=lin(t,w.dd,SV.rampe),c=w.path.getPointAt(k);GC.tgt.set(c.x,w.y0+(E.y-w.y0)*k,c.z);ht=w.h0*Math.pow(h1/w.h0,k);a=w.a0+w.da*k;}
   GC.up.set(Math.sin(a),0,Math.cos(a));GC.pos.copy(GC.tgt);GC.pos.y+=ht;}
 /* toucher l'écran pendant la transition : elle s'arrête, et la vue finale arrive en fondu court (pas de course de caméra) */
-addEventListener('pointerdown',()=>{if(TR.on&&mode==='game'){trPhoto(350,0);TR.on=false;gameCam(true);marquesVis(1);}},{capture:true,passive:true});
+addEventListener('pointerdown',()=>{if(TR.on&&mode==='game'){trPhoto(350,0);TR.on=false;gameCam(true);}},{capture:true,passive:true});
 /* 17 déc. (soir) : toucher le point GPS de l'en-tête pose la vue sur toi et la rapproche, comme « recentrer » sur une carte ; le retoucher rend la vue du trou */
 {const g=document.getElementById('gTagG');
  g.addEventListener('click',()=>{if(mode!=='game'||!G||REV||(VED&&VED.on)||MES.on)return;
@@ -2879,7 +2774,7 @@ function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
 
 /* ---------- modes: menu, explore, game ---------- */
 let mode='menu';
-function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){camReset();terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
+function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){camReset();terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);controls.target.copy(GC.tgt);}fitView();}
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
@@ -3065,7 +2960,7 @@ function showHole(){closeClub();noteOff();camReset();const n=curHole(),h=holeBy(
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   gT.textContent=`${tt('Trou')} ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${TeeU.f(h.dist[teeC]||h.dist[CO.main])}`;
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
-  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);if(mode==='game'){marques(h);marquesVis(1);}}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();} // sans survol (coupé, flèches, trou commencé), les bornes du trou apparaissent tout de suite
+  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);ballB.classList.toggle('prov',!d&&G.prov===n);penB.disabled=d;penB.style.opacity=d?.35:'';
   ballB.setAttribute('aria-label',G.drop===n?tt('Drop ici : appui long'):tt('Marquer la balle ici : appui long'));provBar.hidden=d||G.prov!==n;}
@@ -3179,7 +3074,7 @@ const shotGrp=new THREE.Group();scene.add(shotGrp);
 const ballG=new THREE.SphereGeometry(1.5,20,14);
 const hitG=new THREE.SphereGeometry(10,8,6);
 const selG=new THREE.TorusGeometry(5,0.9,8,32).rotateX(Math.PI/2);
-const arcOut=new THREE.MeshBasicMaterial({color:K.paper,depthTest:false}),arcIn=new THREE.MeshBasicMaterial({color:K.ink,depthTest:false});
+const arcIn=new THREE.MeshBasicMaterial({color:K.ink,depthTest:false});
 let selShot=-1,moving=false;const shotHits=[];
 /* longueurs des coups : un appui long sur un trait les affiche, un toucher sur un trait les enlève (pas sur un point : le point se sélectionne) */
 let LONGS=false,dotM=null;const shotSegs=[];
@@ -3328,9 +3223,6 @@ function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.ma
 function onMapTap(){ // returns true when the tap was used by the shot tools
   if(VED&&VED.on)return true;
   if(mode==='explore')return false;
-  if(false){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3();let best=0,bd=30;
-    for(const o of H18){if(!o.lab.visible)continue;v.copy(o.lab.position).project(camera);if(v.z>1)continue;const d=Math.hypot((v.x+1)/2*r.width-tapXY[0]+r.left,(1-v.y)/2*r.height-tapXY[1]+r.top);if(d<bd){bd=d;best=o.h.n;}}
-    if(best){repGo(best);return true;}return false;}
   if(mode!=='game')return false;
   if(moving&&selShot>=0){const hit=ray.intersectObject(terrain)[0];if(hit)moveSel(hit.point.x,hit.point.z);return true;}
   const i=pickShot();if(i>=0){selectShot(i);return true;}
@@ -3529,7 +3421,7 @@ renderCard();
 document.getElementById('all').onclick=()=>{sel=0;setHoles();renderCard();updateDist();camOverview();};
 const panel=document.getElementById('panel'),tog=document.getElementById('tog');
 tog.onclick=()=>{panel.classList.toggle('min');tog.textContent=panel.classList.contains('min')?tt('Ouvrir'):tt('Réduire');fitView();if(!sel)camOverview();};
-function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);
+function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);redessiner();
   const vis=mode==='explore';
   if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,FULLH?innerHeight:Hc);setStripCam();camera.updateProjectionMatrix();gameCam(true);drawStrip();}
   else if(vis||mode==='menu'){camera.clearViewOffset();rpRefit();}
@@ -3553,7 +3445,7 @@ function unfade(el){if(!el)return;el.style.transition='none';el.style.opacity=''
 /* courbes de Bézier des planches */
 function bez(x1,y1,x2,y2){return t=>{if(t<=0)return 0;if(t>=1)return 1;let a=t;for(let i=0;i<8;i++){const x=3*(1-a)*(1-a)*a*x1+3*(1-a)*a*a*x2+a*a*a-t,dx=3*(1-a)*(1-a)*x1+6*(1-a)*a*(x2-x1)+3*a*a*(1-x2);
   if(Math.abs(x)<1e-5||!dx)break;a=Math.min(1,Math.max(0,a-x/dx));}return 3*(1-a)*(1-a)*a*y1+3*(1-a)*a*a*y2+a*a*a;};}
-const EZH=bez(.45,0,.25,1),EZG=bez(.2,.8,.2,1),EZP=bez(.2,.7,.2,1),EZT=bez(.33,.08,.25,1); // EZT : trajet de la caméra en partie (17 déc. soir)
+const EZH=bez(.45,0,.25,1),EZP=bez(.2,.7,.2,1),EZT=bez(.33,.08,.25,1); // EZT : trajet de la caméra en partie (17 déc. soir)
 
 /* ---------- caméra vue de dessus : on recule, on tourne et on avance comme sur une carte posée ---------- */
 function camGet(){const o=camera.position.clone().sub(controls.target),R=o.length()||1;return {T:controls.target.clone(),R,ph:Math.acos(Math.max(-1,Math.min(1,o.y/R))),th:Math.atan2(-o.x,-o.z)};}
@@ -3612,6 +3504,7 @@ const mOv=document.getElementById('mOv');let mKey='',mT0=0;
 function menuTrace(){mT0=performance.now()+260;mKey='';}
 function mActifs(){if(G&&!G.fin)return [order(),curHole()];const n=NH>9&&nbT===9?9:NH;return [Array.from({length:n},(_,i)=>(startHole-1+i)%NH+1),startHole];}
 function mCache(){const pk=document.getElementById('pick'),vl=document.getElementById('veil');return !!document.getElementById('load')||(pk&&!pk.hidden)||(vl&&vl.classList.contains('on'));}
+const menuAnime=()=>mode==='menu'&&(mCache()||(!reduce&&performance.now()<mT0+3500)); // l'écran du parcours se découvre, ou son tracé se dessine
 function menuFrame(){if(mode!=='menu')return;if(mCache())mT0=performance.now()+260; // le tracé attend que l'écran du parcours soit découvert
   const now=performance.now(),anim=!reduce&&now<mT0+3400,[ord,prem]=mActifs();
   const k=camera.matrixWorld.elements.map(v=>v.toFixed(2)).join()+'|'+ord.join()+'|'+prem+'|'+innerWidth+'x'+innerHeight;
@@ -3790,7 +3683,7 @@ var VED={on:false,g:null};
 function veOpen(){if(VED.on||mode!=='game'||!G||REV)return;if(MES.on)mesCloseNow();selectShot(-1);menuPartie(false);if(clubOpen)closeClub();
   VED.on=true;VED.g=null;setFull(true);GC.gt.copy(GC.tgt);GC.gp.copy(GC.pos);fade(gBotEl,false,100);}
 function veClose(){if(!VED.on)return;VED.on=false;VED.g=null;camReset();
-  if(mode!=='game')return;marques(holeBy(curHole()));marquesVis(1);fade(gBotEl,false,0);fade(gBotEl,true,160);gameCam(); // le drapeau ou le départ a pu bouger : bornes recalculées
+  if(mode!=='game')return;fade(gBotEl,false,0);fade(gBotEl,true,160);gameCam();
   setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP&&!VED.on)setFull(false);},reduce?0:200);}
 /* la bande libre : sous l'en-tête, au-dessus du panneau du relevé */
 function veBand(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,s=document.getElementById('vipSh'),b=s&&!s.hidden&&s.offsetHeight?s.getBoundingClientRect().top:innerHeight;return [t,b];}
@@ -3848,20 +3741,24 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
 var rpRT=0;function rpRefit(){clearTimeout(rpRT);rpRT=setTimeout(()=>{if(CT.on||MES.on)return;if(mode==='menu'&&camMenu.ok)camSet(menuView());else if(mode==='explore')camSet(sel?rpHoleView(sel):rpOvView());},60);}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let lastF=performance.now();
-/* batterie : en partie, quand rien ne bouge (pas de geste depuis 2 s, caméra arrivée), on ne dessine que 15 images par seconde au lieu de 60 */
+/* batterie : la carte ne se redessine que si son image change. Un geste (et les 2 secondes qui suivent), la caméra, une position GPS, un fondu : à pleine vitesse.
+   Sinon seulement quand le fanion du trou joué change de pose, 6 fois par seconde. Après 20 secondes sans rien, ou sous la carte de score, il se pose :
+   il ne reste qu'une image par seconde, par sécurité (un changement que personne n'aurait annoncé). redessiner() : le montrer tout de suite. */
 let actif=performance.now();
 for(const ev of ['pointerdown','pointermove','pointerup','wheel','touchstart','touchmove','keydown'])addEventListener(ev,()=>{actif=performance.now();},{passive:true,capture:true});
-const camBouge=()=>!!GC.tw||TR.on||TR.fd>0||GC.pos.distanceToSquared(GC.gp)>0.04||GC.tgt.distanceToSquared(GC.gt)>0.04||Math.abs(focusT-FU.uFocus.value)>0.001;
+document.addEventListener('visibilitychange',redessiner);
+const camBouge=()=>Math.abs(focusT-FU.uFocus.value)>0.001||(mode==='game'
+  ?!!GC.tw||TR.on||TR.fd>0||GC.pos.distanceToSquared(GC.gp)>0.04||GC.tgt.distanceToSquared(GC.gt)>0.04
+  :CT.on||anim.t<1||menuAnime());
 renderer.setAnimationLoop(()=>{
   const now=performance.now();
-  if(mode==='game'&&now-actif>2000&&now-lastF<62&&!camBouge())return;
-  const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;DRP.tick(now);
+  if(!sale&&now-actif>2000&&!camBouge()&&!DRP.tick(now,now-actif>20000||!sheet.hidden)&&now-lastF<1000)return;
+  const dt=Math.min((now-lastF)/1000,0.1);lastF=now;sale=false;DRP.tick(now,now-actif>20000||!sheet.hidden);
   if(mode==='game'){if(!(MES.on&&MES.mode==='game'))stepGameCam(dt);if(VED&&VED.on)veTaille();}
   else if(CT.on)camStep();
   else if(anim.t<1){anim.t=reduce?1:Math.min(1,(performance.now()-anim.s)/1800);const k=ease(anim.t);camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);}
   {const d=focusT-FU.uFocus.value;FU.uFocus.value=Math.abs(d)<0.02||reduce?focusT:FU.uFocus.value+Math.sign(d)*Math.min(Math.abs(d),dt*2.5);}
-  if(!reduce){for(const o of H18)o.flagMesh.rotation.y=Math.sin(t*2+o.h.n)*0.25;}
-  trFondu(now);marqFondu(dt);dessine();meRingPos();
+  trFondu(now);dessine();meRingPos();
 });
 var VHvu=0; // hauteur de la dernière image de carte montrée (plein écran au menu, haut de l'écran en partie)
 function dessine(){ // le dessin seul, sans rien faire avancer
@@ -3870,9 +3767,9 @@ function dessine(){ // le dessin seul, sans rien faire avancer
   if(mode!=='game'){controls.update();renderer.render(scene,camera);rpFrame();menuFrame();}
   else{renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
     const VH=FULLH?innerHeight:MAINH;renderer.setViewport(0,innerHeight-VH,innerWidth,VH);renderer.setScissor(0,innerHeight-VH,innerWidth,VH);renderer.render(scene,camera);
-    const r=stripBox;if(r&&r.width){const sv=shotGrp.visible,pv=player.visible,mv=marqGrp.visible;shotGrp.visible=false;player.visible=false;marqGrp.visible=false;
+    const r=stripBox;if(r&&r.width){const sv=shotGrp.visible,pv=player.visible;shotGrp.visible=false;player.visible=false;
       renderer.setViewport(r.left,innerHeight-r.bottom,r.width,r.height);renderer.setScissor(r.left,innerHeight-r.bottom,r.width,r.height);renderer.render(scene,stripCam);
-      shotGrp.visible=sv;player.visible=pv;marqGrp.visible=mv;}
+      shotGrp.visible=sv;player.visible=pv;}
     renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);}
 }
 /* 17 déc. (soir) : le rond qui bat suit le point « vous êtes ici » projeté à l'écran */
@@ -3883,7 +3780,7 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
   if(on!==meOn){meOn=on;meR.classList.toggle('on',on);}
   if(on&&(Math.abs(x-meX)>.3||Math.abs(y-meY)>.3)){meX=x;meY=y;meR.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;}}
 {const l=document.getElementById('load');if(window.teeAttente)l.remove(); // 4A : rien entre l'accueil et la carte
- else{await Promise.race([LL_P,new Promise(r=>setTimeout(r,2500))]);setLoad(1);setTimeout(()=>{l.classList.add('out');setTimeout(()=>l.remove(),520);},loadEnd());}}
+ else{l.classList.add('out');setTimeout(()=>l.remove(),520);}}
 /* ---------- revoir une partie sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
@@ -3902,7 +3799,7 @@ const RV=revoirData();
 if(!RV)startGps();
 renderTees();markStart();
 /* VIP contributeur : rond orange en partie, surcharges lues pour tous (mise à jour en direct) */
-function majSurcharges(){for(const t of D.tees)if(TEEC[t.c]&&!teeMs.some(m=>m.userData===t)){const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);teeMs.push(m);}
+function majSurcharges(){redessiner();for(const t of D.tees)if(TEEC[t.c]&&!teeMs.some(m=>m.userData===t)){const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.userData=t;holeGrp.add(m);teeMs.push(m);}
   for(const m of teeMs)if(m.userData.h)m.userData.hole=m.userData.h;
   if(mode==='game'&&G){setFocus(true);gameCam(true);}else setHoles();}
 VIP.brancher({golf:CID,D,tees:TEES,curHole:()=>G&&mode==='game'?curHole():sel||1,pos:()=>player.visible?{x:P.x,z:P.z,acc:P.acc}:null,applique:majSurcharges,
