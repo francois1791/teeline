@@ -1,0 +1,40 @@
+{
+ "id": "miklagard",
+ "nom": "Miklagard Golf",
+ "club_court": "Miklagard",
+ "court": "Miklagard",
+ "ville": "Kløfta",
+ "zone": "Oslo",
+ "pays": "Norvège",
+ "region": "Oslo",
+ "cle": "golfMiklagard",
+ "osm": {
+  "fichier": "miklagard-golf-r1661896.osm",
+  "rel": "1661896"
+ },
+ "trous": {
+  "1": "698246220",
+  "2": "698251983",
+  "3": "698256345",
+  "4": "698274145",
+  "5": "698299831",
+  "6": "698312860",
+  "7": "698336188",
+  "8": "698338774",
+  "9": "1518642011",
+  "10": "698348209",
+  "11": "698355234",
+  "12": "698377660",
+  "13": "698379079",
+  "14": "1518642020",
+  "15": "1518642019",
+  "16": "698380756",
+  "17": "1518642029",
+  "18": "1518642005"
+ },
+ "relief": "no",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4763943100",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV, orange = V."
+}

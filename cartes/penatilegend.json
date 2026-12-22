@@ -1,0 +1,41 @@
+{
+ "parcours": "penatilegend",
+ "nom": "Penati Golf Resort (Legend)",
+ "lieu": "Šajdíkove Humence (Trnava), Slovaquie",
+ "site": "https://www.penatigolfresort.sk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/penati-golf-resort/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "black": 354, "white": 329, "yellow": 300, "blue": 289, "red": 262},
+  {"n": 2, "par": 5, "hcp": 15, "black": 477, "white": 450, "yellow": 429, "blue": 395, "red": 370},
+  {"n": 3, "par": 3, "hcp": 13, "black": 161, "white": 161, "yellow": 143, "blue": 132, "red": 110},
+  {"n": 4, "par": 4, "hcp": 3, "black": 400, "white": 377, "yellow": 345, "blue": 330, "red": 309},
+  {"n": 5, "par": 4, "hcp": 16, "black": 352, "white": 299, "yellow": 290, "blue": 281, "red": 257},
+  {"n": 6, "par": 5, "hcp": 10, "black": 520, "white": 496, "yellow": 471, "blue": 462, "red": 428},
+  {"n": 7, "par": 4, "hcp": 5, "black": 400, "white": 376, "yellow": 344, "blue": 319, "red": 310},
+  {"n": 8, "par": 3, "hcp": 4, "black": 188, "white": 161, "yellow": 142, "blue": 117, "red": 98},
+  {"n": 9, "par": 4, "hcp": 11, "black": 377, "white": 351, "yellow": 322, "blue": 292, "red": 260},
+  {"n": 10, "par": 4, "hcp": 1, "black": 384, "white": 361, "yellow": 330, "blue": 316, "red": 293},
+  {"n": 11, "par": 5, "hcp": 17, "black": 468, "white": 444, "yellow": 411, "blue": 390, "red": 370},
+  {"n": 12, "par": 3, "hcp": 7, "black": 153, "white": 153, "yellow": 130, "blue": 118, "red": 96},
+  {"n": 13, "par": 4, "hcp": 2, "black": 407, "white": 390, "yellow": 390, "blue": 353, "red": 323},
+  {"n": 14, "par": 4, "hcp": 14, "black": 318, "white": 318, "yellow": 271, "blue": 238, "red": 219},
+  {"n": 15, "par": 6, "hcp": 12, "black": 712, "white": 705, "yellow": 635, "blue": 615, "red": 495},
+  {"n": 16, "par": 3, "hcp": 18, "black": 152, "white": 152, "yellow": 134, "blue": 126, "red": 105},
+  {"n": 17, "par": 4, "hcp": 9, "black": 376, "white": 354, "yellow": 334, "blue": 306, "red": 266},
+  {"n": 18, "par": 4, "hcp": 6, "black": 340, "white": 325, "yellow": 299, "blue": 263, "red": 247}
+ ]
+}

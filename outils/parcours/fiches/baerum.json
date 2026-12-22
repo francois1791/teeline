@@ -1,0 +1,40 @@
+{
+ "id": "baerum",
+ "nom": "Bærum Golfklubb",
+ "club_court": "Bærum",
+ "court": "Bærum",
+ "ville": "Lommedalen",
+ "zone": "Oslo",
+ "pays": "Norvège",
+ "region": "Oslo",
+ "cle": "golfBaerum",
+ "osm": {
+  "fichier": "brum-golfklubb-r1335875.osm",
+  "rel": "1335875"
+ },
+ "trous": {
+  "1": "1511952389",
+  "2": "1511952390",
+  "3": "1511952391",
+  "4": "1511952392",
+  "5": "1511952393",
+  "6": "1511952394",
+  "7": "1511952395",
+  "8": "1511952396",
+  "9": "1511952397",
+  "10": "1511952398",
+  "11": "1511952399",
+  "12": "1511952400",
+  "13": "1511952401",
+  "14": "1511952402",
+  "15": "1511952403",
+  "16": "1511952404",
+  "17": "1511952405",
+  "18": "1511952406"
+ },
+ "relief": "no",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4767876700",
+ "note_carte": "Sur place, les départs orange de cette carte sont verts."
+}

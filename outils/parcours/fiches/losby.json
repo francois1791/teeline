@@ -1,0 +1,41 @@
+{
+ "id": "losby",
+ "nom": "Losby Golfklubb",
+ "parcours": "Østmork",
+ "club_court": "Losby",
+ "court": "Losby",
+ "ville": "Finstadjordet",
+ "zone": "Oslo",
+ "pays": "Norvège",
+ "region": "Oslo",
+ "cle": "golfLosby",
+ "osm": {
+  "fichier": "losby-golfklubb-r3594920.osm",
+  "rel": "3594920"
+ },
+ "trous": {
+  "1": "698126630",
+  "2": "698126631",
+  "3": "698188443",
+  "4": "698126633",
+  "5": "698126634",
+  "6": "698126635",
+  "7": "698126636",
+  "8": "698126637",
+  "9": "698126638",
+  "10": "698126639",
+  "11": "698126640",
+  "12": "698126641",
+  "13": "698126642",
+  "14": "698126643",
+  "15": "698126644",
+  "16": "698126645",
+  "17": "698126646",
+  "18": "698126647"
+ },
+ "relief": "no",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4767923340",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 64, jaunes = 59, bleus = 54, rouges = 48, orange = 39."
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "espoo",
+ "nom": "Espoon Golfseura",
+ "lieu": "Espoo (Helsinki), Finlande",
+ "site": "https://www.espoogolf.fi",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/36617-espoon-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 380, "yellow": 345, "blue": 330, "red": 330, "orange": 255},
+  {"n": 2, "par": 5, "hcp": 10, "white": 513, "yellow": 480, "blue": 480, "red": 420, "orange": 380},
+  {"n": 3, "par": 3, "hcp": 16, "white": 205, "yellow": 175, "blue": 160, "red": 140, "orange": 130},
+  {"n": 4, "par": 5, "hcp": 6, "white": 450, "yellow": 440, "blue": 390, "red": 390, "orange": 345},
+  {"n": 5, "par": 4, "hcp": 18, "white": 325, "yellow": 315, "blue": 295, "red": 295, "orange": 255},
+  {"n": 6, "par": 3, "hcp": 14, "white": 170, "yellow": 160, "blue": 145, "red": 135, "orange": 120},
+  {"n": 7, "par": 4, "hcp": 4, "white": 390, "yellow": 320, "blue": 320, "red": 295, "orange": 260},
+  {"n": 8, "par": 4, "hcp": 12, "white": 340, "yellow": 325, "blue": 325, "red": 285, "orange": 260},
+  {"n": 9, "par": 4, "hcp": 8, "white": 355, "yellow": 335, "blue": 305, "red": 275, "orange": 250},
+  {"n": 10, "par": 3, "hcp": 13, "white": 167, "yellow": 150, "blue": 130, "red": 130, "orange": 120},
+  {"n": 11, "par": 5, "hcp": 5, "white": 520, "yellow": 485, "blue": 430, "red": 400, "orange": 370},
+  {"n": 12, "par": 3, "hcp": 17, "white": 152, "yellow": 132, "blue": 132, "red": 112, "orange": 100},
+  {"n": 13, "par": 4, "hcp": 1, "white": 380, "yellow": 370, "blue": 335, "red": 305, "orange": 280},
+  {"n": 14, "par": 4, "hcp": 7, "white": 310, "yellow": 300, "blue": 300, "red": 265, "orange": 235},
+  {"n": 15, "par": 5, "hcp": 15, "white": 465, "yellow": 445, "blue": 445, "red": 380, "orange": 355},
+  {"n": 16, "par": 4, "hcp": 11, "white": 350, "yellow": 335, "blue": 325, "red": 295, "orange": 250},
+  {"n": 17, "par": 4, "hcp": 9, "white": 405, "yellow": 380, "blue": 335, "red": 300, "orange": 285},
+  {"n": 18, "par": 4, "hcp": 3, "white": 360, "yellow": 335, "blue": 310, "red": 290, "orange": 250}
+ ]
+}

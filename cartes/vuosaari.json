@@ -1,0 +1,40 @@
+{
+ "parcours": "vuosaari",
+ "nom": "Vuosaari Golf",
+ "lieu": "Helsinki (Helsinki), Finlande",
+ "site": "http://vuosaarigolf.fi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/36761-vuosaari-links/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 389, "yellow": 349, "blue": 339, "red": 305},
+  {"n": 2, "par": 4, "hcp": 14, "white": 308, "yellow": 289, "blue": 283, "red": 262},
+  {"n": 3, "par": 3, "hcp": 18, "white": 140, "yellow": 125, "blue": 115, "red": 89},
+  {"n": 4, "par": 5, "hcp": 16, "white": 452, "yellow": 418, "blue": 384, "red": 375},
+  {"n": 5, "par": 4, "hcp": 2, "white": 398, "yellow": 371, "blue": 362, "red": 328},
+  {"n": 6, "par": 4, "hcp": 12, "white": 389, "yellow": 364, "blue": 357, "red": 310},
+  {"n": 7, "par": 4, "hcp": 8, "white": 363, "yellow": 336, "blue": 328, "red": 302},
+  {"n": 8, "par": 4, "hcp": 4, "white": 343, "yellow": 326, "blue": 317, "red": 294},
+  {"n": 9, "par": 5, "hcp": 6, "white": 490, "yellow": 471, "blue": 378, "red": 372},
+  {"n": 10, "par": 5, "hcp": 9, "white": 480, "yellow": 450, "blue": 443, "red": 400},
+  {"n": 11, "par": 4, "hcp": 11, "white": 344, "yellow": 317, "blue": 309, "red": 253},
+  {"n": 12, "par": 5, "hcp": 1, "white": 501, "yellow": 468, "blue": 459, "red": 426},
+  {"n": 13, "par": 3, "hcp": 13, "white": 167, "yellow": 156, "blue": 134, "red": 130},
+  {"n": 14, "par": 4, "hcp": 5, "white": 422, "yellow": 384, "blue": 376, "red": 341},
+  {"n": 15, "par": 3, "hcp": 17, "white": 155, "yellow": 128, "blue": 121, "red": 96},
+  {"n": 16, "par": 4, "hcp": 7, "white": 343, "yellow": 325, "blue": 318, "red": 269},
+  {"n": 17, "par": 3, "hcp": 15, "white": 194, "yellow": 154, "blue": 145, "red": 132},
+  {"n": 18, "par": 4, "hcp": 3, "white": 422, "yellow": 391, "blue": 385, "red": 341}
+ ]
+}

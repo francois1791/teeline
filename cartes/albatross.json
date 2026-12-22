@@ -1,0 +1,41 @@
+{
+ "parcours": "albatross",
+ "nom": "Albatross Golf Resort",
+ "lieu": "Vysoký Újezd (Prague), Tchéquie",
+ "site": "https://www.albatross.cz",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28848-albatross-golf-resort/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "black": 492, "white": 492, "yellow": 465, "blue": 440, "red": 399},
+  {"n": 2, "par": 4, "hcp": 10, "black": 359, "white": 359, "yellow": 342, "blue": 319, "red": 303},
+  {"n": 3, "par": 3, "hcp": 6, "black": 199, "white": 180, "yellow": 158, "blue": 139, "red": 101},
+  {"n": 4, "par": 4, "hcp": 14, "black": 347, "white": 292, "yellow": 261, "blue": 261, "red": 228},
+  {"n": 5, "par": 4, "hcp": 2, "black": 412, "white": 391, "yellow": 369, "blue": 344, "red": 326},
+  {"n": 6, "par": 4, "hcp": 18, "black": 317, "white": 317, "yellow": 304, "blue": 298, "red": 284},
+  {"n": 7, "par": 3, "hcp": 16, "black": 177, "white": 167, "yellow": 157, "blue": 143, "red": 105},
+  {"n": 8, "par": 4, "hcp": 4, "black": 442, "white": 442, "yellow": 411, "blue": 387, "red": 357},
+  {"n": 9, "par": 5, "hcp": 8, "black": 583, "white": 531, "yellow": 507, "blue": 477, "red": 428},
+  {"n": 10, "par": 5, "hcp": 13, "black": 550, "white": 509, "yellow": 489, "blue": 465, "red": 445},
+  {"n": 11, "par": 4, "hcp": 7, "black": 388, "white": 360, "yellow": 343, "blue": 326, "red": 313},
+  {"n": 12, "par": 5, "hcp": 1, "black": 494, "white": 494, "yellow": 457, "blue": 430, "red": 399},
+  {"n": 13, "par": 3, "hcp": 15, "black": 197, "white": 176, "yellow": 163, "blue": 146, "red": 109},
+  {"n": 14, "par": 4, "hcp": 17, "black": 411, "white": 358, "yellow": 337, "blue": 314, "red": 295},
+  {"n": 15, "par": 4, "hcp": 11, "black": 424, "white": 406, "yellow": 381, "blue": 349, "red": 338},
+  {"n": 16, "par": 3, "hcp": 5, "black": 198, "white": 182, "yellow": 168, "blue": 154, "red": 140},
+  {"n": 17, "par": 4, "hcp": 3, "black": 447, "white": 407, "yellow": 380, "blue": 350, "red": 329},
+  {"n": 18, "par": 4, "hcp": 9, "black": 380, "white": 369, "yellow": 347, "blue": 323, "red": 274}
+ ]
+}

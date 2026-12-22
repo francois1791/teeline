@@ -1,0 +1,40 @@
+{
+ "id": "celadnaold",
+ "nom": "Prosper Golf Resort Čeladná",
+ "parcours": "Old Course",
+ "club_court": "Čeladná",
+ "court": "Čeladná Old",
+ "ville": "Čeladná",
+ "zone": "Moravie-Silésie",
+ "pays": "Tchéquie",
+ "region": "Moravie-Silésie",
+ "cle": "golfCeladnaold",
+ "osm": {
+  "fichier": "prosper-golf-resort-celadna-w72605907.osm",
+  "way": "72605907"
+ },
+ "trous": {
+  "1": "1553391946",
+  "2": "1553391952",
+  "3": "1553391953",
+  "4": "1553391955",
+  "5": "1553391956",
+  "6": "1553391957",
+  "7": "1553391954",
+  "8": "1553391958",
+  "9": "1553391959",
+  "10": "1553391962",
+  "11": "1553391965",
+  "12": "1553391969",
+  "13": "1553391970",
+  "14": "1553391971",
+  "15": "1553391975",
+  "16": "1553391980",
+  "17": "1553391984",
+  "18": "1553391985"
+ },
+ "relief": "cz",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+420558440410"
+}

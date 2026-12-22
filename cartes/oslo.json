@@ -1,0 +1,41 @@
+{
+ "parcours": "oslo",
+ "nom": "Oslo Golfklubb (Bogstad)",
+ "lieu": "Oslo (Oslo), Norvège",
+ "site": "https://www.oslogk.no",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36884-oslo-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 331, "yellow": 329, "blue": 325, "red": 321, "orange": 290},
+  {"n": 2, "par": 5, "hcp": 13, "white": 449, "yellow": 442, "blue": 435, "red": 360, "orange": 355},
+  {"n": 3, "par": 3, "hcp": 7, "white": 225, "yellow": 215, "blue": 178, "red": 165, "orange": 157},
+  {"n": 4, "par": 4, "hcp": 3, "white": 392, "yellow": 385, "blue": 378, "red": 342, "orange": 282},
+  {"n": 5, "par": 4, "hcp": 5, "white": 374, "yellow": 362, "blue": 355, "red": 323, "orange": 318},
+  {"n": 6, "par": 4, "hcp": 9, "white": 365, "yellow": 357, "blue": 315, "red": 305, "orange": 223},
+  {"n": 7, "par": 4, "hcp": 15, "white": 301, "yellow": 291, "blue": 281, "red": 261, "orange": 251},
+  {"n": 8, "par": 3, "hcp": 17, "white": 157, "yellow": 150, "blue": 136, "red": 127, "orange": 122},
+  {"n": 9, "par": 5, "hcp": 1, "white": 560, "yellow": 554, "blue": 514, "red": 483, "orange": 434},
+  {"n": 10, "par": 5, "hcp": 6, "white": 508, "yellow": 503, "blue": 495, "red": 455, "orange": 451},
+  {"n": 11, "par": 3, "hcp": 16, "white": 170, "yellow": 165, "blue": 157, "red": 148, "orange": 139},
+  {"n": 12, "par": 4, "hcp": 8, "white": 353, "yellow": 343, "blue": 333, "red": 325, "orange": 267},
+  {"n": 13, "par": 4, "hcp": 12, "white": 304, "yellow": 294, "blue": 284, "red": 278, "orange": 271},
+  {"n": 14, "par": 4, "hcp": 10, "white": 323, "yellow": 313, "blue": 303, "red": 293, "orange": 278},
+  {"n": 15, "par": 5, "hcp": 2, "white": 523, "yellow": 513, "blue": 498, "red": 473, "orange": 430},
+  {"n": 16, "par": 3, "hcp": 18, "white": 206, "yellow": 167, "blue": 146, "red": 138, "orange": 109},
+  {"n": 17, "par": 4, "hcp": 4, "white": 357, "yellow": 347, "blue": 337, "red": 312, "orange": 293},
+  {"n": 18, "par": 4, "hcp": 14, "white": 378, "yellow": 329, "blue": 319, "red": 293, "orange": 228}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "krakowvalley",
+ "nom": "Kraków Valley Golf & Country Club",
+ "club_court": "Kraków Valley",
+ "court": "Kraków Valley",
+ "ville": "Krzeszowice",
+ "zone": "Petite-Pologne",
+ "pays": "Pologne",
+ "region": "Petite-Pologne",
+ "cle": "golfKrakowvalley",
+ "osm": {
+  "fichier": "krakow-valley-golf-w43052343.osm",
+  "way": "43052343"
+ },
+ "trous": {
+  "1": "688375713",
+  "2": "688375714",
+  "3": "688375715",
+  "4": "688377509",
+  "5": "688377511",
+  "6": "688377513",
+  "7": "688377515",
+  "8": "688377518",
+  "9": "688377520",
+  "10": "688377867",
+  "11": "688377868",
+  "12": "688378722",
+  "13": "688378724",
+  "14": "688378726",
+  "15": "688378727",
+  "16": "688378728",
+  "17": "688378730",
+  "18": "688378731"
+ },
+ "relief": "pl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+48502509450"
+}
