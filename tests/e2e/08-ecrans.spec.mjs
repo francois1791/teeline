@@ -131,6 +131,23 @@ test('iPhone tourné en paysage pendant la partie : message clair, la partie n\'
   await ctx.close();
 });
 
+test('Réglages, liens du bas (Crédits, Mentions…) : sur une ligne et assez grands pour le doigt, même sur un petit iPhone (P-16)', async ({ browser }) => {
+  for (const taille of [TAILLES['iPhone SE'], TAILLES['iPhone 15']]) {
+    const ctx = await contexte(browser, taille), page = await ctx.newPage();
+    await page.goto(CHEMIN);
+    await page.locator('#pick .acctBtn').click();
+    await expect(page.locator('.accPied.bas a')).toHaveCount(4);
+    // hauteur où le doigt tombe bien sur le lien (et pas sur son voisin ou à côté)
+    const L = await page.locator('.accPied.bas a').evaluateAll(l => { l[0].scrollIntoView({ block: 'end' }); return l.map(e => {
+      const r = e.getBoundingClientRect(), x = r.left + r.width / 2; let zone = 0;
+      for (let y = Math.max(0, r.top - 20); y < Math.min(innerHeight, r.bottom + 20); y += .5) if (document.elementFromPoint(x, y) === e) zone += .5;
+      return { nom: e.textContent, haut: Math.round(r.top), zone }; }); });
+    expect(new Set(L.map(l => l.haut)).size, `une seule ligne à ${taille.width} points`).toBe(1);
+    for (const l of L) expect(l.zone, `${l.nom}, ${taille.width} points`).toBeGreaterThanOrEqual(44);
+    await ctx.close();
+  }
+});
+
 for (const style of STYLES) {
   test(`captures des écrans, style de carte « ${style} »`, async ({ browser }) => {
     test.setTimeout(240_000);

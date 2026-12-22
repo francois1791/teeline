@@ -77,13 +77,14 @@ test('un joueur ne change que son pseudo, jamais son type de compte ni le profil
   assert.equal((await lignes(`select pseudo from public.profils where id=$1`, [J.B]))[0].pseudo, null);
 });
 
-test('le choix du club n\'est gardé que pour les abonnés', async () => {
-  const P = '44444444-4444-4444-8444-444444444444', Q = '55555555-5555-4555-8555-555555555555';
-  await en(db, J.A); await db.query('select public.enregistrer_partie($1::jsonb,$2::jsonb)', partie(P, 2, 'DR').map(JSON.stringify));
-  await en(db, J.ABO); await db.query('select public.enregistrer_partie($1::jsonb,$2::jsonb)', partie(Q, 2, 'DR').map(JSON.stringify));
+test('le choix du club est gardé pour tout membre, pas pour un invité anonyme (l\'app est gratuite depuis le 22 décembre)', async () => {
+  const P = '44444444-4444-4444-8444-444444444444', Q = '55555555-5555-4555-8555-555555555555', R = '66666666-6666-4666-8666-666666666666';
+  for (const [qui, id] of [[J.A, P], [J.ABO, Q], [J.X, R]]) { await en(db, qui); await db.query('select public.enregistrer_partie($1::jsonb,$2::jsonb)', partie(id, 2, 'DR').map(JSON.stringify)); }
   await admin(db);
-  assert.deepEqual((await lignes('select distinct club from public.coups where partie=$1', [P])).map(r => r.club), [null]);
-  assert.deepEqual((await lignes('select distinct club from public.coups where partie=$1', [Q])).map(r => r.club), ['DR']);
+  const club = async id => (await lignes('select distinct club from public.coups where partie=$1', [id])).map(r => r.club);
+  assert.deepEqual(await club(P), ['DR'], 'membre');
+  assert.deepEqual(await club(Q), ['DR'], 'abonné');
+  assert.deepEqual(await club(R), [null], 'invité anonyme');
 });
 
 test('les fonctions du master sont refusées aux autres joueurs', async () => {
