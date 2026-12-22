@@ -105,9 +105,28 @@ revenu sur `main`, ces deux cases restent **décochées** dans **Authentication 
 - **Allow anonymous sign-ins** (sinon n'importe qui peut créer des comptes sans email) ;
 - **Allow manual linking**.
 
-S'il revient un jour : recocher les deux. Les invités sont des comptes provisoires sans email ; ceux qui ne gardent
-pas leur partie sont effacés au bout de 7 jours (tâche `pg_cron`, ou à la main dans SQL Editor :
-`select public.purger_invites_anonymes();`).
+Depuis le 22 décembre 2026, le serveur est fermé lui aussi (migration `20261224010000_fermer_multijoueur.sql`) :
+ses fonctions et ses deux tables (`salons`, `salon_joueurs`) refusent toute demande de l'app, avec ou sans compte.
+Rien n'est effacé, seuls les droits sont retirés.
+
+S'il revient un jour : recocher les deux cases, puis rendre les droits avec une nouvelle migration :
+
+```sql
+grant execute on function
+  public.creer_salon(text, int, text, text, text),
+  public.rejoindre_salon(text, text, text, text),
+  public.lancer_salon(uuid),
+  public.quitter_salon(uuid),
+  public.etat_salon(uuid),
+  public.publier_etat(uuid, jsonb),
+  public.est_membre(uuid)
+to authenticated;
+grant execute on function public.infos_salon(text) to anon, authenticated; -- lu avant d'avoir un compte
+grant select on public.salons, public.salon_joueurs to authenticated;      -- pour le direct entre téléphones
+```
+
+Les invités sont des comptes provisoires sans email ; ceux qui ne gardent pas leur partie sont effacés au bout de
+7 jours (tâche `pg_cron`, ou à la main dans SQL Editor : `select public.purger_invites_anonymes();`).
 
 ## Vent
 

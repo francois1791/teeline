@@ -1,7 +1,7 @@
 // Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
 // Une fois connecté, le nom du joueur ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
 // On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
-// Les parties et les statistiques sont ailleurs : « Espace membre », sur l'accueil (membre.js).
+// Les parties et les statistiques sont ailleurs : « Statistiques », sur l'accueil (membre.js).
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
@@ -14,10 +14,10 @@ export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?.();
 const CONTACT='mailto:contact@teeline.eu?subject=Tee%20Line';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
-// la vue affichée : '' les réglages, moi (le compte), login, code, face, del, bug, ctb, ps, sac ; direct : ouverte sans passer par les réglages
+// la vue affichée : '' les réglages, aff (l'affichage), moi (le compte), login, code, face, del, bug, ctb, ps, sac ; direct : ouverte sans passer par les réglages
 let view='',direct=false,html='',arrive=false,loc='';
 // d'où l'on vient : le petit mot au-dessus du titre y ramène
-const PARENT={moi:'',login:'',code:'',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
+const PARENT={moi:'',aff:'',login:'',code:'',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
 let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
 
 // la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
@@ -135,7 +135,7 @@ const PAGES={
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
     <button id="accDelOk" type="button" class="accB d" disabled>${tt('Supprimer')}</button>${B('accDelNo',tt('Annuler'),' g')}`];}};
 
-/* ---------- les réglages : des tableaux posés sur la ligne ---------- */
+/* ---------- les réglages : des mots posés sur la ligne, chacun ouvre sa page ---------- */
 // une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
 const ligne=(id,l,v='',cl='',at='')=>`<button id="${id}" type="button" class="accL${cl}"${at}><span>${l}</span>${v===''?'':`<em>${v}</em>`}</button>`;
 // un choix : les réponses côte à côte, celle qu'on a prise est en noir et soulignée. L : [valeur, texte, choisie, langue]
@@ -154,15 +154,17 @@ function reglages(){
   const m=moi(),n=m?nouveau(m):0,wait=m?Object.keys(enAttenteMoi()).length:0;
   return [tt('Réglages'),
     (!ON?'':m?motL(esc(m.pseudo||tt('Mon compte')),n||statut(m),n?' g n':' g','id="accMoi"'):`<button id="accIn" type="button" class="accB accIn">${tt('Se connecter')}</button>`)
-    +`<section><h2><i class="hPt"></i>${tt('Affichage')}</h2><div class="accT">${choix('lg',tt('Langue'),TeeL.langues.map(c=>[c,TeeL.nomLangue(c),c===TeeL.langue,c]))}${
-      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]])}${
-      ouiNon('sv',tt('Survol des trous'),survolActif())}${ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir'))}${
-      window.TeeGeo?ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v'):''}</div>${
-      locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:''}</section>`
+    +motL(tt('Affichage'),'','','id="accAff"')
     +(user&&!anon()?motL(tt('Signaler un problème'),'','','id="accBug"'):motL(tt('Signaler un problème'),'','',`href="${CONTACT}"`))
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
     +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 }
+// l'affichage : langue, distances, survol, page Découvrir, position
+PAGES.aff=()=>[tt('Affichage'),`<div class="accT">${choix('lg',tt('Langue'),TeeL.langues.map(c=>[c,TeeL.nomLangue(c),c===TeeL.langue,c]))}${
+      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]])}${
+      ouiNon('sv',tt('Survol des trous'),survolActif())}${ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir'))}${
+      window.TeeGeo?ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v'):''}</div>${
+      locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:''}`];
 // le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
 PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m),T=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
   return [esc(m.pseudo||tt('Mon compte')),
@@ -210,13 +212,13 @@ function glisser(entre,fin){
   setTimeout(()=>{if(n!==gl)return;fin();A.forEach(x=>x.cancel());a.classList.remove('glis');pk.classList.remove('glis');},1010);
   return true;}
 // connecté : le compte arrive sur la ligne ; ouverte sans passer par les réglages (Découvrir), la page rend l'écran d'où l'on vient
-function entre(){view='';msg='';if(garde){garde=null;msg=tt('Ta partie est rangée dans ton espace membre.');good=true;}else if(direct){fermer();return;}arrive=true;direct=false;}
+function entre(){view='';msg='';if(garde){garde=null;msg=tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
 function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;garde=null;direct=false;arrive=false;clearInterval(tick);clearInterval(demoT);
   const fin=()=>{a.hidden=true;a.classList.remove('part');};a.classList.add('part');if(net)fin();else glisser(false,fin);}
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
 async function lirePos(){let v='';try{const G=window.TeeGeo;if(!G)return;if(G.natif)v=await G.permise()?'granted':'prompt';else if(navigator.permissions)v=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
-  if(v===loc)return;loc=v;if(!$('acc').hidden&&!view&&!busy)draw(true);}
+  if(v===loc)return;loc=v;if(!$('acc').hidden&&view==='aff'&&!busy)draw(true);}
 
 function brancher(b){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
@@ -225,13 +227,13 @@ function brancher(b){
     if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages
     if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
     else if(q==='sv')choisirSurvol(v==='1');
-    else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){}dispatchEvent(new Event('tee:accueil'));}
+    else{try{localStorage.setItem('tee.decouvrir',v);}catch(e){}dispatchEvent(new Event('tee:accueil'));}
     x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));});
   on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();return;}
-    G.une(()=>{loc='granted';if(!view)draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(!view)draw(true);},{timeout:20000,maximumAge:300000});});
+    G.une(()=>{loc='granted';if(view==='aff')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view==='aff')draw(true);},{timeout:20000,maximumAge:300000});});
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const S=monSac(),k=x.dataset.k,o=S.includes(k);if(o&&S.length===1)return; // au moins un club
     choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
-  on('accMoi',()=>aller('moi'));on('accSac',()=>aller('sac'));
+  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accSac',()=>aller('sac'));
   on('accIn',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();}); // Face ID déjà activé : on explique qu'il reste activé

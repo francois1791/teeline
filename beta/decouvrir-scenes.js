@@ -207,12 +207,12 @@ SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybrid
 
 /* 4 · Espace membre : le compte, les parcours */
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',cw=40,mot=(t,cl,y)=>B(0,y,W,44,cl,'',B(27,19,7,7,'',`border-radius:50%;background:${PP};border:1px solid ${IK}`)+X(52,4,t,{f:1,s:30}));
-  return {h:290,T:9.6,fixe:8.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Espace membre » arrive sur l’accueil.'),
+  return {h:290,T:9.6,fixe:8.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   html:B(0,0,W,290,'s1','',X(18,56,tt('Se connecter'),{f:1,s:26})+B(18,104,W-36,52,'',`border:1px solid ${IK}`,X(14,17,[...M].map((c,i)=>`<span class="m${i}">${c}</span>`).join(''),{s:14}))+BTN(18,168,W-36,50,tt('Recevoir le code'),1))
    +B(0,0,W,290,'s2','opacity:0',X(18,56,tt('Code envoyé'),{f:1,s:26})+[...C].map((c,i)=>B(18+i*48,104,cw,52,'',`border:1px solid ${IK}`,X(14.5,15,c,{s:18,cl:'k'+i}))).join(''))
-   +B(0,0,W,290,'s3','opacity:0',V(30,18,254,IK)+B(26,58,9,9,'pt',`border-radius:50%;background:${AC}`)+X(52,44,tt('Espace membre'),{f:1,s:30,cl:'em',c:IK})+mot(tt('Les parcours'),'',122)+mot(tt('Découvrir'),'',204))+'<div class="dDo"></div>',
+   +B(0,0,W,290,'s3','opacity:0',V(30,18,254,IK)+B(26,58,9,9,'',`border-radius:50%;background:${AC}`)+X(52,44,tt('Les parcours'),{f:1,s:30})+B(27,141,7,7,'pt',`border-radius:50%;background:${PP};border:1px solid ${IK}`)+X(52,126,tt('Statistiques'),{f:1,s:30,cl:'em'})+mot(tt('Découvrir'),'',204))+'<div class="dDo"></div>',
   film(f){[...M].forEach((_,i)=>f('.m'+i,[[.7+i*.08,{o:0}],[.71+i*.08,{o:1}]]));f('.s1',[[2.9,{o:1}],[3.2,{o:0}]]);f('.s2',[[3.2,{o:0}],[3.5,{o:1}],[5.6,{o:1}],[5.9,{o:0}]]);[...C].forEach((_,i)=>f('.k'+i,[[3.9+i*.2,{o:0}],[3.92+i*.2,{o:1}]]));
-    f('.s3',[[5.9,{o:0}],[6.2,{o:1}]]);f('.pt',[[6.2,{y:-40}],[7.2,{y:0}]]);f('.em',[[7.2,{o:0,x:-8}],[7.7,{o:1,x:0}]]);f.doigt([{t:2.5,x:158,y:193}]);}};};
+    f('.s3',[[5.9,{o:0}],[6.2,{o:1}]]);f('.pt',[[6.2,{y:-82}],[7.2,{y:0}]]);f('.em',[[7.2,{o:0,x:-8}],[7.7,{o:1,x:0}]]);f.doigt([{t:2.5,x:158,y:193}]);}};};
 
 SCENES.ameliorer=()=>{const T=tt('Trou 4 : ce bunker n’existe plus.'),Mo=T.split(' '),h=170,b=[196,96];
   return {h:h+186,T:9.4,fixe:6,alt:tt('Un bunker qui n’existe plus est signalé, puis il quitte la carte.'),

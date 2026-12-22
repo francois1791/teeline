@@ -1,4 +1,4 @@
-// Tee Line : « Espace membre » (lot du 22/12), la page du joueur connecté. Une seule page de l'accueil, qu'on fait défiler :
+// Tee Line : « Statistiques » (« Espace membre » jusqu'au lot 103), la page du joueur connecté. Une seule page de l'accueil, qu'on fait défiler :
 // score, parties, records, jeu, départs, approches, clubs, trous. À chaque fois un graphique et ses chiffres.
 // Une règle partout : toucher une ligne l'ouvre (une partie, une mesure, un club, un trou).
 // Elle s'ouvre comme la liste des parcours : le mot touché remonte le long du trait et devient le titre.
@@ -280,7 +280,8 @@ async function relire(y){
   const t=++tour,r=await charger();if(t!==tour||!r)return;
   const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
   const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
-const entrer=c=>{if(!calme())[...c.children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*70,easing:'ease-out',fill:'backwards'}));};
+let arrive=0; // l'heure où le titre sera en haut du trait : rien ne sort avant
+const entrer=c=>{const t=Math.max(0,arrive-performance.now());if(!calme())[...c.children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:t+k*70,easing:'ease-out',fill:'backwards'}));};
 
 const motAccueil=()=>document.querySelector('#pickList [data-act="membre"] .hT');
 export function ouvrir(net){
@@ -288,11 +289,11 @@ export function ouvrir(net){
   style();let d=page();if(!d){d=document.createElement('div');d.id='pickMb';d.className='hAll hMb';d.hidden=true;$('pickAll').after(d);brancher(d);}
   const el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
   const poser=()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;const y=net===true?retrouver():0;
-    d.innerHTML=`<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Espace membre')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Espace membre')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div><button type="button" class="mbRe" data-a="retour">${tt('Retour')}</button>`;
+    d.innerHTML=`<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div><button type="button" class="mbRe" data-a="retour">${tt('Retour')}</button>`;
     if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);
     if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
     ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-    [...d.querySelector('.mbC0').children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*70,easing:'ease-out',fill:'backwards'}));};
+    arrive=performance.now()+720;entrer(d.querySelector('.mbC0'));};
   if(!de){poser();return;}
   pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
   autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
@@ -303,7 +304,7 @@ export function fermer(net){
   const poser=()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;
     if(!de)return;const m=motAccueil();if(!m)return;const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
     b.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-    [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,easing:'ease-out',fill:'backwards'}));};
+    [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
   if(!de){poser();return;}
   [...d.children].filter(e=>!e.classList.contains('hTi')).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
   setTimeout(poser,150);}
