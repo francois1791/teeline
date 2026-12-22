@@ -1,0 +1,40 @@
+{
+ "parcours": "rinkvensouth",
+ "nom": "Rinkven International Golf Club (South Course)",
+ "lieu": "Schilde (Anvers), Belgique",
+ "site": "https://www.rinkven.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23017-rinkven-international-golf-country-club-the-old-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 355, "yellow": 335, "blue": 320, "red": 285},
+  {"n": 2, "par": 4, "hcp": 16, "white": 323, "yellow": 310, "blue": 295, "red": 285},
+  {"n": 3, "par": 3, "hcp": 18, "white": 126, "yellow": 115, "blue": 99, "red": 89},
+  {"n": 4, "par": 4, "hcp": 2, "white": 367, "yellow": 343, "blue": 316, "red": 297},
+  {"n": 5, "par": 4, "hcp": 8, "white": 371, "yellow": 359, "blue": 305, "red": 290},
+  {"n": 6, "par": 5, "hcp": 10, "white": 496, "yellow": 472, "blue": 427, "red": 415},
+  {"n": 7, "par": 4, "hcp": 4, "white": 327, "yellow": 314, "blue": 301, "red": 265},
+  {"n": 8, "par": 3, "hcp": 14, "white": 163, "yellow": 153, "blue": 139, "red": 129},
+  {"n": 9, "par": 4, "hcp": 12, "white": 338, "yellow": 325, "blue": 280, "red": 266},
+  {"n": 10, "par": 4, "hcp": 17, "white": 280, "yellow": 254, "blue": 232, "red": 214},
+  {"n": 11, "par": 3, "hcp": 11, "white": 172, "yellow": 159, "blue": 134, "red": 123},
+  {"n": 12, "par": 4, "hcp": 3, "white": 355, "yellow": 343, "blue": 320, "red": 308},
+  {"n": 13, "par": 4, "hcp": 15, "white": 309, "yellow": 290, "blue": 278, "red": 267},
+  {"n": 14, "par": 5, "hcp": 9, "white": 476, "yellow": 453, "blue": 443, "red": 430},
+  {"n": 15, "par": 4, "hcp": 1, "white": 420, "yellow": 387, "blue": 357, "red": 335},
+  {"n": 16, "par": 4, "hcp": 7, "white": 367, "yellow": 346, "blue": 322, "red": 309},
+  {"n": 17, "par": 4, "hcp": 13, "white": 296, "yellow": 288, "blue": 266, "red": 242},
+  {"n": 18, "par": 4, "hcp": 5, "white": 381, "yellow": 371, "blue": 319, "red": 283}
+ ]
+}

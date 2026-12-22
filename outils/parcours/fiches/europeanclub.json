@@ -1,0 +1,39 @@
+{
+ "id": "europeanclub",
+ "nom": "The European Club",
+ "club_court": "European Club",
+ "court": "European Club",
+ "ville": "Brittas Bay",
+ "zone": "Wicklow",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfEuropeanclub",
+ "osm": {
+  "fichier": "european-club-golf-course-w33724646.osm",
+  "way": "33724646"
+ },
+ "trous": {
+  "1": "846617432",
+  "2": "846617429",
+  "3": "846617433",
+  "4": "846617565",
+  "5": "846617566",
+  "6": "846614340",
+  "7": "846614337",
+  "8": "846617430",
+  "9": "846617431",
+  "10": "846607320",
+  "11": "846617437",
+  "12": "846617438",
+  "13": "846617440",
+  "14": "846603415",
+  "15": "846607349",
+  "16": "846607348",
+  "17": "846603465",
+  "18": "846607344"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35340447415"
+}

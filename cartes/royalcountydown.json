@@ -1,0 +1,40 @@
+{
+ "parcours": "royalcountydown",
+ "nom": "Royal County Down Golf Club (Championship Links)",
+ "lieu": "Newcastle (County Down), Irlande du Nord",
+ "site": "https://www.royalcountydown.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/18907-royal-county-down-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 493, "yellow": 478, "blue": 460, "red": 442},
+  {"n": 2, "par": 4, "hcp": 9, "white": 406, "yellow": 388, "blue": 354, "red": 315},
+  {"n": 3, "par": 4, "hcp": 3, "white": 434, "yellow": 434, "blue": 416, "red": 387},
+  {"n": 4, "par": 3, "hcp": 15, "white": 209, "yellow": 197, "blue": 185, "red": 145},
+  {"n": 5, "par": 4, "hcp": 7, "white": 402, "yellow": 392, "blue": 383, "red": 361},
+  {"n": 6, "par": 4, "hcp": 11, "white": 362, "yellow": 337, "blue": 325, "red": 309},
+  {"n": 7, "par": 3, "hcp": 17, "white": 132, "yellow": 123, "blue": 114, "red": 103},
+  {"n": 8, "par": 4, "hcp": 1, "white": 392, "yellow": 388, "blue": 379, "red": 370},
+  {"n": 9, "par": 4, "hcp": 5, "white": 442, "yellow": 390, "blue": 390, "red": 392},
+  {"n": 10, "par": 3, "hcp": 18, "white": 179, "yellow": 172, "blue": 165, "red": 157},
+  {"n": 11, "par": 4, "hcp": 8, "white": 404, "yellow": 393, "blue": 393, "red": 356},
+  {"n": 12, "par": 5, "hcp": 16, "white": 480, "yellow": 437, "blue": 429, "red": 416},
+  {"n": 13, "par": 4, "hcp": 2, "white": 408, "yellow": 387, "blue": 387, "red": 374},
+  {"n": 14, "par": 3, "hcp": 12, "white": 194, "yellow": 185, "blue": 185, "red": 178},
+  {"n": 15, "par": 4, "hcp": 4, "white": 428, "yellow": 415, "blue": 415, "red": 375},
+  {"n": 16, "par": 4, "hcp": 14, "white": 308, "yellow": 291, "blue": 274, "red": 252},
+  {"n": 17, "par": 4, "hcp": 10, "white": 396, "yellow": 380, "blue": 368, "red": 342},
+  {"n": 18, "par": 5, "hcp": 6, "white": 501, "yellow": 501, "blue": 483, "red": 439}
+ ]
+}

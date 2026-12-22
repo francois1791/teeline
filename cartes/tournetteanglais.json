@@ -1,0 +1,40 @@
+{
+ "parcours": "tournetteanglais",
+ "nom": "Château de la Tournette (L'Anglais)",
+ "lieu": "Nivelles (Brabant wallon), Belgique",
+ "site": "https://www.tournette.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23061-chateau-de-la-tournette-golf-club-the-english-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 448, "yellow": 424, "blue": 399, "red": 393},
+  {"n": 2, "par": 4, "hcp": 17, "white": 295, "yellow": 284, "blue": 222, "red": 219},
+  {"n": 3, "par": 4, "hcp": 11, "white": 356, "yellow": 333, "blue": 320, "red": 278},
+  {"n": 4, "par": 3, "hcp": 9, "white": 180, "yellow": 170, "blue": 153, "red": 129},
+  {"n": 5, "par": 5, "hcp": 1, "white": 445, "yellow": 424, "blue": 407, "red": 390},
+  {"n": 6, "par": 3, "hcp": 13, "white": 191, "yellow": 169, "blue": 147, "red": 127},
+  {"n": 7, "par": 4, "hcp": 5, "white": 347, "yellow": 341, "blue": 318, "red": 290},
+  {"n": 8, "par": 4, "hcp": 7, "white": 388, "yellow": 351, "blue": 338, "red": 323},
+  {"n": 9, "par": 4, "hcp": 3, "white": 411, "yellow": 364, "blue": 356, "red": 320},
+  {"n": 10, "par": 4, "hcp": 8, "white": 355, "yellow": 338, "blue": 325, "red": 296},
+  {"n": 11, "par": 4, "hcp": 18, "white": 275, "yellow": 271, "blue": 261, "red": 245},
+  {"n": 12, "par": 3, "hcp": 12, "white": 188, "yellow": 175, "blue": 161, "red": 128},
+  {"n": 13, "par": 5, "hcp": 6, "white": 501, "yellow": 470, "blue": 441, "red": 436},
+  {"n": 14, "par": 5, "hcp": 10, "white": 472, "yellow": 454, "blue": 431, "red": 395},
+  {"n": 15, "par": 3, "hcp": 14, "white": 167, "yellow": 143, "blue": 132, "red": 118},
+  {"n": 16, "par": 4, "hcp": 2, "white": 384, "yellow": 368, "blue": 352, "red": 337},
+  {"n": 17, "par": 4, "hcp": 16, "white": 342, "yellow": 321, "blue": 277, "red": 269},
+  {"n": 18, "par": 4, "hcp": 4, "white": 375, "yellow": 353, "blue": 347, "red": 325}
+ ]
+}

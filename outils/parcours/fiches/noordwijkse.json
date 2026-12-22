@@ -1,0 +1,38 @@
+{
+ "id": "noordwijkse",
+ "nom": "Noordwijkse Golfclub",
+ "club_court": "Noordwijkse",
+ "court": "Noordwijkse",
+ "ville": "Noordwijk",
+ "zone": "Hollande-Méridionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Méridionale",
+ "cle": "golfNoordwijkse",
+ "osm": {
+  "fichier": "noordwijkse-golfclub-w6320924.osm",
+  "way": "6320924"
+ },
+ "trous": {
+  "1": "1379217819",
+  "2": "1022281485",
+  "3": "1379217820",
+  "4": "1379217825",
+  "5": "1379312864",
+  "6": "1379314150",
+  "7": "1022281510",
+  "8": "1379314158",
+  "9": "1379317259",
+  "10": "1022281519",
+  "11": "1379321937",
+  "12": "1379343885",
+  "13": "1379343890",
+  "14": "1379356762",
+  "15": "1379359432",
+  "16": "1379361585",
+  "17": "1379361593",
+  "18": "1379361594"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75
+}

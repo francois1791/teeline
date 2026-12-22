@@ -1,0 +1,41 @@
+{
+ "id": "rinkvensouth",
+ "nom": "Rinkven International Golf Club",
+ "parcours": "South Course",
+ "club_court": "Rinkven",
+ "court": "Rinkven South",
+ "ville": "Schilde",
+ "zone": "Anvers",
+ "pays": "Belgique",
+ "region": "Province d'Anvers",
+ "cle": "golfRinkvensouth",
+ "osm": {
+  "fichier": "rinkven-w122078117.osm",
+  "way": "122078117"
+ },
+ "trous": {
+  "1": "1044797087",
+  "2": "1361653083",
+  "3": "1361653086",
+  "4": "1361653085",
+  "5": "1361653080",
+  "6": "1361653081",
+  "7": "1361653084",
+  "8": "1361653082",
+  "9": "1361656606",
+  "10": "1361653096",
+  "11": "1044797088",
+  "12": "1044797090",
+  "13": "1044797091",
+  "14": "1044797097",
+  "15": "1044797100",
+  "16": "1045105581",
+  "17": "1046105795",
+  "18": "1046105800"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3233801280",
+ "note_trace": "Fairways et départs manquants tracés d'après la photo aérienne de Digitaal Vlaanderen."
+}

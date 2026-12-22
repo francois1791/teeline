@@ -1,0 +1,40 @@
+{
+ "parcours": "gloriaold",
+ "nom": "Gloria Golf Club (Old Course)",
+ "lieu": "Belek (Antalya), Turquie",
+ "site": "https://www.gloria.com.tr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22183-gloria-golf-club-the-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 489, "yellow": 474, "blue": 449, "red": 422},
+  {"n": 2, "par": 3, "hcp": 15, "white": 175, "yellow": 164, "blue": 133, "red": 109},
+  {"n": 3, "par": 4, "hcp": 3, "white": 425, "yellow": 409, "blue": 374, "red": 374},
+  {"n": 4, "par": 4, "hcp": 13, "white": 359, "yellow": 347, "blue": 324, "red": 324},
+  {"n": 5, "par": 5, "hcp": 5, "white": 535, "yellow": 511, "blue": 488, "red": 463},
+  {"n": 6, "par": 4, "hcp": 11, "white": 378, "yellow": 363, "blue": 346, "red": 325},
+  {"n": 7, "par": 3, "hcp": 17, "white": 160, "yellow": 142, "blue": 131, "red": 112},
+  {"n": 8, "par": 4, "hcp": 1, "white": 404, "yellow": 390, "blue": 370, "red": 348},
+  {"n": 9, "par": 5, "hcp": 7, "white": 512, "yellow": 480, "blue": 441, "red": 428},
+  {"n": 10, "par": 3, "hcp": 18, "white": 137, "yellow": 130, "blue": 118, "red": 105},
+  {"n": 11, "par": 4, "hcp": 12, "white": 337, "yellow": 323, "blue": 308, "red": 308},
+  {"n": 12, "par": 5, "hcp": 6, "white": 468, "yellow": 438, "blue": 383, "red": 383},
+  {"n": 13, "par": 4, "hcp": 8, "white": 352, "yellow": 321, "blue": 301, "red": 301},
+  {"n": 14, "par": 3, "hcp": 10, "white": 174, "yellow": 143, "blue": 143, "red": 110},
+  {"n": 15, "par": 4, "hcp": 4, "white": 423, "yellow": 390, "blue": 352, "red": 314},
+  {"n": 16, "par": 4, "hcp": 14, "white": 306, "yellow": 270, "blue": 270, "red": 228},
+  {"n": 17, "par": 5, "hcp": 2, "white": 478, "yellow": 446, "blue": 408, "red": 360},
+  {"n": 18, "par": 3, "hcp": 16, "white": 167, "yellow": 148, "blue": 135, "red": 114}
+ ]
+}

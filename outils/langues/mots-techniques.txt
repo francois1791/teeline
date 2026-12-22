@@ -3,8 +3,8 @@
 abonne
 ac
 acc
+aff
 all
-ameliorer
 an
 ancien
 ao
@@ -25,6 +25,7 @@ backwards
 bad
 beach
 blind
+blue
 bois
 bords
 both
@@ -192,6 +193,7 @@ me
 membre
 menu
 mes
+message
 mesure
 mesurer
 mi
@@ -222,9 +224,11 @@ open
 or
 originale
 out
+ouverture
 pa
 par
 parcours
+paris
 partie
 pc
 pd
@@ -247,6 +251,7 @@ pointerleave
 pointermove
 pointerup
 pointille
+points
 pq
 pr
 preparer
@@ -263,13 +268,16 @@ quitter
 re
 readonly
 readwrite
+red
 reg
 reglages
 relief
+reload
 rep
 repeat
 reperage
 res
+resource
 resume
 ret
 rev
@@ -307,10 +315,10 @@ stipple
 sty
 style
 su
+sv
 sx
 sy
 ta
-sv
 talus
 tanaka
 td
@@ -351,7 +359,9 @@ wedge
 wheel
 white
 wood
+xp
 yards
 yd
+yellow
 za
 zb

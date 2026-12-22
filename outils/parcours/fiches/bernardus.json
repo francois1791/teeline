@@ -1,0 +1,40 @@
+{
+ "id": "bernardus",
+ "nom": "Bernardus Golf",
+ "club_court": "Bernardus",
+ "court": "Bernardus",
+ "ville": "Cromvoirt",
+ "zone": "Brabant-Septentrional",
+ "pays": "Pays-Bas",
+ "region": "Brabant-Septentrional",
+ "cle": "golfBernardus",
+ "osm": {
+  "fichier": "bernardus-golf-r1212430.osm",
+  "rel": "1212430"
+ },
+ "trous": {
+  "1": "895845362",
+  "2": "895843653",
+  "3": "895843482",
+  "4": "895843399",
+  "5": "895842557",
+  "6": "895842662",
+  "7": "895843289",
+  "8": "895843564",
+  "9": "895845243",
+  "10": "895846609",
+  "11": "895846183",
+  "12": "895846116",
+  "13": "895845788",
+  "14": "895845580",
+  "15": "895845696",
+  "16": "895845842",
+  "17": "895845078",
+  "18": "895845148"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31732034141",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 60, jaune = 56, bleu = 52, rouge = 47."
+}

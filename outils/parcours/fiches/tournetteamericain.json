@@ -1,0 +1,40 @@
+{
+ "id": "tournetteamericain",
+ "nom": "Château de la Tournette",
+ "parcours": "L'Américain",
+ "club_court": "La Tournette",
+ "court": "Tournette Américain",
+ "ville": "Nivelles",
+ "zone": "Brabant wallon",
+ "pays": "Belgique",
+ "region": "Brabant wallon",
+ "cle": "golfTournetteamericain",
+ "osm": {
+  "fichier": "golf-chateau-de-la-tournette-w27416448.osm",
+  "way": "27416448"
+ },
+ "trous": {
+  "1": "169196602",
+  "2": "169164794",
+  "3": "169164795",
+  "4": "169164796",
+  "5": "169164973",
+  "6": "169164347",
+  "7": "169165562",
+  "8": "169164793",
+  "9": "169196598",
+  "10": "169166481",
+  "11": "169166489",
+  "12": "169166488",
+  "13": "169166486",
+  "14": "169166483",
+  "15": "169196604",
+  "16": "169235454",
+  "17": "169166921",
+  "18": "169166920"
+ },
+ "relief": "wa",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3267894266"
+}

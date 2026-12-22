@@ -1,0 +1,40 @@
+{
+ "parcours": "bernardus",
+ "nom": "Bernardus Golf",
+ "lieu": "Cromvoirt (Brabant-Septentrional), Pays-Bas",
+ "site": "https://bernardusgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/40211-bernardus-golf",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 360, "yellow": 334, "blue": 282, "red": 282},
+  {"n": 2, "par": 4, "hcp": 5, "white": 356, "yellow": 322, "blue": 322, "red": 265},
+  {"n": 3, "par": 4, "hcp": 13, "white": 290, "yellow": 270, "blue": 270, "red": 228},
+  {"n": 4, "par": 5, "hcp": 3, "white": 470, "yellow": 457, "blue": 457, "red": 394},
+  {"n": 5, "par": 4, "hcp": 9, "white": 367, "yellow": 347, "blue": 285, "red": 285},
+  {"n": 6, "par": 3, "hcp": 17, "white": 169, "yellow": 152, "blue": 119, "red": 119},
+  {"n": 7, "par": 5, "hcp": 1, "white": 473, "yellow": 454, "blue": 454, "red": 405},
+  {"n": 8, "par": 3, "hcp": 15, "white": 126, "yellow": 119, "blue": 79, "red": 79},
+  {"n": 9, "par": 4, "hcp": 7, "white": 359, "yellow": 347, "blue": 283, "red": 283},
+  {"n": 10, "par": 4, "hcp": 14, "white": 312, "yellow": 292, "blue": 251, "red": 251},
+  {"n": 11, "par": 4, "hcp": 6, "white": 377, "yellow": 343, "blue": 343, "red": 302},
+  {"n": 12, "par": 5, "hcp": 10, "white": 449, "yellow": 421, "blue": 421, "red": 351},
+  {"n": 13, "par": 3, "hcp": 16, "white": 154, "yellow": 137, "blue": 94, "red": 94},
+  {"n": 14, "par": 4, "hcp": 2, "white": 333, "yellow": 318, "blue": 280, "red": 280},
+  {"n": 15, "par": 4, "hcp": 12, "white": 401, "yellow": 350, "blue": 350, "red": 295},
+  {"n": 16, "par": 4, "hcp": 8, "white": 386, "yellow": 366, "blue": 312, "red": 312},
+  {"n": 17, "par": 3, "hcp": 18, "white": 137, "yellow": 117, "blue": 117, "red": 84},
+  {"n": 18, "par": 5, "hcp": 4, "white": 477, "yellow": 439, "blue": 439, "red": 391}
+ ]
+}

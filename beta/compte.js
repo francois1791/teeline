@@ -71,7 +71,7 @@ const errFr=e=>{
   if(/rate|429|too_many|over_email/i.test(m))return tt('Trop de demandes. Attends une minute puis réessaie.');
   if(/expired|invalid|otp/i.test(m))return tt('Code incorrect ou expiré. Redemande un code.');
   if(/email_exists|already.{0,10}registered/i.test(m))return tt('Cette adresse a déjà un compte Tee Line : quitte le mode invité pour t’y connecter.');
-  if(/not.?authorized|not allowed/i.test(m))return tt('Cette adresse ne peut pas encore recevoir d’e-mail (phase de test).');
+  if(/not.?authorized|not allowed/i.test(m))return tt('Cette adresse ne peut pas recevoir d’e-mail pour le moment.');
   if(/cancel|abort|NotAllowed/i.test(m))return tt('Opération annulée.');
   if(/passkey_disabled/i.test(m))return tt('Face ID n’est pas encore activé sur le serveur.');
   if(/not_found|credential/i.test(m))return tt('Aucune clé d’accès reconnue pour Tee Line sur cet appareil.');
@@ -260,7 +260,10 @@ function brancher(b){
   on('accOk',()=>act(async()=>{
     const code=($('accCode').value||'').replace(/\D/g,'');
     if(code.length<6){msg=tt('Écris le code à 6 chiffres reçu par e-mail.');return;}
-    const c=await client();const {error}=await c.auth.verifyOtp({email:mail,token:code,type:anon()?'email_change':'email'});
+    const c=await client();let {error}=await c.auth.verifyOtp({email:mail,token:code,type:anon()?'email_change':'email'});
+    // Compte d'essai (contrôle d'Apple, App Store) : son mot de passe est un code fixe à 6 chiffres, écrit dans les notes de l'envoi.
+    // Si le code reçu par e-mail est refusé, on essaie ce code comme mot de passe. Les comptes des joueurs n'ont pas de mot de passe : rien ne change pour eux.
+    if(error&&!anon()){const r=await c.auth.signInWithPassword({email:mail,password:code});if(!r.error)error=null;}
     if(error)throw error;sentAt=0;await refresh();
     if(user&&!anon()&&!prof?.pseudo){ // nouveau membre : pseudo tiré de l'e-mail, modifiable ensuite
       const p=(mail.split('@')[0].split(/[._+\-]/)[0]||tt('Joueur')).slice(0,20),ps=p[0].toUpperCase()+p.slice(1);

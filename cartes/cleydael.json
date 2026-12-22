@@ -1,0 +1,40 @@
+{
+ "parcours": "cleydael",
+ "nom": "Cleydael Golf & Country Club",
+ "lieu": "Aartselaar (Anvers), Belgique",
+ "site": "https://cleydael.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22976-cleydael-golf-country-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 10, "white": 465, "yellow": 430, "blue": 394, "red": 383},
+  {"n": 2, "par": 4, "hcp": 6, "white": 357, "yellow": 335, "blue": 320, "red": 311},
+  {"n": 3, "par": 3, "hcp": 14, "white": 165, "yellow": 155, "blue": 130, "red": 122},
+  {"n": 4, "par": 4, "hcp": 16, "white": 280, "yellow": 274, "blue": 257, "red": 218},
+  {"n": 5, "par": 4, "hcp": 2, "white": 383, "yellow": 344, "blue": 307, "red": 294},
+  {"n": 6, "par": 5, "hcp": 8, "white": 472, "yellow": 448, "blue": 424, "red": 388},
+  {"n": 7, "par": 4, "hcp": 4, "white": 381, "yellow": 337, "blue": 326, "red": 298},
+  {"n": 8, "par": 4, "hcp": 12, "white": 338, "yellow": 318, "blue": 278, "red": 271},
+  {"n": 9, "par": 3, "hcp": 18, "white": 132, "yellow": 126, "blue": 126, "red": 124},
+  {"n": 10, "par": 4, "hcp": 17, "white": 303, "yellow": 292, "blue": 262, "red": 233},
+  {"n": 11, "par": 4, "hcp": 3, "white": 383, "yellow": 338, "blue": 305, "red": 295},
+  {"n": 12, "par": 5, "hcp": 11, "white": 441, "yellow": 426, "blue": 401, "red": 372},
+  {"n": 13, "par": 4, "hcp": 13, "white": 289, "yellow": 253, "blue": 224, "red": 217},
+  {"n": 14, "par": 3, "hcp": 15, "white": 140, "yellow": 132, "blue": 121, "red": 116},
+  {"n": 15, "par": 4, "hcp": 1, "white": 405, "yellow": 364, "blue": 339, "red": 329},
+  {"n": 16, "par": 3, "hcp": 5, "white": 209, "yellow": 197, "blue": 183, "red": 135},
+  {"n": 17, "par": 5, "hcp": 9, "white": 486, "yellow": 441, "blue": 390, "red": 367},
+  {"n": 18, "par": 4, "hcp": 7, "white": 359, "yellow": 338, "blue": 321, "red": 314}
+ ]
+}
