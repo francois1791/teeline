@@ -1,0 +1,41 @@
+{
+ "id": "tournetteanglais",
+ "nom": "Château de la Tournette",
+ "parcours": "L'Anglais",
+ "club_court": "La Tournette",
+ "court": "Tournette Anglais",
+ "ville": "Nivelles",
+ "zone": "Brabant wallon",
+ "pays": "Belgique",
+ "region": "Brabant wallon",
+ "cle": "golfTournetteanglais",
+ "osm": {
+  "fichier": "golf-chateau-de-la-tournette-w27416448.osm",
+  "way": "27416448"
+ },
+ "trous": {
+  "1": "169166615",
+  "2": "169166614",
+  "3": "169166012",
+  "4": "169196851",
+  "5": "169166006",
+  "6": "169164792",
+  "7": "169166007",
+  "8": "169166008",
+  "9": "169166613",
+  "10": "169166612",
+  "11": "169166009",
+  "12": "169166010",
+  "13": "169166011",
+  "14": "169164346",
+  "15": "169166015",
+  "16": "169166016",
+  "17": "169201929",
+  "18": "169166616"
+ },
+ "relief": "wa",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3267894266",
+ "attente": "Greens des trous 1 et 2, bunkers et fairways de dix trous mal dessinés ou absents dans OpenStreetMap."
+}

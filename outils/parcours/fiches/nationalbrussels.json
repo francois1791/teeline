@@ -1,0 +1,41 @@
+{
+ "id": "nationalbrussels",
+ "nom": "The National Golf Brussels",
+ "parcours": "Championship Course",
+ "club_court": "National Brussels",
+ "court": "National Brussels",
+ "ville": "Sterrebeek",
+ "zone": "Brabant flamand",
+ "pays": "Belgique",
+ "region": "Brabant flamand",
+ "cle": "golfNationalbrussels",
+ "osm": {
+  "fichier": "the-national-w32429915.osm",
+  "way": "32429915"
+ },
+ "trous": {
+  "1": "897095707",
+  "2": "897095708",
+  "3": "897095709",
+  "4": "897095710",
+  "5": "897105270",
+  "6": "897105271",
+  "7": "897105272",
+  "8": "897105273",
+  "9": "897105274",
+  "10": "897105275",
+  "11": "897105276",
+  "12": "897105277",
+  "13": "897105278",
+  "14": "897105279",
+  "15": "897105280",
+  "16": "897105281",
+  "17": "897105282",
+  "18": "897105283"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3227673969",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 63, jaune = 59, bleu = 56, rouge = 50."
+}

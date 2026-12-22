@@ -1,0 +1,40 @@
+{
+ "parcours": "naxhelet",
+ "nom": "Naxhelet Golf Club",
+ "lieu": "Wanze (Liège), Belgique",
+ "site": "https://naxhelet.be",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/35599-naxhelet-golf-club-championship-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 364, "yellow": 329, "blue": 322, "red": 291},
+  {"n": 2, "par": 4, "hcp": 5, "white": 351, "yellow": 318, "blue": 311, "red": 277},
+  {"n": 3, "par": 5, "hcp": 9, "white": 493, "yellow": 472, "blue": 467, "red": 412},
+  {"n": 4, "par": 3, "hcp": 17, "white": 172, "yellow": 163, "blue": 143, "red": 133},
+  {"n": 5, "par": 4, "hcp": 15, "white": 346, "yellow": 315, "blue": 307, "red": 288},
+  {"n": 6, "par": 4, "hcp": 3, "white": 353, "yellow": 315, "blue": 309, "red": 268},
+  {"n": 7, "par": 4, "hcp": 1, "white": 422, "yellow": 383, "blue": 376, "red": 331},
+  {"n": 8, "par": 3, "hcp": 13, "white": 191, "yellow": 170, "blue": 163, "red": 136},
+  {"n": 9, "par": 5, "hcp": 11, "white": 511, "yellow": 479, "blue": 442, "red": 401},
+  {"n": 10, "par": 4, "hcp": 4, "white": 393, "yellow": 361, "blue": 353, "red": 326},
+  {"n": 11, "par": 4, "hcp": 2, "white": 431, "yellow": 390, "blue": 382, "red": 348},
+  {"n": 12, "par": 5, "hcp": 8, "white": 498, "yellow": 464, "blue": 457, "red": 429},
+  {"n": 13, "par": 3, "hcp": 12, "white": 146, "yellow": 136, "blue": 114, "red": 104},
+  {"n": 14, "par": 5, "hcp": 18, "white": 440, "yellow": 404, "blue": 397, "red": 371},
+  {"n": 15, "par": 4, "hcp": 16, "white": 303, "yellow": 284, "blue": 277, "red": 258},
+  {"n": 16, "par": 4, "hcp": 10, "white": 322, "yellow": 285, "blue": 275, "red": 223},
+  {"n": 17, "par": 3, "hcp": 14, "white": 171, "yellow": 139, "blue": 129, "red": 111},
+  {"n": 18, "par": 4, "hcp": 6, "white": 367, "yellow": 342, "blue": 334, "red": 312}
+ ]
+}

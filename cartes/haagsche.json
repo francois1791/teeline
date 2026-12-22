@@ -1,0 +1,41 @@
+{
+ "parcours": "haagsche",
+ "nom": "Koninklijke Haagsche Golf & Country Club",
+ "lieu": "Wassenaar (Hollande-Méridionale), Pays-Bas",
+ "site": "https://khgcc.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22971-koninklijke-haagsche-golf-country-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 461, "yellow": 443, "blue": 443, "red": 431, "orange": 374},
+  {"n": 2, "par": 4, "hcp": 7, "white": 352, "yellow": 339, "blue": 298, "red": 291, "orange": 291},
+  {"n": 3, "par": 4, "hcp": 5, "white": 348, "yellow": 317, "blue": 299, "red": 299, "orange": 184},
+  {"n": 4, "par": 3, "hcp": 11, "white": 199, "yellow": 161, "blue": 149, "red": 149, "orange": 127},
+  {"n": 5, "par": 5, "hcp": 15, "white": 448, "yellow": 432, "blue": 402, "red": 375, "orange": 372},
+  {"n": 6, "par": 4, "hcp": 1, "white": 428, "yellow": 386, "blue": 332, "red": 332, "orange": 283},
+  {"n": 7, "par": 4, "hcp": 9, "white": 351, "yellow": 293, "blue": 293, "red": 280, "orange": 247},
+  {"n": 8, "par": 3, "hcp": 17, "white": 207, "yellow": 185, "blue": 160, "red": 160, "orange": 125},
+  {"n": 9, "par": 4, "hcp": 3, "white": 329, "yellow": 319, "blue": 284, "red": 255, "orange": 255},
+  {"n": 10, "par": 5, "hcp": 12, "white": 445, "yellow": 430, "blue": 408, "red": 388, "orange": 388},
+  {"n": 11, "par": 4, "hcp": 6, "white": 377, "yellow": 350, "blue": 330, "red": 299, "orange": 247},
+  {"n": 12, "par": 3, "hcp": 16, "white": 153, "yellow": 143, "blue": 122, "red": 122, "orange": 82},
+  {"n": 13, "par": 4, "hcp": 2, "white": 378, "yellow": 343, "blue": 312, "red": 303, "orange": 239},
+  {"n": 14, "par": 4, "hcp": 10, "white": 389, "yellow": 313, "blue": 270, "red": 270, "orange": 270},
+  {"n": 15, "par": 4, "hcp": 4, "white": 387, "yellow": 340, "blue": 340, "red": 319, "orange": 236},
+  {"n": 16, "par": 4, "hcp": 14, "white": 353, "yellow": 263, "blue": 263, "red": 243, "orange": 230},
+  {"n": 17, "par": 3, "hcp": 18, "white": 147, "yellow": 138, "blue": 138, "red": 119, "orange": 119},
+  {"n": 18, "par": 5, "hcp": 8, "white": 499, "yellow": 462, "blue": 445, "red": 426, "orange": 426}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "kennemer",
+ "nom": "Kennemer Golf & Country Club (Pennink et Colt)",
+ "lieu": "Zandvoort (Hollande-Septentrionale), Pays-Bas",
+ "site": "https://kennemergolf.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22985-kennemer-golf-country-club-b-c-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 411, "yellow": 387, "blue": 329, "red": 329},
+  {"n": 2, "par": 3, "hcp": 17, "white": 144, "yellow": 126, "blue": 126, "red": 109},
+  {"n": 3, "par": 5, "hcp": 1, "white": 475, "yellow": 470, "blue": 443, "red": 428},
+  {"n": 4, "par": 4, "hcp": 11, "white": 301, "yellow": 292, "blue": 292, "red": 266},
+  {"n": 5, "par": 4, "hcp": 5, "white": 304, "yellow": 290, "blue": 290, "red": 255},
+  {"n": 6, "par": 5, "hcp": 15, "white": 476, "yellow": 427, "blue": 379, "red": 370},
+  {"n": 7, "par": 4, "hcp": 9, "white": 334, "yellow": 328, "blue": 296, "red": 254},
+  {"n": 8, "par": 3, "hcp": 13, "white": 178, "yellow": 154, "blue": 154, "red": 135},
+  {"n": 9, "par": 4, "hcp": 3, "white": 383, "yellow": 374, "blue": 350, "red": 303},
+  {"n": 10, "par": 4, "hcp": 14, "white": 328, "yellow": 305, "blue": 286, "red": 242},
+  {"n": 11, "par": 4, "hcp": 4, "white": 427, "yellow": 402, "blue": 360, "red": 336},
+  {"n": 12, "par": 5, "hcp": 10, "white": 497, "yellow": 464, "blue": 464, "red": 410},
+  {"n": 13, "par": 4, "hcp": 8, "white": 342, "yellow": 290, "blue": 290, "red": 275},
+  {"n": 14, "par": 4, "hcp": 2, "white": 351, "yellow": 331, "blue": 308, "red": 282},
+  {"n": 15, "par": 3, "hcp": 16, "white": 155, "yellow": 130, "blue": 130, "red": 110},
+  {"n": 16, "par": 5, "hcp": 18, "white": 434, "yellow": 426, "blue": 426, "red": 404},
+  {"n": 17, "par": 3, "hcp": 12, "white": 152, "yellow": 134, "blue": 134, "red": 130},
+  {"n": 18, "par": 4, "hcp": 6, "white": 366, "yellow": 348, "blue": 330, "red": 303}
+ ]
+}

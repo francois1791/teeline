@@ -1,0 +1,39 @@
+{
+ "id": "cleydael",
+ "nom": "Cleydael Golf & Country Club",
+ "club_court": "Cleydael",
+ "court": "Cleydael",
+ "ville": "Aartselaar",
+ "zone": "Anvers",
+ "pays": "Belgique",
+ "region": "Province d'Anvers",
+ "cle": "golfCleydael",
+ "osm": {
+  "fichier": "cleydael-golf-en-country-club-w22976831.osm",
+  "way": "22976831"
+ },
+ "trous": {
+  "1": "1456745017",
+  "2": "1456748386",
+  "3": "1456835224",
+  "4": "1456857663",
+  "5": "1457074655",
+  "6": "1457088708",
+  "7": "1457096456",
+  "8": "1457098112",
+  "9": "1457100096",
+  "10": "1457103259",
+  "11": "1457107625",
+  "12": "1457110874",
+  "13": "1457131371",
+  "14": "1457134144",
+  "15": "1457137224",
+  "16": "1457142325",
+  "17": "1457142307",
+  "18": "1304293771"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3238870079"
+}

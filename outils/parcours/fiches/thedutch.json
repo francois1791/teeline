@@ -1,0 +1,40 @@
+{
+ "id": "thedutch",
+ "nom": "The Dutch",
+ "club_court": "The Dutch",
+ "court": "The Dutch",
+ "ville": "Spijk",
+ "zone": "Gueldre",
+ "pays": "Pays-Bas",
+ "region": "Gueldre",
+ "cle": "golfThedutch",
+ "osm": {
+  "fichier": "the-dutch-r4428605.osm",
+  "rel": "4428605"
+ },
+ "trous": {
+  "1": "1155737837",
+  "2": "1155737843",
+  "3": "1155737844",
+  "4": "1155737845",
+  "5": "1155737841",
+  "6": "1155737842",
+  "7": "1155737846",
+  "8": "1155737838",
+  "9": "1155737839",
+  "10": "1155737835",
+  "11": "1155737834",
+  "12": "1155737832",
+  "13": "1155737831",
+  "14": "1155737836",
+  "15": "1155737830",
+  "16": "1155737833",
+  "17": "1156890898",
+  "18": "1155737840"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31883399120",
+ "note_carte": "Sur place, les départs portent un nom : blanc = Dutch Futures, jaune = Scotland, bleu = The Dutch, rouge = Tartan."
+}

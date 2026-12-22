@@ -1,0 +1,40 @@
+{
+ "id": "rosendaelsche",
+ "nom": "Rosendaelsche Golfclub",
+ "club_court": "Rosendaelsche",
+ "court": "Rosendaelsche",
+ "ville": "Arnhem",
+ "zone": "Gueldre",
+ "pays": "Pays-Bas",
+ "region": "Gueldre",
+ "cle": "golfRosendaelsche",
+ "osm": {
+  "fichier": "rosendaelsche-golfclub-w6320865.osm",
+  "way": "6320865"
+ },
+ "trous": {
+  "1": "477128093",
+  "2": "477176752",
+  "3": "477176738",
+  "4": "477176725",
+  "5": "477176717",
+  "6": "477176682",
+  "7": "477176666",
+  "8": "477176716",
+  "9": "477176652",
+  "10": "477176715",
+  "11": "477176724",
+  "12": "477176622",
+  "13": "477176615",
+  "14": "477176723",
+  "15": "477176720",
+  "16": "477176591",
+  "17": "477176713",
+  "18": "477176714"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31264421438",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 65, jaune = 60, bleu = 55, rouge = 51, orange = 46."
+}
