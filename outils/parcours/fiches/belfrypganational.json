@@ -36,5 +36,6 @@
  "relief": "uk",
  "borner_departs": true,
  "contour_trous": 75,
- "tel": "+441675238600"
+ "tel": "+441675238600",
+ "attente": "fairways absents d'OpenStreetMap (sauf le trou 1) et pas de photo libre pour les tracer"
 }

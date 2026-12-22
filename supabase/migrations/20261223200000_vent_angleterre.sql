@@ -1,0 +1,27 @@
+-- Vent des parcours ajoutés le 22/12 (Angleterre). Écrit par outils/parcours/vent_sql.py.
+insert into public.vent (parcours, lat, lon) values
+  ('sunningdaleold', 51.3819, -0.6353),
+  ('sunningdalenew', 51.3815, -0.6313),
+  ('wentworthwest', 51.3957, -0.6033),
+  ('westerham', 51.2671, 0.0962),
+  ('chelsfieldlakes', 51.3488, 0.1211),
+  ('cobtree', 51.3033, 0.5070),
+  ('royalstgeorges', 51.2759, 1.3754),
+  ('royalcinqueports', 51.2487, 1.3936),
+  ('silvermere', 51.3361, -0.4508),
+  ('pyrfordlakes', 51.3163, -0.4948),
+  ('waltonheathold', 51.2692, -0.2359),
+  ('abbeyhill', 52.0443, -0.8118),
+  ('richingspark', 51.4977, -0.5196),
+  ('hamptoncourt', 51.3971, -0.3269),
+  ('shirelondon', 51.6664, -0.2165),
+  ('thegrove', 51.6764, -0.4349),
+  ('heron', 51.5887, 0.3681),
+  ('manorhouse', 51.4995, -2.2359),
+  ('stenodoc', 50.5536, -4.9217),
+  ('sauntoneast', 51.1101, -4.2017),
+  ('belfrybrabazon', 52.5587, -1.7361),
+  ('formby', 53.5725, -3.0813),
+  ('ganton', 54.1864, -0.4956),
+  ('woodhallspa', 53.1608, -0.1936)
+on conflict (parcours) do update set lat = excluded.lat, lon = excluded.lon;
