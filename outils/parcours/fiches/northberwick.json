@@ -1,0 +1,40 @@
+{
+ "id": "northberwick",
+ "nom": "The North Berwick Golf Club",
+ "parcours": "West Links",
+ "club_court": "North Berwick",
+ "court": "North Berwick",
+ "ville": "North Berwick",
+ "zone": "East Lothian",
+ "pays": "Écosse",
+ "region": "Lothian",
+ "cle": "golfNorthberwick",
+ "osm": {
+  "fichier": "the-north-berwick-golf-club-w44698834.osm",
+  "way": "44698834"
+ },
+ "trous": {
+  "1": "810588752",
+  "2": "810588753",
+  "3": "810588754",
+  "4": "810588755",
+  "5": "810588756",
+  "6": "810588757",
+  "7": "810588758",
+  "8": "810588759",
+  "9": "810588760",
+  "10": "810588761",
+  "11": "810588762",
+  "12": "810588763",
+  "13": "810588764",
+  "14": "810588765",
+  "15": "810588766",
+  "16": "810588767",
+  "17": "810588768",
+  "18": "810588769"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441620895040"
+}

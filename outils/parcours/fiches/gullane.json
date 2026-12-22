@@ -1,0 +1,41 @@
+{
+ "id": "gullane",
+ "nom": "Gullane Golf Club",
+ "parcours": "No. 1",
+ "club_court": "Gullane",
+ "court": "Gullane No. 1",
+ "ville": "Gullane",
+ "zone": "East Lothian",
+ "pays": "Écosse",
+ "region": "Lothian",
+ "cle": "golfGullane",
+ "osm": {
+  "fichier": "gullane-golf-club-w1083233390.osm",
+  "way": "1083233390"
+ },
+ "trous": {
+  "1": "875640878",
+  "2": "875640879",
+  "3": "875640917",
+  "4": "875640982",
+  "5": "875640983",
+  "6": "875640984",
+  "7": "875640985",
+  "8": "875640980",
+  "9": "875640979",
+  "10": "875640978",
+  "11": "875640977",
+  "12": "875640956",
+  "13": "875640946",
+  "14": "875640935",
+  "15": "875640932",
+  "16": "875640981",
+  "17": "875640901",
+  "18": "875640880"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441620842255",
+ "note_carte": "Sur place, les départs bleus de cette carte portent le nom « Championship »."
+}

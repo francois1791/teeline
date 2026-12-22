@@ -1,0 +1,40 @@
+{
+ "parcours": "royalstdavids",
+ "nom": "Royal St David's Golf Club",
+ "lieu": "Harlech (Gwynedd), Pays de Galles",
+ "site": "https://www.royalstdavids.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/20427-royal-st-davids-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "blue": 402, "white": 402, "yellow": 391, "red": 386},
+  {"n": 2, "par": 4, "hcp": 14, "blue": 340, "white": 315, "yellow": 310, "red": 299},
+  {"n": 3, "par": 4, "hcp": 2, "blue": 427, "white": 427, "yellow": 415, "red": 355},
+  {"n": 4, "par": 3, "hcp": 16, "blue": 171, "white": 171, "yellow": 168, "red": 147},
+  {"n": 5, "par": 4, "hcp": 12, "blue": 363, "white": 344, "yellow": 337, "red": 332},
+  {"n": 6, "par": 4, "hcp": 8, "blue": 364, "white": 336, "yellow": 324, "red": 306},
+  {"n": 7, "par": 5, "hcp": 4, "blue": 472, "white": 442, "yellow": 430, "red": 397},
+  {"n": 8, "par": 5, "hcp": 10, "blue": 474, "white": 454, "yellow": 446, "red": 424},
+  {"n": 9, "par": 3, "hcp": 18, "blue": 165, "white": 157, "yellow": 150, "red": 140},
+  {"n": 10, "par": 4, "hcp": 1, "blue": 419, "white": 379, "yellow": 376, "red": 378},
+  {"n": 11, "par": 3, "hcp": 17, "blue": 139, "white": 132, "yellow": 121, "red": 107},
+  {"n": 12, "par": 4, "hcp": 9, "blue": 397, "white": 397, "yellow": 376, "red": 351},
+  {"n": 13, "par": 4, "hcp": 5, "blue": 426, "white": 407, "yellow": 404, "red": 400},
+  {"n": 14, "par": 3, "hcp": 13, "blue": 202, "white": 202, "yellow": 191, "red": 121},
+  {"n": 15, "par": 4, "hcp": 3, "blue": 401, "white": 390, "yellow": 383, "red": 365},
+  {"n": 16, "par": 4, "hcp": 11, "blue": 322, "white": 322, "yellow": 316, "red": 259},
+  {"n": 17, "par": 4, "hcp": 7, "blue": 394, "white": 394, "yellow": 380, "red": 369},
+  {"n": 18, "par": 3, "hcp": 15, "blue": 184, "white": 184, "yellow": 173, "red": 153}
+ ]
+}

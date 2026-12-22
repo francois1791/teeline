@@ -1,0 +1,39 @@
+{
+ "parcours": "standrewsold",
+ "nom": "St Andrews Links (Old Course)",
+ "lieu": "St Andrews (Fife), Écosse",
+ "site": "https://standrews.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17192-st-andrews-links-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "blue",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 336, "blue": 325, "yellow": 316},
+  {"n": 2, "par": 4, "hcp": 6, "white": 366, "blue": 352, "yellow": 336},
+  {"n": 3, "par": 4, "hcp": 16, "white": 335, "blue": 315, "yellow": 294},
+  {"n": 4, "par": 4, "hcp": 8, "white": 378, "blue": 368, "yellow": 363},
+  {"n": 5, "par": 5, "hcp": 2, "white": 475, "blue": 465, "yellow": 422},
+  {"n": 6, "par": 4, "hcp": 12, "white": 336, "blue": 327, "yellow": 296},
+  {"n": 7, "par": 4, "hcp": 4, "white": 328, "blue": 317, "yellow": 311},
+  {"n": 8, "par": 3, "hcp": 14, "white": 155, "blue": 144, "yellow": 131},
+  {"n": 9, "par": 4, "hcp": 18, "white": 319, "blue": 265, "yellow": 240},
+  {"n": 10, "par": 4, "hcp": 15, "white": 312, "blue": 283, "yellow": 271},
+  {"n": 11, "par": 3, "hcp": 7, "white": 158, "blue": 150, "yellow": 141},
+  {"n": 12, "par": 4, "hcp": 3, "white": 283, "blue": 277, "yellow": 273},
+  {"n": 13, "par": 4, "hcp": 11, "white": 379, "blue": 358, "yellow": 347},
+  {"n": 14, "par": 5, "hcp": 1, "white": 482, "blue": 470, "yellow": 450},
+  {"n": 15, "par": 4, "hcp": 9, "white": 379, "blue": 358, "yellow": 337},
+  {"n": 16, "par": 4, "hcp": 13, "white": 345, "blue": 316, "yellow": 299},
+  {"n": 17, "par": 4, "hcp": 5, "white": 411, "blue": 390, "yellow": 381},
+  {"n": 18, "par": 4, "hcp": 17, "white": 324, "blue": 335, "yellow": 316}
+ ]
+}

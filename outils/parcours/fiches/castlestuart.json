@@ -1,0 +1,41 @@
+{
+ "id": "castlestuart",
+ "nom": "Cabot Highlands",
+ "parcours": "Castle Stuart",
+ "club_court": "Castle Stuart",
+ "court": "Castle Stuart",
+ "ville": "Inverness",
+ "zone": "Highlands",
+ "pays": "Écosse",
+ "region": "Highlands",
+ "cle": "golfCastlestuart",
+ "osm": {
+  "fichier": "castle-stuart-golf-links-w246543234.osm",
+  "way": "246543234"
+ },
+ "trous": {
+  "1": "812829331",
+  "2": "768522673",
+  "3": "768522674",
+  "4": "768522675",
+  "5": "768522676",
+  "6": "768522677",
+  "7": "768522678",
+  "8": "768522679",
+  "9": "768522680",
+  "10": "768522681",
+  "11": "768522682",
+  "12": "768522683",
+  "13": "768522686",
+  "14": "768522687",
+  "15": "768522688",
+  "16": "768522685",
+  "17": "768522684",
+  "18": "768522689"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441463796111",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

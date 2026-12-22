@@ -1,0 +1,40 @@
+{
+ "id": "gleneaglesking",
+ "nom": "Gleneagles",
+ "parcours": "King's Course",
+ "club_court": "Gleneagles",
+ "court": "Gleneagles King's",
+ "ville": "Auchterarder",
+ "zone": "Perthshire",
+ "pays": "Écosse",
+ "region": "Tayside",
+ "cle": "golfGleneaglesking",
+ "osm": {
+  "fichier": "gleneagles-golf-resort-w269353306.osm",
+  "way": "269353306"
+ },
+ "trous": {
+  "1": "863813972",
+  "2": "863813973",
+  "3": "863813974",
+  "4": "863813975",
+  "5": "863813976",
+  "6": "863813977",
+  "7": "863813978",
+  "8": "863813979",
+  "9": "863813980",
+  "10": "863813981",
+  "11": "863813982",
+  "12": "863813983",
+  "13": "863813984",
+  "14": "863813985",
+  "15": "863813986",
+  "16": "863813987",
+  "17": "863813988",
+  "18": "863813989"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441764662231"
+}

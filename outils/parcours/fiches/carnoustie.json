@@ -1,0 +1,41 @@
+{
+ "id": "carnoustie",
+ "nom": "Carnoustie Golf Links",
+ "parcours": "Championship Course",
+ "club_court": "Carnoustie",
+ "court": "Carnoustie",
+ "ville": "Carnoustie",
+ "zone": "Angus",
+ "pays": "Écosse",
+ "region": "Tayside",
+ "cle": "golfCarnoustie",
+ "osm": {
+  "fichier": "the-carnoustie-championship-course-w1459805268.osm",
+  "way": "1459805268"
+ },
+ "trous": {
+  "1": "1321839789",
+  "2": "1321872736",
+  "3": "1321874606",
+  "4": "1321936307",
+  "5": "1321956240",
+  "6": "1321959649",
+  "7": "1321964454",
+  "8": "1321965488",
+  "9": "1321967046",
+  "10": "1321993744",
+  "11": "1321994980",
+  "12": "1321995851",
+  "13": "1322079842",
+  "14": "1322086482",
+  "15": "1322100072",
+  "16": "1322103556",
+  "17": "1322106330",
+  "18": "1322108476"
+ },
+ "relief": "ecn",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441241802270",
+ "note_carte": "Sur place, les départs bleus de cette carte sont verts."
+}

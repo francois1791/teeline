@@ -1,0 +1,39 @@
+{
+ "id": "royalstdavids",
+ "nom": "Royal St David's Golf Club",
+ "club_court": "Royal St David's",
+ "court": "Royal St David's",
+ "ville": "Harlech",
+ "zone": "Gwynedd",
+ "pays": "Pays de Galles",
+ "region": "Galles du Nord",
+ "cle": "golfRoyalstdavids",
+ "osm": {
+  "fichier": "royal-saint-davids-golf-course-w71230368.osm",
+  "way": "71230368"
+ },
+ "trous": {
+  "1": "975033701",
+  "2": "975717248",
+  "3": "975722637",
+  "4": "976058980",
+  "5": "976383047",
+  "6": "976722776",
+  "7": "976727848",
+  "8": "976737153",
+  "9": "977348997",
+  "10": "977351543",
+  "11": "977356849",
+  "12": "977360349",
+  "13": "977364344",
+  "14": "977531321",
+  "15": "977537274",
+  "16": "977629985",
+  "17": "978140549",
+  "18": "977635212"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441766780361"
+}

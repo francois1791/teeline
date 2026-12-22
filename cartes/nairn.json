@@ -1,0 +1,40 @@
+{
+ "parcours": "nairn",
+ "nom": "The Nairn Golf Club (Championship Course)",
+ "lieu": "Nairn (Highlands), Écosse",
+ "site": "https://www.nairngolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16576-the-nairn-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "blue",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "black": 381, "white": 374, "blue": 366, "yellow": 338},
+  {"n": 2, "par": 4, "hcp": 4, "black": 438, "white": 412, "blue": 396, "yellow": 371},
+  {"n": 3, "par": 4, "hcp": 14, "black": 376, "white": 339, "blue": 330, "yellow": 315},
+  {"n": 4, "par": 3, "hcp": 18, "black": 153, "white": 142, "blue": 123, "yellow": 121},
+  {"n": 5, "par": 4, "hcp": 2, "black": 350, "white": 345, "blue": 339, "yellow": 255},
+  {"n": 6, "par": 3, "hcp": 8, "black": 176, "white": 164, "blue": 155, "yellow": 125},
+  {"n": 7, "par": 5, "hcp": 16, "black": 550, "white": 486, "blue": 440, "yellow": 398},
+  {"n": 8, "par": 4, "hcp": 6, "black": 322, "white": 295, "blue": 271, "yellow": 252},
+  {"n": 9, "par": 4, "hcp": 12, "black": 326, "white": 294, "blue": 275, "yellow": 251},
+  {"n": 10, "par": 5, "hcp": 9, "black": 487, "white": 451, "blue": 447, "yellow": 423},
+  {"n": 11, "par": 3, "hcp": 17, "black": 165, "white": 144, "blue": 139, "yellow": 129},
+  {"n": 12, "par": 4, "hcp": 5, "black": 424, "white": 403, "blue": 377, "yellow": 366},
+  {"n": 13, "par": 4, "hcp": 1, "black": 391, "white": 383, "blue": 374, "yellow": 367},
+  {"n": 14, "par": 3, "hcp": 13, "black": 205, "white": 194, "blue": 182, "yellow": 166},
+  {"n": 15, "par": 4, "hcp": 7, "black": 277, "white": 277, "blue": 257, "yellow": 201},
+  {"n": 16, "par": 4, "hcp": 3, "black": 383, "white": 377, "blue": 364, "yellow": 352},
+  {"n": 17, "par": 4, "hcp": 15, "black": 341, "white": 328, "blue": 319, "yellow": 304},
+  {"n": 18, "par": 5, "hcp": 11, "black": 501, "white": 466, "blue": 448, "yellow": 407}
+ ]
+}

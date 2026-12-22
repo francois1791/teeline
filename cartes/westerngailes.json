@@ -1,0 +1,40 @@
+{
+ "parcours": "westerngailes",
+ "nom": "Western Gailes Golf Club",
+ "lieu": "Irvine (Ayrshire), Écosse",
+ "site": "https://www.westerngailes.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17213-western-gailes-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "blue": 283, "white": 283, "yellow": 277, "red": 273},
+  {"n": 2, "par": 4, "hcp": 3, "blue": 397, "white": 397, "yellow": 369, "red": 363},
+  {"n": 3, "par": 4, "hcp": 11, "blue": 354, "white": 337, "yellow": 285, "red": 262},
+  {"n": 4, "par": 4, "hcp": 9, "blue": 381, "white": 325, "yellow": 304, "red": 297},
+  {"n": 5, "par": 4, "hcp": 1, "blue": 457, "white": 414, "yellow": 393, "red": 373},
+  {"n": 6, "par": 5, "hcp": 5, "blue": 455, "white": 455, "yellow": 430, "red": 369},
+  {"n": 7, "par": 3, "hcp": 15, "blue": 181, "white": 156, "yellow": 140, "red": 129},
+  {"n": 8, "par": 4, "hcp": 7, "blue": 359, "white": 334, "yellow": 320, "red": 236},
+  {"n": 9, "par": 4, "hcp": 17, "blue": 307, "white": 307, "yellow": 271, "red": 263},
+  {"n": 10, "par": 4, "hcp": 14, "blue": 319, "white": 318, "yellow": 279, "red": 208},
+  {"n": 11, "par": 4, "hcp": 2, "blue": 436, "white": 407, "yellow": 379, "red": 321},
+  {"n": 12, "par": 4, "hcp": 8, "blue": 430, "white": 399, "yellow": 369, "red": 319},
+  {"n": 13, "par": 3, "hcp": 18, "blue": 141, "white": 129, "yellow": 120, "red": 114},
+  {"n": 14, "par": 5, "hcp": 6, "blue": 541, "white": 514, "yellow": 482, "red": 389},
+  {"n": 15, "par": 3, "hcp": 16, "blue": 177, "white": 177, "yellow": 153, "red": 147},
+  {"n": 16, "par": 4, "hcp": 10, "blue": 391, "white": 369, "yellow": 327, "red": 283},
+  {"n": 17, "par": 4, "hcp": 4, "blue": 430, "white": 405, "yellow": 372, "red": 365},
+  {"n": 18, "par": 4, "hcp": 12, "blue": 372, "white": 345, "yellow": 314, "red": 262}
+ ]
+}

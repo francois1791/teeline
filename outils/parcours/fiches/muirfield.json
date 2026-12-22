@@ -1,0 +1,40 @@
+{
+ "id": "muirfield",
+ "nom": "Muirfield",
+ "club_court": "Muirfield",
+ "court": "Muirfield",
+ "ville": "Gullane",
+ "zone": "East Lothian",
+ "pays": "Écosse",
+ "region": "Lothian",
+ "cle": "golfMuirfield",
+ "osm": {
+  "fichier": "muirfield-w101336384.osm",
+  "way": "101336384"
+ },
+ "trous": {
+  "1": "1455548798",
+  "2": "1455548799",
+  "3": "1455548800",
+  "4": "1455548801",
+  "5": "1455548802",
+  "6": "1455548803",
+  "7": "1455548804",
+  "8": "1455548805",
+  "9": "1455548806",
+  "10": "1455548807",
+  "11": "1455548808",
+  "12": "1455548809",
+  "13": "1455548810",
+  "14": "1455548811",
+  "15": "1455548812",
+  "16": "1455548813",
+  "17": "1455548814",
+  "18": "1455548815"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441620842123",
+ "note_carte": "Sur place, les départs jaunes de cette carte portent le nom « Boxes »."
+}

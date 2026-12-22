@@ -1,0 +1,39 @@
+{
+ "id": "royalporthcawl",
+ "nom": "Royal Porthcawl Golf Club",
+ "club_court": "Royal Porthcawl",
+ "court": "Royal Porthcawl",
+ "ville": "Porthcawl",
+ "zone": "Bridgend",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfRoyalporthcawl",
+ "osm": {
+  "fichier": "royal-porthcawl-golf-club-w115557910.osm",
+  "way": "115557910"
+ },
+ "trous": {
+  "1": "934340614",
+  "2": "934340625",
+  "3": "934341961",
+  "4": "934344956",
+  "5": "934347522",
+  "6": "934368945",
+  "7": "934372033",
+  "8": "934393790",
+  "9": "934407652",
+  "10": "934410734",
+  "11": "934414428",
+  "12": "934418389",
+  "13": "934421470",
+  "14": "934423377",
+  "15": "934427469",
+  "16": "934592807",
+  "17": "934592828",
+  "18": "934609973"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441656782251"
+}
