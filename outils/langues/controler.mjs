@@ -17,6 +17,8 @@ const argv = process.argv.slice(2), opt = n => { const i = argv.indexOf(n); retu
 const APP = path.resolve(opt('--app') || path.join(RACINE, 'beta'));
 
 // règles d'écriture par langue (typographie)
+// un nombre à point suivi d'une unité (« 0.5 m ») ; « CC BY 4.0 » et « v3.0 » n'en sont pas
+const POINT = /\d\.\d+ ?(m|km|yd|mi|%)(?![\w-])/;
 const REGLES = {
   en: [
     [/['"]/, `apostrophe ou guillemet droit : écrire ’ “ ”`],
@@ -24,7 +26,31 @@ const REGLES = {
     [/[ \u00a0\u202f][:;?!%]/, `espace avant : ; ? ! ou % (habitude française)`],
     [/\d,\d(?!\d{2}\b)/, `virgule décimale : écrire un point (0.5)`],
   ],
+  de: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ „ “`],
+    [/[«»”]/, `guillemets d'une autre langue : écrire „ “`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
+  es: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ « »`],
+    [/[“”„]/, `guillemets d'une autre langue : écrire « »`],
+    [/« | »/, `espace à l'intérieur des guillemets : écrire «mot»`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [/^(?![^]*¿)[^]*\?/, `question sans ¿ au début`],
+    [/^(?![^]*¡)[^]*!/, `exclamation sans ¡ au début`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
+  it: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ « »`],
+    [/[“”„]/, `guillemets d'une autre langue : écrire « »`],
+    [/« | »/, `espace à l'intérieur des guillemets : écrire «parola»`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
 };
+// l'allemand met une majuscule à tous les noms : « coup » → « Schlag » n'est pas un écart
+const NOMS_EN_MAJUSCULE = new Set(['de']);
 const sansBalises = s => s.replace(/<[^>]*>/g, '');
 const balises = s => (s.match(/<[^>]*>/g) || []).sort().join('');
 const cases = s => [...new Set((s.match(/\{(\d+)\^?\}/g) || []).map(x => +x.replace(/\D/g, '')))].sort((x, y) => x - y);
@@ -44,6 +70,7 @@ function controler(code, R) {
   const ecrit = (cle, fr, s, pluriel) => {
     if (typeof s !== 'string') { E.push(`« ${cle} » : la traduction doit être un texte`); return; }
     if (s !== s.trim() || !s) E.push(`« ${cle} » : traduction vide, ou avec un espace au début ou à la fin`);
+    if (s.includes('|') && !fr.includes('|')) E.push(`« ${cle} » : une barre « | » dans « ${s} » (le sens écrit après la barre de la clé ne se recopie pas dans la traduction)`);
     const cf = cases(fr), cs = cases(s);
     for (const k of cs) if (!cf.includes(k)) E.push(`« ${cle} » : la traduction utilise {${k}}, que le texte français n'a pas`);
     for (const k of cf) if (!cs.includes(k)) av(cle, `la valeur {${k}} n'apparaît pas dans « ${s} »`);
@@ -54,7 +81,7 @@ function controler(code, R) {
     const lf = lettres(fr), ls = lettres(s), d1 = premier(fr), d2 = premier(s);
     if (lf.length > 1 && ls.length > 1 && lf === lf.toUpperCase() && ls !== ls.toUpperCase()) E.push(`« ${cle} » : le français est en capitales, pas « ${s} »`);
     // majuscule au début : comparée seulement quand les deux textes commencent par une lettre
-    else if (d1 && d2 && (d1 === d1.toUpperCase()) !== (d2 === d2.toUpperCase())) av(cle, `majuscule au début d'un côté seulement (« ${s} »)`);
+    else if (d1 && d2 && (d1 === d1.toUpperCase()) !== (d2 === d2.toUpperCase()) && !(NOMS_EN_MAJUSCULE.has(code) && d2 === d2.toUpperCase())) av(cle, `majuscule au début d'un côté seulement (« ${s} »)`);
     if (fin(fr) !== fin(s)) av(cle, `la ponctuation finale change (« ${s} »)`);
     const nf = sansBalises(fr).length, ns = sansBalises(s).length;
     if (ns > nf * 1.3 && ns - nf > 6) I.push([ns - nf, `${String(nf).padStart(3)} → ${String(ns).padStart(3)}  ${fr}  →  ${s}`]);

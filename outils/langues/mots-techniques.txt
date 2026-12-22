@@ -33,6 +33,7 @@ bug
 bunk
 bunker
 button
+bv
 ca
 cam
 carnet
@@ -189,6 +190,7 @@ main
 major
 maquette
 master
+mbr
 me
 membre
 menu
@@ -323,6 +325,7 @@ talus
 tanaka
 td
 tee
+tendu
 tg
 tonte
 topo

@@ -403,7 +403,7 @@ function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n
 /* ---------- accueil : bandeau master (à valider) ou contributeur (réponses) ---------- */
 export async function bandeau(box){if(!box)return;style();const p=profilLocal();box.innerHTML='';if(!ON||!p)return;
   try{if(estMaster(p)){const l=await compterAttente();if(!l||!l.length)return;const t=l[0];
-      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(quoi(t).toLowerCase()),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
+      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(TeeL.bas(quoi(t))),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
       box.firstChild.onclick=()=>ouvrirMaster();}
     else if(p.vip){const c=await client();const {data}=await c.from('releves').select('id,trou,genre,couleur,statut,vu_le').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(50);
       const n=(data||[]).filter(r=>r.statut!=='attente'&&!r.vu_le);if(!n.length)return;const v=n.filter(r=>r.statut==='valide').length,rf=n.length-v;

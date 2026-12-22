@@ -36,7 +36,7 @@ QUI=SOCIETE['nom'] if SOCIETE else EDITEUR
 
 # ------------------------------------------------------------------ Les langues
 # Les langues des pages, en plus du français : un fichier pages_<code>.py chacune (TEXTES, MOIS, DATE, NOTES, VOIR, RETOUR).
-LANGUES=['en']
+LANGUES=['en','de','es','it']
 MODS={c:importlib.import_module('pages_'+c) for c in LANGUES}
 LG='fr'          # la langue en cours d'écriture
 VUS=[]           # les textes français rencontrés, dans l'ordre des pages
@@ -56,7 +56,7 @@ def date(fichier):
     """« 21 décembre 2026 », écrit dans la langue en cours."""
     if LG=='fr': return MAJ[fichier]
     j,m,a=MAJ[fichier].split(' ')
-    return MODS[LG].DATE.format(j=j,m=MODS[LG].MOIS[m],a=a)
+    return MODS[LG].DATE.format(j=re.sub(r'\D','',j),m=MODS[LG].MOIS[m],a=a)      # « 1er » → « 1 »
 def tel(n):
     """Le numéro tel quel en français ; avec l'indicatif de la France pour un lecteur d'un autre pays."""
     return '+33 '+n[1:] if LG!='fr' and re.fullmatch(r'0\d( \d\d){4}',n) else n
@@ -383,8 +383,18 @@ def cond(langues=()):
 
 # ------------------------------------------------------------------ Contrôle des traductions
 # Les règles d'écriture de chaque langue, les mêmes que pour l'app (outils/langues/controler.mjs).
+POINT=r'\d\.\d+ ?(m|km|yd|mi|%)(?![\w-])'      # un nombre à point suivi d'une unité ; « CC BY 4.0 » et « v3.0 » n'en sont pas
+ESPACE=(r'[ \u00a0\u202f][:;?!]','espace avant : ; ? ou !')
 REGLES={'en':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ “ ”'),(r'[«»]','guillemets français « », écrire “ ”'),
-              (r'[ \u00a0\u202f][:;?!%]','espace avant : ; ? ! ou %'),(r'\d,\d(?!\d{2}\b)','virgule décimale, écrire un point')]}
+              (r'[ \u00a0\u202f][:;?!%]','espace avant : ; ? ! ou %'),(r'\d,\d(?!\d{2}\b)','virgule décimale, écrire un point')],
+        'de':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ „ “'),(r'[«»”]','guillemets d\'une autre langue, écrire „ “'),
+              ESPACE,(POINT,'point décimal, écrire une virgule')],
+        'es':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ « »'),(r'[“”„]','guillemets d\'une autre langue, écrire « »'),
+              (r'« | »','espace à l\'intérieur des guillemets, écrire «mot»'),ESPACE,
+              (r'^(?![\s\S]*¿)[\s\S]*\?','question sans ¿ au début'),(r'^(?![\s\S]*¡)[\s\S]*!','exclamation sans ¡ au début'),
+              (POINT,'point décimal, écrire une virgule')],
+        'it':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ « »'),(r'[“”„]','guillemets d\'une autre langue, écrire « »'),
+              (r'« | »','espace à l\'intérieur des guillemets, écrire «parola»'),ESPACE,(POINT,'point décimal, écrire une virgule')]}
 def fautes_de(c,fr,t):
     """Ce qui cloche dans la traduction t du texte fr : cases {n} ou balises différentes, écriture de la langue."""
     f=[]

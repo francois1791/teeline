@@ -4,7 +4,8 @@ Le français est écrit dans le code de l'app et reste la référence. Une autre
 `beta/langues/<code>.js`, qui donne pour chaque texte français sa traduction. Sans ce fichier, ou pour un texte
 qu'il n'a pas, l'app affiche le français : une traduction incomplète ne casse rien.
 
-Langue livrée : l'anglais britannique (`beta/langues/en.js`).
+Langues de l'app, en plus du français : l'anglais britannique (`en.js`), l'allemand (`de.js`), l'espagnol d'Espagne
+(`es.js`) et l'italien (`it.js`), dans `beta/langues/`. Un téléphone réglé dans une autre langue reçoit l'anglais.
 
 ## Comment l'app choisit sa langue
 
@@ -18,9 +19,11 @@ Langue livrée : l'anglais britannique (`beta/langues/en.js`).
 **L'app iPhone et l'app Android font de même.** Leur navigateur reçoit les langues du téléphone. Sur iPhone, ce sont
 les langues préférées des réglages, ou la langue choisie pour Tee Line dans Réglages › Tee Line (dans le code de
 WebKit : le réglage `AppleLanguages` de l'app, `AuxiliaryProcessProxyCocoa.mm`) ; un iPhone ne donne souvent que la
-première. `outils/ios-reglages.mjs`, lancé à chaque construction (`npm run ios`), déclare en plus le français et
-l'anglais à iOS (`CFBundleLocalizations` dans Info.plist) : c'est ce qui fait suivre les fenêtres d'iOS dans l'app
-(les boutons de la demande de position) et apparaître la ligne « Langue » dans Réglages › Tee Line.
+première. `outils/ios-reglages.mjs`, lancé à chaque construction (`npm run ios`), déclare en plus les langues de
+l'app à iOS (`CFBundleLocalizations` dans Info.plist) : c'est ce qui fait suivre les fenêtres d'iOS dans l'app
+(les boutons de la demande de position) et apparaître la ligne « Langue » dans Réglages › Tee Line. La phrase de
+la demande de position a un fichier par langue, `ios/App/App/<code>.lproj/InfoPlist.strings` ; le même outil
+inscrit dans le projet Xcode ceux des langues venues après l'anglais.
 
 **Les unités suivent la région du téléphone** (`TeeL.region`, `TeeL.yards`). Sans choix du joueur dans les Réglages,
 les distances partent en yards au Royaume-Uni, en Irlande et aux États-Unis. Le vent et les grandes distances
@@ -50,6 +53,8 @@ Règles :
   Pas de phrase collée par morceaux (`'Il reste ' + n + ' trous'`).
 - Jamais de pluriel bricolé (`'coup' + (n > 1 ? 's' : '')`) : `ttn`.
 - Dates et nombres : `toLocaleDateString(TeeL.loc, …)`, `TeeL.dec(3.5)` pour la virgule.
+- Un mot glissé au milieu d'une phrase perd sa majuscule avec `TeeL.bas(mot)`, jamais avec `.toLowerCase()` :
+  en allemand les noms gardent la leur.
 - Distances de jeu : `TeeU.f(m)` (mètres ou yards, voir la ligne « Distances » des Réglages).
 - Les balises fixes de `index.html` (textes, `aria-label`, `placeholder`, `title`, `alt`) s'écrivent en français,
   sans rien autour : `TeeL.page()` les traduit au démarrage. `translate="no"` met une balise à l'abri (le logo),
@@ -72,17 +77,20 @@ Dans ce dossier, après `npm install` (acorn, parse5) :
 | `node recenser.mjs` | compte les textes et les mots à traduire (`--tsv fichier` pour la liste complète) |
 | `node controler.mjs` | contrôle chaque langue : texte oublié, valeur `{0}` perdue, pluriel manquant, traduction orpheline, typographie. `--manquants` écrit les lignes à coller dans le fichier de langue, `--notes` montre les notes des parcours traduites, `--longs` les traductions nettement plus longues que le français |
 | `node planches.mjs` | parcourt l'app écran par écran dans chaque langue et photographie chaque écran (voir plus bas) |
-| `node essai-telephone.mjs` | ouvre l'app sur des téléphones simulés (français, britannique, allemand, app iPhone, app Android…) et vérifie la langue et les unités qu'elle prend toute seule. À relancer après tout changement du choix de la langue dans `langue.js` |
+| `node essai-telephone.mjs` | ouvre l'app sur des téléphones simulés (français, britannique, allemand, espagnol, italien, néerlandais, app iPhone, app Android…) et vérifie la langue et les unités qu'elle prend toute seule. À relancer après tout changement du choix de la langue dans `langue.js` |
 
 `reglages.mjs` contient ce que l'outil doit savoir de l'app (noms propres, tables laissées telles quelles, mots
 techniques). `retouches.txt` garde les endroits réglés à la main lors du premier balisage (pluriels, accords, le
 menu de langue, la grille des clubs) : chaque retouche est un « avant, après », aujourd'hui déjà posé dans `main`.
 
 **Après chaque changement de texte dans l'app** : `node baliser.mjs --ecrire`, puis `node controler.mjs`.
-Le contrôle doit finir par « Tout est traduit, rien à signaler ».
+Le contrôle doit finir par « Tout est traduit, rien à signaler » **pour chaque langue** : un texte nouveau se traduit
+dans les quatre fichiers de `beta/langues/`. `node controler.mjs --manquants` écrit les lignes à coller dans chacun.
+L'en-tête de chaque fichier donne ses règles (tutoiement, guillemets, mots des Règles de golf) ; le tableau
+« Le vocabulaire » plus bas les réunit.
 
 **Les quatre pages d'information** (Crédits, Mentions légales, Confidentialité, Conditions) ne s'écrivent pas dans
-`beta/` : leur français est dans `outils/pages/pages_info.py`, leur anglais dans `outils/pages/pages_en.py`, et
+`beta/` : leur français est dans `outils/pages/pages_info.py`, chaque traduction dans `outils/pages/pages_<code>.py`, et
 `node controler.mjs` les contrôle aussi (« pages d'information »). Mode d'emploi : `outils/pages/LISEZMOI.md`.
 
 ## Les planches : chaque écran, dans chaque langue
@@ -109,7 +117,7 @@ secondes : après avoir complété `planches-pareils.txt`, par exemple).
 D'ordinaire le téléphone simulé est français, et l'autre langue est celle que le joueur aurait choisie dans les Réglages.
 `--telephone en-GB` fait le passage de l'anglais sur un téléphone britannique qui n'a rien choisi : l'app doit
 prendre l'anglais toute seule, avec les yards, les miles et les mph. Avec un téléphone dans une langue que l'app
-n'a pas (`--telephone de-DE`), c'est encore le passage de l'anglais qui se fait sur ce téléphone : anglais et mètres.
+n'a pas (`--telephone nl-NL`), c'est encore le passage de l'anglais qui se fait sur ce téléphone : anglais et mètres.
 
 **Prouver que le français n'a pas bougé** : un passage sur main, un passage sur la branche, puis la comparaison.
 
@@ -125,12 +133,46 @@ textes), relancer.
 1. Copier `beta/langues/en.js` en `beta/langues/<code>.js`, traduire la colonne de droite, puis à la fin les `motifs`
    et les `mots` (notes des parcours) et les `lieux` (pays et régions qui ont un nom dans cette langue).
 2. Dans `beta/langue.js` : ajouter le code à `LANGUES` (avec sa région, pour les dates) et son nom à `NOMS`.
-   La ligne « Langue » des Réglages gagne la sienne toute seule. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs` :
-   l'app iPhone la déclarera à iOS à sa prochaine construction.
+   La ligne « Langue » des Réglages gagne la sienne toute seule. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs`
+   et écrire la phrase de la demande de position dans `ios/App/App/<code>.lproj/InfoPlist.strings` : l'app iPhone
+   déclarera la langue à iOS et inscrira ce fichier dans le projet Xcode à sa prochaine construction.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.
 4. Les pages d'information : créer `outils/pages/pages_<code>.py` sur le modèle de `pages_en.py` et ajouter le code à
    `LANGUES` dans `outils/pages/pages_info.py` (voir `outils/pages/LISEZMOI.md`).
-5. `node controler.mjs`, `node essai-telephone.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
+5. Les règles d'écriture de la langue (guillemets, espaces, ponctuation) : `REGLES` dans `controler.mjs`. Les phrases
+   attendues dans `essai-telephone.mjs` (un téléphone dans cette langue la reçoit).
+6. `node controler.mjs`, `node essai-telephone.mjs`, puis `node planches.mjs --langues fr,<code>` et relire la planche.
+
+## Le vocabulaire
+
+Les mots sont ceux des Règles de golf publiées dans chaque langue (R&A et fédérations, lues le 22 décembre 2026).
+Dans l'app on tutoie le joueur ; les pages d'information le vouvoient (« Sie », « usted », « Lei »), comme le français.
+
+| Français | English | Deutsch | Español | Italiano |
+|---|---|---|---|---|
+| parcours | course | Platz | campo | campo |
+| partie | round | Runde | vuelta | giro |
+| trou | hole | Loch | hoyo | buca |
+| départ (le lieu) | tee | Abschlag | salida | partenza, tee |
+| repères blancs, jaunes… | White, Yellow tees | Abschlag Weiß, Gelb | barras blancas, amarillas | tee bianchi, gialli |
+| drapeau | flag | Fahne | bandera | bandiera |
+| coup | shot | Schlag | golpe | colpo |
+| pénalité | penalty | Strafschlag | penalización | penalità |
+| zone à pénalité | penalty area | Penalty Area | área de penalización | area di penalità |
+| hors limites | out of bounds | Aus | fuera de límites | fuori limite |
+| dropper | drop | droppen | dropar | droppare |
+| carte de score | scorecard | Scorekarte | tarjeta | scorecard |
+| club | club | Schläger | palo | bastone |
+| bois, hybrides, fers | woods, hybrids, irons | Hölzer, Hybrids, Eisen | maderas, híbridos, hierros | legni, ibridi, ferri |
+| Repérage | Course preview | Platzübersicht | Reconocimiento | Ricognizione |
+| relevé (du contributeur) | reading | Messung | medición | rilievo |
+| contributeur | contributor | Mitwirkender | colaborador | contributore |
+| Réglages | Settings | Einstellungen | Ajustes | Impostazioni |
+| clé d'accès | passkey | Passkey | llave de acceso | passkey |
+
+Les clubs s'abrègent dans chaque langue (fer 7 : `F7`, `7i`, `E7`, `H7`, `F7` ; hybride 3 : `H3`, `3H`, `Hy3`, `Hb3`, `Ib3`).
+Les départements français restent en français ; les pays, les régions et les lieux étrangers qui ont un nom d'usage
+dans la langue sont dans la liste `lieux` de son fichier.
 
 ## Depuis que les balises sont dans main
 
