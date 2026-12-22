@@ -128,3 +128,7 @@ export function projeter(ou,s,calme){
   taille();const ro=window.ResizeObserver?new ResizeObserver(taille):null;if(ro)ro.observe(ou);
   if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('600 19px "IBM Plex Sans Condensed"'),document.fonts.load('500 13px "IBM Plex Mono"'),document.fonts.load('600 13px "IBM Plex Mono"')]).then(image,()=>{});
   return {duree:s.T,aller(v){t=v;image();},jouer(){if(calme||vit)return;vit=true;avant=performance.now();id=requestAnimationFrame(tour);},arreter(){vit=false;cancelAnimationFrame(id);},enlever(){vit=false;cancelAnimationFrame(id);ro&&ro.disconnect();ou.innerHTML='';}};}
+
+// le cadre d'une scène
+export const CSS=`.dS{position:relative;overflow:hidden;border:1px solid var(--ik);background:var(--pp);box-sizing:border-box;-webkit-user-select:none;user-select:none}
+.dS canvas{display:block}`;
