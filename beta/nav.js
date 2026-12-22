@@ -8,7 +8,7 @@
    l'adresse, état dans history.state). */
 (()=>{
 const $=id=>document.getElementById(id);
-const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part');}; // part : les réglages sont en train de sortir
+const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part')&&!e.classList.contains('bv');}; // part : les réglages sont en train de sortir ; bv : la bienvenue du premier lancement, on ne revient pas dessus
 const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false;e.click();return true;};
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
@@ -76,17 +76,18 @@ function layers(d){
 async function fond(d){
   for(const b in FONDS)if(+b!==d.b&&vis(FONDS[b][0]))(await FONDS[b][1]()).fermer(true);
   if(d.b&&!vis(FONDS[d.b][0]))(await FONDS[d.b][1]()).ouvrir(true);}
+let essai=0; // Précédent puis Suivant coup sur coup : seul le dernier compte
 function apply(d,dir){
-  if(!d)return;hold(1500);
+  if(!d)return;hold(1500);const n=++essai;
   const N=window.TEE_NAV;
-  if(d.s==='pick'){if(!vis('pick')){reload();return;}fond(d).catch(()=>{}).then(()=>{layers(d);settle(d,dir);});return;}
+  if(d.s==='pick'){if(!vis('pick')){reload();return;}fond(d).catch(()=>{}).then(()=>{if(n!==essai)return;layers(d);settle(d,dir);});return;}
   if(vis('pick')){const b=document.querySelector(`#pick [data-g="${d.g}"]`);want=d;if(b)b.click();else reload();return;}
   if(!N){want=d;return;} // l'app se charge : on finira quand elle sera prête
   if(N.cid!==d.g||N.rev()!==(d.r||'')){reload();return;} // autre parcours : il faut ses données
   const run=()=>{try{N.go(d);}catch(e){}layers(d);settle(d,dir);};
   const a=snap();if(dir&&d.s==='menu'&&a&&a.s!=='menu'&&window.teeSoft){hold(1800);teeSoft(run);}else run();} // retour au départ : fondu papier
-function settle(d,dir){
-  setTimeout(()=>{busy=0;quiet=0;const a=snap();if(!a)return;
+function settle(d,dir){const n=essai;
+  setTimeout(()=>{if(n!==essai)return;busy=0;quiet=0;const a=snap();if(!a)return;
     if(main(a)!==main(d)){const j=idx+dir;if(dir&&j>=0&&j<stack.length&&stack[j]){hold(800);history.go(dir);return;}} // impossible à rouvrir : on passe
     replace(a);},450);}
 

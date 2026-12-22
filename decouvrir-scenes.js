@@ -190,11 +190,14 @@ SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   return {h:PETIT,T,fixe:10.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
-    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);mot(18,88,tt('Se connecter'),{s:26,f:1});boite(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);bouton(18,176,W-36,50,tt('Recevoir le code'),{appui:va(t,3.1,3.2)*(1-va(t,3.35,3.5))});});
-    vu(1,()=>{mot(18,88,tt('Code envoyé'),{s:26,f:1});[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);boite(X,112,40,52,null,ici?AC:IK,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
+    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);mot(18,88,tt('Ton e-mail'),{s:26,f:1});arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
+    vu(1,()=>{mot(18,88,tt('Code envoyé'),{s:26,f:1});[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
     vu(2,()=>{const k=va(t,8,9.1),Y=[72,152,232],w=ressort(t,8.9,.6);filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Les parcours'),AC],[mix(Y[1],Y[2],k),tt('Découvrir'),PP]].forEach(([y,n0,col])=>{rond(30.5,y-10,col===AC?4.6:3.6,col,col===AC?null:IK,1.1);mot(52,y,n0,{s:30,f:1});});
       if(w>0&&t<12.6){const l=large(tt('Statistiques'),{s:30,f:1});rond(30.5,Y[1]-10,3.6*w,PP,IK,1.1);cadre(38,Y[1]-32,(l+20)*Math.min(1,w),44,()=>mot(52-(1-Math.min(1,w))*30,Y[1],tt('Statistiques'),{s:30,f:1}));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
+// le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres
+const arrondi=(x,y,w,h,fond,trait,r=14,e=1)=>{const g=toile(),P=[x+e/2,y+e/2,w-e,h-e];g.beginPath();g.roundRect?g.roundRect(...P,r):g.rect(...P);if(fond){g.fillStyle=fond;g.fill();}if(trait){g.strokeStyle=trait;g.lineWidth=e;g.stroke();}};
+const valider=(x,y,w,h,s,appui=0)=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,IK);mot(x+w/2,y+h/2+6.5,s,{s:19,f:1,col:PP,m:1});};
 
 // exactement la page de l'app : un message écrit, envoyé
 // deux messages l'un après l'autre : un problème, puis une suggestion ; le même geste de D secondes
@@ -203,11 +206,11 @@ SCENES.message=()=>{const D=8.4,MS=[tt('Trou 4 : ce bunker n’existe plus.'),tt
   dessin(t0){const t=t0%D,M=MS[Math.floor(t0/D)%2],n0=t>7.4?0:Math.max(0,Math.min(M.length,Math.floor((t-.9)/.075))),pa=va(t,5.1,5.9,k=>k*k*k),re=va(t,7.4,8.1,sort),b=[18,72,W-36,142];
     mot(18,46,tt('Signaler un problème'),{s:22,f:1});
     // le message part vers le haut à droite, une page neuve reste
-    boite(...b,null,IK);const g=toile();if(t<5.95||t>7.4){g.save();if(pa>0&&t<7.4){g.translate(b[0]+b[2]/2+pa*210,b[1]+b[3]/2-pa*260);g.rotate(pa*.35);g.scale(1-pa*.55,1-pa*.55);g.translate(-b[0]-b[2]/2,-b[1]-b[3]/2);boite(...b,PP,IK);}
+    arrondi(...b,null,IK);const g=toile();if(t<5.95||t>7.4){g.save();if(pa>0&&t<7.4){g.translate(b[0]+b[2]/2+pa*210,b[1]+b[3]/2-pa*260);g.rotate(pa*.35);g.scale(1-pa*.55,1-pa*.55);g.translate(-b[0]-b[2]/2,-b[1]-b[3]/2);arrondi(...b,PP,IK);}
       if(n0){const mots=M.slice(0,n0).split(' ');let X=b[0]+14,Y=b[1]+30,l=large(' ',{s:14}),L=M.split(' ');mots.forEach((m,i)=>{const w=large(L[i],{s:14});if(X+w>b[0]+b[2]-12){X=b[0]+14;Y+=23;}mot(X,Y,m,{s:14});X+=(i===mots.length-1?large(m,{s:14}):w)+(i===mots.length-1?0:l);});if(t%1<.55&&t<4.9)filet(X+1,Y-14,1.4,1,AC,19);}
       else mot(b[0]+14,b[1]+30,tt('Ce qui ne va pas, ou une idée'),{s:12.5,col:GRIS});g.restore();}
     if(t>=5.95&&t<=7.4)mot(b[0]+14,b[1]+30,tt('Ce qui ne va pas, ou une idée'),{s:12.5,col:GRIS});
-    bouton(18,228,W-36,48,tt('Envoyer'),{appui:va(t,4.8,4.9)*(1-va(t,5.05,5.2))});
+    valider(18,228,W-36,48,tt('Envoyer'),va(t,4.8,4.9)*(1-va(t,5.05,5.2)));
     const o=va(t,5.9,6.4,sort)*(1-re);if(o>0)cadre(0,282,W,30,()=>{rond(24,297+(1-o)*30,3.4,'#3a6e2c');mot(36,301+(1-o)*30,tt('Merci, c’est envoyé.'),{s:12.5});});
     doigt(t,[{t:4.8,x:158,y:252}]);}};};
 

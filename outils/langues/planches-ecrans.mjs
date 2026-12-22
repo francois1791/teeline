@@ -6,14 +6,24 @@
 //   compte  : le joueur connecté au départ (camille : membre, alex : abonné, sam : VIP contributeur, master) ; rien = sans compte
 //   gps     : false = le téléphone n'a pas donné sa position
 //   memoire : ce que le téléphone a gardé d'une visite précédente (localStorage)
+//   premiere : le tout premier lancement (la bienvenue) ; sinon elle est déjà passée
 // Un nouvel écran dans l'app ? L'ajouter ici, relancer planches.mjs : il est photographié dans chaque langue.
 
 const PHARE = [43.49215, -1.5441];
 
 export const ECRANS = [
+  { id: 'bienvenue', titre: 'Accueil', gps: false, premiere: true, async jouer(S) {
+    await S.accueil(); await S.$('#accSans').waitFor(); await S.attendre(300);
+    await S.photo('bienvenue', 'Bienvenue, au premier lancement');
+    await S.$('#accMl').click(); await S.$('#accMail').waitFor(); await S.attendre(300);
+    await S.photo('bienvenue-e-mail', 'Bienvenue : continuer avec un e-mail');
+    await S.$('#accFil').click(); await S.$('#accSans').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.attendre(400);
+    await S.photo('accueil-premier', 'Accueil, la première fois : Découvrir d’abord');
+  } },
+
   { id: 'accueil', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
-    await S.photo('accueil', 'Accueil, première visite');
+    await S.photo('accueil', 'Accueil, sans compte');
     await S.$('#pickList [data-act="all"]').click(); await S.$('#pickAll .hPy').first().waitFor(); await S.attendre(1200);
     await S.photo('liste-pays', 'Liste des parcours : les pays');
     await S.$('#pickAll .hPy').first().click(); await S.$('#pickAll .hRe').first().waitFor();
@@ -52,9 +62,10 @@ export const ECRANS = [
     await S.photo('decouvrir-statistiques', 'Découvrir : les statistiques, deux animations à la suite');
     await S.$('#dC2 .dU').nth(1).click(); await S.attendre(1300); await S.$('#pickDec .dFin').scrollIntoViewIfNeeded(); await S.attendre(300);
     await S.photo('decouvrir-compte', 'Découvrir : « Ouvrir un compte » et son bouton');
-    // le bouton ouvre la connexion ; une fois connecté, on se retrouve sur l'accueil avec « Statistiques »
-    await S.$('#pickDec .dFin').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
-    await S.photo('decouvrir-connexion', 'Se connecter, depuis Découvrir');
+    // le bouton ouvre « Devenir membre » ; une fois connecté, on se retrouve sur l'accueil avec « Statistiques »
+    await S.$('#pickDec .dFin').click(); await S.$('#accMl').waitFor(); await S.attendre(500);
+    await S.photo('decouvrir-connexion', 'Devenir membre, depuis Découvrir');
+    await S.$('#accMl').click(); await S.$('#accMail').waitFor();
     await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
     await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor(); await S.$('#accLater').click();
     await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
@@ -186,8 +197,10 @@ export const ECRANS = [
   } },
 
   { id: 'connexion', titre: 'Se connecter', gps: false, async jouer(S) {
-    await S.accueil(); await S.compte(); await S.$('#accIn').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
-    await S.photo('connexion', 'Se connecter');
+    await S.accueil(); await S.compte(); await S.$('#accIn').click(); await S.$('#accMl').waitFor(); await S.attendre(500);
+    await S.photo('devenir-membre', 'Devenir membre');
+    await S.$('#accMl').click(); await S.$('#accMail').waitFor(); await S.attendre(300);
+    await S.photo('connexion', 'Ton e-mail');
     await S.$('#accMail').fill('nora'); await S.$('#accSend').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('connexion-adresse', 'Adresse refusée');
     await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();

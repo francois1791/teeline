@@ -44,7 +44,7 @@ async function telephone({ langues, memoire = {}, natif = '' }) {
     Object.defineProperty(Navigator.prototype, 'languages', { get: () => L });
     if (natif) window.Capacitor = { isNativePlatform: () => true, getPlatform: () => natif };   // l'app iPhone ou Android, vue de la page
     try { if (!sessionStorage.getItem('essai.vu')) { sessionStorage.setItem('essai.vu', '1'); for (const [k, v] of Object.entries(M)) localStorage.setItem(k, v); } } catch (e) {}
-  }, [langues, memoire, natif]);
+  }, [langues, { 'tee.bienvenue': '2', ...memoire }, natif]);   // la bienvenue du premier lancement est déjà passée
   const page = await ctx.newPage();
   const ouvrir = async (suite = '') => { await page.goto(APP + suite, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.TeeL && window.TeeU); };
   // ce que l'app a décidé : langue, langue gardée, unités

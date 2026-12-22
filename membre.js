@@ -8,10 +8,10 @@ import {ON} from './compte.js';
 import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
+import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DOUX='cubic-bezier(.45,0,.25,1)',calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate;
 const INK='#2b2a26',MUT='#6b665a',VER='#e4572e',PAP='#ece4d2',FIL='rgba(43,42,38,.18)',PALE='#b7ae99';
 const CHB='<svg class="ch" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 
@@ -281,33 +281,20 @@ async function relire(y){
   const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
   const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
 let arrive=0; // l'heure où le titre sera en haut du trait : rien ne sort avant
-const entrer=c=>{const t=Math.max(0,arrive-performance.now());if(!calme())[...c.children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:t+k*70,easing:'ease-out',fill:'backwards'}));};
+const entrer=c=>{const t=Math.max(0,arrive-performance.now());if(!calme())sortir([...c.children].slice(0,5),t,70);};
 
 const motAccueil=()=>document.querySelector('#pickList [data-act="membre"] .hT');
 export function ouvrir(net){
   const pk=$('pick');if(!ON||!moi()||!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
   style();let d=page();if(!d){d=document.createElement('div');d.id='pickMb';d.className='hAll hMb';d.hidden=true;$('pickAll').after(d);brancher(d);}
-  const el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
-  const poser=()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;const y=net===true?retrouver():0;
-    d.innerHTML=`<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div><button type="button" class="mbRe" data-a="retour">${tt('Retour')}</button>`;
-    if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);
-    if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
-    ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-    arrive=performance.now()+720;entrer(d.querySelector('.mbC0'));};
-  if(!de){poser();return;}
-  pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
-  autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
-  setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
+  net=net===true;
+  ouvrirPage(motAccueil(),net,()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));const y=net?retrouver():0;
+    d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div>`;
+    if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);return d;},
+    ms=>{arrive=performance.now()+ms;entrer(d.querySelector('.mbC0'));});}
 export function fermer(net){
-  const pk=$('pick'),d=page();if(!pk||!d||d.hidden)return;
-  const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient sans le faire redescendre
-  const poser=()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;
-    if(!de)return;const m=motAccueil();if(!m)return;const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
-    b.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-    [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
-  if(!de){poser();return;}
-  [...d.children].filter(e=>!e.classList.contains('hTi')).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
-  setTimeout(poser,150);}
+  const pk=$('pick'),d=page();if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;
+  fermerPage(d,net===true,d.querySelector('.mbC0').children,motAccueil,()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;});}
 
 addEventListener('tee:unite',()=>dessiner());
 addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});
@@ -389,7 +376,6 @@ function style(){
 /* messages, retour */
 .mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
 .home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
-.home .hMb .mbRe{display:block;width:100%;height:48px;margin:44px 0 0;color:var(--mu);font-size:11px;letter-spacing:.18em;text-align:center;text-transform:uppercase}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
 @media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
 .mbN b{font-size:92px}.mbG b{font-size:22px}.mbF{font-size:10.5px;letter-spacing:0}.home .hMb .mbF>*{gap:6px;padding:0 9px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;

@@ -228,6 +228,7 @@ export const CLIENT = `(() => {
       async getUser() { return lire() ? appel({ k: 'auth', op: 'utilisateur' }) : { data: { user: null }, error: null }; },
       async signInWithOtp(v) { return appel({ k: 'auth', op: 'otp', email: v.email }); },
       async verifyOtp(v) { const r = await appel({ k: 'auth', op: 'verify', email: v.email, token: v.token, type: v.type }); if (r.data?.user) ecrire({ user: r.data.user }); return r; },
+      async signInWithPassword() { return { data: {}, error: { code: 'invalid_credentials', message: 'Invalid login credentials' } }; }, // aucun joueur n'a de mot de passe
       async updateUser(v) { return appel({ k: 'auth', op: 'updateUser', email: v?.email }); },
       signInWithPasskey: indispo, registerPasskey: indispo, signInWithOAuth: indispo,
       passkey: { async list() { return { data: [] }; } },

@@ -255,6 +255,15 @@ button.ghost{border-color:transparent}
 .home .hTi{position:relative;display:block;width:100%;min-height:0!important;margin:0 0 18px!important;padding:8px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   font:600 34px/1 "IBM Plex Sans Condensed",sans-serif!important;color:var(--ik)!important;text-transform:none!important;letter-spacing:0!important;text-align:left;-webkit-tap-highlight-color:transparent}
 .home .hTi>span{display:inline-block}
+/* La flèche du retour (22 déc.) : le bout du trait se tourne vers la gauche ; à côté, la page d'avant. La flèche reste à l'écran quand on fait défiler (fil.js) */
+.filR{position:sticky;z-index:3;top:calc(var(--tS) + 40px);width:52px;height:44px;margin:-36px 0 -8px -52px;flex:none;pointer-events:none}
+.home .hAll .filF,#acc .filF{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ik);pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.filF svg{position:absolute;left:14px;top:18px;display:block}
+.home .hAll .filM,#acc .filM{position:absolute;z-index:2;left:52px;top:calc(var(--tS) + 40px);height:44px;min-height:0;margin:0;padding:0 16px 0 0;border:0;border-radius:0;background:none;box-shadow:none;
+  font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.home .hAll .filF:focus-visible,#acc .filF:focus-visible{outline:2px solid var(--ac);outline-offset:-6px}
+.filV{position:fixed;z-index:4;white-space:nowrap;color:var(--ik);transform-origin:0 50%;pointer-events:none;will-change:transform}
+.home.attend .hHd,.home.attend .hTab,.home.attend .hVip{visibility:hidden}
 .hTab.hLi{top:auto;bottom:calc(12% + max(24px,env(safe-area-inset-bottom)))}
 .hLi .hL.hW{grid-template-columns:minmax(0,1fr);padding:40px 0 40px 28px!important;border-bottom:0!important}
 .hLi .hL.hW b{position:relative;margin-top:0;overflow:visible}
@@ -264,6 +273,7 @@ button.ghost{border-color:transparent}
 .hLi .hL.hW .ov{left:-24px;right:-24px}
 .hPt{position:absolute;left:-21.5px;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;box-sizing:border-box;border-radius:50%;background:var(--pp);border:1px solid var(--ik)}
 .hPt.on{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ac);border:0}
+.hPt.filP{position:fixed;z-index:0}
 .hRp{position:relative}.hRp.gone{opacity:0;transition:opacity .18s linear}
 .home .hAb{position:absolute;right:0;bottom:22px;min-height:0!important;margin:0!important;padding:10px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   font:500 11px/14px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
@@ -869,21 +879,21 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accPg{position:relative;width:min(100%,440px);min-height:100%;box-sizing:border-box;margin:0 auto;padding:calc(var(--tS) + 76px) 24px max(24px,env(safe-area-inset-bottom)) 52px}
 #accTl{position:relative;margin:0 0 18px;padding:8px 0;font:600 34px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important}
 #accTl .hPt{top:25px}
+#accTl>span{display:inline-block;transform-origin:0 0}
+#acc:not(.v-bv):not(.v-face) #accTl{cursor:pointer}
 #accBody.busy{opacity:.55;pointer-events:none}
 #accBody p{margin:0 0 20px;text-wrap:balance}
 #acc a{color:inherit}
 #acc button{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:none;-webkit-tap-highlight-color:transparent}
 #acc button:focus-visible,#acc a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#acc #accX{border:1px solid var(--ik);color:var(--mu)}
+#acc #accX{border:1px solid var(--ik);color:var(--mu)}#accX svg{grid-area:1/1}
 #acc #accX:active{background:rgba(43,42,38,.08)}
 /* le ruban : la fenêtre où passent le titre et le contenu, sous l'en-tête ; pendant le glissement, la page laisse voir l'accueil */
 .accPg,#accFen,#accRub,#accBody{display:flex;flex-direction:column}#accFen,#accRub,#accBody{flex:1 0 auto}
 #acc.glis,#acc.glis .hHd{background:none}#acc.glis{overflow:hidden;pointer-events:none}
 #acc.glis #accFen{clip-path:inset(-14px -24px -100vh -52px)}
+#acc.bouge{pointer-events:none}
 .home.glis{overflow:hidden}.home.glis .hHd{visibility:hidden}
-/* le petit mot au-dessus du titre : la page d'où l'on vient */
-#acc #accFil{position:relative;align-self:flex-start;height:44px;margin:-22px 0 -10px;padding:0 16px 0 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-#acc #accFil[hidden]{display:none}
 /* un tableau : il part de la ligne, entre deux filets noirs */
 .accT{margin:0 0 34px -22px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
 .accT>*{border-bottom:1px solid rgba(43,42,38,.22)}.accT>:last-child{border-bottom:0!important}
@@ -910,8 +920,6 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accM>span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accM em{margin-left:auto;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 #acc .accM.g{height:56px;margin:0 0 40px;font-size:28px}
-#acc .accB.accIn{margin:0 0 40px}
-#acc .accM .accGh{position:absolute;inset:0;margin:0;overflow:hidden;font:500 13px "IBM Plex Mono",monospace}
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
 .accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
@@ -919,12 +927,18 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
 #acc .accLk:disabled{text-decoration:none}
 /* les pages : une phrase, un champ, un bouton */
-#acc input,#acc textarea{display:block;width:100%;height:56px;box-sizing:border-box;margin:0;padding:0 16px;border:1px solid var(--ik);border-radius:0;background:none;box-shadow:none;color:var(--ik);font:500 16px/1.4 "IBM Plex Mono",monospace;-webkit-user-select:text;user-select:text}
+#acc input,#acc textarea{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 16px;border:1px solid var(--ik);border-radius:14px;background:none;box-shadow:none;color:var(--ik);font:500 16px/1.4 "IBM Plex Mono",monospace;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 #acc textarea{height:auto;padding:14px 16px;resize:vertical}
 #acc input::placeholder,#acc textarea::placeholder{color:var(--mu);opacity:1}
-#acc .accB{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin:12px 0 0;border:1px solid var(--ik);background:var(--ik);color:var(--pp);font-size:13px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
-#acc .accB.g{background:none;color:var(--mu)}
+#acc input:focus,#acc textarea:focus{outline:0;box-shadow:inset 0 0 0 1px var(--ik)}
+#acc .accB{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin:12px 0 0;border:1px solid var(--ik);border-radius:14px!important;background:var(--ik);color:var(--pp);font:600 21px/1 "IBM Plex Sans Condensed",sans-serif}
+#acc .accB.g{background:none;color:var(--ik)}
+#acc .accB.t{height:46px;margin:5px 0 0;border:0;background:none;color:var(--mu);font-size:18px;font-weight:500}
 #acc .accB.d{border-color:var(--ac);background:var(--ac);color:#fff}
+#acc .accB:active{opacity:.82}
+/* « Continuer avec Apple » : son logo, son texte et ses couleurs sont ceux des règles d'Apple (noir et blanc purs, logo à la hauteur du bouton) */
+#acc .accB.pomme{border-color:#000;background:#000;color:#fff}
+.pomme svg{display:block;width:27px;height:50px;margin:-1px 3px -1px -10px}
 #acc .accB:disabled{opacity:.4}
 #accOk[hidden]{display:none!important}
 #accBody .accMsg{font-size:13px;color:#b63b17}
@@ -932,10 +946,22 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #accBody .accNote{margin:14px 0 0;font-size:12px;color:var(--mu)}
 .accL+.accNote{padding:0 0 4px}
 .accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.accBoxes span{height:60px;border:1px solid var(--ik);display:grid;place-items:center;font-size:28px;font-weight:600}
+.accBoxes span{height:60px;border:1px solid var(--ik);border-radius:10px;display:grid;place-items:center;font-size:28px;font-weight:600}
 .accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac);border-color:var(--ac)}
 #acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
 .accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
+/* La bienvenue (22 déc.), au premier lancement : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
+   C'est une page des réglages (v-bv) : la connexion s'écrit ensuite au même endroit. bv : tant qu'on n'est pas entré, pas de croix. */
+#acc.bv #accX,#acc.v-bv .filR,#acc.v-bv .filM{display:none}
+#acc.v-bv .hLn{top:0}
+#acc.v-bv .accPg{height:100%;min-height:520px}
+#acc.v-bv .tlLogo{transform:translate(28px,calc(17.3vh - var(--tS) - 9px))}
+#acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
+#acc.v-bv #accTl>span{display:block}#acc.v-bv #accTl>span>i{display:block;font-style:normal}
+#acc.v-bv #accTl .hPt{top:calc(8px + .525em)}
+#acc.v-bv #accBody{justify-content:flex-end}
+#accBody .accLeg{margin:14px 0 0;font-size:11px;color:var(--mu);text-align:center}
+#acc .accLeg a{padding:12px 6px;text-decoration:none}
 .accDelL{margin:0 0 20px;border-top:1px solid var(--ik)}
 .accDelL div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(43,42,38,.3)}
 .accDelL b{flex:none;font-weight:500;font-size:13px;color:var(--mu)}.accDelL b.d{color:#b63b17}
@@ -1207,10 +1233,15 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 /* GPS : dans l'app iPhone, celui d'iOS (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
    au lieu de deux dont une en anglais qui parle de « localhost » (test complet, P-01). Ailleurs, celui du navigateur.
    Les positions ont la même forme des deux côtés (coords.latitude, coords.longitude, coords.accuracy). */
-/* Vibration : dans l'app iPhone, le moteur haptique d'iOS (module Capacitor « Haptics ») : Safari et l'app iPhone n'ont pas
-   navigator.vibrate, le téléphone ne répondait donc jamais sous le doigt. Ailleurs (Android), la vibration du navigateur. */
-window.teeVibre=ms=>{try{const c=window.Capacitor,H=c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.Haptics;
- if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
+/* Vibrations : dans l'app iPhone (et Android), le moteur haptique du téléphone (module Capacitor « Haptics ») ; dans un navigateur Android, navigator.vibrate.
+   Safari n'a rien pour les sites : sur iPhone, un interrupteur caché que l'app bascule en donne une petite (iOS 17.4 et plus ; selon les versions, iOS l'ignore).
+   Depuis le 22 déc., chaque bouton touché vibre, partout, et un cran plus léger (teeTic, dans l'app) marque l'arrivée d'un point à sa place sur le trait.
+   « Marquer la balle » et « Abandonner » sont à part : ils vibrent au bout de l'appui long. */
+{const module=()=>{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.Haptics;},SAFARI=/iP(hone|od)/.test(navigator.userAgent)&&!navigator.vibrate;
+ const basculer=()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';l.innerHTML='<input type="checkbox" switch>';document.head.appendChild(l);l.click();l.remove();};
+ window.teeVibre=ms=>{try{const H=module();if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);else if(SAFARI)basculer();}catch(e){}};
+ window.teeTic=()=>{try{const H=module();if(H)H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}catch(e){}};
+ addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest)return;const b=e.target.closest('button,a[href],summary,[role="button"],[role="link"]');if(b&&!b.disabled&&b.id!=='ball'&&b.id!=='sxAb')teeVibre(10);},true);}
 window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Geolocation;
  if(!N){const g=navigator.geolocation;return g?{natif:false,suivre:(ok,ko,o)=>g.watchPosition(ok,ko,o),arreter:id=>g.clearWatch(id),une:(ok,ko,o)=>g.getCurrentPosition(ok,ko,o)}:null;}
  // erreurs du module : OS-PLUG-GLOC-0003 refusée, 0008 restreinte, 0007 localisation coupée dans les réglages, 0010 délai dépassé, autres : indisponible
@@ -1341,7 +1372,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
-import {ON as COMPTES} from './compte.js';
+import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
+import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage} from './fil.js'; // les gestes le long du trait
 import {lire,echelle} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
@@ -2004,6 +2036,7 @@ function pickCourse(){return new Promise(res=>{
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
+  const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
     +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
@@ -2011,12 +2044,13 @@ function pickCourse(){return new Promise(res=>{
   let drawH='',drawT=0;
   const draw=()=>{
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours();let n=0;el.classList.add('hLi');el.classList.toggle('trois',!!r);
+    const r=partieEnCours(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');el.classList.toggle('trois',!!r);
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
+     +(d1?motDec():'')
      +mot({act:'all',b:tt('Les parcours'),aria:tt('Les parcours')},n++)
      +(membre()?mot({act:'membre',b:tt('Statistiques'),aria:tt('Statistiques')},n++):'')
-     +(DECOUVRIR&&montrer()?mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++):'');
+     +(dec&&!d1?motDec():'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armAb();};
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;noter();
@@ -2024,7 +2058,7 @@ function pickCourse(){return new Promise(res=>{
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   function brancher(root){
     root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
-    root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+    root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(premiere())localStorage.setItem('tee.bienvenue','2'); // la page ouverte, l'accueil reprend son ordre dessous
       if(a==='all')ouvrirListe();
       else if(a==='membre')import('./membre.js').then(m=>m.ouvrir());
       else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir());});}
@@ -2038,27 +2072,15 @@ function pickCourse(){return new Promise(res=>{
   /* Transition A (21 déc.) : le mot touché remonte le long du trait et devient le titre de la page ; le trait reste ; une fois le point arrivé, pas avant, la liste sort du trait, ligne après ligne.
      Toucher le titre (ou le retour du téléphone) : le mot redescend à sa place. La même règle servira à « Découvrir » et « Reprendre ». */
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
-  function ouvrirListe(net){if(pk.classList.contains('all'))return;const m=motListe(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null; // net : tout de suite, sans faire monter le mot (nav.js)
-    const poser=()=>{const g=laissee(),r=net===true&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
-      all.innerHTML=`<button type="button" class="hAllX hTi" aria-label="${tt('Les parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Les parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
-      all.querySelector('.hAllX').onclick=fermerListe;
+  function ouvrirListe(net){if(pk.classList.contains('all'))return;net=net===true; // net : tout de suite, sans faire monter le mot (nav.js)
+    ouvrirPage(motListe(),net,()=>{const g=laissee(),r=net&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;draw();
+      all.innerHTML=`${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Les parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Les parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
+      all.querySelectorAll('.hAllX,.filF,.filM').forEach(b=>b.onclick=fermerListe);
       const inp=all.querySelector('input');inp.value=q;inp.oninput=()=>{q=inp.value;liste();};
-      liste();if(r)pk.scrollTop=g.y;
-      if(!de)return;const ti=all.querySelector('.hTi'),d=de.top-ti.querySelector('span').getBoundingClientRect().top;
-      ti.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
-      [all.querySelector('.hFind'),...all.querySelector('.hAllT').children].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:720+Math.min(k,16)*40,easing:'ease-out',fill:'backwards'}));};
-    if(!de){poser();return;}
-    pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
-    autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
-    setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
-  function fermerListe(net){if(!pk.classList.contains('all'))return;const ti=all.querySelector('.hTi span'),de=ti&&net!==true&&!calme()?ti.getBoundingClientRect():null;
-    const poser=()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;
-      if(!de)return;const m=motListe();if(!m)return;const b=m.closest('.hL'),d=de.top-m.getBoundingClientRect().top;
-      b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-      [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
-    if(!de){poser();return;}
-    const reste=[...all.children].filter(e=>!e.classList.contains('hTi'));reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
-    setTimeout(poser,150);}
+      liste();if(r)pk.scrollTop=g.y;return all;},ms=>sortir(lignesListe(),ms));}
+  const lignesListe=()=>[all.querySelector('.hFind'),...all.querySelector('.hAllT').children];
+  function fermerListe(net){if(!pk.classList.contains('all')||net!==true&&pk.classList.contains('busy'))return;
+    fermerPage(all,net===true,lignesListe(),motListe,()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;});}
   window.TEE_LISTE={ouvrir:ouvrirListe,fermer:fermerListe}; // précédent / suivant (nav.js)
   /* 2 · Près de toi, puis régions (20 déc.) : les trois plus proches (à moins de 300 km), tes parcours joués, puis les régions fermées ; la recherche cherche partout */
   const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
@@ -2155,7 +2177,6 @@ function pickCourse(){return new Promise(res=>{
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
   const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
-  const DOUX='cubic-bezier(.45,0,.25,1)';
   function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
   /* un mot arrive sur la ligne : « Reprendre » en haut pendant une partie (le point vermillon descend le trait), « Statistiques » après la connexion (son point descend depuis celui du mot d'au-dessus) ; le mot sort du point, les autres s'écartent */
   function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
@@ -2168,7 +2189,6 @@ function pickCourse(){return new Promise(res=>{
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
-  const calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!pk.animate;
   const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
     const copie=clip=>{const c=pk.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
       c.classList.remove('casc','busy');c.classList.add('hCut');c.setAttribute('aria-hidden','true');c.style.clipPath=c.style.webkitClipPath=clip;
@@ -2218,7 +2238,9 @@ function pickCourse(){return new Promise(res=>{
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
+  const e0=history.state&&history.state.d;
+  if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
+  else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
   else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
   });}
 if(!CID)CID=await pickCourse();
@@ -3703,7 +3725,8 @@ dispatchEvent(new Event('tee:pret'));
 <div id="acc" hidden role="dialog" aria-labelledby="accTl"><div class="accPg">
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button id="accX" class="memB" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <i class="hLn" aria-hidden="true"></i>
- <div id="accFen"><div id="accRub"><button id="accFil" type="button" hidden></button><h1 id="accTl"></h1><div id="accBody"></div></div></div>
+ <div class="filR"><button id="accFil" class="filF" type="button"><svg viewBox="0 0 17 9" width="17" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M17 4.5H1M5 1L1 4.5L5 8"/></svg></button></div><button id="accFm" class="filM" type="button" tabindex="-1" aria-hidden="true"></button>
+ <div id="accFen"><div id="accRub"><h1 id="accTl"></h1><div id="accBody"></div></div></div>
 </div></div>
 <div id="mp" hidden role="dialog" aria-labelledby="mpT">
  <div class="mpTop"><button id="mpX" type="button" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpT"></b><small id="mpSub"></small></div>
