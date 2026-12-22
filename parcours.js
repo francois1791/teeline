@@ -200,5 +200,9 @@ export const PARCOURS={
   lykialinks:{nom:'Lykia Links',par:[4,5,4,3,4,5,4,3,4,4,4,4,5,4,3,5,3,4]},
   gloriaold:{nom:'Gloria Old',par:[5,3,4,4,5,4,3,4,5,3,4,5,4,3,4,4,5,3]},
   durban:{nom:'Durban CC',par:[4,3,5,3,4,4,4,5,4,5,4,3,4,5,3,4,4,4]},
+  abudhabi:{nom:'Abu Dhabi National',par:[4,5,4,3,4,4,3,5,4,5,4,3,4,4,3,4,4,5]},
+  rinkvennorth:{nom:'Rinkven North',par:[4,4,3,4,3,4,5,4,5,5,4,3,4,4,3,4,5,4]},
+  rinkvensouth:{nom:'Rinkven South',par:[4,4,3,4,4,5,4,3,4,4,3,4,4,5,4,4,4,4]},
+  tournetteanglais:{nom:'Tournette Anglais',par:[5,4,4,3,5,3,4,4,4,4,4,3,5,5,3,4,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
