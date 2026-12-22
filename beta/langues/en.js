@@ -334,7 +334,7 @@ TeeL.dico('en', {
 'Ton nom de joueur': 'Your player name',
 'Choisis un pseudo.': 'Choose a display name.',
 'Écris quelques mots.': 'Write a few words.',
-'Tu places les départs et les drapeaux du jour. Les fonctions abonné te sont offertes.': 'You set the day’s tees and pins. Subscriber features are on us.',
+'Tu places les départs et les drapeaux du jour.': 'You set the day’s tees and pins.',
 'Tu peux redemander plus tard.': 'You can apply again later.',
 'Supprimer le compte': 'Delete account',
 'C’est définitif.': 'This cannot be undone.',

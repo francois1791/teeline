@@ -277,12 +277,12 @@ export const ECRANS = [
     await S.photo('mon-sac', 'Mon sac : les clubs du joueur');
   } },
 
-  { id: 'clubs', titre: 'Pendant la partie', compte: 'alex', async jouer(S) {
+  { id: 'clubs', titre: 'Pendant la partie', compte: 'camille', async jouer(S) {
     await S.gps('phare', 1, 0);
     await S.parcours('phare'); await S.partie(); await S.attendre(1200);
     await S.gps('phare', 1, 215, 8); await S.avancer(4 * 6e4); await S.marquer(); await S.attendre(5300);
     await S.page.evaluate(() => window.TEE_NAV.go({ ...window.TEE_NAV.snap(), t: 'shot0' })); await S.$('#shotClubs .g [data-k]').first().waitFor();
-    await S.photo('partie-club', 'Le club d’un coup (abonné)');
+    await S.photo('partie-club', 'Le club d’un coup');
     await S.$('#shotClubs .g [data-k="DR"]').click(); await S.attendre(400);
     await S.photo('partie-club-choisi', 'Le club choisi');
   } },

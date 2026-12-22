@@ -5,7 +5,7 @@
 // Les calculs sont dans statistiques.js, la carte de score d'une partie (« Voir les coups ») dans mesparties.js.
 // La rubrique Swing (montre) viendra quand on saura quelles mesures elle donne.
 import {ON} from './compte.js';
-import {profilLocal,peutChoisirClub,CLUB} from './clubs.js';
+import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 
@@ -29,8 +29,6 @@ const U=()=>TeeU.yd?.9144:1; // mètres dans une unité affichée (mètre ou yar
 let D=null,L=317,tour=0,sig='';            // les parties lues, la largeur utile, la dernière lecture demandée
 const V={golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null};
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
-// tout est ouvert à tous les membres (22 déc.) ; la rubrique Clubs attend qu'on puisse choisir ses clubs, ou qu'il y en ait déjà
-const avecClubs=v=>peutChoisirClub(profilLocal())||parClub(v.ts).length>0;
 const page=()=>$('pickMb');
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
 function vue(){
@@ -237,7 +235,7 @@ const COUL={water:'#c6d3cf',fairway:'#e0d6bd',tee:'#e0d6bd',bunker:'#f5efdf',gre
 const terrain=(pl,f)=>pl.zones.map(z=>`<path d="M${z.p.map(p=>f(p).map(f1).join(' ')).join('L')}Z" fill="${COUL[z.k]}" stroke="${INK}" stroke-linejoin="round"/>`).join('');
 
 /* ---------- la page ---------- */
-const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:lesRecords,je:jeu,de:departs,ap:approches,cl:v=>avecClubs(v)?clubs(v):'',tr:trous};
+const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:lesRecords,je:jeu,de:departs,ap:approches,cl:clubs,tr:trous};
 // redessine un bloc (ou tous) ; la ligne touchée reste sous le doigt et garde le focus
 function dessiner(ids,garde){
   const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
