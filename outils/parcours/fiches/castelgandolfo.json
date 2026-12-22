@@ -1,0 +1,39 @@
+{
+ "id": "castelgandolfo",
+ "nom": "Country Club Castelgandolfo",
+ "club_court": "Castelgandolfo",
+ "court": "Castelgandolfo",
+ "ville": "Castel Gandolfo",
+ "zone": "Rome",
+ "pays": "Italie",
+ "region": "Latium",
+ "cle": "golfCastelgandolfo",
+ "osm": {
+  "fichier": "country-club-castel-gandolfo-golf-course-w51813114.osm",
+  "way": "51813114"
+ },
+ "trous": {
+  "1": "997211875",
+  "2": "997211876",
+  "3": "997211877",
+  "4": "997211878",
+  "5": "997211879",
+  "6": "997211880",
+  "7": "997211881",
+  "8": "997211882",
+  "9": "997211883",
+  "10": "997211884",
+  "11": "997211885",
+  "12": "997211886",
+  "13": "997211887",
+  "14": "997211888",
+  "15": "997211889",
+  "16": "997211890",
+  "17": "997211891",
+  "18": "997211892"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+39069312301"
+}

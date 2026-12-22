@@ -1,0 +1,40 @@
+{
+ "id": "bogognobonora",
+ "nom": "Circolo Golf Bogogno",
+ "parcours": "Bonora",
+ "club_court": "Bogogno",
+ "court": "Bogogno Bonora",
+ "ville": "Bogogno",
+ "zone": "Piémont",
+ "pays": "Italie",
+ "region": "Piémont",
+ "cle": "golfBogognobonora",
+ "osm": {
+  "fichier": "golf-club-bogogno-w39264916.osm",
+  "way": "39264916"
+ },
+ "trous": {
+  "1": "1548175010",
+  "2": "1548705818",
+  "3": "1548175042",
+  "4": "1548273647",
+  "5": "1548273659",
+  "6": "1548273672",
+  "7": "1548278663",
+  "8": "1548278676",
+  "9": "1548278694",
+  "10": "1548295197",
+  "11": "1548295211",
+  "12": "1548295227",
+  "13": "1548295233",
+  "14": "1548295249",
+  "15": "1548295262",
+  "16": "1548295275",
+  "17": "1548295305",
+  "18": "1548295318"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390322864137"
+}

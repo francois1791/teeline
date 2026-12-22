@@ -1,0 +1,40 @@
+{
+ "parcours": "druidsglen",
+ "nom": "Druids Glen Golf Resort (Druids Glen)",
+ "lieu": "Newtownmountkennedy (Wicklow), Irlande",
+ "site": "https://www.druidsglenresort.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20625-druids-glen-golf-club-at-druids-glen-golf-resort/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "white",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "yellow": 402, "white": 385, "blue": 342, "red": 297},
+  {"n": 2, "par": 3, "hcp": 16, "yellow": 178, "white": 167, "blue": 153, "red": 109},
+  {"n": 3, "par": 4, "hcp": 12, "yellow": 306, "white": 306, "blue": 299, "red": 270},
+  {"n": 4, "par": 4, "hcp": 4, "yellow": 419, "white": 406, "blue": 372, "red": 365},
+  {"n": 5, "par": 5, "hcp": 6, "yellow": 520, "white": 517, "blue": 465, "red": 382},
+  {"n": 6, "par": 4, "hcp": 2, "yellow": 422, "white": 398, "blue": 374, "red": 321},
+  {"n": 7, "par": 4, "hcp": 14, "yellow": 401, "white": 353, "blue": 343, "red": 309},
+  {"n": 8, "par": 3, "hcp": 18, "yellow": 146, "white": 137, "blue": 128, "red": 108},
+  {"n": 9, "par": 4, "hcp": 10, "yellow": 353, "white": 337, "blue": 323, "red": 309},
+  {"n": 10, "par": 4, "hcp": 7, "yellow": 387, "white": 366, "blue": 353, "red": 325},
+  {"n": 11, "par": 5, "hcp": 13, "yellow": 530, "white": 470, "blue": 413, "red": 350},
+  {"n": 12, "par": 3, "hcp": 17, "yellow": 149, "white": 144, "blue": 134, "red": 104},
+  {"n": 13, "par": 4, "hcp": 1, "yellow": 451, "white": 423, "blue": 406, "red": 307},
+  {"n": 14, "par": 4, "hcp": 15, "yellow": 373, "white": 310, "blue": 276, "red": 256},
+  {"n": 15, "par": 4, "hcp": 5, "yellow": 412, "white": 357, "blue": 334, "red": 282},
+  {"n": 16, "par": 5, "hcp": 9, "yellow": 523, "white": 492, "blue": 445, "red": 382},
+  {"n": 17, "par": 3, "hcp": 3, "yellow": 182, "white": 164, "blue": 103, "red": 97},
+  {"n": 18, "par": 5, "hcp": 11, "yellow": 440, "white": 424, "blue": 402, "red": 352}
+ ]
+}
