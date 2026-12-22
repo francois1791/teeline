@@ -176,7 +176,7 @@ test('revoir une partie sur la carte : les bons coups, trou par trou, sans rien 
     await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => /partie\.v1|envoi/.test(k))))]);
   const [p] = await faux.sql('select id from public.parties');
   await page.goto(CHEMIN);
-  await mot(page, 'Espace membre').click();
+  await mot(page, 'Statistiques').click();
   const ligne = page.locator(`#pickMb .mbP[data-a="partie"][data-v="${p.id}"]`);
   await expect(ligne).toBeVisible();
   if (await ligne.getAttribute('aria-expanded') !== 'true') await ligne.click();

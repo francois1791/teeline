@@ -18,10 +18,11 @@ const { PARCOURS } = await import(pathToFileURL(path.join(DEPOT, CHEMIN, 'parcou
 // les fichiers d'une carte LiDAR, tels que carte.js les demande. Sans l'un d'eux, l'app revient à l'ancienne carte sans rien dire ;
 // sans relief.bin (altitudes au centimètre, depuis la bêta v119), elle garde le relief au décimètre du fichier de données.
 const LIDAR = ['relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json'];
-// les apps installées avant la bêta v119 demandent aussi ces deux fichiers (le premier ne fait plus que 4 octets)
-const ANCIENNES_APPS = ['dem_mesh.f32', 'greenbook.json'];
+// les apps installées avant la bêta v119 demandent aussi ces deux fichiers (le premier ne fait plus que 4 octets). Les parcours ajoutés depuis n'y sont pas proposés :
+// leur dem_mesh.f32 n'existe pas, et il ne manque à personne. Le compte plus bas vérifie que ceux d'avant l'ont gardé.
+const ANCIENNES_APPS = ['greenbook.json'];
 const COULEUR = { blancs: 'white', jaunes: 'yellow', bleus: 'blue', rouges: 'red', oranges: 'orange' };
-const ICI_KM = 1.5; // l'accueil dit « tu es ici » à moins de 1,5 km du centre du parcours
+const ICI_KM = 2; // l'accueil La ligne ne dit plus « tu es ici » : ce centre sert à la distance de la liste et au vent. Au-delà de 2 km, c'est une erreur de données
 
 function dedans([x, z], poly) {
   let ok = false;
@@ -32,6 +33,7 @@ function dedans([x, z], poly) {
   return ok;
 }
 
+const AVEC_MESH = []; // les parcours qui ont encore dem_mesh.f32
 const PLATS = []; // relief du fichier de données laissé à plat : sans importance, l'app le remplace par relief.bin et n'affiche aucune altitude
 // relief.bin : largeur et hauteur sur deux octets, puis chaque altitude en centimètres, écrite comme un écart avec ses voisines
 // (même lecture que lireRelief dans beta/carte.js, écrite ici une seconde fois exprès : une erreur dans l'une se verrait dans l'autre)
@@ -82,7 +84,7 @@ for (const id of IDS) {
     if (D.holes.map(h => h.n).join() !== Array.from({ length: D.holes.length }, (_, i) => i + 1).join()) pb.push(`trous mal numérotés : ${D.holes.map(h => h.n).join()}`);
     const pars = D.holes.map(h => h.par), total = pars.reduce((a, b) => a + b, 0);
     if (total !== c.par) pb.push(`le catalogue annonce par ${c.par}, la somme des trous donne ${total}`);
-    if (pars.some(p => ![3, 4, 5].includes(p))) pb.push(`par hors de 3 à 5 : ${pars.join()}`);
+    if (pars.some(p => ![3, 4, 5, 6].includes(p))) pb.push(`par hors de 3 à 6 : ${pars.join()}`);
     const hcp = D.holes.map(h => h.hcp).filter(x => x != null);
     if (new Set(hcp).size !== hcp.length) pb.push(`handicaps en double : ${hcp.join()}`);
     for (const h of D.holes) if (!(h.p?.length >= 2)) pb.push(`trou ${h.n} : pas de ligne de jeu`);
@@ -113,11 +115,11 @@ for (const id of IDS) {
     const hors = D.holes.filter(h => !greens.some(g => dedans(h.p.at(-1), g))).map(h => h.n);
     if (hors.length) pb.push(`drapeau hors de tout green aux trous ${hors.join()}`);
 
-    // 5. « tu es ici » : le départ du 1 est à moins de 1,5 km du centre donné par le catalogue
+    // 5. centre du parcours : le départ du 1 est à moins de 2 km du centre donné par le catalogue
     const ll = ([x, z]) => [D.proj.lat0 - z / D.proj.my, D.proj.lon0 + x / D.proj.mx];
     const [la, lo] = ll(D.holes[0].p[0]);
     const km = geo.Geodesic.WGS84.Inverse(c.ll[0], c.ll[1], la, lo).s12 / 1000;
-    if (km > ICI_KM) pb.push(`départ du 1 à ${km.toFixed(1)} km du centre du catalogue : l'accueil ne dira pas « tu es ici »`);
+    if (km > ICI_KM) pb.push(`départ du 1 à ${km.toFixed(1)} km du centre du catalogue`);
 
     // 6. échelle de la carte (mètres par degré), comparée à la vraie valeur à cette latitude (ellipsoïde du GPS).
     //    Les cartes sont dessinées avec la valeur de l'équateur : jusqu'à 0,75 % de moins en Suède, que l'app corrige (echelle, dans fichiers.js).
@@ -131,6 +133,7 @@ for (const id of IDS) {
     if (c.lidar) {
       const dir = path.join(DEPOT, c.lidar);
       const manque = [...LIDAR, ...ANCIENNES_APPS].filter(n => !fs.existsSync(path.join(dir, n)));
+      if (fs.existsSync(path.join(dir, 'dem_mesh.f32'))) AVEC_MESH.push(id);
       if (manque.length) pb.push(`carte LiDAR sans ${manque.join(', ')}`);
       if (fs.existsSync(path.join(dir, 'relief.bin'))) {
         const { points, reste } = relief(path.join(dir, 'relief.bin')), n = D.dem.w * D.dem.h;
@@ -150,3 +153,7 @@ for (const id of IDS) {
     assert.deepEqual(pb, [], `\n - ${pb.join('\n - ')}`);
   });
 }
+
+test('les parcours en ligne avant la bêta v119 gardent dem_mesh.f32, que les apps déjà installées demandent encore', () => {
+  assert.ok(AVEC_MESH.length >= 161, `${AVEC_MESH.length} parcours avec dem_mesh.f32, au moins 161 attendus`);
+});

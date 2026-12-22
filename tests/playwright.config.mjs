@@ -21,9 +21,13 @@ export default defineConfig({
     timezoneId: 'Europe/Paris',
     permissions: ['geolocation'],
     geolocation: { latitude: 43.49178, longitude: -1.54502, accuracy: 5 }, // club-house du Golf du Phare
+    // La bienvenue (lot 122) couvre l'accueil au premier lancement : les essais partent d'un téléphone qui l'a déjà passée et a déjà ouvert une page.
+    // 19-fil.spec.mjs l'essaie pour elle-même, avec test.use({ storageState: undefined }).
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${PORT}`, localStorage: [{ name: 'tee.bienvenue', value: '2' }] }] },
     serviceWorkers: 'block',   // les tests hors ligne le réactivent
     screenshot: 'only-on-failure',
     trace: 'off',
+    actionTimeout: 15_000,   // un bouton qui a changé de place se voit en 15 secondes, pas au bout des 3 minutes d'un essai
   },
   projects: [
     // Sur un serveur sans carte graphique (Linux), la 3D est calculée par le processeur (SwiftShader) ; sur le Mac, la vraie carte graphique sert.

@@ -149,6 +149,8 @@ export async function fauxSupabase() {
       }
       return { data: { user: ligne(u), session: { user: ligne(u) } }, error: null };
     }
+    // Compte d'essai (lot 109) : l'app essaie le code refusé comme mot de passe. Aucun compte des essais n'en a un.
+    if (st.op === 'motdepasse') return { data: { user: null, session: null }, error: { message: 'Invalid login credentials', status: 400, code: 'invalid_credentials' } };
     if (st.op === 'anon') {
       const id = randomUUID();
       await db.query('insert into auth.users (id, is_anonymous) values ($1, true)', [id]);

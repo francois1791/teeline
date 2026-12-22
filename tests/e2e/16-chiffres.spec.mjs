@@ -66,7 +66,7 @@ test('fairways, greens, putts, drive, pénalités et clubs : les mêmes que ceux
   await faux.brancher(page);
   await connecter(page, user);
   await page.goto(CHEMIN);
-  await page.locator('#pickList').getByRole('button', { name: 'Espace membre' }).click();
+  await page.locator('#pickList').getByRole('button', { name: 'Statistiques' }).click();
   await expect(page.locator('#pickMb [data-a="jeu"]').first()).toBeVisible();
   const moy = l => l.reduce((x, y) => x + y, 0) / l.length, rond = v => String(Math.round(v)), page0 = page.locator('#pickMb');
   // la ligne de la partie : score, écart, fairways, greens, putts

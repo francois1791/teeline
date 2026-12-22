@@ -89,6 +89,7 @@ test('langue : l\'anglais se choisit dans les Réglages, reste après une réouv
   const avant = (await etatPartie(page, 'phare')).shots;
   await page.goto(CHEMIN);
   await page.locator('#pick .acctBtn').first().click();
+  await page.locator('#accAff').click();
   await page.locator('#acc [data-q="lg"][data-v="en"]').click();
   await expect(page.locator('#acc [data-q="lg"][data-v="en"]'), 'les réglages se rouvrent, en anglais').toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

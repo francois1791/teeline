@@ -41,6 +41,7 @@
         return r;
       },
       async updateUser(v) { return appel({ k: 'auth', op: 'updateUser', email: v?.email }); },
+      async signInWithPassword(v) { return appel({ k: 'auth', op: 'motdepasse', email: v.email }); },
       async signInAnonymously() { const r = await appel({ k: 'auth', op: 'anon' }); if (r.data?.user) ecrire({ user: r.data.user }); return r; },
       signInWithPasskey: indispo, registerPasskey: indispo, signInWithOAuth: indispo,
       async signOut() { ecrire(null); return { error: null }; },

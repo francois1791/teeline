@@ -23,13 +23,14 @@ async function ouvrirCompte(page) {
 // se connecter depuis les réglages déjà ouverts : adresse, puis code reçu « par e-mail »
 async function seConnecter(page, adresse, code = '123456') {
   await page.locator('#accIn').click();
+  await page.locator('#accMl').click();
   await page.locator('#accMail').fill(adresse);
   await page.locator('#accSend').click();
   await page.locator('#accCode').fill(code);
 }
-// « Espace membre », puis la partie, puis « Voir les coups »
+// « Statistiques », puis la partie, puis « Voir les coups »
 async function ouvrirPartie(page, id) {
-  await mot(page, 'Espace membre').click();
+  await mot(page, 'Statistiques').click();
   const ligne = page.locator(`#pickMb .mbP[data-a="partie"][data-v="${id}"]`);
   await expect(ligne).toBeVisible();
   if (await ligne.getAttribute('aria-expanded') !== 'true') await ligne.click();
@@ -46,6 +47,7 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await faux.brancher(page);
   await ouvrirReglages(page);
   await page.locator('#accIn').click();
+  await page.locator('#accMl').click();
   await page.locator('#accMail').fill('lea.martin');
   await page.locator('#accSend').click();
   await expect(page.locator('.accMsg')).toHaveText('Adresse e-mail invalide.');
@@ -63,9 +65,9 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await expect(page.locator('#accMoi')).toContainText('Membre');
   const [u] = await faux.sql(`select u.id, p.pseudo, p.type_compte::text t from auth.users u join public.profils p on p.id = u.id where u.email = 'lea.martin@test.invalid'`);
   expect(u, 'compte et profil créés dans la base').toMatchObject({ pseudo: 'Lea', t: 'gratuit' });
-  // l'accueil a maintenant « Espace membre » en premier
+  // l'accueil a maintenant « Statistiques », sous « Les parcours »
   await page.locator('#accX').click();
-  await expect.poll(() => page.locator('#pickList .hL').evaluateAll(n => n.map(e => e.getAttribute('aria-label')))).toEqual(['Espace membre', 'Les parcours', 'Découvrir']);
+  await expect.poll(() => page.locator('#pickList .hL').evaluateAll(n => n.map(e => e.getAttribute('aria-label')))).toEqual(['Les parcours', 'Statistiques', 'Découvrir']);
   sansErreur(journal);
 });
 
@@ -122,7 +124,7 @@ test('partie jouée en étant connecté : elle arrive dans la base avec chaque c
   await page.waitForTimeout(4500); // l'app range et envoie 4 secondes après l'ouverture
   expect(await parties(faux, moi), 'rien ne revient dans la base').toEqual([]);
   await page.locator('#pickMb .hAllX').click();
-  await expect(mot(page, 'Espace membre')).toBeVisible();
+  await expect(mot(page, 'Statistiques')).toBeVisible();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
   sansErreur(journal);
 });
@@ -184,7 +186,7 @@ test('déconnexion : la partie du compte disparaît de l\'écran ; elle revient 
   await page.locator('#accX').click();
   await expect(mot(page, 'Les parcours')).toBeVisible();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
-  await expect(mot(page, 'Espace membre')).toHaveCount(0);
+  await expect(mot(page, 'Statistiques')).toHaveCount(0);
   // reconnexion avec le code
   await page.locator('#pick .acctBtn').first().click();
   await seConnecter(page, 'deco@test.invalid');
@@ -337,13 +339,13 @@ test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'e
   await expect.poll(async () => (await parties(faux, moi))[0]?.trous, { timeout: 15000, message: 'partie envoyée' }).toBe(1);
   const [p] = await parties(faux, moi), ligne = page.locator(`#pickMb .mbP[data-v="${p.id}"]`);
   await page.goto(CHEMIN);
-  await mot(page, 'Espace membre').click();
+  await mot(page, 'Statistiques').click();
   await expect(ligne, 'la partie se joue encore sur ce téléphone').toContainText('Trou 2');
   await page.locator('#pickMb .hAllX').click();
   const abandon = page.locator('#pickList .hAb');
   await abandon.click(); await expect(abandon).toHaveText('Abandonner ?'); await abandon.click(); // deux touches
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
-  await mot(page, 'Espace membre').click();
+  await mot(page, 'Statistiques').click();
   await expect(ligne).toBeVisible();
   await expect(ligne, 'abandonnée : ses trous joués, plus de trou suivant').not.toContainText('Trou 2');
   expect(await parties(faux, moi), 'la partie jouée reste dans la base').toHaveLength(1);
