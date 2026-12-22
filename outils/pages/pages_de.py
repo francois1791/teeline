@@ -206,8 +206,12 @@ TEXTES={
    'Verantwortlich für Ihre Daten ist {0}, {1}, {2}, Frankreich, Herausgeber von Tee Line. Für jede Frage oder Anfrage: {3}.',
  'Ce que le compte enregistre':
    'Was das Konto speichert',
- "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
-   '<b>Ihre E-Mail-Adresse</b>, nur um Ihnen den Anmeldecode zu schicken und auf Ihre Nachrichten über „Problem melden“ zu antworten. Sie wird weder anderen Spielern angezeigt noch für Werbung verwendet.',
+ "<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
+   '<b>Ihre E-Mail-Adresse</b>, nur um Sie bei Ihrem Konto anzumelden und auf Ihre Nachrichten über „Problem melden“ zu antworten. Sie wird weder anderen Spielern angezeigt noch für Werbung verwendet.',
+ "<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.":
+   '<b>Eine technische Kennung von Apple</b>, wenn Sie in der iPhone-App „Mit Apple fortfahren“ wählen. Sie dient nur dazu, Sie wiederzuerkennen. Apple übermittelt sie uns zusammen mit Ihrer E-Mail-Adresse oder mit einer Weiterleitungsadresse, wenn Sie Ihre Adresse verbergen. Wir fragen nicht nach Ihrem Namen, und wir erhalten niemals Ihr Apple-Passwort.',
+ 'Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.':
+   'Wenn Sie „Mit Apple fortfahren“ wählen, weiß Apple, dass Sie Tee Line verwenden. Wenn Sie Ihre Adresse verbergen, leitet Apple außerdem die E-Mails weiter, die wir Ihnen schicken. Apple wendet dann seine eigene Datenschutzrichtlinie an. Ihre Runden und Ihr Standort werden nicht an Apple gesendet.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Ihr Spielername</b>, wenn Sie einen wählen.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':
@@ -254,16 +258,16 @@ TEXTES={
    '<b>Die anderen Spieler</b> sehen nichts von Ihnen.',
  "Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.":
    'Der Wind wird vom Server von Tee Line bei MET Norway für den Standort des Golfplatzes abgefragt: Ihr Smartphone ruft diesen Dienst nicht auf, und es werden ihm keine Daten über Sie gesendet.',
- "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires.":
-   'Ihre Daten werden weder verkauft noch vermietet noch an andere Unternehmen als diese drei Dienstleister weitergegeben.',
+ "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.":
+   'Ihre Daten werden weder verkauft noch vermietet noch an andere Unternehmen weitergegeben als an diese drei Dienstleister und, im oben genannten Fall, an Apple.',
  "Hors de l'Union européenne":
    'Außerhalb der Europäischen Union',
  "Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l'Union européenne, par exemple pour l'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.":
    'Die Konten werden in Paris gespeichert. Supabase (Singapur, USA) und GitHub (USA) können jedoch Daten außerhalb der Europäischen Union verarbeiten, zum Beispiel für den technischen Support oder für Sicherungen. Diese Übermittlungen sind abgesichert: Standardvertragsklauseln der Europäischen Kommission für Supabase, EU-US-Datenschutzrahmen (Data Privacy Framework) und Standardvertragsklauseln für GitHub.',
  'Combien de temps':
    'Wie lange',
- "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement.":
-   '<b>Konto, Runden, Nachrichten, Messungen</b>: solange das Konto besteht. <b>Konto löschen</b>, in der App, entfernt sie sofort und endgültig.',
+ "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement. Si vous vous connectiez avec Apple, retirez aussi Tee Line dans les réglages de votre iPhone : votre nom, puis « Se connecter avec Apple ».":
+   '<b>Konto, Runden, Nachrichten, Messungen</b>: solange das Konto besteht. <b>Konto löschen</b>, in der App, entfernt sie sofort und endgültig. Wenn Sie sich mit Apple angemeldet haben, entfernen Sie Tee Line auch in den Einstellungen Ihres iPhone: Ihr Name, dann „Mit Apple anmelden“.',
  "<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.":
    '<b>Nachrichten über „Problem melden“</b>: Eine Kopie geht per E-Mail an das Kontaktpostfach, mit Ihrem Spielernamen und Ihrer Adresse, damit wir Ihnen antworten können. Sie bleibt dort höchstens ein Jahr, auch wenn das Konto gelöscht wird. Um sie früher löschen zu lassen, schreiben Sie an {0}.',
  "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
@@ -287,8 +291,8 @@ TEXTES={
    'Tee Line zeigt die Karte von Golfplätzen und, mit dem GPS des Smartphones, die Entfernung zur Fahne, und bewahrt Ihre Runden auf. Die App wird von {0} herausgegeben. Sie ist kostenlos und lässt sich ohne Konto nutzen.',
  'Le compte':
    'Das Konto',
- "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.":
-   'Das Konto ist freiwillig. Es dient dazu, Ihre Runden und Statistiken von einem Gerät zum anderen zu behalten. Es wird mit einer E-Mail-Adresse angelegt, die Ihnen gehört. Ein Konto ist persönlich.',
+ "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre ou, dans l'app iPhone, avec « Continuer avec Apple ». Un compte est personnel.":
+   'Das Konto ist freiwillig. Es dient dazu, Ihre Runden und Statistiken von einem Gerät zum anderen zu behalten. Es wird mit einer E-Mail-Adresse angelegt, die Ihnen gehört, oder, in der iPhone-App, mit „Mit Apple fortfahren“. Ein Konto ist persönlich.',
  "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
    'Wenn Sie jünger als 16 Jahre sind, bitten Sie einen Elternteil um Zustimmung, bevor Sie ein Konto anlegen.',
  "Vous pouvez supprimer votre compte à tout moment, dans l'app. L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":

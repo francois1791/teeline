@@ -1,0 +1,40 @@
+{
+ "parcours": "donnery",
+ "nom": "Golf d'Orléans Donnery",
+ "lieu": "Donnery (Loiret), France",
+ "site": "https://www.golfdonnery.fr",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24309-orleans-donnery-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 433, "yellow": 427, "blue": 427, "red": 420},
+  {"n": 2, "par": 4, "hcp": 12, "white": 334, "yellow": 330, "blue": 282, "red": 278},
+  {"n": 3, "par": 3, "hcp": 13, "white": 163, "yellow": 163, "blue": 143, "red": 143},
+  {"n": 4, "par": 4, "hcp": 8, "white": 332, "yellow": 326, "blue": 289, "red": 283},
+  {"n": 5, "par": 4, "hcp": 2, "white": 339, "yellow": 335, "blue": 329, "red": 324},
+  {"n": 6, "par": 5, "hcp": 5, "white": 509, "yellow": 500, "blue": 427, "red": 422},
+  {"n": 7, "par": 4, "hcp": 4, "white": 338, "yellow": 329, "blue": 262, "red": 257},
+  {"n": 8, "par": 4, "hcp": 10, "white": 334, "yellow": 326, "blue": 253, "red": 248},
+  {"n": 9, "par": 3, "hcp": 16, "white": 124, "yellow": 124, "blue": 118, "red": 71},
+  {"n": 10, "par": 4, "hcp": 3, "white": 355, "yellow": 346, "blue": 305, "red": 299},
+  {"n": 11, "par": 4, "hcp": 18, "white": 271, "yellow": 260, "blue": 248, "red": 214},
+  {"n": 12, "par": 3, "hcp": 17, "white": 120, "yellow": 112, "blue": 104, "red": 104},
+  {"n": 13, "par": 4, "hcp": 11, "white": 311, "yellow": 304, "blue": 296, "red": 262},
+  {"n": 14, "par": 5, "hcp": 6, "white": 448, "yellow": 437, "blue": 390, "red": 386},
+  {"n": 15, "par": 4, "hcp": 14, "white": 289, "yellow": 273, "blue": 238, "red": 193},
+  {"n": 16, "par": 3, "hcp": 7, "white": 188, "yellow": 176, "blue": 148, "red": 143},
+  {"n": 17, "par": 4, "hcp": 9, "white": 303, "yellow": 297, "blue": 284, "red": 243},
+  {"n": 18, "par": 4, "hcp": 1, "white": 407, "yellow": 385, "blue": 336, "red": 330}
+ ]
+}

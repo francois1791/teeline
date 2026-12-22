@@ -1,0 +1,40 @@
+{
+ "parcours": "landerydclassic",
+ "nom": "Landeryds Golfklubb (Classic)",
+ "lieu": "Linköping (Östergötland), Suède",
+ "site": "https://www.landeryd.se",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37288-landeryds-golf-club-north-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 334, "yellow": 303, "blue": 272, "red": 272},
+  {"n": 2, "par": 4, "hcp": 5, "white": 324, "yellow": 305, "blue": 305, "red": 277},
+  {"n": 3, "par": 3, "hcp": 17, "white": 202, "yellow": 172, "blue": 153, "red": 120},
+  {"n": 4, "par": 5, "hcp": 3, "white": 525, "yellow": 510, "blue": 433, "red": 433},
+  {"n": 5, "par": 5, "hcp": 15, "white": 495, "yellow": 454, "blue": 454, "red": 407},
+  {"n": 6, "par": 4, "hcp": 1, "white": 408, "yellow": 370, "blue": 342, "red": 342},
+  {"n": 7, "par": 3, "hcp": 13, "white": 182, "yellow": 151, "blue": 109, "red": 109},
+  {"n": 8, "par": 4, "hcp": 7, "white": 312, "yellow": 289, "blue": 289, "red": 266},
+  {"n": 9, "par": 4, "hcp": 9, "white": 337, "yellow": 329, "blue": 273, "red": 273},
+  {"n": 10, "par": 4, "hcp": 12, "white": 397, "yellow": 349, "blue": 349, "red": 298},
+  {"n": 11, "par": 3, "hcp": 16, "white": 100, "yellow": 100, "blue": 100, "red": 85},
+  {"n": 12, "par": 5, "hcp": 4, "white": 474, "yellow": 462, "blue": 471, "red": 380},
+  {"n": 13, "par": 5, "hcp": 8, "white": 454, "yellow": 430, "blue": 430, "red": 397},
+  {"n": 14, "par": 4, "hcp": 2, "white": 352, "yellow": 302, "blue": 302, "red": 278},
+  {"n": 15, "par": 3, "hcp": 14, "white": 163, "yellow": 158, "blue": 133, "red": 121},
+  {"n": 16, "par": 5, "hcp": 6, "white": 517, "yellow": 500, "blue": 480, "red": 409},
+  {"n": 17, "par": 3, "hcp": 18, "white": 122, "yellow": 122, "blue": 122, "red": 107},
+  {"n": 18, "par": 4, "hcp": 10, "white": 361, "yellow": 324, "blue": 324, "red": 287}
+ ]
+}

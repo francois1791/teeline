@@ -16,7 +16,7 @@ RACINE = os.path.dirname(ICI)
 # fichiers de l'app copiés tels quels, puis corrigés ci-dessous
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'fil.js', 'pouce.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
-       'conditions.html', 'membre.js', 'mesparties.js', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js',
+       'conditions.html', 'membre.js', 'mesparties.js', 'exemple.js', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js',
        'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES] + \
       [f'img/decouvrir/{n}.jpg' for n in ('style-sauge', 'style-carnet', 'style-lisere', 'style-talus')]  # images de la page Découvrir
@@ -42,7 +42,7 @@ CHEMINS = {
 
 # ce que le service worker de l'app principale garde pour jouer sans réseau sur le parcours
 POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700']
-CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'clubs.js', 'parties.js', 'membre.js', 'mesparties.js', 'statistiques.js', 'vip.js',
+CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'clubs.js', 'parties.js', 'membre.js', 'mesparties.js', 'exemple.js', 'statistiques.js', 'vip.js',
          'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
@@ -88,7 +88,10 @@ def main():
     polices = ','.join(f"'{p}'" for p in POLICES)
     tete = (f"const C='golf-phare-v{v}';\n"
             f"const FONTS=[{polices}].map(f=>`fonts/${{f}}.woff2`);\n"
-            f"const FILES=[{','.join(items)}];\n")
+            f"const FILES=[{','.join(items)}];\n"
+            # sans cette ligne, l'app principale ne garde plus rien pour le mode avion (oubliée le 22 décembre, lot 124)
+            "// les parcours ouverts, gardés à part, sans numéro de version : une mise à jour de l'app ne les efface pas du téléphone\n"
+            "const PARC='tee-parcours',parcours=/\\/(data[^/]*\\.json|lidar\\/.+)$/;\n")
     open(p, 'w', encoding='utf-8').write(s[:debut] + tete + s[fin:])
     print(f'Bascule prête : app principale = bêta, cache golf-phare-v{v}. Relire, essayer, puis commit.')
 

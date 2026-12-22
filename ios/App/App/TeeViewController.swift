@@ -15,6 +15,7 @@ final class TeeViewController: CAPBridgeViewController {
               let js = try? String(contentsOf: url, encoding: .utf8),
               let copie = memoire.json else { return }
         page.add(Fil(self), name: "tee")
+        page.addScriptMessageHandler(ConnexionApple(), contentWorld: .page, name: "teeApple")
         page.addUserScript(WKUserScript(source: "{const COPIE=\(copie);\n\(js)}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 

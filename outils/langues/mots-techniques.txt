@@ -50,6 +50,7 @@ chart
 chev
 chevrons
 chg
+chiberta
 choisir
 cl
 class
@@ -241,6 +242,7 @@ penalites
 pentes
 perdu
 ph
+phare
 phone
 photo
 pick

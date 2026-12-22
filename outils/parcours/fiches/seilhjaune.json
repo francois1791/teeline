@@ -1,0 +1,39 @@
+{
+ "id": "seilhjaune",
+ "nom": "UGOLF Toulouse-Seilh",
+ "parcours": "Jaune",
+ "club_court": "Toulouse-Seilh",
+ "court": "Toulouse-Seilh Jaune",
+ "ville": "Seilh",
+ "zone": "Haute-Garonne",
+ "pays": "France",
+ "region": null,
+ "cle": "golfSeilhjaune",
+ "osm": {
+  "fichier": "golf-de-toulouse-seilh-w24735988.osm",
+  "way": "24735988"
+ },
+ "trous": {
+  "1": "211298057",
+  "2": "211298048",
+  "3": "211602979",
+  "4": "211298058",
+  "5": "211298065",
+  "6": "211298043",
+  "7": "211602977",
+  "8": "211298037",
+  "9": "211298039",
+  "10": "211298046",
+  "11": "211298040",
+  "12": "211298045",
+  "13": "211298036",
+  "14": "211298051",
+  "15": "211298060",
+  "16": "211298052",
+  "17": "211298047",
+  "18": "211298033"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33562131414"
+}

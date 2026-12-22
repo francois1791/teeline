@@ -1,0 +1,39 @@
+{
+ "parcours": "richmondprinces",
+ "nom": "Richmond Park Golf Course (Prince's)",
+ "lieu": "Londres (Grand Londres), Angleterre",
+ "site": "https://www.richmondparkgolfclub.org.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/33887-richmond-park-golf-club-princes-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 326, "yellow": 306, "red": 289},
+  {"n": 2, "par": 3, "hcp": 15, "white": 148, "yellow": 143, "red": 122},
+  {"n": 3, "par": 4, "hcp": 7, "white": 318, "yellow": 293, "red": 286},
+  {"n": 4, "par": 3, "hcp": 17, "white": 110, "yellow": 104, "red": 107},
+  {"n": 5, "par": 4, "hcp": 5, "white": 336, "yellow": 332, "red": 312},
+  {"n": 6, "par": 4, "hcp": 11, "white": 294, "yellow": 294, "red": 289},
+  {"n": 7, "par": 4, "hcp": 1, "white": 393, "yellow": 374, "red": 369},
+  {"n": 8, "par": 4, "hcp": 3, "white": 368, "yellow": 347, "red": 330},
+  {"n": 9, "par": 5, "hcp": 13, "white": 435, "yellow": 425, "red": 406},
+  {"n": 10, "par": 4, "hcp": 2, "white": 379, "yellow": 373, "red": 368},
+  {"n": 11, "par": 3, "hcp": 16, "white": 140, "yellow": 137, "red": 134},
+  {"n": 12, "par": 4, "hcp": 10, "white": 328, "yellow": 283, "red": 278},
+  {"n": 13, "par": 3, "hcp": 4, "white": 222, "yellow": 204, "red": 198},
+  {"n": 14, "par": 4, "hcp": 12, "white": 234, "yellow": 229, "red": 222},
+  {"n": 15, "par": 4, "hcp": 6, "white": 250, "yellow": 243, "red": 237},
+  {"n": 16, "par": 3, "hcp": 18, "white": 111, "yellow": 91, "red": 85},
+  {"n": 17, "par": 4, "hcp": 14, "white": 248, "yellow": 243, "red": 239},
+  {"n": 18, "par": 4, "hcp": 8, "white": 266, "yellow": 237, "red": 225}
+ ]
+}

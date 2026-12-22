@@ -11,8 +11,8 @@ export const SCRIPTS_CLASSIQUES = ['nav.js', 'langue.js'];
 export const OBJETS_HORS_BALISES = ['COURSES', 'COURT', 'REGIONS'];
 // fonctions dont les textes ne s'affichent jamais dans l'app (essais, études) : aucune aujourd'hui
 export const FONCTIONS_HORS_BALISES = [];
-// valeurs techniques comparées dans le code, qui s'écrivent comme un texte affiché ailleurs (genre d'un coup : 'drop')
-export const COMPARAISONS_TECHNIQUES = ['drop', 'DR', 'PT'];
+// valeurs techniques comparées dans le code, qui s'écrivent comme un texte affiché ailleurs (genre d'un coup : 'coup', 'drop')
+export const COMPARAISONS_TECHNIQUES = ['coup', 'drop', 'DR', 'PT'];
 
 // noms propres : jamais traduits, jamais balisés
 export const NOMS_PROPRES = /^(Tee Line( β)?|Face ID|MET Norway|© OpenStreetMap( · IGN)?|OpenStreetMap|Apple|VIP|Master|GPS|Driver|Putter|(Pitching|Gap|Sand|Lob) wedge)$/;

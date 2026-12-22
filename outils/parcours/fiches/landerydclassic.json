@@ -1,0 +1,40 @@
+{
+ "id": "landerydclassic",
+ "nom": "Landeryds Golfklubb",
+ "parcours": "Classic",
+ "club_court": "Landeryd",
+ "court": "Landeryd Classic",
+ "ville": "Linköping",
+ "zone": "Östergötland",
+ "pays": "Suède",
+ "region": "Östergötland",
+ "cle": "golfLanderydclassic",
+ "osm": {
+  "fichier": "landeryds-golfklubb-w47050742.osm",
+  "way": "47050742"
+ },
+ "trous": {
+  "1": "1549170723",
+  "2": "1549170722",
+  "3": "1546780705",
+  "4": "1546780714",
+  "5": "1546781917",
+  "6": "1547245265",
+  "7": "1547245271",
+  "8": "1547245283",
+  "9": "1547245292",
+  "10": "1547245303",
+  "11": "1547245307",
+  "12": "1547245318",
+  "13": "1549162987",
+  "14": "1549162996",
+  "15": "1549163004",
+  "16": "1549163014",
+  "17": "463268897",
+  "18": "463268887"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4613362200"
+}

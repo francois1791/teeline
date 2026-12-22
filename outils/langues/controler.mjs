@@ -58,6 +58,26 @@ const lettres = s => sansBalises(s).replace(/\{[^}]*\}/g, '').replace(/[^A-Za-z�
 const premier = s => { const c = sansBalises(s).trim()[0] || ''; return /[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(c) ? c : ''; };
 const fin = s => { const m = /(\.\.\.|[.…?!:])$/.exec(sansBalises(s).trim()); return m ? (m[1] === '...' ? '…' : m[1]) : ''; };
 
+// Les notes des parcours passées par un motif : les mêmes coupes que beta/langue.js (phrases, motifs, morceaux). Un mot en minuscules
+// qu'un motif a pris et que « mots » ne connaît pas sort tel quel dans la traduction : presque toujours du français resté là.
+const phrasesNote = s => { const p = s.split(/\. (?=[A-ZÀ-Ý])/); return p.map((x, i) => i < p.length - 1 ? x + '.' : x); };
+function motsRestes(phrase, T, N) {
+  if (typeof T[phrase] === 'string') return [];
+  const echap = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), m = N.mots || {};
+  const su = x => typeof m[x] === 'string' || (x && x[0] !== x[0].toLowerCase() && typeof m[x[0].toLowerCase() + x.slice(1)] === 'string');
+  for (const [fr] of N.motifs || []) {
+    const g = new RegExp('^' + fr.split(/\{\d+\}/).map(echap).join('(.+?)') + '$').exec(phrase);
+    if (!g) continue;
+    const r = [];
+    for (const gr of g.slice(1)) for (const x of gr.split(/, | et /)) {
+      if (su(x) || /^(\d{1,2}|1er) (\S+) (\d{4})$/.test(x)) continue;
+      for (const y of x.split(' ')) if (!su(y) && /^[a-zà-öø-ÿœ’']{2,}$/.test(y)) r.push(y);
+    }
+    return [...new Set(r)];
+  }
+  return [];
+}
+
 function controler(code, R) {
   const E = [], A = [], I = [];   // erreurs, avertissements, informations
   const L = chargerLangue(APP, code), D = L.__dico;
@@ -117,11 +137,16 @@ function controler(code, R) {
   }
   for (const [k, s] of Object.entries(N.mots || {})) for (const [re, quoi] of regles) if (re.test(s)) E.push(`mot « ${k} » : ${quoi} dans « ${s} »`);
   // les notes de chaque parcours, traduites par le vrai code
-  const notes = [];
+  const notes = [], restes = new Set();
   for (const [id, c] of Object.entries(R.parcours)) for (const n of c.notes || []) {
     const avant = new Set(L.TeeL.manques), s = L.TeeL.note(n), manque = [...L.TeeL.manques].filter(x => !avant.has(x));
     for (const m of manque) E.push({ note: m, id });
     for (const [re, quoi] of regles) if (!manque.length && re.test(s)) E.push(`note de ${id} : ${quoi} dans « ${s} »`);
+    // un motif qui a pris plus qu'une liste de mots connus : le français passe tel quel (« les bleus argentés »)
+    if (typeof T[n] !== 'string') for (const ph of phrasesNote(n)) for (const mot of motsRestes(ph, T, N)) {
+      const k = mot + '|' + ph; if (restes.has(k)) continue; restes.add(k);
+      E.push(`note de ${id} : « ${mot} » reste en français dans « ${L.TeeL.note(ph)} ». Écrire la phrase entière dans le fichier de langue (« ${ph} »), ou ajouter le mot à « mots ».`);
+    }
     notes.push([id, n, s]);
   }
   return { E, A, I, notes, n: R.textes.filter(t => t.genre !== 'note' && t.genre !== 'nom').length, T };

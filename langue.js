@@ -10,17 +10,17 @@
 // Le premier texte est toujours écrit en clair entre guillemets (jamais une variable) : c'est ce que lisent les outils.
 // Règles, outils et marche à suivre pour une nouvelle langue : outils/langues/LISEZMOI.md.
 (()=>{
-const LANGUES={en:'en-GB'};   // langues traduites → région, pour les dates et les nombres
+const LANGUES={en:'en-GB',de:'de-DE',es:'es-ES',it:'it-IT'};   // langues traduites → région, pour les dates et les nombres
 let D=null,N=null,lg='fr',regle=null,SEP=',';
 
-const NOMS={fr:'Français',en:'English'};   // le nom de chaque langue, écrit dans cette langue
+const NOMS={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano'};   // le nom de chaque langue, écrit dans cette langue
 
 /* Choix de la langue.
    1. Le joueur a choisi dans Réglages, ligne « Langue » (compte.js) : son choix est gardé dans le téléphone et passe avant tout.
    2. Sinon l'app suit le téléphone : la première de ses langues qui est le français ou une langue traduite ; aucune : l'anglais.
    L'app iPhone et l'app Android font de même : leur navigateur reçoit les langues du téléphone (sur iPhone, celles des réglages,
    ou la langue choisie pour Tee Line dans Réglages › Tee Line). Un iPhone ne donne souvent que sa première langue.
-   outils/ios-reglages.mjs déclare le français et l'anglais à iOS, pour que ses propres fenêtres suivent dans l'app.
+   outils/ios-reglages.mjs déclare ces langues à iOS, pour que ses propres fenêtres suivent dans l'app.
    Dans l'adresse, ?langue=en ou ?langue=fr fait le même choix que cette ligne ; ?langue=auto l'oublie (retour au téléphone). */
 const CLE='tee.langue';
 const connue=c=>c==='fr'||!!LANGUES[c];
@@ -64,10 +64,13 @@ window.ttcn=(c,n,un,pl,...v)=>accord(un+'|'+pl+'|'+c,n,un,pl,v);
 const LETTRES=/[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2}/;
 const echap=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const phrases=s=>{const p=s.split(/\. (?=[A-ZÀ-Ý])/);return p.map((x,i)=>i<p.length-1?x+'.':x);};
-// un morceau pris par un motif : une liste (« blanc, jaune et rouge »), une date (« 20 décembre 2026 »), ou un nom laissé tel quel
+// un morceau pris par un motif : une liste (« blanc, jaune et rouge »), une date (« 20 décembre 2026 »), ou un nom laissé tel quel.
+// Une date se traduit mot à mot (« 20 December 2026 »), sauf si la langue donne sa forme : date:'{j}. {m} {a}' → « 20. Dezember 2026 ».
 const morceau=s=>{const m=N.mots||{},
   vu=x=>typeof m[x]==='string'?m[x]:x&&x[0]!==x[0].toLowerCase()&&typeof m[x[0].toLowerCase()+x.slice(1)]==='string'?maj(m[x[0].toLowerCase()+x.slice(1)]):null,
-  un=x=>vu(x)??x.split(' ').map(y=>vu(y)??y).join(' ');
+  jour=x=>{const d=N.date&&/^(\d{1,2}|1er) (\S+) (\d{4})$/.exec(x);
+    return d&&typeof m[d[2]]==='string'?N.date.replace('{j}',vu(d[1])??d[1]).replace('{m}',m[d[2]]).replace('{a}',d[3]):null;},
+  un=x=>vu(x)??jour(x)??x.split(' ').map(y=>vu(y)??y).join(' ');
   return s.split(/(, | et )/).map(x=>x===', '?x:x===' et '?(typeof m.et==='string'?' '+m.et+' ':x):un(x)).join('');};
 const phrase=s=>{const t=D[s];if(typeof t==='string')return t;
   for(const g of N?N.re:[]){const m=g.re.exec(s);if(m)return g.t.replace(/\{(\d+)\}/g,(x,i)=>morceau(m[+i+1]||'')).replace(/'/g,'’');}
@@ -89,8 +92,9 @@ window.TeeL={
   yards:['GB','IE','US'].includes(region),                   // les distances partent en yards (le joueur garde la main dans Réglages)
   get loc(){return lg==='fr'?'fr-FR':LANGUES[lg];},          // pour toLocaleDateString, toLocaleString…
   dec:x=>String(x).replace('.',SEP),                         // « 3.5 » → « 3,5 » en français
+  bas:x=>N&&N.majuscules?String(x):String(x).toLowerCase(),  // un texte glissé au milieu d'une phrase perd ses majuscules, sauf en allemand (les noms les gardent)
   manques,
-  // appelé par le fichier de langue : textes = { 'français': 'traduction' }, notes = { motifs:[[français, traduction]], mots:{}, lieux:{} }
+  // appelé par le fichier de langue : textes = { 'français': 'traduction' }, notes = { motifs:[[français, traduction]], mots:{}, lieux:{}, date:'', majuscules:true }
   dico(code,textes,notes){if(code!==voulue||D||!LANGUES[code])return;
     D=textes;lg=code;regle=new Intl.PluralRules(LANGUES[code]);SEP=(1.5).toLocaleString(LANGUES[code]).charAt(1);
     N=notes||{};N.re=(N.motifs||[]).map(([fr,t])=>({re:new RegExp('^'+fr.split(/\{\d+\}/).map(echap).join('(.+?)')+'$'),t}));
@@ -117,8 +121,8 @@ window.TeeL={
   nom:s=>{const t=N&&N.lieux?N.lieux[s]:null;return typeof t==='string'?t:s;},
   // pour la recherche : les mêmes noms dans la langue du joueur, à ajouter au texte où l'on cherche (rien en français)
   noms:(...a)=>D?' '+a.map(s=>TeeL.nom(s)).join(' '):'',
-  // le sous-titre d'un parcours, « Anglet · 18 trous · par 70 » : seul le nombre de trous se traduit
-  sous:s=>!D||!s?s:String(s).split(' · ').map(x=>{const m=/^(\d+) trous$/.exec(x);return m?tt('{0} trous',m[1]):x;}).join(' · '),
+  // le sous-titre d'un parcours, « Anglet · 18 trous · par 70 » : seul le nombre de trous se traduit (et « Par » prend sa majuscule en allemand)
+  sous:s=>!D||!s?s:String(s).split(' · ').map(x=>{const m=/^(\d+) trous$/.exec(x);return m?tt('{0} trous',m[1]):N.majuscules?x.replace(/^par /,'Par '):x;}).join(' · '),
   note,
   langues:['fr',...Object.keys(LANGUES)],                    // les langues offertes au joueur, dans l'ordre du menu
   // le joueur choisit sa langue : elle est gardée dans le téléphone, puis la page se recharge (les textes sont écrits au chargement)
