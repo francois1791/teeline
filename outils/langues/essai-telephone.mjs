@@ -99,7 +99,7 @@ for (const [nom, langues, langue, unites] of [
   const carre = t.page.locator('#pick .acctBtn');
   // après le choix la page se recharge et les Réglages s'y rouvrent seuls : on les ouvre seulement s'ils sont fermés
   const choisir = async code => { if (!await t.page.locator('#acc').isVisible()) await carre.click();
-    await t.page.locator('#accLg').click(); await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-lg="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
+    await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-q="lg"][data-v="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
   try {
     await carre.waitFor({ state: 'visible', timeout: 30000 });
     await choisir('fr'); verifier('téléphone britannique, français touché dans les Réglages', await t.lire(), { langue: 'fr', gardee: 'fr', choisie: true });
