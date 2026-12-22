@@ -1,0 +1,40 @@
+{
+ "id": "ljunghusen",
+ "nom": "Ljunghusens Golfklubb",
+ "parcours": "Trous 1 à 18",
+ "club_court": "Ljunghusen",
+ "court": "Ljunghusen",
+ "ville": "Höllviken",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfLjunghusen",
+ "osm": {
+  "fichier": "ljunghusens-gk-w71190224.osm",
+  "way": "71190224"
+ },
+ "trous": {
+  "1": "28475375",
+  "2": "28475376",
+  "3": "28475377",
+  "4": "28475378",
+  "5": "28475379",
+  "6": "28475380",
+  "7": "28475381",
+  "8": "28475382",
+  "9": "28475453",
+  "10": "28475454",
+  "11": "28475455",
+  "12": "28475456",
+  "13": "28475457",
+  "14": "28475458",
+  "15": "28475459",
+  "16": "28475460",
+  "17": "28475724",
+  "18": "28475725"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4640458000"
+}

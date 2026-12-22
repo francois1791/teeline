@@ -1,0 +1,40 @@
+{
+ "parcours": "ljunghusen",
+ "nom": "Ljunghusens Golfklubb (Trous 1 à 18)",
+ "lieu": "Höllviken (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37309-ljunghusens-golf-club-1-18-holes",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 325, "yellow": 290, "blue": 290, "red": 240},
+  {"n": 2, "par": 4, "hcp": 1, "white": 405, "yellow": 385, "blue": 365, "red": 310},
+  {"n": 3, "par": 4, "hcp": 13, "white": 350, "yellow": 335, "blue": 290, "red": 280},
+  {"n": 4, "par": 3, "hcp": 9, "white": 177, "yellow": 145, "blue": 145, "red": 126},
+  {"n": 5, "par": 4, "hcp": 3, "white": 390, "yellow": 365, "blue": 335, "red": 335},
+  {"n": 6, "par": 5, "hcp": 17, "white": 460, "yellow": 450, "blue": 390, "red": 390},
+  {"n": 7, "par": 4, "hcp": 5, "white": 355, "yellow": 355, "blue": 290, "red": 290},
+  {"n": 8, "par": 4, "hcp": 7, "white": 373, "yellow": 360, "blue": 300, "red": 300},
+  {"n": 9, "par": 3, "hcp": 11, "white": 163, "yellow": 135, "blue": 135, "red": 105},
+  {"n": 10, "par": 4, "hcp": 8, "white": 410, "yellow": 375, "blue": 320, "red": 320},
+  {"n": 11, "par": 3, "hcp": 4, "white": 183, "yellow": 166, "blue": 166, "red": 136},
+  {"n": 12, "par": 5, "hcp": 16, "white": 510, "yellow": 475, "blue": 435, "red": 400},
+  {"n": 13, "par": 4, "hcp": 2, "white": 360, "yellow": 345, "blue": 340, "red": 310},
+  {"n": 14, "par": 5, "hcp": 18, "white": 495, "yellow": 455, "blue": 415, "red": 380},
+  {"n": 15, "par": 4, "hcp": 12, "white": 350, "yellow": 335, "blue": 300, "red": 300},
+  {"n": 16, "par": 3, "hcp": 10, "white": 171, "yellow": 143, "blue": 143, "red": 115},
+  {"n": 17, "par": 4, "hcp": 6, "white": 330, "yellow": 300, "blue": 300, "red": 260},
+  {"n": 18, "par": 5, "hcp": 14, "white": 565, "yellow": 475, "blue": 440, "red": 405}
+ ]
+}

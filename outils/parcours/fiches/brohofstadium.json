@@ -1,0 +1,40 @@
+{
+ "id": "brohofstadium",
+ "nom": "Bro Hof Slott Golf Club",
+ "parcours": "Stadium Course",
+ "club_court": "Bro Hof Slott",
+ "court": "Bro Hof Stadium",
+ "ville": "Bro",
+ "zone": "Uppland",
+ "pays": "Suède",
+ "region": "Région de Stockholm",
+ "cle": "golfBrohofstadium",
+ "osm": {
+  "fichier": "bro-hof-slott-golf-club-r5509342.osm",
+  "rel": "5509342"
+ },
+ "trous": {
+  "1": "1533199094",
+  "2": "1563017955",
+  "3": "1563350404",
+  "4": "1596123398",
+  "5": "1563592818",
+  "6": "1563592829",
+  "7": "1596123397",
+  "8": "1563599287",
+  "9": "1563599298",
+  "10": "1563669026",
+  "11": "1596123399",
+  "12": "1563676628",
+  "13": "1563706735",
+  "14": "1563706740",
+  "15": "1563676624",
+  "16": "1596123396",
+  "17": "1563706754",
+  "18": "1563706757"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+46854527990"
+}

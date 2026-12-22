@@ -50,7 +50,7 @@ CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js'
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
          'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
-        [f'lidar/phare/{f}' for f in ('dem_mesh.f32', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json')]
+        [f'lidar/phare/{f}' for f in ('relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json')]
 
 
 def main():

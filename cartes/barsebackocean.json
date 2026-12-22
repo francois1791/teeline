@@ -1,0 +1,40 @@
+{
+ "parcours": "barsebackocean",
+ "nom": "Barsebäck Resort (Ocean Course)",
+ "lieu": "Löddeköpinge (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37028-barseback-golf-and-country-club-ocean-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 385, "yellow": 370, "blue": 355, "red": 340},
+  {"n": 2, "par": 4, "hcp": 15, "white": 350, "yellow": 335, "blue": 315, "red": 305},
+  {"n": 3, "par": 4, "hcp": 11, "white": 415, "yellow": 385, "blue": 340, "red": 340},
+  {"n": 4, "par": 3, "hcp": 3, "white": 165, "yellow": 155, "blue": 140, "red": 130},
+  {"n": 5, "par": 5, "hcp": 7, "white": 500, "yellow": 480, "blue": 460, "red": 400},
+  {"n": 6, "par": 4, "hcp": 9, "white": 365, "yellow": 340, "blue": 325, "red": 300},
+  {"n": 7, "par": 4, "hcp": 13, "white": 360, "yellow": 345, "blue": 325, "red": 295},
+  {"n": 8, "par": 3, "hcp": 5, "white": 145, "yellow": 130, "blue": 130, "red": 120},
+  {"n": 9, "par": 5, "hcp": 1, "white": 510, "yellow": 490, "blue": 450, "red": 430},
+  {"n": 10, "par": 4, "hcp": 2, "white": 380, "yellow": 360, "blue": 335, "red": 285},
+  {"n": 11, "par": 4, "hcp": 8, "white": 380, "yellow": 360, "blue": 330, "red": 295},
+  {"n": 12, "par": 5, "hcp": 16, "white": 475, "yellow": 450, "blue": 420, "red": 385},
+  {"n": 13, "par": 4, "hcp": 18, "white": 370, "yellow": 350, "blue": 335, "red": 315},
+  {"n": 14, "par": 4, "hcp": 6, "white": 390, "yellow": 365, "blue": 355, "red": 335},
+  {"n": 15, "par": 3, "hcp": 4, "white": 180, "yellow": 160, "blue": 150, "red": 135},
+  {"n": 16, "par": 5, "hcp": 14, "white": 490, "yellow": 460, "blue": 440, "red": 415},
+  {"n": 17, "par": 4, "hcp": 10, "white": 400, "yellow": 365, "blue": 345, "red": 325},
+  {"n": 18, "par": 4, "hcp": 12, "white": 370, "yellow": 350, "blue": 330, "red": 310}
+ ]
+}

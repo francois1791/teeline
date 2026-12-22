@@ -1,0 +1,40 @@
+{
+ "parcours": "ullna",
+ "nom": "Ullna Golf & Country Club",
+ "lieu": "Åkersberga (Uppland), Suède",
+ "site": "https://www.ullnagolf.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37426-ullna-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 487, "yellow": 450, "blue": 431, "red": 403},
+  {"n": 2, "par": 4, "hcp": 4, "white": 311, "yellow": 292, "blue": 269, "red": 235},
+  {"n": 3, "par": 3, "hcp": 16, "white": 145, "yellow": 130, "blue": 109, "red": 72},
+  {"n": 4, "par": 5, "hcp": 14, "white": 432, "yellow": 419, "blue": 392, "red": 316},
+  {"n": 5, "par": 3, "hcp": 10, "white": 194, "yellow": 164, "blue": 140, "red": 101},
+  {"n": 6, "par": 4, "hcp": 6, "white": 334, "yellow": 302, "blue": 294, "red": 242},
+  {"n": 7, "par": 4, "hcp": 2, "white": 349, "yellow": 321, "blue": 300, "red": 247},
+  {"n": 8, "par": 4, "hcp": 8, "white": 360, "yellow": 327, "blue": 292, "red": 258},
+  {"n": 9, "par": 4, "hcp": 18, "white": 324, "yellow": 296, "blue": 285, "red": 243},
+  {"n": 10, "par": 4, "hcp": 17, "white": 401, "yellow": 365, "blue": 343, "red": 313},
+  {"n": 11, "par": 3, "hcp": 9, "white": 143, "yellow": 128, "blue": 110, "red": 78},
+  {"n": 12, "par": 5, "hcp": 5, "white": 521, "yellow": 488, "blue": 468, "red": 389},
+  {"n": 13, "par": 5, "hcp": 13, "white": 546, "yellow": 522, "blue": 476, "red": 421},
+  {"n": 14, "par": 4, "hcp": 7, "white": 368, "yellow": 338, "blue": 315, "red": 269},
+  {"n": 15, "par": 4, "hcp": 15, "white": 387, "yellow": 344, "blue": 311, "red": 254},
+  {"n": 16, "par": 3, "hcp": 3, "white": 175, "yellow": 148, "blue": 138, "red": 85},
+  {"n": 17, "par": 4, "hcp": 11, "white": 387, "yellow": 369, "blue": 358, "red": 259},
+  {"n": 18, "par": 4, "hcp": 1, "white": 372, "yellow": 345, "blue": 317, "red": 285}
+ ]
+}
