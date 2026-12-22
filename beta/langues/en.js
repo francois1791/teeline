@@ -717,11 +717,10 @@ TeeL.dico('en', {
 'Sur iPhone, la distance au drapeau, le nombre de coups et le vent se liront sans ouvrir l’app.': 'On iPhone, you will read the distance to the pin, the number of shots and the wind without opening the app.',
 'Au poignet': 'On the wrist',
 'Devenir membre': 'Become a member',
-'Garder « Découvrir » sur l’accueil ?': 'Keep “Discover” on the home screen?',
+'Garder Découvrir ?': 'Keep Discover?',
 'Garder': 'Keep',
 'Compte': 'Account',
 'Cacher': 'Hide',
-'Ce choix se change dans Réglages.': 'You can change this in Settings.',
 'Améliorer les parcours': 'Improve the courses',
 }, {
 // Notes des parcours : phrases à trous, essayées dans cet ordre quand la phrase entière n'est pas dans la liste ci-dessus.

@@ -311,5 +311,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Découvrir : plus de « Retour » en bas. À la fin, « Garder Découvrir sur l'accueil ? » Garder ou Cacher (`tee.decouvrir` : 1, 0, ou rien tant qu'on n'a pas répondu) ; une fois la réponse donnée, la question ne revient plus.
   - Réglages : « Affichage » est un mot de la ligne qui ouvre sa page (`PAGES.aff`), comme le compte et « Signaler un problème ».
   - Cache v124.
+- **Lot 104 · Fin de Découvrir** (22 décembre 2026, retour de francois) : la question « Garder Découvrir ? » tient sur une petite ligne en bas de l'écran. « Cacher » range la page (`ranger()` dans `decouvrir.js`) : les lignes rentrent dans le trait, le titre dans son point, le point descend jusqu'au premier mot de l'accueil et les mots ressortent. Cache v126.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
