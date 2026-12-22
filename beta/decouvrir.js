@@ -17,8 +17,8 @@ import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './f
 const lie=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1');
 const DOC=()=>[
  {mot:tt('Jouer'),sujets:[
-  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris.'),tt('Pour revenir à l’écran d’avant, tirez le trait vers la droite, ou touchez la flèche.')]},
-  {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où vous jouez. Les distances suivent cette couleur.')]},
+  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris. Vos favoris s’ouvrent même sans réseau.'),tt('Pour revenir à l’écran d’avant, tirez le trait vers la droite, ou touchez la flèche.')]},
+  {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où vous jouez. Les distances suivent cette couleur.'),...(window.TeeTel?[tt('Un appui long sur l’icône de l’app reprend la partie en cours, ou ouvre un favori.')]:[])]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est vous. Le grand chiffre, c’est la distance jusqu’au drapeau. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touchez « GPS » pour recentrer la carte sur vous.')]},
   {id:'coup',mot:tt('Marquer un coup'),texte:[tt('Marchez jusqu’à votre balle, puis maintenez le panneau du bas : le coup est noté là où vous êtes.'),tt('« Annuler » reste affiché cinq secondes. Ensuite, touchez un coup sur la carte pour le déplacer ou le supprimer.')]},
