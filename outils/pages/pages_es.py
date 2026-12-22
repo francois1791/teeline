@@ -42,7 +42,7 @@ TEXTES={
    '<b>Mauricio.</b> El relieve de Heritage, Mont Choisy y Anahita procede del levantamiento altimétrico de 2021 de la Land Drainage Authority de Mauricio.',
  'https://creativecommons.org/licenses/by/4.0/deed.fr':
    'https://creativecommons.org/licenses/by/4.0/deed.es',
- "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.":
+ "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'orthophotographie aérienne du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.":
    '<b>España.</b> El relieve y la foto aérea que sirve para comprobar los trazados proceden del PNOA, el Plan Nacional de Ortofotografía Aérea del Sistema Cartográfico Nacional (scne.es), bajo licencia {0}. Obra derivada de PNOA-LiDAR y de PNOA CC-BY 4.0 scne.es: Tee Line obtiene de ellos las curvas de nivel y los taludes. Una parte del relieve la redistribuye {1}.',
  '<b>Portugal.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent de la {0}, sous licence {1} ; le relief est redistribué par {2}. Fonte: Direção-Geral do Território (DGT). Données transformées : Tee Line en tire les courbes de niveau et les talus.':
    '<b>Portugal.</b> El relieve y la foto aérea que sirve para comprobar los trazados proceden de la {0}, bajo licencia {1}; el relieve lo redistribuye {2}. Fonte: Direção-Geral do Território (DGT). Datos transformados: Tee Line obtiene de ellos las curvas de nivel y los taludes.',
@@ -153,7 +153,7 @@ TEXTES={
  'Registre du commerce et des sociétés de {0}, numéro {1}.':
    'Registro Mercantil y de Sociedades (RCS) de {0}, número {1}.',
  'TVA : {0}.':
-   'IVA: {0}.',
+   'Número de IVA: {0}.',
  'Téléphone : {0}.':
    'Teléfono: {0}.',
  'Email : {0}.':
@@ -202,7 +202,7 @@ TEXTES={
  'Qui est responsable':
    'Quién es el responsable',
  "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
-   'El responsable de sus datos es {0}, {1}, {2}, Francia, el editor de Tee Line. Para cualquier pregunta o solicitud: {3}.',
+   'El responsable del tratamiento de sus datos es {0}, {1}, {2}, Francia, el editor de Tee Line. Para cualquier pregunta o solicitud: {3}.',
  'Ce que le compte enregistre':
    'Qué guarda la cuenta',
  "<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
@@ -226,9 +226,9 @@ TEXTES={
  '<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.':
    '<b>Sus mediciones de salidas y banderas</b>, si es colaborador VIP: la posición GPS de cada medición, su precisión y su nota.',
  'Pourquoi, et de quel droit':
-   'Para qué, y con qué base legal',
+   'Para qué, y con qué base jurídica',
  '<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.':
-   '<b>Hacer funcionar su cuenta</b> (acceso, vueltas, estadísticas): es el servicio que usted solicita al crear una cuenta. La base es el contrato, es decir, las <a href="conditions.html">Condiciones</a> de la app.',
+   '<b>Hacer funcionar su cuenta</b> (acceso, vueltas, estadísticas): es el servicio que usted solicita al crear una cuenta. La base jurídica es el contrato, es decir, las <a href="conditions.html">Condiciones</a> de la app.',
  "<b>Corriger les cartes</b> avec vos signalements et vos relevés : c'est l'intérêt légitime de l'éditeur et des joueurs d'avoir des cartes justes.":
    '<b>Corregir los mapas</b> con sus avisos y sus mediciones: es el interés legítimo del editor y de los jugadores en disponer de mapas exactos.',
  "<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C'est aussi un intérêt légitime.":
@@ -293,7 +293,7 @@ TEXTES={
  "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre ou, dans l'app iPhone, avec « Continuer avec Apple ». Un compte est personnel.":
    'La cuenta es opcional. Sirve para conservar sus vueltas y sus estadísticas de un dispositivo a otro. Se crea con una dirección de correo electrónico que sea la suya o, en la app para iPhone, con «Continuar con Apple». La cuenta es personal.',
  "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
-   'Si tiene menos de 16 años, pida el permiso de uno de sus padres antes de crear una cuenta.',
+   'Si tiene menos de 16 años, pida permiso a su padre, madre o tutor antes de crear una cuenta.',
  "Vous pouvez supprimer votre compte à tout moment, dans l'app. L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
    'Puede eliminar su cuenta en cualquier momento, en la app. El editor puede cerrar una cuenta utilizada para perjudicar al servicio o a los demás jugadores.',
  'Sur le parcours':
@@ -319,7 +319,7 @@ TEXTES={
  "Tee Line est fournie telle quelle. L'éditeur fait de son mieux pour qu'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s'interrompre, changer ou s'arrêter.":
    'Tee Line se ofrece tal cual. El editor hace todo lo posible para que sea exacta y esté disponible, sin poder garantizarlo: un mapa puede contener un error, y el servicio puede interrumpirse, cambiar o cesar.',
  "L'éditeur ne peut pas être tenu responsable d'un score, d'une balle perdue ou d'un dommage lié à une distance ou une carte inexacte. Cette limite ne joue pas en cas de faute lourde ou intentionnelle de l'éditeur, ni pour un dommage corporel dû à sa faute, ni dans les cas où la loi interdit de limiter la responsabilité. Rien dans ces conditions ne retire les droits que la loi vous donne.":
-   'El editor no puede ser considerado responsable de un resultado, de una bola perdida o de un daño derivado de una distancia o de un mapa inexactos. Este límite no se aplica en caso de culpa grave o dolo del editor, ni a un daño corporal causado por su culpa, ni en los casos en que la ley prohíbe limitar la responsabilidad. Nada de lo dispuesto en estas condiciones le priva de los derechos que la ley le reconoce.',
+   'El editor no puede ser considerado responsable de un resultado, de una bola perdida o de un daño derivado de una distancia o de un mapa inexactos. Este límite no se aplica en caso de culpa grave o dolo del editor, ni en caso de muerte o daños corporales causados por su culpa, ni en los casos en que la ley prohíbe limitar la responsabilidad. Nada de lo dispuesto en estas condiciones le priva de los derechos que la ley le reconoce.',
  'Changements':
    'Cambios',
  "Ces conditions peuvent évoluer avec l'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l'app.":
@@ -327,5 +327,5 @@ TEXTES={
  'Droit applicable':
    'Derecho aplicable',
  "Ces conditions suivent le droit français. En cas de désaccord, écrivez d'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents. Si vous êtes un consommateur et vivez dans un autre pays, vous gardez la protection des règles impératives de ce pays et vous pouvez aussi saisir les tribunaux du lieu où vous vivez.":
-   'Estas condiciones se rigen por el derecho francés. En caso de desacuerdo, escriba primero al contacto indicado más abajo: la mayoría de los problemas se resuelven así. En su defecto, son competentes los tribunales franceses. Si usted es consumidor y vive en otro país, conserva la protección de las normas imperativas de ese país y también puede acudir a los tribunales del lugar donde vive.',
+   'Estas condiciones se rigen por el derecho francés. En caso de desacuerdo, escriba primero al contacto indicado más abajo: la mayoría de los problemas se resuelven así. Si no se llega a un acuerdo, son competentes los tribunales franceses. Si usted es consumidor y vive en otro país, conserva la protección de las normas imperativas de ese país y también puede acudir a los tribunales del lugar donde vive.',
 }

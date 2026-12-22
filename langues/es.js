@@ -186,9 +186,10 @@ TeeL.dico('es', {
 'Plus long': 'Más lento',
 'depuis': 'desde las',
 'Score': 'Resultado',
-'Fin vers': 'Fin aprox.',
+'Score|colonne': 'Total',
+'Fin vers': 'Fin',
 'dans {0}': 'en {0}',
-'{0} h {1}': '{0} h {1} min',
+'{0} h {1}': '{0} h {1}',
 '{0} min': '{0} min',
 'de face': 'en contra',
 'de droite': 'de la derecha',
@@ -202,7 +203,7 @@ TeeL.dico('es', {
 'Trou {0} · {n} coup|Trou {0} · {n} coups': ['Hoyo {0} · {n} golpe', 'Hoyo {0} · {n} golpes'],
 'Partie': 'Vuelta',
 'Trous': 'Hoyos',
-'1er trou': 'Hoyo inicial',
+'1er trou': '1.er hoyo',
 'Repères': 'Barras',
 '{0}s|repères': '{0}',
 'Repères {0}s : changer': 'Barras {0}: cambiar',
@@ -236,7 +237,7 @@ TeeL.dico('es', {
 
 /* ---------- compte.js · Réglages ---------- */
 'Réglages': 'Ajustes',
-'Survol des trous': 'Sobrevuelo de los hoyos',
+'Survol des trous': 'Sobrevuelo',
 'Oui|réglage': 'Sí',
 'Non|réglage': 'No',
 'Mon sac': 'Mi bolsa',
@@ -385,6 +386,7 @@ TeeL.dico('es', {
 'Tous les parcours': 'Todos los campos',
 'Toutes': 'Todas',
 'Saison': 'Temporada',
+'Saison|colonne': 'Temp.',
 'Les douze derniers mois': 'Los últimos doce meses',
 '{n} partie|{n} dernières parties': ['{n} vuelta', 'Últimas {n} vueltas'],
 'Dernière partie|{n} dernières parties': ['Última vuelta', 'Últimas {n} vueltas'],
@@ -853,12 +855,12 @@ lieux: {
   Tchéquie: 'Chequia', Prague: 'Praga', 'Moravie-Silésie': 'Moravia-Silesia', Pologne: 'Polonia', Varsovie: 'Varsovia',
   'Petite-Pologne': 'Pequeña Polonia', Poméranie: 'Pomerania', 'Poméranie-Occidentale': 'Pomerania Occidental', Slovaquie: 'Eslovaquia', Slovénie: 'Eslovenia',
   'Haute-Carniole': 'Alta Carniola', Estonie: 'Estonia', Tallinn: 'Tallin', Chypre: 'Chipre', Paphos: 'Pafos',
-  Canada: 'Canadá', 'Colombie-Britannique': 'Columbia Británica', 'Nouvelle-Écosse': 'Nueva Escocia', 'Émirats arabes unis': 'Emiratos Árabes Unidos', 'Abou Dabi': 'Abu Dabi',
+  Canada: 'Canadá', 'Colombie-Britannique': 'Columbia Británica', 'Nouvelle-Écosse': 'Nueva Escocia', 'Émirats arabes unis': 'Emiratos Árabes', 'Abou Dabi': 'Abu Dabi',
   Dubaï: 'Dubái', Turquie: 'Turquía', 'Afrique du Sud': 'Sudáfrica',
   'Bulgarie': 'Bulgaria', 'Dobritch': 'Dobrich', 'Corse-du-Sud': 'Córcega del Sur', "Yorkshire de l'Ouest": 'Yorkshire del Oeste', "Nord-Est de l'Angleterre": 'Nordeste de Inglaterra',
   'Édimbourg': 'Edimburgo',
   Cologne: 'Colonia',   // les villes de la liste des parcours qui ont un nom dans la langue
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus
-vus: ['{0}{1} coup noté', 'Fin vers', '{0} dern.', 'Fair.'],
+vus: ['{0}{1} coup noté', '{0} dern.', 'Fair.', 'Saison|colonne'],
 });

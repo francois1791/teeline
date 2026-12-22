@@ -187,9 +187,10 @@ TeeL.dico('it', {
 'Plus long': 'Più lenta',
 'depuis': 'dalle',
 'Score': 'Punteggio',
-'Fin vers': 'Fine prevista',
+'Score|colonne': 'Score',
+'Fin vers': 'Fine ca.',
 'dans {0}': 'tra {0}',
-'{0} h {1}': '{0} h {1} min',
+'{0} h {1}': '{0} h {1}',
 '{0} min': '{0} min',
 'de face': 'contro',
 'de droite': 'da destra',
@@ -237,7 +238,7 @@ TeeL.dico('it', {
 
 /* ---------- compte.js · Réglages ---------- */
 'Réglages': 'Impostazioni',
-'Survol des trous': 'Sorvolo delle buche',
+'Survol des trous': 'Sorvolo',
 'Oui|réglage': 'Sì',
 'Non|réglage': 'No',
 'Mon sac': 'La mia sacca',
@@ -386,6 +387,7 @@ TeeL.dico('it', {
 'Tous les parcours': 'Tutti i campi',
 'Toutes': 'Tutti',
 'Saison': 'Stagione',
+'Saison|colonne': 'Stag.',
 'Les douze derniers mois': 'Gli ultimi dodici mesi',
 '{n} partie|{n} dernières parties': ['{n} giro', 'Ultimi {n} giri'],
 'Dernière partie|{n} dernières parties': ['Ultimo giro', 'Ultimi {n} giri'],
@@ -835,7 +837,7 @@ mots: {
 lieux: {
   France: 'Francia', 'Île Maurice': 'Mauritius', 'Pays basque': 'Paesi Baschi', 'Nouvelle-Aquitaine': 'Nuova Aquitania', Occitanie: 'Occitania',
   'Hauts-de-France': 'Alta Francia', 'Pays de la Loire': 'Paesi della Loira', 'Provence-Alpes-Côte d\'Azur': 'Provenza-Alpi-Costa Azzurra', Bretagne: 'Bretagna', Normandie: 'Normandia',
-  Corse: 'Corsica', 'Auvergne-Rhône-Alpes': 'Alvernia-Rodano-Alpi', 'Bourgogne-Franche-Comté': 'Borgogna-Franca Contea', 'Centre-Val de Loire': 'Centro-Valle della Loira', Allemagne: 'Germania',
+  Corse: 'Corsica', 'Auvergne-Rhône-Alpes': 'Alvernia-Rodano-Alpi', 'Bourgogne-Franche-Comté': 'Borgogna-Franca Contea', Allemagne: 'Germania',
   'Rhénanie-du-Nord-Westphalie': 'Renania Settentrionale-Vestfalia', Bavière: 'Baviera', 'Basse-Saxe': 'Bassa Sassonia', 'Rhénanie-Palatinat': 'Renania-Palatinato', Saxe: 'Sassonia',
   Brandebourg: 'Brandeburgo', 'Bade-Wurtemberg': 'Baden-Württemberg', 'Mecklembourg-Poméranie-Occidentale': 'Meclemburgo-Pomerania Anteriore', Hambourg: 'Amburgo', Berlin: 'Berlino',
   Hesse: 'Assia', Espagne: 'Spagna', Catalogne: 'Catalogna', Andalousie: 'Andalusia', 'Communauté valencienne': 'Comunità Valenciana',
@@ -861,5 +863,5 @@ lieux: {
   Londres: 'Londra', Cologne: 'Colonia',   // les villes de la liste des parcours qui ont un nom dans la langue
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus
-vus: ['{0}{1} coup noté', '{0} dern.'],
+vus: ['{0}{1} coup noté', '{0} dern.', 'Fin vers', 'Saison|colonne'],
 });

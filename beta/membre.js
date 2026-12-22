@@ -110,7 +110,7 @@ function parties(v){
     const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
     return `<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
-  return h2(tt('Parties'))+`<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${tt('Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
+  return h2(tt('Parties'))+`<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
     +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
     +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>';}
@@ -139,7 +139,7 @@ function jeu(v){
     return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
       +(o?`<div class="mbO">${titre(P.length>2?epais(5):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
-  let h=h2(tt('Jeu'))+`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${tt('Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
+  let h=h2(tt('Jeu'))+`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
   if(!v.tw.length)return h;
   const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
   return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`;}

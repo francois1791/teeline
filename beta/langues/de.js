@@ -185,9 +185,10 @@ TeeL.dico('de', {
 'Plus long': 'Langsamstes',
 'depuis': 'seit',
 'Score': 'Score',
+'Score|colonne': 'Score',
 'Fin vers': 'Ende ca.',
 'dans {0}': 'in {0}',
-'{0} h {1}': '{0} h {1} min',
+'{0} h {1}': '{0}:{1} h',
 '{0} min': '{0} min',
 'de face': 'von vorn',
 'de droite': 'von rechts',
@@ -235,7 +236,7 @@ TeeL.dico('de', {
 
 /* ---------- compte.js · Réglages ---------- */
 'Réglages': 'Einstellungen',
-'Survol des trous': 'Überflug der Löcher',
+'Survol des trous': 'Loch-Überflug',
 'Oui|réglage': 'Ein',
 'Non|réglage': 'Aus',
 'Mon sac': 'Mein Bag',
@@ -359,7 +360,7 @@ TeeL.dico('de', {
 /* ---------- mesparties.js · une partie, trou par trou ---------- */
 'Cette partie n’existe plus.': 'Diese Runde gibt es nicht mehr.',
 'Suppression impossible (pas de réseau ?). Réessaie.': 'Löschen nicht möglich (kein Netz?). Versuch es erneut.',
-'{0} trous': '{0} Löcher',
+'{0} trous': '{0} Loch',
 'drop': 'Drop',
 'perdue': 'verloren',
 'Chargement des coups…': 'Schläge werden geladen…',
@@ -384,6 +385,7 @@ TeeL.dico('de', {
 'Tous les parcours': 'Alle Plätze',
 'Toutes': 'Alle',
 'Saison': 'Saison',
+'Saison|colonne': 'Saison',
 'Les douze derniers mois': 'Die letzten zwölf Monate',
 '{n} partie|{n} dernières parties': ['{n} Runde', 'Letzte {n} Runden'],
 'Dernière partie|{n} dernières parties': ['Letzte Runde', 'Letzte {n} Runden'],
@@ -462,7 +464,7 @@ TeeL.dico('de', {
 'le plus lisible au soleil': 'in der Sonne am besten lesbar',
 'Liseré aquarelle': 'Aquarellrand',
 'encre verte, liseré de couleur': 'grüne Tinte, farbiger Rand',
-'Talus et lèvres': 'Böschungen und Kanten',
+'Talus et lèvres': 'Böschung & Kante',
 'encre seule, talus au trait': 'nur Tinte, Böschungen als Linien',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
@@ -851,7 +853,7 @@ lieux: {
   Norvège: 'Norwegen', Finlande: 'Finnland', Tchéquie: 'Tschechien', Prague: 'Prag', 'Karlovy Vary': 'Karlsbad',
   'Moravie-Silésie': 'Mähren-Schlesien', Pologne: 'Polen', Varsovie: 'Warschau', 'Petite-Pologne': 'Kleinpolen', Poméranie: 'Pommern',
   'Poméranie-Occidentale': 'Westpommern', Slovaquie: 'Slowakei', Slovénie: 'Slowenien', 'Haute-Carniole': 'Oberkrain', Estonie: 'Estland',
-  Chypre: 'Zypern', Canada: 'Kanada', 'Colombie-Britannique': 'British Columbia', 'Nouvelle-Écosse': 'Nova Scotia', 'Émirats arabes unis': 'Vereinigte Arabische Emirate',
+  Chypre: 'Zypern', Canada: 'Kanada', 'Colombie-Britannique': 'British Columbia', 'Nouvelle-Écosse': 'Nova Scotia', 'Émirats arabes unis': 'Arabische Emirate',
   'Abou Dabi': 'Abu Dhabi', Dubaï: 'Dubai', Turquie: 'Türkei', 'Afrique du Sud': 'Südafrika',
   'Bulgarie': 'Bulgarien', 'Dobritch': 'Dobritsch', 'Corse-du-Sud': 'Südkorsika', "Yorkshire de l'Ouest": 'West Yorkshire', "Nord-Est de l'Angleterre": 'Nordostengland',
   'Édimbourg': 'Edinburgh',

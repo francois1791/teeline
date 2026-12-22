@@ -43,8 +43,8 @@ TEXTES={
    '<b>Mauritius.</b> Das Relief von Heritage, Mont Choisy und Anahita stammt aus der Höhenvermessung 2021 der Land Drainage Authority von Mauritius.',
  'https://creativecommons.org/licenses/by/4.0/deed.fr':
    'https://creativecommons.org/licenses/by/4.0/deed.de',
- "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.":
-   '<b>Spanien.</b> Das Relief und das Luftbild, mit dem die Zeichnungen geprüft werden, stammen vom PNOA, dem nationalen Plan zur Beobachtung des Staatsgebiets des Sistema Cartográfico Nacional (scne.es), unter der Lizenz {0}. Abgeleitetes Werk aus PNOA-LiDAR und PNOA CC-BY 4.0 scne.es: Tee Line leitet daraus die Höhenlinien und Böschungen ab. Ein Teil des Reliefs wird von {1} weiterverteilt.',
+ "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'orthophotographie aérienne du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.":
+   '<b>Spanien.</b> Das Relief und das Luftbild, mit dem die Zeichnungen geprüft werden, stammen vom PNOA, dem nationalen Plan für Luftbild-Orthofotos des Sistema Cartográfico Nacional (scne.es), unter der Lizenz {0}. Abgeleitetes Werk aus PNOA-LiDAR und PNOA CC-BY 4.0 scne.es: Tee Line leitet daraus die Höhenlinien und Böschungen ab. Ein Teil des Reliefs wird von {1} weiterverteilt.',
  '<b>Portugal.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent de la {0}, sous licence {1} ; le relief est redistribué par {2}. Fonte: Direção-Geral do Território (DGT). Données transformées : Tee Line en tire les courbes de niveau et les talus.':
    '<b>Portugal.</b> Das Relief und das Luftbild, mit dem die Zeichnungen geprüft werden, stammen von der {0}, unter der Lizenz {1}; das Relief wird von {2} weiterverteilt. Fonte: Direção-Geral do Território (DGT). Umgewandelte Daten: Tee Line leitet daraus die Höhenlinien und Böschungen ab.',
  "<b>Angleterre.</b> Le relief vient des relevés laser de l'{0}, sous {1}, redistribués par {2}. © Environment Agency copyright and/or database right 2022. Contains public sector information licensed under the Open Government Licence v3.0. Tee Line en tire les courbes de niveau et les talus.":
@@ -130,7 +130,7 @@ TEXTES={
  'Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :':
    'Der Text der MIT-Lizenz ist derselbe wie unter „Lizenz von Tee Line“. 0BSD-Lizenz:',
  'Polices':
-   'Schriften',
+   'Schriftarten',
  'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
    'IBM Plex Mono und IBM Plex Sans Condensed. © 2017 IBM Corp., mit dem reservierten Schriftnamen „Plex“. Lizenz: {0}.',
  # ---------------------------------------------------------------- Communs aux quatre pages : leurs noms, le retour, la ligne de contact
@@ -164,7 +164,7 @@ TEXTES={
  'euro':
    'Euro',
  'Tee Line est éditée par <b>{0}</b>, {1} au capital de {2} {3}.':
-   'Herausgeber von Tee Line ist <b>{0}</b>, {1} mit einem Kapital von {2} {3}.',
+   'Herausgeber von Tee Line ist <b>{0}</b>, {1} mit einem Gesellschaftskapital von {2} {3}.',
  'Directeur de la publication : {0}.':
    'Vertreten durch den Präsidenten: {0}. Verantwortlich für den Inhalt: {0}.',
  'Hébergement':
@@ -186,7 +186,7 @@ TEXTES={
  'Vos données':
    'Ihre Daten',
  'Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d\'usage de l\'app sont dans les <a href="conditions.html">Conditions</a>.':
-   'Alles ist auf der Seite <a href="confidentialite.html">Datenschutz</a> erklärt. Die Regeln für die Nutzung der App stehen in den <a href="conditions.html">Bedingungen</a>.',
+   'Alles ist auf der Seite <a href="confidentialite.html">Datenschutz</a> erklärt. Die Regeln für die Nutzung der App stehen in den <a href="conditions.html">Nutzungsbedingungen</a>.',
  # ---------------------------------------------------------------- Confidentialité
  'Sans compte, vos parties restent dans le téléphone':
    'Ohne Konto bleiben Ihre Runden auf dem Smartphone',
@@ -203,7 +203,7 @@ TEXTES={
  'Qui est responsable':
    'Wer verantwortlich ist',
  "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
-   'Verantwortlich für Ihre Daten ist {0}, {1}, {2}, Frankreich, Herausgeber von Tee Line. Für jede Frage oder Anfrage: {3}.',
+   'Verantwortlicher für die Verarbeitung Ihrer Daten ist {0}, {1}, {2}, Frankreich, Herausgeber von Tee Line. Für jede Frage oder Anfrage: {3}.',
  'Ce que le compte enregistre':
    'Was das Konto speichert',
  "<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
@@ -229,7 +229,7 @@ TEXTES={
  'Pourquoi, et de quel droit':
    'Wozu, und auf welcher Rechtsgrundlage',
  '<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.':
-   '<b>Ihr Konto betreiben</b> (Anmeldung, Runden, Statistiken): Das ist der Dienst, den Sie mit dem Anlegen eines Kontos anfordern. Rechtsgrundlage ist der Vertrag, also die <a href="conditions.html">Bedingungen</a> der App.',
+   '<b>Ihr Konto betreiben</b> (Anmeldung, Runden, Statistiken): Das ist der Dienst, den Sie mit dem Anlegen eines Kontos anfordern. Rechtsgrundlage ist der Vertrag, also die <a href="conditions.html">Nutzungsbedingungen</a> der App.',
  "<b>Corriger les cartes</b> avec vos signalements et vos relevés : c'est l'intérêt légitime de l'éditeur et des joueurs d'avoir des cartes justes.":
    '<b>Die Karten berichtigen</b> mit Ihren Meldungen und Messungen: Das ist das berechtigte Interesse des Herausgebers und der Spieler an richtigen Karten.',
  "<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C'est aussi un intérêt légitime.":
@@ -320,7 +320,7 @@ TEXTES={
  "Tee Line est fournie telle quelle. L'éditeur fait de son mieux pour qu'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s'interrompre, changer ou s'arrêter.":
    'Tee Line wird so bereitgestellt, wie es ist. Der Herausgeber tut sein Bestes, damit die App richtig und verfügbar ist, kann es aber nicht garantieren: Eine Karte kann einen Fehler enthalten, der Dienst kann unterbrochen, geändert oder eingestellt werden.',
  "L'éditeur ne peut pas être tenu responsable d'un score, d'une balle perdue ou d'un dommage lié à une distance ou une carte inexacte. Cette limite ne joue pas en cas de faute lourde ou intentionnelle de l'éditeur, ni pour un dommage corporel dû à sa faute, ni dans les cas où la loi interdit de limiter la responsabilité. Rien dans ces conditions ne retire les droits que la loi vous donne.":
-   'Der Herausgeber haftet nicht für ein Ergebnis, einen verlorenen Ball oder einen Schaden, der auf eine ungenaue Entfernung oder Karte zurückgeht. Diese Beschränkung gilt nicht bei grober Fahrlässigkeit oder Vorsatz des Herausgebers, nicht für Körperschäden, die auf sein Verschulden zurückgehen, und nicht in den Fällen, in denen das Gesetz eine Haftungsbeschränkung untersagt. Nichts in diesen Bedingungen nimmt Ihnen die Rechte, die Ihnen das Gesetz gibt.',
+   'Der Herausgeber haftet nicht für ein Spielergebnis, einen verlorenen Ball oder einen Schaden, der auf eine ungenaue Entfernung oder Karte zurückgeht. Diese Beschränkung gilt nicht bei grober Fahrlässigkeit oder Vorsatz des Herausgebers, nicht für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die auf sein Verschulden zurückgehen, und nicht in den Fällen, in denen das Gesetz eine Haftungsbeschränkung untersagt. Nichts in diesen Bedingungen nimmt Ihnen die Rechte, die Ihnen das Gesetz gibt.',
  'Changements':
    'Änderungen',
  "Ces conditions peuvent évoluer avec l'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l'app.":
@@ -328,5 +328,5 @@ TEXTES={
  'Droit applicable':
    'Anwendbares Recht',
  "Ces conditions suivent le droit français. En cas de désaccord, écrivez d'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents. Si vous êtes un consommateur et vivez dans un autre pays, vous gardez la protection des règles impératives de ce pays et vous pouvez aussi saisir les tribunaux du lieu où vous vivez.":
-   'Für diese Bedingungen gilt französisches Recht. Schreiben Sie bei Unstimmigkeiten zuerst an den unten genannten Kontakt: Die meisten Probleme lassen sich so lösen. Andernfalls sind die französischen Gerichte zuständig. Wenn Sie Verbraucher sind und in einem anderen Land leben, behalten Sie den Schutz der zwingenden Vorschriften dieses Landes und können auch die Gerichte Ihres Wohnorts anrufen.',
+   'Für diese Bedingungen gilt französisches Recht. Schreiben Sie bei Unstimmigkeiten zuerst an den unten genannten Kontakt: Die meisten Probleme lassen sich so lösen. Lässt sich keine Einigung finden, sind die französischen Gerichte zuständig. Wenn Sie Verbraucher sind und in einem anderen Land leben, behalten Sie den Schutz der zwingenden Vorschriften dieses Landes und können auch die Gerichte Ihres Wohnorts anrufen.',
 }
