@@ -316,7 +316,8 @@ def conf(langues=()):
      +d(T('Qui est responsable'),
        responsable())
      +d(T('Ce que le compte enregistre'),UL(
-       T('<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
+       T('<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
+       T('<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l\'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.'),
        T('<b>Votre pseudo</b>, si vous en choisissez un.'),
        T('<b>Le type de compte</b> (membre ou contributeur VIP).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
@@ -340,11 +341,12 @@ def conf(langues=()):
        T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
        T('<b>Les autres joueurs</b> ne voient rien de vous.'))
        +P(T('Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.'),
-          T('Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces trois prestataires.')))
+          T('Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.'),
+          T('Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.')))
      +d(T('Hors de l\'Union européenne'),
        P(T('Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.')))
      +d(T('Combien de temps'),UL(
-       T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l\'app, les efface immédiatement et définitivement.'),
+       T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l\'app, les efface immédiatement et définitivement. Si vous vous connectiez avec Apple, retirez aussi Tee Line dans les réglages de votre iPhone : votre nom, puis « Se connecter avec Apple ».'),
        T("<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.",LIEN_MAIL),
        T('<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s\'effacent.'),
        T('<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.'))
@@ -360,7 +362,7 @@ def cond(langues=()):
      +d(T('Le service'),
        P(T('Tee Line affiche la carte de parcours de golf, la distance au drapeau avec le GPS du téléphone, et garde vos parties. L\'app est éditée par {0}. Elle est gratuite et s\'utilise sans compte.',esc(QUI))),True)
      +d(T('Le compte'),
-       P(T('Le compte est facultatif. Il sert à garder vos parties et vos statistiques d\'un appareil à l\'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.'),
+       P(T('Le compte est facultatif. Il sert à garder vos parties et vos statistiques d\'un appareil à l\'autre. Il se crée avec une adresse email qui est la vôtre ou, dans l\'app iPhone, avec « Continuer avec Apple ». Un compte est personnel.'),
          T('Si vous avez moins de 16 ans, demandez l\'accord d\'un parent avant de créer un compte.'),
          T('Vous pouvez supprimer votre compte à tout moment, dans l\'app. L\'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.')))
      +d(T('Sur le parcours'),
