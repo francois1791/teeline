@@ -287,6 +287,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Cache v114.
 - **Lot 96 · Statistiques pour tous les membres** (22 décembre 2026, décision de francois : l'app devient gratuite) : l'espace membre n'a plus de partie voilée ni d'invitation à s'abonner. Cache v115.
 - **Lot 97 · Le choix du club pour tous les membres** (22 décembre 2026, oui de francois) : `peutChoisirClub()` (clubs.js) est vrai pour tout membre connecté, « Mon sac » et la rubrique « Clubs » aussi. Le serveur garde le club de tous les membres (migration `20261223220000_clubs_pour_tous.sql`) ; un invité, non. Cache v117.
-- **Lot 98 · Pages d'information, suppression du compte** (22 décembre 2026) : Confidentialité, Conditions et Crédits ne citent plus « Mon compte » ni l'espace membre, qui ont changé dans la bêta. Elles disent « Supprimer le compte, dans l'app » : vrai dans la bêta et dans l'app principale. Français et anglais. Cache v118, app principale v108.
+- **Lot 98 · Pages d'information, suppression du compte** (22 décembre 2026) : Confidentialité, Conditions et Crédits ne citent plus « Mon compte » ni l'espace membre, qui ont changé dans la bêta. Elles disent « Supprimer le compte, dans l'app » : vrai dans la bêta et dans l'app principale. La Confidentialité ne parle plus d'abonnés, l'app étant gratuite. Français et anglais. Cache v118, app principale v108.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

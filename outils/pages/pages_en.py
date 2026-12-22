@@ -161,12 +161,12 @@ TEXTES={
    '<b>Your email address</b>, only to send you the sign-in code. It is neither shown to other players nor used for advertising.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Your display name</b>, if you choose one.',
- '<b>Le type de compte</b> (gratuit, abonné, VIP).':
-   '<b>The account type</b> (free, subscriber, VIP).',
+ '<b>Le type de compte</b> (membre ou contributeur VIP).':
+   '<b>The account type</b> (member or VIP contributor).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
    '<b>A Face ID / Touch ID passkey</b>, if you turn it on. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
- '<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.':
-   '<b>The names of your guests</b>, if you are a subscriber and add any.',
+ '<b>Les noms de vos invités</b>, si vous en ajoutez.':
+   '<b>The names of your guests</b>, if you add any.',
  "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
    '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance and where the ball came to rest.',
  "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
