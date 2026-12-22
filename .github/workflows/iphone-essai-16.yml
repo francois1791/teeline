@@ -1,0 +1,30 @@
+# PROVISOIRE (22 décembre 2026) : construit l'app iPhone et la fait toucher par un doigt de simulateur, sur la branche du fil « native iPhone ». À retirer avant la fusion.
+name: iPhone, essai 16
+on:
+  push:
+    branches: [claude/project-thread-gx4na0]
+    paths: ['.github/workflows/iphone-essai-16.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-essai-16
+  cancel-in-progress: true
+jobs:
+  simulateur:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 beta/bascule.py | tail -3; npm ci --no-audit --no-fund && node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
+      - name: Construire
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- ARCHS=$(uname -m) build > "$RUNNER_TEMP/construire.txt" 2>&1; R=$?
+          grep -E "error:|warning: .*ios/App/App|/ios/App/App/.*warning|BUILD" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; [ $R = 0 ] || { tail -40 "$RUNNER_TEMP/construire.txt"; exit $R; }
+      - name: Le doigt
+        run: |
+          which xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen | tail -1
+          cp -R .github/essai-iphone "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai" && xcodegen -q && xcodebuild build-for-testing -project Essai.xcodeproj -scheme Essai -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/ddui" ARCHS=$(uname -m) 2>&1 | grep -E "error:|\*\* " | head -20
+      - name: Essayer
+        run: .github/essai-iphone/essai.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
