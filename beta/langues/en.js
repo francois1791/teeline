@@ -374,6 +374,9 @@ TeeL.dico('en', {
 
 /* ---------- membre.js · Statistiques ---------- */
 'Ta première partie s’affichera ici.': 'Your first round will appear here.',
+'Voir un exemple': 'See an example',
+'Exemple au hasard': 'Random example',
+'Un autre': 'Another one',
 'Pas de réseau. Tes parties reviendront avec la connexion.': 'No network. Your rounds will be back with the connection.',
 'Pas de réseau : des parties peuvent manquer.': 'No network: some rounds may be missing.',
 'Tous les parcours': 'All courses',
@@ -395,6 +398,7 @@ TeeL.dico('en', {
 'Toutes les parties': 'All rounds',
 'Trou par trou': 'Hole by hole',
 'Voir les coups': 'See shots',
+'Exemple': 'Example',
 'Meilleure carte 18 trous': 'Best 18-hole card',
 'Meilleure carte 9 trous': 'Best 9-hole card',
 'Pars d’affilée': 'Pars in a row',
@@ -712,6 +716,7 @@ TeeL.dico('en', {
 'Statistiques': 'Statistics',
 'Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.': 'Every recorded shot finds its place: tee shots on the hole, approaches on the green.',
 'Touchez un coup pour choisir son club : vos distances se précisent à chaque partie. Plus vous jouez, plus les statistiques en disent.': 'Tap a shot to choose its club: your distances get more precise with every round. The more you play, the more the statistics tell you.',
+'Pas encore de partie ? « Voir un exemple » remplit la page au hasard.': 'No round yet? “See an example” fills the page at random.',
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à vous : les trois plus proches viennent en tête de liste.': 'Every course in the app appears on the map of Europe, then the view comes down to you: the three nearest go to the top of the list.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Nine holes, then the yellow tees are chosen, and “Tee off” begins the round.',
 'Pas de position': 'No position',
