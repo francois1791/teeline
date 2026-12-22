@@ -4,7 +4,7 @@
     python3 outils/parcours/nouveau.py <id> [--provisoire] [--sans-lidar] [--sans-brancher]
 
 Étapes (chacune réécrit ses fichiers, on peut relancer sans risque) :
-  1. tracé          prep_course.py : OpenStreetMap + carte de score -> data-<id>.json, traces/<id>.svg
+  1. tracé          prep_course.py : OpenStreetMap + carte de score -> data-<id>.json
   2. retouches      retouches.py, si outils/parcours/retouches/<id>.json existe (ce qui manque dans OpenStreetMap, tracé d'après la photo IGN)
   3. repères        rattacher_reperes.py, quand OpenStreetMap a des repères de départ par couleur
   4. contour        elargir_contour.py : tous les trous dans la carte
@@ -82,7 +82,7 @@ def main():
     else:
         C = prep_course.fiche(cid)
         prep_course.run(cid, C, chemin_osm(F), OUT=f'{ATELIER}/new')
-        shutil.copy(f'{ATELIER}/new/data-{cid}.json', data); shutil.copy(f'{ATELIER}/new/{cid}.svg', f'{RAC}/traces/{cid}.svg')
+        shutil.copy(f'{ATELIER}/new/data-{cid}.json', data)
         cols = ','.join(C['cols'])
         if os.path.exists(f'{ICI}/retouches/{cid}.json'):
             etape('2. retouches'); subprocess.run([sys.executable, f'{ICI}/retouches.py', cid], check=True)

@@ -8,8 +8,8 @@ export const SCRIPTS_CLASSIQUES = ['nav.js', 'langue.js'];
 // TeeL.nom, TeeL.sous dans langue.js). COURT : des noms de parcours. Le fil des nouveaux parcours les écrit avec son outil
 // (outils/parcours/brancher.py). REGIONS : les départements de chaque région, avec lesquels le code range la liste des parcours.
 export const OBJETS_HORS_BALISES = ['COURSES', 'COURT', 'REGIONS'];
-// cartouches d'étude des pistes de carte (carte.js) : aucun des quatre styles livrés ne les affiche
-export const FONCTIONS_HORS_BALISES = ['mesCard', 'profileBand', 'landingCard', 'blindDraw', 'greenBunkers'];
+// fonctions dont les textes ne s'affichent jamais dans l'app (essais, études) : aucune aujourd'hui
+export const FONCTIONS_HORS_BALISES = [];
 // valeurs techniques comparées dans le code, qui s'écrivent comme un texte affiché ailleurs (genre d'un coup : 'drop')
 export const COMPARAISONS_TECHNIQUES = ['drop', 'DR', 'PT'];
 
@@ -31,7 +31,6 @@ export const MINUSCULES_VUES = new Set(['+1 coup', '1 an', '1er trou', '3 mois',
 export const MINUSCULES_TECHNIQUES = /[="()]|^\?|^, km$|^data-|^stroke-|^tee[.:]/;
 // endroits du code à ne pas baliser : { fichier, cle } ou { fichier, cle, extrait } (extrait = bout de code autour)
 export const IGNORER = [
-  { fichier: 'carte.js', cle: 'DÉPART {0} M' }, { fichier: 'carte.js', cle: 'GREEN {0} M' }, // profil d'étude, hors des styles livrés
   // rangement de la liste des parcours : le pays d'un parcours est une étiquette que le code compare, comme la table des parcours.
   // Son nom se traduit là où il s'affiche (TeeL.nom, par une retouche).
   { fichier: 'index.html', cle: 'Île Maurice', extrait: 'const HORS=' }, { fichier: 'index.html', cle: 'France', extrait: 'HORS.includes(c.zone)' },
