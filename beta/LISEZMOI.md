@@ -256,5 +256,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Retour arrière (`nav.js`) : l'espace membre est un fond comme l'accueil (`b:1` dans l'historique) ; son état (ligne ouverte, défilement) est gardé dans `sessionStorage` (`tee.mb`) quand l'app se recharge pour revoir un trou.
   - La rubrique « Swing » (montre) attend de savoir quelles mesures la montre donne.
   - Cache v111.
+- **Lot 93 · Pages d'information, suppression du compte** (22 décembre 2026) : Confidentialité, Conditions et Crédits ne citent plus « Mon compte » ni l'espace membre, qui ont changé dans la bêta. Elles disent « Supprimer le compte, dans l'app » : vrai dans la bêta et dans l'app principale. Français et anglais. Cache v112, app principale v105.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
