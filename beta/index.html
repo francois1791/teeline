@@ -2184,12 +2184,12 @@ function pickCourse(){return new Promise(res=>{
     row.addEventListener('pointerup',fin);row.addEventListener('pointercancel',fin);
     row.addEventListener('click',e=>{const g=row._glisse;row._glisse=false;if(g||w.classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();if(!g)ouvrir(false);}},true);
     x.onclick=()=>{favori(id);liste();avance();};});}
-  /* golfs prêts d'avance (fichiers.js) : le dernier ouvert, les favoris, les trois plus proches à moins de 60 km ; une fois l'accueil posé, puis dès qu'un favori, la position ou le réseau arrive */
-  function avance(){if(pk.hidden||pk.classList.contains('busy'))return;
+  /* golfs prêts d'avance (fichiers.js) : le dernier ouvert, les favoris, les trois plus proches à moins de 60 km ; une fois l'accueil posé, puis dès qu'un favori, la position ou le réseau arrive, et au retour dans l'app */
+  function avance(){if(document.hidden||pk.hidden||pk.classList.contains('busy'))return;
     const a=[...new Set([last,...favoris()])].filter(Boolean),b=parDistance().slice(0,3).filter(i=>dist(i)<60&&!a.includes(i)),
       P=i=>({id:i,urls:[COURSES[i].file,...LIDAR.map(n=>COURSES[i].lidar+n)].map(f=>RACINE+f)});
     preparer(a.map(P),b.map(P));}
-  setTimeout(avance,3000);addEventListener('online',avance);
+  setTimeout(avance,3000);addEventListener('online',avance);document.addEventListener('visibilitychange',avance);
   const TELI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 6.1 6.1l1.5-2.1 4.2 1.6v3.2a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4 5.6a2 2 0 0 1 2-2.1z"/></svg>';
   const telC=i=>{const t=tel(i);return t?`<span class="hC hTel" data-tel="${t}" role="link" aria-label="${tt('Appeler')} ${golf(i)}">${TELI}</span>`:'<span class="hC"></span>';};
   const pays=i=>{const c=COURSES[i];return c.pays||(HORS.includes(c.zone)?c.zone:'France');};

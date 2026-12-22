@@ -97,7 +97,6 @@ async function rafraichir(){
    Un parcours jamais ouvert demande du réseau, et il en manque souvent au golf. Depuis l'accueil, on prend donc d'avance ceux que le
    joueur va sans doute ouvrir (index.html les donne : le dernier ouvert, ses favoris et, en Wi-Fi seulement, les plus proches).
    Un fichier après l'autre, sans rien afficher. Un parcours qui s'ouvre arrête tout ; la suite se fera au prochain accueil. */
-const SEMAINE=7*864e5;
 // le réseau : '' aucun, 'economie' données réduites, 'compte' forfait mobile (ou on ne sait pas), 'libre' Wi-Fi
 async function reseau(){
   if(navigator.onLine===false)return '';
@@ -109,18 +108,18 @@ export function laisser(){if(tour)tour.abort();tour=null;}
 export async function preparer(choisis,proches){ // deux listes de parcours : {id, urls}
   laisser();const {signal}=tour=new AbortController();
   try{const r=await reseau();if(!r||r==='economie'||sessionStorage.getItem('tee.plein'))return;
-    for(const p of r==='libre'?[...choisis,...proches]:choisis){if(signal.aborted)return;await (DANS_APP?completer:copier)(p,signal,r==='libre');}
+    for(const p of r==='libre'?[...choisis,...proches]:choisis){if(signal.aborted)return;await (DANS_APP?completer:copier)(p,signal);}
   }catch(e){} // réseau perdu, place qui manque, ou parcours ouvert entre-temps
 }
-// dans l'app : les fichiers qui manquent ; puis, au bout d'une semaine et en Wi-Fi, tous si le site a changé (une carte a pu être corrigée)
-async function completer({id,urls},signal,libre){
-  const pret='pret:'+id,l=await garde(pret);if(l&&!(libre&&Date.now()-l.q>SEMAINE))return; // complet
-  const v=await versionSite();if(!v||l&&l.v===v)return; // le site ne répond pas, ou n'a pas changé
-  const la=new Set(l?[]:await acces('readonly',s=>s.getAllKeys())); // déjà arrivés : un parcours a pu rester à moitié fait
+// dans l'app : les fichiers qui manquent. Un parcours complet porte un repère, on n'y revient plus ; ouvert, il se rafraîchit comme les autres (rafraichir)
+async function completer({id,urls},signal){
+  const pret='pret:'+id;if(await garde(pret))return;
+  const v=await versionSite();if(!v)return; // le site ne répond pas
+  const la=new Set(await acces('readonly',s=>s.getAllKeys())); // déjà arrivés : un parcours a pu rester à moitié fait
   for(const u of urls){const c=chemin(u);
     if(la.has(c)||await emporte(u))continue;
     if(!await prendre(c,v,signal)){sessionStorage.setItem('tee.plein','1');throw new Error('plus de place');}} // on n'insiste pas avant le prochain lancement
-  await garder({c:pret,v,q:Date.now()});
+  await garder({c:pret});
 }
 const emporte=async u=>{try{return (await fetch(u)).ok;}catch(e){return false;}}; // livré avec l'app
 // sur le site : il suffit de demander le fichier, le service worker en garde la copie
