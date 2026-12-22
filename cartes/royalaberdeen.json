@@ -1,0 +1,40 @@
+{
+ "parcours": "royalaberdeen",
+ "nom": "Royal Aberdeen Golf Club (Balgownie Links)",
+ "lieu": "Aberdeen (Aberdeenshire), Écosse",
+ "site": "https://www.royalaberdeengolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17696-royal-aberdeen-golf-club-balgownie-links/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "blue": 374, "white": 374, "yellow": 365, "red": 353},
+  {"n": 2, "par": 5, "hcp": 3, "blue": 544, "white": 518, "yellow": 502, "red": 497},
+  {"n": 3, "par": 3, "hcp": 13, "blue": 216, "white": 185, "yellow": 172, "red": 172},
+  {"n": 4, "par": 4, "hcp": 1, "blue": 424, "white": 404, "yellow": 345, "red": 343},
+  {"n": 5, "par": 4, "hcp": 15, "blue": 317, "white": 296, "yellow": 266, "red": 261},
+  {"n": 6, "par": 5, "hcp": 11, "blue": 449, "white": 449, "yellow": 433, "red": 416},
+  {"n": 7, "par": 4, "hcp": 7, "blue": 391, "white": 342, "yellow": 336, "red": 325},
+  {"n": 8, "par": 3, "hcp": 17, "blue": 134, "white": 134, "yellow": 127, "red": 122},
+  {"n": 9, "par": 4, "hcp": 5, "blue": 425, "white": 415, "yellow": 399, "red": 394},
+  {"n": 10, "par": 4, "hcp": 8, "blue": 324, "white": 315, "yellow": 309, "red": 274},
+  {"n": 11, "par": 3, "hcp": 16, "blue": 151, "white": 151, "yellow": 145, "red": 140},
+  {"n": 12, "par": 5, "hcp": 4, "blue": 488, "white": 452, "yellow": 433, "red": 428},
+  {"n": 13, "par": 4, "hcp": 12, "blue": 399, "white": 363, "yellow": 335, "red": 329},
+  {"n": 14, "par": 4, "hcp": 2, "blue": 403, "white": 358, "yellow": 349, "red": 348},
+  {"n": 15, "par": 4, "hcp": 14, "blue": 342, "white": 315, "yellow": 303, "red": 258},
+  {"n": 16, "par": 4, "hcp": 6, "blue": 347, "white": 347, "yellow": 339, "red": 331},
+  {"n": 17, "par": 3, "hcp": 18, "blue": 166, "white": 160, "yellow": 151, "red": 123},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 402, "white": 396, "yellow": 390, "red": 386}
+ ]
+}

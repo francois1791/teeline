@@ -1,0 +1,41 @@
+{
+ "parcours": "royalporthcawl",
+ "nom": "Royal Porthcawl Golf Club",
+ "lieu": "Porthcawl (Bridgend), Pays de Galles",
+ "site": "https://www.royalporthcawl.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/20478-royal-porthcawl-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "black": 342, "blue": 342, "white": 323, "yellow": 289, "red": 283},
+  {"n": 2, "par": 4, "hcp": 4, "black": 412, "blue": 412, "white": 389, "yellow": 375, "red": 341},
+  {"n": 3, "par": 4, "hcp": 16, "black": 413, "blue": 407, "white": 355, "yellow": 344, "red": 307},
+  {"n": 4, "par": 3, "hcp": 7, "black": 194, "blue": 194, "white": 183, "yellow": 165, "red": 140},
+  {"n": 5, "par": 5, "hcp": 14, "black": 559, "blue": 508, "white": 444, "yellow": 433, "red": 395},
+  {"n": 6, "par": 4, "hcp": 2, "black": 360, "blue": 360, "white": 354, "yellow": 346, "red": 327},
+  {"n": 7, "par": 3, "hcp": 10, "black": 112, "blue": 112, "white": 109, "yellow": 106, "red": 103},
+  {"n": 8, "par": 5, "hcp": 18, "black": 433, "blue": 433, "white": 432, "yellow": 401, "red": 384},
+  {"n": 9, "par": 4, "hcp": 5, "black": 366, "blue": 366, "white": 335, "yellow": 326, "red": 290},
+  {"n": 10, "par": 4, "hcp": 9, "black": 339, "blue": 330, "white": 304, "yellow": 295, "red": 293},
+  {"n": 11, "par": 3, "hcp": 13, "black": 168, "blue": 168, "white": 165, "yellow": 144, "red": 131},
+  {"n": 12, "par": 5, "hcp": 1, "black": 526, "blue": 517, "white": 502, "yellow": 484, "red": 460},
+  {"n": 13, "par": 4, "hcp": 8, "black": 434, "blue": 398, "white": 385, "yellow": 375, "red": 329},
+  {"n": 14, "par": 3, "hcp": 15, "black": 158, "blue": 149, "white": 137, "yellow": 134, "red": 131},
+  {"n": 15, "par": 4, "hcp": 3, "black": 435, "blue": 412, "white": 386, "yellow": 376, "red": 351},
+  {"n": 16, "par": 4, "hcp": 17, "black": 393, "blue": 393, "white": 390, "yellow": 386, "red": 358},
+  {"n": 17, "par": 5, "hcp": 6, "black": 461, "blue": 461, "white": 451, "yellow": 446, "red": 411},
+  {"n": 18, "par": 4, "hcp": 11, "black": 420, "blue": 390, "white": 375, "yellow": 339, "red": 305}
+ ]
+}

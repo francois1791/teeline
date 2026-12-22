@@ -67,6 +67,18 @@ SOURCES = {
     'uk': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Environment Agency, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de l'Environment Agency (© Environment Agency copyright and/or database right 2022, Open Government Licence v3.0 ; relief à la maille 1 m).",
                court='Environment Agency (DTM 1 m)', nom_photo="relief laser de l'Environment Agency"),
+    # Écosse : LiDAR for Scotland Phase 1 (2011-2012), Open Government Licence, mention imposée relue le 22/12/2026 sur spatialdata.gov.scot.
+    'ec': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · Scottish Government, SEPA, Scottish Water, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser LiDAR for Scotland (Crown copyright Scottish Government, SEPA and Scottish Water (2012), Open Government Licence v3.0 ; relief à la maille 1 m).",
+               court='LiDAR for Scotland (DTM 1 m)', nom_photo='relief laser LiDAR for Scotland'),
+    # Écosse, levés récents du portail public : littoral 2025-2026 et programme national 2025 (OGL v3.0 : registry.opendata.aws/scottish-lidar, lu le 22/12/2026).
+    'ecn': dict(module='fetch_srsp', photo='module',
+                cr='© OpenStreetMap · Scottish Government, SEPA, Scottish Water, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du gouvernement écossais, 2025-2026 (Crown copyright Scottish Government © Crown copyright and database right (2025), Open Government Licence v3.0 ; relief à la maille 0,5 m), complétés par LiDAR for Scotland (Crown copyright Scottish Government, SEPA and Scottish Water (2012)).",
+                court='Scottish Government (DTM 0,5 m, 2025-2026)', nom_photo='relief laser du gouvernement écossais'),
+    # Pays de Galles : Welsh Government et Natural Resources Wales, Open Government Licence, lue le 22/12/2026 sur datamap.gov.wales.
+    'ga': dict(module='fetch_mapterhorn', photo='module',
+               cr='© OpenStreetMap · Welsh Government, Natural Resources Wales, OGL v3.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du gouvernement gallois et de Natural Resources Wales (Contains Natural Resources Wales information © Natural Resources Wales and Database Right, Open Government Licence v3.0 ; relief à la maille 1 m).",
+               court='Pays de Galles (DTM 1 m)', nom_photo='relief laser du pays de Galles'),
     'se': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · ©Lantmäteriet, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de Lantmäteriet (©Lantmäteriet, CC BY 4.0, données modifiées ; relief à la maille 1 m).",
                court='Lantmäteriet (relief 1 m)', nom_photo='relief laser de Lantmäteriet'),

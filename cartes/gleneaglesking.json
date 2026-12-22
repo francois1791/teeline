@@ -1,0 +1,39 @@
+{
+ "parcours": "gleneaglesking",
+ "nom": "Gleneagles (King's Course)",
+ "lieu": "Auchterarder (Perthshire), Écosse",
+ "site": "https://gleneagles.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16967-the-gleneagles-hotel-kings-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "blue": 331, "white": 331, "red": 262},
+  {"n": 2, "par": 4, "hcp": 9, "blue": 399, "white": 370, "red": 262},
+  {"n": 3, "par": 4, "hcp": 5, "blue": 342, "white": 342, "red": 260},
+  {"n": 4, "par": 4, "hcp": 1, "blue": 426, "white": 426, "red": 384},
+  {"n": 5, "par": 3, "hcp": 13, "blue": 163, "white": 147, "red": 104},
+  {"n": 6, "par": 5, "hcp": 17, "blue": 439, "white": 435, "red": 358},
+  {"n": 7, "par": 4, "hcp": 3, "blue": 406, "white": 401, "red": 337},
+  {"n": 8, "par": 3, "hcp": 15, "blue": 163, "white": 144, "red": 120},
+  {"n": 9, "par": 4, "hcp": 11, "blue": 374, "white": 324, "red": 264},
+  {"n": 10, "par": 5, "hcp": 4, "blue": 456, "white": 409, "red": 339},
+  {"n": 11, "par": 3, "hcp": 10, "blue": 210, "white": 210, "red": 104},
+  {"n": 12, "par": 4, "hcp": 12, "blue": 404, "white": 361, "red": 304},
+  {"n": 13, "par": 4, "hcp": 8, "blue": 424, "white": 410, "red": 329},
+  {"n": 14, "par": 4, "hcp": 18, "blue": 283, "white": 238, "red": 197},
+  {"n": 15, "par": 4, "hcp": 2, "blue": 420, "white": 420, "red": 368},
+  {"n": 16, "par": 3, "hcp": 16, "blue": 142, "white": 123, "red": 101},
+  {"n": 17, "par": 4, "hcp": 6, "blue": 345, "white": 345, "red": 301},
+  {"n": 18, "par": 5, "hcp": 14, "blue": 507, "white": 480, "red": 372}
+ ]
+}

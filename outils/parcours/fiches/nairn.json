@@ -1,0 +1,41 @@
+{
+ "id": "nairn",
+ "nom": "The Nairn Golf Club",
+ "parcours": "Championship Course",
+ "club_court": "Nairn",
+ "court": "Nairn",
+ "ville": "Nairn",
+ "zone": "Highlands",
+ "pays": "Écosse",
+ "region": "Highlands",
+ "cle": "golfNairn",
+ "osm": {
+  "fichier": "nairn-golf-club-w116597015.osm",
+  "way": "116597015"
+ },
+ "trous": {
+  "1": "972259243",
+  "2": "972259244",
+  "3": "972259245",
+  "4": "972259246",
+  "5": "972259248",
+  "6": "972259251",
+  "7": "972259219",
+  "8": "972259220",
+  "9": "972259223",
+  "10": "972259224",
+  "11": "972259225",
+  "12": "972259226",
+  "13": "972259227",
+  "14": "972259228",
+  "15": "972259235",
+  "16": "972259236",
+  "17": "972259238",
+  "18": "972259242"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441667453208",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

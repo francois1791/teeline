@@ -1,0 +1,39 @@
+{
+ "parcours": "muirfield",
+ "nom": "Muirfield",
+ "lieu": "Gullane (East Lothian), Écosse",
+ "site": "https://www.muirfield.org.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16712-muirfield/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 411, "yellow": 408, "blue": 369},
+  {"n": 2, "par": 4, "hcp": 13, "white": 336, "yellow": 334, "blue": 307},
+  {"n": 3, "par": 4, "hcp": 15, "white": 347, "yellow": 345, "blue": 307},
+  {"n": 4, "par": 3, "hcp": 11, "white": 209, "yellow": 166, "blue": 124},
+  {"n": 5, "par": 5, "hcp": 17, "white": 513, "yellow": 466, "blue": 423},
+  {"n": 6, "par": 4, "hcp": 5, "white": 429, "yellow": 402, "blue": 369},
+  {"n": 7, "par": 3, "hcp": 9, "white": 171, "yellow": 134, "blue": 120},
+  {"n": 8, "par": 4, "hcp": 7, "white": 407, "yellow": 405, "blue": 383},
+  {"n": 9, "par": 5, "hcp": 1, "white": 510, "yellow": 462, "blue": 415},
+  {"n": 10, "par": 4, "hcp": 4, "white": 432, "yellow": 430, "blue": 380},
+  {"n": 11, "par": 4, "hcp": 16, "white": 356, "yellow": 324, "blue": 288},
+  {"n": 12, "par": 4, "hcp": 12, "white": 349, "yellow": 347, "blue": 326},
+  {"n": 13, "par": 3, "hcp": 14, "white": 176, "yellow": 143, "blue": 122},
+  {"n": 14, "par": 4, "hcp": 2, "white": 437, "yellow": 411, "blue": 361},
+  {"n": 15, "par": 4, "hcp": 10, "white": 409, "yellow": 360, "blue": 331},
+  {"n": 16, "par": 3, "hcp": 8, "white": 172, "yellow": 170, "blue": 127},
+  {"n": 17, "par": 5, "hcp": 18, "white": 529, "yellow": 463, "blue": 421},
+  {"n": 18, "par": 4, "hcp": 6, "white": 433, "yellow": 382, "blue": 296}
+ ]
+}

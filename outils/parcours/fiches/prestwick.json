@@ -1,0 +1,39 @@
+{
+ "id": "prestwick",
+ "nom": "Prestwick Golf Club",
+ "club_court": "Prestwick",
+ "court": "Prestwick",
+ "ville": "Prestwick",
+ "zone": "Ayrshire",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfPrestwick",
+ "osm": {
+  "fichier": "prestwick-golf-club-r12095589.osm",
+  "rel": "12095589"
+ },
+ "trous": {
+  "1": "890044282",
+  "2": "890044283",
+  "3": "890044284",
+  "4": "890044285",
+  "5": "890044286",
+  "6": "890044287",
+  "7": "890044288",
+  "8": "890044289",
+  "9": "890044290",
+  "10": "890044291",
+  "11": "890044292",
+  "12": "890044293",
+  "13": "890044294",
+  "14": "890044295",
+  "15": "890044296",
+  "16": "890044297",
+  "17": "890044298",
+  "18": "890044299"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441292477404"
+}
