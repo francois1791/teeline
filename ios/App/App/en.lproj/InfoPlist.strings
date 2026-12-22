@@ -1,0 +1,2 @@
+/* Sentence shown by iOS when the app asks for location (English). */
+"NSLocationWhenInUseUsageDescription" = "Tee Line uses your location during a round to measure distances and record your shots.";

@@ -3,6 +3,9 @@
 // Dans le projet Xcode : une app pour iPhone seulement. Ajouter l'iPad plus tard restera possible ; le retirer après la
 // première mise en vente ne l'est pas (note QA1623 d'Apple). Un iPad peut quand même l'installer : elle s'y ouvre à la taille d'un iPhone.
 //
+// La phrase de la demande de position existe en deux langues : ios/App/App/fr.lproj et en.lproj/InfoPlist.strings (la changer là aussi).
+// La déclaration de confidentialité pour Apple : ios/App/App/PrivacyInfo.xcprivacy.
+//
 // Les langues. L'app traduit elle-même ses écrans (beta/langue.js), d'après les langues du téléphone que son navigateur
 // reçoit d'iOS. iOS, lui, doit savoir que l'app parle français et anglais (CFBundleLocalizations, note QA1828 d'Apple) :
 // sans cela il la tient pour une app en anglais seul, et ce qu'il affiche lui-même dans l'app (les boutons de la demande
@@ -26,6 +29,8 @@ const siAbsent = {
 const toujours = {
   UIStatusBarStyle: '<string>UIStatusBarStyleDarkContent</string>',
   UIViewControllerBasedStatusBarAppearance: '<false/>',
+  // chiffrement : l'app n'utilise que le HTTPS du système (exempté) ; sans cette ligne, App Store Connect repose la question à chaque envoi
+  ITSAppUsesNonExemptEncryption: '<false/>',
   UISupportedInterfaceOrientations: '<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>',
 };
 let n = 0;

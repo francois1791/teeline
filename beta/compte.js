@@ -71,7 +71,7 @@ const errFr=e=>{
   if(/rate|429|too_many|over_email/i.test(m))return tt('Trop de demandes. Attends une minute puis réessaie.');
   if(/expired|invalid|otp/i.test(m))return tt('Code incorrect ou expiré. Redemande un code.');
   if(/email_exists|already.{0,10}registered/i.test(m))return tt('Cette adresse a déjà un compte Tee Line : quitte le mode invité pour t’y connecter.');
-  if(/not.?authorized|not allowed/i.test(m))return tt('Cette adresse ne peut pas encore recevoir d’e-mail (phase de test).');
+  if(/not.?authorized|not allowed/i.test(m))return tt('Cette adresse ne peut pas recevoir d’e-mail pour le moment.');
   if(/cancel|abort|NotAllowed/i.test(m))return tt('Opération annulée.');
   if(/passkey_disabled/i.test(m))return tt('Face ID n’est pas encore activé sur le serveur.');
   if(/not_found|credential/i.test(m))return tt('Aucune clé d’accès reconnue pour Tee Line sur cet appareil.');

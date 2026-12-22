@@ -1207,6 +1207,10 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 /* GPS : dans l'app iPhone, celui d'iOS (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
    au lieu de deux dont une en anglais qui parle de « localhost » (test complet, P-01). Ailleurs, celui du navigateur.
    Les positions ont la même forme des deux côtés (coords.latitude, coords.longitude, coords.accuracy). */
+/* Vibration : dans l'app iPhone, le moteur haptique d'iOS (module Capacitor « Haptics ») : Safari et l'app iPhone n'ont pas
+   navigator.vibrate, le téléphone ne répondait donc jamais sous le doigt. Ailleurs (Android), la vibration du navigateur. */
+window.teeVibre=ms=>{try{const c=window.Capacitor,H=c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.Haptics;
+ if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
 window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Geolocation;
  if(!N){const g=navigator.geolocation;return g?{natif:false,suivre:(ok,ko,o)=>g.watchPosition(ok,ko,o),arreter:id=>g.clearWatch(id),une:(ok,ko,o)=>g.getCurrentPosition(ok,ko,o)}:null;}
  // erreurs du module : OS-PLUG-GLOC-0003 refusée, 0008 restreinte, 0007 localisation coupée dans les réglages, 0010 délai dépassé, autres : indisponible
@@ -2382,7 +2386,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.cli
   clearTimeout(longT);
   if(PT.size===1){down=[e.clientX,e.clientY];multi=false;gest=null;
     if(mode==='game'&&!LONGS){const x=e.clientX,y=e.clientY;longT=setTimeout(()=>{if(!down||multi||gest||mode!=='game'||selShot>=0||moving)return;
-      if(presPoint(x,y)||!presTrait(x,y))return;LONGS=true;down=null;try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}renderShots();},500);}}
+      if(presPoint(x,y)||!presTrait(x,y))return;LONGS=true;down=null;teeVibre(12);renderShots();},500);}}
   else{multi=true;if(mode==='game')gStart();}});
 let longT=0;
 renderer.domElement.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(mode!=='game')return;
@@ -2598,7 +2602,7 @@ document.getElementById('mesSeg').onclick=e=>{const b=e.target.closest('button')
 const mV=new THREE.Vector3();
 function mesP(q){const r=renderer.domElement.getBoundingClientRect();mV.set(q[0],H(q[0],q[1]),q[1]).project(camera);return [r.left+(mV.x+1)/2*r.width,r.top+(1-mV.y)/2*r.height];}
 // appui long : temps mesuré à chaque image (et au lâcher), pas par minuterie
-function mesHold(g){if(g&&g.near&&!g.moved&&!g.held&&performance.now()-g.t0>=450){g.held=true;MES.arcs=MES.arcs?0:1;MES.arcT=performance.now();if(navigator.vibrate)navigator.vibrate(8);}}
+function mesHold(g){if(g&&g.near&&!g.moved&&!g.held&&performance.now()-g.t0>=450){g.held=true;MES.arcs=MES.arcs?0:1;MES.arcT=performance.now();teeVibre(8);}}
 function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=requestAnimationFrame(mesLoop);}
 /* gestes : toucher = poser le point ; glisser le point = l'ajuster (en Libre, le plus proche des deux) ; doigt appuyé sur le point = arcs ;
    glisser ailleurs = déplacer la carte ; deux doigts = déplacer et zoomer (le point ne bouge plus) */
@@ -2718,7 +2722,7 @@ function noteOff(){if(noteOff.f)noteOff.f();}
  undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
   G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
  const step=()=>{const f=cur();show(f);
-  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;LACHE=1;try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}marque();setTimeout(()=>show(0),160);return;}
+  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;LACHE=1;teeVibre(18);marque();setTimeout(()=>show(0),160);return;}
   if(dir===-1&&f<=0){dir=0;base=0;return;}raf=requestAnimationFrame(step);};
  const go=d=>{base=cur();ts=now();dir=d;cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
  const stop=()=>{if(dir===1)go(-1);};
@@ -2954,7 +2958,7 @@ document.getElementById('sxRet').onclick=fermerSortie;
 sortieEl.onclick=e=>{if(e.target===sortieEl)fermerSortie();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sortieEl.hidden)fermerSortie();});
 {const go=()=>{clearTimeout(sxAb._t);sxAb.classList.remove('hold');void sxAb.offsetWidth;sxAb.classList.add('hold');
-   sxAb._t=setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}abandonner();},1200);};
+   sxAb._t=setTimeout(()=>{teeVibre(18);abandonner();},1200);};
  const stop=()=>{if(!sxAb.classList.contains('hold'))return;clearTimeout(sxAb._t);sxAb.classList.remove('hold');};
  sxAb.addEventListener('pointerdown',e=>{if(e.button>0)return;go();});
  ['pointerup','pointercancel','pointerleave'].forEach(k=>sxAb.addEventListener(k,stop));
@@ -3369,6 +3373,14 @@ let lastF=performance.now();
 let actif=performance.now();
 for(const ev of ['pointerdown','pointermove','pointerup','wheel','touchstart','touchmove','keydown'])addEventListener(ev,()=>{actif=performance.now();},{passive:true,capture:true});
 document.addEventListener('visibilitychange',redessiner);
+/* Écran allumé pendant la partie : entre deux coups on regarde la distance sans toucher l'écran, il ne doit pas s'éteindre.
+   C'est le verrou d'écran du navigateur ; iOS le rend quand l'app passe derrière, on le reprend au retour. Rien hors partie. */
+let VEILLE=null,VEILLE_DEM=false;
+const veille=()=>{const v=mode==='game'&&!!G&&!document.hidden;
+  if(v&&!VEILLE&&!VEILLE_DEM&&navigator.wakeLock){VEILLE_DEM=true;
+    navigator.wakeLock.request('screen').then(w=>{VEILLE_DEM=false;VEILLE=w;w.addEventListener('release',()=>{if(VEILLE===w)VEILLE=null;});veille();},()=>{setTimeout(()=>{VEILLE_DEM=false;},60000);});}   // refusé : nouvel essai dans une minute
+  else if(!v&&VEILLE){const w=VEILLE;VEILLE=null;w.release().catch(()=>{});}};
+setInterval(veille,4000);document.addEventListener('visibilitychange',veille);
 const camBouge=()=>Math.abs(focusT-FU.uFocus.value)>0.001||(mode==='game'
   ?!!GC.tw||TR.on||TR.fd>0||GC.pos.distanceToSquared(GC.gp)>0.04||GC.tgt.distanceToSquared(GC.gt)>0.04
   :CT.on||menuAnime());
