@@ -10,7 +10,7 @@ Les textes de licence sont lus dans LICENSE et fonts/OFL.txt.
 
 Les langues. Le français s'écrit ici, dans T('…') : c'est la référence. L'anglais est dans pages_en.py, rangé par
 texte français, comme beta/langues/en.js pour l'app. Une page porte toutes ses langues et montre celle de l'app :
-elle charge langue.js, donc suit le globe de l'accueil, sinon le téléphone. Un texte changé ici sans son anglais
+elle charge langue.js, donc suit la langue choisie dans les Réglages, sinon le téléphone. Un texte changé ici sans son anglais
 reste en français dans la page anglaise, et ce script le dit à la fin : il n'y a jamais d'anglais périmé en ligne.
 Là où l'app n'a pas langue.js (la racine, tant que la bêta n'y est pas basculée), la page sort en français seul."""
 import html, importlib, json, os, re, sys

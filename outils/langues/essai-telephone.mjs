@@ -6,7 +6,7 @@
 //
 // L'outil ouvre l'accueil sur des téléphones simulés (langues et région du navigateur) et compare ce que l'app affiche avec la
 // règle écrite en tête de beta/langue.js :
-//   1. le choix du joueur (le globe, ou ?langue= dans l'adresse) passe avant tout ;
+//   1. le choix du joueur (dans les Réglages, ou ?langue= dans l'adresse) passe avant tout ;
 //   2. sinon la première langue du téléphone qui est le français ou une langue traduite ; aucune : l'anglais ;
 //   3. sans choix du joueur, les distances partent en yards quand la région du téléphone est GB, IE ou US ;
 //   4. l'app iPhone et l'app Android suivent le téléphone comme un navigateur.
@@ -81,9 +81,9 @@ for (const [nom, langues, langue, unites] of [
 
 /* ---------- 2. le choix du joueur passe avant le téléphone ---------- */
 { const t = await telephone({ langues: ['en-GB'], memoire: { 'tee.langue': 'fr' } }); await t.ouvrir();
-  verifier('téléphone britannique, français choisi au globe', await t.lire(), { langue: 'fr', gardee: 'fr', choisie: true, unites: YD }); await t.fermer(); }
+  verifier('téléphone britannique, français choisi dans les Réglages', await t.lire(), { langue: 'fr', gardee: 'fr', choisie: true, unites: YD }); await t.fermer(); }
 { const t = await telephone({ langues: ['fr-FR'], memoire: { 'tee.langue': 'en' } }); await t.ouvrir();
-  verifier('téléphone français, anglais choisi au globe', await t.lire(), { langue: 'en', gardee: 'en', choisie: true, unites: M }); await t.fermer(); }
+  verifier('téléphone français, anglais choisi dans les Réglages', await t.lire(), { langue: 'en', gardee: 'en', choisie: true, unites: M }); await t.fermer(); }
 { const t = await telephone({ langues: ['fr-FR'], memoire: { 'tee.langue': 'xx' } }); await t.ouvrir();
   verifier('téléphone français, langue gardée inconnue', await t.lire(), { langue: 'fr', choisie: false }); await t.fermer(); }
 { const t = await telephone({ langues: ['fr-FR'] });
@@ -94,22 +94,25 @@ for (const [nom, langues, langue, unites] of [
 { const t = await telephone({ langues: ['en-GB'] });
   await t.ouvrir('?langue=fr'); verifier('téléphone britannique, ?langue=fr', await t.lire(), { langue: 'fr', gardee: 'fr' });
   await t.fermer(); }
-// le globe : le menu garde le choix, le français aussi
+// les Réglages (le carré en haut à droite) : la ligne « Langue » garde le choix, le français aussi
 { const t = await telephone({ langues: ['en-GB'] }); await t.ouvrir();
-  const choisir = async code => { await t.page.locator('#lgB').click(); await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#lgM [data-lg="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
+  const carre = t.page.locator('#pick .acctBtn');
+  // après le choix la page se recharge et les Réglages s'y rouvrent seuls : on les ouvre seulement s'ils sont fermés
+  const choisir = async code => { if (!await t.page.locator('#acc').isVisible()) await carre.click();
+    await t.page.locator('#accLg').click(); await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-lg="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
   try {
-    await t.page.locator('#lgB').waitFor({ state: 'visible', timeout: 30000 });
-    await choisir('fr'); verifier('téléphone britannique, FR touché au globe', await t.lire(), { langue: 'fr', gardee: 'fr', choisie: true });
-    await t.page.locator('#lgB').waitFor({ state: 'visible', timeout: 30000 });
-    await choisir('en'); verifier('… puis EN touché au globe', await t.lire(), { langue: 'en', gardee: 'en', choisie: true });
-  } catch (e) { essais++; ecarts++; console.log(`ÉCART  le globe : ${String(e.message || e).split('\n')[0]}`); }
+    await carre.waitFor({ state: 'visible', timeout: 30000 });
+    await choisir('fr'); verifier('téléphone britannique, français touché dans les Réglages', await t.lire(), { langue: 'fr', gardee: 'fr', choisie: true });
+    await t.page.locator('#acc').waitFor({ state: 'visible', timeout: 30000 });
+    await choisir('en'); verifier('… puis English touché dans les Réglages', await t.lire(), { langue: 'en', gardee: 'en', choisie: true });
+  } catch (e) { essais++; ecarts++; console.log(`ÉCART  la langue dans les Réglages : ${String(e.message || e).split('\n')[0]}`); }
   await t.fermer(); }
 
 /* ---------- 3. le réglage Mètres / Yards du joueur passe avant la région ---------- */
 { const t = await telephone({ langues: ['en-GB'], memoire: { 'tee.unite': 'm' } }); await t.ouvrir();
-  verifier('téléphone britannique, mètres choisis dans Mon compte', await t.lire(), { langue: 'en', unites: M }); await t.fermer(); }
+  verifier('téléphone britannique, mètres choisis dans les Réglages', await t.lire(), { langue: 'en', unites: M }); await t.fermer(); }
 { const t = await telephone({ langues: ['fr-FR'], memoire: { 'tee.unite': 'yd' } }); await t.ouvrir();
-  verifier('téléphone français, yards choisis dans Mon compte', await t.lire(), { langue: 'fr', unites: YD }); await t.fermer(); }
+  verifier('téléphone français, yards choisis dans les Réglages', await t.lire(), { langue: 'fr', unites: YD }); await t.fermer(); }
 
 /* ---------- 4. l'app iPhone et l'app Android suivent le téléphone, comme un navigateur ---------- */
 { const t = await telephone({ langues: ['en-GB'], natif: 'ios' }); await t.ouvrir();
@@ -117,7 +120,7 @@ for (const [nom, langues, langue, unites] of [
 { const t = await telephone({ langues: ['fr-FR'], natif: 'ios' }); await t.ouvrir();
   verifier('app iPhone, iPhone français : français', await t.lire(), { langue: 'fr', gardee: null, unites: M }); await t.fermer(); }
 { const t = await telephone({ langues: ['de-DE'], natif: 'ios', memoire: { 'tee.langue': 'fr' } }); await t.ouvrir();
-  verifier('app iPhone, iPhone allemand, français choisi au globe', await t.lire(), { langue: 'fr', gardee: 'fr', unites: M }); await t.fermer(); }
+  verifier('app iPhone, iPhone allemand, français choisi dans les Réglages', await t.lire(), { langue: 'fr', gardee: 'fr', unites: M }); await t.fermer(); }
 { const t = await telephone({ langues: ['en-GB'], natif: 'android' }); await t.ouvrir();
   verifier('app Android, téléphone britannique : anglais', await t.lire(), { langue: 'en', gardee: null, unites: YD }); await t.fermer(); }
 

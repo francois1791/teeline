@@ -7,7 +7,7 @@
 //   node planches.mjs --sortie <dossier>      où ranger les photos et le rapport
 //   node planches.mjs --app <racine du dépôt> travaille sur une autre copie de l'app (une autre branche)
 //   node planches.mjs --echelle 1             photos plus légères (2 par défaut : netteté d'un iPhone)
-//   node planches.mjs --telephone en-GB       le passage de cette langue se fait sur un téléphone réglé ainsi, sans choix au globe :
+//   node planches.mjs --telephone en-GB       le passage de cette langue se fait sur un téléphone réglé ainsi, sans choix dans les Réglages :
 //                                             l'app doit prendre la langue toute seule, et ses unités (yards, miles, mph au Royaume-Uni) ;
 //                                             un téléphone dans une langue que l'app n'a pas (de-DE) : c'est le passage anglais qui le prend
 //   node planches.mjs --comparer <dossier>    compare les textes français de cette sortie avec ceux d'une autre sortie
@@ -40,7 +40,7 @@ const BILAN = process.argv.includes('--bilan');
 const LANGUES = BILAN ? JSON.parse(fs.readFileSync(path.join(SORTIE, 'rapport.json'), 'utf8')).langues : (opt('--langues') || 'fr,en').split(',');
 const CHOIX = opt('--ecrans') ? opt('--ecrans').split(',') : null;
 const ECHELLE = +(opt('--echelle') || 2);
-// D'ordinaire le téléphone est français, et une autre langue est celle que le joueur a choisie au globe (gardée dans le téléphone).
+// D'ordinaire le téléphone est français, et une autre langue est celle que le joueur a choisie dans les Réglages (gardée dans le téléphone).
 // Avec --telephone, le passage de la langue de ce téléphone se fait sans aucun choix : c'est l'app qui suit le téléphone.
 // Un téléphone dans une langue que l'app n'a pas (de-DE…) reçoit l'anglais : c'est le passage anglais qui se fait sur ce téléphone.
 const TELEPHONE = opt('--telephone');
@@ -97,7 +97,7 @@ function releve() {
   const W = innerWidth, HT = innerHeight, out = [], LETTRE = /[A-Za-zÀ-ÖØ-öø-ÿŒœ]/;
   const chemin = el => { const p = []; for (let e = el; e && e !== document.body; e = e.parentElement) { if (e.id) { p.unshift('#' + e.id); break; } p.unshift(e.tagName.toLowerCase() + (e.parentElement ? [...e.parentElement.children].indexOf(e) : 0)); } return p.join('>'); };
   const vu = el => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
-  // caché derrière une autre fenêtre (l'accueil sous Mon compte, par exemple) : on le note, sans le compter dans les débordements
+  // caché derrière une autre fenêtre (l'accueil sous les Réglages, par exemple) : on le note, sans le compter dans les débordements
   // (un bouton transparent posé par-dessus, comme le grand panneau « Marquer la balle », ne cache rien)
   const couvert = (el, x, y) => { if (x < 0 || y < 0 || x >= W || y >= HT) return false;
     for (let a = document.elementFromPoint(x, y); a && a !== document.documentElement; a = a.parentElement) { if (a === el || a.contains(el)) return false; const s = getComputedStyle(a);
@@ -151,7 +151,7 @@ for (const lg of LANGUES) {
     await ctx.clock.setFixedTime(MAINTENANT);
     await ctx.exposeFunction('__teeFaux', st => faux.traiter(st));
     await ctx.addInitScript(CLIENT);
-    // la langue : comme si le joueur l'avait choisie sur l'accueil (le globe), gardée dans le téléphone. En français, et avec
+    // la langue : comme si le joueur l'avait choisie dans les Réglages, gardée dans le téléphone. En français, et avec
     // --telephone, rien n'est gardé : l'app suit le téléphone (le contrôle « la page est en … » dit si elle a pris la bonne langue).
     if (!telephone(lg)) await ctx.addInitScript(l => { try { l === 'fr' ? localStorage.removeItem('tee.langue') : localStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
     if (E.compte) await ctx.addInitScript(u => { try { if (!localStorage.getItem('tee.test.vu')) { localStorage.setItem('tee.test.vu', '1'); localStorage.setItem('tee.test.session', JSON.stringify({ user: u })); } } catch (e) {} }, faux.utilisateur(E.compte));
@@ -180,7 +180,7 @@ for (const lg of LANGUES) {
       // les messages du haut de l'écran s'effacent seuls : on attend qu'il n'y en ait plus avant l'écran suivant
       async sansMessage() { await page.waitForFunction(() => document.getElementById('toast').hidden, null, { timeout: 12000 }).catch(() => {}); await page.waitForTimeout(150); },
       async menu(action) { await page.locator('#bOpt').click(); await page.waitForTimeout(150); await page.locator(`#gMenu [data-m="${action}"]`).click(); await page.waitForTimeout(300); },
-      // depuis l'accueil : ouvrir « Espace membre » / « Mon compte », et attendre que le compte soit relu
+      // depuis l'accueil : ouvrir les Réglages (le carré en haut à droite), et attendre que le compte soit relu
       async compte() { await page.locator('#pick .acctBtn').first().click(); await page.locator('#acc').waitFor({ state: 'visible' });
         await page.waitForFunction(() => !document.getElementById('accBody').classList.contains('busy'), null, { timeout: 15000 }); await page.waitForTimeout(300); },
       // la partie de « racine » qui défile (elle-même ou ce qu'elle contient) : 'haut', 'bas', 'suite' (un écran plus bas) ou 'reste' (ne bouge pas).
@@ -280,7 +280,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const ancre = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const groupes = []; for (const id of RAPPORT.ordre) { const g = RAPPORT.ecrans[id].groupe; (groupes.find(x => x.nom === g) || groupes[groupes.push({ nom: g, ids: [] }) - 1]).ids.push(id); }
 const nEcrans = n => `${n} écran${n > 1 ? 's' : ''}`, cote = 393, haut = 852;
-const legende = l => (NOMS[l] || l) + (telephone(l, RAPPORT.telephone) ? ` · téléphone ${RAPPORT.telephone}, sans choix au globe` : '');
+const legende = l => (NOMS[l] || l) + (telephone(l, RAPPORT.telephone) ? ` · téléphone ${RAPPORT.telephone}, sans choix dans les Réglages` : '');
 const figure = (id, e, l) => `<figure><img src="${l}/${id}.jpg" alt="${esc(e.titre)} (${NOMS[l] || l})" loading="lazy" decoding="async" width="${cote}" height="${haut}"><figcaption>${esc(legende(l))}</figcaption></figure>`;
 const sommaire = groupes.map((g, i) => `<a href="#${ancre(g.nom)}"><b>${i + 1}</b><span>${esc(g.nom)}</span><em>${g.ids.length}</em></a>`).join('');
 const corps = groupes.map((g, i) => `<section id="${ancre(g.nom)}"><div class="tete"><b>${i + 1}</b><h2>${esc(g.nom)}</h2><em>${nEcrans(g.ids.length)}</em></div>${g.ids.map(id => { const e = RAPPORT.ecrans[id];

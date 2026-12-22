@@ -1,0 +1,403 @@
+// Tee Line : « Espace membre » (lot du 22/12), la page du joueur connecté. Une seule page de l'accueil, qu'on fait défiler :
+// score, parties, records, jeu, départs, approches, clubs, trous. À chaque fois un graphique et ses chiffres.
+// Une règle partout : toucher une ligne l'ouvre (une partie, une mesure, un club, un trou).
+// Elle s'ouvre comme la liste des parcours : le mot touché remonte le long du trait et devient le titre.
+// Les calculs sont dans statistiques.js, la carte de score d'une partie (« Voir les coups ») dans mesparties.js.
+// La rubrique Swing (montre) viendra quand on saura quelles mesures elle donne.
+import {ON} from './compte.js';
+import {profilLocal,estAbonne,CLUB} from './clubs.js';
+import {PARCOURS,nomParcours} from './parcours.js';
+import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOUX='cubic-bezier(.45,0,.25,1)',calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate;
+const INK='#2b2a26',MUT='#6b665a',VER='#e4572e',ROU='#b63b17',PAP='#ece4d2',FIL='rgba(43,42,38,.18)',PALE='#b7ae99';
+const CHB='<svg class="ch" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+
+/* ---------- nombres et dates ---------- */
+const rond=(v,d)=>Math.round(v*10**d)/10**d+0;
+const FN=[0,1].map(d=>new Intl.NumberFormat(TeeL.loc,{minimumFractionDigits:d,maximumFractionDigits:d})),nf=(v,d=0)=>v==null||isNaN(v)?'–':FN[d].format(rond(v,d));
+const sg=(v,d=0)=>{if(v==null||isNaN(v))return '–';const r=rond(v,d);return (r>0?'+':r<0?'−':'')+nf(Math.abs(r),d);};
+const pc=v=>v==null?'–':tt('{0} %',nf(v));
+const FJ=new Intl.DateTimeFormat(TeeL.loc,{day:'numeric',month:'short'}),FM=new Intl.DateTimeFormat(TeeL.loc,{month:'short'}),jour=d=>FJ.format(new Date(d)),mois=d=>FM.format(new Date(d));
+// les deux dates au bout d'une courbe : les mois, ou les jours si tout tient dans le même mois
+const bornes=(a,b)=>{const m=mois(a)===mois(b)&&Math.abs(new Date(b)-new Date(a))<32*864e5;return m?[jour(a),jour(b)]:[mois(a),mois(b)];};
+const U=()=>TeeU.yd?.9144:1; // mètres dans une unité affichée (mètre ou yard)
+
+/* ---------- l'état de la page ---------- */
+let D=null,L=317,tour=0,sig='';            // les parties lues, la largeur utile, la dernière lecture demandée
+const V={golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null};
+const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
+const abonne=()=>estAbonne(profilLocal());
+const page=()=>$('pickMb');
+// ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
+function vue(){
+  const G=D.parties.filter(p=>!V.golf||p.cid===V.golf),N=G.filter(p=>p.e18!=null),F=N.length?N:G.filter(p=>p.finis.length),an=Date.now()-365*864e5;
+  const S=F.filter(p=>+new Date(p.date)>=an),choix=[5,10,20].filter(n=>n<F.length);if(S.length&&S.length<F.length)choix.push('an');choix.push('tout');
+  let n=V.n??5;if(!choix.includes(n))n='tout';
+  const W=n==='tout'?F:n==='an'?S:F.slice(-n),T=P=>P.flatMap(p=>p.trous);
+  return {G,F,S:n==='tout'?F:S.length?S:F,W,n,choix,tw:T(W),ts:T(n==='tout'?F:S.length?S:F),tf:T(F)};
+}
+const nomN=(n,k)=>n==='tout'?(k<=5?ttn(k,'{n} partie','{n} parties'):tt('Toutes')):n==='an'?tt('Saison'):ttn(n,'{n} partie','{n} parties');
+
+/* ---------- petites briques ---------- */
+const svg=(h,c,o={})=>`<svg${o.cl?` class="${o.cl}"`:''}${o.at||''} width="${o.w||L}" height="${h}" viewBox="0 0 ${o.w||L} ${h}" ${o.alt?`role="img" aria-label="${esc(o.alt)}"`:'aria-hidden="true"'}>${c}</svg>`;
+const f1=v=>(+v).toFixed(1);
+const tx=(x,y,t,a='',c='')=>`<text x="${f1(x)}" y="${f1(y)}"${a?` text-anchor="${a}"`:''}${c?` class="${c}"`:''}>${t}</text>`;
+const hor=(x1,x2,y,c=FIL)=>`<path d="M${f1(x1)} ${Math.round(y)+.5}H${f1(x2)}" stroke="${c}"/>`;
+const rec=(x,y,w,h,c)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"/>`;
+const car=(x,y,r,c,b)=>(b?rec(x-r-1.5,y-r-1.5,2*r+3,2*r+3,PAP):'')+rec(x-r,y-r,2*r,2*r,c);
+const creux=(x,y,r,c)=>`<rect x="${f1(x-r)}" y="${f1(y-r)}" width="${f1(2*r)}" height="${f1(2*r)}" fill="${PAP}" stroke="${c}"/>`;
+const drapeau=(x,y,s=1)=>`<path d="M${f1(x)} ${f1(y)}v${f1(-19*s)}" stroke="${INK}" stroke-width="1.4"/>${rec(x,y-19*s,12*s,8*s,INK)}`;
+const h2=(t,d='')=>`<h2><i class="hPt"></i><span>${t}</span>${d}</h2>`;
+const titre=(a,b='',id='')=>`<p class="mbT"><span>${a}</span><span${id?` data-ct="${id}"`:''}>${b}</span></p>`;
+const grand=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+// des nombres entiers dont la somme fait cent : le reste des arrondis va aux plus grandes fractions
+function cent(A){const n=A.reduce((a,b)=>a+b,0)||1,x=A.map(a=>a/n*100),e=x.map(Math.floor);let r=100-e.reduce((a,b)=>a+b,0);
+  x.map((v,i)=>[v-e[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(r-->0)e[i]++;});return e.map(v=>tt('{0} %',v));}
+// graduations rondes : 3 à 5 lignes
+function grad(lo,hi,min=0){const e=Math.max(hi-lo,min*2,1e-6);let p=10**Math.floor(Math.log10(e/4));for(const k of [1,2,5,10])if(e/(p*k)<=4){p*=k;break;}p=Math.max(p,min);
+  const a=Math.floor(lo/p+1e-6)*p;let b=Math.ceil(hi/p-1e-6)*p;if(b-a<p*2)b=a+p*2;const R=[];for(let v=a;v<=b+p/100;v+=p)R.push(+v.toFixed(4));return R;}
+
+/* une courbe : un carré par point, la moyenne glissante en trait épais ; le doigt suit les points, celui qu'il touche passe en vermillon */
+const COURBES={};
+function courbe(id,P,{m=5,f=nf,min=0,h=168,g=36,alt=''}){
+  const k=P.length,v=P.map(p=>p.v),R=grad(Math.min(...v),Math.max(...v),min),lo=R[0],hi=R.at(-1),dec=R.some(x=>Math.abs(x-Math.round(x))>.01)?1:0;
+  const X=i=>g+6+(L-g-14)*(k>1?i/(k-1):.5),Y=x=>10+(hi-x)/(hi-lo)*(h-36),A=v.map((_,i)=>moy(v.slice(Math.max(0,i-m+1),i+1)));
+  const pt=(a,b)=>a.map((x,i)=>`${f1(X(i))},${f1(Y(x))}`).join(' '),[d0,d1]=bornes(P[0].d,P[k-1].d);
+  COURBES[id]={X:P.map((_,i)=>X(i)),Y:v.map(Y),t:P.map(p=>p.t),h,i:k-1};
+  return svg(h,R.map(x=>hor(g,L,Y(x))+tx(0,Y(x)+4,f(x,dec))).join('')
+    +`<polyline points="${pt(v)}" fill="none" stroke="${MUT}" stroke-opacity=".6"/>`
+    +(k>2?`<polyline points="${pt(A)}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`:'')
+    +v.map((x,i)=>car(X(i),Y(x),k>40?1.5:2.5,MUT)).join('')
+    +`<g class="cu">${curseur(COURBES[id],k-1)}</g>`+tx(g,h-3,d0,'','m')+tx(L,h-3,d1,'end','m'),{cl:'mbCo',at:` data-c="${id}"`,alt});}
+const curseur=(c,i,t)=>(t?`<path d="M${Math.round(c.X[i])+.5} 4V${c.h-24}" stroke="${VER}"/>`:'')+car(c.X[i],c.Y[i],5,VER,1);
+function suivre(s,e){const c=COURBES[s.dataset.c];if(!c)return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*(L/r.width);
+  let i=0;c.X.forEach((v,k)=>{if(Math.abs(v-x)<Math.abs(c.X[i]-x))i=k;});if(i===c.i&&c.vu)return;c.i=i;c.vu=1;
+  s.querySelector('.cu').innerHTML=curseur(c,i,1);const t=page().querySelector(`[data-ct="${s.dataset.c}"]`);if(t){t.innerHTML=c.t[i];t.classList.add('on');t.parentNode.classList.add('tc');}}
+// « 5 de moins depuis juin » : la différence entre les deux bouts du trait épais
+function tendance(P,m,f,u=''){const v=P.map(p=>p.v),k=v.length;if(k<4)return '';const d=moy(v.slice(-m))-v[0],t=f(Math.abs(d));
+  return t===f(0)?'':`${d<0?'↓':'↑'} ${tt('{0} depuis {1}',t+u,bornes(P[0].d,P[k-1].d)[0])}`;}
+const epais=n=>`<i class="mbTr"></i>${tt('Moyenne sur {0}',n)}`;
+
+/* ---------- 1 · score ---------- */
+function filtres(v){
+  const golfs=[...new Set(D.parties.map(p=>p.cid))],nb=id=>D.parties.filter(p=>p.cid===id).length;golfs.sort((a,b)=>nb(b)-nb(a));
+  const g1=golfs.length>1,n1=v.choix.length>1,opt=(a,val,t,on,d='')=>`<button type="button" class="mbR mbOp" data-a="${a}" data-v="${val}" aria-pressed="${on}"><span>${t}</span><span>${d}</span></button>`;
+  const b=(a,t,o)=>o?`<button type="button" data-a="menu" data-v="${a}" aria-expanded="${V.menu===a}"><span>${t}</span>${CHB}</button>`:`<span class="b"><span>${t}</span></span>`;
+  return `<div class="mbF">${b('golf',V.golf||!g1?esc(nomParcours(V.golf||golfs[0])):tt('Tous les parcours'),g1)}${b('n',nomN(v.n,v.F.length),n1)}</div>`
+    +(V.menu==='golf'&&g1?`<div class="mbO mbM">${opt('golf','',tt('Tous les parcours'),!V.golf,D.parties.length)}${golfs.map(id=>opt('golf',id,esc(nomParcours(id)),V.golf===id,nb(id))).join('')}</div>`:'')
+    +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'');}
+function score(v){
+  const P=v.W.filter(p=>p.e18!=null),nt=v.W.reduce((a,p)=>a+p.finis.length,0),abo=abonne();
+  const m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0),k=v.W.length;
+  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}<span>${!P.length?ttn(nt,'{n} trou joué','{n} trous joués'):v.n==='an'?tt('Les douze derniers mois'):typeof v.n==='number'?ttn(k,'Dernière partie','{n} dernières parties'):ttn(k,'{n} partie','{n} parties')}</span></p></div>`;
+  if(!abo)return h;
+  const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
+  if(C.length>1)h+=titre(C.length>2?epais(5):'',tendance(C,5,nf),'sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
+  return h+titre(tt('Répartition'),tt('sur 18 trous'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
+// barres verticales, une valeur par barre
+function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.min(38,pas-18),b=h-24;
+  return svg(h,R.map((v,i)=>{const x=pas*(i+.5),H=(b-22)*v/mx;return rec(x-lb/2,b-H,lb,H,INK)+tx(x,b-H-7,nf(v,1),'middle','g')+tx(x,h-4,N[i],'middle','m');}).join('')+hor(0,L,b,INK),{alt:N.map((n,i)=>`${n} ${nf(R[i],1)}`).join(', ')});}
+
+/* ---------- 2 · parties et records ---------- */
+function parties(v){
+  const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
+  if(V.partie===undefined)V.partie=(G.find(p=>!p.enCours&&p.finis.length)||{}).id||null; // la dernière partie finie est ouverte d'office : elle montre qu'une ligne s'ouvre
+  const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
+  const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
+    const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
+    const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
+    return `<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`+(o?ouverte(p):'');};
+  const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
+  return h2(tt('Parties'))+`<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${tt('Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
+    +R.map(li).join('')
+    +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
+    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>';}
+// une partie ouverte : une barre par trou, vers le haut un coup perdu, vers le bas un birdie
+function ouverte(p){
+  const pas=L/p.n,lb=Math.min(12,pas-5),E=Object.fromEntries(p.finis.map(x=>[x.n,x.e])),hx=Math.max(2,...p.finis.map(x=>x.e)),bx=Math.max(1,...p.finis.map(x=>-x.e)),u=Math.min(19,70/hx),b=8+hx*u,h=b+bx*u+22;let c='';
+  for(let y=1;y<=hx;y++)c+=hor(0,L,b-y*u);
+  for(let n=1;n<=p.n;n++){const e=E[n],x=pas*(n-.5);if(e)c+=rec(x-lb/2,e>0?b-e*u:b,lb,Math.abs(e)*u,INK);c+=tx(x,h-4,n,'middle',e==null?'p s':'s');}
+  return `<div class="mbO mbTt">${titre(tt('Trou par trou'),`<button type="button" class="mbLk" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')} ›</button>`)}${p.finis.length?svg(h,c+hor(0,L,b,INK),{alt:p.finis.map(x=>`${x.n} : ${sg(x.e)}`).join(', ')}):''}</div>`;}
+const tableau=(t,R)=>`<div class="mbTb"><div class="mbH mbK"><span>${t}</span><span></span></div>${R.map(([a,b])=>`<div class="mbR mbK"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
+function lesRecords(v){
+  const r=records(v.G),R=[];
+  if(r.b18!=null)R.push([tt('Meilleure carte 18 trous'),sg(r.b18)]);
+  if(r.b9!=null)R.push([tt('Meilleure carte 9 trous'),sg(r.b9)]);
+  if(r.drive!=null)R.push([tt('Plus long drive'),TeeU.f(r.drive)]);
+  if(r.putt>=1)R.push([tt('Plus long putt rentré'),TeeU.f(r.putt)]);
+  R.push([tt('Birdies ou mieux'),nf(r.birdies)]);if(r.serie>1)R.push([tt('Pars d’affilée'),nf(r.serie)]);
+  return tableau(tt('Records'),R);}
+
+/* ---------- 3 · jeu ---------- */
+const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v),1],['pen',tt('Pénalités'),v=>nf(v,1),.1]];
+const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():s[k];
+function jeu(v){
+  const abo=abonne(),sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
+  const li=([k,n,f,min],i)=>{const P=C.filter(x=>val(k,x.s)!=null).map(x=>({v:val(k,x.s),d:x.p.date,t:`<b>${f(val(k,x.s))}</b> · ${esc(nomParcours(x.p.cid))} · ${jour(x.p.date)}`})),o=V.jeu===k&&P.length>1;
+    if(!abo&&i>1)return `<div class="mbR mbJ${seul?' un':''}" aria-hidden="true"><span>${n}</span><span></span>${seul?'':'<span></span>'}<span></span></div>`;
+    return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1&&abo?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
+      +(o?`<div class="mbO">${titre(P.length>2?epais(5):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
+  const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
+  let h=h2(tt('Jeu'))+`<div class="mbTb${abo?'':' vo'}"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${tt('Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
+  if(!abo)return h+`<div class="mbAb"><b>${tt('Abonne-toi pour voir plus')}</b><p>${tt('Tes courbes, tes clubs, tes impacts sur chaque trou.')}</p><button type="button" class="mbBt" data-a="abo">${tt('Devenir abonné')}</button><p id="mbAm" role="status" hidden>${tt('L’abonnement arrive bientôt.')}</p></div>`;
+  if(!v.tw.length)return h;
+  const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
+  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`;}
+function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i=>3+(w-8)*i/(vs.length-1),Y=v=>hi===lo?h/2:h-5-(h-10)*(v-lo)/(hi-lo);
+  return svg(h,`<polyline points="${vs.map((v,i)=>`${f1(X(i))},${f1(Y(v))}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`+car(X(vs.length-1),Y(vs.at(-1)),3.2,VER),{w});}
+
+/* ---------- 4 · départs et approches ---------- */
+function departs(v){
+  const s=stats(v.tw),A=s.drives;if(!A.length)return '';
+  const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=cent([g,A.filter(t=>t.fw).length,dr,perdu]);
+  let h=h2(tt('Départs'),`<small>${ttn(A.length,'{n} drive','{n} drives')}</small>`)+`<div class="mbG">${grand(q[0],tt('Gauche'))}${grand(q[1],tt('Fairway'))}${grand(q[2],tt('Droite'))}${perdu?grand(q[3],tt('Perdues')):''}</div>`;
+  if(!B.length)return h;
+  // hauteur = distance ; largeur = le fairway ramené à une largeur commune, puis les mètres après son bord
+  const H=236,y=B.map(b=>b.y).sort((a,b)=>a-b),k=y.length;let lo=Math.floor((y[Math.floor(k*.08)]-4)/25)*25,hi=Math.ceil((y[Math.ceil(k*.96)-1]+4)/25)*25;while(hi-lo<75)lo-=25;lo=Math.max(0,lo);const pas=hi-lo>150?50:25;if(pas===50){lo=Math.floor(lo/50)*50;hi=Math.ceil(hi/50)*50;}
+  const X=x=>L/2+x*(L/2-8)/40,Y=d=>24+(hi-d)/(hi-lo)*(H-74),bas=Y(lo),bor=[-LARGE,LARGE].map(X);let c=rec(bor[0],4,bor[1]-bor[0],bas+16,'rgba(43,42,38,.06)');
+  for(let d=hi;d>=lo;d-=pas)c+=hor(0,L,Y(d))+tx(0,Y(d)-5,d+(d===hi?' '+TeeU.u:''));
+  for(const x of bor)c+=`<path d="M${Math.round(x)+.5} 4V${f1(bas+20)}" stroke="rgba(43,42,38,.42)" stroke-dasharray="4 4"/>`;
+  for(const b of B){const x=X(Math.max(-39,Math.min(39,b.x))),k=b.ok?INK:VER;c+=b.y<lo?creux(x,bas+12,2.8,k):b.y>hi?creux(x,12,2.8,k):car(x,Y(b.y),3,k);}
+  for(const m of [20,10])for(const z of [-1,1])c+=tx(X(z*(LARGE+m*u)),H-6,m+(m===20?' '+TeeU.u:''),'middle');
+  return h+svg(H,c+tx(L/2,H-6,tt('fairway'),'middle'),{alt:tt('Où tombent tes départs : à gauche, sur le fairway, à droite')});}
+function approches(v){
+  const A=stats(v.tw).approches;if(!A.length)return '';const q=cent(['green','court','cote','long'].map(z=>A.filter(t=>t.app.q===z).length));
+  const u=U(),B=34*u,ry=Math.min(L/2-46,130),H=Math.round(2*ry+44),cx=L/2,cy=H/2,k=ry/B;let c=''; // trente mètres autour du drapeau ; plus loin, un carré creux au bord
+  for(const r of [10,20,30])c+=`<circle cx="${cx}" cy="${cy}" r="${f1(r*u*k)}" fill="none" stroke="${FIL}"/>`;
+  c+=`<path d="M${cx} ${f1(cy-30*u*k)}V${f1(cy+30*u*k)}M${f1(cx-30*u*k)} ${cy}H${f1(cx+30*u*k)}" stroke="${FIL}"/>`;
+  for(const r of [10,20,30]){const x=cx+r*u*k*.7071,y=cy-r*u*k*.7071;c+=rec(x-4,y-9,38,14,PAP)+tx(x,y+2,`${r} ${TeeU.u}`);}
+  for(const t of A){const r=Math.hypot(t.app.x,t.app.y),z=r>B?B/r:1,e=t.app.q==='green'?INK:VER,x=cx+t.app.x*z*k,y=cy-t.app.y*z*k;c+=z<1?creux(x,y,2.8,e):car(x,y,3,e);}
+  c+=tx(cx,cy-ry-8,tt('long'),'middle')+tx(cx,cy+ry+16,tt('court'),'middle')+tx(0,cy+4,tt('gauche'))+tx(L,cy+4,tt('droite'),'end');
+  return h2(tt('Approches'),`<small>${ttcn('club',A.length,'{n} coup','{n} coups')}</small>`)+`<div class="mbG">${grand(q[0],tt('Green'))}${grand(q[1],tt('Court'))}${grand(q[2],tt('Côtés'))}${grand(q[3],tt('Long'))}</div>`
+    +svg(H,c,{alt:tt('Où finissent tes approches autour du drapeau')});}
+
+/* ---------- 5 · clubs ---------- */
+function clubs(v){
+  const R=parClub(v.ts);if(!R.length)return h2(tt('Clubs'))+`<p class="mbV">${tt('Choisis le club de chaque coup : sa distance s’affichera ici.')}</p>`;
+  const u=U(),lw=Math.round((L+22)*(L<280?.3:.4)),mx=Math.max(...R.map(r=>r.mx))/u*1.03,X=m=>m/mx*lw,T=[100,200,300].filter(t=>t<mx),H=48,cid=V.club;
+  // l'échelle : le chiffre sous son trait, l'unité une fois au bout ; trop serrés, on en saute
+  const saut=Math.ceil(27/Math.max(1,X(100))),ax=T.map((t,i)=>(T.length-1-i)%saut?'':tx(X(t),12,t,'middle')).join('')+(T.length?tx(X(T.at(-1))+14,12,TeeU.u):'');
+  const li=(r,i)=>{const nx=R[i+1],e=nx?(r.m-nx.m):0,o=cid===r.c&&r.L.length>1,y=H/2;
+    const c=T.map(t=>`<path d="M${Math.round(X(t))+.5} 0V${H}" stroke="${FIL}"/>`).join('')+`<path d="M.5 0V${H}" stroke="rgba(43,42,38,.42)"/>`+rec(0,y-6,X(r.m/u),12,INK)+`<path d="M${f1(X(r.m/u))} ${y+.5}H${f1(X(r.mx/u))}m0 -4.5v9" fill="none" stroke="${INK}"/>`;
+    return `<button type="button" class="mbR mbC" data-a="club" data-v="${r.c}" aria-expanded="${o}"${r.L.length>1?'':' disabled'}><span>${esc(CLUB[r.c]?.nom||r.c)}</span><span>${svg(H,c,{w:lw})}</span><span>${TeeU.f(r.m)}</span>${e>18&&!o?`<em>${tt('Écart {0}',TeeU.f(e))}</em>`:''}</button>`+(o?unClub(r):'');};
+  return h2(tt('Clubs'))+`<div class="mbTb mbCl"><div class="mbC mbCh"><span></span><span>${svg(22,ax,{w:lw})}</span><span></span></div>${R.map(li).join('')}</div>`
+    +`<p class="mbLg"><span><i class="b"></i>${tt('Moyenne')}</span><span><i class="l"></i>${tt('Plus long coup')}</span></p>`;}
+function unClub(r){const u=U(),P=r.L.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-30).map(s=>({v:s.m/u,d:s.date,t:`<b>${TeeU.f(s.m)}</b> · ${jour(s.date)}`}));
+  return `<div class="mbO">${titre(P.length>2?epais(10):'',r.L.length>P.length?tt('{0} derniers coups',P.length):ttcn('club',P.length,'{n} coup','{n} coups'),'cl')}${courbe('cl',P,{m:10,min:5,g:36,alt:CLUB[r.c]?.nom||r.c})}</div>`;}
+
+/* ---------- 6 · trous et impacts ---------- */
+const PLANS={};
+const plan=(c,n,d)=>PLANS[c+n+d]=PLANS[c+n+d]||planTrou(c,n,d);
+function golfTrous(){const T=D.parties.flatMap(p=>p.trous),nb={};for(const t of T)nb[t.cid]=(nb[t.cid]||0)+1;const G=Object.keys(nb).sort((a,b)=>nb[b]-nb[a]);
+  return {G,cid:V.golf&&nb[V.golf]?V.golf:G.includes(V.gt)?V.gt:G[0]};}
+// les chiffres de chaque trou du parcours, sur toutes les parties
+function parTrou(cid){const T=D.parties.filter(p=>p.cid===cid),par=PARCOURS[cid]?.par||[];
+  return par.map((p,i)=>{const n=i+1,S=T.flatMap(x=>x.finis.filter(f=>f.n===n).map(f=>f.s)),J=T.flatMap(x=>x.trous.filter(t=>t.n===n)),s=stats(J),m=moy(S),D1=J.filter(t=>t.fw!=null);
+    return {n,par:p,S,J,m,e:m==null?null:m-p,fw:D1.length?`${D1.filter(t=>t.fw).length}/${D1.length}`:'–',gir:J.length?`${J.filter(t=>t.gir).length}/${J.length}`:'–',putts:s.putts,drive:s.drive};});}
+function trous(){
+  const {G,cid}=golfTrous();if(!cid)return '';
+  const choix=G.length>1&&!V.golf,ou=V.menu==='gt'&&choix,nb=D.parties.filter(p=>p.cid===cid&&p.finis.length).length;
+  return h2(tt('Trous'),choix?`<button type="button" class="mbLk" data-a="menu" data-v="gt" aria-expanded="${ou}">${esc(nomParcours(cid))}${CHB}</button>`:`<small>${esc(nomParcours(cid))}</small>`)
+    +(ou?`<div class="mbO mbM">${G.map(g=>`<button type="button" class="mbR mbOp" data-a="gt" data-v="${g}" aria-pressed="${g===cid}"><span>${esc(nomParcours(g))}</span><span></span></button>`).join('')}</div>`:'')
+    +titre(tt('Coups perdus par trou'),ttn(nb,'{n} partie','{n} parties'))+`<div id="mbTr">${leTrou(cid)}</div>`;}
+function leTrou(cid){
+  const R=parTrou(cid),jou=R.filter(r=>r.e!=null);if(!jou.length)return '';
+  let n=V.trou[cid];if(!R[n-1]||R[n-1].e==null)n=jou.reduce((a,r)=>r.e>a.e?r:a).n; // d'office : le trou qui coûte le plus cher
+  const r=R[n-1],signe=x=>x.e!=null&&rond(x.e,1)>=1?' r':'';
+  return barres(R,n)+carteEtChiffres(cid,r)
+    +`<div class="mbTb mbTs"><div class="mbH mbI"><span>${tt('Trou')}</span><span>${tt('Par')}</span><span>${tt('Moy.')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
+    +R.map(x=>`<button type="button" class="mbR mbI" data-a="trou" data-v="${x.n}" aria-pressed="${x.n===n}"${x.e==null?' disabled':''}><span>${x.n}</span><span>${x.par}</span><span>${nf(x.m,1)}</span><span class="${signe(x)}">${sg(x.e,1)}</span><span>${x.fw}</span><span>${x.gir}</span><span>${nf(x.putts,1)}</span></button>`).join('')+'</div>';}
+// une barre par trou : le doigt choisit le trou
+function barres(R,sel){const mx=Math.max(.5,...R.map(r=>r.e||0)),mn=Math.min(0,...R.map(r=>r.e||0)),pas=L/R.length,lb=Math.min(22,pas-6),u=84/(mx-mn),b=22+mx*u,bas=b-mn*u,h=bas+26;
+  return svg(h,R.map((r,i)=>{const x=pas*(i+.5),on=r.n===sel,H=r.e==null?0:Math.max(1.5,Math.abs(r.e)*u),nt=r.e<0&&r.e!=null;
+    return (r.e==null?'':rec(x-lb/2,nt?b:b-H,lb,H,on?INK:PALE))+(on?tx(Math.max(16,Math.min(L-16,x)),(nt?b:b-H)-6,sg(r.e,1),'middle','g')+rec(x-Math.min(9,pas/2),bas+6,Math.min(18,pas),18,INK):'')+tx(x,bas+19,r.n,'middle',on?'w':r.e==null?'p s':'s');}).join('')+hor(0,L,b,INK),
+    {cl:'mbBa',at:` data-n="${R.length}"`,alt:tt('Coups perdus par trou')});}
+function carteEtChiffres(cid,r){
+  const J=r.J,d=J.length?J.at(-1).depart:'white',pl=plan(cid,r.n,d),u=U(),long=r.par>3,wm=Math.round((L+22)*.565),wd=L+22-wm-10,H=Math.max(388,Math.round(L*1.33));
+  const C=[[tt('Par'),r.par],[tt('Moyenne'),nf(r.m,1)],[tt('Meilleur'),Math.min(...r.S)],...(long?[[tt('Fairway'),r.fw]]:[]),[tt('Green'),r.gir],[tt('Putts'),nf(r.putts,1)],...(long?[[tt('Drive'),r.drive==null?'–':TeeU.f(r.drive)]]:[])];
+  const fiche=`<h3>${tt('Trou')} ${r.n}</h3><div class="mbTb">${C.map(([a,b])=>`<div class="mbR mbK"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
+  if(!pl)return `<div class="mbD"><div></div><div style="width:${wd}px">${fiche}</div></div>`;
+  // la carte : départ en bas, drapeau en haut ; le trait de la page devient la règle du trou
+  const pts=pl.zones.filter(z=>z.k!=='water').flatMap(z=>z.p).concat(pl.ligne),x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y1=Math.max(...pts.map(p=>p[1])),y0=Math.min(0,...pts.map(p=>p[1]));
+  const gx=50,ech=Math.min((H-44)/(y1-y0),(wm-gx-6)/(x1-x0)),cx=gx+(wm-gx-6)/2-(x0+x1)/2*ech,by=(H+(y1-y0)*ech)/2+4+y0*ech,f=p=>[cx+p[0]*ech,by-p[1]*ech];
+  const borne=(p,m)=>{const [x,y]=f(p);return [Math.max(gx-4,Math.min(wm-m,x)),Math.max(m,Math.min(H-m,y))];};
+  let c='';for(let k=0;k*50*u<=y1;k++){const y=f([0,k*50*u])[1],g=k%2===0;c+=`<path d="M0 ${Math.round(y)+.5}h${g?9:5}" stroke="${INK}"/>`+(g?tx(14,y+4,k*50+((k+2)*50*u>y1?' '+TeeU.u:'')):'');}
+  c+=terrain(pl,f)+`<path d="M${pl.ligne.map(p=>f(p).map(f1).join(' ')).join('L')}" fill="none" stroke="${INK}" stroke-dasharray="2 5"/>`+drapeau(...f(pl.pin));
+  if(long)for(const t of J)if(t.fin1){const [x,y]=borne(pl.loc(t.fin1),6);c+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="4.6" fill="${t.fw?INK:VER}" stroke="${PAP}" stroke-width="1.6"/>`;}
+  if(!long)for(const t of J)if(t.app)c+=car(...borne(pl.loc(t.app.end),6),3.8,t.app.q==='green'?INK:VER,1);
+  // le green en gros plan : trente mètres autour du drapeau
+  const zh=Math.max(120,H-52-C.length*35-14),k=wd/60,cz=wd/2,cy=zh/2+6,F=p=>[cz+(p[0]-pl.pin[0])*k,cy-(p[1]-pl.pin[1])*k];
+  let z=`<clipPath id="mbZo"><rect width="${wd}" height="${zh}"/></clipPath><g clip-path="url(#mbZo)">${terrain(pl,F)}</g><rect x=".5" y=".5" width="${wd-1}" height="${zh-1}" fill="none" stroke="${INK}"/>`+drapeau(...F(pl.pin),.9);
+  let na=0;for(const t of J)if(t.app){na++;const [x,y]=F(pl.loc(t.app.end));z+=car(Math.max(7,Math.min(wd-7,x)),Math.max(7,Math.min(zh-7,y)),3.8,t.app.q==='green'?INK:VER,1);}
+  return `<div class="mbD">${svg(H,c,{w:wm,cl:'mbCa',alt:tt('Carte du trou {0} avec tes impacts',r.n)})}<div style="width:${wd}px">${fiche}${svg(zh,z,{w:wd,alt:tt('Le green du trou {0} avec tes approches',r.n)})}</div></div>`
+    +`<p class="mbLg">${long?`<span><i class="o"></i>${tt('Départ')}</span>`:''}${na?`<span><i class="q"></i>${tt('Approche')}</span>`:''}<span class="v">${long?'<i class="o"></i>':''}${na?'<i class="q"></i>':''}${tt('À côté')}</span></p>`;}
+const COUL={water:'#c6d3cf',fairway:'#e0d6bd',tee:'#e0d6bd',bunker:'#f5efdf',green:'#cfc39f'};
+const terrain=(pl,f)=>pl.zones.map(z=>`<path d="M${z.p.map(p=>f(p).map(f1).join(' ')).join('L')}Z" fill="${COUL[z.k]}" stroke="${INK}" stroke-linejoin="round"/>`).join('');
+
+/* ---------- la page ---------- */
+const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:v=>abonne()?lesRecords(v):'',je:jeu,de:v=>abonne()?departs(v):'',ap:v=>abonne()?approches(v):'',cl:v=>abonne()?clubs(v):'',tr:()=>abonne()?trous():''};
+// redessine un bloc (ou tous) ; la ligne touchée reste sous le doigt et garde le focus
+function dessiner(ids,garde){
+  const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
+  const cle=garde&&garde.dataset.a?`[data-a="${garde.dataset.a}"][data-v="${garde.dataset.v||''}"]`:'',av=garde?garde.getBoundingClientRect().top:0;
+  if(!D.parties.length){vide(d);return;}
+  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+Object.keys(BLOCS).map(k=>`<section id="mb-${k}"></section>`).join('');
+  const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;try{e.innerHTML=BLOCS[k](v);}catch(x){e.innerHTML='';console.error(x);}}
+  if(cle){const b=d.querySelector(cle);if(b){const y=b.getBoundingClientRect().top-av;if(Math.abs(y)>1)pk.scrollTop+=y;b.focus({preventScroll:true});}}
+}
+function vide(d){d.querySelector('.mbC0').innerHTML=D.reseau?`<p class="mbV">${tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button>`
+  :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p>`;}
+const deplier=e=>{if(!e||calme())return;const h=e.offsetHeight;e.animate([{height:0,opacity:0,overflow:'hidden'},{height:h+'px',opacity:1,overflow:'hidden'}],{duration:280,easing:DOUX});};
+
+// tout se touche ici : chaque bouton porte son action (data-a) et sa valeur (data-v)
+const ACTES={
+  menu(v,b){V.menu=V.menu===v?null:v;dessiner(v==='gt'?['tr']:['sc'],b);deplier(page().querySelector('.mbM'));},
+  golf(v){V.golf=v||null;V.menu=null;V.partie=undefined;V.toutes=false;dessiner();},
+  n(v){V.n=/^\d+$/.test(v)?+v:v;V.menu=null;dessiner();},
+  partie(v,b){const o=V.partie===v;V.partie=o?null:v;dessiner(['pa'],b);if(!o)deplier($('mb-pa').querySelector('.mbO'));},
+  toutes(v,b){V.toutes=!V.toutes;dessiner(['pa'],V.toutes?null:b);},
+  coups(v){import('./mesparties.js').then(m=>m.ouvrir(v));},
+  jeu(v,b){const o=V.jeu===v;V.jeu=o?null:v;dessiner(['je'],b);if(!o)deplier($('mb-je').querySelector('.mbO'));},
+  club(v,b){const o=V.club===v;V.club=o?null:v;dessiner(['cl'],b);if(!o)deplier($('mb-cl').querySelector('.mbO'));},
+  gt(v){V.gt=v;V.menu=null;dessiner(['tr']);},
+  trou(v){choisirTrou(+v);$('mb-tr').scrollIntoView({behavior:calme()?'auto':'smooth'});},
+  abo(){$('mbAm').hidden=false;},
+  parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
+  retour(){fermer();}};
+function choisirTrou(n){const {cid}=golfTrous();if(V.trou[cid]===n)return;V.trou[cid]=n;const e=$('mbTr');if(e)e.innerHTML=leTrou(cid);}
+function brancher(d){
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACTES[b.dataset.a](b.dataset.v||'',b);});
+  // les courbes et les barres suivent le doigt ; le défilement vertical reste au téléphone (touch-action)
+  let s=null;const va=e=>{if(s.dataset.c)return suivre(s,e);const n=+s.dataset.n,r=s.getBoundingClientRect(),k=Math.max(1,Math.min(n,Math.ceil((e.clientX-r.left)/r.width*n)));
+    const {cid}=golfTrous();if(D.parties.some(p=>p.cid===cid&&p.finis.some(f=>f.n===k))){choisirTrou(k);s=d.querySelector('.mbBa')||s;}};
+  d.addEventListener('pointerdown',e=>{s=e.target.closest('.mbCo,.mbBa');if(s)va(e);});
+  addEventListener('pointermove',e=>{if(s&&e.buttons)va(e);});
+  for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{s=null;});}
+// l'app se recharge (revoir un trou, changer de langue) : au retour, nav.js rouvre la page et elle se retrouve comme on l'avait laissée
+addEventListener('pagehide',()=>{if(!page()||page().hidden)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
+window.TEE_MB=()=>fermer(true);
+function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,m.V);return m.y||0;}}catch(e){}return 0;}
+
+async function relire(y){
+  const t=++tour,r=await charger();if(t!==tour||!r)return;
+  const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
+  const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
+const entrer=c=>{if(!calme())[...c.children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*70,easing:'ease-out',fill:'backwards'}));};
+
+const motAccueil=()=>document.querySelector('#pickList [data-act="membre"] .hT');
+export function ouvrir(net){
+  const pk=$('pick');if(!ON||!moi()||!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
+  style();let d=page();if(!d){d=document.createElement('div');d.id='pickMb';d.className='hAll hMb';d.hidden=true;$('pickAll').after(d);brancher(d);}
+  const el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
+  const poser=()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;const y=net===true?retrouver():0;
+    d.innerHTML=`<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Espace membre')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Espace membre')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div><button type="button" class="mbRe" data-a="retour">${tt('Retour')}</button>`;
+    if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);
+    if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
+    ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
+    [...d.querySelector('.mbC0').children].slice(0,5).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*70,easing:'ease-out',fill:'backwards'}));};
+  if(!de){poser();return;}
+  pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
+  autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
+  setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
+export function fermer(net){
+  const pk=$('pick'),d=page();if(!pk||!d||d.hidden)return;
+  const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient sans le faire redescendre
+  const poser=()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;
+    if(!de)return;const m=motAccueil();if(!m)return;const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
+    b.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
+    [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,easing:'ease-out',fill:'backwards'}));};
+  if(!de){poser();return;}
+  [...d.children].filter(e=>!e.classList.contains('hTi')).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
+  setTimeout(poser,150);}
+
+addEventListener('tee:unite',()=>dessiner());
+addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});
+addEventListener('tee:efface',e=>{oublier(e.detail);if(V.partie===e.detail)V.partie=undefined;if(page()&&!page().hidden)relire();}); // partie supprimée (mesparties.js)
+addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){D=null;sig='';Object.assign(V,{golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null});}
+  if(!page()||page().hidden)return;if(!p)fermer(true);else dessiner();});
+{let l=innerWidth;addEventListener('resize',()=>{if(innerWidth!==l){l=innerWidth;dessiner();}});}
+
+function style(){
+  if($('mbCss'))return;const s=document.createElement('style');s.id='mbCss';
+  s.textContent=`.hMb{color:var(--ik);font:500 13px/1.2 "IBM Plex Mono",monospace;--t:clamp(11px,3.3vw,13px);--p:clamp(9.5px,2.8vw,11px)}
+.home .hMb button{min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:inherit;-webkit-tap-highlight-color:transparent}
+.home .hMb button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.hMb svg{display:block;overflow:visible}.hMb .mbCa{overflow:hidden}
+.hMb svg text{font:500 11px "IBM Plex Mono",monospace;fill:var(--mu)}
+.hMb svg text.g{font-size:13px;fill:var(--ik);paint-order:stroke;stroke:var(--pp);stroke-width:4px;stroke-linejoin:round}.hMb svg text.m{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.hMb svg text.s{font-size:10px}.hMb svg text.w{font-size:10px;fill:var(--pp)}.hMb svg text.p{opacity:.45}
+.mbCo,.mbBa{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.hMb h2{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:60px 0 0;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0}
+.hMb h2 small{white-space:nowrap}.hMb h2 small,.home .hMb .mbLk{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.home .hMb .mbLk{display:inline-flex;align-items:center;gap:6px;margin:-16px 0;padding:16px 0 16px 12px;white-space:nowrap}
+.hMb h2 .mbLk{align-self:center}
+.hMb .ch{flex:none;transition:transform .2s ease-out}.hMb [aria-expanded="true"] .ch{transform:rotate(180deg)}
+.mbT{display:flex;justify-content:space-between;align-items:center;gap:12px;height:16px;margin:22px 0 10px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.mbT>span:first-child{display:flex;align-items:center;color:var(--ik)}
+.mbT>span+span{overflow:hidden;text-overflow:ellipsis;padding:2px 0}.mbT [data-ct]{letter-spacing:.02em}.mbT [data-ct].on{color:var(--ik);text-transform:none;letter-spacing:0;font-size:12px}.mbT.tc>span:first-child{display:none}.mbT b{font-weight:600}
+.mbTr{display:block;width:18px;height:2.6px;margin-right:8px;background:var(--ik)}
+/* le filtre : parcours, puis nombre de parties */
+.mbF{display:flex;height:44px;box-sizing:border-box;margin:4px 0 0 -22px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px}
+.home .hMb .mbF>:first-child{flex:1;min-width:0;padding-left:22px}.home .hMb .mbF>:last-child{border-left:1px solid var(--ik)}
+.mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hMb .mbM{margin-left:-22px;overflow:hidden}
+/* le grand chiffre */
+.mbN{display:flex;align-items:flex-end;gap:16px;margin:34px 0 0}
+.mbN b{flex:none;margin-left:-4px;font:600 108px/.74 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em}
+.mbN p{margin:0 0 6px;font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}.mbN p span{display:block;color:var(--mu)}
+.mbN~.mbT{margin-top:34px}
+/* les tableaux : doubles filets, colonnes, une ligne = un bouton */
+.mbTb{position:relative;margin:20px 0 0 -22px;padding:2px 0;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
+.home .hMb .mbR,.mbH,.mbCh{position:relative;display:grid;align-items:stretch;width:100%;box-sizing:border-box;padding-left:22px}
+.home .hMb .mbR{min-height:44px;border-bottom:1px solid rgba(43,42,38,.24);font-size:var(--t)}
+.mbTb>:last-child{border-bottom-color:var(--ik)!important}
+.mbH{height:34px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:var(--p);letter-spacing:.03em;text-transform:uppercase;color:var(--mu)}
+.mbR>span,.mbH>span{display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:0 5px;white-space:nowrap}
+.mbR>span:first-child,.mbH>span:first-child{justify-content:flex-start;padding-left:0}
+.mbR>span+span,.mbH>span+span{border-left:1px solid rgba(43,42,38,.24)}
+.mbR .m,.mbH .m{color:var(--mu)}.mbR .r{color:#b63b17;font-weight:600}
+.home .hMb button.mbR:active{background:rgba(43,42,38,.06)}
+.home .hMb button.mbR[aria-expanded="true"]:not(.mbTo){border-bottom-color:transparent}
+.mbP{grid-template-columns:83fr 46fr 44fr 48fr 48fr 48fr}
+.home .hMb .mbR.mbP{min-height:52px}
+.mbP .n{flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:4px;padding:6px 4px 6px 0;white-space:normal}
+.mbP .n b{font-weight:500;overflow-wrap:anywhere}.mbP .n i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.35}
+.mbP .n em{display:inline-block;width:10px;height:2px;margin:0 4px 3px 0;background:var(--ac)}
+.home .hMb .mbS{font-weight:600}.mbS .n{grid-column:1/3}.mbS .n b{font-weight:600}
+.mbTo{grid-template-columns:minmax(0,1fr) 48fr;grid-template-columns:minmax(0,1fr) 48px}
+.mbK{grid-template-columns:minmax(0,1fr) auto}.mbK>span+span{min-width:74px;box-sizing:border-box}.home .hMb .mbR.mbK{min-height:36px}
+.mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}
+.mbQ{grid-template-columns:124fr 146fr 44fr}.mbQ>span:nth-child(2){justify-content:flex-start;padding-left:8px}.home .hMb .mbR.mbQ{min-height:40px}
+.mbC{grid-template-columns:minmax(0,1fr) auto 64px}.mbC>span{border:0!important;padding:0!important}.home .hMb .mbR.mbC{min-height:48px}.mbCh{height:22px;border-top:1px solid var(--ik)}
+.mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:#b63b17}
+.mbI{grid-template-columns:55fr 34fr 42fr 45fr 47fr 47fr 47fr}.home .hMb .mbI[aria-pressed="true"]{background:rgba(43,42,38,.08);font-weight:600}
+.home .hMb .mbOp{grid-template-columns:minmax(0,1fr) auto;color:var(--mu)}.mbOp>span+span{border:0;padding-right:12px}.home .hMb .mbOp[aria-pressed="true"]{color:var(--ik)}
+.mbOp[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.mbO:not(.mbM){margin-left:22px;padding-bottom:14px}.mbTb>.mbO{border-bottom:1px solid rgba(43,42,38,.24);margin-left:0;padding-left:22px}
+.mbO .mbT{margin-top:12px}
+/* départs et approches */
+.mbG{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:20px 0 18px}
+.mbG>div{text-align:center}.mbG>div:first-child{text-align:left}.mbG>div:last-child{text-align:right}
+.mbG b{display:block;font:600 26px/1 "IBM Plex Sans Condensed",sans-serif}.mbG span{display:block;margin-top:6px;font-size:var(--p);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+/* le trou : la carte à gauche, ses chiffres et le gros plan du green à droite */
+.mbD{display:flex;justify-content:space-between;margin:14px 0 0 -22px;padding-top:14px;border-top:1px solid var(--ik);box-shadow:inset 0 2px 0 var(--pp),inset 0 3px 0 var(--ik)}
+.mbD h3{margin:6px 0 14px;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif}
+.mbD .mbTb{margin:0 0 14px}.mbD .mbTb::before{content:"";display:block;border-top:1px solid var(--ik)}.home .hMb .mbD .mbR{min-height:35px;padding-left:0}.mbD .mbK>span+span{min-width:0;border:0;padding-right:0}
+.mbLg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:#b63b17}.mbLg .v i{background:var(--ac)}
+.hMb .mbTs{margin-top:26px}.home .hMb .mbTs .mbR{min-height:38px}
+/* messages, abonnement, retour */
+.mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
+.home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.vo{-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.12));mask-image:linear-gradient(#000 45%,rgba(0,0,0,.12))}
+.mbAb{margin:26px 0 0}.mbAb b{font-weight:600}.mbAb p{margin:8px 0 18px;line-height:1.5;color:var(--mu)}
+.home .hMb .mbRe{display:block;width:100%;height:48px;margin:44px 0 0;color:var(--mu);font-size:11px;letter-spacing:.18em;text-align:center;text-transform:uppercase}
+/* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
+@media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
+.mbN b{font-size:92px}.mbG b{font-size:22px}.mbF{font-size:10.5px;letter-spacing:0}.home .hMb .mbF>*{gap:6px;padding:0 9px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;
+  document.head.appendChild(s);}
