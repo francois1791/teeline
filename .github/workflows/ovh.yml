@@ -1,0 +1,28 @@
+# Copie le site chez OVH à chaque fusion sur main (déménagement préparé le 22 décembre 2026).
+# Tant que teeline.eu pointe vers GitHub Pages, cette copie ne se voit pas : elle sert à essayer.
+# Réglage unique : 3 secrets du dépôt, OVH_HOTE, OVH_IDENTIFIANT et OVH_MOT_DE_PASSE.
+name: Site chez OVH
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# un envoi à la fois ; celui en cours va jusqu'au bout
+concurrency:
+  group: site-ovh
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # l'historique dit ce qui a changé depuis le dernier envoi
+      - run: pip install --quiet paramiko==3.5.1
+      - run: python3 .github/ovh/envoyer.py
+        env:
+          OVH_HOTE: ${{ secrets.OVH_HOTE }}
+          OVH_IDENTIFIANT: ${{ secrets.OVH_IDENTIFIANT }}
+          OVH_MOT_DE_PASSE: ${{ secrets.OVH_MOT_DE_PASSE }}
