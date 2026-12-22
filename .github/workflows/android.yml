@@ -1,0 +1,41 @@
+# Construit l'app Android (version d'essai) dès qu'un fichier qui la concerne change dans une pull request.
+# Sert de contrôle (le projet Android compile) et donne un fichier .apk à installer sur un téléphone Android,
+# à télécharger en bas de la page de l'exécution, rubrique « Artifacts ».
+name: App Android
+on:
+  pull_request:
+    paths: ['android/**', 'capacitor.config.json', 'package.json', 'package-lock.json', 'outils/www*.mjs', '.github/workflows/android.yml']
+  workflow_dispatch:
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle # sinon tout est retéléchargé à chaque fois et Maven Central finit par refuser (erreur 429)
+      - run: npm ci
+      - name: Fichiers de l'app (bêta allégée) dans le projet Android
+        run: node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android
+      - name: Construire l'app d'essai et le format du Play Store
+        working-directory: android
+        run: ./gradlew assembleDebug bundleDebug --no-daemon
+      - name: Contrôle (l'app tient sous la limite de 200 Mo du Play Store)
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          aab=android/app/build/outputs/bundle/debug/app-debug.aab
+          ls -l "$apk" "$aab"
+          mo=$(( $(stat -c %s "$aab") / 1048576 ))
+          echo "Format Play Store : ${mo} Mo"
+          [ "$mo" -lt 150 ] || { echo "::error::l'app approche la limite de 200 Mo du Play Store"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tee-line-android-essai
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7

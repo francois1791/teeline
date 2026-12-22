@@ -1,4 +1,4 @@
-# Capacitor (app iPhone) : fichiers refaits à chaque fois sur le Mac
+# Capacitor (apps iPhone et Android) : fichiers refaits à chaque fois sur le Mac
 node_modules/
 www/
 ios/App/App/public/

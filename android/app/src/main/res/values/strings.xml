@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tee Line</string>
+    <string name="title_activity_main">Tee Line</string>
+    <string name="package_name">fr.fls.teeline</string>
+    <string name="custom_url_scheme">fr.fls.teeline</string>
+    <string name="canal_partie">Partie en cours</string>
+    <string name="notif_partie">Partie en cours</string>
+</resources>

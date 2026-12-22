@@ -1204,7 +1204,7 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
  /* retour vers l'accueil (adresse nue) : le papier reste posé jusqu'à ce que l'accueil soit dessiné, sinon l'écran de chargement passe entre les deux */
  if(came){v.classList.add('on','now');if(location.search)addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));else setTimeout(down,3000);}
  addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
-/* GPS : dans l'app iPhone, celui d'iOS (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
+/* GPS : dans l'app iPhone ou Android, celui du téléphone (module Capacitor « Geolocation ») : une seule demande de position, avec la phrase de Tee Line,
    au lieu de deux dont une en anglais qui parle de « localhost » (test complet, P-01). Ailleurs, celui du navigateur.
    Les positions ont la même forme des deux côtés (coords.latitude, coords.longitude, coords.accuracy). */
 /* Vibration : dans l'app iPhone, le moteur haptique d'iOS (module Capacitor « Haptics ») : Safari et l'app iPhone n'ont pas
@@ -1212,9 +1212,11 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 window.teeVibre=ms=>{try{const c=window.Capacitor,H=c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.Haptics;
  if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
 window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Geolocation;
+ const AND=!!(cap&&cap.getPlatform&&cap.getPlatform()==='android'),T=AND&&cap.Plugins&&cap.Plugins.TeeNatif;let coupee=false; // Android : module maison TeeNatif (réglages)
  if(!N){const g=navigator.geolocation;return g?{natif:false,suivre:(ok,ko,o)=>g.watchPosition(ok,ko,o),arreter:id=>g.clearWatch(id),une:(ok,ko,o)=>g.getCurrentPosition(ok,ko,o)}:null;}
  // erreurs du module : OS-PLUG-GLOC-0003 refusée, 0008 restreinte, 0007 localisation coupée dans les réglages, 0010 délai dépassé, autres : indisponible
- const err=x=>{const c=String(x&&x.code||'');return {code:/-000[378]$/.test(c)?1:/-0010$/.test(c)?3:2,coupee:/-0007$/.test(c)};};
+ // Android seulement : 0009 (le joueur refuse de rallumer la localisation), 0016 et 0017 (localisation éteinte) comptent comme « coupée »
+ const err=x=>{const c=String(x&&x.code||'');coupee=/-00(0[79]|16|17)$/.test(c);return {code:coupee||/-000[38]$/.test(c)?1:/-0010$/.test(c)?3:2,coupee};};
  // le délai du module ne compte que jusqu'au premier point, vaut 5 s si on n'en donne pas, et une fois dépassé il arrête TOUS les suivis :
  // on lui donne 2 min (et on relance le suivi s'il l'arrête) ; le délai annoncé au joueur est compté ici, comme dans le navigateur
  const opt=o=>({enableHighAccuracy:!!(o&&o.enableHighAccuracy),timeout:120000});
@@ -1224,15 +1226,24 @@ window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.
   suivre:(ok,ko,o)=>{const h={id:null,fin:false,vu:false,t:0};
    const lance=()=>{if(h.fin)return;h.id=N.watchPosition(opt(o),(p,x)=>{if(h.fin)return;
      if(x){const e=err(x);if(e.code===3){h.id=null;setTimeout(lance,1000);return;}ko(e);}
-     else if(p){h.vu=true;ok(p);}});};
+     else if(p){if(!h.vu){h.vu=true;dispatchEvent(new Event('tee:gps'));}ok(p);}});};
    const attente=()=>{h.t=setTimeout(async()=>{if(h.fin||h.vu)return;if(!(await permise())){attente();return;}if(!h.fin&&!h.vu)ko({code:3});},o.timeout);};
    lance();if(o&&o.timeout)attente();return h;},
   arreter:h=>{if(!h)return;h.fin=true;clearTimeout(h.t);if(h.id!=null)Promise.resolve().then(()=>N.clearWatch({id:h.id})).catch(()=>{});},
   une:(ok,ko,o)=>{let fini=false;const fin=f=>v=>{clearTimeout(t);if(!fini){fini=true;f(v);}};
    const t=o&&o.timeout?setTimeout(()=>fin(ko)({code:3}),o.timeout):0;
    Promise.resolve().then(()=>N.getCurrentPosition(opt(o))).then(fin(ok),x=>fin(ko)(err(x)));},
-  reglages:()=>{location.href='app-settings:';}};
+  // iPhone : la fiche de Tee Line dans Réglages. Android : la même fiche, ou les réglages de localisation du téléphone si elle est coupée partout
+  reglages:()=>{if(!AND)location.href='app-settings:';else if(T)Promise.resolve().then(()=>T[coupee?'ouvrirLocalisation':'ouvrirReglages']()).catch(()=>{});}};
 })();
+/* App Android. Barre d'état : icônes sombres sur le papier, même si le téléphone est en thème sombre.
+   Pendant une partie, une fois le GPS trouvé, Android garde le GPS éveillé écran éteint (PartieService, notification « Partie en cours ») ;
+   on l'arrête en quittant la partie. Une partie revue (lecture seule) ne compte pas (window.TeeEnRevue). */
+(()=>{const cap=window.Capacitor;if(!(cap&&cap.getPlatform&&cap.getPlatform()==='android'))return;const P=cap.Plugins||{},T=P.TeeNatif;
+ try{P.SystemBars&&Promise.resolve(P.SystemBars.setStyle({style:'LIGHT'})).catch(()=>{});}catch(e){}
+ if(!T)return;let jeu=false,vu=false,on=false;
+ const maj=()=>{const v=jeu&&vu;if(v!==on){on=v;Promise.resolve().then(()=>T.partie({active:v})).catch(()=>{});}};
+ addEventListener('tee:mode',e=>{const m=e.detail;setTimeout(()=>{jeu=m==='game'&&!(window.TeeEnRevue&&window.TeeEnRevue());maj();},0);});addEventListener('tee:gps',()=>{vu=true;maj();});})();
 /* App iPhone : pas d'onglets. Un lien « nouvel onglet » vers une page de l'app (Vos données, Confidentialité) ne faisait rien,
    car iOS ne sait pas ouvrir une adresse capacitor:// (test complet, P-03). On ouvre la page dans l'app ; son bouton ‹ ramène à Tee Line.
    Les liens vers un site (https) s'ouvrent toujours dans Safari. */
@@ -2750,6 +2761,7 @@ function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEven
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
+window.TeeEnRevue=()=>!!REV;
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
   if(G.fin&&!G.owner&&!G.mj){const b=build();if(b)garderInvite(b[0],b[1]);}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite

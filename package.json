@@ -2,13 +2,17 @@
   "name": "tee-line",
   "private": true,
   "version": "1.0.0",
-  "description": "Tee Line : l'app web (sans étape de build) et son emballage iPhone avec Capacitor.",
+  "description": "Tee Line : l'app web (sans étape de build) et son emballage iPhone et Android avec Capacitor.",
   "type": "module",
   "scripts": {
     "www": "node outils/www.mjs",
-    "ios": "node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs && npx cap open ios"
+    "ios": "node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs && npx cap open ios",
+    "android": "node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android && npx cap open android",
+    "android:apk": "node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:store": "node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
     "@capacitor/core": "^8.0.0",
     "@capacitor/geolocation": "^8.2.6",
     "@capacitor/haptics": "^8.0.3",
