@@ -1,0 +1,41 @@
+{
+ "id": "banffsprings",
+ "nom": "Fairmont Banff Springs Golf Club",
+ "parcours": "Stanley Thompson 18",
+ "club_court": "Banff Springs",
+ "court": "Banff Springs",
+ "ville": "Banff",
+ "zone": "Alberta",
+ "pays": "Canada",
+ "region": "Alberta",
+ "cle": "golfBanffsprings",
+ "osm": {
+  "fichier": "the-fairmont-banff-springs-golf-course-w24306565.osm",
+  "way": "24306565"
+ },
+ "trous": {
+  "1": "943855255",
+  "2": "943855267",
+  "3": "943860151",
+  "4": "943884694",
+  "5": "943862720",
+  "6": "943869410",
+  "7": "943884708",
+  "8": "943884714",
+  "9": "943887432",
+  "10": "943895303",
+  "11": "943895321",
+  "12": "943958393",
+  "13": "943958409",
+  "14": "943963634",
+  "15": "943963638",
+  "16": "944007112",
+  "17": "944013645",
+  "18": "944013664"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+14037626801",
+ "note_carte": "Les départs or du club sont rangés sous jaune."
+}

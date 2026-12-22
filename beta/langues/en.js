@@ -639,6 +639,10 @@ TeeL.dico('en', {
 'Trou 18 : départs blanc et jaune (163 m et 153 m) placés par estimation derrière le green du 17.': 'Hole 18: white and yellow tees (163 m and 153 m) placed by estimate behind the 17th green.',
 "Trous 6 et 18 : départs estimés, la ligne d'OpenStreetMap commence plus près du green que la carte.": 'Holes 6 and 18: tees estimated, the OpenStreetMap line starts closer to the green than the scorecard.',
 "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Several OpenStreetMap lines of play are shorter than the scorecard: back tees placed at the start of the line.',
+'Les départs argent du club sont rangés sous blanc.': 'The club’s silver tees are filed under white.',
+'Les départs or du club sont rangés sous jaune.': 'The club’s gold tees are filed under yellow.',
+'Les départs gris, les plus longs, ne sont pas repris.': 'The grey tees, the longest, are not included.',
+'Sur place, les départs portent un nom : blanc = Championship, jaune = Medal, bleu = Stableford, rouge = Forward.': 'On the course, the tees have names: white = Championship, yellow = Medal, blue = Stableford, red = Forward.',
 'Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.': 'The club numbers its tees 64, 59, 57 and 52: they are filed under white, yellow, blue and red.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
@@ -787,6 +791,7 @@ lieux: {
   'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', "Sud-Est de l'Angleterre": 'South East England', 'Grand Londres': 'Greater London', "Est de l'Angleterre": 'East of England', "Sud-Ouest de l'Angleterre": 'South West England', "Nord-Ouest de l'Angleterre": 'North West England', "Midlands de l'Ouest": 'West Midlands', "Midlands de l'Est": 'East Midlands', 'Yorkshire du Nord': 'North Yorkshire', 'Cornouailles': 'Cornwall', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',
+  'Irlande': 'Ireland', 'Nouvelle-Écosse': 'Nova Scotia', 'Colombie-Britannique': 'British Columbia',
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus
 vus: ['{0}{1} coup noté', 'Fair.', '{0} dern.', 'Moy.', '21 déc.', '18 déc.', '11 déc.', '4 déc.', '27 nov.'],

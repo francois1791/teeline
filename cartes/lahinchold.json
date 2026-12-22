@@ -1,0 +1,40 @@
+{
+ "parcours": "lahinchold",
+ "nom": "Lahinch Golf Club (Old Course)",
+ "lieu": "Lahinch (Clare), Irlande",
+ "site": "https://lahinchgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/19461-lahinch-golf-club-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "green",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "blue": 348, "white": 341, "green": 332, "red": 315},
+  {"n": 2, "par": 5, "hcp": 14, "blue": 488, "white": 478, "green": 466, "red": 443},
+  {"n": 3, "par": 4, "hcp": 4, "blue": 408, "white": 382, "green": 367, "red": 342},
+  {"n": 4, "par": 5, "hcp": 18, "blue": 434, "white": 432, "green": 423, "red": 387},
+  {"n": 5, "par": 3, "hcp": 16, "blue": 141, "white": 135, "green": 131, "red": 108},
+  {"n": 6, "par": 4, "hcp": 2, "blue": 388, "white": 377, "green": 359, "red": 303},
+  {"n": 7, "par": 4, "hcp": 6, "blue": 376, "white": 335, "green": 319, "red": 270},
+  {"n": 8, "par": 3, "hcp": 12, "blue": 152, "white": 143, "green": 134, "red": 117},
+  {"n": 9, "par": 4, "hcp": 10, "blue": 366, "white": 358, "green": 325, "red": 224},
+  {"n": 10, "par": 4, "hcp": 3, "blue": 403, "white": 388, "green": 369, "red": 331},
+  {"n": 11, "par": 3, "hcp": 13, "blue": 155, "white": 143, "green": 129, "red": 96},
+  {"n": 12, "par": 5, "hcp": 9, "blue": 528, "white": 470, "green": 452, "red": 421},
+  {"n": 13, "par": 4, "hcp": 17, "blue": 305, "white": 244, "green": 229, "red": 210},
+  {"n": 14, "par": 4, "hcp": 5, "blue": 422, "white": 412, "green": 392, "red": 392},
+  {"n": 15, "par": 4, "hcp": 1, "blue": 426, "white": 401, "green": 391, "red": 342},
+  {"n": 16, "par": 3, "hcp": 11, "blue": 178, "white": 176, "green": 160, "red": 117},
+  {"n": 17, "par": 4, "hcp": 7, "blue": 427, "white": 373, "green": 364, "red": 291},
+  {"n": 18, "par": 5, "hcp": 15, "blue": 516, "white": 460, "green": 454, "red": 324}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "portmarnock",
+ "nom": "Portmarnock Golf Club (Championship Course)",
+ "lieu": "Portmarnock (Dublin), Irlande",
+ "site": "https://www.portmarnockgolfclub.ie/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25773-portmarnock-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "green",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "blue": 381, "white": 363, "green": 348, "yellow": 344},
+  {"n": 2, "par": 4, "hcp": 15, "blue": 376, "white": 358, "green": 314, "yellow": 270},
+  {"n": 3, "par": 4, "hcp": 13, "blue": 364, "white": 353, "green": 344, "yellow": 292},
+  {"n": 4, "par": 4, "hcp": 1, "blue": 433, "white": 403, "green": 398, "yellow": 353},
+  {"n": 5, "par": 4, "hcp": 9, "blue": 404, "white": 352, "green": 339, "yellow": 298},
+  {"n": 6, "par": 5, "hcp": 5, "blue": 551, "white": 533, "green": 516, "yellow": 402},
+  {"n": 7, "par": 3, "hcp": 17, "blue": 168, "white": 156, "green": 144, "yellow": 122},
+  {"n": 8, "par": 4, "hcp": 7, "blue": 390, "white": 346, "green": 331, "yellow": 268},
+  {"n": 9, "par": 4, "hcp": 3, "blue": 415, "white": 381, "green": 373, "yellow": 317},
+  {"n": 10, "par": 4, "hcp": 8, "blue": 338, "white": 333, "green": 325, "yellow": 310},
+  {"n": 11, "par": 4, "hcp": 6, "blue": 391, "white": 379, "green": 369, "yellow": 343},
+  {"n": 12, "par": 3, "hcp": 16, "blue": 162, "white": 135, "green": 118, "yellow": 102},
+  {"n": 13, "par": 5, "hcp": 14, "blue": 517, "white": 502, "green": 492, "yellow": 431},
+  {"n": 14, "par": 4, "hcp": 2, "blue": 376, "white": 354, "green": 343, "yellow": 257},
+  {"n": 15, "par": 3, "hcp": 12, "blue": 187, "white": 174, "green": 161, "yellow": 127},
+  {"n": 16, "par": 5, "hcp": 18, "blue": 528, "white": 482, "green": 468, "yellow": 443},
+  {"n": 17, "par": 4, "hcp": 4, "blue": 432, "white": 407, "green": 395, "yellow": 370},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 413, "white": 359, "green": 354, "yellow": 302}
+ ]
+}
