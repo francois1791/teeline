@@ -242,7 +242,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     bil = f'{OUT}/{cid}.bil'
     if C.get('relief') and not os.path.exists(bil):   # hors de France : le module de la source (outils/lidar/sources.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../lidar'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        __import__('fetch_' + C['relief']).grille(S0, W0, N0, E0, DW, DH).tofile(bil)
+        import sources; __import__(sources.SOURCES[C['relief']]['module']).grille(S0, W0, N0, E0, DW, DH).tofile(bil)
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)
