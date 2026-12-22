@@ -45,10 +45,10 @@ index 1e59930..bf91318 100644
          } else if m["trou"] != nil {
              trou.jouer()
 diff --git a/ios/App/App/telephone.js b/ios/App/App/telephone.js
-index 2ff3062..10ae8f8 100644
+index 2ff3062..5991e70 100644
 --- a/ios/App/App/telephone.js
 +++ b/ios/App/App/telephone.js
-@@ -46,3 +46,13 @@ try {
+@@ -46,3 +46,27 @@ try {
  } catch (e) {
    console.error('mémoire du téléphone', e);
  }
@@ -62,3 +62,17 @@ index 2ff3062..10ae8f8 100644
 +  pret0();
 +  dit(performance.getEntriesByType('resource').map(r => `${r.name.split('/').pop()} ${Math.round(r.startTime)}-${Math.round(r.responseEnd)}`).join(' | '));
 +};
++// ce que la page sait des bords de l'écran, au fil du temps
++const marge = q => {
++  const d = document.createElement('div');
++  d.style.cssText = 'position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
++  document.body.append(d);
++  const s = getComputedStyle(d);
++  dit(`${q} : env haut ${s.paddingTop}, bas ${s.paddingBottom}, fenêtre ${innerWidth}x${innerHeight}, écran ${screen.width}x${screen.height}, trait à ${document.querySelector('#pick .hLn')?.getBoundingClientRect().top}`);
++  d.remove();
++};
++document.addEventListener('DOMContentLoaded', () => {
++  marge('page lue');
++  for (const t of [50, 100, 200, 400, 800, 1500, 3000, 6000]) setTimeout(() => marge(t + ' ms'), t);
++});
++addEventListener('resize', () => marge('resize'));
