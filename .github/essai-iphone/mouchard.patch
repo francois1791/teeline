@@ -1,0 +1,64 @@
+diff --git a/ios/App/App/TeeViewController.swift b/ios/App/App/TeeViewController.swift
+index 1e59930..bf91318 100644
+--- a/ios/App/App/TeeViewController.swift
++++ b/ios/App/App/TeeViewController.swift
+@@ -10,6 +10,7 @@ final class TeeViewController: CAPBridgeViewController {
+ 
+     // La page n'est pas encore demandée : ce script passera avant sa première ligne.
+     override func capacitorDidLoad() {
++        noter("page demandée")
+         guard let page = webView?.configuration.userContentController,
+               let url = Bundle.main.url(forResource: "telephone", withExtension: "js"),
+               let js = try? String(contentsOf: url, encoding: .utf8),
+@@ -21,6 +22,7 @@ final class TeeViewController: CAPBridgeViewController {
+     // L'écran de lancement (le papier et le trait) reste posé sur la page jusqu'à ce qu'elle ait dessiné les siens, au même endroit.
+     override func viewDidLoad() {
+         super.viewDidLoad()
++        noter("écran prêt")
+         // iOS 26 et plus floute ce qui passe sous l'heure : le trait y passe, il doit rester net
+         if #available(iOS 26, *) { webView?.scrollView.topEdgeEffect.isHidden = true }
+         guard let e = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController() else { return }
+@@ -35,6 +37,13 @@ final class TeeViewController: CAPBridgeViewController {
+         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.lever() }
+     }
+ 
++    private func noter(_ m: String) {
++        var k = kinfo_proc(), t = MemoryLayout<kinfo_proc>.stride, mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
++        sysctl(&mib, 4, &k, &t, nil, 0)
++        let d = k.kp_proc.p_un.__p_starttime
++        NSLog("TEE %@ · %.0f (app lancée à %.0f)", m, Date().timeIntervalSince1970 * 1000, Double(d.tv_sec) * 1000 + Double(d.tv_usec) / 1000)
++    }
++
+     private func lever() {
+         lancement?.willMove(toParent: nil)
+         lancement?.view.removeFromSuperview()
+@@ -43,7 +52,10 @@ final class TeeViewController: CAPBridgeViewController {
+     }
+ 
+     fileprivate func recevoir(_ m: [String: Any]) {
+-        if m["pret"] != nil {
++        if let n = m["note"] as? String {
++            NSLog("TEE %@", n)
++        } else if m["pret"] != nil {
++            noter("écran de lancement levé, marges \(view.safeAreaInsets.top) et \(lancement?.view.safeAreaInsets.top ?? -1), trait à \(lancement?.view.subviews.first?.frame.minY ?? -1)")
+             lever()
+         } else if m["trou"] != nil {
+             trou.jouer()
+diff --git a/ios/App/App/telephone.js b/ios/App/App/telephone.js
+index 2ff3062..10ae8f8 100644
+--- a/ios/App/App/telephone.js
++++ b/ios/App/App/telephone.js
+@@ -46,3 +46,13 @@ try {
+ } catch (e) {
+   console.error('mémoire du téléphone', e);
+ }
++
++/* mouchard */
++const dit = m => dire({ note: `${m} · ${Math.round(performance.timeOrigin + performance.now())}` }), pret0 = TeeTel.pret;
++dit('avant la première ligne de la page');
++document.addEventListener('readystatechange', () => dit('document ' + document.readyState));
++TeeTel.pret = () => {
++  dit('premier écran dessiné, trait à ' + document.querySelector('#pick .hLn').getBoundingClientRect().top);
++  pret0();
++  dit(performance.getEntriesByType('resource').map(r => `${r.name.split('/').pop()} ${Math.round(r.startTime)}-${Math.round(r.responseEnd)}`).join(' | '));
++};
