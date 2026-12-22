@@ -1,0 +1,41 @@
+{
+ "parcours": "bastadgamla",
+ "nom": "Båstad Golfklubb (Gamla banan)",
+ "lieu": "Båstad (Scanie), Suède",
+ "site": "https://www.bgk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/bastad-golfklubb/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 453, "yellow": 443, "blue": 436, "red": 405, "orange": 405},
+  {"n": 2, "par": 4, "hcp": 18, "white": 286, "yellow": 277, "blue": 236, "red": 228, "orange": 228},
+  {"n": 3, "par": 4, "hcp": 8, "white": 352, "yellow": 332, "blue": 329, "red": 305, "orange": 266},
+  {"n": 4, "par": 3, "hcp": 16, "white": 136, "yellow": 127, "blue": 127, "red": 108, "orange": 108},
+  {"n": 5, "par": 4, "hcp": 14, "white": 314, "yellow": 299, "blue": 295, "red": 237, "orange": 237},
+  {"n": 6, "par": 4, "hcp": 2, "white": 390, "yellow": 358, "blue": 338, "red": 304, "orange": 281},
+  {"n": 7, "par": 4, "hcp": 4, "white": 377, "yellow": 348, "blue": 341, "red": 290, "orange": 244},
+  {"n": 8, "par": 4, "hcp": 6, "white": 379, "yellow": 356, "blue": 315, "red": 300, "orange": 300},
+  {"n": 9, "par": 4, "hcp": 10, "white": 372, "yellow": 372, "blue": 361, "red": 333, "orange": 284},
+  {"n": 10, "par": 4, "hcp": 17, "white": 299, "yellow": 281, "blue": 243, "red": 227, "orange": 227},
+  {"n": 11, "par": 3, "hcp": 11, "white": 171, "yellow": 153, "blue": 146, "red": 118, "orange": 118},
+  {"n": 12, "par": 5, "hcp": 3, "white": 518, "yellow": 491, "blue": 476, "red": 405, "orange": 405},
+  {"n": 13, "par": 5, "hcp": 1, "white": 483, "yellow": 470, "blue": 458, "red": 395, "orange": 315},
+  {"n": 14, "par": 3, "hcp": 9, "white": 159, "yellow": 159, "blue": 148, "red": 148, "orange": 148},
+  {"n": 15, "par": 4, "hcp": 13, "white": 374, "yellow": 369, "blue": 360, "red": 293, "orange": 293},
+  {"n": 16, "par": 4, "hcp": 5, "white": 355, "yellow": 328, "blue": 326, "red": 294, "orange": 270},
+  {"n": 17, "par": 3, "hcp": 15, "white": 142, "yellow": 142, "blue": 120, "red": 120, "orange": 120},
+  {"n": 18, "par": 5, "hcp": 7, "white": 526, "yellow": 518, "blue": 466, "red": 418, "orange": 395}
+ ]
+}

@@ -50,6 +50,7 @@ def fiche(cid):
     La fiche : osm (fichier .osm, way ou rel du contour), nom_trous (début du nom des trous quand le golf a plusieurs parcours),
     sauf_nom_trous (début du nom des trous de l'autre parcours), trous ({"1": "id du way"} quand les numéros d'OpenStreetMap ne suffisent pas),
     hors_contour (le contour d'OpenStreetMap oublie des trous), reperes (couleurs de l'app), couleurs (couleur de l'app -> colonne de la carte),
+    decalage ([est, sud] en mètres : tout le golf est décalé dans OpenStreetMap, mesuré par outils/controle/decalage.py),
     borner_departs : un repère estimé ne recule jamais derrière le début de la ligne de jeu (ligne d'OSM plus courte que la carte).
     departs ("aires" par défaut : repères posés dans les aires de départ dessinées ; "centres" : l'ancienne règle)."""
     F = json.load(open(f'{RAC}/outils/parcours/fiches/{cid}.json', encoding='utf-8'))
@@ -65,7 +66,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('decalage', 'decalage'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -96,6 +97,8 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     r = ET.parse(osm_path).getroot()
     tg = lambda e: {t.get('k'): t.get('v') for t in e.findall('tag')}
     nodes = {n.get('id'): (float(n.get('lon')), float(n.get('lat')), tg(n)) for n in r.findall('node')}
+    if C.get('decalage'):   # tout le golf est dessiné à côté dans OpenStreetMap (photo mal calée) : on le ramène sur le relief, en mètres vers l'est et vers le sud
+        de, ds = C['decalage']; nodes = {i: (lo + de / (111320 * math.cos(math.radians(la))), la - ds / 110574, t) for i, (lo, la, t) in nodes.items()}
     ways = {w.get('id'): ([x.get('ref') for x in w.findall('nd')], tg(w)) for w in r.findall('way')}
     co = lambda nds: [nodes[i][:2] for i in nds if i in nodes]
     if C.get('rel'):

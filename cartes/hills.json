@@ -1,0 +1,41 @@
+{
+ "parcours": "hills",
+ "nom": "Hills Golf & Sports Club",
+ "lieu": "Mölndal (Västergötland), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37193-hills-golf-sports-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 466, "yellow": 428, "blue": 428, "red": 407, "orange": 375},
+  {"n": 2, "par": 4, "hcp": 5, "white": 397, "yellow": 366, "blue": 334, "red": 307, "orange": 267},
+  {"n": 3, "par": 5, "hcp": 7, "white": 530, "yellow": 530, "blue": 479, "red": 442, "orange": 408},
+  {"n": 4, "par": 4, "hcp": 3, "white": 369, "yellow": 342, "blue": 321, "red": 321, "orange": 267},
+  {"n": 5, "par": 3, "hcp": 13, "white": 154, "yellow": 123, "blue": 123, "red": 101, "orange": 98},
+  {"n": 6, "par": 3, "hcp": 17, "white": 167, "yellow": 167, "blue": 141, "red": 130, "orange": 116},
+  {"n": 7, "par": 4, "hcp": 9, "white": 394, "yellow": 352, "blue": 323, "red": 294, "orange": 252},
+  {"n": 8, "par": 5, "hcp": 1, "white": 555, "yellow": 534, "blue": 494, "red": 453, "orange": 411},
+  {"n": 9, "par": 4, "hcp": 11, "white": 402, "yellow": 370, "blue": 331, "red": 298, "orange": 298},
+  {"n": 10, "par": 3, "hcp": 12, "white": 198, "yellow": 177, "blue": 149, "red": 123, "orange": 111},
+  {"n": 11, "par": 4, "hcp": 4, "white": 375, "yellow": 343, "blue": 320, "red": 292, "orange": 252},
+  {"n": 12, "par": 4, "hcp": 14, "white": 239, "yellow": 239, "blue": 227, "red": 227, "orange": 206},
+  {"n": 13, "par": 3, "hcp": 18, "white": 154, "yellow": 147, "blue": 121, "red": 114, "orange": 88},
+  {"n": 14, "par": 4, "hcp": 2, "white": 410, "yellow": 380, "blue": 346, "red": 323, "orange": 283},
+  {"n": 15, "par": 3, "hcp": 10, "white": 176, "yellow": 155, "blue": 136, "red": 131, "orange": 112},
+  {"n": 16, "par": 4, "hcp": 16, "white": 352, "yellow": 326, "blue": 309, "red": 279, "orange": 254},
+  {"n": 17, "par": 4, "hcp": 6, "white": 353, "yellow": 345, "blue": 335, "red": 320, "orange": 309},
+  {"n": 18, "par": 5, "hcp": 8, "white": 490, "yellow": 490, "blue": 438, "red": 400, "orange": 366}
+ ]
+}

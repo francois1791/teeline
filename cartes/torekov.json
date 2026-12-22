@@ -1,0 +1,40 @@
+{
+ "parcours": "torekov",
+ "nom": "Torekovs Golfklubb",
+ "lieu": "Torekov (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37548-torekovs-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 16, "white": 477, "yellow": 477, "blue": 428, "red": 346},
+  {"n": 2, "par": 4, "hcp": 2, "white": 390, "yellow": 378, "blue": 332, "red": 281},
+  {"n": 3, "par": 3, "hcp": 12, "white": 144, "yellow": 144, "blue": 132, "red": 132},
+  {"n": 4, "par": 4, "hcp": 4, "white": 350, "yellow": 334, "blue": 274, "red": 274},
+  {"n": 5, "par": 4, "hcp": 18, "white": 248, "yellow": 248, "blue": 239, "red": 210},
+  {"n": 6, "par": 5, "hcp": 8, "white": 477, "yellow": 464, "blue": 420, "red": 420},
+  {"n": 7, "par": 3, "hcp": 10, "white": 175, "yellow": 151, "blue": 151, "red": 122},
+  {"n": 8, "par": 4, "hcp": 6, "white": 351, "yellow": 296, "blue": 225, "red": 225},
+  {"n": 9, "par": 4, "hcp": 14, "white": 363, "yellow": 324, "blue": 324, "red": 268},
+  {"n": 10, "par": 3, "hcp": 17, "white": 158, "yellow": 135, "blue": 117, "red": 117},
+  {"n": 11, "par": 3, "hcp": 3, "white": 160, "yellow": 128, "blue": 128, "red": 106},
+  {"n": 12, "par": 5, "hcp": 11, "white": 487, "yellow": 473, "blue": 432, "red": 383},
+  {"n": 13, "par": 4, "hcp": 1, "white": 300, "yellow": 300, "blue": 260, "red": 260},
+  {"n": 14, "par": 4, "hcp": 15, "white": 329, "yellow": 316, "blue": 316, "red": 283},
+  {"n": 15, "par": 4, "hcp": 5, "white": 339, "yellow": 339, "blue": 299, "red": 252},
+  {"n": 16, "par": 4, "hcp": 13, "white": 343, "yellow": 343, "blue": 297, "red": 297},
+  {"n": 17, "par": 4, "hcp": 9, "white": 324, "yellow": 324, "blue": 303, "red": 303},
+  {"n": 18, "par": 3, "hcp": 7, "white": 170, "yellow": 148, "blue": 148, "red": 129}
+ ]
+}

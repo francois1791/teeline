@@ -1,0 +1,40 @@
+{
+ "parcours": "hookspark",
+ "nom": "Hooks Golfklubb (Park Course)",
+ "lieu": "Hok (Småland), Suède",
+ "site": "https://www.hooksgk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37203-hooks-golf-club-park-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 346, "yellow": 300, "blue": 300, "red": 290},
+  {"n": 2, "par": 4, "hcp": 15, "white": 381, "yellow": 342, "blue": 316, "red": 300},
+  {"n": 3, "par": 5, "hcp": 1, "white": 456, "yellow": 437, "blue": 406, "red": 387},
+  {"n": 4, "par": 4, "hcp": 5, "white": 337, "yellow": 318, "blue": 305, "red": 294},
+  {"n": 5, "par": 3, "hcp": 13, "white": 150, "yellow": 150, "blue": 125, "red": 125},
+  {"n": 6, "par": 3, "hcp": 17, "white": 146, "yellow": 134, "blue": 126, "red": 116},
+  {"n": 7, "par": 4, "hcp": 7, "white": 360, "yellow": 346, "blue": 333, "red": 294},
+  {"n": 8, "par": 4, "hcp": 11, "white": 332, "yellow": 313, "blue": 294, "red": 287},
+  {"n": 9, "par": 5, "hcp": 3, "white": 530, "yellow": 508, "blue": 473, "red": 413},
+  {"n": 10, "par": 4, "hcp": 8, "white": 377, "yellow": 364, "blue": 337, "red": 315},
+  {"n": 11, "par": 4, "hcp": 14, "white": 354, "yellow": 326, "blue": 301, "red": 285},
+  {"n": 12, "par": 3, "hcp": 4, "white": 156, "yellow": 144, "blue": 137, "red": 130},
+  {"n": 13, "par": 4, "hcp": 16, "white": 338, "yellow": 322, "blue": 303, "red": 290},
+  {"n": 14, "par": 5, "hcp": 6, "white": 464, "yellow": 443, "blue": 416, "red": 365},
+  {"n": 15, "par": 4, "hcp": 2, "white": 330, "yellow": 324, "blue": 324, "red": 256},
+  {"n": 16, "par": 5, "hcp": 18, "white": 465, "yellow": 454, "blue": 404, "red": 381},
+  {"n": 17, "par": 3, "hcp": 10, "white": 146, "yellow": 134, "blue": 126, "red": 124},
+  {"n": 18, "par": 4, "hcp": 12, "white": 344, "yellow": 324, "blue": 305, "red": 290}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "sollentuna",
+ "nom": "Sollentuna Golfklubb",
+ "lieu": "Sollentuna (Uppland), Suède",
+ "site": "https://www.sollentunagk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37493-sollentuna-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 363, "yellow": 348, "blue": 268, "red": 248, "orange": 248},
+  {"n": 2, "par": 3, "hcp": 15, "white": 156, "yellow": 145, "blue": 136, "red": 130, "orange": 125},
+  {"n": 3, "par": 4, "hcp": 5, "white": 299, "yellow": 293, "blue": 293, "red": 262, "orange": 219},
+  {"n": 4, "par": 4, "hcp": 11, "white": 366, "yellow": 356, "blue": 310, "red": 310, "orange": 260},
+  {"n": 5, "par": 3, "hcp": 13, "white": 179, "yellow": 153, "blue": 147, "red": 121, "orange": 85},
+  {"n": 6, "par": 5, "hcp": 3, "white": 492, "yellow": 472, "blue": 389, "red": 389, "orange": 300},
+  {"n": 7, "par": 4, "hcp": 9, "white": 385, "yellow": 337, "blue": 331, "red": 296, "orange": 265},
+  {"n": 8, "par": 4, "hcp": 17, "white": 353, "yellow": 330, "blue": 306, "red": 306, "orange": 231},
+  {"n": 9, "par": 5, "hcp": 1, "white": 540, "yellow": 526, "blue": 438, "red": 438, "orange": 387},
+  {"n": 10, "par": 5, "hcp": 12, "white": 508, "yellow": 487, "blue": 472, "red": 417, "orange": 362},
+  {"n": 11, "par": 4, "hcp": 4, "white": 349, "yellow": 341, "blue": 295, "red": 295, "orange": 235},
+  {"n": 12, "par": 5, "hcp": 14, "white": 461, "yellow": 433, "blue": 404, "red": 376, "orange": 309},
+  {"n": 13, "par": 4, "hcp": 2, "white": 399, "yellow": 383, "blue": 297, "red": 297, "orange": 263},
+  {"n": 14, "par": 3, "hcp": 18, "white": 155, "yellow": 144, "blue": 134, "red": 128, "orange": 128},
+  {"n": 15, "par": 4, "hcp": 10, "white": 318, "yellow": 302, "blue": 282, "red": 256, "orange": 214},
+  {"n": 16, "par": 4, "hcp": 6, "white": 408, "yellow": 373, "blue": 324, "red": 304, "orange": 304},
+  {"n": 17, "par": 3, "hcp": 16, "white": 171, "yellow": 156, "blue": 133, "red": 90, "orange": 90},
+  {"n": 18, "par": 4, "hcp": 8, "white": 344, "yellow": 334, "blue": 322, "red": 271, "orange": 225}
+ ]
+}

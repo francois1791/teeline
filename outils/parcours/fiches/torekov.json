@@ -1,0 +1,43 @@
+{
+ "id": "torekov",
+ "nom": "Torekovs Golfklubb",
+ "club_court": "Torekov",
+ "court": "Torekov",
+ "ville": "Torekov",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfTorekov",
+ "osm": {
+  "fichier": "torekov-golfklubb-w494506959.osm",
+  "way": "494506959"
+ },
+ "trous": {
+  "1": "1014980162",
+  "2": "1014989224",
+  "3": "1015018444",
+  "4": "1015026184",
+  "5": "1015026192",
+  "6": "1015030031",
+  "7": "1015039028",
+  "8": "1015039042",
+  "9": "1015054738",
+  "10": "1015054745",
+  "11": "1015054754",
+  "12": "1015054763",
+  "13": "1015236704",
+  "14": "1015226567",
+  "15": "1015228223",
+  "16": "1015231038",
+  "17": "1015231050",
+  "18": "1015232351"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "tel": "+46431449840",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 56, jaunes = 53, bleus = 48, rouges = 44.",
+ "decalage": [
+  1.0,
+  4.0
+ ]
+}

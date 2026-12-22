@@ -61,9 +61,10 @@ def main():
     cid = sys.argv[1]; SOR = photo.SOR; os.makedirs(SOR + 'planches/', exist_ok=True)
     D = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else photo.load(cid)
     x0, z0, x1, z1 = photo.bbox(D, 70); res = 0.5; raw = f'{photo.OUT}{cid}-raw05.jpg'
-    if os.path.exists(raw) and os.path.exists(raw + '.json') and json.load(open(raw + '.json')) == [x0, z0, x1, z1]: im = cv2.imread(raw)
+    cle = [x0, z0, x1, z1, D['proj']['lon0'], D['proj']['lat0']]   # le cadre et l'origine : un parcours recalé redemande son image
+    if os.path.exists(raw) and os.path.exists(raw + '.json') and json.load(open(raw + '.json')) == cle: im = cv2.imread(raw)
     else:
-        im = photo.fetch(D, x0, z0, x1, z1, res, 'ign'); cv2.imwrite(raw, im, [cv2.IMWRITE_JPEG_QUALITY, 90]); json.dump([x0, z0, x1, z1], open(raw + '.json', 'w'))
+        im = photo.fetch(D, x0, z0, x1, z1, res, 'ign'); cv2.imwrite(raw, im, [cv2.IMWRITE_JPEG_QUALITY, 90]); json.dump(cle, open(raw + '.json', 'w'))
     H = sorted(D['holes'], key=lambda h: h['n']); bandes = []
     for h in H:
         tees = [t for t in D['tees'] if t.get('h') == h['n']]

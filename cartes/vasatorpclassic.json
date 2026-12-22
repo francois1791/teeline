@@ -1,0 +1,40 @@
+{
+ "parcours": "vasatorpclassic",
+ "nom": "Vasatorps Golfklubb (Classic Course)",
+ "lieu": "Helsingborg (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37593-vasatorps-golf-club-classic-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 450, "yellow": 436, "blue": 422, "red": 381},
+  {"n": 2, "par": 4, "hcp": 4, "white": 372, "yellow": 346, "blue": 307, "red": 262},
+  {"n": 3, "par": 4, "hcp": 16, "white": 285, "yellow": 253, "blue": 227, "red": 198},
+  {"n": 4, "par": 3, "hcp": 18, "white": 143, "yellow": 130, "blue": 114, "red": 99},
+  {"n": 5, "par": 5, "hcp": 2, "white": 497, "yellow": 481, "blue": 441, "red": 411},
+  {"n": 6, "par": 4, "hcp": 8, "white": 357, "yellow": 346, "blue": 346, "red": 293},
+  {"n": 7, "par": 3, "hcp": 10, "white": 202, "yellow": 179, "blue": 149, "red": 123},
+  {"n": 8, "par": 4, "hcp": 14, "white": 348, "yellow": 322, "blue": 285, "red": 233},
+  {"n": 9, "par": 4, "hcp": 6, "white": 385, "yellow": 348, "blue": 315, "red": 286},
+  {"n": 10, "par": 4, "hcp": 5, "white": 379, "yellow": 350, "blue": 303, "red": 271},
+  {"n": 11, "par": 5, "hcp": 11, "white": 512, "yellow": 460, "blue": 460, "red": 396},
+  {"n": 12, "par": 4, "hcp": 1, "white": 400, "yellow": 378, "blue": 346, "red": 303},
+  {"n": 13, "par": 4, "hcp": 15, "white": 341, "yellow": 320, "blue": 287, "red": 234},
+  {"n": 14, "par": 3, "hcp": 13, "white": 175, "yellow": 162, "blue": 150, "red": 137},
+  {"n": 15, "par": 4, "hcp": 3, "white": 373, "yellow": 336, "blue": 306, "red": 282},
+  {"n": 16, "par": 4, "hcp": 7, "white": 330, "yellow": 313, "blue": 293, "red": 260},
+  {"n": 17, "par": 3, "hcp": 17, "white": 153, "yellow": 143, "blue": 131, "red": 120},
+  {"n": 18, "par": 5, "hcp": 9, "white": 534, "yellow": 505, "blue": 478, "red": 417}
+ ]
+}
