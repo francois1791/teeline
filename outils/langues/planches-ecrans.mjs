@@ -33,8 +33,31 @@ export const ECRANS = [
 
   { id: 'decouvrir', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
-    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dB img').first().waitFor(); await S.attendre(1300);
-    await S.photos('decouvrir', 'Découvrir : ce que fait l’app', '#pick');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.photo('decouvrir', 'Découvrir : les catégories');
+    await S.$('#pickDec .dC').first().click(); await S.attendre(900);
+    await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
+    await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
+  } },
+  { id: 'decouvrir-membre', titre: 'Accueil', gps: false, async jouer(S) {
+    await S.accueil();
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.photo('decouvrir-espace-membre', 'Découvrir : l’Espace membre');
+    await S.$('#dC2 .dU').nth(0).click(); await S.attendre(1300);
+    await S.photo('decouvrir-statistiques', 'Découvrir : les statistiques, deux animations à la suite');
+    await S.$('#dC2 .dU').nth(1).click(); await S.attendre(1300); await S.$('#pickDec .dFin').scrollIntoViewIfNeeded(); await S.attendre(300);
+    await S.photo('decouvrir-compte', 'Découvrir : « Ouvrir un compte » et son bouton');
+    // le bouton ouvre la connexion ; une fois connecté, on se retrouve sur l'accueil avec « Espace membre »
+    await S.$('#pickDec .dFin').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
+    await S.photo('decouvrir-connexion', 'Se connecter, depuis Découvrir');
+    await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
+    await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor(); await S.$('#accLater').click();
+    await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
+    await S.photo('decouvrir-connecte', 'Accueil, connecté depuis Découvrir');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.photo('decouvrir-deja-membre', 'Découvrir : l’Espace membre, une fois connecté');
   } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
