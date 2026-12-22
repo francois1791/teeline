@@ -1,0 +1,40 @@
+# Réglages du site chez OVH (serveur Apache). Envoyé sous le nom « .htaccess » par envoyer.py.
+# But : que le site se comporte comme sur GitHub Pages, pour lequel l'app a été écrite et essayée.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType application/json .json
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddType application/octet-stream .bin .f32
+  AddDefaultCharset utf-8
+</IfModule>
+
+# L'app iPhone et l'app Android téléchargent les parcours depuis ce site : sans cette ligne, elles sont refusées.
+Header set Access-Control-Allow-Origin "*"
+
+# Le navigateur garde chaque fichier 10 minutes, comme sur GitHub Pages.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+Header set Cache-Control "max-age=600"
+
+# Les cartes et le code voyagent compressés.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml application/octet-stream
+  </IfModule>
+</IfModule>
+
+# « /credits » ouvre « /credits.html », comme sur GitHub Pages.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
