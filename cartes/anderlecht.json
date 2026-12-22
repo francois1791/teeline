@@ -1,0 +1,38 @@
+{
+ "parcours": "anderlecht",
+ "nom": "Royal Amicale Anderlecht Golf Club",
+ "lieu": "Anderlecht (Bruxelles), Belgique",
+ "site": "https://www.golf-anderlecht.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23125-royal-amicale-anderlecht-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 15, "white": 129, "blue": 116},
+  {"n": 2, "par": 4, "hcp": 13, "white": 252, "blue": 224},
+  {"n": 3, "par": 5, "hcp": 1, "white": 449, "blue": 405},
+  {"n": 4, "par": 4, "hcp": 5, "white": 345, "blue": 290},
+  {"n": 5, "par": 4, "hcp": 7, "white": 304, "blue": 263},
+  {"n": 6, "par": 4, "hcp": 3, "white": 360, "blue": 302},
+  {"n": 7, "par": 3, "hcp": 9, "white": 120, "blue": 109},
+  {"n": 8, "par": 3, "hcp": 17, "white": 129, "blue": 99},
+  {"n": 9, "par": 4, "hcp": 11, "white": 287, "blue": 235},
+  {"n": 10, "par": 5, "hcp": 12, "white": 443, "blue": 404},
+  {"n": 11, "par": 5, "hcp": 4, "white": 476, "blue": 383},
+  {"n": 12, "par": 3, "hcp": 2, "white": 196, "blue": 164},
+  {"n": 13, "par": 4, "hcp": 8, "white": 273, "blue": 259},
+  {"n": 14, "par": 4, "hcp": 10, "white": 238, "blue": 210},
+  {"n": 15, "par": 4, "hcp": 14, "white": 252, "blue": 245},
+  {"n": 16, "par": 3, "hcp": 6, "white": 186, "blue": 146},
+  {"n": 17, "par": 4, "hcp": 16, "white": 216, "blue": 184},
+  {"n": 18, "par": 4, "hcp": 18, "white": 270, "blue": 236}
+ ]
+}

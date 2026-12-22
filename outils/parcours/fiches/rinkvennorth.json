@@ -1,0 +1,41 @@
+{
+ "id": "rinkvennorth",
+ "nom": "Rinkven International Golf Club",
+ "parcours": "North Course",
+ "club_court": "Rinkven",
+ "court": "Rinkven North",
+ "ville": "Schilde",
+ "zone": "Anvers",
+ "pays": "Belgique",
+ "region": "Province d'Anvers",
+ "cle": "golfRinkvennorth",
+ "osm": {
+  "fichier": "rinkven-w122078117.osm",
+  "way": "122078117"
+ },
+ "trous": {
+  "1": "1361653087",
+  "2": "1361653095",
+  "3": "1361653093",
+  "4": "1361653092",
+  "5": "1361653091",
+  "6": "1361653089",
+  "7": "1361653090",
+  "8": "1361653094",
+  "9": "1361653088",
+  "10": "1046112411",
+  "11": "1046112416",
+  "12": "1046112423",
+  "13": "1046112433",
+  "14": "1046190074",
+  "15": "1046190077",
+  "16": "1046207658",
+  "17": "1046207667",
+  "18": "1046211676"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3233801280",
+ "attente": "Fairways de neuf trous absents d'OpenStreetMap, pas de photo aux conditions claires pour les tracer."
+}

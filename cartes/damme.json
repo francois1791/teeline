@@ -1,0 +1,42 @@
+{
+ "parcours": "damme",
+ "nom": "Damme Golf & Country Club",
+ "lieu": "Damme (Flandre-Occidentale), Belgique",
+ "site": "https://www.dammegolf.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23720-damme-golf-and-country-club-the-main-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 343, "white": 321, "yellow": 312, "blue": 299, "red": 267, "orange": 257},
+  {"n": 2, "par": 4, "hcp": 3, "black": 387, "white": 385, "yellow": 375, "blue": 334, "red": 325, "orange": 269},
+  {"n": 3, "par": 5, "hcp": 5, "black": 490, "white": 483, "yellow": 465, "blue": 436, "red": 428, "orange": 371},
+  {"n": 4, "par": 4, "hcp": 13, "black": 292, "white": 292, "yellow": 284, "blue": 250, "red": 246, "orange": 246},
+  {"n": 5, "par": 3, "hcp": 17, "black": 135, "white": 135, "yellow": 129, "blue": 125, "red": 82, "orange": 82},
+  {"n": 6, "par": 4, "hcp": 11, "black": 303, "white": 303, "yellow": 293, "blue": 281, "red": 270, "orange": 258},
+  {"n": 7, "par": 4, "hcp": 7, "black": 375, "white": 375, "yellow": 350, "blue": 336, "red": 299, "orange": 292},
+  {"n": 8, "par": 3, "hcp": 15, "black": 185, "white": 167, "yellow": 155, "blue": 139, "red": 112, "orange": 108},
+  {"n": 9, "par": 4, "hcp": 1, "black": 439, "white": 426, "yellow": 379, "blue": 363, "red": 318, "orange": 318},
+  {"n": 10, "par": 4, "hcp": 18, "black": 295, "white": 295, "yellow": 277, "blue": 245, "red": 235, "orange": 235},
+  {"n": 11, "par": 4, "hcp": 4, "black": 386, "white": 386, "yellow": 376, "blue": 308, "red": 298, "orange": 259},
+  {"n": 12, "par": 5, "hcp": 6, "black": 474, "white": 474, "yellow": 449, "blue": 436, "red": 400, "orange": 325},
+  {"n": 13, "par": 3, "hcp": 14, "black": 220, "white": 202, "yellow": 193, "blue": 184, "red": 175, "orange": 122},
+  {"n": 14, "par": 4, "hcp": 2, "black": 373, "white": 373, "yellow": 365, "blue": 306, "red": 300, "orange": 256},
+  {"n": 15, "par": 4, "hcp": 16, "black": 315, "white": 315, "yellow": 300, "blue": 291, "red": 278, "orange": 252},
+  {"n": 16, "par": 5, "hcp": 10, "black": 479, "white": 479, "yellow": 475, "blue": 418, "red": 409, "orange": 401},
+  {"n": 17, "par": 3, "hcp": 12, "black": 221, "white": 182, "yellow": 170, "blue": 164, "red": 148, "orange": 148},
+  {"n": 18, "par": 5, "hcp": 8, "black": 511, "white": 479, "yellow": 467, "blue": 447, "red": 410, "orange": 364}
+ ]
+}

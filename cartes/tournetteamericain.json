@@ -1,0 +1,41 @@
+{
+ "parcours": "tournetteamericain",
+ "nom": "Château de la Tournette (L'Américain)",
+ "lieu": "Nivelles (Brabant wallon), Belgique",
+ "site": "https://www.tournette.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://tournette.com/fr/les-3-parcours/le-parcours-americain",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 374, "yellow": 366, "blue": 345, "red": 316, "orange": 281},
+  {"n": 2, "par": 4, "hcp": 18, "white": 327, "yellow": 304, "blue": 287, "red": 263, "orange": 238},
+  {"n": 3, "par": 4, "hcp": 6, "white": 348, "yellow": 310, "blue": 284, "red": 263, "orange": 222},
+  {"n": 4, "par": 3, "hcp": 14, "white": 163, "yellow": 144, "blue": 121, "red": 95, "orange": 90},
+  {"n": 5, "par": 4, "hcp": 8, "white": 330, "yellow": 312, "blue": 286, "red": 273, "orange": 227},
+  {"n": 6, "par": 5, "hcp": 10, "white": 479, "yellow": 460, "blue": 440, "red": 404, "orange": 360},
+  {"n": 7, "par": 3, "hcp": 12, "white": 162, "yellow": 149, "blue": 128, "red": 104, "orange": 79},
+  {"n": 8, "par": 5, "hcp": 16, "white": 476, "yellow": 444, "blue": 403, "red": 381, "orange": 354},
+  {"n": 9, "par": 4, "hcp": 4, "white": 385, "yellow": 360, "blue": 348, "red": 309, "orange": 283},
+  {"n": 10, "par": 4, "hcp": 17, "white": 353, "yellow": 335, "blue": 320, "red": 284, "orange": 277},
+  {"n": 11, "par": 4, "hcp": 7, "white": 391, "yellow": 366, "blue": 350, "red": 323, "orange": 286},
+  {"n": 12, "par": 5, "hcp": 15, "white": 529, "yellow": 501, "blue": 470, "red": 449, "orange": 436},
+  {"n": 13, "par": 3, "hcp": 11, "white": 184, "yellow": 164, "blue": 144, "red": 125, "orange": 108},
+  {"n": 14, "par": 4, "hcp": 5, "white": 370, "yellow": 343, "blue": 334, "red": 291, "orange": 234},
+  {"n": 15, "par": 4, "hcp": 3, "white": 411, "yellow": 376, "blue": 325, "red": 276, "orange": 243},
+  {"n": 16, "par": 3, "hcp": 13, "white": 128, "yellow": 111, "blue": 106, "red": 85, "orange": 68},
+  {"n": 17, "par": 4, "hcp": 1, "white": 380, "yellow": 341, "blue": 312, "red": 278, "orange": 244},
+  {"n": 18, "par": 5, "hcp": 9, "white": 454, "yellow": 419, "blue": 399, "red": 354, "orange": 303}
+ ]
+}

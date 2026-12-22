@@ -1,0 +1,41 @@
+{
+ "parcours": "noordwijkse",
+ "nom": "Noordwijkse Golfclub",
+ "lieu": "Noordwijk (Hollande-Méridionale), Pays-Bas",
+ "site": "https://www.noordwijksegolfclub.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23002-noordwijkse-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 386, "yellow": 375, "blue": 348, "red": 317, "orange": 317},
+  {"n": 2, "par": 5, "hcp": 5, "white": 598, "yellow": 544, "blue": 483, "red": 454, "orange": 454},
+  {"n": 3, "par": 3, "hcp": 17, "white": 166, "yellow": 148, "blue": 148, "red": 133, "orange": 133},
+  {"n": 4, "par": 4, "hcp": 3, "white": 463, "yellow": 392, "blue": 373, "red": 309, "orange": 309},
+  {"n": 5, "par": 4, "hcp": 7, "white": 412, "yellow": 382, "blue": 326, "red": 316, "orange": 316},
+  {"n": 6, "par": 3, "hcp": 15, "white": 187, "yellow": 187, "blue": 175, "red": 120, "orange": 120},
+  {"n": 7, "par": 4, "hcp": 1, "white": 362, "yellow": 353, "blue": 332, "red": 303, "orange": 303},
+  {"n": 8, "par": 4, "hcp": 11, "white": 404, "yellow": 355, "blue": 334, "red": 304, "orange": 274},
+  {"n": 9, "par": 5, "hcp": 9, "white": 557, "yellow": 514, "blue": 459, "red": 459, "orange": 459},
+  {"n": 10, "par": 4, "hcp": 16, "white": 437, "yellow": 378, "blue": 369, "red": 342, "orange": 342},
+  {"n": 11, "par": 5, "hcp": 18, "white": 500, "yellow": 483, "blue": 439, "red": 439, "orange": 365},
+  {"n": 12, "par": 3, "hcp": 6, "white": 147, "yellow": 147, "blue": 135, "red": 135, "orange": 135},
+  {"n": 13, "par": 4, "hcp": 14, "white": 370, "yellow": 366, "blue": 316, "red": 316, "orange": 258},
+  {"n": 14, "par": 5, "hcp": 8, "white": 562, "yellow": 530, "blue": 462, "red": 452, "orange": 452},
+  {"n": 15, "par": 4, "hcp": 4, "white": 372, "yellow": 366, "blue": 350, "red": 304, "orange": 304},
+  {"n": 16, "par": 4, "hcp": 12, "white": 392, "yellow": 363, "blue": 334, "red": 309, "orange": 309},
+  {"n": 17, "par": 3, "hcp": 10, "white": 203, "yellow": 178, "blue": 149, "red": 138, "orange": 84},
+  {"n": 18, "par": 4, "hcp": 2, "white": 437, "yellow": 372, "blue": 354, "red": 315, "orange": 315}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "nationalbrussels",
+ "nom": "The National Golf Brussels (Championship Course)",
+ "lieu": "Sterrebeek (Brabant flamand), Belgique",
+ "site": "https://www.thenationalgolf.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/39072-the-national-golf-brussels-championship-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 465, "yellow": 458, "blue": 416, "red": 388},
+  {"n": 2, "par": 3, "hcp": 15, "white": 150, "yellow": 129, "blue": 123, "red": 114},
+  {"n": 3, "par": 4, "hcp": 13, "white": 367, "yellow": 356, "blue": 348, "red": 306},
+  {"n": 4, "par": 4, "hcp": 1, "white": 416, "yellow": 380, "blue": 348, "red": 314},
+  {"n": 5, "par": 3, "hcp": 17, "white": 134, "yellow": 131, "blue": 111, "red": 96},
+  {"n": 6, "par": 4, "hcp": 5, "white": 392, "yellow": 369, "blue": 344, "red": 321},
+  {"n": 7, "par": 4, "hcp": 11, "white": 388, "yellow": 376, "blue": 357, "red": 325},
+  {"n": 8, "par": 5, "hcp": 7, "white": 467, "yellow": 454, "blue": 447, "red": 416},
+  {"n": 9, "par": 4, "hcp": 3, "white": 367, "yellow": 350, "blue": 338, "red": 306},
+  {"n": 10, "par": 4, "hcp": 18, "white": 348, "yellow": 338, "blue": 313, "red": 289},
+  {"n": 11, "par": 5, "hcp": 4, "white": 498, "yellow": 460, "blue": 449, "red": 383},
+  {"n": 12, "par": 4, "hcp": 10, "white": 371, "yellow": 338, "blue": 326, "red": 278},
+  {"n": 13, "par": 3, "hcp": 8, "white": 194, "yellow": 170, "blue": 164, "red": 151},
+  {"n": 14, "par": 4, "hcp": 14, "white": 329, "yellow": 316, "blue": 292, "red": 262},
+  {"n": 15, "par": 4, "hcp": 12, "white": 328, "yellow": 317, "blue": 301, "red": 268},
+  {"n": 16, "par": 3, "hcp": 16, "white": 165, "yellow": 146, "blue": 134, "red": 126},
+  {"n": 17, "par": 4, "hcp": 2, "white": 398, "yellow": 376, "blue": 342, "red": 318},
+  {"n": 18, "par": 5, "hcp": 6, "white": 508, "yellow": 457, "blue": 439, "red": 387}
+ ]
+}

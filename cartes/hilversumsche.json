@@ -1,0 +1,41 @@
+{
+ "parcours": "hilversumsche",
+ "nom": "Hilversumsche Golf Club",
+ "lieu": "Hilversum (Hollande-Septentrionale), Pays-Bas",
+ "site": "https://www.hilversumschegolfclub.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22980-hilversumsche-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 486, "yellow": 441, "blue": 438, "red": 429, "orange": 387},
+  {"n": 2, "par": 4, "hcp": 7, "white": 314, "yellow": 309, "blue": 301, "red": 274, "orange": 207},
+  {"n": 3, "par": 4, "hcp": 5, "white": 378, "yellow": 344, "blue": 316, "red": 312, "orange": 275},
+  {"n": 4, "par": 4, "hcp": 3, "white": 412, "yellow": 371, "blue": 316, "red": 314, "orange": 264},
+  {"n": 5, "par": 3, "hcp": 13, "white": 204, "yellow": 190, "blue": 165, "red": 163, "orange": 118},
+  {"n": 6, "par": 4, "hcp": 1, "white": 413, "yellow": 391, "blue": 344, "red": 313, "orange": 311},
+  {"n": 7, "par": 5, "hcp": 11, "white": 443, "yellow": 436, "blue": 427, "red": 388, "orange": 360},
+  {"n": 8, "par": 3, "hcp": 17, "white": 162, "yellow": 125, "blue": 123, "red": 113, "orange": 111},
+  {"n": 9, "par": 4, "hcp": 9, "white": 389, "yellow": 316, "blue": 319, "red": 259, "orange": 257},
+  {"n": 10, "par": 3, "hcp": 16, "white": 166, "yellow": 148, "blue": 141, "red": 131, "orange": 129},
+  {"n": 11, "par": 4, "hcp": 4, "white": 434, "yellow": 384, "blue": 337, "red": 314, "orange": 312},
+  {"n": 12, "par": 4, "hcp": 8, "white": 320, "yellow": 318, "blue": 316, "red": 272, "orange": 219},
+  {"n": 13, "par": 5, "hcp": 12, "white": 441, "yellow": 433, "blue": 400, "red": 382, "orange": 361},
+  {"n": 14, "par": 3, "hcp": 18, "white": 114, "yellow": 109, "blue": 97, "red": 95, "orange": 93},
+  {"n": 15, "par": 4, "hcp": 2, "white": 435, "yellow": 411, "blue": 342, "red": 334, "orange": 332},
+  {"n": 16, "par": 4, "hcp": 6, "white": 380, "yellow": 332, "blue": 306, "red": 304, "orange": 236},
+  {"n": 17, "par": 4, "hcp": 10, "white": 356, "yellow": 346, "blue": 293, "red": 291, "orange": 222},
+  {"n": 18, "par": 5, "hcp": 14, "white": 456, "yellow": 444, "blue": 410, "red": 392, "orange": 360}
+ ]
+}

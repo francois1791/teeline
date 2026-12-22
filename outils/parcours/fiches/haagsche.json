@@ -1,0 +1,39 @@
+{
+ "id": "haagsche",
+ "nom": "Koninklijke Haagsche Golf & Country Club",
+ "club_court": "Haagsche",
+ "court": "Haagsche",
+ "ville": "Wassenaar",
+ "zone": "Hollande-Méridionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Méridionale",
+ "cle": "golfHaagsche",
+ "osm": {
+  "fichier": "koninklijke-haagsche-golf-en-country-club-w6320891.osm",
+  "way": "6320891"
+ },
+ "trous": {
+  "1": "1024314064",
+  "2": "1024317331",
+  "3": "1025199963",
+  "4": "1025203686",
+  "5": "1025611003",
+  "6": "1025616516",
+  "7": "1025670190",
+  "8": "1025675509",
+  "9": "1025678127",
+  "10": "1025686511",
+  "11": "1025818280",
+  "12": "1026068218",
+  "13": "1026069705",
+  "14": "1026072463",
+  "15": "1026101986",
+  "16": "1026104121",
+  "17": "1026107609",
+  "18": "1026112430"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31705179607"
+}

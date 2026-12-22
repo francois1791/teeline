@@ -1,0 +1,40 @@
+{
+ "parcours": "thedutch",
+ "nom": "The Dutch",
+ "lieu": "Spijk (Gueldre), Pays-Bas",
+ "site": "https://www.thedutch.nl",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/30650-the-dutch",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 361, "yellow": 303, "blue": 291, "red": 263},
+  {"n": 2, "par": 4, "hcp": 2, "white": 404, "yellow": 370, "blue": 340, "red": 340},
+  {"n": 3, "par": 4, "hcp": 10, "white": 362, "yellow": 332, "blue": 320, "red": 301},
+  {"n": 4, "par": 3, "hcp": 18, "white": 147, "yellow": 125, "blue": 113, "red": 102},
+  {"n": 5, "par": 4, "hcp": 6, "white": 414, "yellow": 388, "blue": 376, "red": 332},
+  {"n": 6, "par": 5, "hcp": 16, "white": 448, "yellow": 442, "blue": 431, "red": 362},
+  {"n": 7, "par": 4, "hcp": 12, "white": 318, "yellow": 297, "blue": 284, "red": 256},
+  {"n": 8, "par": 3, "hcp": 14, "white": 169, "yellow": 148, "blue": 136, "red": 117},
+  {"n": 9, "par": 4, "hcp": 4, "white": 425, "yellow": 396, "blue": 349, "red": 349},
+  {"n": 10, "par": 3, "hcp": 15, "white": 168, "yellow": 158, "blue": 136, "red": 136},
+  {"n": 11, "par": 4, "hcp": 1, "white": 444, "yellow": 410, "blue": 373, "red": 373},
+  {"n": 12, "par": 4, "hcp": 3, "white": 376, "yellow": 342, "blue": 303, "red": 303},
+  {"n": 13, "par": 5, "hcp": 5, "white": 510, "yellow": 499, "blue": 429, "red": 429},
+  {"n": 14, "par": 3, "hcp": 17, "white": 194, "yellow": 164, "blue": 154, "red": 122},
+  {"n": 15, "par": 5, "hcp": 11, "white": 506, "yellow": 476, "blue": 409, "red": 409},
+  {"n": 16, "par": 3, "hcp": 13, "white": 160, "yellow": 150, "blue": 119, "red": 119},
+  {"n": 17, "par": 4, "hcp": 9, "white": 368, "yellow": 345, "blue": 303, "red": 303},
+  {"n": 18, "par": 5, "hcp": 7, "white": 557, "yellow": 522, "blue": 460, "red": 460}
+ ]
+}

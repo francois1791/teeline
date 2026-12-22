@@ -158,6 +158,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         par, hcp, *d = C['card'][n]
         if t.get('par') and int(t['par']) != par: print('  ! par OSM différent trou', n, t.get('par'), par)
         holes.append(dict(n=n, par=par, hcp=hcp, dist=dict(zip(COLS, d)), p=ring(pts)))
+    skip = {w for w in skip if w not in ways or not kind(ways[w][1])}   # un étang peut être un trou (« inner ») du contour du golf : on le garde
     for wid, (nds, t) in ways.items():
         pts = co(nds)
         if len(pts) < 2 or wid in skip or t.get('golf') == 'hole' or t.get('leisure') == 'golf_course': continue
