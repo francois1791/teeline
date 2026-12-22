@@ -120,7 +120,8 @@ L'ancien relief et les pentes des greens ne servent plus à la bêta de cette nu
 
 - 130 écrans photographiés avant et après, comparés point par point.
 - Les 161 parcours ouverts un par un : la carte s'affiche, la distance est juste, la balle se marque.
-- 494 contrôles automatiques : 488 réussis, 6 échecs déjà connus (les points de « Ce qui reste »), aucun nouveau.
+- 496 contrôles automatiques : 490 réussis, 6 échecs déjà connus (les points de « Ce qui reste »), aucun nouveau.
+- La mise en ligne jouée pour de vrai : la version d'aujourd'hui ouverte dans un téléphone simulé, une partie en cours, puis la version de cette nuit qui sort. L'app s'ouvre en 3 secondes, la partie continue et les cartes gardées sont là, même sans réseau.
 - Nouveau cette nuit : le faux GPS envoie sa position sans arrêt, comme un vrai téléphone. C'est ce qui a révélé le bug de Repérage.
 - Nouveau aussi, des chemins jamais essayés de bout en bout : un drapeau relevé par un contributeur, que tu valides, et qui arrive chez un autre joueur ; devenir contributeur ; revoir une partie ; ton sac et tes clubs ; les favoris ; la langue ; le style de carte.
 - Les chiffres de l'espace membre (fairways, greens, putts, drive, distance de chaque club), comparés à un calcul fait à part : tous justes.

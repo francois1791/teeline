@@ -32,6 +32,7 @@ test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club ch
   await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 7)[2]));
   await coup(page);
+  expect((await etatPartie(page, 'phare')).shots[1], 'le coup est noté').toHaveLength(1);
   await ouvrirCoup(page, /^Coup 1/);
   await expect(page.locator('#shotClubs')).toBeVisible();
   const vus = await page.locator('#shotClubs [data-k]').evaluateAll(l => l.map(b => b.dataset.k));

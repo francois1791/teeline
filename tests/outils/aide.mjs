@@ -197,10 +197,14 @@ export async function rappelDuGeste(page) {
   await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
 }
 // Marquer la balle. Tant que « coup noté » est affiché (5 s), un nouvel appui long ne marque rien :
-// on attend qu'il parte, comme un joueur qui marche jusqu'à sa balle. Après l'appui long, l'app ignore tout lâcher pendant 0,4 s.
+// on attend qu'il parte, comme un joueur qui marche jusqu'à sa balle. On tient jusqu'à ce que le panneau soit plein (0,7 s, parfois plus
+// quand la machine des essais est chargée : lâcher trop tôt ne note rien). Après l'appui long, l'app ignore tout lâcher pendant 0,4 s.
 export async function coup(page) {
   await page.waitForFunction(() => !document.getElementById('gBot').classList.contains('note'), null, { timeout: 8000 });
-  await appuiPanneau(page, 950);
+  const [x, y] = await pointPanneau(page);
+  await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(950);
+  await page.waitForFunction(() => document.getElementById('ball')._held, null, { timeout: 5000 }).catch(() => {});
+  await page.mouse.up();
   await page.waitForTimeout(450);
 }
 // Glisser le panneau vers la gauche : le drapeau vert apparaît à droite (il repart seul au bout de 4 secondes)

@@ -104,6 +104,7 @@ C'est voulu : il suffit alors d'enlever la ligne `test.fail(…)` (ou l'option `
 | `e2e/15-releves-revoir.spec.mjs` | à plusieurs téléphones : un drapeau relevé par un contributeur, validé ou refusé par le master, reçu par un joueur ; devenir contributeur ; revoir une partie sur la carte |
 | `e2e/16-chiffres.spec.mjs` | les chiffres de l'espace membre (fairways, greens, putts, drive, clubs) comparés à un calcul indépendant |
 | `e2e/17-reglages.spec.mjs` | mon sac et le club d'un coup, favoris, langue, style de la carte |
+| `e2e/18-mise-a-jour.spec.mjs` | la vraie mise à jour : la version en ligne (`origin/main`, à rafraîchir avec `git fetch origin main`) est ouverte avec une partie en cours, puis la version testée sort ; l'app s'ouvre, la partie et les cartes gardées sont là. Sauté si les deux versions sont les mêmes |
 | `base/` | base de test locale : ses règles d'accès (`regles-acces`), une ligne de vent par parcours (`vent`), chaque demande de l'app comparée au schéma (`demandes-app`) |
 | `statique/` | contrôles des fichiers, sans navigateur : les 4 premiers parcours en détail (`donnees`), tous les parcours du catalogue (`catalogue`), secrets, projet iPhone |
 | `outils/` | le petit serveur local, le faux Supabase, le catalogue des parcours (`catalogue.mjs`), les fonctions communes (`aide.mjs`) |

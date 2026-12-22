@@ -38,7 +38,7 @@ async function ouvrirPartie(page, id) {
 }
 const enFile = page => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('tee.envoi.v1') || '{}')));
 // l'avertissement « envoi partie » dans la console est normal quand le serveur est en panne ou refuse une partie
-const sansAvertissementEnvoi = j => { const c = j.console.filter(t => !/envoi partie/.test(t)); j.console.length = 0; j.console.push(...c); };
+const sansAvertissementEnvoi = j => { const c = j.console.filter(t => !/envoi partie|effacer partie/.test(t)); j.console.length = 0; j.console.push(...c); };
 const parties = (faux, joueur) => faux.sql('select id, joueur, parcours, total, trous, scores, fin from public.parties where joueur = $1', [joueur]);
 
 test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse ; mauvais code expliqué en français', async ({ page, journal }) => {
@@ -239,7 +239,7 @@ test('partie finie sans compte, puis compte créé le jour même : la partie est
   sansErreur(journal);
 });
 
-test('une partie refusée par le serveur n\'empêche pas les suivantes de partir', async ({ page, journal }) => {
+test('une partie (ou un effacement) refusée par le serveur n\'empêche pas les suivantes de partir', async ({ page, journal }) => {
   const faux = await fauxSupabase();
   const { id: moi, user } = await faux.compte('file@test.invalid', { pseudo: 'File' });
   await faux.brancher(page);
@@ -250,6 +250,7 @@ test('une partie refusée par le serveur n\'empêche pas les suivantes de partir
     const p = (id, debut) => ({ id, parcours: 'phare', depart: 'white', trou_debut: 1, debut, fin: null, total: 4, trous: 1, scores: [4] });
     const a = '11111111-1111-4111-8111-111111111111', b = '22222222-2222-4222-8222-222222222222';
     localStorage.setItem('tee.envoi.v1', JSON.stringify({ [a]: { owner: moi, p: p(a, 'pas une date'), c: [] }, [b]: { owner: moi, p: p(b, new Date().toISOString()), c: [] } }));
+    localStorage.setItem('tee.effacees', JSON.stringify({ 'pas-un-identifiant': moi })); // et une partie à effacer que le serveur refuse aussi
   }, moi);
   await page.goto(CHEMIN);
   await expect.poll(async () => (await parties(faux, moi)).map(p => p.id), { timeout: 15000, message: 'la bonne partie est arrivée' }).toEqual(['22222222-2222-4222-8222-222222222222']);

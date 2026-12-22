@@ -58,11 +58,12 @@ export async function fauxSupabase() {
     for (const [op, c, v] of st.filtres || []) {
       const col = nom(c);
       if (op === 'is') { w.push(`${col} is ${v === null ? 'null' : v ? 'true' : 'false'}`); continue; }
-      if (op === 'in') { vals.push(v.map(String)); w.push(`${col}::text = any($${vals.length}::text[])`); continue; }
+      // comme le vrai serveur : la valeur est lue dans le type de la colonne (un identifiant mal écrit est refusé, code 22P02)
+      const type = types[st.table]?.[c] || 'text';
+      if (op === 'in') { vals.push(v.map(String)); w.push(`${col} = any($${vals.length}::${type}[])`); continue; }
       const sym = { eq: '=', neq: '<>', gt: '>', gte: '>=', lt: '<', lte: '<=', like: 'like', ilike: 'ilike' }[op];
       if (!sym) throw new Error(`filtre non géré par le faux serveur : ${op}`);
-      vals.push(v === null ? null : String(v)); w.push(`${col}::text ${sym} $${vals.length}`);
-      if (['gt', 'gte', 'lt', 'lte'].includes(op)) w[w.length - 1] = `${col} ${sym} $${vals.length}::${types[st.table]?.[c] || 'text'}`;
+      vals.push(v === null ? null : String(v)); w.push(`${col} ${sym} $${vals.length}::${type}`);
     }
     return w.length ? ` where ${w.join(' and ')}` : '';
   }
