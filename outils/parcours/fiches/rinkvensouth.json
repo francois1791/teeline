@@ -37,5 +37,5 @@
  "borner_departs": true,
  "contour_trous": 75,
  "tel": "+3233801280",
- "attente": "Fairways de neuf trous absents d'OpenStreetMap, pas de photo aux conditions claires pour les tracer."
+ "note_trace": "Fairways et départs manquants tracés d'après la photo aérienne de Digitaal Vlaanderen."
 }

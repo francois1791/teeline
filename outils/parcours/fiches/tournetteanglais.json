@@ -37,5 +37,5 @@
  "borner_departs": true,
  "contour_trous": 75,
  "tel": "+3267894266",
- "attente": "Greens des trous 1 et 2, bunkers et fairways de dix trous mal dessinés ou absents dans OpenStreetMap."
+ "note_trace": "Greens, fairways, départs et bunkers manquants tracés d'après la photo aérienne du Service public de Wallonie."
 }

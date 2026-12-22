@@ -1,0 +1,40 @@
+{
+ "parcours": "abudhabi",
+ "nom": "Abu Dhabi Golf Club (The National Course)",
+ "lieu": "Abou Dabi (Abou Dabi), Émirats arabes unis",
+ "site": "https://www.abudhabigolfclub.abudhabi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.abudhabigolfclub.abudhabi/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "black": 354, "blue": 335, "white": 317, "red": 290},
+  {"n": 2, "par": 5, "hcp": 9, "black": 532, "blue": 504, "white": 473, "red": 448},
+  {"n": 3, "par": 4, "hcp": 13, "black": 331, "blue": 305, "white": 287, "red": 266},
+  {"n": 4, "par": 3, "hcp": 17, "black": 159, "blue": 125, "white": 123, "red": 101},
+  {"n": 5, "par": 4, "hcp": 1, "black": 429, "blue": 402, "white": 373, "red": 347},
+  {"n": 6, "par": 4, "hcp": 3, "black": 387, "blue": 366, "white": 335, "red": 304},
+  {"n": 7, "par": 3, "hcp": 15, "black": 183, "blue": 171, "white": 140, "red": 116},
+  {"n": 8, "par": 5, "hcp": 7, "black": 523, "blue": 495, "white": 466, "red": 435},
+  {"n": 9, "par": 4, "hcp": 5, "black": 417, "blue": 386, "white": 357, "red": 331},
+  {"n": 10, "par": 5, "hcp": 14, "black": 507, "blue": 473, "white": 446, "red": 420},
+  {"n": 11, "par": 4, "hcp": 10, "black": 344, "blue": 325, "white": 304, "red": 280},
+  {"n": 12, "par": 3, "hcp": 16, "black": 170, "blue": 155, "white": 138, "red": 119},
+  {"n": 13, "par": 4, "hcp": 4, "black": 379, "blue": 358, "white": 336, "red": 313},
+  {"n": 14, "par": 4, "hcp": 2, "black": 448, "blue": 409, "white": 383, "red": 351},
+  {"n": 15, "par": 3, "hcp": 18, "black": 162, "blue": 151, "white": 134, "red": 133},
+  {"n": 16, "par": 4, "hcp": 8, "black": 420, "blue": 366, "white": 331, "red": 305},
+  {"n": 17, "par": 4, "hcp": 6, "black": 407, "blue": 381, "white": 352, "red": 334},
+  {"n": 18, "par": 5, "hcp": 12, "black": 509, "blue": 471, "white": 439, "red": 412}
+ ]
+}
