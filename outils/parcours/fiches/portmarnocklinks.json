@@ -1,0 +1,41 @@
+{
+ "id": "portmarnocklinks",
+ "nom": "Portmarnock Resort",
+ "parcours": "Jameson Golf Links",
+ "club_court": "Portmarnock Resort",
+ "court": "Jameson Golf Links",
+ "ville": "Portmarnock",
+ "zone": "Dublin",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfPortmarnocklinks",
+ "osm": {
+  "fichier": "portmarnock-links-w28278009.osm",
+  "way": "28278009"
+ },
+ "trous": {
+  "1": "1571917635",
+  "2": "1571917637",
+  "3": "1571917639",
+  "4": "1571917641",
+  "5": "1571917643",
+  "6": "1571917645",
+  "7": "1571917647",
+  "8": "1571917649",
+  "9": "1571917650",
+  "10": "1571917651",
+  "11": "1571917652",
+  "12": "1571917653",
+  "13": "1571917654",
+  "14": "1571917656",
+  "15": "1571917658",
+  "16": "1571917660",
+  "17": "1571917662",
+  "18": "1373350206"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35318666592",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

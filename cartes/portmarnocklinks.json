@@ -1,0 +1,39 @@
+{
+ "parcours": "portmarnocklinks",
+ "nom": "Portmarnock Resort (Jameson Golf Links)",
+ "lieu": "Portmarnock (Dublin), Irlande",
+ "site": "https://www.portmarnock.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/5730f8f4-b609-4ccb-a372-dd25ded3a43f",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "blue": 342, "yellow": 320, "red": 312},
+  {"n": 2, "par": 4, "hcp": 14, "blue": 341, "yellow": 305, "red": 273},
+  {"n": 3, "par": 3, "hcp": 12, "blue": 198, "yellow": 150, "red": 121},
+  {"n": 4, "par": 5, "hcp": 6, "blue": 539, "yellow": 491, "red": 416},
+  {"n": 5, "par": 4, "hcp": 2, "blue": 431, "yellow": 396, "red": 350},
+  {"n": 6, "par": 5, "hcp": 18, "blue": 520, "yellow": 437, "red": 387},
+  {"n": 7, "par": 4, "hcp": 4, "blue": 412, "yellow": 384, "red": 364},
+  {"n": 8, "par": 4, "hcp": 10, "blue": 374, "yellow": 323, "red": 276},
+  {"n": 9, "par": 3, "hcp": 16, "blue": 156, "yellow": 126, "red": 120},
+  {"n": 10, "par": 4, "hcp": 9, "blue": 342, "yellow": 316, "red": 299},
+  {"n": 11, "par": 3, "hcp": 15, "blue": 150, "yellow": 126, "red": 112},
+  {"n": 12, "par": 4, "hcp": 1, "blue": 419, "yellow": 360, "red": 307},
+  {"n": 13, "par": 5, "hcp": 7, "blue": 577, "yellow": 513, "red": 483},
+  {"n": 14, "par": 4, "hcp": 17, "blue": 327, "yellow": 287, "red": 252},
+  {"n": 15, "par": 4, "hcp": 13, "blue": 402, "yellow": 352, "red": 324},
+  {"n": 16, "par": 4, "hcp": 5, "blue": 383, "yellow": 334, "red": 276},
+  {"n": 17, "par": 3, "hcp": 11, "blue": 201, "yellow": 156, "red": 150},
+  {"n": 18, "par": 4, "hcp": 3, "blue": 400, "yellow": 361, "red": 330}
+ ]
+}

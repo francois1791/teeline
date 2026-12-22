@@ -1,0 +1,40 @@
+{
+ "id": "parcomedici",
+ "nom": "Golf Club Parco de' Medici",
+ "parcours": "Blu et Bianco",
+ "club_court": "Parco de' Medici",
+ "court": "Parco de' Medici",
+ "ville": "Rome",
+ "zone": "Rome",
+ "pays": "Italie",
+ "region": "Latium",
+ "cle": "golfParcomedici",
+ "osm": {
+  "fichier": "sheraton-golf-club-parco-de-medici-r3341241.osm",
+  "rel": "3341241"
+ },
+ "trous": {
+  "1": "1501169589",
+  "2": "1436276060",
+  "3": "1436276065",
+  "4": "1436276072",
+  "5": "1436286099",
+  "6": "1436286103",
+  "7": "1436286108",
+  "8": "1436286112",
+  "9": "1436286120",
+  "10": "1498092222",
+  "11": "1498092223",
+  "12": "1498090569",
+  "13": "1498092794",
+  "14": "1498232012",
+  "15": "1498232017",
+  "16": "1498232021",
+  "17": "1498232035",
+  "18": "1498232041"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390665287345"
+}

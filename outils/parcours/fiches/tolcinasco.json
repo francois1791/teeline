@@ -1,0 +1,40 @@
+{
+ "id": "tolcinasco",
+ "nom": "Golf Tolcinasco",
+ "parcours": "Rosso et Blu",
+ "club_court": "Tolcinasco",
+ "court": "Tolcinasco",
+ "ville": "Pieve Emanuele",
+ "zone": "Lombardie",
+ "pays": "Italie",
+ "region": "Lombardie",
+ "cle": "golfTolcinasco",
+ "osm": {
+  "fichier": "golf-tolcinasco-w44091106.osm",
+  "way": "44091106"
+ },
+ "trous": {
+  "1": "792321341",
+  "2": "792326543",
+  "3": "792326544",
+  "4": "792326546",
+  "5": "792326547",
+  "6": "792326548",
+  "7": "792326549",
+  "8": "792326550",
+  "9": "792326551",
+  "10": "792326552",
+  "11": "792321340",
+  "12": "792326553",
+  "13": "792326554",
+  "14": "792326555",
+  "15": "792326559",
+  "16": "792326560",
+  "17": "792326545",
+  "18": "792326561"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390290428035"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "lerobinie",
+ "nom": "Le Robinie Golf Club",
+ "club_court": "Le Robinie",
+ "court": "Le Robinie",
+ "ville": "Solbiate Olona",
+ "zone": "Lombardie",
+ "pays": "Italie",
+ "region": "Lombardie",
+ "cle": "golfLerobinie",
+ "osm": {
+  "fichier": "le-robinie-golf-club-w123203543.osm",
+  "way": "123203543"
+ },
+ "trous": {
+  "1": "396242390",
+  "2": "396242391",
+  "3": "396242392",
+  "4": "396242393",
+  "5": "396242394",
+  "6": "396242395",
+  "7": "396242396",
+  "8": "396245948",
+  "9": "396245950",
+  "10": "396245953",
+  "11": "396245955",
+  "12": "396245957",
+  "13": "396245959",
+  "14": "396241341",
+  "15": "396245961",
+  "16": "396245963",
+  "17": "396245965",
+  "18": "396245967"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390331329260"
+}

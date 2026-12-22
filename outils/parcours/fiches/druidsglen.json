@@ -1,0 +1,41 @@
+{
+ "id": "druidsglen",
+ "nom": "Druids Glen Golf Resort",
+ "parcours": "Druids Glen",
+ "club_court": "Druids Glen",
+ "court": "Druids Glen",
+ "ville": "Newtownmountkennedy",
+ "zone": "Wicklow",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfDruidsglen",
+ "osm": {
+  "fichier": "druids-glen-golf-course-w40787806.osm",
+  "way": "40787806"
+ },
+ "trous": {
+  "1": "1384409984",
+  "2": "1384417784",
+  "3": "1384419902",
+  "4": "1384730668",
+  "5": "1384745141",
+  "6": "1384749339",
+  "7": "1384751600",
+  "8": "1384754629",
+  "9": "1384756481",
+  "10": "1385083173",
+  "11": "1385140603",
+  "12": "1385327337",
+  "13": "1385328936",
+  "14": "1385363822",
+  "15": "1385376001",
+  "16": "1385383033",
+  "17": "1385385009",
+  "18": "1385388200"
+ },
+ "relief": "ie",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35312870814",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont dorés et les bleus sont verts."
+}

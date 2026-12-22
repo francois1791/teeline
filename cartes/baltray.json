@@ -1,0 +1,40 @@
+{
+ "parcours": "baltray",
+ "nom": "County Louth Golf Club",
+ "lieu": "Baltray (Louth), Irlande",
+ "site": "https://countylouthgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://countylouthgolfclub.com/the-course/",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club, en yards convertis en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "blue": 415, "white": 396, "yellow": 370, "red": 314},
+  {"n": 2, "par": 5, "hcp": 16, "blue": 478, "white": 441, "yellow": 419, "red": 358},
+  {"n": 3, "par": 5, "hcp": 8, "blue": 497, "white": 488, "yellow": 475, "red": 398},
+  {"n": 4, "par": 4, "hcp": 18, "blue": 347, "white": 315, "yellow": 296, "red": 292},
+  {"n": 5, "par": 3, "hcp": 12, "blue": 158, "white": 144, "yellow": 131, "red": 125},
+  {"n": 6, "par": 5, "hcp": 14, "blue": 486, "white": 476, "yellow": 462, "red": 381},
+  {"n": 7, "par": 3, "hcp": 10, "blue": 149, "white": 140, "yellow": 135, "red": 133},
+  {"n": 8, "par": 4, "hcp": 6, "blue": 385, "white": 372, "yellow": 354, "red": 339},
+  {"n": 9, "par": 4, "hcp": 2, "blue": 383, "white": 374, "yellow": 365, "red": 372},
+  {"n": 10, "par": 4, "hcp": 9, "blue": 392, "white": 364, "yellow": 343, "red": 291},
+  {"n": 11, "par": 4, "hcp": 1, "blue": 430, "white": 424, "yellow": 411, "red": 422},
+  {"n": 12, "par": 4, "hcp": 3, "blue": 375, "white": 375, "yellow": 354, "red": 309},
+  {"n": 13, "par": 4, "hcp": 5, "blue": 385, "white": 373, "yellow": 344, "red": 376},
+  {"n": 14, "par": 4, "hcp": 13, "blue": 304, "white": 294, "yellow": 282, "red": 226},
+  {"n": 15, "par": 3, "hcp": 17, "blue": 153, "white": 139, "yellow": 120, "red": 135},
+  {"n": 16, "par": 4, "hcp": 7, "blue": 392, "white": 367, "yellow": 329, "red": 320},
+  {"n": 17, "par": 3, "hcp": 15, "blue": 189, "white": 164, "yellow": 155, "red": 158},
+  {"n": 18, "par": 5, "hcp": 11, "blue": 511, "white": 495, "yellow": 452, "red": 421}
+ ]
+}

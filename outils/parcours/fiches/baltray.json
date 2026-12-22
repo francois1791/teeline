@@ -1,0 +1,40 @@
+{
+ "id": "baltray",
+ "nom": "County Louth Golf Club",
+ "club_court": "County Louth",
+ "court": "Baltray (County Louth)",
+ "ville": "Baltray",
+ "zone": "Louth",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfBaltray",
+ "osm": {
+  "fichier": "baltray-golf-club-r4856415.osm",
+  "rel": "4856415"
+ },
+ "trous": {
+  "1": "817681501",
+  "2": "817681511",
+  "3": "817681518",
+  "4": "817681525",
+  "5": "817681533",
+  "6": "817681540",
+  "7": "817681547",
+  "8": "817681559",
+  "9": "822990079",
+  "10": "822990090",
+  "11": "822990103",
+  "12": "822990111",
+  "13": "822990120",
+  "14": "822990130",
+  "15": "822990140",
+  "16": "822990147",
+  "17": "822990155",
+  "18": "822990169"
+ },
+ "relief": "ie",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353419881530",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

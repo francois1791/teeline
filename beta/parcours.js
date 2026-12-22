@@ -244,5 +244,16 @@ export const PARCOURS={
   hofhausen:{nom:'Hof Hausen',par:[4,4,3,4,3,4,5,5,4,4,3,5,4,4,4,3,4,5]},
   falkenstein:{nom:'Hamburg Falkenstein',par:[4,5,3,5,4,4,4,3,4,3,4,4,4,4,3,4,5,4]},
   nippenburg:{nom:'Nippenburg',par:[5,4,4,5,3,4,4,3,4,3,4,3,5,4,4,4,3,5]},
+  royaldublin:{nom:'Royal Dublin',par:[4,5,4,3,4,5,3,4,3,4,5,3,4,5,4,4,4,4]},
+  portmarnocklinks:{nom:'Jameson Golf Links',par:[4,4,3,5,4,5,4,4,3,4,3,4,5,4,4,4,3,4]},
+  theisland:{nom:'The Island',par:[4,4,5,3,4,4,4,4,4,5,4,4,3,4,5,3,4,4]},
+  baltray:{nom:'Baltray (County Louth)',par:[4,5,5,4,3,5,3,4,4,4,4,4,4,4,3,4,3,5]},
+  druidsglen:{nom:'Druids Glen',par:[4,3,4,4,5,4,4,3,4,4,5,3,4,4,4,5,3,5]},
+  tolcinasco:{nom:'Tolcinasco',par:[5,4,4,4,3,4,4,3,5,4,4,5,4,3,5,3,4,4]},
+  lerobinie:{nom:'Le Robinie',par:[4,4,3,4,5,4,4,3,5,4,3,4,5,4,4,3,5,4]},
+  bogognobonora:{nom:'Bogogno Bonora',par:[5,3,5,4,3,4,3,4,5,4,5,4,3,4,4,3,5,4]},
+  parcomedici:{nom:'Parco de\' Medici',par:[4,5,3,4,5,3,4,4,5,4,3,5,3,4,4,3,5,4]},
+  castelgandolfo:{nom:'Castelgandolfo',par:[4,3,4,4,5,4,3,5,4,4,5,3,4,4,5,4,3,4]},
+  golfvenezia:{nom:'Golf Venezia',par:[4,3,4,4,3,5,4,5,3,4,5,3,5,4,4,4,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;
