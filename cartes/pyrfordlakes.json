@@ -1,0 +1,38 @@
+{
+ "parcours": "pyrfordlakes",
+ "nom": "Pyrford Lakes Golf Club",
+ "lieu": "Woking (Surrey), Angleterre",
+ "site": "https://www.pyrfordgolf.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33845-pyrford-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 336, "yellow": 312},
+  {"n": 2, "par": 3, "hcp": 12, "white": 150, "yellow": 132},
+  {"n": 3, "par": 4, "hcp": 16, "white": 297, "yellow": 271},
+  {"n": 4, "par": 5, "hcp": 6, "white": 461, "yellow": 445},
+  {"n": 5, "par": 4, "hcp": 8, "white": 339, "yellow": 318},
+  {"n": 6, "par": 3, "hcp": 18, "white": 116, "yellow": 109},
+  {"n": 7, "par": 4, "hcp": 4, "white": 327, "yellow": 308},
+  {"n": 8, "par": 4, "hcp": 14, "white": 270, "yellow": 244},
+  {"n": 9, "par": 5, "hcp": 2, "white": 529, "yellow": 509},
+  {"n": 10, "par": 3, "hcp": 11, "white": 154, "yellow": 134},
+  {"n": 11, "par": 4, "hcp": 1, "white": 418, "yellow": 391},
+  {"n": 12, "par": 5, "hcp": 13, "white": 473, "yellow": 417},
+  {"n": 13, "par": 4, "hcp": 3, "white": 378, "yellow": 320},
+  {"n": 14, "par": 4, "hcp": 17, "white": 254, "yellow": 231},
+  {"n": 15, "par": 4, "hcp": 7, "white": 285, "yellow": 260},
+  {"n": 16, "par": 4, "hcp": 5, "white": 330, "yellow": 321},
+  {"n": 17, "par": 3, "hcp": 15, "white": 138, "yellow": 101},
+  {"n": 18, "par": 5, "hcp": 9, "white": 446, "yellow": 434}
+ ]
+}

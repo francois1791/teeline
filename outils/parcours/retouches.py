@@ -5,6 +5,7 @@ Les retouches sont ce qu'on a tracé à la main d'après la photo aérienne quan
             {"id":"r5-green","k":"green","p":[[x,z],...]}  ou  {"id":"r5-b1","k":"bunker","e":[cx,cz,rx,rz]} (ellipse)
   "lines" : {"17":[[x,z],...]}  ligne de jeu d'un trou, du départ au drapeau
   "tees"  : {"17":{"white":[x,z],"blue":[x,z]}}  repères d'un trou (remplacent ceux du trou)
+  "retirer" : ["123",...]  surfaces de la source effacées (contour décalé ou faux, redessiné dans "areas")
   "hcp"   : {"1":11,...}  handicaps des trous
   "src"   : texte ajouté à la fin de la source du parcours (crédit de la photo)
 Coordonnées locales du fichier data (mètres, x vers l'est, z vers le sud).
@@ -18,6 +19,7 @@ def poly(a):
     if 'p' in a: return [r1(p) for p in a['p']]
     cx,cz,rx,rz=a['e'];n=max(10,int(round((rx+rz)*.9)))
     return [r1([cx+rx*math.cos(2*math.pi*i/n),cz+rz*math.sin(2*math.pi*i/n)]) for i in range(n)]
+if S.get('retirer'): n0=len(D['areas']);D['areas']=[a for a in D['areas'] if str(a.get('id')) not in S['retirer']];print('surfaces retirées',n0-len(D['areas']))
 ids={a.get('id'):i for i,a in enumerate(D['areas'])}
 for a in S.get('areas',[]):
     n={'k':a['k'],'p':poly(a),'id':a['id']}
@@ -33,7 +35,9 @@ for n,p in S.get('lines',{}).items():
         if math.dist(D['pins'][i],vieux)<15: D['pins'][i]=h['p'][-1]
         else: print('trou',n,'drapeau introuvable près de l\'ancienne ligne, À VÉRIFIER')
 for n,t in S.get('tees',{}).items():
-    D['tees']=[x for x in D['tees'] if x.get('h')!=int(n)]+[{'c':c,'p':r1(p),'h':int(n)} for c,p in t.items()]
+    # un repère estimé que la retouche laisse à sa place reste marqué estimé
+    est={x['c']:x['p'] for x in D['tees'] if x.get('h')==int(n) and x.get('est')}
+    D['tees']=[x for x in D['tees'] if x.get('h')!=int(n)]+[{'c':c,'p':r1(p),'h':int(n),**({'est':1} if c in est and math.dist(est[c],p)<.3 else {})} for c,p in t.items()]
     print('trou',n,'repères',list(t))
 for n,v in S.get('hcp',{}).items(): H[int(n)]['hcp']=v
 if S.get('hcp'): print('handicaps',sorted(h['hcp'] for h in D['holes'])==list(range(1,len(D['holes'])+1)) and 'complets' or 'À VÉRIFIER (doublons)')

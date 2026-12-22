@@ -1,0 +1,19 @@
+{
+ "id": "valedoloboocean",
+ "nom": "Vale do Lobo Golf Club",
+ "club_court": "Vale do Lobo",
+ "court": "Ocean",
+ "ville": "Almancil",
+ "cle": "golfValeDoLoboOcean",
+ "osm": {
+  "fichier": "vale-do-lobo-r3511048.osm",
+  "rel": "19952109"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "parcours": "Ocean Course",
+ "tel": "+351289353465"
+}

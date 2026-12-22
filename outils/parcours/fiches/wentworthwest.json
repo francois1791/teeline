@@ -1,0 +1,40 @@
+{
+ "id": "wentworthwest",
+ "nom": "Wentworth Club",
+ "parcours": "West Course",
+ "club_court": "Wentworth",
+ "court": "Wentworth West",
+ "ville": "Virginia Water",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfWentworthwest",
+ "osm": {
+  "fichier": "wentworth-club-w22911115.osm",
+  "way": "22911115"
+ },
+ "trous": {
+  "1": "1020404441",
+  "2": "1020404442",
+  "3": "1020404443",
+  "4": "1020404444",
+  "5": "1020404445",
+  "6": "1020404446",
+  "7": "1020404447",
+  "8": "1020404448",
+  "9": "840206294",
+  "10": "1020404449",
+  "11": "1020404450",
+  "12": "1020404451",
+  "13": "1020404452",
+  "14": "1020404453",
+  "15": "1020404454",
+  "16": "1020404455",
+  "17": "1020404456",
+  "18": "1020404457"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441344842201"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "shirelondon",
+ "nom": "The Shire London",
+ "club_court": "The Shire London",
+ "court": "The Shire London",
+ "ville": "Barnet",
+ "zone": "Hertfordshire",
+ "pays": "Angleterre",
+ "region": "Est de l'Angleterre",
+ "cle": "golfShirelondon",
+ "osm": {
+  "fichier": "the-shire-london-w8044592.osm",
+  "way": "8044592"
+ },
+ "trous": {
+  "1": "1018812069",
+  "2": "1018841180",
+  "3": "1018845982",
+  "4": "1018850420",
+  "5": "1018865295",
+  "6": "1018902751",
+  "7": "1018904083",
+  "8": "1019052470",
+  "9": "899248035",
+  "10": "1019183013",
+  "11": "1019186335",
+  "12": "1019187518",
+  "13": "1019190127",
+  "14": "1019192802",
+  "15": "1019195362",
+  "16": "1019201287",
+  "17": "1019202442",
+  "18": "699210518"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442084417649"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "abbeyhill",
+ "nom": "Abbey Hill Golf Centre",
+ "club_court": "Abbey Hill",
+ "court": "Abbey Hill",
+ "ville": "Milton Keynes",
+ "zone": "Buckinghamshire",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfAbbeyhill",
+ "osm": {
+  "fichier": "abbey-hill-golf-centre-r3960969.osm",
+  "rel": "3960969"
+ },
+ "trous": {
+  "1": "1568977546",
+  "2": "1568977545",
+  "3": "1568977544",
+  "4": "1568977543",
+  "5": "1568977542",
+  "6": "1568977541",
+  "7": "1568977540",
+  "8": "1568977539",
+  "9": "1568977538",
+  "10": "1568977537",
+  "11": "1568977536",
+  "12": "1568977535",
+  "13": "1568977534",
+  "14": "1568977533",
+  "15": "1568977532",
+  "16": "1568977531",
+  "17": "1568977530",
+  "18": "1568977529"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441908562566"
+}

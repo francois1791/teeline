@@ -1,0 +1,41 @@
+{
+ "parcours": "comportadunas",
+ "nom": "Terras da Comporta, Dunas Course",
+ "lieu": "Carvalhal (Alentejo), Portugal",
+ "site": "https://www.terrasdacomporta.pt/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/40389-terras-da-comporta-dunas-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. Le club numérote ses départs 66, 62, 57, 50 et 44 : ils sont rangés ici sous noir, blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "black": 447, "white": 387, "yellow": 337, "blue": 301, "red": 260},
+  {"n": 2, "par": 5, "hcp": 9, "black": 507, "white": 483, "yellow": 470, "blue": 420, "red": 376},
+  {"n": 3, "par": 3, "hcp": 11, "black": 235, "white": 207, "yellow": 190, "blue": 149, "red": 142},
+  {"n": 4, "par": 4, "hcp": 5, "black": 401, "white": 386, "yellow": 364, "blue": 319, "red": 288},
+  {"n": 5, "par": 4, "hcp": 13, "black": 339, "white": 324, "yellow": 298, "blue": 276, "red": 224},
+  {"n": 6, "par": 3, "hcp": 17, "black": 154, "white": 154, "yellow": 145, "blue": 96, "red": 86},
+  {"n": 7, "par": 4, "hcp": 1, "black": 457, "white": 403, "yellow": 390, "blue": 344, "red": 314},
+  {"n": 8, "par": 4, "hcp": 15, "black": 300, "white": 302, "yellow": 264, "blue": 220, "red": 198},
+  {"n": 9, "par": 4, "hcp": 3, "black": 425, "white": 398, "yellow": 359, "blue": 308, "red": 299},
+  {"n": 10, "par": 4, "hcp": 8, "black": 408, "white": 386, "yellow": 324, "blue": 287, "red": 247},
+  {"n": 11, "par": 4, "hcp": 2, "black": 411, "white": 395, "yellow": 367, "blue": 330, "red": 317},
+  {"n": 12, "par": 5, "hcp": 10, "black": 557, "white": 536, "yellow": 472, "blue": 449, "red": 409},
+  {"n": 13, "par": 4, "hcp": 6, "black": 409, "white": 387, "yellow": 365, "blue": 321, "red": 278},
+  {"n": 14, "par": 3, "hcp": 14, "black": 194, "white": 164, "yellow": 155, "blue": 117, "red": 96},
+  {"n": 15, "par": 5, "hcp": 12, "black": 489, "white": 479, "yellow": 457, "blue": 381, "red": 353},
+  {"n": 16, "par": 4, "hcp": 16, "black": 348, "white": 313, "yellow": 298, "blue": 270, "red": 233},
+  {"n": 17, "par": 3, "hcp": 18, "black": 145, "white": 137, "yellow": 131, "blue": 108, "red": 104},
+  {"n": 18, "par": 4, "hcp": 4, "black": 420, "white": 395, "yellow": 360, "blue": 338, "red": 272}
+ ]
+}

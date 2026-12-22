@@ -1,0 +1,39 @@
+{
+ "id": "westcliffs",
+ "nom": "West Cliffs Golf Links",
+ "club_court": "West Cliffs",
+ "court": "West Cliffs",
+ "ville": "Óbidos",
+ "cle": "golfWestCliffs",
+ "osm": {
+  "fichier": "west-cliffs-golf-course-r12104547.osm",
+  "rel": "12104547"
+ },
+ "zone": "Centre du Portugal",
+ "pays": "Portugal",
+ "region": "Centre du Portugal",
+ "relief": "pt",
+ "borner_departs": true,
+ "tel": "+351262249880",
+ "note_carte": "Le club numérote ses départs 63, 59, 55, 51 et 47 : ils sont rangés sous noir, blanc, jaune, bleu et rouge.",
+ "trous": {
+  "1": "1421070118",
+  "2": "1421070119",
+  "3": "1421458709",
+  "4": "1421151324",
+  "5": "1421070121",
+  "6": "1421072278",
+  "7": "1421144515",
+  "8": "1421072274",
+  "9": "1421144524",
+  "10": "1421142012",
+  "11": "1421458700",
+  "12": "1421142014",
+  "13": "1421469389",
+  "14": "1421149337",
+  "15": "1421458705",
+  "16": "1421142008",
+  "17": "1421150479",
+  "18": "1421149333"
+ }
+}

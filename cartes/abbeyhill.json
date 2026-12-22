@@ -1,0 +1,39 @@
+{
+ "parcours": "abbeyhill",
+ "nom": "Abbey Hill Golf Centre",
+ "lieu": "Milton Keynes (Buckinghamshire), Angleterre",
+ "site": "https://abbeyhillgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32316-abbey-hill-golf-centre-main-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "white": 294, "yellow": 272, "red": 271},
+  {"n": 2, "par": 4, "hcp": 4, "white": 352, "yellow": 343, "red": 333},
+  {"n": 3, "par": 3, "hcp": 10, "white": 160, "yellow": 154, "red": 118},
+  {"n": 4, "par": 5, "hcp": 6, "white": 453, "yellow": 429, "red": 368},
+  {"n": 5, "par": 4, "hcp": 8, "white": 325, "yellow": 315, "red": 300},
+  {"n": 6, "par": 4, "hcp": 14, "white": 286, "yellow": 272, "red": 231},
+  {"n": 7, "par": 4, "hcp": 2, "white": 348, "yellow": 303, "red": 268},
+  {"n": 8, "par": 3, "hcp": 18, "white": 129, "yellow": 115, "red": 101},
+  {"n": 9, "par": 5, "hcp": 12, "white": 469, "yellow": 433, "red": 422},
+  {"n": 10, "par": 4, "hcp": 7, "white": 372, "yellow": 339, "red": 326},
+  {"n": 11, "par": 4, "hcp": 1, "white": 361, "yellow": 338, "red": 306},
+  {"n": 12, "par": 3, "hcp": 11, "white": 152, "yellow": 149, "red": 125},
+  {"n": 13, "par": 4, "hcp": 3, "white": 347, "yellow": 337, "red": 320},
+  {"n": 14, "par": 5, "hcp": 13, "white": 408, "yellow": 401, "red": 377},
+  {"n": 15, "par": 4, "hcp": 17, "white": 278, "yellow": 267, "red": 239},
+  {"n": 16, "par": 4, "hcp": 9, "white": 331, "yellow": 322, "red": 308},
+  {"n": 17, "par": 3, "hcp": 15, "white": 123, "yellow": 113, "red": 96},
+  {"n": 18, "par": 4, "hcp": 5, "white": 344, "yellow": 334, "red": 286}
+ ]
+}

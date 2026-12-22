@@ -1,0 +1,39 @@
+{
+ "id": "silvermere",
+ "nom": "Silvermere Golf Club",
+ "club_court": "Silvermere",
+ "court": "Silvermere",
+ "ville": "Cobham",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfSilvermere",
+ "osm": {
+  "fichier": "silvermere-w253833786.osm",
+  "way": "253833786"
+ },
+ "trous": {
+  "1": "1006787192",
+  "2": "1006939385",
+  "3": "1006939384",
+  "4": "1006787193",
+  "5": "238946054",
+  "6": "238946064",
+  "7": "1006765883",
+  "8": "238946057",
+  "9": "238946053",
+  "10": "1006774132",
+  "11": "1006778575",
+  "12": "1006778583",
+  "13": "1006778591",
+  "14": "1006778599",
+  "15": "1006787164",
+  "16": "1006787174",
+  "17": "1006787183",
+  "18": "1006787191"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441932584300"
+}

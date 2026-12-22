@@ -1,0 +1,38 @@
+{
+ "id": "westerham",
+ "nom": "Westerham Golf Club",
+ "club_court": "Westerham",
+ "court": "Westerham",
+ "ville": "Westerham",
+ "zone": "Kent",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfWesterham",
+ "osm": {
+  "fichier": "westerham-golf-club-w5081162.osm",
+  "way": "5081162"
+ },
+ "trous": {
+  "1": "672779982",
+  "2": "672953153",
+  "3": "672953159",
+  "4": "672957526",
+  "5": "675263997",
+  "6": "675261100",
+  "7": "675261102",
+  "8": "673237463",
+  "9": "672975724",
+  "10": "673237474",
+  "11": "673237465",
+  "12": "673237578",
+  "13": "673237464",
+  "14": "673237939",
+  "15": "675261093",
+  "16": "675261095",
+  "17": "675261098",
+  "18": "673233833"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441959567100"
+}
