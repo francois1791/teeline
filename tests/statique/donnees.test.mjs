@@ -88,17 +88,6 @@ for (const [id, P] of Object.entries(PARCOURS)) {
   });
 }
 
-test('Le Phare : relief LiDAR (dem_mesh.f32) complet et de la même taille que la grille, sinon l\'app l\'ignore sans rien dire', () => {
-  const D = lire('data.json');
-  const f = fs.readFileSync(path.join(DEPOT, 'lidar', 'phare', 'dem_mesh.f32'));
-  const v = new Float32Array(f.buffer, f.byteOffset, f.length / 4);
-  assert.equal(v.length, D.dem.w * D.dem.h, 'carte.js remplace le relief seulement si les tailles sont égales');
-  let mauvais = 0, min = Infinity, max = -Infinity;
-  for (const x of v) { if (!Number.isFinite(x) || x < -5 || x > 200) mauvais++; else { min = Math.min(min, x); max = Math.max(max, x); } }
-  assert.equal(mauvais, 0, `${mauvais} points sans altitude valable`);
-  assert.ok(max - min > 10, `relief plat ? (${min} à ${max} m)`);
-});
-
 test('Le Phare : fichiers LiDAR lisibles (JSON valides)', () => {
   for (const f of fs.readdirSync(path.join(DEPOT, 'lidar', 'phare')).filter(f => f.endsWith('.json')))
     assert.doesNotThrow(() => JSON.parse(fs.readFileSync(path.join(DEPOT, 'lidar', 'phare', f), 'utf8')), f);

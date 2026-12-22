@@ -4,15 +4,14 @@ import { test, expect, sansErreur, rapide, couperServices, marche, versLatLon, g
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { DEPOT } from '../outils/aide.mjs';
+import { siteModifiable } from '../outils/site-modifiable.mjs';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'service worker et mode avion testés avec Chromium');
 test.use({ ...rapide, serviceWorkers: 'allow' });
 
-const attendreCache = (page, n) => page.waitForFunction(async n => {
-  const ks = await caches.keys(); let t = 0;
-  for (const k of ks) t += (await (await caches.open(k)).keys()).length;
-  return t >= n;
-}, n, { timeout: 60_000, polling: 500 });
+// Les copies gardées par l'app. Attention : page.waitForFunction n'attend pas une fonction « async » (elle rend la main tout de suite) ; expect.poll, si.
+const boites = page => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
+const attendreCache = (page, n) => expect.poll(async () => Object.values(await boites(page)).reduce((a, x) => a + x, 0), { timeout: 60_000, message: `au moins ${n} fichiers gardés` }).toBeGreaterThanOrEqual(n);
 
 test('app principale (celle que l\'app iPhone embarque) : après une 1re visite, tout marche sans réseau, même un parcours jamais ouvert', async ({ page, context, journal }) => {
   await page.goto('/');
@@ -20,9 +19,9 @@ test('app principale (celle que l\'app iPhone embarque) : après une 1re visite,
   await attendreCache(page, 30);
   await context.setOffline(true);
   await page.goto('/?golf=chiberta');
-  await page.waitForFunction(() => document.body.className === 'menu' && !document.querySelector('#load:not([hidden])'), null, { timeout: 30_000 });
+  await page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 30_000 });
   await page.locator('#start').click();
-  await expect(page.locator('body')).toHaveClass('game');
+  await expect(page.locator('body')).toHaveClass(/\bgame\b/);
   await context.setOffline(false);
   journal.console = journal.console.filter(t => !/ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(t));
   sansErreur(journal);
@@ -32,10 +31,10 @@ test('bêta, iPhone qui recharge l\'app en mode avion pendant la partie : la par
   await page.goto('/beta/?golf=phare');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); // la 1re visite n'est pas encore sous le contrôle du service worker
-  await page.waitForFunction(() => document.body.className === 'menu' && !document.querySelector('#load:not([hidden])'), null, { timeout: 30_000 });
+  await page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 30_000 });
   await page.getByRole('radiogroup', { name: '1er trou' }).getByRole('radio', { name: '1', exact: true }).click().catch(() => {});
   await page.locator('#start').click();
-  await expect(page.locator('body')).toHaveClass('game');
+  await expect(page.locator('body')).toHaveClass(/\bgame\b/);
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
   await coup(page);
   await page.waitForTimeout(1500); // fichiers chargés juste après l'affichage (relief, styles)
@@ -55,7 +54,7 @@ test('bêta : un parcours jamais ouvert, sans réseau, le dit clairement ; ouver
   const id = Object.keys(catalogue()).find(i => !GOLFS[i]); // un parcours ajouté après les 4 premiers
   test.skip(!id, 'cette copie de l\'app n\'a que les 4 premiers parcours');
   const c = catalogue()[id];
-  const pret = () => page.waitForFunction(() => document.body.className === 'menu' && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
+  const pret = () => page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
   await page.goto('/beta/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); // la 1re visite n'est pas encore sous le contrôle du service worker
@@ -83,7 +82,7 @@ test('bêta : un parcours jamais ouvert, sans réseau, le dit clairement ; ouver
   await pret();
   await expect(page.locator('html')).toHaveClass(/\bcarteL\b/);
   await page.locator('#start').click();
-  await expect(page.locator('body')).toHaveClass('game');
+  await expect(page.locator('body')).toHaveClass(/\bgame\b/);
   await context.setOffline(false);
   journal.console = journal.console.filter(t => !/ERR_INTERNET_DISCONNECTED|Failed to load resource|chargement du parcours/.test(t));
   sansErreur(journal);
@@ -96,7 +95,7 @@ import importlib.util, json
 s = importlib.util.spec_from_file_location('b', ${JSON.stringify(path.join(DEPOT, 'beta', 'bascule.py'))})
 m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 print(json.dumps(m.CACHE + ['fonts/%s.woff2' % p for p in m.POLICES]))`], { encoding: 'utf8' })));
-  const pret = () => page.waitForFunction(() => document.body.className === 'menu' && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
+  const pret = () => page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
   const absents = () => [...new Set(journal.requetes.map(u => new URL(u)).filter(u => u.hostname === '127.0.0.1').map(u => u.pathname))]
     .map(p => p.replace(/^\/beta\//, '/').replace(/^\//, '')).map(p => p === '' ? './' : p)
     .filter(p => !cache.has(p) && !cache.has(p.replace(/^index\.html$/, './')) && p !== 'sw.js' && !/^(beta\/)?(manifest\.webmanifest|icon-512\.png)$/.test(p));
@@ -107,7 +106,7 @@ print(json.dumps(m.CACHE + ['fonts/%s.woff2' % p for p in m.POLICES]))`], { enco
   await pret();
   await page.waitForTimeout(1500);
   await page.locator('#start').click();
-  await expect(page.locator('body')).toHaveClass('game');
+  await expect(page.locator('body')).toHaveClass(/\bgame\b/);
   await page.waitForTimeout(1500);
   expect(absents(), 'fichiers chargés par l\'accueil ou par Le Phare, absents de la liste hors ligne de la bascule').toEqual([]);
   // 2. les autres parcours : seuls leurs propres fichiers (données, tracé, carte LiDAR) peuvent manquer à la liste ;
@@ -120,4 +119,67 @@ print(json.dumps(m.CACHE + ['fonts/%s.woff2' % p for p in m.POLICES]))`], { enco
   }
   const duParcours = p => autres.some(g => p.startsWith(`lidar/${g}/`) || p === catalogue()[g].file || p === `traces/${g}.svg` || p.startsWith(`cartes/${g}`));
   expect(absents().filter(p => !duParcours(p)), 'fichiers du code de l\'app absents de la liste hors ligne de la bascule').toEqual([]);
+});
+
+// P-17, creusé le 22 décembre. GitHub Pages laisse le navigateur garder chaque fichier 10 minutes. Si une nouvelle version sortait pendant
+// ce temps, la nouvelle page se servait des anciens modules : une fonction manquait, et l'app ne s'ouvrait plus jusqu'à la fin des 10 minutes.
+test('bêta : une mise en ligne juste après une ouverture ne mélange pas deux versions, l\'app s\'ouvre', async () => {
+  const site = await siteModifiable(test.info().project.use);
+  try {
+    const page = await site.contexte.newPage(), erreurs = [];
+    page.on('pageerror', e => erreurs.push(e.message));
+    const accueil = page.locator('#pickList .hL').first();
+    await page.goto(`${site.adresse}/beta/`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await expect(accueil).toBeVisible();
+    // la mise en ligne : un module gagne une fonction, et la page s'en sert
+    const enLigne = nom => {
+      site.ecrire('beta/clubs.js', `${site.lire('beta/clubs.js')}\nexport const ${nom}=1;\n`);
+      site.ecrire('beta/index.html', site.lire('beta/index.html').replace(/import \{(?:NEUF\w*,)?CLUB,/, `import {${nom},CLUB,`));
+      site.ecrire('beta/sw.js', site.lire('beta/sw.js').replace(/tee-line-beta-v\d+/, 'tee-line-beta-v' + (900 + nom.length)));
+      expect(site.lire('beta/index.html')).toContain(`import {${nom},CLUB,`);
+    };
+    enLigne('NEUF');
+    await page.reload();
+    await expect(accueil, 'la nouvelle version s\'ouvre').toBeVisible({ timeout: 15_000 });
+    expect(await page.content()).toContain('import {NEUF,CLUB,');
+    expect(erreurs, 'sans erreur').toEqual([]);
+    // sans le service worker (première visite, navigation privée), la page répare elle-même : elle redemande tout et se recharge
+    await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); });
+    await page.reload();
+    await expect(accueil).toBeVisible();
+    await page.evaluate(() => sessionStorage.removeItem('tee.melange')); // elle ne se recharge qu'une fois par minute, pour ne jamais tourner en rond
+    enLigne('NEUF2');
+    await page.goto(`${site.adresse}/beta/?essai=2`);
+    await expect(accueil, 'réparée toute seule').toBeVisible({ timeout: 15_000 });
+    expect(await page.content()).toContain('import {NEUF2,CLUB,');
+  } finally { await site.fermer(); }
+});
+
+test('bêta : un parcours déjà ouvert marche encore sans réseau après une mise à jour de l\'app, carte complète', async () => {
+  const site = await siteModifiable(test.info().project.use, { garde: 1 }); // le navigateur ne garde rien : seule compte la mémoire de l'app
+  try {
+    const golf = 'hossegor', pret = p => p.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
+    let page = await site.contexte.newPage();
+    await page.goto(`${site.adresse}/beta/`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.goto(`${site.adresse}/beta/?golf=${golf}`);
+    await pret(page);
+    await page.waitForTimeout(1500); // les copies se rangent
+    await page.close();
+    // l'app change de version ; le joueur n'ouvre que l'accueil
+    site.ecrire('beta/sw.js', site.lire('beta/sw.js').replace(/tee-line-beta-v\d+/, 'tee-line-beta-v999'));
+    page = await site.contexte.newPage();
+    await page.goto(`${site.adresse}/beta/`);
+    await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
+    await expect.poll(async () => Object.keys(await boites(page)).filter(k => k.startsWith('tee-line-beta-')), { message: 'la nouvelle version a remplacé l\'ancienne' }).toEqual(['tee-line-beta-v999']);
+    await page.close();
+    // au golf, sans réseau
+    await site.contexte.setOffline(true);
+    page = await site.contexte.newPage();
+    await page.goto(`${site.adresse}/beta/?golf=${golf}`);
+    await pret(page);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('carteL')), 'la carte complète, pas la carte de secours').toBe(true);
+  } finally { await site.fermer(); }
 });

@@ -15,15 +15,18 @@ test('partie complète de 9 trous à L\'Impératrice : score, carte de score et 
     await expect(page.locator('#gTagT')).toHaveText(new RegExp(`Trou ${h.n}$`, 'i'));
     await expect(page.locator('#gTagP')).toHaveText(new RegExp(`Par ${h.par}$`, 'i'));
     await jouerTrou(page, id, h.n);
+    await expect(page.locator('#remV'), 'à la place de la distance').toHaveText('Trou fini');
+    await expect(page.locator('#remS')).toHaveText('3 coups');
+    await expect(page.locator('#sVal'), 'le score du trou, en grand').toBeVisible();
     await expect(page.locator('#sVal')).toHaveText('3');
+    await expect(page.locator('#sLab')).toHaveText({ 0: 'Par', '-1': 'Birdie', '-2': 'Eagle' }[3 - h.par]);
     await expect(page.locator('#nextTee')).toContainText(h.n < D.holes.length ? `Trou ${h.n + 1}` : 'Fin de partie');
     await page.locator('#nextTee').click();
   }
   // Fin de partie : 27 coups pour un par 29 → −2
   await expect(page.locator('#sheet')).toBeVisible();
   await expect(page.locator('#sheetH')).toHaveText('Partie terminée');
-  await expect(page.locator('#endBox')).toContainText('27');
-  await expect(page.locator('#score .scTot')).toContainText('27');
+  await expect(page.locator('#shChr .shBig'), 'le total et l\'écart au par, en grand').toHaveText(/^27\s*−2$/);
   const G = await etatPartie(page, id);
   expect(Object.keys(G.done).length, 'trous finis').toBe(9);
   expect(G.fin, 'heure de fin enregistrée').toBeTruthy();
@@ -52,8 +55,8 @@ test('fermeture brutale en pleine partie : tout est retrouvé à la réouverture
   await page2.goto(`${CHEMIN}?golf=phare`);
   await reprendre(page2, /Trou 1 · 2 coups/);
   await expect(page2.locator('#gTagT')).toHaveText(/Trou 1$/i);
-  await expect(page2.locator('#sVal')).toHaveText('2');
   const apres = await etatPartie(page2, 'phare');
+  expect(apres.strokes[1], 'le compte des coups').toBe(2);
   expect(apres.shots).toEqual(avant.shots);
   // et depuis l'accueil, la ligne du haut propose de reprendre
   await page2.goto(CHEMIN);
@@ -96,12 +99,12 @@ test('« Annuler » juste après un coup noté : le coup est retiré, puis on pe
   const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
   await coup(page);
   await expect(page.locator('#remN')).toHaveText('1er coup noté');
-  await expect(page.locator('#sVal')).toHaveText('1');
+  expect(await notes()).toBe(1);
   await expect(page.locator('#undoB')).toBeVisible();
   await page.locator('#undoB').click();
   await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/);
-  await expect(page.locator('#sVal')).toHaveText('0');
   expect(await notes(), 'coup retiré').toBe(0);
+  expect((await etatPartie(page, 'phare')).strokes[1], 'plus rien dans le compte').toBeFalsy();
   await coup(page);
   await expect(page.locator('#remN')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);

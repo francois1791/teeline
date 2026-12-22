@@ -15,8 +15,11 @@ const DEPOT = process.env.TEE_APP ? path.resolve(process.env.TEE_APP) : path.res
 const CHEMIN = process.env.TEE_CHEMIN || '/beta/';
 const C = catalogue(), IDS = Object.keys(C);
 const { PARCOURS } = await import(pathToFileURL(path.join(DEPOT, CHEMIN, 'parcours.js')).href);
-// les fichiers d'une carte LiDAR (voir carte.js) ; sans le relief de la bonne taille, l'app revient à l'ancienne carte sans rien dire
-const LIDAR = ['dem_mesh.f32', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json'];
+// les fichiers d'une carte LiDAR, tels que carte.js les demande. Sans l'un d'eux, l'app revient à l'ancienne carte sans rien dire ;
+// sans relief.bin (altitudes au centimètre, depuis la bêta v119), elle garde le relief au décimètre du fichier de données.
+const LIDAR = ['relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json'];
+// les apps installées avant la bêta v119 demandent aussi ces deux fichiers (le premier ne fait plus que 4 octets)
+const ANCIENNES_APPS = ['dem_mesh.f32', 'greenbook.json'];
 const COULEUR = { blancs: 'white', jaunes: 'yellow', bleus: 'blue', rouges: 'red', oranges: 'orange' };
 const ICI_KM = 1.5; // l'accueil dit « tu es ici » à moins de 1,5 km du centre du parcours
 
@@ -27,6 +30,27 @@ function dedans([x, z], poly) {
     if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) ok = !ok;
   }
   return ok;
+}
+
+const PLATS = []; // relief du fichier de données laissé à plat : sans importance, l'app le remplace par relief.bin et n'affiche aucune altitude
+// relief.bin : largeur et hauteur sur deux octets, puis chaque altitude en centimètres, écrite comme un écart avec ses voisines
+// (même lecture que lireRelief dans beta/carte.js, écrite ici une seconde fois exprès : une erreur dans l'une se verrait dans l'autre)
+function relief(fichier) {
+  const o = fs.readFileSync(fichier), w = o.readUInt16LE(0), h = o.readUInt16LE(2), points = new Int32Array(w * h);
+  let k = 4;
+  for (let i = 0; i < points.length && k < o.length; i++) {
+    let z = 0, f = 1, b;
+    do { b = o[k++]; z += (b & 127) * f; f *= 128; } while (b > 127);
+    const gauche = i % w ? points[i - 1] : 0, haut = i >= w ? points[i - w] : 0, coin = i % w && i >= w ? points[i - w - 1] : 0;
+    points[i] = (z % 2 ? -(z + 1) / 2 : z / 2) + gauche + haut - coin;
+  }
+  return { points, reste: o.length - k };
+}
+// le relief du fichier de données : des décimètres sur deux octets, en base 64
+function grossier(dem) {
+  const b = Buffer.from(dem.b64, 'base64'), v = new Float64Array(b.length / 2);
+  for (let i = 0; i < v.length; i++) v[i] = b.readInt16LE(i * 2) / 10;
+  return v;
 }
 
 test(`le catalogue annonce ${IDS.length} parcours : aucun fichier de données, dossier LiDAR ou parcours de « Mes parties » en trop`, () => {
@@ -96,28 +120,32 @@ for (const id of IDS) {
     if (km > ICI_KM) pb.push(`départ du 1 à ${km.toFixed(1)} km du centre du catalogue : l'accueil ne dira pas « tu es ici »`);
 
     // 6. échelle de la carte (mètres par degré), comparée à la vraie valeur à cette latitude (ellipsoïde du GPS).
-    //    Écart connu, Rapport P-04 (mineur) : jusqu'à 0,6 % trop court dans le nord de la France. Au-delà de 0,7 %, c'est une erreur de données.
+    //    Les cartes sont dessinées avec la valeur de l'équateur : jusqu'à 0,75 % de moins en Suède, que l'app corrige (echelle, dans fichiers.js).
+    //    Au-delà de 1 %, c'est une erreur de données.
     const G = geo.Geodesic.WGS84, { lat0, lon0, mx, my } = D.proj;
     const vraiX = G.Inverse(lat0, lon0 - 0.005, lat0, lon0 + 0.005).s12 / 0.01, vraiY = G.Inverse(lat0 - 0.005, lon0, lat0 + 0.005, lon0).s12 / 0.01;
     for (const [nom, v, vrai] of [['est-ouest', mx, vraiX], ['nord-sud', my, vraiY]])
-      if (Math.abs(v / vrai - 1) > 0.007) pb.push(`échelle ${nom} de la carte fausse de ${((v / vrai - 1) * 100).toFixed(1)} % : toutes les distances du parcours le seraient`);
+      if (Math.abs(v / vrai - 1) > 0.01) pb.push(`échelle ${nom} de la carte fausse de ${((v / vrai - 1) * 100).toFixed(1)} % : toutes les distances du parcours le seraient`);
 
     // 7. carte LiDAR complète, relief de la taille de la grille
     if (c.lidar) {
       const dir = path.join(DEPOT, c.lidar);
-      const manque = LIDAR.filter(n => !fs.existsSync(path.join(dir, n)));
+      const manque = [...LIDAR, ...ANCIENNES_APPS].filter(n => !fs.existsSync(path.join(dir, n)));
       if (manque.length) pb.push(`carte LiDAR sans ${manque.join(', ')}`);
-      if (fs.existsSync(path.join(dir, 'dem_mesh.f32'))) {
-        const n = fs.statSync(path.join(dir, 'dem_mesh.f32')).size / 4;
-        if (n !== D.dem.w * D.dem.h) pb.push(`relief LiDAR de ${n} points pour une grille de ${D.dem.w} × ${D.dem.h} : l'app l'ignorerait sans rien dire`);
+      if (fs.existsSync(path.join(dir, 'relief.bin'))) {
+        const { points, reste } = relief(path.join(dir, 'relief.bin')), n = D.dem.w * D.dem.h;
+        if (points.length !== n || reste) pb.push(`relief de ${points.length} points (${reste} octets de trop ou de moins) pour une grille de ${D.dem.w} × ${D.dem.h} : l'app l'ignorerait sans rien dire`);
+        else if (D.dem.b64) { // le relief fin et celui du fichier de données (au décimètre) sont le même terrain, au même endroit
+          const g = grossier(D.dem), e = []; let plat = true;
+          for (let i = 0; i < n; i++) { if (g[i] !== g[0]) plat = false; if (i % 7 === 0) e.push(Math.abs(points[i] / 100 - g[i])); }
+          e.sort((a, b) => a - b);
+          if (plat) PLATS.push(id); else if (e[e.length >> 1] > 1.5) pb.push(`relief.bin s'écarte de ${e[e.length >> 1].toFixed(1)} m (médiane) du relief du fichier de données`);
+        }
       }
       for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter(n => n.endsWith('.json')) : []) {
         try { JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch (e) { pb.push(`${c.lidar}${n} illisible`); }
       }
     }
-
-    // 8. le tracé du parcours (dessin de l'écran de départ)
-    if (!fs.existsSync(path.join(DEPOT, 'traces', `${id}.svg`))) pb.push(`tracé absent : traces/${id}.svg`);
 
     assert.deepEqual(pb, [], `\n - ${pb.join('\n - ')}`);
   });

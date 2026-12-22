@@ -219,27 +219,27 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     sansErreur(journal);
   });
 
-  test('« Vos données » s\'ouvre dans l\'app, et ‹ ramène à Tee Line (P-03)', async ({ page, journal }) => {
+  test('« Confidentialité » (en bas des réglages) s\'ouvre dans l\'app, et ‹ ramène à Tee Line (P-03)', async ({ page, journal }) => {
     await fauxIphone(page, 'prompt');
     await page.goto(CHEMIN);
     await page.locator('.memB').first().click();
     await expect(page.locator('#acc')).toBeVisible();
     let onglet = false; page.context().on('page', () => { onglet = true; });
-    await page.getByRole('link', { name: 'Vos données' }).click();
+    await page.getByRole('link', { name: 'Confidentialité' }).click();
     await page.waitForURL(/confidentialite\.html$/);
     await expect(page.getByRole('heading', { name: 'Vos données' })).toBeVisible();
     expect(onglet, 'pas de nouvel onglet').toBe(false);
-    await page.locator('.back').click();
+    await page.locator('.back').filter({ visible: true }).click(); // la page a une flèche par langue, une seule se voit
     await page.waitForURL(u => !/confidentialite/.test(u.href));
     await expect(page.locator('#pickList .hL').first()).toBeVisible();
     sansErreur(journal);
   });
 
-  test('dans un navigateur, « Vos données » garde son nouvel onglet', async ({ page, journal }) => {
+  test('dans un navigateur, « Confidentialité » garde son nouvel onglet', async ({ page, journal }) => {
     await page.goto(CHEMIN);
     await page.locator('.memB').first().click();
     await expect(page.locator('#acc')).toBeVisible();
-    const [onglet] = await Promise.all([page.context().waitForEvent('page'), page.getByRole('link', { name: 'Vos données' }).click()]);
+    const [onglet] = await Promise.all([page.context().waitForEvent('page'), page.getByRole('link', { name: 'Confidentialité' }).click()]);
     await onglet.waitForLoadState();
     expect(onglet.url()).toMatch(/confidentialite\.html$/);
     expect(page.url()).not.toMatch(/confidentialite/);

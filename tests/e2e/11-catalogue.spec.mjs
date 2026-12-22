@@ -24,9 +24,8 @@ for (const [id, c] of Object.entries(catalogue())) {
     const vrai = distanceVraie(ici, versLatLon(id, drapeau(id, 1)));
     await gps(page, ici);
     await expect(page.locator('#gTagG')).toHaveClass(/\bok\b/);
-    // Rapport P-04 (mineur) : les distances sont un peu courtes, jusqu'à 0,6 % dans le nord de la France. Au-delà, c'est un autre défaut.
     await expect.poll(async () => Math.abs(await distanceAffichee(page) - vrai), { message: `distance au drapeau, ${Math.round(vrai)} m en vrai`, timeout: 8000 })
-      .toBeLessThanOrEqual(1 + 0.007 * vrai);
+      .toBeLessThanOrEqual(1);
     await coup(page);
     await expect(page.locator('#remN')).toHaveText('1er coup noté');
     expect((await etatPartie(page, id))?.shots?.[1]?.length ?? 0, 'balle marquée').toBe(1);

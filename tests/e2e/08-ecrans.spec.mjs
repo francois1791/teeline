@@ -166,7 +166,7 @@ test('captures des autres écrans : accueil, liste des parcours, compte, carte d
   await page.goto(CHEMIN);
   await expect(page.locator('#pickList .hL').first()).toBeVisible();
   await capture(page, 'ecrans/1-accueil.png');
-  await page.getByRole('button', { name: /^Parcours/ }).first().click();
+  await page.getByRole('button', { name: /^Les parcours/ }).first().click();
   await page.waitForTimeout(600);
   await capture(page, 'ecrans/2-liste-des-parcours.png');
   await page.goto(CHEMIN);
@@ -174,7 +174,7 @@ test('captures des autres écrans : accueil, liste des parcours, compte, carte d
   await page.waitForTimeout(600);
   await capture(page, 'ecrans/3-espace-membre.png');
   await page.goto(`${CHEMIN}?golf=chiberta`);
-  await page.waitForFunction(() => document.body.className === 'menu');
+  await page.waitForFunction(() => document.body?.classList.contains('menu'));
   await demarrerPartie(page);
   await page.locator('#bOpt').click();
   await page.waitForTimeout(400);

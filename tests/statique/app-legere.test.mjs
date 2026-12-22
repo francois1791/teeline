@@ -33,10 +33,10 @@ test('outils/www-leger.mjs : ne laisse dans l\'app que les parcours de la liste 
     for (const d of ['outils', 'beta', 'www/traces', 'www/lidar/phare', 'www/lidar/ailleurs', 'www/cartes', 'www/beta']) fs.mkdirSync(path.join(t, d), { recursive: true });
     fs.copyFileSync(path.join(DEPOT, 'outils', 'www-leger.mjs'), path.join(t, 'outils', 'www-leger.mjs'));
     fs.copyFileSync(path.join(DEPOT, 'beta', 'bascule.py'), path.join(t, 'beta', 'bascule.py'));
-    for (const f of ['index.html', 'data.json', 'data-chiberta.json', 'data-ailleurs.json', 'traces/phare.svg', 'traces/ailleurs.svg', 'lidar/phare/ao.png', 'lidar/ailleurs/ao.png', 'cartes/ailleurs.json', 'beta/index.html', 'beta/fichiers.js'])
+    for (const f of ['index.html', 'data.json', 'data-chiberta.json', 'data-ailleurs.json', 'traces/phare.svg', 'lidar/phare/ao.png', 'lidar/ailleurs/ao.png', 'cartes/ailleurs.json', 'beta/index.html', 'beta/fichiers.js'])
       fs.writeFileSync(path.join(t, 'www', f), 'x');
     execFileSync('node', [path.join(t, 'outils', 'www-leger.mjs')], { encoding: 'utf8' });
     const reste = fs.readdirSync(path.join(t, 'www'), { recursive: true }).map(String).filter(f => fs.statSync(path.join(t, 'www', f)).isFile()).sort();
-    assert.deepEqual(reste, ['beta/fichiers.js', 'beta/index.html', 'data-chiberta.json', 'data.json', 'index.html', 'lidar/phare/ao.png', 'traces/phare.svg']);
+    assert.deepEqual(reste, ['beta/fichiers.js', 'beta/index.html', 'data-chiberta.json', 'data.json', 'index.html', 'lidar/phare/ao.png', 'traces/phare.svg'].sort());
   } finally { fs.rmSync(t, { recursive: true, force: true }); }
 });

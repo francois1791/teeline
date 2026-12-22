@@ -2,7 +2,8 @@
 // Une clé « secrète » publiée sur GitHub donne les pleins pouvoirs sur la base : c'est le contrôle le plus important.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import readline from 'node:readline';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,9 +29,11 @@ function jwtServiceRole(texte) {
   }
   return trouves;
 }
+// une vraie clé est tirée au hasard : une suite presque toute pareille (« AKIAAAAAAAAA… » dans un relief en base 64) n'en est pas une
+const auHasard = t => new Set(t).size > 8;
 function chercher(texte) {
   const r = [];
-  for (const [nom, re] of MOTIFS) for (const m of texte.matchAll(re)) r.push(`${nom} : ${m[0].slice(0, 14)}…`);
+  for (const [nom, re] of MOTIFS) for (const m of texte.matchAll(re)) if (/BEGIN/.test(m[0]) || auHasard(m[0])) r.push(`${nom} : ${m[0].slice(0, 14)}…`);
   for (const j of jwtServiceRole(texte)) r.push(`jeton service_role : ${j}`);
   return r;
 }
@@ -46,9 +49,13 @@ test('aucun secret dans les fichiers du dépôt', () => {
   assert.deepEqual(trouves, []);
 });
 
-test('aucun secret dans tout l\'historique git (même effacé depuis)', () => {
-  const trouves = chercher(git('log', '--all', '-p', '--no-color', '--no-ext-diff'));
-  assert.deepEqual([...new Set(trouves)], []);
+test('aucun secret dans tout l\'historique git (même effacé depuis)', async () => {
+  // L'historique dépasse 500 Mo de texte (les cartes) : il est lu ligne à ligne. Les fichiers de cartes, faits par nos outils, sont contrôlés plus haut, à leur dernière version.
+  const p = spawn('git', ['log', '--all', '-p', '--no-color', '--no-ext-diff', '--', '.', ':(exclude)lidar', ':(exclude)data*.json', ':(exclude)traces'], { cwd: DEPOT, stdio: ['ignore', 'pipe', 'inherit'] });
+  const trouves = new Set(); let lignes = 0;
+  for await (const l of readline.createInterface({ input: p.stdout, crlfDelay: Infinity })) { lignes++; for (const t of chercher(l)) trouves.add(t); }
+  assert.ok(lignes > 1000, 'historique lu');
+  assert.deepEqual([...trouves], []);
 });
 
 test('aucun fichier sensible suivi par git (.env, clés Apple, certificats)', () => {

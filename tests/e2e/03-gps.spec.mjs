@@ -15,9 +15,6 @@ async function allerAuTrou(page, n) {
   await expect(page.locator('#sheet')).toBeHidden();
 }
 
-// Rapport P-04 : sur ces parcours, au moins un trou est assez long pour que l'écart dépasse 1 m.
-const P04 = new Set(['phare', 'ilbarritz', 'chiberta']);
-
 // Ce que le joueur VOIT : un texte affiché à l'écran (pas seulement présent dans la page)
 const texteVisible = (page, re) => page.getByText(re).filter({ visible: true }).first();
 
@@ -48,12 +45,42 @@ for (const [id, g] of Object.entries(GOLFS)) {
     console.log(`${g.nom} : ${mesures.length} mesures, pire écart ${pire.ecart} m (trou ${pire.trou}, ${pire.vrai} m)`);
     sansErreur(journal);
     expect(mesures.length, 'tous les trous ont été parcourus').toBe(g.trous * 5);
-    // Rapport P-04 : l'app compte 110 574 m par degré de latitude (la valeur de l'équateur) au lieu d'environ 111 100 m ici :
-    // les distances sont trop courtes de 0,16 à 0,48 %, jusqu'à 1,8 m. Retirer la ligne suivante une fois corrigé.
-    test.fail(P04.has(id), 'Rapport P-04 : écart > 1 m sur les longues distances (constantes de projection)');
     for (const m of mesures) expect(Math.abs(m.ecart), `trou ${m.trou} à ${m.vrai} m : affiché ${m.affiche} m`).toBeLessThanOrEqual(1);
   });
 }
+
+// Rapport P-04, corrigé le 22 décembre : les cartes sont dessinées avec la longueur d'un degré à l'équateur. Plus un parcours est au nord,
+// plus les distances étaient courtes : 2 m sur 450 en France, 4 m sur 520 en Suède.
+for (const [id, trous] of [['ullna', [13, 1]], ['greeneaglenord', [16]]]) test(`dans le nord aussi, la distance est juste à 1 m près (${id})`, async ({ page, journal }) => {
+  await ouvrirParcours(page, id);
+  await demarrerPartie(page);
+  for (const n of trous) {
+    if (n > 1) await allerAuTrou(page, n); else if (trous[0] !== 1) await allerAuTrou(page, 1);
+    const pin = versLatLon(id, drapeau(id, n));
+    for (const p of marche(id, n, 4)) {
+      const ll = versLatLon(id, p), vrai = distanceVraie(ll, pin);
+      await gps(page, ll);
+      await expect.poll(async () => Math.abs(await distanceAffichee(page) - vrai), { message: `trou ${n}, à ${vrai.toFixed(1)} m`, timeout: 5000 }).toBeLessThanOrEqual(0.6);
+    }
+  }
+  sansErreur(journal);
+});
+
+test('en marchant, les chiffres de la distance roulent (ils ne sont pas redessinés d\'un coup) et VoiceOver lit la distance entière', async ({ page, journal }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  const [p0, p1] = marche('phare', 1, 8);
+  await gps(page, versLatLon('phare', p0));
+  await expect(page.locator('#remV .dg').first()).toBeVisible();
+  const chiffre = await page.locator('#remV .dg').first().elementHandle(), avant = await distanceAffichee(page);
+  await gps(page, versLatLon('phare', p1));
+  await expect.poll(() => distanceAffichee(page)).toBeLessThan(avant);
+  expect(await chiffre.evaluate(e => e.isConnected), 'la même colonne de chiffres tourne').toBe(true);
+  await expect(page.locator('#remV')).toHaveAttribute('role', 'img');
+  await expect(page.locator('#remV')).toHaveAttribute('aria-label', /^\d+ mètres$/);
+  sansErreur(journal);
+});
 
 test('un coup est enregistré à l\'endroit donné par le GPS, et le premier coup trop près du départ est signalé', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
@@ -162,18 +189,38 @@ test('localisation refusée : la partie reste jouable, et le joueur sait pourquo
   } finally { await ctx.close(); }
 });
 
-test('saut de GPS hors du golf en pleine partie : un toucher sur la carte ne doit pas déplacer la balle', async ({ page }) => {
+test('saut de GPS hors du golf en pleine partie : le point isolé est ignoré, et un toucher sur la carte ne déplace pas la balle (P-06)', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   const vrai = marche('phare', 1, 5)[2];
   await gps(page, versLatLon('phare', vrai));
   const d0 = await distanceAffichee(page);
   await gps(page, { latitude: 43.52, longitude: -1.50 }); // point aberrant à 4 km (réseau mobile)
+  await page.waitForTimeout(400);
+  expect(await distanceAffichee(page), 'la distance ne bouge pas').toBe(d0);
+  await expect(texteVisible(page, /hors du golf/i)).toHaveCount(0);
   const vue = page.locator('#view canvas').first();
   const b = await vue.boundingBox();
-  await expect(page.locator('#gpsPill')).toContainText(/km du golf/);
-  test.fail(true, 'Rapport P-06 : un point GPS hors du golf remet l\'app en mode démo ; un toucher place alors la balle.');
   await vue.click({ position: { x: b.width / 2, y: b.height * 0.3 } });
   await page.waitForTimeout(400);
-  await expect(page.locator('#remV')).toHaveAttribute('aria-label', `${d0} mètres`, { timeout: 3000 });
+  expect(await distanceAffichee(page), 'un toucher sur la carte ne place pas la balle').toBe(d0);
+  // un vrai point suivant est pris tout de suite
+  await gps(page, versLatLon('phare', marche('phare', 1, 5)[3]));
+  await expect.poll(() => distanceAffichee(page)).toBeLessThan(d0 - 20);
+  sansErreur(journal);
+});
+
+test('le joueur a vraiment quitté le golf : après 30 secondes sans un seul point sur le golf, l\'app le dit', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare');
+  await demarrerPartie(page);
+  await gps(page, versLatLon('phare', marche('phare', 1, 5)[2]));
+  await distanceAffichee(page);
+  const debut = Date.now();
+  await expect.poll(async () => { // le téléphone donne un point toutes les deux secondes, tous à 4 km
+    await gps(page, { latitude: 43.52 + (Date.now() % 9) * 1e-5, longitude: -1.50 });
+    await page.waitForTimeout(1800);
+    return page.locator('#remS').innerText(); // la ligne sous la distance
+  }, { timeout: 50_000, intervals: [1] }).toMatch(/hors du golf/i);
+  expect(Date.now() - debut, 'pas avant 25 secondes').toBeGreaterThan(25_000);
+  sansErreur(journal);
 });

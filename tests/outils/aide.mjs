@@ -98,10 +98,12 @@ export async function ouvrirAccueil(page, chemin = CHEMIN) {
   await expect(page.locator('#pickList .hL').first()).toBeVisible();
 }
 
+// L'écran affiché est un mot sur la page (body) : « menu » (écran de départ), « game » (partie), « explore » (Repérage).
+// D'autres mots peuvent s'y ajouter : « clubs » pour un joueur connecté, qui peut choisir son club (bêta v117).
 // Ouvre un parcours directement (comme un lien ?golf=…) et attend l'écran de départ
 export async function ouvrirParcours(page, id, chemin = CHEMIN) {
   await page.goto(`${chemin}?golf=${id}`);
-  await page.waitForFunction(() => document.body.className === 'menu', null, { timeout: 60_000 });
+  await page.waitForFunction(() => document.body?.classList.contains('menu'), null, { timeout: 60_000 });
   await expect(page.locator('#start')).toBeVisible();
   await expect(page.locator('#load')).toHaveCount(0, { timeout: 15_000 });
 }
@@ -112,13 +114,21 @@ export async function demarrerPartie(page, { trou: n = 1, trous = null } = {}) {
   if (trous) await reglages.getByRole('radiogroup', { name: 'Trous' }).getByRole('radio', { name: String(trous), exact: true }).click();
   if (n !== 1) await reglages.getByRole('radiogroup', { name: '1er trou' }).getByRole('radio', { name: String(n), exact: true }).click();
   await page.locator('#start').click();
-  await page.waitForFunction(() => document.body.className === 'game', null, { timeout: 30_000 });
+  await page.waitForFunction(() => document.body?.classList.contains('game'), null, { timeout: 30_000 });
   await expect(page.locator('#ball')).toBeVisible();
 }
 
-// GPS simulé : place le joueur (latitude / longitude) et attend que l'app ait pris le point
+// GPS simulé : place le joueur (latitude / longitude) et attend que l'app ait pris le point.
+// TEE_GPS=continu : le point est renvoyé deux fois par seconde, à 2 cm près, comme le fait un vrai téléphone. Sans cela, l'app ne reçoit
+// qu'un point par déplacement et les bugs que chaque nouveau point provoque restent invisibles (c'est ainsi que celui du Repérage avait échappé aux essais).
+const TICS = new WeakMap();
 export async function gps(page, ll, precision = 4) {
-  await page.context().setGeolocation({ ...ll, accuracy: precision });
+  const c = page.context(); clearInterval(TICS.get(c));
+  await c.setGeolocation({ ...ll, accuracy: precision });
+  if (process.env.TEE_GPS === 'continu') {
+    let k = 0; const t = setInterval(() => { c.setGeolocation({ ...ll, latitude: ll.latitude + (++k % 2) * 2e-7, accuracy: precision }).catch(() => clearInterval(t)); }, 500);
+    t.unref(); TICS.set(c, t);
+  }
   await page.waitForTimeout(120);
 }
 
@@ -208,13 +218,14 @@ export async function dansLeTrou(page) {
 // Réouverture de l'app : l'écran du parcours propose « Reprendre » (partie en cours).
 // Après un simple rechargement de la page, l'app revient directement dans la partie : les deux sont acceptés.
 export async function reprendre(page, texte) {
-  await expect(page.locator('body')).toHaveClass(/^(menu|game)$/);
+  await expect(page.locator('body')).toHaveClass(/\b(menu|game)\b/);
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 }); // le trait du chargement est parti
   await page.waitForTimeout(500);
-  if (await page.locator('body').getAttribute('class') === 'game') return;
+  if (/\bgame\b/.test(await page.locator('body').getAttribute('class'))) return;
   if (texte) await expect(page.locator('#menu')).toContainText(texte);
   await expect(page.locator('#resume')).toBeVisible();
   await page.locator('#resume').click();
-  await expect(page.locator('body')).toHaveClass('game');
+  await expect(page.locator('body')).toHaveClass(/\bgame\b/);
 }
 // Joue un trou en 3 coups : 2 balles enregistrées au GPS sur la ligne de jeu, puis dans le trou
 export async function jouerTrou(page, id, n) {

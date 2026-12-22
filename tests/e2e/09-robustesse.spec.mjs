@@ -11,7 +11,7 @@ async function retourPartie(page) {
     await page.waitForTimeout(1500); // un geste a pu lancer un changement de page (fondu) : on le laisse finir
     await page.evaluate(() => sessionStorage.clear()).catch(() => {});
     try { await page.goto(`${CHEMIN}?golf=phare`); } catch (e) { continue; }
-    await page.waitForFunction(() => /^(menu|game|explore)$/.test(document.body.className) && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => /\b(menu|game|explore)\b/.test(document.body?.className) && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
     if (await page.locator('body').getAttribute('class') === 'game') return;
     if (await page.locator('#resume').isVisible()) { await page.locator('#resume').click(); return; }
     if (await page.locator('#start').isVisible()) { await page.locator('#start').click(); return; }

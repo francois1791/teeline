@@ -29,8 +29,10 @@ m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 print(json.dumps(m.CACHE))`], { encoding: 'utf8' }))) : new Set();
 const duParcours = p => /^(data[^/]*\.json|traces\/|lidar\/)/.test(p);
 const C = A_LA_DEMANDE ? catalogue() : {};
-// les fichiers d'un parcours, tels que l'app les demande : données, tracé, carte LiDAR
-const fichiersDe = id => [`/${C[id].file}`, `/traces/${id}.svg`, ...fs.readdirSync(path.join(DEPOT, 'lidar', id)).map(f => `/lidar/${id}/${f}`)].sort();
+// les fichiers d'un parcours, tels que l'app les demande : ses données et sa carte LiDAR. Le dossier garde en plus dem_mesh.f32 (4 octets) et
+// greenbook.json pour les apps installées avant la bêta v119 ; celle-ci ne les lit pas (pas plus que les tracés traces/*.svg)
+const CARTE = ['ao.png', 'bunkers.json', 'canopy_vec.json', 'contours.json', 'hachures.json', 'labels.json', 'relief.bin'];
+const fichiersDe = id => [`/${C[id].file}`, ...CARTE.map(f => `/lidar/${id}/${f}`)].sort();
 const VERSION = A_LA_DEMANDE ? fs.readFileSync(path.join(DEPOT, 'beta', 'sw.js'), 'utf8').match(/const C='([^']+)'/)[1] : '';
 // un parcours que l'app n'emporte pas du tout, et un parcours dont elle n'emporte que les données (pas la carte LiDAR)
 const AILLEURS = Object.keys(C).find(id => C[id].lidar && !EMPORTES.has(C[id].file));
@@ -81,7 +83,7 @@ test('le banc a de quoi essayer : un parcours emporté, un parcours absent de l\
   expect(EMPORTES.has('data.json') && EMPORTES.has('lidar/phare/ao.png'), 'Le Phare est emporté en entier').toBe(true);
   expect(AILLEURS, 'un parcours absent de l\'app').toBeTruthy();
   expect(JAMAIS, 'un second parcours absent de l\'app').toBeTruthy();
-  expect(fichiersDe(AILLEURS).length, 'données + tracé + 8 fichiers de carte').toBe(10);
+  for (const p of fichiersDe(AILLEURS)) expect(fs.existsSync(path.join(DEPOT, p)), p).toBe(true);
 });
 
 test('accueil et parcours emporté (Le Phare) : rien n\'est demandé au site, rien n\'est gardé en plus', async ({ page, context, baseURL, journal }) => {
@@ -130,7 +132,7 @@ test('parcours jamais ouvert, sans réseau : « Pas de réseau » ; le réseau r
   expect((await gardes(page)) || [], 'rien n\'est gardé d\'un téléchargement raté').toEqual([]);
   S.reseau = true;
   await page.locator('#lRetry').click();
-  await page.waitForFunction(() => document.body.className === 'menu', null, { timeout: 60_000 });
+  await page.waitForFunction(() => document.body?.classList.contains('menu'), null, { timeout: 60_000 });
   await expect(page.locator('#load')).toHaveCount(0, { timeout: 15_000 });
   expect(await carteLidar(page)).toBe(true);
   await attendreGardes(page, JAMAIS, VERSION);
@@ -147,10 +149,10 @@ test('le site a changé : les copies gardées sont reprises en arrière-plan, et
   await ouvrirParcours(page, AILLEURS);
   await page.waitForTimeout(8500);
   expect(S.demandes, 'même version : aucun fichier retéléchargé').toEqual(['/beta/sw.js']);
-  // 2. le site annonce une nouvelle version et son tracé a changé : tout le parcours est repris, un fichier après l'autre
-  const trace = `/traces/${AILLEURS}.svg`;
+  // 2. le site annonce une nouvelle version et les données du parcours ont changé : tout le parcours est repris, un fichier après l'autre
+  const donnees = `/${C[AILLEURS].file}`;
   S.version = 'tee-line-beta-v999';
-  S.remplace[trace] = fs.readFileSync(path.join(DEPOT, trace), 'utf8').replace('<svg', '<svg data-essai="nouveau"');
+  S.remplace[donnees] = fs.readFileSync(path.join(DEPOT, donnees), 'utf8').replace('{', '{"essai":"nouveau",');
   S.demandes.length = 0;
   await ouvrirParcours(page, AILLEURS);
   expect(await carteLidar(page), 'pendant la mise à jour, le parcours s\'ouvre avec la copie d\'avant').toBe(true);
@@ -159,8 +161,8 @@ test('le site a changé : les copies gardées sont reprises en arrière-plan, et
   // 3. ouverture suivante, sans réseau : c'est la nouvelle copie qui est lue
   S.reseau = false;
   await ouvrirParcours(page, AILLEURS);
-  const lu = await page.evaluate(async t => (await (await import('./fichiers.js')).lire('..' + t)).text(), trace);
-  expect(lu, 'le tracé relu dans le téléphone est le nouveau').toContain('data-essai="nouveau"');
+  const lu = await page.evaluate(async t => (await (await import('./fichiers.js')).lire('..' + t)).text(), donnees);
+  expect(lu.slice(0, 40), 'les données relues dans le téléphone sont les nouvelles').toContain('"essai":"nouveau"');
   expect(await carteLidar(page)).toBe(true);
   sansErreurDApp(journal);
 });
@@ -174,7 +176,7 @@ test('un fichier de la carte manque sur le site : le parcours s\'ouvre quand mê
   expect(await carteLidar(page), 'carte LiDAR incomplète : on garde la carte d\'avant').toBe(false);
   await expect.poll(async () => ((await gardes(page)) || []).length, { timeout: 30_000 }).toBe(fichiersDe(AILLEURS).length - 1);
   expect((await gardes(page)).map(l => l.c), 'le fichier en erreur n\'est pas gardé').not.toContain(manque);
-  // le fichier revient : seul celui-là est demandé, les neuf autres viennent du téléphone
+  // le fichier revient : seul celui-là est demandé, les autres viennent du téléphone
   delete S.remplace[manque]; S.demandes.length = 0;
   await ouvrirParcours(page, AILLEURS);
   expect(await carteLidar(page), 'carte LiDAR complète').toBe(true);
@@ -194,7 +196,7 @@ test('parcours à moitié emporté (données dans l\'app, carte LiDAR à téléc
   await ouvrirParcours(page, A_MOITIE);
   expect(await carteLidar(page), 'avec du réseau : carte LiDAR téléchargée').toBe(true);
   const carte = fichiersDe(A_MOITIE).filter(p => p.startsWith('/lidar/'));
-  expect(S.demandes.filter(p => !p.endsWith('/sw.js')).sort(), 'seule la carte est téléchargée : les données et le tracé sont dans l\'app').toEqual(carte);
+  expect(S.demandes.filter(p => !p.endsWith('/sw.js')).sort(), 'seule la carte est téléchargée : les données sont dans l\'app').toEqual(carte);
   await expect.poll(async () => ((await gardes(page)) || []).map(l => l.c), { timeout: 30_000 }).toEqual(carte);
   sansErreurDApp(journal);
 });

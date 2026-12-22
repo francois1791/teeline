@@ -1,44 +1,90 @@
 // Compte joueur et envoi des parties, testés contre la BASE DE TEST LOCALE (vrai schéma, vraies règles d'accès,
 // vraies fonctions SQL), grâce au faux Supabase (outils/faux-supabase.mjs). Aucune donnée réelle, aucun e-mail envoyé :
 // les adresses finissent en .invalid (domaine réservé qui n'existe pas) et le code est toujours 123456.
-import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, versLatLon, marche, rapide, CHEMIN, jouerTrou, coup, gps } from '../outils/aide.mjs';
+import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, versLatLon, marche, rapide, CHEMIN, jouerTrou, coup, gps, GOLFS } from '../outils/aide.mjs';
 import { fauxSupabase, connecter } from '../outils/faux-supabase.mjs';
 
 test.use(rapide);
 
-async function ouvrirCompte(page) {
+// un mot de l'accueil « La ligne » : Reprendre, Espace membre (une fois connecté), Les parcours, Découvrir
+const mot = (page, nom) => page.locator('#pickList').getByRole('button', { name: nom });
+// les réglages : le carré en haut à droite de l'accueil
+async function ouvrirReglages(page) {
   await page.goto(CHEMIN);
-  await page.locator('.memB').first().click();
+  await page.locator('#pick .acctBtn').first().click();
   await expect(page.locator('#acc')).toBeVisible();
 }
+// la page du compte : le nom du joueur, dans les réglages
+async function ouvrirCompte(page) {
+  await ouvrirReglages(page);
+  await page.locator('#accMoi').click();
+  await expect(page.locator('#accOut')).toBeVisible();
+}
+// se connecter depuis les réglages déjà ouverts : adresse, puis code reçu « par e-mail »
+async function seConnecter(page, adresse, code = '123456') {
+  await page.locator('#accIn').click();
+  await page.locator('#accMail').fill(adresse);
+  await page.locator('#accSend').click();
+  await page.locator('#accCode').fill(code);
+}
+// « Espace membre », puis la partie, puis « Voir les coups »
+async function ouvrirPartie(page, id) {
+  await mot(page, 'Espace membre').click();
+  const ligne = page.locator(`#pickMb .mbP[data-a="partie"][data-v="${id}"]`);
+  await expect(ligne).toBeVisible();
+  if (await ligne.getAttribute('aria-expanded') !== 'true') await ligne.click();
+  await page.locator(`#pickMb [data-a="coups"][data-v="${id}"]`).click();
+  await expect(page.locator('#mp')).toBeVisible();
+}
+const enFile = page => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('tee.envoi.v1') || '{}')));
+// l'avertissement « envoi partie » dans la console est normal quand le serveur est en panne ou refuse une partie
+const sansAvertissementEnvoi = j => { const c = j.console.filter(t => !/envoi partie/.test(t)); j.console.length = 0; j.console.push(...c); };
 const parties = (faux, joueur) => faux.sql('select id, joueur, parcours, total, trous, scores, fin from public.parties where joueur = $1', [joueur]);
 
 test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse ; mauvais code expliqué en français', async ({ page, journal }) => {
   const faux = await fauxSupabase();
   await faux.brancher(page);
-  await ouvrirCompte(page);
+  await ouvrirReglages(page);
+  await page.locator('#accIn').click();
+  await page.locator('#accMail').fill('lea.martin');
+  await page.locator('#accSend').click();
+  await expect(page.locator('.accMsg')).toHaveText('Adresse e-mail invalide.');
+  expect(faux.journal.emails, 'une adresse mal écrite n\'envoie rien').toEqual([]);
   await page.locator('#accMail').fill('lea.martin@test.invalid');
   await page.locator('#accSend').click();
-  await expect(page.locator('#accBody')).toContainText('Code envoyé');
+  await expect(page.locator('#accTl')).toHaveText('Code envoyé');
+  await expect(page.locator('#accBody')).toContainText('lea.martin@test.invalid');
   expect(faux.journal.emails, 'demande de code (aucun e-mail réellement envoyé)').toEqual(['lea.martin@test.invalid']);
   await page.locator('#accCode').fill('000000');
-  await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré. Redemandez un code.');
+  await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré. Redemande un code.');
   await page.locator('#accCode').fill('123456');
-  await expect(page.locator('#accTl')).toHaveText('Mon compte');
-  await expect(page.locator('.accMe')).toContainText('Lea');
+  await expect(page.locator('#accTl')).toHaveText('Réglages');
+  await expect(page.locator('#accMoi')).toContainText('Lea');
+  await expect(page.locator('#accMoi')).toContainText('Membre');
   const [u] = await faux.sql(`select u.id, p.pseudo, p.type_compte::text t from auth.users u join public.profils p on p.id = u.id where u.email = 'lea.martin@test.invalid'`);
   expect(u, 'compte et profil créés dans la base').toMatchObject({ pseudo: 'Lea', t: 'gratuit' });
-  // « Signaler un problème » : le message arrive dans la table des retours, au nom du joueur
-  await page.locator('#accBug').click();
-  await page.locator('#accBugT').fill('Test : le drapeau du 7 est mal placé');
-  await page.locator('#accBugOk').click();
-  await expect(page.locator('.accMsg')).toContainText('Merci');
-  const r = await faux.sql('select auteur, texte from public.retours');
-  expect(r).toEqual([{ auteur: u.id, texte: 'Test : le drapeau du 7 est mal placé' }]);
+  // l'accueil a maintenant « Espace membre » en premier
+  await page.locator('#accX').click();
+  await expect.poll(() => page.locator('#pickList .hL').evaluateAll(n => n.map(e => e.getAttribute('aria-label')))).toEqual(['Espace membre', 'Les parcours', 'Découvrir']);
   sansErreur(journal);
 });
 
-test('partie jouée en étant connecté : elle arrive dans la base avec chaque coup, puis « Historique » permet de la supprimer', async ({ page, journal }) => {
+test('« Signaler un problème » : le message arrive dans la base avec le parcours ouvert et la version de l\'app', async ({ page, journal }) => {
+  const faux = await fauxSupabase();
+  const { id: moi, user } = await faux.compte('retour@test.invalid', { pseudo: 'Retour' });
+  await faux.brancher(page);
+  await connecter(page, user);
+  await ouvrirReglages(page);
+  await page.evaluate(() => caches.open('tee-line-beta-v999').then(() => {})); // sur le site, le nom du cache dit la version (les essais n'en ont pas)
+  await page.locator('#accBug').click();
+  await page.locator('#accBugT').fill('Test : le drapeau du 7 est mal placé');
+  await page.locator('#accBugOk').click();
+  await expect(page.locator('.accMsg')).toHaveText('Merci, c’est envoyé.');
+  expect(await faux.sql('select auteur, texte, contexte from public.retours')).toEqual([{ auteur: moi, texte: 'Test : le drapeau du 7 est mal placé', contexte: expect.stringMatching(/^iPhone OS [\d.]+ · tee-line-beta-v999$/) }]);
+  sansErreur(journal);
+});
+
+test('partie jouée en étant connecté : elle arrive dans la base avec chaque coup, puis l\'espace membre permet de la supprimer pour de bon', async ({ page, journal }) => {
   const faux = await fauxSupabase();
   const { id: moi, user } = await faux.compte('jo@test.invalid', { pseudo: 'Jo' });
   await faux.brancher(page);
@@ -58,17 +104,26 @@ test('partie jouée en étant connecté : elle arrive dans la base avec chaque c
   const vrai = versLatLon('imperatrice', marche('imperatrice', 1, 4)[1]);
   expect(Math.abs(c[0].lat - vrai.latitude)).toBeLessThan(2e-6);
   expect(Math.abs(c[0].lon - vrai.longitude)).toBeLessThan(3e-6);
-  // Historique des parties → ouvrir la partie → la supprimer
-  await ouvrirCompte(page);
-  await page.locator('#accMP').click();
-  await expect(page.locator('#mp')).toBeVisible();
-  await expect(page.locator('.mpCard[data-id]')).toHaveCount(1);
-  await page.locator('.mpCard[data-id]').first().click();
+  // Espace membre → la partie → « Voir les coups » → la supprimer
+  await page.goto(CHEMIN);
+  await expect(mot(page, 'Reprendre la partie')).toBeVisible(); // la partie n'est pas finie
+  await ouvrirPartie(page, p.id);
+  await expect(page.locator('#mp .mpRow')).toHaveCount(2);
   await page.locator('#mpDelA').click();
   await page.locator('#mpDelOk').click();
-  await expect(page.locator('.mpCard[data-id]')).toHaveCount(0);
+  await expect(page.locator('#mp')).toBeHidden();
+  await expect(page.locator('#pickMb .mbP[data-a="partie"]')).toHaveCount(0);
   await expect.poll(async () => (await parties(faux, moi)).length).toBe(0);
   expect((await faux.sql('select count(*)::int n from public.coups'))[0].n, 'les coups partent avec la partie').toBe(0);
+  // elle se jouait encore sur ce téléphone : « Reprendre » ne la propose plus, elle ne peut donc pas revenir
+  expect(await page.evaluate(k => localStorage.getItem(k), `${GOLFS.imperatrice.cle}.partie.v1`), 'partie effacée du téléphone aussi').toBeNull();
+  await page.reload(); // l'app rouvre là où on était : l'espace membre, vide
+  await expect(page.locator('#pickMb')).toContainText('Ta première partie s’affichera ici.');
+  await page.waitForTimeout(4500); // l'app range et envoie 4 secondes après l'ouverture
+  expect(await parties(faux, moi), 'rien ne revient dans la base').toEqual([]);
+  await page.locator('#pickMb .hAllX').click();
+  await expect(mot(page, 'Espace membre')).toBeVisible();
+  await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
   sansErreur(journal);
 });
 
@@ -102,14 +157,13 @@ test('serveur en panne : rien n\'est perdu, le compte affiche la partie en atten
   await jouerTrou(page, 'imperatrice', 1);
   await page.waitForTimeout(4000);
   expect(await parties(faux, moi)).toEqual([]);
-  await ouvrirCompte(page);
+  await ouvrirReglages(page);
   await expect(page.locator('#accBody')).toContainText(/1 partie en attente d'envoi/);
   faux.panne = false;
   // retour dans l'app (l'iPhone repasse l'app au premier plan) : nouvel essai
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect.poll(async () => (await parties(faux, moi))[0]?.trous, { timeout: 15000 }).toBe(1);
-  const erreursConsole = journal.console.filter(t => !/envoi partie/.test(t));
-  journal.console.length = 0; journal.console.push(...erreursConsole); // l'avertissement « envoi partie » pendant la panne est normal
+  sansAvertissementEnvoi(journal);
   sansErreur(journal);
 });
 
@@ -123,20 +177,20 @@ test('déconnexion : la partie du compte disparaît de l\'écran ; elle revient 
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
   await coup(page);
   await page.goto(CHEMIN);
-  await expect(page.locator('#pickList .hL').first()).toHaveAttribute('aria-label', /Reprendre la partie/);
-  await page.locator('.memB').first().click();
+  await expect(mot(page, 'Reprendre la partie')).toBeVisible();
+  await ouvrirCompte(page);
   await page.locator('#accOut').click();
-  await expect(page.locator('#accMail')).toBeVisible();
+  await expect(page.locator('#accIn')).toBeVisible();
   await page.locator('#accX').click();
-  await expect(page.locator('#pickList .hL').first()).not.toHaveAttribute('aria-label', /Reprendre la partie/);
+  await expect(mot(page, 'Les parcours')).toBeVisible();
+  await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
+  await expect(mot(page, 'Espace membre')).toHaveCount(0);
   // reconnexion avec le code
-  await page.locator('.memB').first().click();
-  await page.locator('#accMail').fill('deco@test.invalid');
-  await page.locator('#accSend').click();
-  await page.locator('#accCode').fill('123456');
-  await expect(page.locator('#accTl')).toHaveText('Mon compte');
+  await page.locator('#pick .acctBtn').first().click();
+  await seConnecter(page, 'deco@test.invalid');
+  await expect(page.locator('#accMoi')).toContainText('Deco');
   await page.locator('#accX').click();
-  await expect(page.locator('#pickList .hL').first()).toHaveAttribute('aria-label', /Reprendre la partie/);
+  await expect(mot(page, 'Reprendre la partie')).toBeVisible();
   sansErreur(journal);
 });
 
@@ -157,7 +211,7 @@ test('supprimer son compte : il faut taper SUPPRIMER ; compte, profil, parties e
   await page.locator('#accDelTx').fill('supprimer');
   await expect(page.locator('#accDelOk')).toBeEnabled();
   await page.locator('#accDelOk').click();
-  await expect(page.locator('.accMsg')).toHaveText('Votre compte a été supprimé.');
+  await expect(page.locator('.accMsg')).toHaveText('Ton compte a été supprimé.');
   const n = async (q, v) => (await faux.sql(q, v))[0].n;
   expect(await n('select count(*)::int n from auth.users where id = $1', [moi])).toBe(0);
   expect(await n('select count(*)::int n from public.profils where id = $1', [moi])).toBe(0);
@@ -177,12 +231,88 @@ test('partie finie sans compte, puis compte créé le jour même : la partie est
   await expect(page.locator('#sheetH')).toHaveText('Partie terminée');
   // Rapport P-19 : le bouton « Devenez membre Tee Line » de fin de partie existe mais il est masqué (règle « 3C » de la feuille de style)
   await expect(page.locator('#bMem')).toBeHidden();
-  await ouvrirCompte(page);
-  await page.locator('#accMail').fill('nouveau@test.invalid');
-  await page.locator('#accSend').click();
-  await page.locator('#accCode').fill('123456');
-  await expect(page.locator('#accTl')).toHaveText('Mon compte');
+  await ouvrirReglages(page);
+  await seConnecter(page, 'nouveau@test.invalid');
+  await expect(page.locator('#accMoi')).toContainText('Nouveau');
   const [u] = await faux.sql(`select id from auth.users where email = 'nouveau@test.invalid'`);
   await expect.poll(async () => (await parties(faux, u.id))[0]?.total, { timeout: 20000, message: 'partie invité rangée dans le compte' }).toBe(27);
+  sansErreur(journal);
+});
+
+test('une partie refusée par le serveur n\'empêche pas les suivantes de partir', async ({ page, journal }) => {
+  const faux = await fauxSupabase();
+  const { id: moi, user } = await faux.compte('file@test.invalid', { pseudo: 'File' });
+  await faux.brancher(page);
+  await connecter(page, user);
+  // deux parties attendent dans le téléphone : la première est abîmée (date illisible), la seconde est bonne
+  await page.addInitScript(moi => {
+    if (localStorage.getItem('tee.envoi.v1')) return;
+    const p = (id, debut) => ({ id, parcours: 'phare', depart: 'white', trou_debut: 1, debut, fin: null, total: 4, trous: 1, scores: [4] });
+    const a = '11111111-1111-4111-8111-111111111111', b = '22222222-2222-4222-8222-222222222222';
+    localStorage.setItem('tee.envoi.v1', JSON.stringify({ [a]: { owner: moi, p: p(a, 'pas une date'), c: [] }, [b]: { owner: moi, p: p(b, new Date().toISOString()), c: [] } }));
+  }, moi);
+  await page.goto(CHEMIN);
+  await expect.poll(async () => (await parties(faux, moi)).map(p => p.id), { timeout: 15000, message: 'la bonne partie est arrivée' }).toEqual(['22222222-2222-4222-8222-222222222222']);
+  await expect.poll(() => enFile(page), 'la partie refusée reste gardée dans le téléphone').toEqual(['11111111-1111-4111-8111-111111111111']);
+  sansAvertissementEnvoi(journal);
+  sansErreur(journal);
+});
+
+test('serveur en panne, app laissée ouverte : nouvel essai après 1, puis 5, puis 15 minutes (P-18)', async ({ page, journal }) => {
+  const faux = await fauxSupabase();
+  const { id: moi, user } = await faux.compte('essais@test.invalid', { pseudo: 'Essais' });
+  await faux.brancher(page);
+  await connecter(page, user);
+  await page.addInitScript(moi => {
+    if (localStorage.getItem('tee.envoi.v1')) return;
+    const id = '33333333-3333-4333-8333-333333333333';
+    localStorage.setItem('tee.envoi.v1', JSON.stringify({ [id]: { owner: moi, p: { id, parcours: 'phare', depart: 'white', trou_debut: 1, debut: new Date().toISOString(), fin: null, total: 4, trous: 1, scores: [4] }, c: [] } }));
+  }, moi);
+  faux.panne = true;
+  await page.clock.install();
+  await page.goto(CHEMIN);
+  await expect(mot(page, 'Les parcours')).toBeVisible();
+  const envois = () => faux.journal.appels.filter(a => a === 'rpc enregistrer_partie').length;
+  // avance l'horloge de la page et laisse les réponses arriver
+  const avancer = async s => { await page.clock.runFor(s * 1000); await page.waitForTimeout(400); };
+  await avancer(10);
+  let n = envois();
+  expect(n, 'premier essai à l\'ouverture').toBeGreaterThan(0);
+  for (const min of [1, 5, 15, 15]) {
+    await avancer(min * 60 - 20);
+    expect(envois(), `rien avant ${min} min`).toBe(n);
+    await avancer(25);
+    expect(envois(), `un nouvel essai après ${min} min`).toBe(++n);
+  }
+  expect(await enFile(page), 'la partie attend toujours').toHaveLength(1);
+  faux.panne = false;
+  await avancer(15 * 60 + 5);
+  await expect.poll(async () => (await parties(faux, moi)).length, { message: 'partie arrivée' }).toBe(1);
+  expect(await enFile(page)).toEqual([]);
+  sansAvertissementEnvoi(journal);
+  sansErreur(journal);
+});
+
+test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'espace membre', async ({ page, journal }) => {
+  const faux = await fauxSupabase();
+  const { id: moi, user } = await faux.compte('abandon@test.invalid', { pseudo: 'Abandon' });
+  await faux.brancher(page);
+  await connecter(page, user);
+  await ouvrirParcours(page, 'imperatrice');
+  await demarrerPartie(page);
+  await jouerTrou(page, 'imperatrice', 1);
+  await expect.poll(async () => (await parties(faux, moi))[0]?.trous, { timeout: 15000, message: 'partie envoyée' }).toBe(1);
+  const [p] = await parties(faux, moi), ligne = page.locator(`#pickMb .mbP[data-v="${p.id}"]`);
+  await page.goto(CHEMIN);
+  await mot(page, 'Espace membre').click();
+  await expect(ligne, 'la partie se joue encore sur ce téléphone').toContainText('Trou 2');
+  await page.locator('#pickMb .hAllX').click();
+  const abandon = page.locator('#pickList .hAb');
+  await abandon.click(); await expect(abandon).toHaveText('Abandonner ?'); await abandon.click(); // deux touches
+  await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
+  await mot(page, 'Espace membre').click();
+  await expect(ligne).toBeVisible();
+  await expect(ligne, 'abandonnée : ses trous joués, plus de trou suivant').not.toContainText('Trou 2');
+  expect(await parties(faux, moi), 'la partie jouée reste dans la base').toHaveLength(1);
   sansErreur(journal);
 });

@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,7 +33,7 @@ test('app principale : l\'app iPhone embarque les fichiers de la liste hors lign
 
 test('bascule de la bêta : la future liste hors ligne (beta/bascule.py) contient le relief LiDAR et les styles de carte', () => {
   const b = lire('beta/bascule.py');
-  for (const f of ['dem_mesh.f32', 'ao.png', 'greenbook.json', 'contours.json']) assert.match(b, new RegExp(f.replace('.', '\\.')), f);
+  for (const f of ['relief.bin', 'ao.png', 'canopy_vec.json', 'contours.json', 'hachures.json', 'labels.json', 'bunkers.json']) assert.match(b, new RegExp(f.replace('.', '\\.')), f);
   for (const f of ['carte.js', 'styles.js']) assert.match(b, new RegExp(`'${f.replace('.', '\\.')}'`), f);
 });
 
@@ -63,8 +65,31 @@ test('app installée (écran d\'accueil) : manifeste complet, icônes présentes
 });
 
 // ---------- Projet iPhone (Capacitor / Xcode) ----------
-const plist = () => lire('ios/App/App/Info.plist');
+// « npm run ios » (sur le Mac) finit par outils/ios-reglages.mjs, qui remet ces réglages à chaque construction. On le lance ici sur une copie
+// du projet : c'est le résultat qui part chez Apple qui compte, pas le fichier rangé dans le dépôt.
+const projetRegle = (() => {
+  let fait = null;
+  return () => {
+    if (fait) return fait;
+    const t = fs.mkdtempSync(path.join(os.tmpdir(), 'tee-ios-'));
+    try {
+      for (const f of ['ios/App/App/Info.plist', 'ios/App/App.xcodeproj/project.pbxproj', 'outils/ios-reglages.mjs']) { fs.mkdirSync(path.dirname(path.join(t, f)), { recursive: true }); fs.copyFileSync(path.join(DEPOT, f), path.join(t, f)); }
+      const lancer = () => execFileSync('node', [path.join(t, 'outils', 'ios-reglages.mjs')], { encoding: 'utf8' });
+      lancer();
+      const plist = fs.readFileSync(path.join(t, 'ios/App/App/Info.plist'), 'utf8'), projet = fs.readFileSync(path.join(t, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8');
+      const encore = lancer();
+      return fait = { plist, projet, encore, stable: plist === fs.readFileSync(path.join(t, 'ios/App/App/Info.plist'), 'utf8') };
+    } finally { fs.rmSync(t, { recursive: true, force: true }); }
+  };
+})();
+const plist = () => projetRegle().plist;
 const cle = (k) => plist().match(new RegExp(`<key>${k}</key>\\s*<(string|true|false)\\s*/?>([^<]*)`))?.slice(1);
+const liste = (k) => [...(plist().match(new RegExp(`<key>${k}</key>\\s*<array>([\\s\\S]*?)</array>`))?.[1] || '').matchAll(/<string>([^<]*)<\/string>/g)].map(m => m[1]);
+
+test('iPhone : relancer l\'outil de réglages ne change plus rien', () => {
+  assert.ok(projetRegle().stable);
+  assert.match(projetRegle().encore, /déjà à jour/);
+});
 
 test('iPhone : texte de demande de position présent, en français, et qui dit pourquoi', () => {
   const t = cle('NSLocationWhenInUseUsageDescription')?.[1] || '';
@@ -72,23 +97,26 @@ test('iPhone : texte de demande de position présent, en français, et qui dit p
   assert.match(t, /partie|distance/i);
 });
 
-test('iPhone : langue de l\'app déclarée en français (sinon des boutons d\'iOS sortent en anglais)', { todo: 'Rapport P-14 : CFBundleDevelopmentRegion = en' }, () => {
-  assert.equal(cle('CFBundleDevelopmentRegion')?.[1], 'fr');
+test('iPhone : l\'app annonce le français et l\'anglais (sinon les boutons d\'iOS sortent en anglais sur un iPhone français)', () => {
+  assert.deepEqual(liste('CFBundleLocalizations'), ['fr', 'en']);
 });
 
-test('iPhone : chiffrement déclaré (évite la question à chaque envoi sur App Store Connect)', { todo: 'Rapport P-14 : ITSAppUsesNonExemptEncryption absent' }, () => {
+test('iPhone : heure et batterie en encre sur le papier, même en mode sombre', () => {
+  assert.equal(cle('UIStatusBarStyle')?.[1], 'UIStatusBarStyleDarkContent');
+  assert.equal(cle('UIViewControllerBasedStatusBarAppearance')?.[0], 'false');
+});
+
+test('iPhone : chiffrement déclaré (évite la question à chaque envoi sur App Store Connect)', { todo: 'Rapport P-14 : à déclarer par François au premier envoi (l\'app n\'utilise que le HTTPS du système)' }, () => {
   assert.ok(cle('ITSAppUsesNonExemptEncryption'), 'ajouter ITSAppUsesNonExemptEncryption = NO');
 });
 
-test('iPhone : app pour iPhone seulement (sinon Apple demande des captures iPad et teste sur iPad)', { todo: 'Rapport P-09 : TARGETED_DEVICE_FAMILY = "1,2"' }, () => {
-  const p = lire('ios/App/App.xcodeproj/project.pbxproj');
-  const fam = [...p.matchAll(/TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;/g)].map(m => m[1]);
-  assert.ok(fam.length && fam.every(f => f === '1'), `TARGETED_DEVICE_FAMILY : ${fam.join(' / ')}`);
+test('iPhone : app pour iPhone seulement (sinon Apple demande des captures iPad et teste sur iPad)', () => {
+  const fam = [...projetRegle().projet.matchAll(/TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;/g)].map(m => m[1]);
+  assert.ok(fam.length && fam.every(f => f === '1' || f === '4'), `TARGETED_DEVICE_FAMILY : ${fam.join(' / ')} (1 = iPhone, 4 = montre)`);
 });
 
-test('iPhone : portrait seulement, comme l\'app web', { todo: 'Rapport P-14 : paysage autorisé dans Info.plist' }, () => {
-  const bloc = plist().match(/<key>UISupportedInterfaceOrientations<\/key>\s*<array>([\s\S]*?)<\/array>/)?.[1] || '';
-  assert.doesNotMatch(bloc, /Landscape/);
+test('iPhone : portrait seulement, comme l\'app web', () => {
+  assert.deepEqual(liste('UISupportedInterfaceOrientations'), ['UIInterfaceOrientationPortrait']);
 });
 
 test('iPhone : icône de 1024 px sans transparence', () => {

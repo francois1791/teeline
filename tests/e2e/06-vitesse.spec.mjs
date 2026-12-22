@@ -50,7 +50,7 @@ test('temps de chargement en 4G lente : accueil, puis chaque parcours', async ({
         await expect(page.locator('#pickList .hL').first()).toBeVisible({ timeout: 120_000 });
       } else {
         await page.goto(`${CHEMIN}?golf=${cible}`);
-        await page.waitForFunction(() => document.body.className === 'menu' && !document.querySelector('#load:not([hidden])'), null, { timeout: 180_000 });
+        await page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 180_000 });
         await expect(page.locator('#start')).toBeVisible({ timeout: 60_000 });
       }
       const ms = Date.now() - t0;
@@ -66,16 +66,15 @@ test('temps de chargement en 4G lente : accueil, puis chaque parcours', async ({
   expect.soft(res['phare · processeur ×1'].secondes, 'Le Phare en 4G lente').toBeLessThan(20);
 });
 
-// Compte les images de la 3D réellement dessinées (chaque image commence par un « clear » de WebGL)
+// Compte les images de la 3D réellement dessinées : une image = un passage de la boucle d'affichage pendant lequel WebGL a dessiné quelque chose
 async function compteurImages(page) {
   await page.addInitScript(() => {
-    window.__teeImages = 0;
-    const orig = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (t, o) {
-      const gl = orig.call(this, t, o);
-      if (gl && /webgl/.test(t) && !gl.__tee) { gl.__tee = 1; const c = gl.clear.bind(gl); gl.clear = m => { window.__teeImages++; return c(m); }; }
-      return gl;
-    };
+    window.__teeImages = 0; let tour = 0, vu = -1;
+    (function t() { tour++; requestAnimationFrame(t); })();
+    for (const f of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
+      const orig = WebGL2RenderingContext.prototype[f];
+      WebGL2RenderingContext.prototype[f] = function (...a) { if (vu !== tour) { vu = tour; window.__teeImages++; } return orig.apply(this, a); };
+    }
   });
 }
 const imagesParSeconde = async (page, s = 4) => {
@@ -99,8 +98,12 @@ test('batterie : la 3D doit s\'arrêter de dessiner quand rien ne bouge', async 
   await page.goto(`${CHEMIN}?golf=phare`);
   await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
-  await page.waitForTimeout(4000);
+  await page.waitForTimeout(21_500); // le drapeau flotte vingt secondes après le dernier geste, puis la carte se repose
   res['partie, téléphone posé (GPS immobile)'] = await imagesParSeconde(page, 6);
+  // le joueur avance : la carte se redessine aussitôt
+  const avant = await page.evaluate(() => window.__teeImages), pas = marche('phare', 1, 24).slice(8, 14);
+  for (const p of pas) { await gps(page, versLatLon('phare', p)); await page.waitForTimeout(330); }
+  expect(await page.evaluate(() => window.__teeImages) - avant, 'chaque nouveau point du GPS se voit tout de suite (six points en 2 secondes ; au repos, 2 images)').toBeGreaterThanOrEqual(5);
   await page.locator('#bOpt').click();
   await page.locator('#gMenu [data-m="carte"]').click();
   await page.waitForTimeout(2000);
@@ -108,9 +111,9 @@ test('batterie : la 3D doit s\'arrêter de dessiner quand rien ne bouge', async 
   res['GPS : demandes de suivi (watchPosition)'] = await page.evaluate(() => window.__teeGps.watch.length);
   noter('images-par-seconde', res);
   console.log(res);
-  // Rapport P-08 : au repos, la partie redessine la 3D environ 15 fois par seconde (boucle d'animation jamais arrêtée)
-  test.fail(true, 'Rapport P-08 : la 3D est redessinée en continu au repos');
-  expect(res['partie, téléphone posé (GPS immobile)'], 'images par seconde, partie au repos').toBeLessThanOrEqual(1);
+  // P-08, corrigé le 22 décembre : la carte n'est redessinée que si quelque chose a changé, et une fois par seconde au repos
+  for (const k of ['Repérage, sans toucher', 'partie, téléphone posé (GPS immobile)', 'partie, carte de score ouverte'])
+    expect.soft(res[k], `images par seconde · ${k}`).toBeLessThanOrEqual(1.3);
 });
 
 test('mémoire : les 18 trous parcourus deux fois, pas de fuite', async ({ page }) => {
