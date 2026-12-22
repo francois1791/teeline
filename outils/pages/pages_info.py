@@ -294,7 +294,7 @@ def conf(langues=()):
     return T('Confidentialité'),corps('confidentialite.html',T('Vos données'),
      ess((I_TEL,T('Sans compte, vos parties restent dans le téléphone'),T('Votre position aussi. L\'app télécharge seulement les cartes et le vent du parcours.')),
          (I_NON,T('Ni pub, ni suivi, ni revente'),T('Aucun outil de mesure d\'audience, aucun cookie de suivi.')),
-         (I_SUP,T('Tout effacer en un geste'),T('Supprimer le compte efface tout, tout de suite et définitivement.')))
+         (I_SUP,T('Tout effacer en un geste'),T('Supprimer le compte efface vos données du serveur, tout de suite et définitivement.')))
      +d(T('Qui est responsable'),
        responsable())
      +d(T('Ce que le compte enregistre'),UL(
@@ -319,7 +319,7 @@ def conf(langues=()):
        T('Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.')))
      +d(T('Qui reçoit les données'),UL(
        T('<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.'),
-       T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.'),
+       T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.'),
        T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
        T('<b>Les autres joueurs</b> ne voient rien de vous.'))
        +P(T('Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.'),
@@ -328,6 +328,7 @@ def conf(langues=()):
        P(T('Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.')))
      +d(T('Combien de temps'),UL(
        T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l\'app, les efface immédiatement et définitivement.'),
+       T("<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.",LIEN_MAIL),
        T('<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s\'effacent.'),
        T('<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.'))
        +P(T('Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.')))

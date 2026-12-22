@@ -146,6 +146,17 @@ Ses conditions d'utilisation interdisent d'appeler son service depuis une app : 
 Chaque parcours doit avoir une cinquantaine d'heures et une mise à jour de moins de deux heures.
 En cas de panne : `select status_code, error_msg, created from net._http_response order by created desc limit 20;`
 
+## Signalements par email
+
+« Signaler un problème » arrive dans l'Espace master et, par email, sur contact@teeline.eu : la base appelle la fonction
+`signaler` (`supabase/functions/signaler`), qui envoie l'email par la boîte OVH. « Répondre » écrit au joueur.
+Un envoi raté est réessayé tous les quarts d'heure pendant deux jours.
+
+**Réglage unique** : Supabase > **Edge Functions** > **Secrets** > nom `SMTP_MOT_DE_PASSE`, valeur = le mot de passe de la
+boîte contact@teeline.eu. S'il change chez OVH, le changer ici aussi (et dans Authentication > Emails > SMTP Settings).
+
+**Pour vérifier** (SQL Editor) : `select cree_le, envoye_le from public.retours order by cree_le desc limit 10;`
+
 ## Sauvegardes
 
 L'offre gratuite de Supabase ne sauvegarde pas la base. Le workflow « Sauvegarde de la base »

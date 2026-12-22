@@ -313,5 +313,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Cache v124.
 - **Lot 104 · Fin de Découvrir** (22 décembre 2026, retour de francois) : la question « Garder Découvrir ? » tient sur une petite ligne en bas de l'écran. « Cacher » range la page (`ranger()` dans `decouvrir.js`) : les lignes rentrent dans le trait, le titre dans son point, le point descend jusqu'au premier mot de l'accueil et les mots ressortent. Cache v126.
 - **Lot 105 · Pages d'information, suppression du compte** (22 décembre 2026) : Confidentialité, Conditions et Crédits ne citent plus « Mon compte » ni l'espace membre, qui ont changé dans la bêta. Elles disent « Supprimer le compte, dans l'app » : vrai dans la bêta et dans l'app principale. La Confidentialité ne parle plus d'abonnés, l'app étant gratuite. Français et anglais. Cache v127, app principale v113.
+- **Lot 106 · Signalements par email** (22 décembre 2026) : un message « Signaler un problème » arrive aussi sur contact@teeline.eu (fonction Supabase `signaler`, voir `supabase/LISEZMOI.md`). La page Confidentialité le dit : copie gardée un an au plus. Cache v128, racine v114.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
