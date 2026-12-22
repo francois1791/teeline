@@ -99,6 +99,7 @@ for (const [nom, langues, langue, unites] of [
   const carre = t.page.locator('#pick .acctBtn');
   // après le choix la page se recharge et les Réglages s'y rouvrent seuls : on les ouvre seulement s'ils sont fermés
   const choisir = async code => { if (!await t.page.locator('#acc').isVisible()) await carre.click();
+    if (!await t.page.locator('#accBody [data-q="lg"]').first().isVisible()) await t.page.locator('#accAff').click(); // rouverts sur la page Affichage après le rechargement
     await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-q="lg"][data-v="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
   try {
     await carre.waitFor({ state: 'visible', timeout: 30000 });

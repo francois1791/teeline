@@ -305,5 +305,11 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Ménage** : l'ancienne interface, cachée par le style dans tous les modes, n'est plus dans la page (panneau, coupe du trou, carte de Repérage, ancien menu de départ, balle provisoire, choix du prochain club, ligne d'état du GPS) ; `carte.js` passe de 80 à 17 Ko ; les dessins `traces/*.svg` ne restent que pour les quatre parcours de l'app à la racine. Gardés exprès : le jeu à plusieurs (mis de côté) et les boutons cachés de fin de partie.
   - **Données plus légères** : la bêta accepte un `data-<id>.json` sans `dem.b64` (l'ancien relief grossier, remplacé par `relief.bin`). Ne pas le retirer des fichiers avant que l'app iPhone soit reconstruite, ni pour les quatre parcours de l'app à la racine tant que la bascule n'est pas faite.
   - Cache `tee-line-beta-v122`, racine `golf-phare-v112`.
+- **Lot 103 · Accueil : le point d'abord, le texte ensuite** (22 décembre 2026, retours de francois ; le lot 102 est aux pages d'information, PR 81) :
+  - Une page ouverte depuis l'accueil (Les parcours, Statistiques, Découvrir) ne montre son contenu qu'une fois le titre et son point arrivés en haut du trait (0,72 s). Au retour, les autres mots attendent de même que le mot soit redescendu (0,64 s).
+  - « Espace membre » s'appelle « Statistiques » et vient sous « Les parcours ». À la connexion, son point descend depuis celui des parcours (`arrivee()`). La rubrique du même nom dans Découvrir s'appelle « Compte ».
+  - Découvrir : plus de « Retour » en bas. À la fin, « Garder Découvrir sur l'accueil ? » Garder ou Cacher (`tee.decouvrir` : 1, 0, ou rien tant qu'on n'a pas répondu) ; une fois la réponse donnée, la question ne revient plus.
+  - Réglages : « Affichage » est un mot de la ligne qui ouvre sa page (`PAGES.aff`), comme le compte et « Signaler un problème ».
+  - Cache v124.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

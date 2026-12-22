@@ -20,7 +20,7 @@ const OPEN={
   mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m)),
   sheet:()=>$('bOpt')?.click(),
   penDlg:()=>$('pen')?.click()};
-// les pages ouvertes sur l'accueil (d.b) : l'espace membre, la liste des parcours, Découvrir
+// les pages ouvertes sur l'accueil (d.b) : les statistiques, la liste des parcours, Découvrir
 const FONDS={1:['pickMb',()=>import('./membre.js')],2:['pickAll',async()=>window.TEE_LISTE],3:['pickDec',()=>import('./decouvrir.js')]};
 const KEY='tee.nav';
 const key=d=>d?JSON.stringify(d):'';

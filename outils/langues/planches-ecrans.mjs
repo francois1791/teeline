@@ -38,17 +38,21 @@ export const ECRANS = [
     await S.$('#pickDec .dC').first().click(); await S.attendre(900);
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
     await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
+    await S.$('#pickDec .dC').first().click(); await S.attendre(900); await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
+    await S.photo('decouvrir-garder', 'Découvrir : la fin, garder ou cacher la page');
+    await S.$('#pickDec [data-gar="0"]').click(); await S.$('#pickDec').waitFor({ state: 'hidden' }); await S.attendre(900);
+    await S.photo('decouvrir-cache', 'Accueil, Découvrir caché');
   } },
   { id: 'decouvrir-membre', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
     await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
-    await S.photo('decouvrir-espace-membre', 'Découvrir : l’Espace membre');
+    await S.photo('decouvrir-espace-membre', 'Découvrir : le compte');
     await S.$('#dC2 .dU').nth(0).click(); await S.attendre(1300);
     await S.photo('decouvrir-statistiques', 'Découvrir : les statistiques, deux animations à la suite');
     await S.$('#dC2 .dU').nth(1).click(); await S.attendre(1300); await S.$('#pickDec .dFin').scrollIntoViewIfNeeded(); await S.attendre(300);
     await S.photo('decouvrir-compte', 'Découvrir : « Ouvrir un compte » et son bouton');
-    // le bouton ouvre la connexion ; une fois connecté, on se retrouve sur l'accueil avec « Espace membre »
+    // le bouton ouvre la connexion ; une fois connecté, on se retrouve sur l'accueil avec « Statistiques »
     await S.$('#pickDec .dFin').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
     await S.photo('decouvrir-connexion', 'Se connecter, depuis Découvrir');
     await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
@@ -57,7 +61,7 @@ export const ECRANS = [
     await S.photo('decouvrir-connecte', 'Accueil, connecté depuis Découvrir');
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
     await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
-    await S.photo('decouvrir-deja-membre', 'Découvrir : l’Espace membre, une fois connecté');
+    await S.photo('decouvrir-deja-membre', 'Découvrir : le compte, une fois connecté');
   } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
@@ -173,6 +177,7 @@ export const ECRANS = [
   { id: 'reglages', titre: 'Réglages', gps: false, async jouer(S) {
     await S.accueil(); await S.compte();
     await S.photo('reglages', 'Réglages, sans compte');
+    await S.$('#accAff').click(); await S.$('#accLoc').waitFor(); await S.attendre(700); await S.photo('reglages-affichage', 'Réglages : l’affichage');
     await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
     await S.photo('reglages-position', 'Réglages : la position');
     // la page Découvrir cachée : elle quitte l'accueil
@@ -195,13 +200,13 @@ export const ECRANS = [
     await S.photo('connexion-face-id', 'Activer Face ID');
     await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('connexion-face-id-annule', 'Face ID : opération annulée');
-    // connecté : le compte arrive sur la ligne des réglages ; on ferme, « Espace membre » arrive sur l'accueil
+    // connecté : le compte arrive sur la ligne des réglages ; on ferme, « Statistiques » arrive sur l'accueil
     await S.$('#accLater').click(); await S.$('#accMoi').waitFor(); await S.attendre(3000);
     await S.photo('reglages-connecte', 'Réglages, on vient de se connecter');
     await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
     await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
     await membre(S, '#pickMb .mbV');
-    await S.photo('membre-vide', 'Espace membre sans partie');
+    await S.photo('membre-vide', 'Statistiques sans partie');
   } },
 
   { id: 'compte', titre: 'Réglages d’un membre', gps: false, compte: 'camille', async jouer(S) {
@@ -234,7 +239,7 @@ export const ECRANS = [
     await S.photo('supprimer-compte', 'Supprimer le compte');
     await S.$('#accDelNo').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' });
     await membre(S, '#mbTr .mbBa');
-    await S.photos('membre', 'Espace membre d’un membre', '#pick');
+    await S.photos('membre', 'Statistiques d’un membre', '#pick');
     await S.defiler('#pick', 'haut');
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail', 'Une partie, trou par trou', '#mp');
@@ -248,29 +253,29 @@ export const ECRANS = [
     await S.photo('compte-supprime', 'Compte supprimé');
   } },
 
-  { id: 'abonne', titre: 'Espace membre', gps: false, compte: 'alex', async jouer(S) {
+  { id: 'abonne', titre: 'Statistiques', gps: false, compte: 'alex', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
     await membre(S, '#mbTr .mbBa');
-    await S.photos('membre-abonne', 'Espace membre d’un abonné', '#pick');
+    await S.photos('membre-abonne', 'Statistiques d’un abonné', '#pick');
     await S.defiler('#pick', 'haut');
     await S.$('#mb-sc [data-a="menu"][data-v="golf"]').click(); await S.attendre(500);
-    await S.photo('membre-parcours', 'Espace membre : choisir un parcours');
+    await S.photo('membre-parcours', 'Statistiques : choisir un parcours');
     await S.$('#mb-sc [data-a="menu"][data-v="n"]').click(); await S.attendre(500);
-    await S.photo('membre-periode', 'Espace membre : choisir les parties');
+    await S.photo('membre-periode', 'Statistiques : choisir les parties');
     await S.$('#mb-sc [data-a="menu"][data-v="n"]').click();
     await S.$('#mb-je [data-a="jeu"]').first().click(); await S.attendre(500);
-    await S.photo('membre-mesure', 'Espace membre : une mesure ouverte');
+    await S.photo('membre-mesure', 'Statistiques : une mesure ouverte');
     await S.$('#mb-cl [data-a="club"]:not([disabled])').first().click(); await S.attendre(500);
-    await S.photo('membre-club', 'Espace membre : un club ouvert');
+    await S.photo('membre-club', 'Statistiques : un club ouvert');
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail-clubs', 'Une partie, club par club', '#mp');
     await S.defiler('#mp', 'haut'); await S.$('#mp .mpRow').first().click();
     await S.page.waitForFunction(() => document.body.classList.contains('review'), null, { timeout: 90000 }); await S.attendre(2500);
     await S.photo('revoir-trou', 'Revoir un trou sur la carte');
-    // l'app se recharge en quittant la carte : la partie et, dessous, l'espace membre sont là où on les avait laissés
+    // l'app se recharge en quittant la carte : la partie et, dessous, les statistiques sont là où on les avait laissés
     await S.$('#revBack').click(); await S.$('#mp .mpRow').first().waitFor({ timeout: 60000 });
     await S.$('#mpX').click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(600);
-    await S.photo('membre-retour', 'Espace membre, au retour de la carte');
+    await S.photo('membre-retour', 'Statistiques, au retour de la carte');
     await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
     await S.compte(); await S.$('#accMoi').click(); await S.$('#accSac').click(); await S.$('#accSacN').waitFor(); await S.attendre(700);
     for (const k of ['B7', 'H3', 'H5', 'LW']) await S.$(`#accBody [data-k="${k}"]`).click();
@@ -364,5 +369,5 @@ async function dernierePartie(S) {
   await S.attendre(1500);
 }
 
-// l'espace membre s'ouvre en animation, puis se remplit quand les parties sont lues
+// les statistiques s'ouvre en animation, puis se remplit quand les parties sont lues
 async function membre(S, pret) { await S.$('#pickList [data-act="membre"]').click(); await S.$(pret).first().waitFor({ timeout: 30000 }); await S.attendre(1300); }
