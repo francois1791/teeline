@@ -545,6 +545,7 @@ body.review #gTop #prevH svg,body.review #gTop #nextH svg{width:20px;height:20px
 #gMenu button{height:44px;min-height:44px!important;width:100%;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;display:grid;place-items:center}
 #gMenu button+button{border-top:1px solid var(--ln)!important}
 #gMenu button:active{background:rgba(43,42,38,.08)!important}
+#gMenu button:disabled{opacity:.3;pointer-events:none}
 @keyframes gmF{from{opacity:0}to{opacity:1}}
 @keyframes gmI{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #gMenu.in{animation:gmF 60ms linear both}
@@ -911,9 +912,9 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc .accB.accIn{margin:0 0 40px}
 #acc .accM .accGh{position:absolute;inset:0;margin:0;overflow:hidden;font:500 13px "IBM Plex Mono",monospace}
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
-.accPied.bas{margin:auto 0 -10px;padding:30px 0 0}
+.accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
-#acc .accPied.bas a{margin-top:-14px;padding-top:24px}
+#acc .accPied.bas a{margin-top:-24px;padding-top:34px}
 #acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
 #acc .accLk:disabled{text-decoration:none}
 /* les pages : une phrase, un champ, un bouton */
@@ -2604,7 +2605,7 @@ function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;sel
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
-  ballB.classList.toggle('drop',!d&&G.drop===n);penB.disabled=d;penB.style.opacity=d?.35:'';
+  ballB.classList.toggle('drop',!d&&G.drop===n);penB.disabled=document.querySelector('#gMenu [data-m="pen"]').disabled=d;
   ballB.setAttribute('aria-label',G.drop===n?tt('Drop ici : appui long'):tt('Marquer la balle ici : appui long'));}
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} ${tt('pén.')}`:ttn(k,'coup','coups');
@@ -2679,18 +2680,18 @@ function noteOff(){if(noteOff.f)noteOff.f();}
  ballB.onclick=e=>{if(e.detail===0&&!ballB._held&&!REV)marque();};
  finB.onclick=()=>{if(!open&&!gb.classList.contains('fin'))return;LACHE=2;setTimeout(()=>{LACHE=0;},400);ouvre(false);gb.classList.remove('gl');aidePlus('f');noteOff();document.getElementById('holed').click();aide();};}
 /* penalties */
-penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;selectShot(-1);penDlg.hidden=false;};
+penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;noteOff();selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>{penDlg.hidden=true;};
 penDlg.onclick=e=>{if(e.target===penDlg)penDlg.hidden=true;};
 function needPlayer(){if(player.visible&&onHole())return true;penDlg.hidden=true;toast(demoOn?tt("Touchez d'abord la carte pour placer votre balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);penDlg.hidden=true;
-  const A=lastPos(n);sh.push([A[0],A[1],'x'],[A[0],A[1],'p']);G.drop=0;
+  const A=lastPos(n);const t=Date.now();sh.push([A[0],A[1],'x',null,t],[A[0],A[1],'p',null,t]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
   afterShots();toast(demoOn?tt("Hors limites ou perdue : rejouez de l'endroit précédent."):tt("Hors limites ou perdue : retournez à l'endroit du coup précédent pour rejouer."));};
 document.getElementById('penHZ').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;penDlg.hidden=true;
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
-  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push(pos); // the shot that went into the hazard
-  const A=lastPos(n);sh.push([A[0],A[1],'p']);G.drop=n;afterShots();toast(tt('Allez au point de drop, puis maintenez le panneau pour dropper.'));};
+  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push([...pos,'',null,Date.now()]); // the shot that went into the hazard
+  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now()]);G.drop=n;afterShots();toast(tt('Allez au point de drop, puis maintenez le panneau pour dropper.'));};
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   if(G.drop===n)G.drop=0;
@@ -2810,10 +2811,11 @@ document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shots
   const k=KIND(sh[i]);let a=i,b=i+1;
   if(k==='p'){if(KIND(sh[i-1]||[])==='x')a=i-1;if(KIND(sh[i+1]||[])==='d')b=i+2;else if(G.drop===n)G.drop=0;}
   else if(k==='x'){if(KIND(sh[i+1]||[])==='p')b=i+2;}
-  sh.splice(a,b-a);selShot=-1;afterShots();};
+  else if(k==='d'&&i===sh.length-1&&KIND(sh[i-1]||[])==='p')G.drop=n; // un drop effacé se redemande : sans cela, l'appui long suivant compterait un coup
+  sh.splice(a,b-a);selShot=-1;afterShots();if(k==='d'&&G.drop===n)toast(tt('Allez au point de drop, puis maintenez le panneau pour dropper.'));};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
-function moveSel(x,z){if(!inCourse(x,z)){toast(tt('Hors du golf : touchez un endroit du parcours.'));return;}const n=curHole(),e=G.shots[n][selShot];G.shots[n][selShot]=[rnd1(x),rnd1(z),...e.slice(2)];
-  if(KIND(e)==='p'&&KIND(G.shots[n][selShot-1]||[])==='x')G.shots[n][selShot-1]=[rnd1(x),rnd1(z),'x'];
+function moveSel(x,z){if(!inCourse(x,z)){toast(tt('Hors du golf : touchez un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
+  for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
 function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.map(s=>s.sp))[0];if(t)return t.object.userData.i; // a label was touched
