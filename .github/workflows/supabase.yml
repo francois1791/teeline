@@ -1,11 +1,11 @@
-# Applique automatiquement les changements de base (dossier supabase/migrations)
+# Applique automatiquement les changements de base (dossier supabase/migrations) et les fonctions (supabase/functions)
 # sur le serveur Supabase à chaque fusion sur main. Plus de copier-coller.
 # Réglage unique : 2 secrets du dépôt, SUPABASE_ACCESS_TOKEN et SUPABASE_DB_PASSWORD.
 name: Base Supabase
 on:
   push:
     branches: [main]
-    paths: ['supabase/migrations/**']
+    paths: ['supabase/migrations/**', 'supabase/functions/**']
   workflow_dispatch:
 # jamais deux changements de base en même temps (ni pendant la sauvegarde de la nuit)
 concurrency:
@@ -23,4 +23,6 @@ jobs:
         with:
           version: 3.6.0 # fixée : « latest » interroge l’API GitHub et tombe en limite de requêtes
       - run: supabase link --project-ref pprrexxjizskuwvkaoar
+      # les fonctions d'abord : la base les appelle
+      - run: supabase functions deploy --use-api --project-ref pprrexxjizskuwvkaoar
       - run: supabase db push --remote --yes

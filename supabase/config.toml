@@ -1,2 +1,6 @@
 # Réglages minimum pour l'outil Supabase (utilisé par l'automatisation GitHub).
 project_id = "tee-line"
+
+# appelée par la base avec un simple numéro de message : rien à protéger (voir le haut du fichier)
+[functions.signaler]
+verify_jwt = false
