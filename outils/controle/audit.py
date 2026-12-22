@@ -114,7 +114,7 @@ def run(cid,out):
     if orph:W(f"{len(orph)} green(s) sans trou (putting green ou green oublié) : "+', '.join(f"({g.centroid.x:.0f},{g.centroid.y:.0f}) {g.area:.0f} m²" for g in orph))
     # lidar
     if c['lidar']:
-        need=['ao.png','bunkers.json','canopy_vec.json','contours.json','dem_mesh.f32','greenbook.json','hachures.json','labels.json']
+        need=['ao.png','bunkers.json','canopy_vec.json','contours.json','relief.bin','greenbook.json','hachures.json','labels.json']
         miss=[f for f in need if not os.path.exists(R+c['lidar']+f)]
         if miss:W('fichiers de carte absents : '+', '.join(miss))
         else:
