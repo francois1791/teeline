@@ -1,0 +1,40 @@
+{
+ "id": "kingsbarns",
+ "nom": "Kingsbarns Golf Links",
+ "club_court": "Kingsbarns",
+ "court": "Kingsbarns",
+ "ville": "Kingsbarns",
+ "zone": "Fife",
+ "pays": "Écosse",
+ "region": "Fife",
+ "cle": "golfKingsbarns",
+ "osm": {
+  "fichier": "kingsbarns-golf-links-w636044440.osm",
+  "way": "636044440"
+ },
+ "trous": {
+  "1": "800105739",
+  "2": "800105734",
+  "3": "799843452",
+  "4": "800105735",
+  "5": "800105736",
+  "6": "800110512",
+  "7": "800110530",
+  "8": "800112544",
+  "9": "800116737",
+  "10": "800138021",
+  "11": "800138036",
+  "12": "800148888",
+  "13": "800148899",
+  "14": "800148918",
+  "15": "800148922",
+  "16": "800152515",
+  "17": "800155673",
+  "18": "800155678"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441334460860",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

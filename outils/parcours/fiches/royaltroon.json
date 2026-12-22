@@ -1,0 +1,40 @@
+{
+ "id": "royaltroon",
+ "nom": "Royal Troon Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Royal Troon",
+ "court": "Royal Troon",
+ "ville": "Troon",
+ "zone": "Ayrshire",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfRoyaltroon",
+ "osm": {
+  "fichier": "old-course-w18080206.osm",
+  "way": "18080206"
+ },
+ "trous": {
+  "1": "153229311",
+  "2": "153229308",
+  "3": "153232130",
+  "4": "153234172",
+  "5": "153242432",
+  "6": "153254414",
+  "7": "153254407",
+  "8": "153254403",
+  "9": "153254410",
+  "10": "153254406",
+  "11": "153265566",
+  "12": "153415800",
+  "13": "153452329",
+  "14": "153454487",
+  "15": "153460370",
+  "16": "153461976",
+  "17": "153463170",
+  "18": "153465802"
+ },
+ "relief": "ecn",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441292311555"
+}

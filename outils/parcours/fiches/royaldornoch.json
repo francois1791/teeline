@@ -1,0 +1,41 @@
+{
+ "id": "royaldornoch",
+ "nom": "Royal Dornoch Golf Club",
+ "parcours": "Championship Course",
+ "club_court": "Royal Dornoch",
+ "court": "Royal Dornoch",
+ "ville": "Dornoch",
+ "zone": "Highlands",
+ "pays": "Écosse",
+ "region": "Highlands",
+ "cle": "golfRoyaldornoch",
+ "osm": {
+  "fichier": "championship-course-w102270514.osm",
+  "way": "102270514"
+ },
+ "trous": {
+  "1": "678251163",
+  "2": "678251165",
+  "3": "678251167",
+  "4": "678251170",
+  "5": "678251171",
+  "6": "678251172",
+  "7": "678251173",
+  "8": "678251174",
+  "9": "678251175",
+  "10": "678251176",
+  "11": "678251177",
+  "12": "678251178",
+  "13": "678251179",
+  "14": "678251180",
+  "15": "678251181",
+  "16": "678251182",
+  "17": "678251183",
+  "18": "678251185"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441862810219",
+ "note_carte": "Sur place, les départs bleus de cette carte sont verts."
+}

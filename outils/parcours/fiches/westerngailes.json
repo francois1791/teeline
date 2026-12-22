@@ -1,0 +1,40 @@
+{
+ "id": "westerngailes",
+ "nom": "Western Gailes Golf Club",
+ "club_court": "Western Gailes",
+ "court": "Western Gailes",
+ "ville": "Irvine",
+ "zone": "Ayrshire",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfWesterngailes",
+ "osm": {
+  "fichier": "western-gailes-golf-club-w248433974.osm",
+  "way": "248433974"
+ },
+ "trous": {
+  "1": "922084168",
+  "2": "922084169",
+  "3": "922084170",
+  "4": "887363867",
+  "5": "922084171",
+  "6": "922084172",
+  "7": "922084173",
+  "8": "922084174",
+  "9": "922084175",
+  "10": "922084176",
+  "11": "922084177",
+  "12": "887363880",
+  "13": "887363883",
+  "14": "922084178",
+  "15": "922084179",
+  "16": "922084180",
+  "17": "922084181",
+  "18": "922084182"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441294311649",
+ "note_carte": "Sur place, les départs rouges de cette carte sont verts."
+}

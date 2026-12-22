@@ -1,0 +1,40 @@
+{
+ "parcours": "gullane",
+ "nom": "Gullane Golf Club (No. 1)",
+ "lieu": "Gullane (East Lothian), Écosse",
+ "site": "https://www.gullanegolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16709-gullane-golf-club-no-1/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "blue": 276, "white": 276, "yellow": 262, "red": 256},
+  {"n": 2, "par": 4, "hcp": 4, "blue": 377, "white": 357, "yellow": 315, "red": 311},
+  {"n": 3, "par": 5, "hcp": 8, "blue": 478, "white": 454, "yellow": 438, "red": 431},
+  {"n": 4, "par": 3, "hcp": 18, "blue": 150, "white": 132, "yellow": 123, "red": 116},
+  {"n": 5, "par": 4, "hcp": 2, "blue": 411, "white": 411, "yellow": 399, "red": 384},
+  {"n": 6, "par": 4, "hcp": 16, "blue": 308, "white": 296, "yellow": 273, "red": 264},
+  {"n": 7, "par": 4, "hcp": 6, "blue": 364, "white": 364, "yellow": 364, "red": 358},
+  {"n": 8, "par": 4, "hcp": 10, "blue": 431, "white": 379, "yellow": 364, "red": 321},
+  {"n": 9, "par": 3, "hcp": 12, "blue": 177, "white": 160, "yellow": 129, "red": 123},
+  {"n": 10, "par": 4, "hcp": 7, "blue": 426, "white": 426, "yellow": 397, "red": 364},
+  {"n": 11, "par": 4, "hcp": 1, "blue": 431, "white": 431, "yellow": 390, "red": 384},
+  {"n": 12, "par": 5, "hcp": 11, "blue": 439, "white": 439, "yellow": 387, "red": 378},
+  {"n": 13, "par": 3, "hcp": 15, "blue": 163, "white": 155, "yellow": 146, "red": 123},
+  {"n": 14, "par": 4, "hcp": 9, "blue": 437, "white": 398, "yellow": 374, "red": 371},
+  {"n": 15, "par": 5, "hcp": 3, "blue": 530, "white": 491, "yellow": 445, "red": 426},
+  {"n": 16, "par": 3, "hcp": 13, "blue": 177, "white": 170, "yellow": 162, "red": 152},
+  {"n": 17, "par": 4, "hcp": 5, "blue": 357, "white": 357, "yellow": 357, "red": 347},
+  {"n": 18, "par": 4, "hcp": 17, "blue": 352, "white": 325, "yellow": 309, "red": 289}
+ ]
+}

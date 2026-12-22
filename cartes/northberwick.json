@@ -1,0 +1,41 @@
+{
+ "parcours": "northberwick",
+ "nom": "The North Berwick Golf Club (West Links)",
+ "lieu": "North Berwick (East Lothian), Écosse",
+ "site": "https://www.northberwickgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16718-the-north-berwick-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "blue",
+  "red",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 313, "white": 313, "blue": 294, "red": 276, "yellow": 262},
+  {"n": 2, "par": 4, "hcp": 11, "black": 396, "white": 396, "blue": 383, "red": 371, "yellow": 296},
+  {"n": 3, "par": 4, "hcp": 1, "black": 433, "white": 420, "blue": 406, "red": 393, "yellow": 335},
+  {"n": 4, "par": 3, "hcp": 15, "black": 162, "white": 162, "blue": 154, "red": 149, "yellow": 116},
+  {"n": 5, "par": 4, "hcp": 5, "black": 340, "white": 340, "blue": 329, "red": 289, "yellow": 236},
+  {"n": 6, "par": 3, "hcp": 17, "black": 166, "white": 147, "blue": 127, "red": 114, "yellow": 102},
+  {"n": 7, "par": 4, "hcp": 3, "black": 335, "white": 335, "blue": 315, "red": 298, "yellow": 208},
+  {"n": 8, "par": 5, "hcp": 13, "black": 486, "white": 465, "blue": 447, "red": 390, "yellow": 308},
+  {"n": 9, "par": 5, "hcp": 7, "black": 477, "white": 477, "blue": 461, "red": 388, "yellow": 298},
+  {"n": 10, "par": 3, "hcp": 18, "black": 157, "white": 157, "blue": 140, "red": 133, "yellow": 124},
+  {"n": 11, "par": 5, "hcp": 2, "black": 502, "white": 502, "blue": 481, "red": 437, "yellow": 343},
+  {"n": 12, "par": 4, "hcp": 8, "black": 390, "white": 368, "blue": 335, "red": 322, "yellow": 261},
+  {"n": 13, "par": 4, "hcp": 12, "black": 366, "white": 366, "blue": 332, "red": 304, "yellow": 246},
+  {"n": 14, "par": 4, "hcp": 6, "black": 343, "white": 343, "blue": 328, "red": 315, "yellow": 206},
+  {"n": 15, "par": 3, "hcp": 14, "black": 173, "white": 173, "blue": 163, "red": 158, "yellow": 102},
+  {"n": 16, "par": 4, "hcp": 4, "black": 346, "white": 346, "blue": 328, "red": 338, "yellow": 305},
+  {"n": 17, "par": 4, "hcp": 10, "black": 390, "white": 390, "blue": 370, "red": 381, "yellow": 315},
+  {"n": 18, "par": 4, "hcp": 16, "black": 253, "white": 253, "blue": 246, "red": 223, "yellow": 178}
+ ]
+}

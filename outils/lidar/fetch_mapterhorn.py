@@ -79,11 +79,16 @@ def grille(S0, W0, N0, E0, DW, DH):
     return lire(*_coord(S0, W0, N0, E0, DW, DH))[0].astype('<f4')
 
 
-def photo(s, w, n, e, W, H):
-    """À la place d'une photo libre absente : relief ombré (BGR) sur une grille lon/lat, où l'on voit greens, départs et bunkers."""
-    z = lire(*_coord(s, w, n, e, W, H))[0]; pas = max(.2, (n - s) * 111320 / H); z = cv2.GaussianBlur(z, (0, 0), max(.6, .6 / pas))
+def ombrer(z, pas):
+    """Relief ombré (BGR) : greens, départs et bunkers s'y voient."""
+    z = cv2.GaussianBlur(z, (0, 0), max(.6, .6 / pas))
     gy, gx = np.gradient(z, pas); loc = z - cv2.GaussianBlur(z, (0, 0), 8 / pas)   # creux et bosses à l'échelle d'un bunker
     v = np.clip(150 + 260 * (gx + gy) + 90 * loc, 20, 245).astype(np.uint8); return cv2.merge([v, v, v])
+
+
+def photo(s, w, n, e, W, H):
+    """À la place d'une photo libre absente : relief ombré sur une grille lon/lat."""
+    return ombrer(lire(*_coord(s, w, n, e, W, H))[0], max(.2, (n - s) * 111320 / H))
 
 
 if __name__ == '__main__': fetch(sys.argv[1], sys.argv[2])

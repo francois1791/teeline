@@ -1,0 +1,40 @@
+{
+ "id": "turnberryailsa",
+ "nom": "Trump Turnberry",
+ "parcours": "Ailsa Course",
+ "club_court": "Turnberry",
+ "court": "Turnberry Ailsa",
+ "ville": "Turnberry",
+ "zone": "Ayrshire",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfTurnberryailsa",
+ "osm": {
+  "fichier": "turnberry-w46421398.osm",
+  "way": "46421398"
+ },
+ "trous": {
+  "1": "970089312",
+  "2": "970089314",
+  "3": "970089315",
+  "4": "970089318",
+  "5": "970089319",
+  "6": "970089322",
+  "7": "970089328",
+  "8": "970089329",
+  "9": "969835717",
+  "10": "969835719",
+  "11": "969836276",
+  "12": "969840787",
+  "13": "969840789",
+  "14": "970089294",
+  "15": "970089295",
+  "16": "970089300",
+  "17": "970089307",
+  "18": "970089310"
+ },
+ "relief": "ecn",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441655331000"
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "royaltroon",
+ "nom": "Royal Troon Golf Club (Old Course)",
+ "lieu": "Troon (Ayrshire), Écosse",
+ "site": "https://www.royaltroon.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17557-royal-troon-golf-club-the-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "blue": 338, "white": 326, "yellow": 318, "red": 316},
+  {"n": 2, "par": 4, "hcp": 8, "blue": 358, "white": 348, "yellow": 337, "red": 334},
+  {"n": 3, "par": 4, "hcp": 12, "blue": 347, "white": 339, "yellow": 335, "red": 329},
+  {"n": 4, "par": 5, "hcp": 4, "blue": 507, "white": 477, "yellow": 435, "red": 435},
+  {"n": 5, "par": 3, "hcp": 14, "blue": 192, "white": 177, "yellow": 167, "red": 123},
+  {"n": 6, "par": 5, "hcp": 2, "blue": 550, "white": 497, "yellow": 474, "red": 465},
+  {"n": 7, "par": 4, "hcp": 10, "blue": 370, "white": 348, "yellow": 324, "red": 318},
+  {"n": 8, "par": 3, "hcp": 18, "blue": 112, "white": 112, "yellow": 104, "red": 108},
+  {"n": 9, "par": 4, "hcp": 6, "blue": 386, "white": 354, "yellow": 343, "red": 338},
+  {"n": 10, "par": 4, "hcp": 9, "blue": 413, "white": 352, "yellow": 336, "red": 329},
+  {"n": 11, "par": 4, "hcp": 1, "blue": 442, "white": 385, "yellow": 326, "red": 381},
+  {"n": 12, "par": 4, "hcp": 5, "blue": 392, "white": 390, "yellow": 345, "red": 336},
+  {"n": 13, "par": 4, "hcp": 11, "blue": 433, "white": 376, "yellow": 349, "red": 345},
+  {"n": 14, "par": 3, "hcp": 15, "blue": 163, "white": 160, "yellow": 153, "red": 156},
+  {"n": 15, "par": 4, "hcp": 3, "blue": 459, "white": 399, "yellow": 368, "red": 364},
+  {"n": 16, "par": 5, "hcp": 7, "blue": 506, "white": 487, "yellow": 461, "red": 453},
+  {"n": 17, "par": 3, "hcp": 13, "blue": 199, "white": 192, "yellow": 153, "red": 152},
+  {"n": 18, "par": 4, "hcp": 17, "blue": 424, "white": 342, "yellow": 315, "red": 303}
+ ]
+}

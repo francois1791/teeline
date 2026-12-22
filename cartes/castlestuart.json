@@ -1,0 +1,41 @@
+{
+ "parcours": "castlestuart",
+ "nom": "Cabot Highlands (Castle Stuart)",
+ "lieu": "Inverness (Highlands), Écosse",
+ "site": "https://cabothighlands.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16589-cabot-highlands-castle-stuart-golf-links/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 397, "white": 365, "yellow": 329, "blue": 302, "red": 302},
+  {"n": 2, "par": 5, "hcp": 5, "black": 503, "white": 485, "yellow": 444, "blue": 444, "red": 366},
+  {"n": 3, "par": 4, "hcp": 13, "black": 279, "white": 265, "yellow": 243, "blue": 243, "red": 216},
+  {"n": 4, "par": 3, "hcp": 17, "black": 175, "white": 161, "yellow": 147, "blue": 147, "red": 138},
+  {"n": 5, "par": 4, "hcp": 7, "black": 409, "white": 393, "yellow": 367, "blue": 304, "red": 304},
+  {"n": 6, "par": 5, "hcp": 3, "black": 512, "white": 477, "yellow": 462, "blue": 376, "red": 376},
+  {"n": 7, "par": 4, "hcp": 1, "black": 422, "white": 412, "yellow": 392, "blue": 328, "red": 328},
+  {"n": 8, "par": 3, "hcp": 15, "black": 199, "white": 190, "yellow": 176, "blue": 176, "red": 152},
+  {"n": 9, "par": 4, "hcp": 11, "black": 333, "white": 320, "yellow": 302, "blue": 302, "red": 207},
+  {"n": 10, "par": 4, "hcp": 14, "black": 370, "white": 329, "yellow": 312, "blue": 312, "red": 288},
+  {"n": 11, "par": 3, "hcp": 16, "black": 132, "white": 119, "yellow": 105, "blue": 105, "red": 83},
+  {"n": 12, "par": 5, "hcp": 2, "black": 483, "white": 474, "yellow": 461, "blue": 461, "red": 379},
+  {"n": 13, "par": 4, "hcp": 4, "black": 403, "white": 380, "yellow": 332, "blue": 277, "red": 277},
+  {"n": 14, "par": 4, "hcp": 10, "black": 353, "white": 329, "yellow": 317, "blue": 317, "red": 291},
+  {"n": 15, "par": 4, "hcp": 8, "black": 385, "white": 374, "yellow": 355, "blue": 287, "red": 287},
+  {"n": 16, "par": 4, "hcp": 18, "black": 306, "white": 297, "yellow": 283, "blue": 283, "red": 238},
+  {"n": 17, "par": 3, "hcp": 6, "black": 205, "white": 192, "yellow": 178, "blue": 122, "red": 122},
+  {"n": 18, "par": 5, "hcp": 12, "black": 544, "white": 465, "yellow": 448, "blue": 448, "red": 384}
+ ]
+}
