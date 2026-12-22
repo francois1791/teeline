@@ -19,6 +19,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle # sinon tout est retéléchargé à chaque fois et Maven Central finit par refuser (erreur 429)
       - run: npm ci
       - name: Fichiers de l'app (bêta allégée) dans le projet Android
         run: node outils/www.mjs && node outils/www-beta.mjs && node outils/www-leger.mjs && npx cap sync android
