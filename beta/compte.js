@@ -7,7 +7,7 @@
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
-import {DOUX,calme,attends,sortir,rentrer,passe,entete,lettres,monter,descendre,pousser,replier} from './fil.js';
+import {DOUX,calme,attends,sortir,rentrer,passe,entete,lettres,monter,descendre,pousser,replier,RENTRE,enMain,premier} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,6 +214,8 @@ function draw(si){
 function aller(v,anime=true){const de=view;view=v;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
 function retour(){const v=avant(view);if(busy||v===undefined)return;if(v===null)fermer();else{if(view==='code')sentAt=0;aller(v);}}
 const titre=()=>$('accTl').querySelector('span'),point=()=>$('accTl').querySelector('.hPt'),lignes=()=>[...$('accBody').children];
+// ce qui rentre dans le trait sous le pouce : les lignes, et le titre s'il ne redescend pas jusqu'à son mot
+RENTRE.acc=()=>{const v=avant(view),part=v===null?$('pick').hidden:!(PARENT[view]===v&&MOT[view]);return [...lignes(),...(part?[titre()]:[])];};
 const tic=ms=>{if(window.teeTic)setTimeout(teeTic,ms);};
 let pas=0;const hauteur={};
 /* D'une page à l'autre, sans quitter le trait : le point orange reste en haut, les mots vont à lui. « de » : la page encore à l'écran ; view : celle qui vient.
@@ -233,7 +235,7 @@ async function changer(de){
     if(p){const r=R(p);rond=vol(document.createElement('i'),'hPt filV filP');rond.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;trait.after(rond);p.style.visibility='hidden';}
     x.style.visibility='hidden';}
   // 1 · la page rentre dans le trait
-  a.classList.add('bouge');const L=lignes(),pied=bienv?35:0,t1=170+pied*Math.max(0,L.length-1);dit(3000);
+  a.classList.add('bouge');const L=lignes(),pied=bienv?35:0,t1=premier(170+pied*Math.max(0,L.length-1));dit(3000);
   const X=[...rentrer(bienv?L.reverse():L,pied),...rentrer(revient&&!vers&&!loin?[]:[titre()],0,170,t1-170),...(v==='bv'?replier(pg):rentrer([m]))];
   await attends(t1);if(n!==pas)return;
   // 2 · la page suivante est écrite, chaque chose repart de l'endroit où elle était
@@ -312,7 +314,7 @@ function glisser(entre,fin){
   ruban.push(part.animate(T,{...o,duration:260}),vient.animate([{transform:'rotate(-90deg) scale(0)'},{transform:'none'}],{...o,duration:420,delay:260}));
   // les réglages étaient descendus : l'en-tête et le bout du trait reviennent en haut pendant le glissement
   if(seul){va(H,0,y-Y);ruban.push(a.querySelector('.hLn').animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y-Y)}px 0 0 0)`}],O));}
-  if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg));
+  if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
 // connecté : le nom arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){garde=null;msg=tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
@@ -321,7 +323,7 @@ function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
   if(net===true||calme()){fin();return;}
   if(!$('pick').hidden){if(!moi())dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // déconnecté : « Statistiques » n'est déjà plus sur l'accueil qui revient ; connecté, elle y arrivera ensuite
-  const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild)];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},170);} // par-dessus une partie finie
+  const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild)];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},premier(170));} // par-dessus une partie finie
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
 async function lirePos(){let v='';try{const G=window.TeeGeo;if(!G)return;if(G.natif)v=await G.permise()?'granted':'prompt';else if(navigator.permissions)v=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
   if(v===loc)return;loc=v;if(!$('acc').hidden&&view==='aff'&&!busy)draw(true);}

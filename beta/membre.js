@@ -8,7 +8,7 @@ import {ON} from './compte.js';
 import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
-import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage} from './fil.js';
+import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -292,9 +292,10 @@ export function ouvrir(net){
     d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div>`;
     if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);return d;},
     ms=>{arrive=performance.now()+ms;entrer(d.querySelector('.mbC0'));});}
+RENTRE.pickMb=()=>page().querySelector('.mbC0').children;
 export function fermer(net){
   const pk=$('pick'),d=page();if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;
-  fermerPage(d,net===true,d.querySelector('.mbC0').children,motAccueil,()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;});}
+  fermerPage(d,net===true,RENTRE.pickMb(),motAccueil,()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;});}
 
 addEventListener('tee:unite',()=>dessiner());
 addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});

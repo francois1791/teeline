@@ -19,7 +19,12 @@ const ROND=[{transform:'translateX(10px) scale(0)'},{transform:'none'}]; // le p
 function bouger(E,sens,o,pas){return [...E].flatMap((e,k)=>{const t={...o,delay:o.delay+Math.min(k,16)*pas},p=e.querySelector('.hPt'),va=(x,K)=>x.animate(sens?K:[...K].reverse(),t);
   return [va(e,tableau(e)?TAB:[DANS,LA]),...(p?[va(p,ROND)]:[])];});}
 export const sortir=(E,delai=0,pas=40,ms=420)=>bouger(E,1,{duration:ms,delay:delai,easing:'ease-out',fill:'backwards'},pas);
-export const rentrer=(E,pas=0,ms=170,delai=0)=>bouger(E,0,{duration:ms,delay:delai,easing:'ease-in',fill:'forwards'},pas);
+export const rentrer=(E,pas=0,ms=170,delai=0)=>bouger(E,0,{duration:premier(ms),delay:premier(delai),easing:'ease-in',fill:'forwards'},premier(pas));
+
+/* Le retour du pouce (pouce.js) : la page est déjà rentrée dans le trait, sous le doigt. Pendant tenir(f), le premier temps d'un retour ne dure donc rien.
+   RENTRE : pour chaque page, les lignes qui rentrent quand on la quitte (elle les donne elle-même). */
+let tenue=false;
+export const RENTRE={},tenir=f=>{tenue=true;try{f();}finally{tenue=false;}},enMain=()=>tenue,premier=ms=>tenue?0:ms;
 
 // une page descendue : son titre est passé sous l'en-tête, ou plus haut ; il ne peut plus redescendre, c'est le point seul qui descend, et le mot en sort
 export const passe=(titre,entete)=>titre.top<entete.offsetTop+entete.offsetHeight;
@@ -54,7 +59,7 @@ const FL=[{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}];
 export function pousser(ou,delai=0){const f=ou.querySelector('.filF svg'),m=ou.querySelector('.filM');
   if(f)f.animate(FL,{duration:340,delay:delai,easing:DOUX,fill:'backwards'});if(m)sortir([m],delai+80);}
 export function replier(ou,delai=0){const f=ou.querySelector('.filF svg'),m=ou.querySelector('.filM');
-  return [...(f?[f.animate([...FL].reverse(),{duration:170,delay:delai,easing:'ease-in',fill:'forwards'})]:[]),...(m?rentrer([m],0,150,delai):[])];}
+  return [...(f?[f.animate([...FL].reverse(),{duration:premier(170),delay:premier(delai),easing:'ease-in',fill:'forwards'})]:[]),...(m?rentrer([m],0,150,delai):[])];}
 
 /* ---------- les pages de l'accueil ---------- */
 const $=id=>document.getElementById(id),tic=ms=>{if(window.teeTic)setTimeout(teeTic,ms);},ARRIVE=720;
@@ -81,4 +86,4 @@ export function fermerPage(page,net,lignes,trouver,poser){
     if(loin){const d=pk.querySelector('.hLn').getBoundingClientRect().top-p.getBoundingClientRect().top;ms=duree(d,640);
       p.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:ms,easing:DOUX,fill:'backwards'});sortir(b.querySelectorAll('.hT,s'),ms-40);}
     else b.animate([{transform:`translateY(${de.top-mot.getBoundingClientRect().top}px)`},{transform:'none'}],{duration:ms,easing:DOUX,fill:'backwards'});
-    orange(p,ms);tic(ms);sortir(autres,ms,70);},170);}
+    orange(p,ms);tic(ms);sortir(autres,ms,70);},premier(170));}

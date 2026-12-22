@@ -262,6 +262,14 @@ button.ghost{border-color:transparent}
 .home .hAll .filM,#acc .filM{position:absolute;z-index:2;left:52px;top:calc(var(--tS) + 40px);height:44px;min-height:0;margin:0;padding:0 16px 0 0;border:0;border-radius:0;background:none;box-shadow:none;
   font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .home .hAll .filF:focus-visible,#acc .filF:focus-visible{outline:2px solid var(--ac);outline-offset:-6px}
+/* Le retour du pouce (pouce.js) : le temps du geste, la corde tirée remplace le trait */
+.corde{position:fixed;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+body>.corde{z-index:70}
+.corde path{fill:none;stroke:var(--ik);stroke-width:1}
+.corde.cran path{stroke:var(--ac);stroke-width:1.4}
+.tendu .hLn,.tendu .hAll::before{visibility:hidden}
+.tire .ov{opacity:0!important}
+#pick,#acc,#mp,#mpBody{touch-action:pan-y pinch-zoom} /* un glissement de côté est à l'app, pas au navigateur */
 .filV{position:fixed;z-index:4;white-space:nowrap;color:var(--ik);transform-origin:0 50%;pointer-events:none;will-change:transform}
 .home.attend .hHd,.home.attend .hTab,.home.attend .hVip{visibility:hidden}
 .hTab.hLi{top:auto;bottom:calc(12% + max(24px,env(safe-area-inset-bottom)))}
@@ -1373,7 +1381,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
-import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage} from './fil.js'; // les gestes le long du trait
+import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
+import './pouce.js'; // le retour du pouce : tirer le trait
 import {lire,echelle} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
@@ -2078,7 +2087,7 @@ function pickCourse(){return new Promise(res=>{
       all.querySelectorAll('.hAllX,.filF,.filM').forEach(b=>b.onclick=fermerListe);
       const inp=all.querySelector('input');inp.value=q;inp.oninput=()=>{q=inp.value;liste();};
       liste();if(r)pk.scrollTop=g.y;return all;},ms=>sortir(lignesListe(),ms));}
-  const lignesListe=()=>[all.querySelector('.hFind'),...all.querySelector('.hAllT').children];
+  const lignesListe=RENTRE.pickAll=()=>[all.querySelector('.hFind'),...all.querySelector('.hAllT').children];
   function fermerListe(net){if(!pk.classList.contains('all')||net!==true&&pk.classList.contains('busy'))return;
     fermerPage(all,net===true,lignesListe(),motListe,()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;});}
   window.TEE_LISTE={ouvrir:ouvrirListe,fermer:fermerListe}; // précédent / suivant (nav.js)

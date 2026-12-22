@@ -12,12 +12,12 @@
 // La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, etat?, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
 import {SCENES,CSS,poser as poserScene} from './decouvrir-scenes.js';
 import {profilLocal} from './clubs.js';
-import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage} from './fil.js';
+import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 // guillemets et ponctuation double ne se séparent jamais de leur mot en fin de ligne
 const lie=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1');
 const DOC=()=>[
  {mot:tt('Jouer'),sujets:[
-  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris.')]},
+  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Glissez une ligne vers la gauche pour l’ajouter à vos favoris.'),tt('Pour revenir à l’écran d’avant, tirez le trait vers la droite, ou touchez la flèche.')]},
   {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où vous jouez. Les distances suivent cette couleur.')]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est vous. Le grand chiffre, c’est la distance jusqu’au drapeau. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touchez « GPS » pour recentrer la carte sur vous.')]},
@@ -142,9 +142,10 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
     poserOuv();return d;},
     ms=>{d.querySelector('.dOuv').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:ms+100,easing:DOUX,fill:'backwards'});sortir(d.querySelectorAll('.dC,.dGar'),ms,70);});}
 
+RENTRE.pickDec=()=>[...$('pickDec').children].filter(e=>!/hTi|filR|filM/.test(e.className)); // la balle orange aussi
 export function fermer(net){
   const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;if(finir)finir();d.classList.remove('loin');
-  fermerPage(d,net===true,[...d.children].filter(e=>!/hTi|filR|filM|dBi/.test(e.className)),motAccueil,()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;});}
+  fermerPage(d,net===true,RENTRE.pickDec(),motAccueil,()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;});}
 /* « Cacher » : la page se range. De bas en haut, chaque ligne rentre dans le trait, puis le titre dans son point ;
    le point descend jusqu'au premier mot de l'accueil, et les mots ressortent du trait un par un. */
 function ranger(){
