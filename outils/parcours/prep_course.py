@@ -240,7 +240,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             else: p = along(h['p'], want); tees.append(dict(c=c, p=p, h=h['n'], est=1)); est.append((h['n'], c))
             got[c[0]] = round(dd(p))
         rep.append((h['n'], round(L.length), h['dist'][C['cols'][0]], h['og'])); h.pop('og')
-    # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
+    # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/relief.bin
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
     if C.get('relief') and not os.path.exists(bil):   # hors de France : le module de la source (outils/lidar/sources.py)

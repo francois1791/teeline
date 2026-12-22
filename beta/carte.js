@@ -105,12 +105,18 @@ const SD={x:Math.SQRT1_2,z:Math.SQRT1_2}; // ombres vers le sud-est (soleil nord
 /* ---------- données IGN ---------- */
 const im=n=>adresse(BASE+n).then(u=>new Promise((ok,ko)=>{const i=new Image(),fin=()=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u);};
   i.onload=()=>{fin();ok(i);};i.onerror=()=>{fin();ko(new Error('image '+n));};i.src=u;}));
+// relief.bin (écrit par outils/lidar/leger.py) : largeur, hauteur, puis pour chaque point l'écart en centimètres avec ce qu'annoncent ses voisins
+function lireRelief(buf,dem){if(!buf||buf.byteLength<4)return;const o=new Uint8Array(buf),w=o[0]|o[1]<<8,h=o[2]|o[3]<<8;if(w*h!==dem.length)return;
+  const q=new Int32Array(w*h);let k=4;
+  for(let i=0;i<q.length;i++){let z=0,f=1,b;do{b=o[k++];z+=(b&127)*f;f*=128;}while(b>127);
+    const g=i%w,d=z%2?-(z+1)/2:z/2;q[i]=d+(g?q[i-1]:0)+(i>=w?q[i-w]-(g?q[i-w-1]:0):0);}
+  if(k===o.length)for(let i=0;i<q.length;i++)dem[i]=q[i]/100;} // fichier absent ou coupé : on garde le relief au décimètre du fichier de données
 const js=n=>lire(BASE+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();});
 const G={};
 {const [contours,cvec,buf,ao,gbook,lab,bunk,hach]=await Promise.all([js('contours.json'),js('canopy_vec.json'),
-   lire(BASE+'dem_mesh.f32').then(r=>{if(!r.ok)throw new Error('dem_mesh.f32');return r.arrayBuffer();}),im('ao.png'),js('greenbook.json'),js('labels.json'),js('bunkers.json'),js('hachures.json')]);
+   lire(BASE+'relief.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),im('ao.png'),js('greenbook.json'),js('labels.json'),js('bunkers.json'),js('hachures.json')]);
  Object.assign(G,{contours,cvec,ao,gbook,lab,bunk,hach});
- const nd=new Float32Array(buf);if(nd.length===dem.length)dem.set(nd);}
+ lireRelief(buf,dem);}
 function tint(img,color,alpha=1){const c=mk(img.width,img.height),q=c.getContext('2d');q.globalAlpha=alpha;q.drawImage(img,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-in';q.fillStyle=color;q.fillRect(0,0,c.width,c.height);return c;}
 /* ---------- couleurs de l'aquarelle : celles de la photo, éclaircies vers le papier ---------- */
 function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A_=p(a),B=p(b);return '#'+A_.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
