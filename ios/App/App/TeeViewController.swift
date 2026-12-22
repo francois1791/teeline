@@ -7,6 +7,7 @@ final class TeeViewController: CAPBridgeViewController {
     private lazy var memoire = Memoire()
     private let trou = VibrationDuTrou()
     private var lancement: UIViewController?
+    var choix: UIApplicationShortcutItem? // l'app s'ouvre par un appui long sur son icône (SceneDelegate)
 
     // La page n'est pas encore demandée : ce script passera avant sa première ligne.
     override func capacitorDidLoad() {
@@ -16,7 +17,9 @@ final class TeeViewController: CAPBridgeViewController {
               let copie = memoire.json else { return }
         page.add(Fil(self), name: "tee")
         page.addScriptMessageHandler(ConnexionApple(), contentWorld: .page, name: "teeApple")
-        page.addUserScript(WKUserScript(source: "{const COPIE=\(copie);\n\(js)}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        page.addScriptMessageHandler(Reseau(), contentWorld: .page, name: "teeReseau")
+        page.addScriptMessageHandler(PositionExacte(), contentWorld: .page, name: "teeExacte")
+        page.addUserScript(WKUserScript(source: "{const COPIE=\(copie),CHOIX=\(choix?.type ?? "null");\n\(js)}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 
     // L'écran de lancement (le papier et le trait) reste posé sur la page jusqu'à ce qu'elle ait dessiné les siens, au même endroit.
@@ -43,11 +46,21 @@ final class TeeViewController: CAPBridgeViewController {
         lancement = nil
     }
 
+    /// L'appui long sur l'icône, app déjà ouverte. `type` est l'écran, écrit par la page (telephone.js) : il lui revient tel quel.
+    func aller(_ choix: UIApplicationShortcutItem) {
+        webView?.evaluateJavaScript("teeChoix(\(choix.type))")
+    }
+
     fileprivate func recevoir(_ m: [String: Any]) {
         if m["pret"] != nil {
             lever()
         } else if m["trou"] != nil {
             trou.jouer()
+        } else if let liste = m["raccourcis"] as? [[String: String]] {
+            UIApplication.shared.shortcutItems = liste.map {
+                UIApplicationShortcutItem(type: $0["ecran"] ?? "null", localizedTitle: $0["titre"] ?? "", localizedSubtitle: $0["sous"],
+                                          icon: $0["image"].map(UIApplicationShortcutIcon.init(systemImageName:)))
+            }
         } else if !memoire.recevoir(m), m["tout"] != nil, let copie = memoire.json {
             webView?.evaluateJavaScript("teeRendre(\(copie))")
         }

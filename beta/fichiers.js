@@ -27,11 +27,12 @@ const acces=(mode,f)=>ouvrir().then(db=>new Promise((ok,ko)=>{const t=db.transac
 // lire : une base qui ne répond pas en 5 secondes ne doit pas bloquer l'ouverture d'un parcours (on fait alors sans elle)
 const muette=()=>new Promise((_,ko)=>setTimeout(()=>ko(new Error('base muette')),5000));
 const garde=c=>Promise.race([acces('readonly',s=>s.get(c)),muette()]).catch(()=>null);
-// garder : si la place manque ou si la base est fermée, tant pis, le fichier sera redemandé au site
+// garder : si la place manque ou si la base est fermée, tant pis (rend faux), le fichier sera redemandé au site
 let tenu=false;
-const garder=l=>acces('readwrite',s=>s.put(l)).then(()=>{if(tenu)return;tenu=true;
+const garder=l=>acces('readwrite',s=>s.put(l)).then(()=>{
   // demandé une fois : que le téléphone ne jette pas ces copies quand la place manque (il peut refuser, sans rien afficher)
-  try{navigator.storage.persist().catch(()=>{});}catch(e){}}).catch(()=>{});
+  if(!tenu){tenu=true;try{navigator.storage.persist().catch(()=>{});}catch(e){}}
+  return true;},()=>false);
 
 /* ---------- la version du site : le nom du cache écrit dans son sw.js (10 secondes au plus pour répondre) ---------- */
 let vSite=null;
@@ -45,7 +46,8 @@ const TYPES={json:'application/json',svg:'image/svg+xml',png:'image/png',jpg:'im
 const type=(c,r)=>(r&&r.headers.get('content-type'))||TYPES[c.split('.').pop()]||'application/octet-stream';
 const chemin=url=>new URL(url,location.href).pathname;
 // le fichier tel qu'il est sur le site, sans passer par les copies du navigateur (elles peuvent dater de 10 minutes)
-const surLeSite=c=>fetch(SITE+c,{cache:'no-store'});
+const surLeSite=(c,signal)=>fetch(SITE+c,{cache:'no-store',signal});
+const prendre=async(c,v,signal)=>{const r=await surLeSite(c,signal);return !r.ok||garder({c,d:await r.arrayBuffer(),t:type(c,r),v,q:Date.now()});}; // faux : la place manque
 
 /* ---------- mètres vrais ----------
    Les cartes sont dessinées avec 110 574 m par degré de latitude : c'est la valeur de l'équateur. Ailleurs un degré est plus long,
@@ -55,6 +57,8 @@ export function echelle({lat0,mx,my}){const f=lat0*Math.PI/180;
   return [(111412.84*Math.cos(f)-93.5*Math.cos(3*f))/mx,(111132.92-559.82*Math.cos(2*f)+1.175*Math.cos(4*f))/my];}
 
 /* ---------- lire un fichier de parcours ---------- */
+// les fichiers de la carte LiDAR d'un parcours (lidar/<parcours>/), dans l'ordre où carte.js les attend
+export const LIDAR=['contours.json','canopy_vec.json','relief.bin','ao.png','labels.json','bunkers.json','hachures.json'];
 export async function lire(url){
   if(!DANS_APP)return fetch(url);
   try{const r=await fetch(url);if(r.ok)return r;}catch(e){} // 1. dans l'app (absent : l'iPhone lève une erreur, Android répond 404)
@@ -82,9 +86,45 @@ async function rafraichir(){
   const v=await versionSite();if(!v)return;
   for(const [c,vu] of [...servis]){
     if(vu!==v){
-      try{const r=await surLeSite(c);if(r.ok)await garder({c,d:await r.arrayBuffer(),t:type(c,r),v,q:Date.now()});}
+      try{await prendre(c,v);}
       catch(e){return;} // réseau coupé : on réessaiera à la prochaine ouverture
     }
     servis.delete(c);
   }
+}
+
+/* ---------- les golfs prêts d'avance ----------
+   Un parcours jamais ouvert demande du réseau, et il en manque souvent au golf. Depuis l'accueil, on prend donc d'avance ceux que le
+   joueur va sans doute ouvrir (index.html les donne : le dernier ouvert, ses favoris et, en Wi-Fi seulement, les plus proches).
+   Un fichier après l'autre, sans rien afficher. Un parcours qui s'ouvre arrête tout ; la suite se fera au prochain accueil. */
+const SEMAINE=7*864e5;
+// le réseau : '' aucun, 'economie' données réduites, 'compte' forfait mobile (ou on ne sait pas), 'libre' Wi-Fi
+async function reseau(){
+  if(navigator.onLine===false)return '';
+  if(window.TeeTel)return TeeTel.reseau(); // l'iPhone le sait (Reseau.swift)
+  const c=navigator.connection||{};return c.saveData?'economie':c.type==='wifi'?'libre':'compte';
+}
+let tour=null;
+export function laisser(){if(tour)tour.abort();tour=null;}
+export async function preparer(choisis,proches){ // deux listes de parcours : {id, urls}
+  laisser();const {signal}=tour=new AbortController();
+  try{const r=await reseau();if(!r||r==='economie'||sessionStorage.getItem('tee.plein'))return;
+    for(const p of r==='libre'?[...choisis,...proches]:choisis){if(signal.aborted)return;await (DANS_APP?completer:copier)(p,signal,r==='libre');}
+  }catch(e){} // réseau perdu, place qui manque, ou parcours ouvert entre-temps
+}
+// dans l'app : les fichiers qui manquent ; puis, au bout d'une semaine et en Wi-Fi, tous si le site a changé (une carte a pu être corrigée)
+async function completer({id,urls},signal,libre){
+  const pret='pret:'+id,l=await garde(pret);if(l&&!(libre&&Date.now()-l.q>SEMAINE))return; // complet
+  const v=await versionSite();if(!v||l&&l.v===v)return; // le site ne répond pas, ou n'a pas changé
+  const la=new Set(l?[]:await acces('readonly',s=>s.getAllKeys())); // déjà arrivés : un parcours a pu rester à moitié fait
+  for(const u of urls){const c=chemin(u);
+    if(la.has(c)||await emporte(u))continue;
+    if(!await prendre(c,v,signal)){sessionStorage.setItem('tee.plein','1');throw new Error('plus de place');}} // on n'insiste pas avant le prochain lancement
+  await garder({c:pret,v,q:Date.now()});
+}
+const emporte=async u=>{try{return (await fetch(u)).ok;}catch(e){return false;}}; // livré avec l'app
+// sur le site : il suffit de demander le fichier, le service worker en garde la copie
+async function copier({urls},signal){
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller)return;
+  for(const u of urls)if(!await caches.match(u))await (await fetch(u,{signal})).arrayBuffer();
 }

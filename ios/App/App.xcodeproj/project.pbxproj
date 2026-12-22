@@ -22,6 +22,8 @@
 		7E11B0022F00000100000001 /* Memoire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0122F00000100000001 /* Memoire.swift */; };
 		7E11B0032F00000100000001 /* VibrationDuTrou.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0132F00000100000001 /* VibrationDuTrou.swift */; };
 		7E11B0062F00000100000001 /* ConnexionApple.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0162F00000100000001 /* ConnexionApple.swift */; };
+		7E11B0072F00000100000001 /* Reseau.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0172F00000100000001 /* Reseau.swift */; };
+		7E11B0082F00000100000001 /* PositionExacte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11B0182F00000100000001 /* PositionExacte.swift */; };
 		7E11B0042F00000100000001 /* telephone.js in Resources */ = {isa = PBXBuildFile; fileRef = 7E11B0142F00000100000001 /* telephone.js */; };
 /* End PBXBuildFile section */
 
@@ -44,6 +46,8 @@
 		7E11B0122F00000100000001 /* Memoire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Memoire.swift; sourceTree = "<group>"; };
 		7E11B0132F00000100000001 /* VibrationDuTrou.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibrationDuTrou.swift; sourceTree = "<group>"; };
 		7E11B0162F00000100000001 /* ConnexionApple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnexionApple.swift; sourceTree = "<group>"; };
+		7E11B0172F00000100000001 /* Reseau.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reseau.swift; sourceTree = "<group>"; };
+		7E11B0182F00000100000001 /* PositionExacte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionExacte.swift; sourceTree = "<group>"; };
 		7E11B0152F00000100000001 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		7E11B0142F00000100000001 /* telephone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = telephone.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -87,6 +91,8 @@
 				7E11B0122F00000100000001 /* Memoire.swift */,
 				7E11B0132F00000100000001 /* VibrationDuTrou.swift */,
 				7E11B0162F00000100000001 /* ConnexionApple.swift */,
+				7E11B0172F00000100000001 /* Reseau.swift */,
+				7E11B0182F00000100000001 /* PositionExacte.swift */,
 				7E11B0152F00000100000001 /* App.entitlements */,
 				7E11B0142F00000100000001 /* telephone.js */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
@@ -192,6 +198,8 @@
 				7E11B0022F00000100000001 /* Memoire.swift in Sources */,
 				7E11B0032F00000100000001 /* VibrationDuTrou.swift in Sources */,
 				7E11B0062F00000100000001 /* ConnexionApple.swift in Sources */,
+				7E11B0072F00000100000001 /* Reseau.swift in Sources */,
+				7E11B0082F00000100000001 /* PositionExacte.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

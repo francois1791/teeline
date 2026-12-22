@@ -1,5 +1,6 @@
 /* L'app iPhone ajoute ce script avant la première ligne de chaque page (TeeViewController.swift). Le site ne le reçoit jamais.
-   COPIE = { n, v } : la mémoire de la page telle que le téléphone l'a gardée (Memoire.swift). v : les valeurs, n : le compte des changements. */
+   COPIE = { n, v } : la mémoire de la page telle que le téléphone l'a gardée (Memoire.swift). v : les valeurs, n : le compte des changements.
+   CHOIX : l'écran choisi par un appui long sur l'icône, si l'app s'est ouverte ainsi ; sinon null. */
 const dire = m => webkit.messageHandlers.tee.postMessage(m);
 
 /* Ce que la page demande au téléphone (index.html) */
@@ -22,6 +23,20 @@ window.TeeTel = {
   pret: () => requestAnimationFrame(() => requestAnimationFrame(() => dire({ pret: true }))), // le premier écran est dessiné : celui de lancement peut partir
   trou: () => dire({ trou: true }), // la balle tombe dans le trou
   apple: () => webkit.messageHandlers.teeApple.postMessage({}), // la feuille « Continuer avec Apple » : rend { jeton, grain }, ou rien si le joueur la referme (ConnexionApple.swift)
+  reseau: () => webkit.messageHandlers.teeReseau.postMessage({}), // Wi-Fi ou forfait mobile, pour les golfs téléchargés d'avance (Reseau.swift)
+  exacte: () => webkit.messageHandlers.teeExacte.postMessage({}), // redemander « Position exacte » (PositionExacte.swift)
+  raccourcis: l => dire({ raccourcis: l }), // l'appui long sur l'icône : [{ ecran, titre, sous, image }]
+};
+
+/* Appui long sur l'icône : l'écran choisi est une entrée de l'historique ({ s, g… }, nav.js), que la page rejoue une fois son parcours chargé. */
+const adresse = d => `${location.pathname}?golf=${d.g}`;
+if (CHOIX && !sessionStorage.getItem('tee.choix')) { // l'app s'ouvre par lui : la première page seulement
+  sessionStorage.setItem('tee.choix', '1');
+  history.replaceState({ tee: 2, i: 0, d: CHOIX }, '', adresse(CHOIX));
+}
+window.teeChoix = d => { // l'app était déjà ouverte
+  const ici = history.state?.d;
+  if (window.teeGo && !(ici && ici.s === d.s && ici.g === d.g && !ici.L)) teeGo(adresse(d), d);
 };
 
 /* La mémoire de la page (localStorage : partie en cours, favoris, sac, réglages, connexion) reste la référence. Le téléphone la reçoit

@@ -1386,7 +1386,7 @@ import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './par
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
 import './pouce.js'; // le retour du pouce : tirer le trait
-import {lire,echelle} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
+import {lire,echelle,LIDAR,preparer,laisser} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture ou d'avance, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
@@ -2061,13 +2061,23 @@ let CID=null;
 try{const q=new URLSearchParams(location.search).get('golf');if(q&&COURSES[q])CID=q;}catch(e){}
 /* accueil : les parcours rangés par zone ; rien n'est chargé avant le choix */
 let AUTO_RESUME=false;
+/* ce que ce téléphone garde : la partie de chaque golf et le trou où elle en est (0 : aucune, ou finie), les favoris (tee.favoris), le dernier golf ouvert */
+const saved=id=>lirePartie(COURSES[id].key+'.partie.v1');
+const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
+const favoris=()=>{try{return (JSON.parse(localStorage.getItem('tee.favoris'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
+const dernierGolf=()=>{try{const i=localStorage.getItem('golf.parcours');return COURSES[i]?i:null;}catch(_){return null;}};
+const partieEnCours=()=>{const L=Object.keys(COURSES).filter(trouEnCours),d=dernierGolf(),id=L.includes(d)?d:L[0];return id?{id,t:trouEnCours(id)}:null;};
+const ville=i=>COURSES[i].sub.split(' · ')[0];
+/* app iPhone, appui long sur l'icône : la partie en cours, puis trois golfs (les favoris, sinon le dernier ouvert). Le téléphone les reçoit
+   quand on quitte l'app, et rend celui qu'on touche (telephone.js) : un écran de l'historique, que nav.js rejoue */
+if(window.TeeTel)document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;
+  const p=partieEnCours(),f=favoris(),L=(f.length?f:[dernierGolf()]).filter(i=>i&&!(p&&i===p.id)).slice(0,3);
+  const r=(s,g,titre,sous,image)=>({ecran:JSON.stringify({s,g,r:'',h:0,t:''}),titre,sous,image});
+  TeeTel.raccourcis([...(p?[r('game',p.id,tt('Reprendre la partie'),`${COURSES[p.id].short} · ${tt('Trou {0}',p.t).toLowerCase()}`,'flag')]:[]),...L.map(i=>r('menu',i,COURSES[i].short,ville(i),f.length?'star':'clock'))]);});
 addEventListener('touchstart',()=>{},{passive:true}); // iPhone : sans écouteur de toucher, le gris sous le doigt (:active) ne s'affiche pas
 function pickCourse(){return new Promise(res=>{
-  let last=null;try{last=localStorage.getItem('golf.parcours');}catch(e){}
-  const saved=id=>lirePartie(COURSES[id].key+'.partie.v1');
+  const last=dernierGolf();
   const pk=document.getElementById('pick'),el=document.getElementById('pickList'),ids=Object.keys(COURSES);
-  /* trou où en est la partie gardée sur ce téléphone (une partie finie ne compte plus) */
-  const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   window.TEE_COURSES=COURSES; // la page Découvrir dessine la carte de tous les parcours (decouvrir-scenes.js)
   const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));};
@@ -2080,14 +2090,13 @@ function pickCourse(){return new Promise(res=>{
     if(GEO.natif){if(!await GEO.permise())return;}
     else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
     GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
-      if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
+      if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();avance();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Les parcours (22/12). */
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
   const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
-  function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
     +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
@@ -2103,7 +2112,7 @@ function pickCourse(){return new Promise(res=>{
      +(dec&&!d1?motDec():'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armAb();};
-  const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;noter();
+  const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');laisser();const id=b.dataset.g;noter();
       AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   function brancher(root){
@@ -2133,7 +2142,7 @@ function pickCourse(){return new Promise(res=>{
     fermerPage(all,net===true,lignesListe(),motListe,()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;});}
   window.TEE_LISTE={ouvrir:ouvrirListe,fermer:fermerListe}; // précédent / suivant (nav.js)
   /* 2 · Près de toi, puis régions (20 déc.) : les trois plus proches (à moins de 300 km), tes parcours joués, puis les régions fermées ; la recherche cherche partout */
-  const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
+  const LOIN=300;
   const ouvertes=new Set();
   /* étiquettes de rangement : le golf vient de « full », la région et le pays de la zone (département) ; un parcours peut les forcer avec pays: et region: */
   const REGIONS={'Nouvelle-Aquitaine':['Pays basque','Béarn','Landes','Gironde','Dordogne','Lot-et-Garonne','Pyrénées-Atlantiques','Corrèze','Creuse','Haute-Vienne','Charente','Charente-Maritime','Deux-Sèvres','Vienne'],
@@ -2159,8 +2168,7 @@ function pickCourse(){return new Promise(res=>{
     'Le Golf National':'+33130433600','Golf du Stade Français Courson':'+33164588080','Golf de Chantilly':'+33344584777','Golf de Saint-Nom-la-Bretèche':'+33130801280','Old Course Cannes Golf Links':'+33492973200',
     'Pau Golf Club 1856':'+33559131856','Golf Bluegreen Pau-Artiguelouve':'+33559830929','Ecogolf Ariège-Pyrénées':'+33561645678','Golf du Touquet':'+33321062800','Golf de Saint-Cloud':'+33147010185','Golf d\'Hardelot':'+33321837310','Golf de Fontainebleau':'+33164222295','Golf de Nantes':'+33240632582','Golf Club d\'Aix-Marseille':'+33442242041','Terre Blanche':'+33494393693','Golf de Saint-Germain':'+33139103030','Heritage Golf Club':'+230 623 5600','Mont Choisy Le Golf':'+230 260 1000','Anahita Golf Club':'+230 402 3125','Île aux Cerfs Golf Club':'+230 402 7720','Golf de Joyenval':'+33139222750','Golf Bluegreen Saint-Quentin-en-Yvelines':'+33130508640','Golf Club Gut Lärchenhof':'+492238923900','Golfanlage Bad Münstereifel':'+4922532714','Golf Club Schloss Klingenburg':'+4982253030','Golfpark Schloss Wilkendorf':'+493341330960','Golf Club Bad Saarow':'+4933631458540','Golf- und Country Club Seddiner See':'+49332057320','Berliner Golf & Country Club Motzener See':'+493376950130','Golf Club St. Leon-Rot':'+49622786080','WINSTONgolf':'+4938605020','Golfclub Budersand Sylt':'+4946514492710','Golf Club Altenhof':'+49435141227','Golf-Club St. Dionys':'+494133213311','Green Eagle Golf Courses':'+494171782241','Golf Resort Hardenberg':'+495551908380','Golfclub Dresden Elbflorenz':'+49352062430','Golfclub Jakobsberg':'+496742808495','Golf Club Rhein-Wied':'+49262283523','Golf- und Landclub Bad Neuenahr-Ahrweiler':'+492641950950','Golfresort Strandgrün Timmendorfer Strand':'+494503704400','Lübeck-Travemünder Golf-Klub':'+49450274018','Golf Club Föhr':'+494681580455','Wittelsbacher Golfclub Rohrenfeld-Neuburg':'+498431908590','St. Eurach Land- und Golfclub':'+498801915830','Ostsee Golf Resort Wittenbeck':'+4938293410090','Golf Resort Semlin am See':'+4933855540','Golf Club Hubbelrath':'+49210472178','Hamburger Land- und Golf-Club Hittfeld':'+4941052331','Country Club Schloss Langenstein':'+49777450651','Camiral Golf & Wellness':'+34972472577','Las Colinas Golf & Country Club':'+34965324004','Golf Son Gual':'+34971785888','Los Naranjos Golf Club':'+34952812428','Finca Cortesín Golf Club':'+34952937883','La Cala Resort':'+34952669016','Campo de Golf Parador de El Saler':'+34961610384','Golf del Sur':'+34922738170','Real Club Valderrama':'+34956791200','La Reserva Club Sotogrande':'+34956785252','Dom Pedro Golf Vilamoura':'+351289310341','Quinta do Lago South Course':'+351289396523','Terras da Comporta, Dunas Course':'+351269096583','West Cliffs Golf Links':'+351262249880','Monte Rei Golf & Country Club':'+351281950950','Oitavos Dunes':'+351214860600','Vale do Lobo Golf Club':'+351289353465','Praia D\'El Rey Golf & Beach Resort':'+351262905005','Sunningdale Golf Club':'+441344621681','Wentworth Club':'+441344842201','Westerham Golf Club':'+441959567100','Chelsfield Lakes Golf Club':'+441689896266','Cobtree Manor Park Golf Course':'+441622753276','Royal St George\'s Golf Club':'+441304613090','Royal Cinque Ports Golf Club':'+441304374007','Silvermere Golf Club':'+441932584300','Pyrford Lakes Golf Club':'+441483723555','Walton Heath Golf Club':'+441737812152','Abbey Hill Golf Centre':'+441908562566','Richings Park Golf Club':'+441753655352','Hampton Court Palace Golf Club':'+442089772423','The Shire London':'+442084417649','The Heron Country Club':'+441277811289','The Manor House Golf Club':'+441249782982','St Enodoc Golf Club':'+441208863216','Saunton Golf Club':'+441271812436','The Belfry':'+441675238600','Formby Golf Club':'+441704872164','Ganton Golf Club':'+441944710329','The National Golf Centre':'+441526352511','The Grove':'+441923294266','Barsebäck Resort':'+4646777060','Båstad Golfklubb':'+4643178370','Bro Hof Slott Golf Club':'+46854527990','Falsterbo Golfklubb':'+4640475252','Halmstad Golfklubb':'+4635176800','Haverdals Golfklubb':'+4635144990','Hills Golf & Sports Club':'+46317271500','Hooks Golfklubb':'+4639321420','Kristianstads Golfklubb':'+4644247656','Linköpings Golfklubb':'+4613262991','Ljunghusens Golfklubb':'+4640458000','The National':'+46406355100','Österåkers Golfklubb':'+46854085165','Sollentuna Golfklubb':'+46859470990','Torekovs Golfklubb':'+46431449840','Ullna Golf & Country Club':'+46851441230','Vallda Golf & Country Club':'+46300404000','Vasatorps Golfklubb':'+46424508500','Utrechtse Golfclub De Pan':'+31306969120','Koninklijke Haagsche Golf & Country Club':'+31705179607','Kennemer Golf & Country Club':'+31235718436','Bernardus Golf':'+31732034141','The Dutch':'+31883399120','Hilversumsche Golf Club':'+31356857060','Rosendaelsche Golfclub':'+31264421438','The National Golf Brussels':'+3227673969','Cleydael Golf & Country Club':'+3238870079','Damme Golf & Country Club':'+3250353572','Royal Amicale Anderlecht Golf Club':'+3225211687','Château de la Tournette':'+3267894266','Naxhelet Golf Club':'+3285826408','Cabot Cape Breton':'+19022584653','Cape Breton Highlands Links':'+19022852600','St. George\'s Golf and Country Club':'+14162313393','Fairmont Jasper Park Lodge Golf Club':'+17808526090','Fairmont Banff Springs Golf Club':'+14037626801','Capilano Golf and Country Club':'+16049229331','Greywolf Golf Course':'+12503414100','Royal County Down Golf Club':'+442843723314','Ballybunion Golf Club':'+3536827146','Lahinch Golf Club':'+353657081003','Waterville Golf Links':'+353669474102','Tralee Golf Club':'+353667136379','Old Head Golf Links':'+353214778444','Portmarnock Golf Club':'+35318462968','The European Club':'+35340447415','Marco Simone Golf & Country Club':'+390774366469','Yas Links Abu Dhabi':'+97124043000','Emirates Golf Club':'+97144179999','Jumeirah Golf Estates':'+97148182000','Dubai Creek Golf & Yacht Club':'+97142956000','Lykia Links Antalya':'+902427442610','Gloria Golf Club':'+902427100500','Durban Country Club':'+27313131716','Abu Dhabi Golf Club':'+97128853555','Rinkven International Golf Club':'+3233801280','St Andrews Links':'+441334466666','Kingsbarns Golf Links':'+441334460860','Carnoustie Golf Links':'+441241802270','Gleneagles':'+441764662231','Muirfield':'+441620842123','The North Berwick Golf Club':'+441620895040','Gullane Golf Club':'+441620842255','Trump Turnberry':'+441655331000','Royal Troon Golf Club':'+441292311555','Prestwick Golf Club':'+441292477404','Western Gailes Golf Club':'+441294311649','Royal Dornoch Golf Club':'+441862810219','Cabot Highlands':'+441463796111','The Nairn Golf Club':'+441667453208','Cruden Bay Golf Club':'+441779812285','Royal Aberdeen Golf Club':'+441224702571','Royal Porthcawl Golf Club':'+441656782251','Pennard Golf Club':'+441792233131','Royal St David\'s Golf Club':'+441766780361','Aberdovey Golf Club':'+441654767493','Club de Golf Llavaneras':'+34937926050','Real Club de Golf de Sevilla':'+34954124301','Golf de Morfontaine':'+33344546827','Golf d\'Ozoir-la-Ferrière':'+33160026079','Golf de Béthemont':'+33139081370','Golf du Gouverneur':'+33472264034','Golf Frégate Provence':'+33494293800','Golf de La Wantzenau':'+33388963773','Royal Wimbledon Golf Club':'+442089462125','Royal Mid-Surrey Golf Club':'+442089401894','Coombe Hill Golf Club':'+442083367600','Golf- und Land-Club Berlin-Wannsee':'+49308067060','Berliner Golfclub Stolper Heide':'+493303549214','Golf-Club Hanau-Wilhelmsbad':'+496181180190','Golf-Club Hof Hausen vor der Sonne':'+4961929391680','Hamburger Golf-Club Falkenstein':'+4940812177','Golf Nippenburg':'+49715039530','The Royal Dublin Golf Club':'+35318336346','Portmarnock Resort':'+35318666592','The Island Golf Club':'+35318436205','County Louth Golf Club':'+353419881530','Druids Glen Golf Resort':'+35312870814','Golf Tolcinasco':'+390290428035','Le Robinie Golf Club':'+390331329260','Circolo Golf Bogogno':'+390322864137','Golf Club Parco de\' Medici':'+390665287345','Country Club Castelgandolfo':'+39069312301','Circolo Golf Venezia':'+39041731333','Københavns Golf Klub':'+4539630483','Rungsted Golf Klub':'+4545863444','The Scandinavian Golf Club':'+4548174020','Great Northern':'+4533337711','HimmerLand':'+4596496100','Lübker Golf Resort':'+4538408000','Golf Club de Genève':'+41227074800','Golf Club du Domaine Impérial':'+41229990600','Golf Club de Lausanne':'+41217848484','Golf & Country Club Zürich':'+41432881088','Golf-Club Crans-sur-Sierre':'+41274859797','Andermatt Swiss Alps Golf Course':'+41418887447','Lucerne Golf Club':'+41414209787','Golf Sempach':'+41414627171','Golf Club Bad Ragaz':'+41813033717','Golf-Club Wien':'+4317289564','Fontana Golf Club':'+4322536062203','Diamond Country Club':'+43227520075','Colony Club Gutenhof':'+432235870550','Golfclub Salzburg':'+43622570000','Golfclub Zell am See-Kaprun':'+436542561610','Golfclub Innsbruck-Igls':'+43522378177','Golfclub Kitzbühel-Schwarzsee-Reith':'+4353566666070','Oslo Golfklubb':'+4722510560','Losby Golfklubb':'+4767923340','Miklagard Golf':'+4763943100','Byneset Golfklubb':'+4772595152','Bærum Golfklubb':'+4767876700','Linna Golf':'+358300870578','Vuosaari Golf':'+35896812210','Tapiola Golf':'+358942500750','Espoon Golfseura':'+358981903443','Kytäjä Golf':'+358300870880','Hirsala Golf':'+358207412369','Albatross Golf Resort':'+420311549510','Golf Resort Karlovy Vary':'+420353331001','Prosper Golf Resort Čeladná':'+420558440410','First Warsaw Golf & Country Club':'+48227824555','Modry Las Golf Club':'+48667710410','Kraków Valley Golf & Country Club':'+48502509450','Tokary Golf Club':'+48586940182','Penati Golf Resort':'+421917907777','Golf Club Borša':'+421902602737','Royal Bled Golf':'+38612009901','Golf-Club Grand-Ducal':'+3523400901','Estonian Golf & Country Club':'+3726025290','Pärnu Bay Golf Links':'+3724433030','Niitvälja Golf':'+3726780454','Aphrodite Hills Golf':'+35726828200','Eléa Golf Club':'+35726202001','UGOLF Toulouse-Seilh':'+33562131414','Golf d\'Orléans Donnery':'+33238592515','Golf de Barbaroux':'+33494696363','Golf de Sainte-Maxime':'+33494550202','Golf de Spérone':'+33495731713','Bentham Golf Club':'+441524262455','Alwoodley Golf Club':'+441132681680','St George\'s Hill Golf Club':'+441932847758','Wallasey Golf Club':'+441516911024','Dunstanburgh Castle Golf Club':'+441665576562','Close House':'+441661852255','Broome Manor Golf Complex':'+441793495761','Richmond Park Golf Course':'+442088763205','Braid Hills Golf Course':'+441314476666','Landeryds Golfklubb':'+4613362200','Thracian Cliffs Golf & Beach Resort':'+35957092200','Kölner Golfclub':'+492212772980'};
   const tel=i=>COURSES[i].tel||TEL[golf(i)]||'';
-  /* favoris : gardés dans ce téléphone (tee.favoris) ; la rubrique n'existe que s'il y en a ; on glisse une ligne vers la gauche pour faire venir l'étoile */
-  const favoris=()=>{try{return (JSON.parse(localStorage.getItem('tee.favoris'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
+  /* favoris : la rubrique n'existe que s'il y en a ; on glisse une ligne vers la gauche pour faire venir l'étoile */
   const favori=i=>{const f=favoris(),k=f.indexOf(i);k<0?f.push(i):f.splice(k,1);try{localStorage.setItem('tee.favoris',JSON.stringify(f));}catch(_){}};
   const ETOILE=p=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="${p?'currentColor':'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.300 4.100 1.100 5.800L12 16.800l-5.300 2.800 1.100-5.800-4.300-4.100 5.900-.8z"/></svg>`;
   function armFav(T){T.querySelectorAll('.hRow[data-g]').forEach(row=>{const id=row.dataset.g,w=document.createElement('div');w.className='hFw';row.parentNode.insertBefore(w,row);
@@ -2175,7 +2183,13 @@ function pickCourse(){return new Promise(res=>{
     const fin=e=>{if(e.pointerId!==pid)return;pid=null;if(!drag)return;row._glisse=true;ouvrir(base+dx<-28);};
     row.addEventListener('pointerup',fin);row.addEventListener('pointercancel',fin);
     row.addEventListener('click',e=>{const g=row._glisse;row._glisse=false;if(g||w.classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();if(!g)ouvrir(false);}},true);
-    x.onclick=()=>{favori(id);liste();};});}
+    x.onclick=()=>{favori(id);liste();avance();};});}
+  /* golfs prêts d'avance (fichiers.js) : le dernier ouvert, les favoris, les trois plus proches à moins de 60 km ; une fois l'accueil posé, puis dès qu'un favori, la position ou le réseau arrive */
+  function avance(){if(pk.hidden||pk.classList.contains('busy'))return;
+    const a=[...new Set([last,...favoris()])].filter(Boolean),b=parDistance().slice(0,3).filter(i=>dist(i)<60&&!a.includes(i)),
+      P=i=>({id:i,urls:[COURSES[i].file,...LIDAR.map(n=>COURSES[i].lidar+n)].map(f=>RACINE+f)});
+    preparer(a.map(P),b.map(P));}
+  setTimeout(avance,3000);addEventListener('online',avance);
   const TELI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 6.1 6.1l1.5-2.1 4.2 1.6v3.2a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4 5.6a2 2 0 0 1 2-2.1z"/></svg>';
   const telC=i=>{const t=tel(i);return t?`<span class="hC hTel" data-tel="${t}" role="link" aria-label="${tt('Appeler')} ${golf(i)}">${TELI}</span>`:'<span class="hC"></span>';};
   const pays=i=>{const c=COURSES[i];return c.pays||(HORS.includes(c.zone)?c.zone:'France');};
@@ -2298,6 +2312,7 @@ function pickCourse(){return new Promise(res=>{
   else entree();
   });}
 if(!CID)CID=await pickCourse();
+else if(window.TeeTel)TeeTel.pret(); // app iPhone ouverte droit sur un parcours (appui long sur l'icône)
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
 document.title=`${CO.short||CO.name} · Tee Line`;
@@ -2652,6 +2667,10 @@ let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquo
 // auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
 function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
 let gpsFix=0; // heure du dernier bon point GPS (0 : aucun encore)
+/* « Position exacte » coupée : en partie, l'iPhone propose de la rendre jusqu'à ce qu'on quitte l'app (PositionExacte.swift). Une fois par ouverture de l'app,
+   et seulement si le point, même vague, peut être celui du golf. Refusée, « GPS approximatif · réglages » reste sous la distance et on joue en touchant la carte. */
+let vague=false;
+function exacte(){if(!vague||mode!=='game'||!window.TeeTel||sessionStorage.getItem('tee.exacte'))return;sessionStorage.setItem('tee.exacte','1');TeeTel.exacte().catch(()=>{});}
 /* app iPhone, GPS refusé ou coupé : un toucher court sur la raison (« GPS refusé · réglages ») ouvre les réglages de Tee Line.
    Appelée par le panneau-bouton, qui reçoit tous les touchers (la raison est posée dessus, sans les prendre) : l'appui long et le glisser marchent partout. */
 function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
@@ -2665,8 +2684,10 @@ function startGps(){
   gpsCell('');
   const ok=pos=>{
     const {longitude:lon,latitude:lat,accuracy}=pos.coords;
-    // « Position exacte » coupée dans les réglages de l'iPhone : le point est à plusieurs centaines de mètres près, inutilisable pour jouer
-    if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison=tt('GPS approximatif');gpsReg=false;gpsCell('demo');if(mode==='game')updateDist();}return;}
+    // « Position exacte » coupée dans les réglages de l'iPhone : le point est à plusieurs kilomètres près, inutilisable pour jouer
+    if(accuracy>500){if(gpsFix)return;
+      vague=metres(toLocal(lon,lat),[XC,ZC])<accuracy+5000;
+      if(vague){demo(tt('GPS approximatif'),GEO.natif);exacte();return;}} // sinon le golf est loin : un point vague suffit à le dire
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
     const [x,z]=toLocal(lon,lat);
@@ -2974,7 +2995,7 @@ function toast(t,btn,fn){toastT.textContent=t;toastB.hidden=!btn;if(btn){toastB.
   toastEl.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastEl.hidden=true;},btn?8000:4500);}
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
 function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}
-  ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
+  ring.material.color.set(BLEU);setMode('game');showHole();clubUI();exacte();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
 function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;

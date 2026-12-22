@@ -23,7 +23,8 @@ if (!fs.existsSync(plist)) { console.log("Pas encore de projet iPhone : lancer d
 let s = fs.readFileSync(plist, 'utf8');
 // posée seulement si elle manque : un autre texte a pu être choisi
 const siAbsent = {
-  NSLocationWhenInUseUsageDescription: '<string>Tee Line utilise votre position pendant la partie pour mesurer les distances et noter vos coups.</string>',
+  NSLocationWhenInUseUsageDescription: '<string>Tee Line utilise votre position pour mesurer les distances, noter vos coups et préparer les cartes des golfs proches.</string>',
+  NSLocationTemporaryUsageDescriptionDictionary: '<dict>\n\t\t<key>Distances</key>\n\t\t<string>Tee Line a besoin de votre position exacte pour mesurer les distances sur le parcours.</string>\n\t</dict>',
 };
 // remis tels quels à chaque construction : le modèle de Capacitor met d'autres valeurs (barre d'état blanche en mode sombre, écran qui tourne)
 const toujours = {

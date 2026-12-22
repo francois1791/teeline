@@ -8,10 +8,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = TeeViewController()
+        let ecran = TeeViewController()
+        ecran.choix = connectionOptions.shortcutItem
+        window?.rootViewController = ecran
         window?.makeKeyAndVisible()
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor choix: UIApplicationShortcutItem) async -> Bool {
+        (window?.rootViewController as? TeeViewController)?.aller(choix)
+        return true
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {

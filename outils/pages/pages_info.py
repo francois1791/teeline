@@ -310,7 +310,7 @@ def mentions(langues=()):
 # ------------------------------------------------------------------ Confidentialité
 def conf(langues=()):
     return T('Confidentialité'),corps('confidentialite.html',T('Vos données'),
-     ess((I_TEL,T('Sans compte, vos parties restent dans le téléphone'),T('Votre position aussi. L\'app télécharge seulement les cartes et le vent du parcours.')),
+     ess((I_TEL,T('Sans compte, vos parties restent dans le téléphone'),T('Votre position aussi. L\'app télécharge seulement le vent et les cartes : celles du parcours ouvert, de vos favoris et, en Wi-Fi, des golfs les plus proches.')),
          (I_NON,T('Ni pub, ni suivi, ni revente'),T('Aucun outil de mesure d\'audience, aucun cookie de suivi.')),
          (I_SUP,T('Tout effacer en un geste'),T('Supprimer le compte efface vos données du serveur, tout de suite et définitivement.')))
      +d(T('Qui est responsable'),
@@ -331,14 +331,14 @@ def conf(langues=()):
        T('<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C\'est aussi un intérêt légitime.'))
        +P(T('Vos données ne servent à rien d\'autre : pas de publicité, pas de profilage, pas de décision automatique.')))
      +d(T('Ce que Tee Line n\'enregistre pas'),UL(
-       T('Pas de suivi de votre position en continu : la position sert à l\'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.'),
+       T('Pas de suivi de votre position en continu : la position sert, dans le téléphone, à calculer les distances et à choisir les golfs proches à télécharger d\'avance. Seule la position de chaque coup que vous enregistrez vous-même est gardée.'),
        T('Pas de mot de passe.'),
        T('Pas de publicité, pas d\'outil de mesure d\'audience, pas de revente de données.'),
        T('Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.')))
      +d(T('Qui reçoit les données'),UL(
        T('<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.'),
        T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.'),
-       T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
+       T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app et les cartes demandées. En Wi-Fi, ces cartes peuvent être celles de golfs proches de vous : elles indiquent alors votre région, jamais votre position exacte. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
        T('<b>Les autres joueurs</b> ne voient rien de vous.'))
        +P(T('Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.'),
           T('Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.'),

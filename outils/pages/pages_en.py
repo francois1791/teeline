@@ -185,8 +185,8 @@ TEXTES={
  # ---------------------------------------------------------------- Confidentialité
  'Sans compte, vos parties restent dans le téléphone':
    'Without an account, your rounds stay on your phone',
- "Votre position aussi. L'app télécharge seulement les cartes et le vent du parcours.":
-   'So does your location. The app only downloads the course’s maps and wind.',
+ "Votre position aussi. L'app télécharge seulement le vent et les cartes : celles du parcours ouvert, de vos favoris et, en Wi-Fi, des golfs les plus proches.":
+   'So does your location. The app only downloads the wind and the maps: those of the course you open, of your favourites and, on Wi-Fi, of the nearest courses.',
  'Ni pub, ni suivi, ni revente':
    'No ads, no tracking, no selling of data',
  "Aucun outil de mesure d'audience, aucun cookie de suivi.":
@@ -231,8 +231,8 @@ TEXTES={
    'Your data is used for nothing else: no advertising, no profiling, no automated decisions.',
  "Ce que Tee Line n'enregistre pas":
    'What Tee Line does not store',
- "Pas de suivi de votre position en continu : la position sert à l'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.":
-   'No continuous tracking of your location: your location is used on screen to work out distances, and only the position of each shot you record yourself is kept.',
+ "Pas de suivi de votre position en continu : la position sert, dans le téléphone, à calculer les distances et à choisir les golfs proches à télécharger d'avance. Seule la position de chaque coup que vous enregistrez vous-même est gardée.":
+   'No continuous tracking of your location: your location is used, on the phone, to work out distances and to choose the nearby courses to download in advance. Only the position of each shot you record yourself is kept.',
  'Pas de mot de passe.':
    'No password.',
  "Pas de publicité, pas d'outil de mesure d'audience, pas de revente de données.":
@@ -245,8 +245,8 @@ TEXTES={
    '<b>Supabase</b> (Supabase Pte. Ltd.) hosts the accounts and rounds on servers located in <b>Paris</b>.',
  '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
    '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and your “Report a problem” messages, and hosts the contact mailbox. It sees your email address and the content of those messages.',
- "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
-   '<b>GitHub</b> (GitHub, Inc.) hosts the site and the app. Like any hosting provider, it sees the IP address of the device that loads the app. It also keeps an encrypted backup copy of the database for 30 days.',
+ "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app et les cartes demandées. En Wi-Fi, ces cartes peuvent être celles de golfs proches de vous : elles indiquent alors votre région, jamais votre position exacte. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
+   '<b>GitHub</b> (GitHub, Inc.) hosts the site and the app. Like any hosting provider, it sees the IP address of the device that loads the app and the maps requested. On Wi-Fi, these maps can be those of courses near you: they then indicate your area, never your exact location. It also keeps an encrypted backup copy of the database for 30 days.',
  '<b>Les autres joueurs</b> ne voient rien de vous.':
    '<b>Other players</b> see nothing about you.',
  "Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.":

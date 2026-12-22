@@ -111,8 +111,8 @@ addEventListener('tee:pret',()=>{const d=want;want=null;busy=0;if(d)apply(d,0);e
  const mp=new URLSearchParams(location.search).get('mp');if(mp){want={s:'pick',b:1,L:'mp',m:mp};history.replaceState(history.state,'',location.pathname);}
  store();}
 
-/* changer de document (autre parcours, revoir une partie) : une entrée de plus, puis rechargement */
-window.teeGo=url=>{hold(5000);idx++;stack.length=idx;stack[idx]=null;store();history.pushState({tee:2,i:idx,d:null},'',url);reload();};
+/* changer de document (autre parcours, revoir une partie) : une entrée de plus, puis rechargement ; d : l'écran à y ouvrir, sinon le premier */
+window.teeGo=(url,d=null)=>{hold(5000);idx++;stack.length=idx;stack[idx]=d;store();history.pushState({tee:2,i:idx,d},'',url);reload();};
 // revenir à l'entrée d'avant si c'est bien celle qu'on cherche (ex. retour de « revoir » vers la partie)
 // through : les entrées qu'on peut traverser pour y arriver (ex. les trous survolés en Repérage)
 window.teeBack=(ok,through)=>{for(let j=idx-1;j>=0;j--){const p=stack[j];if(!p)break;

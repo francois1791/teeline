@@ -2,7 +2,7 @@
 // Deux familles : « lavis » (sauge, carnet : des aplats de couleur sous les traits) et « encre » (lisere, talus : rien que des traits).
 // Les dizaines d'essais qui y ont mené (pistes 1 et 10, faites avec Fable) ont été retirés le 22 décembre ; ils restent dans l'historique du dépôt.
 import {STY} from './styles.js';
-import {lire,adresse} from './fichiers.js';
+import {lire,adresse,LIDAR} from './fichiers.js';
 export async function init(C){
 const {D,dem,x0,z0,WM,HM,THREE}=C;const BASE=C.base;let STYLE=STY[C.style]?C.style:'sauge';const TMP=[];
 const PAPER='#ece4d2',INK='#2b2a26',VERT='#1f3a2b';
@@ -33,9 +33,9 @@ function lireRelief(buf,dem){if(!buf||buf.byteLength<4)return;const o=new Uint8A
     const g=i%w,d=z%2?-(z+1)/2:z/2;q[i]=d+(g?q[i-1]:0)+(i>=w?q[i-w]-(g?q[i-w-1]:0):0);}
   if(k===o.length)for(let i=0;i<q.length;i++)dem[i]=q[i]/100;} // fichier absent ou coupé : on garde le relief au décimètre du fichier de données
 const js=n=>lire(BASE+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();});
+const bin=n=>lire(BASE+n).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 const G={};
-{const [contours,cvec,buf,ao,lab,bunk,hach]=await Promise.all([js('contours.json'),js('canopy_vec.json'),
-   lire(BASE+'relief.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),im('ao.png'),js('labels.json'),js('bunkers.json'),js('hachures.json')]);
+{const [contours,cvec,buf,ao,lab,bunk,hach]=await Promise.all(LIDAR.map(n=>({json:js,bin,png:im})[n.split('.')[1]](n)));
  Object.assign(G,{contours,cvec,ao,lab,bunk,hach});
  lireRelief(buf,dem);}
 /* ---------- textures (faites une fois) ---------- */
