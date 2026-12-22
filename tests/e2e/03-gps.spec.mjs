@@ -139,12 +139,12 @@ test('GPS imprécis : la précision s\'affiche et la couleur passe au rouge', as
 
 // Rapport P-05, corrigé le 20 décembre (bêta v58) : la raison s'écrit sous la distance, dans le panneau sombre.
 // Le détail (mise en avant, carré vermillon, lien « réglages » de l'app iPhone) est vérifié dans 10-corrections.spec.mjs.
-test('position approximative (« Position exacte » coupée sur l\'iPhone) : le joueur le voit', async ({ page, journal }) => {
+test('GPS approximatif (« Position exacte » coupée sur l\'iPhone) : le joueur le voit', async ({ page, journal }) => {
   await page.context().setGeolocation({ latitude: 43.4918, longitude: -1.545, accuracy: 3000 });
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/); // rond vide : pas de GPS utilisable
-  await expect(texteVisible(page, /position approximative/i)).toBeVisible({ timeout: 3000 });
+  await expect(texteVisible(page, /GPS approximatif/i)).toBeVisible({ timeout: 3000 });
   sansErreur(journal);
 });
 
@@ -184,7 +184,7 @@ test('localisation refusée : la partie reste jouable, et le joueur sait pourquo
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
     await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
-    await expect(texteVisible(page, /position refusée/i)).toBeVisible({ timeout: 3000 });
+    await expect(texteVisible(page, /GPS refusé/i)).toBeVisible({ timeout: 3000 });
     expect(erreurs).toEqual([]);
   } finally { await ctx.close(); }
 });

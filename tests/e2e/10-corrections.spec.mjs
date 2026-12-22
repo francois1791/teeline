@@ -1,6 +1,6 @@
 // Corrections demandées après le test complet (19 décembre) : P-01 (GPS d'iOS dans l'app), P-03 (liens dans l'app), P-05 (raison du GPS visible).
 // Depuis le 20 décembre, tout le panneau sombre du bas est le bouton : la raison s'y écrit en clair plein, un carré vermillon devant,
-// et dans l'app iPhone un toucher court sur « position refusée · réglages » ouvre les réglages (l'appui long marque toujours la balle).
+// et dans l'app iPhone un toucher court sur « GPS refusé · réglages » ouvre les réglages (l'appui long marque toujours la balle).
 // Dans un navigateur : le GPS du navigateur, comme avant. Pour l'app iPhone : un faux « Capacitor » (le pont entre la page et iOS)
 // remplace le module Geolocation d'iOS, pour vérifier que la page ne touche plus au GPS du navigateur.
 import fs from 'node:fs';
@@ -65,11 +65,11 @@ test.describe('navigateur (P-05)', () => {
     sansErreur(journal);
   });
 
-  test('position approximative : écrit sous la distance, mis en avant', async ({ page, journal }) => {
+  test('GPS approximatif : écrit sous la distance, mis en avant', async ({ page, journal }) => {
     await page.context().setGeolocation({ latitude: 43.4918, longitude: -1.545, accuracy: 3000 });
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
-    await expect(sous(page)).toHaveText('position approximative');
+    await expect(sous(page)).toHaveText('GPS approximatif');
     await expect(sous(page)).toHaveClass(/gpsKo/);
     expect(await enAvant(page)).toEqual({ opacite: '1', carre: VERMILLON, large: '9px' });
     await expect(sous(page).locator('.regl')).toHaveCount(0);
@@ -88,7 +88,7 @@ test.describe('navigateur (P-05)', () => {
     sansErreur(journal);
   });
 
-  test('localisation refusée : « position refusée », la partie reste jouable', async ({ browser }) => {
+  test('localisation refusée : « GPS refusé », la partie reste jouable', async ({ browser }) => {
     const ctx = await browser.newContext({ ...test.info().project.use, permissions: [], reducedMotion: 'reduce', serviceWorkers: 'block' });
     await couperServices(ctx);
     const page = await ctx.newPage();
@@ -96,14 +96,14 @@ test.describe('navigateur (P-05)', () => {
     try {
       await ouvrirParcours(page, 'phare');
       await demarrerPartie(page);
-      await expect(sous(page)).toHaveText('position refusée');
+      await expect(sous(page)).toHaveText('GPS refusé');
       await expect(sous(page)).toHaveClass(/gpsKo/);
       await expect(sous(page)).not.toHaveClass(/gpsReg/); // dans un navigateur, pas de lien vers les réglages
       // toucher la carte place la balle (mode démo) : la distance s'affiche, la raison reste
       const c = await page.locator('#view canvas').first().boundingBox();
       await page.mouse.click(c.x + c.width / 2, c.y + c.height / 2);
       await expect(page.locator('#remV')).toHaveAttribute('aria-label', /\d+ mètres/);
-      await expect(sous(page)).toHaveText('position refusée');
+      await expect(sous(page)).toHaveText('GPS refusé');
       expect(erreurs).toEqual([]);
     } finally { await ctx.close(); }
   });
@@ -126,12 +126,12 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     sansErreur(journal);
   });
 
-  test('position refusée : « position refusée · réglages », un toucher court ouvre les réglages', async ({ page, journal }) => {
+  test('GPS refusé : « GPS refusé · réglages », un toucher court ouvre les réglages', async ({ page, journal }) => {
     await fauxIphone(page, 'denied');
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
     await page.evaluate(() => window.__fauxGeo.erreur('OS-PLUG-GLOC-0003'));
-    await expect(sous(page)).toHaveText('position refusée · réglages');
+    await expect(sous(page)).toHaveText('GPS refusé · réglages');
     await expect(sous(page)).toHaveClass(/gpsKo/);
     await expect(sous(page)).toHaveClass(/gpsReg/);
     expect(await enAvant(page)).toEqual({ opacite: '1', carre: VERMILLON, large: '9px' });
@@ -168,12 +168,12 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     expect(journal.erreurs).toEqual([]);
   });
 
-  test('localisation coupée pour tout l\'iPhone : « localisation coupée · réglages »', async ({ page, journal }) => {
+  test('GPS coupé pour tout l\'iPhone : « GPS coupé · réglages »', async ({ page, journal }) => {
     await fauxIphone(page, 'denied');
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
     await page.evaluate(() => window.__fauxGeo.erreur('OS-PLUG-GLOC-0007'));
-    await expect(sous(page)).toHaveText('localisation coupée · réglages');
+    await expect(sous(page)).toHaveText('GPS coupé · réglages');
     sansErreur(journal);
   });
 
@@ -264,10 +264,10 @@ test('raisons sur une ligne sur un petit iPhone (375 points)', async ({ browser 
       expect(m.texte, `${texte} : pas coupé par « … »`).toBeLessThanOrEqual(m.place);
       expect(m.fin, `${texte} : dans l'écran`).toBeLessThanOrEqual(m.ecran - 24);
     };
-    await mesure('position refusée · réglages');
+    await mesure('GPS refusé · réglages');
     expect(await distanceAffichee(page), 'distance depuis le départ du trou').toBeGreaterThan(100);
     await page.screenshot({ path: enregistrerCapture('corrections/iphone-se-localisation.png') });
     await page.evaluate(() => window.__fauxGeo.erreur('OS-PLUG-GLOC-0007'));
-    await mesure('localisation coupée · réglages');
+    await mesure('GPS coupé · réglages');
   } finally { await ctx.close(); }
 });

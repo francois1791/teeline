@@ -97,7 +97,10 @@ test('GPS refusé : la raison s\'affiche, puis s\'efface dès que la balle est p
     await expect(page.locator('#remS')).toContainText('GPS refusé');
     await page.mouse.click(200, 300);
     await expect(page.locator('#remS')).not.toContainText('GPS refusé');
-    await coup(page); await page.mouse.click(200, 220); await coup(page);
+    // assez loin du départ : tout près, l'app demande d'abord si la balle est bien là
+    await page.mouse.click(200, 220); await coup(page);
+    await expect(page.locator('#gBot')).not.toHaveClass(/note/, { timeout: 9000 });
+    await page.mouse.click(200, 220); await coup(page);
     expect((await etatPartie(page, 'phare')).shots[1]).toHaveLength(2);
     await expect(page.locator('#remS')).not.toContainText('GPS refusé');
     expect(erreurs).toEqual([]);

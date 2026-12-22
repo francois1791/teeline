@@ -32,4 +32,5 @@ jobs:
           FICHIER: ${{ matrix.fichier }}
         run: |
           npm ci --silent && npx playwright install --with-deps chromium >/dev/null 2>&1
-          npx playwright test $FICHIER --project=chromium --workers=2 --trace off --reporter=line 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^\s*$'; exit ${PIPESTATUS[0]}
+          # une seule page à la fois : la 3D y est calculée par le processeur, à deux les écrans dépassent les délais
+          npx playwright test $FICHIER --project=chromium --workers=1 --trace off --reporter=line 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^\s*$'; exit ${PIPESTATUS[0]}
