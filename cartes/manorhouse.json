@@ -1,0 +1,38 @@
+{
+ "parcours": "manorhouse",
+ "nom": "The Manor House Golf Club",
+ "lieu": "Castle Combe (Wiltshire), Angleterre",
+ "site": "http://www.manorhousegolf.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33561-manor-house-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 286, "red": 259},
+  {"n": 2, "par": 3, "hcp": 13, "white": 138, "red": 108},
+  {"n": 3, "par": 5, "hcp": 1, "white": 507, "red": 393},
+  {"n": 4, "par": 3, "hcp": 7, "white": 181, "red": 138},
+  {"n": 5, "par": 4, "hcp": 3, "white": 420, "red": 326},
+  {"n": 6, "par": 5, "hcp": 15, "white": 455, "red": 387},
+  {"n": 7, "par": 5, "hcp": 5, "white": 447, "red": 376},
+  {"n": 8, "par": 4, "hcp": 17, "white": 270, "red": 219},
+  {"n": 9, "par": 3, "hcp": 11, "white": 167, "red": 148},
+  {"n": 10, "par": 4, "hcp": 14, "white": 338, "red": 326},
+  {"n": 11, "par": 3, "hcp": 6, "white": 195, "red": 137},
+  {"n": 12, "par": 5, "hcp": 2, "white": 436, "red": 393},
+  {"n": 13, "par": 4, "hcp": 8, "white": 264, "red": 219},
+  {"n": 14, "par": 4, "hcp": 16, "white": 304, "red": 292},
+  {"n": 15, "par": 5, "hcp": 12, "white": 450, "red": 376},
+  {"n": 16, "par": 4, "hcp": 4, "white": 343, "red": 309},
+  {"n": 17, "par": 3, "hcp": 18, "white": 127, "red": 114},
+  {"n": 18, "par": 4, "hcp": 10, "white": 345, "red": 294}
+ ]
+}

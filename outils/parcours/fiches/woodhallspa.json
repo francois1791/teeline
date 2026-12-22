@@ -1,0 +1,40 @@
+{
+ "id": "woodhallspa",
+ "nom": "The National Golf Centre",
+ "parcours": "Hotchkin Course",
+ "club_court": "Woodhall Spa",
+ "court": "Woodhall Spa",
+ "ville": "Woodhall Spa",
+ "zone": "Lincolnshire",
+ "pays": "Angleterre",
+ "region": "Midlands de l'Est",
+ "cle": "golfWoodhallspa",
+ "osm": {
+  "fichier": "the-national-golf-centre-woodhall-spa-w1481665082.osm",
+  "way": "1481665082"
+ },
+ "trous": {
+  "1": "1188139645",
+  "2": "1188139646",
+  "3": "1188139647",
+  "4": "1188139649",
+  "5": "1188139650",
+  "6": "1188139651",
+  "7": "1188139657",
+  "8": "1188139658",
+  "9": "1188139659",
+  "10": "1188139660",
+  "11": "1188143343",
+  "12": "1188143344",
+  "13": "1188143345",
+  "14": "1188143346",
+  "15": "1188143347",
+  "16": "1188143349",
+  "17": "1188143350",
+  "18": "1188143351"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441526352511"
+}

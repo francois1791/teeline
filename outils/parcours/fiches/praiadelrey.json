@@ -1,0 +1,45 @@
+{
+ "id": "praiadelrey",
+ "nom": "Praia D'El Rey Golf & Beach Resort",
+ "club_court": "Praia D'El Rey",
+ "court": "Praia D'El Rey",
+ "ville": "Óbidos",
+ "cle": "golfPraiaDelRey",
+ "osm": {
+  "fichier": "praia-d-el-rey-marriott-golf-beach-resort-w138713561.osm",
+  "way": "138713561"
+ },
+ "zone": "Centre du Portugal",
+ "pays": "Portugal",
+ "region": "Centre du Portugal",
+ "relief": "pt",
+ "borner_departs": true,
+ "tel": "+351262905005",
+ "trous": {
+  "1": "260300576",
+  "2": "260300586",
+  "3": "260300587",
+  "4": "260300588",
+  "5": "260300589",
+  "6": "260300591",
+  "7": "260300592",
+  "8": "260300593",
+  "9": "260300594",
+  "10": [
+   "260300577",
+   "585447613",
+   "585447614"
+  ],
+  "11": "260300578",
+  "12": "260300579",
+  "13": "260300580",
+  "14": "260300581",
+  "15": "260300582",
+  "16": "260300583",
+  "17": "260300584",
+  "18": "260300585"
+ },
+ "garder_sens": [
+  16
+ ]
+}

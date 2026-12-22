@@ -1,0 +1,40 @@
+{
+ "parcours": "belfrybrabazon",
+ "nom": "The Belfry (The Brabazon)",
+ "lieu": "Wishaw (Warwickshire), Angleterre",
+ "site": "http://www.thebelfry.co.uk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32475-belfry-golf-club-the-brabazon-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "blue": 376, "white": 359, "yellow": 337, "red": 323},
+  {"n": 2, "par": 4, "hcp": 17, "blue": 347, "white": 302, "yellow": 294, "red": 272},
+  {"n": 3, "par": 5, "hcp": 13, "blue": 492, "white": 468, "yellow": 458, "red": 418},
+  {"n": 4, "par": 4, "hcp": 3, "blue": 404, "white": 372, "yellow": 356, "red": 323},
+  {"n": 5, "par": 4, "hcp": 11, "blue": 373, "white": 355, "yellow": 328, "red": 298},
+  {"n": 6, "par": 4, "hcp": 5, "blue": 410, "white": 393, "yellow": 352, "red": 327},
+  {"n": 7, "par": 3, "hcp": 15, "blue": 162, "white": 156, "yellow": 143, "red": 106},
+  {"n": 8, "par": 4, "hcp": 1, "blue": 403, "white": 391, "yellow": 374, "red": 301},
+  {"n": 9, "par": 4, "hcp": 7, "blue": 417, "white": 396, "yellow": 368, "red": 318},
+  {"n": 10, "par": 4, "hcp": 8, "blue": 284, "white": 275, "yellow": 260, "red": 220},
+  {"n": 11, "par": 4, "hcp": 16, "blue": 391, "white": 371, "yellow": 340, "red": 296},
+  {"n": 12, "par": 3, "hcp": 6, "blue": 207, "white": 172, "yellow": 164, "red": 134},
+  {"n": 13, "par": 4, "hcp": 18, "blue": 351, "white": 332, "yellow": 320, "red": 300},
+  {"n": 14, "par": 3, "hcp": 14, "blue": 174, "white": 167, "yellow": 152, "red": 131},
+  {"n": 15, "par": 5, "hcp": 2, "blue": 518, "white": 498, "yellow": 446, "red": 395},
+  {"n": 16, "par": 4, "hcp": 12, "blue": 378, "white": 370, "yellow": 339, "red": 316},
+  {"n": 17, "par": 5, "hcp": 10, "blue": 516, "white": 498, "yellow": 485, "red": 429},
+  {"n": 18, "par": 4, "hcp": 4, "blue": 433, "white": 403, "yellow": 382, "red": 355}
+ ]
+}

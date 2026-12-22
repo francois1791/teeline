@@ -1,0 +1,41 @@
+{
+ "parcours": "praiadelrey",
+ "nom": "Praia D'El Rey Golf & Beach Resort",
+ "lieu": "Óbidos (Centre), Portugal",
+ "site": "https://www.praia-del-rey.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25235-praia-del-rey-golf-beach-resort/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "black": 360, "white": 357, "yellow": 323, "blue": 310, "red": 270},
+  {"n": 2, "par": 5, "hcp": 14, "black": 463, "white": 432, "yellow": 398, "blue": 360, "red": 342},
+  {"n": 3, "par": 3, "hcp": 18, "black": 177, "white": 142, "yellow": 124, "blue": 109, "red": 93},
+  {"n": 4, "par": 4, "hcp": 12, "black": 304, "white": 286, "yellow": 274, "blue": 246, "red": 226},
+  {"n": 5, "par": 4, "hcp": 2, "black": 441, "white": 423, "yellow": 396, "blue": 347, "red": 327},
+  {"n": 6, "par": 4, "hcp": 6, "black": 382, "white": 360, "yellow": 338, "blue": 309, "red": 286},
+  {"n": 7, "par": 5, "hcp": 10, "black": 492, "white": 489, "yellow": 465, "blue": 432, "red": 419},
+  {"n": 8, "par": 3, "hcp": 16, "black": 174, "white": 165, "yellow": 113, "blue": 106, "red": 86},
+  {"n": 9, "par": 4, "hcp": 4, "black": 393, "white": 380, "yellow": 352, "blue": 315, "red": 286},
+  {"n": 10, "par": 5, "hcp": 7, "black": 460, "white": 456, "yellow": 445, "blue": 424, "red": 414},
+  {"n": 11, "par": 3, "hcp": 13, "black": 183, "white": 165, "yellow": 135, "blue": 121, "red": 104},
+  {"n": 12, "par": 5, "hcp": 11, "black": 425, "white": 425, "yellow": 422, "blue": 379, "red": 372},
+  {"n": 13, "par": 4, "hcp": 15, "black": 300, "white": 285, "yellow": 256, "blue": 235, "red": 216},
+  {"n": 14, "par": 3, "hcp": 17, "black": 150, "white": 146, "yellow": 137, "blue": 107, "red": 75},
+  {"n": 15, "par": 4, "hcp": 3, "black": 375, "white": 369, "yellow": 352, "blue": 318, "red": 292},
+  {"n": 16, "par": 4, "hcp": 5, "black": 390, "white": 383, "yellow": 356, "blue": 337, "red": 318},
+  {"n": 17, "par": 5, "hcp": 1, "black": 570, "white": 523, "yellow": 485, "blue": 460, "red": 444},
+  {"n": 18, "par": 4, "hcp": 9, "black": 395, "white": 372, "yellow": 345, "blue": 316, "red": 304}
+ ]
+}

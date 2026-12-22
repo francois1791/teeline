@@ -1,0 +1,39 @@
+{
+ "parcours": "westerham",
+ "nom": "Westerham Golf Club",
+ "lieu": "Westerham (Kent), Angleterre",
+ "site": "https://www.westerhamgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34487-westerham-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 309, "yellow": 279, "red": 271},
+  {"n": 2, "par": 4, "hcp": 8, "white": 353, "yellow": 344, "red": 330},
+  {"n": 3, "par": 5, "hcp": 4, "white": 459, "yellow": 432, "red": 383},
+  {"n": 4, "par": 3, "hcp": 18, "white": 156, "yellow": 142, "red": 115},
+  {"n": 5, "par": 5, "hcp": 6, "white": 427, "yellow": 422, "red": 386},
+  {"n": 6, "par": 4, "hcp": 2, "white": 376, "yellow": 368, "red": 347},
+  {"n": 7, "par": 4, "hcp": 12, "white": 307, "yellow": 289, "red": 271},
+  {"n": 8, "par": 3, "hcp": 10, "white": 133, "yellow": 125, "red": 117},
+  {"n": 9, "par": 4, "hcp": 16, "white": 307, "yellow": 292, "red": 277},
+  {"n": 10, "par": 5, "hcp": 5, "white": 442, "yellow": 422, "red": 368},
+  {"n": 11, "par": 3, "hcp": 13, "white": 173, "yellow": 155, "red": 132},
+  {"n": 12, "par": 4, "hcp": 11, "white": 283, "yellow": 270, "red": 246},
+  {"n": 13, "par": 3, "hcp": 15, "white": 171, "yellow": 156, "red": 137},
+  {"n": 14, "par": 4, "hcp": 1, "white": 335, "yellow": 328, "red": 286},
+  {"n": 15, "par": 4, "hcp": 7, "white": 366, "yellow": 346, "red": 317},
+  {"n": 16, "par": 5, "hcp": 17, "white": 416, "yellow": 410, "red": 368},
+  {"n": 17, "par": 4, "hcp": 3, "white": 379, "yellow": 366, "red": 323},
+  {"n": 18, "par": 4, "hcp": 9, "white": 374, "yellow": 358, "red": 319}
+ ]
+}

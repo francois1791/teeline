@@ -1,0 +1,19 @@
+{
+ "id": "sanlorenzo",
+ "nom": "San Lorenzo Golf Course",
+ "club_court": "San Lorenzo",
+ "court": "San Lorenzo",
+ "ville": "Almancil",
+ "cle": "golfSanLorenzo",
+ "osm": {
+  "fichier": "san-lorenzo-golf-course-r3517517.osm",
+  "rel": "3517517"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "tel": "+351289396522",
+ "attente": "Fermé depuis le 19/10/2026 pour rénovation, réouverture annoncée en 2028 (algarvegolfmap.com, lu le 21/12/2026) : ne pas publier avant."
+}

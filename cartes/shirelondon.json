@@ -1,0 +1,39 @@
+{
+ "parcours": "shirelondon",
+ "nom": "The Shire London",
+ "lieu": "Barnet (Hertfordshire), Angleterre",
+ "site": "https://theshirelondon.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34309-the-shire-london-masters-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 7, "white": 141, "yellow": 123, "red": 107},
+  {"n": 2, "par": 4, "hcp": 5, "white": 322, "yellow": 297, "red": 285},
+  {"n": 3, "par": 5, "hcp": 9, "white": 476, "yellow": 446, "red": 427},
+  {"n": 4, "par": 3, "hcp": 11, "white": 167, "yellow": 126, "red": 115},
+  {"n": 5, "par": 5, "hcp": 13, "white": 505, "yellow": 489, "red": 450},
+  {"n": 6, "par": 4, "hcp": 1, "white": 393, "yellow": 380, "red": 333},
+  {"n": 7, "par": 3, "hcp": 17, "white": 112, "yellow": 108, "red": 103},
+  {"n": 8, "par": 5, "hcp": 15, "white": 484, "yellow": 454, "red": 429},
+  {"n": 9, "par": 4, "hcp": 3, "white": 370, "yellow": 366, "red": 314},
+  {"n": 10, "par": 4, "hcp": 6, "white": 368, "yellow": 359, "red": 317},
+  {"n": 11, "par": 5, "hcp": 12, "white": 480, "yellow": 475, "red": 387},
+  {"n": 12, "par": 3, "hcp": 8, "white": 176, "yellow": 172, "red": 145},
+  {"n": 13, "par": 5, "hcp": 18, "white": 415, "yellow": 411, "red": 369},
+  {"n": 14, "par": 3, "hcp": 16, "white": 154, "yellow": 137, "red": 133},
+  {"n": 15, "par": 4, "hcp": 2, "white": 352, "yellow": 311, "red": 306},
+  {"n": 16, "par": 5, "hcp": 14, "white": 510, "yellow": 506, "red": 469},
+  {"n": 17, "par": 3, "hcp": 10, "white": 163, "yellow": 158, "red": 112},
+  {"n": 18, "par": 4, "hcp": 4, "white": 383, "yellow": 334, "red": 286}
+ ]
+}

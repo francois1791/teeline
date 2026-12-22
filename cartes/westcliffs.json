@@ -1,0 +1,41 @@
+{
+ "parcours": "westcliffs",
+ "nom": "West Cliffs Golf Links",
+ "lieu": "Óbidos (Centre), Portugal",
+ "site": "https://www.westcliffs.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/38347-west-cliffs-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. Le club numérote ses départs 63, 59, 55, 51 et 47 : ils sont rangés ici sous noir, blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "black": 339, "white": 323, "yellow": 304, "blue": 291, "red": 254},
+  {"n": 2, "par": 3, "hcp": 15, "black": 140, "white": 130, "yellow": 117, "blue": 105, "red": 86},
+  {"n": 3, "par": 4, "hcp": 1, "black": 373, "white": 354, "yellow": 330, "blue": 317, "red": 285},
+  {"n": 4, "par": 4, "hcp": 5, "black": 390, "white": 379, "yellow": 356, "blue": 298, "red": 255},
+  {"n": 5, "par": 3, "hcp": 7, "black": 173, "white": 145, "yellow": 118, "blue": 103, "red": 76},
+  {"n": 6, "par": 5, "hcp": 11, "black": 520, "white": 476, "yellow": 463, "blue": 418, "red": 359},
+  {"n": 7, "par": 5, "hcp": 3, "black": 537, "white": 510, "yellow": 471, "blue": 465, "red": 425},
+  {"n": 8, "par": 4, "hcp": 13, "black": 338, "white": 313, "yellow": 304, "blue": 276, "red": 241},
+  {"n": 9, "par": 4, "hcp": 9, "black": 341, "white": 333, "yellow": 303, "blue": 272, "red": 245},
+  {"n": 10, "par": 4, "hcp": 10, "black": 338, "white": 313, "yellow": 295, "blue": 255, "red": 235},
+  {"n": 11, "par": 4, "hcp": 14, "black": 376, "white": 334, "yellow": 327, "blue": 312, "red": 285},
+  {"n": 12, "par": 3, "hcp": 18, "black": 185, "white": 136, "yellow": 119, "blue": 111, "red": 96},
+  {"n": 13, "par": 5, "hcp": 8, "black": 480, "white": 460, "yellow": 426, "blue": 383, "red": 365},
+  {"n": 14, "par": 4, "hcp": 2, "black": 353, "white": 348, "yellow": 327, "blue": 299, "red": 267},
+  {"n": 15, "par": 5, "hcp": 16, "black": 470, "white": 420, "yellow": 395, "blue": 386, "red": 366},
+  {"n": 16, "par": 3, "hcp": 12, "black": 166, "white": 157, "yellow": 109, "blue": 91, "red": 78},
+  {"n": 17, "par": 4, "hcp": 6, "black": 409, "white": 373, "yellow": 344, "blue": 326, "red": 320},
+  {"n": 18, "par": 4, "hcp": 4, "black": 409, "white": 385, "yellow": 378, "blue": 342, "red": 312}
+ ]
+}

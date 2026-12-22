@@ -1,0 +1,39 @@
+{
+ "parcours": "sanlorenzo",
+ "nom": "San Lorenzo Golf Course",
+ "lieu": "Almancil (Algarve), Portugal",
+ "site": "https://www.sanlorenzogolfcourse.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25161-san-lorenzo-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 494, "yellow": 473, "red": 440},
+  {"n": 2, "par": 3, "hcp": 15, "white": 162, "yellow": 133, "red": 111},
+  {"n": 3, "par": 4, "hcp": 13, "white": 334, "yellow": 296, "red": 257},
+  {"n": 4, "par": 4, "hcp": 9, "white": 339, "yellow": 318, "red": 289},
+  {"n": 5, "par": 3, "hcp": 17, "white": 129, "yellow": 108, "red": 96},
+  {"n": 6, "par": 4, "hcp": 1, "white": 386, "yellow": 365, "red": 298},
+  {"n": 7, "par": 4, "hcp": 11, "white": 345, "yellow": 328, "red": 299},
+  {"n": 8, "par": 5, "hcp": 3, "white": 525, "yellow": 495, "red": 465},
+  {"n": 9, "par": 4, "hcp": 5, "white": 366, "yellow": 352, "red": 312},
+  {"n": 10, "par": 5, "hcp": 12, "white": 519, "yellow": 492, "red": 385},
+  {"n": 11, "par": 4, "hcp": 16, "white": 350, "yellow": 336, "red": 280},
+  {"n": 12, "par": 4, "hcp": 2, "white": 395, "yellow": 368, "red": 349},
+  {"n": 13, "par": 4, "hcp": 8, "white": 359, "yellow": 337, "red": 308},
+  {"n": 14, "par": 3, "hcp": 18, "white": 157, "yellow": 143, "red": 133},
+  {"n": 15, "par": 5, "hcp": 6, "white": 482, "yellow": 472, "red": 405},
+  {"n": 16, "par": 3, "hcp": 14, "white": 190, "yellow": 172, "red": 121},
+  {"n": 17, "par": 4, "hcp": 10, "white": 344, "yellow": 317, "red": 296},
+  {"n": 18, "par": 4, "hcp": 4, "white": 371, "yellow": 349, "red": 327}
+ ]
+}

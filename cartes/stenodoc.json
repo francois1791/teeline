@@ -1,0 +1,40 @@
+{
+ "parcours": "stenodoc",
+ "nom": "St Enodoc Golf Club (Church Course)",
+ "lieu": "Rock (Cornouailles), Angleterre",
+ "site": "https://www.st-enodoc.co.uk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/st-enodoc-golf-club/scorecard/",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "blue": 483, "white": 474, "yellow": 463, "red": 426},
+  {"n": 2, "par": 4, "hcp": 5, "blue": 410, "white": 401, "yellow": 391, "red": 371},
+  {"n": 3, "par": 4, "hcp": 2, "blue": 402, "white": 399, "yellow": 390, "red": 379},
+  {"n": 4, "par": 4, "hcp": 14, "blue": 295, "white": 267, "yellow": 255, "red": 217},
+  {"n": 5, "par": 3, "hcp": 17, "blue": 157, "white": 147, "yellow": 138, "red": 133},
+  {"n": 6, "par": 4, "hcp": 11, "blue": 391, "white": 346, "yellow": 333, "red": 297},
+  {"n": 7, "par": 4, "hcp": 4, "blue": 361, "white": 360, "yellow": 351, "red": 351},
+  {"n": 8, "par": 3, "hcp": 16, "blue": 151, "white": 142, "yellow": 137, "red": 119},
+  {"n": 9, "par": 4, "hcp": 10, "blue": 359, "white": 359, "yellow": 355, "red": 315},
+  {"n": 10, "par": 4, "hcp": 1, "blue": 418, "white": 418, "yellow": 413, "red": 411},
+  {"n": 11, "par": 3, "hcp": 13, "blue": 212, "white": 187, "yellow": 166, "red": 154},
+  {"n": 12, "par": 4, "hcp": 7, "blue": 362, "white": 353, "yellow": 341, "red": 327},
+  {"n": 13, "par": 4, "hcp": 3, "blue": 361, "white": 329, "yellow": 319, "red": 299},
+  {"n": 14, "par": 4, "hcp": 15, "blue": 349, "white": 325, "yellow": 320, "red": 279},
+  {"n": 15, "par": 3, "hcp": 18, "blue": 154, "white": 154, "yellow": 139, "red": 134},
+  {"n": 16, "par": 5, "hcp": 9, "blue": 512, "white": 504, "yellow": 493, "red": 458},
+  {"n": 17, "par": 3, "hcp": 12, "blue": 188, "white": 188, "yellow": 183, "red": 177},
+  {"n": 18, "par": 4, "hcp": 6, "blue": 429, "white": 408, "yellow": 399, "red": 382}
+ ]
+}
