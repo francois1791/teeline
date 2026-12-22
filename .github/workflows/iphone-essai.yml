@@ -3,7 +3,7 @@ name: iPhone, essai
 on:
   push:
     branches: [claude/project-thread-gx4na0]
-    paths: ['ios/**', '.github/essai-iphone/**', '.github/workflows/iphone-essai.yml']
+    paths: ['ios/**', 'index.html', '.github/essai-iphone/**', '.github/workflows/iphone-essai.yml']
 permissions:
   contents: read
 concurrency:
