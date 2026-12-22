@@ -1,0 +1,41 @@
+{
+ "parcours": "lerobinie",
+ "nom": "Le Robinie Golf Club",
+ "lieu": "Solbiate Olona (Lombardie), Italie",
+ "site": "https://golf.lerobinie.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23929-robinie-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 344, "yellow": 325, "blue": 306, "red": 273, "orange": 245},
+  {"n": 2, "par": 4, "hcp": 17, "white": 325, "yellow": 291, "blue": 269, "red": 240, "orange": 219},
+  {"n": 3, "par": 3, "hcp": 15, "white": 164, "yellow": 144, "blue": 127, "red": 109, "orange": 87},
+  {"n": 4, "par": 4, "hcp": 3, "white": 381, "yellow": 363, "blue": 339, "red": 315, "orange": 290},
+  {"n": 5, "par": 5, "hcp": 13, "white": 491, "yellow": 474, "blue": 459, "red": 448, "orange": 411},
+  {"n": 6, "par": 4, "hcp": 7, "white": 358, "yellow": 340, "blue": 311, "red": 283, "orange": 257},
+  {"n": 7, "par": 4, "hcp": 1, "white": 428, "yellow": 403, "blue": 377, "red": 347, "orange": 324},
+  {"n": 8, "par": 3, "hcp": 11, "white": 213, "yellow": 196, "blue": 179, "red": 166, "orange": 151},
+  {"n": 9, "par": 5, "hcp": 5, "white": 485, "yellow": 473, "blue": 461, "red": 446, "orange": 397},
+  {"n": 10, "par": 4, "hcp": 16, "white": 340, "yellow": 324, "blue": 307, "red": 281, "orange": 244},
+  {"n": 11, "par": 3, "hcp": 18, "white": 171, "yellow": 149, "blue": 122, "red": 103, "orange": 89},
+  {"n": 12, "par": 4, "hcp": 2, "white": 412, "yellow": 393, "blue": 367, "red": 340, "orange": 302},
+  {"n": 13, "par": 5, "hcp": 10, "white": 535, "yellow": 516, "blue": 496, "red": 474, "orange": 444},
+  {"n": 14, "par": 4, "hcp": 8, "white": 393, "yellow": 368, "blue": 348, "red": 317, "orange": 279},
+  {"n": 15, "par": 4, "hcp": 6, "white": 403, "yellow": 387, "blue": 364, "red": 330, "orange": 287},
+  {"n": 16, "par": 3, "hcp": 14, "white": 182, "yellow": 165, "blue": 154, "red": 143, "orange": 130},
+  {"n": 17, "par": 5, "hcp": 12, "white": 502, "yellow": 484, "blue": 460, "red": 450, "orange": 410},
+  {"n": 18, "par": 4, "hcp": 4, "white": 393, "yellow": 373, "blue": 352, "red": 319, "orange": 289}
+ ]
+}

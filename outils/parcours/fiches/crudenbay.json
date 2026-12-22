@@ -1,0 +1,41 @@
+{
+ "id": "crudenbay",
+ "nom": "Cruden Bay Golf Club",
+ "parcours": "Championship Course",
+ "club_court": "Cruden Bay",
+ "court": "Cruden Bay",
+ "ville": "Cruden Bay",
+ "zone": "Aberdeenshire",
+ "pays": "Écosse",
+ "region": "Grampian",
+ "cle": "golfCrudenbay",
+ "osm": {
+  "fichier": "cruden-bay-golf-club-w116920251.osm",
+  "way": "116920251"
+ },
+ "trous": {
+  "1": "765794090",
+  "2": "765803275",
+  "3": "765824761",
+  "4": "765836633",
+  "5": "765836648",
+  "6": "765836659",
+  "7": "765843442",
+  "8": "765852586",
+  "9": "765852598",
+  "10": "765853648",
+  "11": "765853649",
+  "12": "765853650",
+  "13": "766107619",
+  "14": "766107620",
+  "15": "917217550",
+  "16": "766107622",
+  "17": "765852573",
+  "18": "765852572"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441779812285",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

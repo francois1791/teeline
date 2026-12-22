@@ -1,0 +1,41 @@
+{
+ "id": "tobiano",
+ "nom": "Tobiano Golf Course",
+ "club_court": "Tobiano",
+ "court": "Tobiano",
+ "ville": "Kamloops",
+ "zone": "Colombie-Britannique",
+ "pays": "Canada",
+ "region": "Colombie-Britannique",
+ "cle": "golfTobiano",
+ "osm": {
+  "fichier": "tobiano-golf-course-w875797174.osm",
+  "way": "875797174"
+ },
+ "trous": {
+  "1": "1005706715",
+  "2": "1005706718",
+  "3": "1005706727",
+  "4": "1005706731",
+  "5": "1005706750",
+  "6": "1005706737",
+  "7": "1005706720",
+  "8": "1005706733",
+  "9": "1005706722",
+  "10": "1005706702",
+  "11": "1005691957",
+  "12": "1005691956",
+  "13": "1005691974",
+  "14": "1005691973",
+  "15": "1005691964",
+  "16": "1005691979",
+  "17": "1005691962",
+  "18": "1005691978"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+12504347373",
+ "note_carte": "Sur place, les départs portent un nom : noir = Tour, blanc = Iron, jaune = Spur, bleu = Lake, rouge = Sage.",
+ "attente": "Fairway et bunkers du trou 5 absents d'OpenStreetMap, pas de photo libre pour les tracer."
+}

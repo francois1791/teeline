@@ -44,7 +44,7 @@ async function telephone({ langues, memoire = {}, natif = '' }) {
     Object.defineProperty(Navigator.prototype, 'languages', { get: () => L });
     if (natif) window.Capacitor = { isNativePlatform: () => true, getPlatform: () => natif };   // l'app iPhone ou Android, vue de la page
     try { if (!sessionStorage.getItem('essai.vu')) { sessionStorage.setItem('essai.vu', '1'); for (const [k, v] of Object.entries(M)) localStorage.setItem(k, v); } } catch (e) {}
-  }, [langues, memoire, natif]);
+  }, [langues, { 'tee.bienvenue': '2', ...memoire }, natif]);   // la bienvenue du premier lancement est déjà passée
   const page = await ctx.newPage();
   const ouvrir = async (suite = '') => { await page.goto(APP + suite, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.TeeL && window.TeeU); };
   // ce que l'app a décidé : langue, langue gardée, unités
@@ -99,6 +99,7 @@ for (const [nom, langues, langue, unites] of [
   const carre = t.page.locator('#pick .acctBtn');
   // après le choix la page se recharge et les Réglages s'y rouvrent seuls : on les ouvre seulement s'ils sont fermés
   const choisir = async code => { if (!await t.page.locator('#acc').isVisible()) await carre.click();
+    if (!await t.page.locator('#accBody [data-q="lg"]').first().isVisible()) await t.page.locator('#accAff').click(); // rouverts sur la page Affichage après le rechargement
     await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-q="lg"][data-v="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
   try {
     await carre.waitFor({ state: 'visible', timeout: 30000 });

@@ -1,0 +1,39 @@
+{
+ "parcours": "parcomedici",
+ "nom": "Golf Club Parco de' Medici (Blu et Bianco)",
+ "lieu": "Rome (Rome), Italie",
+ "site": "https://www.golfparcodemedici.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23733-parco-de-medici-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 383, "yellow": 363, "red": 337},
+  {"n": 2, "par": 5, "hcp": 17, "white": 498, "yellow": 489, "red": 428},
+  {"n": 3, "par": 3, "hcp": 15, "white": 193, "yellow": 170, "red": 148},
+  {"n": 4, "par": 4, "hcp": 1, "white": 378, "yellow": 367, "red": 320},
+  {"n": 5, "par": 5, "hcp": 13, "white": 506, "yellow": 485, "red": 428},
+  {"n": 6, "par": 3, "hcp": 5, "white": 166, "yellow": 146, "red": 130},
+  {"n": 7, "par": 4, "hcp": 7, "white": 322, "yellow": 322, "red": 283},
+  {"n": 8, "par": 4, "hcp": 3, "white": 370, "yellow": 358, "red": 298},
+  {"n": 9, "par": 5, "hcp": 11, "white": 545, "yellow": 505, "red": 466},
+  {"n": 10, "par": 4, "hcp": 4, "white": 415, "yellow": 390, "red": 339},
+  {"n": 11, "par": 3, "hcp": 8, "white": 217, "yellow": 191, "red": 168},
+  {"n": 12, "par": 5, "hcp": 6, "white": 532, "yellow": 520, "red": 462},
+  {"n": 13, "par": 3, "hcp": 16, "white": 174, "yellow": 150, "red": 133},
+  {"n": 14, "par": 4, "hcp": 14, "white": 286, "yellow": 273, "red": 239},
+  {"n": 15, "par": 4, "hcp": 12, "white": 323, "yellow": 313, "red": 265},
+  {"n": 16, "par": 3, "hcp": 10, "white": 185, "yellow": 172, "red": 151},
+  {"n": 17, "par": 5, "hcp": 18, "white": 541, "yellow": 500, "red": 476},
+  {"n": 18, "par": 4, "hcp": 2, "white": 383, "yellow": 368, "red": 336}
+ ]
+}

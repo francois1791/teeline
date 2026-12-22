@@ -1,0 +1,40 @@
+{
+ "parcours": "crudenbay",
+ "nom": "Cruden Bay Golf Club (Championship Course)",
+ "lieu": "Cruden Bay (Aberdeenshire), Écosse",
+ "site": "https://crudenbaygolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16534-cruden-bay-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "blue",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 372, "white": 360, "blue": 349, "yellow": 309},
+  {"n": 2, "par": 4, "hcp": 13, "black": 324, "white": 281, "blue": 281, "yellow": 204},
+  {"n": 3, "par": 4, "hcp": 17, "black": 262, "white": 245, "blue": 231, "yellow": 231},
+  {"n": 4, "par": 3, "hcp": 5, "black": 178, "white": 129, "blue": 129, "yellow": 129},
+  {"n": 5, "par": 4, "hcp": 11, "black": 467, "white": 400, "blue": 345, "yellow": 317},
+  {"n": 6, "par": 5, "hcp": 7, "black": 489, "white": 460, "blue": 435, "yellow": 426},
+  {"n": 7, "par": 4, "hcp": 1, "black": 419, "white": 337, "blue": 314, "yellow": 253},
+  {"n": 8, "par": 4, "hcp": 15, "black": 229, "white": 202, "blue": 192, "yellow": 192},
+  {"n": 9, "par": 4, "hcp": 3, "black": 421, "white": 361, "blue": 346, "yellow": 271},
+  {"n": 10, "par": 4, "hcp": 6, "black": 361, "white": 312, "blue": 272, "yellow": 272},
+  {"n": 11, "par": 3, "hcp": 12, "black": 138, "white": 128, "blue": 118, "yellow": 118},
+  {"n": 12, "par": 4, "hcp": 16, "black": 285, "white": 271, "blue": 256, "yellow": 256},
+  {"n": 13, "par": 5, "hcp": 8, "black": 518, "white": 484, "blue": 441, "yellow": 411},
+  {"n": 14, "par": 4, "hcp": 2, "black": 388, "white": 336, "blue": 325, "yellow": 299},
+  {"n": 15, "par": 3, "hcp": 18, "black": 178, "white": 178, "blue": 121, "yellow": 121},
+  {"n": 16, "par": 3, "hcp": 14, "black": 157, "white": 157, "blue": 151, "yellow": 151},
+  {"n": 17, "par": 4, "hcp": 4, "black": 384, "white": 353, "blue": 344, "yellow": 332},
+  {"n": 18, "par": 4, "hcp": 10, "black": 423, "white": 372, "blue": 327, "yellow": 283}
+ ]
+}

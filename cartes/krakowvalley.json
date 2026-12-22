@@ -1,0 +1,41 @@
+{
+ "parcours": "krakowvalley",
+ "nom": "Kraków Valley Golf & Country Club",
+ "lieu": "Krzeszowice (Petite-Pologne), Pologne",
+ "site": "https://golf.krakow.pl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/19788-krakow-valley-golf-country-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "black"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 347, "yellow": 324, "blue": 297, "red": 277, "black": 251},
+  {"n": 2, "par": 4, "hcp": 7, "white": 399, "yellow": 378, "blue": 352, "red": 326, "black": 326},
+  {"n": 3, "par": 5, "hcp": 5, "white": 477, "yellow": 446, "blue": 417, "red": 391, "black": 391},
+  {"n": 4, "par": 3, "hcp": 15, "white": 165, "yellow": 149, "blue": 128, "red": 109, "black": 109},
+  {"n": 5, "par": 4, "hcp": 11, "white": 395, "yellow": 380, "blue": 320, "red": 308, "black": 308},
+  {"n": 6, "par": 3, "hcp": 9, "white": 187, "yellow": 168, "blue": 152, "red": 132, "black": 107},
+  {"n": 7, "par": 5, "hcp": 1, "white": 529, "yellow": 517, "blue": 489, "red": 473, "black": 433},
+  {"n": 8, "par": 4, "hcp": 13, "white": 379, "yellow": 366, "blue": 343, "red": 315, "black": 287},
+  {"n": 9, "par": 4, "hcp": 3, "white": 425, "yellow": 412, "blue": 379, "red": 352, "black": 334},
+  {"n": 10, "par": 4, "hcp": 4, "white": 410, "yellow": 385, "blue": 358, "red": 335, "black": 306},
+  {"n": 11, "par": 4, "hcp": 8, "white": 372, "yellow": 354, "blue": 323, "red": 302, "black": 302},
+  {"n": 12, "par": 5, "hcp": 2, "white": 554, "yellow": 532, "blue": 471, "red": 442, "black": 410},
+  {"n": 13, "par": 3, "hcp": 10, "white": 210, "yellow": 183, "blue": 163, "red": 135, "black": 135},
+  {"n": 14, "par": 4, "hcp": 12, "white": 339, "yellow": 325, "blue": 296, "red": 260, "black": 260},
+  {"n": 15, "par": 3, "hcp": 18, "white": 134, "yellow": 113, "blue": 91, "red": 71, "black": 71},
+  {"n": 16, "par": 4, "hcp": 6, "white": 368, "yellow": 343, "blue": 316, "red": 268, "black": 268},
+  {"n": 17, "par": 4, "hcp": 16, "white": 311, "yellow": 296, "blue": 275, "red": 240, "black": 240},
+  {"n": 18, "par": 5, "hcp": 14, "white": 531, "yellow": 516, "blue": 491, "red": 466, "black": 438}
+ ]
+}

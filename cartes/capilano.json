@@ -1,0 +1,41 @@
+{
+ "parcours": "capilano",
+ "nom": "Capilano Golf and Country Club",
+ "lieu": "West Vancouver (Colombie-Britannique), Canada",
+ "site": "https://www.capilanogolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26797-capilano-golf-and-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "white",
+  "red",
+  "green"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "yellow": 421, "blue": 421, "white": 409, "red": 402, "green": 334},
+  {"n": 2, "par": 4, "hcp": 10, "yellow": 389, "blue": 370, "white": 360, "red": 338, "green": 312},
+  {"n": 3, "par": 5, "hcp": 16, "yellow": 440, "blue": 429, "white": 414, "red": 401, "green": 380},
+  {"n": 4, "par": 3, "hcp": 14, "yellow": 147, "blue": 143, "white": 134, "red": 120, "green": 112},
+  {"n": 5, "par": 5, "hcp": 18, "yellow": 476, "blue": 453, "white": 430, "red": 400, "green": 344},
+  {"n": 6, "par": 4, "hcp": 6, "yellow": 386, "blue": 364, "white": 345, "red": 329, "green": 274},
+  {"n": 7, "par": 4, "hcp": 2, "yellow": 402, "blue": 380, "white": 370, "red": 322, "green": 294},
+  {"n": 8, "par": 4, "hcp": 12, "yellow": 343, "blue": 337, "white": 326, "red": 288, "green": 288},
+  {"n": 9, "par": 3, "hcp": 8, "yellow": 160, "blue": 151, "white": 142, "red": 133, "green": 125},
+  {"n": 10, "par": 4, "hcp": 3, "yellow": 399, "blue": 393, "white": 384, "red": 373, "green": 292},
+  {"n": 11, "par": 3, "hcp": 15, "yellow": 152, "blue": 144, "white": 134, "red": 113, "green": 102},
+  {"n": 12, "par": 4, "hcp": 7, "yellow": 338, "blue": 331, "white": 323, "red": 290, "green": 255},
+  {"n": 13, "par": 4, "hcp": 1, "yellow": 366, "blue": 358, "white": 351, "red": 325, "green": 258},
+  {"n": 14, "par": 3, "hcp": 17, "yellow": 140, "blue": 140, "white": 121, "red": 109, "green": 109},
+  {"n": 15, "par": 4, "hcp": 9, "yellow": 390, "blue": 386, "white": 378, "red": 364, "green": 308},
+  {"n": 16, "par": 3, "hcp": 13, "yellow": 226, "blue": 200, "white": 184, "red": 224, "green": 224},
+  {"n": 17, "par": 4, "hcp": 5, "yellow": 448, "blue": 390, "white": 375, "red": 363, "green": 301},
+  {"n": 18, "par": 5, "hcp": 11, "yellow": 525, "blue": 507, "white": 478, "red": 390, "green": 377}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "kytajase",
+ "nom": "Kytäjä Golf (South East)",
+ "lieu": "Hyvinkää (Helsinki), Finlande",
+ "site": "https://kytajagolf.fi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://kytajagolf.fi/en-gb/article/front-page/tuloskortti-south-east/61",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 411, "yellow": 375, "blue": 348, "red": 316},
+  {"n": 2, "par": 5, "hcp": 9, "white": 490, "yellow": 466, "blue": 445, "red": 418},
+  {"n": 3, "par": 3, "hcp": 15, "white": 165, "yellow": 142, "blue": 121, "red": 113},
+  {"n": 4, "par": 5, "hcp": 7, "white": 539, "yellow": 514, "blue": 485, "red": 452},
+  {"n": 5, "par": 4, "hcp": 17, "white": 279, "yellow": 259, "blue": 229, "red": 203},
+  {"n": 6, "par": 3, "hcp": 3, "white": 207, "yellow": 190, "blue": 186, "red": 155},
+  {"n": 7, "par": 4, "hcp": 1, "white": 379, "yellow": 357, "blue": 353, "red": 273},
+  {"n": 8, "par": 4, "hcp": 11, "white": 431, "yellow": 393, "blue": 364, "red": 322},
+  {"n": 9, "par": 3, "hcp": 13, "white": 173, "yellow": 165, "blue": 142, "red": 116},
+  {"n": 10, "par": 3, "hcp": 16, "white": 161, "yellow": 142, "blue": 123, "red": 104},
+  {"n": 11, "par": 4, "hcp": 10, "white": 421, "yellow": 394, "blue": 367, "red": 332},
+  {"n": 12, "par": 4, "hcp": 4, "white": 401, "yellow": 373, "blue": 346, "red": 320},
+  {"n": 13, "par": 4, "hcp": 14, "white": 336, "yellow": 312, "blue": 306, "red": 278},
+  {"n": 14, "par": 5, "hcp": 12, "white": 509, "yellow": 474, "blue": 442, "red": 388},
+  {"n": 15, "par": 4, "hcp": 2, "white": 439, "yellow": 408, "blue": 382, "red": 346},
+  {"n": 16, "par": 3, "hcp": 6, "white": 208, "yellow": 188, "blue": 164, "red": 114},
+  {"n": 17, "par": 4, "hcp": 18, "white": 347, "yellow": 320, "blue": 296, "red": 257},
+  {"n": 18, "par": 5, "hcp": 8, "white": 473, "yellow": 458, "blue": 437, "red": 380}
+ ]
+}

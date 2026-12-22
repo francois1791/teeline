@@ -1,0 +1,39 @@
+{
+ "parcours": "domaineimperial",
+ "nom": "Golf Club du Domaine Impérial",
+ "lieu": "Gland (Vaud), Suisse",
+ "site": "https://www.golfdomaineimperial.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/golf-club-du-domaine-imperial/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 476, "yellow": 467, "red": 407},
+  {"n": 2, "par": 3, "hcp": 17, "white": 162, "yellow": 144, "red": 111},
+  {"n": 3, "par": 4, "hcp": 5, "white": 376, "yellow": 355, "red": 304},
+  {"n": 4, "par": 5, "hcp": 1, "white": 535, "yellow": 507, "red": 437},
+  {"n": 5, "par": 3, "hcp": 15, "white": 165, "yellow": 147, "red": 92},
+  {"n": 6, "par": 4, "hcp": 3, "white": 377, "yellow": 360, "red": 274},
+  {"n": 7, "par": 4, "hcp": 13, "white": 335, "yellow": 316, "red": 253},
+  {"n": 8, "par": 4, "hcp": 11, "white": 365, "yellow": 345, "red": 301},
+  {"n": 9, "par": 4, "hcp": 9, "white": 386, "yellow": 366, "red": 294},
+  {"n": 10, "par": 4, "hcp": 6, "white": 380, "yellow": 357, "red": 310},
+  {"n": 11, "par": 4, "hcp": 2, "white": 423, "yellow": 397, "red": 343},
+  {"n": 12, "par": 3, "hcp": 16, "white": 122, "yellow": 114, "red": 83},
+  {"n": 13, "par": 5, "hcp": 12, "white": 467, "yellow": 446, "red": 398},
+  {"n": 14, "par": 4, "hcp": 14, "white": 312, "yellow": 297, "red": 253},
+  {"n": 15, "par": 3, "hcp": 18, "white": 138, "yellow": 117, "red": 89},
+  {"n": 16, "par": 5, "hcp": 10, "white": 458, "yellow": 441, "red": 396},
+  {"n": 17, "par": 4, "hcp": 4, "white": 388, "yellow": 374, "red": 331},
+  {"n": 18, "par": 4, "hcp": 8, "white": 352, "yellow": 340, "red": 284}
+ ]
+}

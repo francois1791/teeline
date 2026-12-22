@@ -1,0 +1,41 @@
+{
+ "parcours": "baerum",
+ "nom": "Bærum Golfklubb",
+ "lieu": "Lommedalen (Oslo), Norvège",
+ "site": "https://bmgk.no/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36798-baerum-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 424, "yellow": 408, "blue": 401, "red": 338, "orange": 248},
+  {"n": 2, "par": 4, "hcp": 5, "white": 330, "yellow": 310, "blue": 288, "red": 247, "orange": 189},
+  {"n": 3, "par": 3, "hcp": 17, "white": 130, "yellow": 130, "blue": 107, "red": 107, "orange": 82},
+  {"n": 4, "par": 5, "hcp": 3, "white": 443, "yellow": 428, "blue": 380, "red": 380, "orange": 237},
+  {"n": 5, "par": 3, "hcp": 15, "white": 156, "yellow": 146, "blue": 141, "red": 131, "orange": 72},
+  {"n": 6, "par": 4, "hcp": 9, "white": 344, "yellow": 332, "blue": 281, "red": 281, "orange": 180},
+  {"n": 7, "par": 4, "hcp": 13, "white": 305, "yellow": 295, "blue": 235, "red": 235, "orange": 155},
+  {"n": 8, "par": 4, "hcp": 7, "white": 294, "yellow": 287, "blue": 215, "red": 210, "orange": 141},
+  {"n": 9, "par": 5, "hcp": 1, "white": 504, "yellow": 491, "blue": 422, "red": 422, "orange": 272},
+  {"n": 10, "par": 3, "hcp": 18, "white": 115, "yellow": 108, "blue": 108, "red": 87, "orange": 87},
+  {"n": 11, "par": 4, "hcp": 12, "white": 299, "yellow": 288, "blue": 288, "red": 280, "orange": 186},
+  {"n": 12, "par": 5, "hcp": 4, "white": 475, "yellow": 464, "blue": 368, "red": 368, "orange": 282},
+  {"n": 13, "par": 3, "hcp": 16, "white": 134, "yellow": 123, "blue": 109, "red": 109, "orange": 81},
+  {"n": 14, "par": 4, "hcp": 8, "white": 369, "yellow": 357, "blue": 335, "red": 298, "orange": 193},
+  {"n": 15, "par": 4, "hcp": 2, "white": 386, "yellow": 370, "blue": 271, "red": 271, "orange": 212},
+  {"n": 16, "par": 3, "hcp": 14, "white": 188, "yellow": 150, "blue": 133, "red": 133, "orange": 94},
+  {"n": 17, "par": 4, "hcp": 6, "white": 349, "yellow": 295, "blue": 285, "red": 275, "orange": 181},
+  {"n": 18, "par": 4, "hcp": 10, "white": 269, "yellow": 258, "blue": 258, "red": 233, "orange": 150}
+ ]
+}

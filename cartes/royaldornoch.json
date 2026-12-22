@@ -1,0 +1,40 @@
+{
+ "parcours": "royaldornoch",
+ "nom": "Royal Dornoch Golf Club (Championship Course)",
+ "lieu": "Dornoch (Highlands), Écosse",
+ "site": "https://royaldornoch.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16608-royal-dornoch-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 303, "yellow": 276, "red": 243, "blue": 234},
+  {"n": 2, "par": 3, "hcp": 5, "white": 162, "yellow": 153, "red": 146, "blue": 120},
+  {"n": 3, "par": 4, "hcp": 11, "white": 378, "yellow": 364, "red": 356, "blue": 253},
+  {"n": 4, "par": 4, "hcp": 3, "white": 386, "yellow": 368, "red": 358, "blue": 328},
+  {"n": 5, "par": 4, "hcp": 13, "white": 323, "yellow": 285, "red": 280, "blue": 225},
+  {"n": 6, "par": 3, "hcp": 9, "white": 147, "yellow": 143, "red": 125, "blue": 114},
+  {"n": 7, "par": 4, "hcp": 1, "white": 438, "yellow": 424, "red": 361, "blue": 313},
+  {"n": 8, "par": 4, "hcp": 7, "white": 418, "yellow": 385, "red": 336, "blue": 296},
+  {"n": 9, "par": 5, "hcp": 17, "white": 484, "yellow": 449, "red": 398, "blue": 390},
+  {"n": 10, "par": 3, "hcp": 10, "white": 134, "yellow": 130, "red": 121, "blue": 119},
+  {"n": 11, "par": 4, "hcp": 4, "white": 408, "yellow": 397, "red": 390, "blue": 385},
+  {"n": 12, "par": 5, "hcp": 18, "white": 489, "yellow": 450, "red": 437, "blue": 414},
+  {"n": 13, "par": 3, "hcp": 12, "white": 156, "yellow": 135, "red": 125, "blue": 119},
+  {"n": 14, "par": 4, "hcp": 2, "white": 407, "yellow": 401, "red": 367, "blue": 346},
+  {"n": 15, "par": 4, "hcp": 16, "white": 294, "yellow": 274, "red": 265, "blue": 260},
+  {"n": 16, "par": 4, "hcp": 8, "white": 367, "yellow": 361, "red": 354, "blue": 281},
+  {"n": 17, "par": 4, "hcp": 14, "white": 370, "yellow": 357, "red": 351, "blue": 298},
+  {"n": 18, "par": 4, "hcp": 6, "white": 417, "yellow": 408, "red": 400, "blue": 347}
+ ]
+}

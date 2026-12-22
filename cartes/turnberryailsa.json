@@ -1,0 +1,41 @@
+{
+ "parcours": "turnberryailsa",
+ "nom": "Trump Turnberry (Ailsa Course)",
+ "lieu": "Turnberry (Ayrshire), Écosse",
+ "site": "https://www.trumphotels.com/turnberry",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17245-trump-turnberry-resort-ailsa-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "blue",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "black": 403, "white": 368, "blue": 359, "yellow": 337, "red": 285},
+  {"n": 2, "par": 4, "hcp": 10, "black": 389, "white": 343, "blue": 343, "yellow": 329, "red": 302},
+  {"n": 3, "par": 4, "hcp": 4, "black": 454, "white": 357, "blue": 357, "yellow": 349, "red": 342},
+  {"n": 4, "par": 3, "hcp": 16, "black": 177, "white": 173, "blue": 173, "yellow": 164, "red": 131},
+  {"n": 5, "par": 5, "hcp": 8, "black": 486, "white": 458, "blue": 458, "yellow": 442, "red": 378},
+  {"n": 6, "par": 3, "hcp": 18, "black": 184, "white": 139, "blue": 140, "yellow": 117, "red": 94},
+  {"n": 7, "par": 5, "hcp": 12, "black": 540, "white": 467, "blue": 449, "yellow": 449, "red": 368},
+  {"n": 8, "par": 4, "hcp": 2, "black": 440, "white": 390, "blue": 392, "yellow": 353, "red": 295},
+  {"n": 9, "par": 3, "hcp": 14, "black": 227, "white": 171, "blue": 171, "yellow": 154, "red": 131},
+  {"n": 10, "par": 5, "hcp": 9, "black": 517, "white": 454, "blue": 454, "yellow": 445, "red": 339},
+  {"n": 11, "par": 3, "hcp": 15, "black": 197, "white": 163, "blue": 163, "yellow": 134, "red": 105},
+  {"n": 12, "par": 4, "hcp": 3, "black": 428, "white": 355, "blue": 355, "yellow": 350, "red": 326},
+  {"n": 13, "par": 4, "hcp": 13, "black": 374, "white": 352, "blue": 347, "yellow": 315, "red": 303},
+  {"n": 14, "par": 5, "hcp": 11, "black": 519, "white": 467, "blue": 455, "yellow": 451, "red": 374},
+  {"n": 15, "par": 3, "hcp": 17, "black": 214, "white": 167, "blue": 167, "yellow": 153, "red": 98},
+  {"n": 16, "par": 4, "hcp": 1, "black": 438, "white": 384, "blue": 384, "yellow": 348, "red": 343},
+  {"n": 17, "par": 4, "hcp": 5, "black": 465, "white": 411, "blue": 371, "yellow": 354, "red": 320},
+  {"n": 18, "par": 4, "hcp": 7, "black": 440, "white": 381, "blue": 381, "yellow": 366, "red": 335}
+ ]
+}

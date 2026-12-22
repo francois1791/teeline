@@ -1,0 +1,41 @@
+{
+ "parcours": "vasatorptournament",
+ "nom": "Vasatorps Golfklubb (Tournament Course)",
+ "lieu": "Helsingborg (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37594-vasatorps-golf-club-tournament-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 407, "yellow": 379, "blue": 365, "red": 272, "orange": 272},
+  {"n": 2, "par": 3, "hcp": 12, "white": 156, "yellow": 156, "blue": 129, "red": 108, "orange": 85},
+  {"n": 3, "par": 5, "hcp": 4, "white": 486, "yellow": 486, "blue": 454, "red": 426, "orange": 426},
+  {"n": 4, "par": 3, "hcp": 18, "white": 197, "yellow": 168, "blue": 168, "red": 131, "orange": 114},
+  {"n": 5, "par": 4, "hcp": 2, "white": 345, "yellow": 301, "blue": 301, "red": 257, "orange": 242},
+  {"n": 6, "par": 5, "hcp": 16, "white": 443, "yellow": 443, "blue": 406, "red": 368, "orange": 349},
+  {"n": 7, "par": 4, "hcp": 8, "white": 356, "yellow": 356, "blue": 321, "red": 288, "orange": 262},
+  {"n": 8, "par": 4, "hcp": 14, "white": 271, "yellow": 271, "blue": 235, "red": 205, "orange": 205},
+  {"n": 9, "par": 4, "hcp": 6, "white": 378, "yellow": 378, "blue": 345, "red": 312, "orange": 275},
+  {"n": 10, "par": 5, "hcp": 9, "white": 473, "yellow": 473, "blue": 457, "red": 434, "orange": 413},
+  {"n": 11, "par": 4, "hcp": 15, "white": 340, "yellow": 321, "blue": 313, "red": 280, "orange": 249},
+  {"n": 12, "par": 5, "hcp": 7, "white": 506, "yellow": 474, "blue": 474, "red": 440, "orange": 400},
+  {"n": 13, "par": 4, "hcp": 1, "white": 386, "yellow": 359, "blue": 359, "red": 326, "orange": 273},
+  {"n": 14, "par": 3, "hcp": 13, "white": 172, "yellow": 145, "blue": 135, "red": 113, "orange": 113},
+  {"n": 15, "par": 4, "hcp": 3, "white": 391, "yellow": 391, "blue": 361, "red": 331, "orange": 293},
+  {"n": 16, "par": 4, "hcp": 5, "white": 425, "yellow": 366, "blue": 366, "red": 334, "orange": 305},
+  {"n": 17, "par": 3, "hcp": 17, "white": 135, "yellow": 123, "blue": 123, "red": 100, "orange": 90},
+  {"n": 18, "par": 4, "hcp": 11, "white": 397, "yellow": 363, "blue": 363, "red": 326, "orange": 285}
+ ]
+}

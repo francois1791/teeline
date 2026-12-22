@@ -1,0 +1,40 @@
+{
+ "parcours": "schmittenhohe",
+ "nom": "Golfclub Zell am See-Kaprun (Schmittenhöhe)",
+ "lieu": "Zell am See (Salzbourg), Autriche",
+ "site": "https://www.golf-zellamsee.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25339-zell-am-see-kaprun-golf-club-schmittenhoehe-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "yellow": 499, "blue": 444, "red": 444, "orange": 396},
+  {"n": 2, "par": 3, "hcp": 5, "yellow": 212, "blue": 199, "red": 199, "orange": 161},
+  {"n": 3, "par": 4, "hcp": 17, "yellow": 299, "blue": 299, "red": 252, "orange": 252},
+  {"n": 4, "par": 4, "hcp": 1, "yellow": 329, "blue": 329, "red": 303, "orange": 303},
+  {"n": 5, "par": 4, "hcp": 9, "yellow": 365, "blue": 321, "red": 321, "orange": 251},
+  {"n": 6, "par": 5, "hcp": 11, "yellow": 452, "blue": 452, "red": 400, "orange": 400},
+  {"n": 7, "par": 4, "hcp": 13, "yellow": 358, "blue": 350, "red": 305, "orange": 295},
+  {"n": 8, "par": 3, "hcp": 15, "yellow": 167, "blue": 160, "red": 153, "orange": 147},
+  {"n": 9, "par": 5, "hcp": 3, "yellow": 478, "blue": 462, "red": 462, "orange": 408},
+  {"n": 10, "par": 4, "hcp": 4, "yellow": 362, "blue": 347, "red": 347, "orange": 308},
+  {"n": 11, "par": 4, "hcp": 14, "yellow": 293, "blue": 264, "red": 258, "orange": 240},
+  {"n": 12, "par": 4, "hcp": 10, "yellow": 338, "blue": 321, "red": 321, "orange": 289},
+  {"n": 13, "par": 3, "hcp": 16, "yellow": 151, "blue": 144, "red": 138, "orange": 131},
+  {"n": 14, "par": 4, "hcp": 18, "yellow": 291, "blue": 264, "red": 264, "orange": 257},
+  {"n": 15, "par": 3, "hcp": 12, "yellow": 164, "blue": 157, "red": 151, "orange": 145},
+  {"n": 16, "par": 4, "hcp": 8, "yellow": 349, "blue": 305, "red": 296, "orange": 247},
+  {"n": 17, "par": 4, "hcp": 2, "yellow": 355, "blue": 355, "red": 308, "orange": 308},
+  {"n": 18, "par": 5, "hcp": 6, "yellow": 518, "blue": 465, "red": 465, "orange": 413}
+ ]
+}

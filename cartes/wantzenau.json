@@ -1,0 +1,40 @@
+{
+ "parcours": "wantzenau",
+ "nom": "Golf de La Wantzenau",
+ "lieu": "La Wantzenau (Bas-Rhin), France",
+ "site": "https://www.golf-wantzenau.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24126-la-wantzenau-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 348, "yellow": 330, "blue": 304, "red": 283},
+  {"n": 2, "par": 4, "hcp": 5, "white": 369, "yellow": 327, "blue": 305, "red": 294},
+  {"n": 3, "par": 4, "hcp": 3, "white": 368, "yellow": 358, "blue": 313, "red": 298},
+  {"n": 4, "par": 3, "hcp": 11, "white": 167, "yellow": 128, "blue": 116, "red": 106},
+  {"n": 5, "par": 5, "hcp": 17, "white": 470, "yellow": 437, "blue": 403, "red": 383},
+  {"n": 6, "par": 4, "hcp": 15, "white": 309, "yellow": 276, "blue": 264, "red": 225},
+  {"n": 7, "par": 3, "hcp": 7, "white": 167, "yellow": 154, "blue": 126, "red": 121},
+  {"n": 8, "par": 5, "hcp": 13, "white": 514, "yellow": 483, "blue": 442, "red": 414},
+  {"n": 9, "par": 4, "hcp": 1, "white": 380, "yellow": 341, "blue": 327, "red": 310},
+  {"n": 10, "par": 4, "hcp": 6, "white": 379, "yellow": 326, "blue": 313, "red": 296},
+  {"n": 11, "par": 4, "hcp": 16, "white": 346, "yellow": 325, "blue": 307, "red": 262},
+  {"n": 12, "par": 3, "hcp": 12, "white": 188, "yellow": 156, "blue": 151, "red": 140},
+  {"n": 13, "par": 5, "hcp": 10, "white": 483, "yellow": 445, "blue": 420, "red": 379},
+  {"n": 14, "par": 4, "hcp": 18, "white": 341, "yellow": 312, "blue": 267, "red": 261},
+  {"n": 15, "par": 4, "hcp": 8, "white": 330, "yellow": 306, "blue": 275, "red": 245},
+  {"n": 16, "par": 5, "hcp": 4, "white": 466, "yellow": 414, "blue": 405, "red": 371},
+  {"n": 17, "par": 3, "hcp": 14, "white": 151, "yellow": 121, "blue": 114, "red": 107},
+  {"n": 18, "par": 4, "hcp": 2, "white": 397, "yellow": 358, "blue": 343, "red": 309}
+ ]
+}

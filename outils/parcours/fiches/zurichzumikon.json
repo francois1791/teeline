@@ -1,0 +1,39 @@
+{
+ "id": "zurichzumikon",
+ "nom": "Golf & Country Club Zürich",
+ "club_court": "Zürich-Zumikon",
+ "court": "Zürich-Zumikon",
+ "ville": "Zumikon",
+ "zone": "Zurich",
+ "pays": "Suisse",
+ "region": "Zurich",
+ "cle": "golfZurichzumikon",
+ "osm": {
+  "fichier": "golf-country-club-zurich-zumikon-w11284096.osm",
+  "way": "11284096"
+ },
+ "trous": {
+  "1": "793175431",
+  "2": "793175432",
+  "3": "793175433",
+  "4": "793175434",
+  "5": "793175435",
+  "6": "793175436",
+  "7": "793175437",
+  "8": "793178395",
+  "9": "793178396",
+  "10": "793178397",
+  "11": "793178401",
+  "12": "793178404",
+  "13": "793178405",
+  "14": "793178406",
+  "15": "793178407",
+  "16": "793178408",
+  "17": "793178411",
+  "18": "793178414"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41432881088"
+}

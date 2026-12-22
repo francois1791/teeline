@@ -8,7 +8,7 @@
    l'adresse, état dans history.state). */
 (()=>{
 const $=id=>document.getElementById(id);
-const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part');}; // part : les réglages sont en train de sortir
+const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part')&&!e.classList.contains('bv');}; // part : les réglages sont en train de sortir ; bv : la bienvenue du premier lancement, on ne revient pas dessus
 const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false;e.click();return true;};
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
@@ -20,6 +20,8 @@ const OPEN={
   mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m)),
   sheet:()=>$('bOpt')?.click(),
   penDlg:()=>$('pen')?.click()};
+// les pages ouvertes sur l'accueil (d.b) : les statistiques, la liste des parcours, Découvrir
+const FONDS={1:['pickMb',()=>import('./membre.js')],2:['pickAll',async()=>window.TEE_LISTE],3:['pickDec',()=>import('./decouvrir.js')]};
 const KEY='tee.nav';
 const key=d=>d?JSON.stringify(d):'';
 const main=d=>d?[d.s,d.g,d.r,d.b,d.L].join('|'):''; // ce qui doit absolument correspondre
@@ -39,7 +41,7 @@ const hold=ms=>{busy=1;clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;quiet=0;
 /* l'écran affiché, décrit en quelques champs */
 function snap(){
   const N=window.TEE_NAV;let d;
-  if(vis('pick')){d={s:'pick'};if(vis('pickMb'))d.b=1;} // b : l'espace membre est ouvert sur l'accueil, sous les fenêtres
+  if(vis('pick')){d={s:'pick'};for(const b in FONDS)if(vis(FONDS[b][0]))d.b=+b;} // b : la page ouverte sur l'accueil, sous les fenêtres
   else if(N)d=N.snap();
   else if(window.TEE_CID)d={s:'menu',g:window.TEE_CID,r:'',h:0,t:''}; // parcours choisi, en chargement
   else return null;
@@ -71,18 +73,21 @@ function layers(d){
   if(!vis(d.L)){if(OPEN[d.L])OPEN[d.L](d);}
   else if(d.L==='mp'&&window.TEE_MP&&window.TEE_MP()!==d.m)OPEN.mp(d);
   if(d.L==='acc'&&window.TEE_ACC&&window.TEE_ACC()!==(d.a||''))window.TEE_ACC(d.a||'');}
-async function fond(d){const o=vis('pickMb');if(d.b&&!o)(await import('./membre.js')).ouvrir(true);else if(!d.b&&o&&window.TEE_MB)window.TEE_MB();}
+async function fond(d){
+  for(const b in FONDS)if(+b!==d.b&&vis(FONDS[b][0]))(await FONDS[b][1]()).fermer(true);
+  if(d.b&&!vis(FONDS[d.b][0]))(await FONDS[d.b][1]()).ouvrir(true);}
+let essai=0; // Précédent puis Suivant coup sur coup : seul le dernier compte
 function apply(d,dir){
-  if(!d)return;hold(1500);
+  if(!d)return;hold(1500);const n=++essai;
   const N=window.TEE_NAV;
-  if(d.s==='pick'){if(!vis('pick')){reload();return;}fond(d).catch(()=>{}).then(()=>{layers(d);settle(d,dir);});return;}
+  if(d.s==='pick'){if(!vis('pick')){reload();return;}fond(d).catch(()=>{}).then(()=>{if(n!==essai)return;layers(d);settle(d,dir);});return;}
   if(vis('pick')){const b=document.querySelector(`#pick [data-g="${d.g}"]`);want=d;if(b)b.click();else reload();return;}
   if(!N){want=d;return;} // l'app se charge : on finira quand elle sera prête
   if(N.cid!==d.g||N.rev()!==(d.r||'')){reload();return;} // autre parcours : il faut ses données
   const run=()=>{try{N.go(d);}catch(e){}layers(d);settle(d,dir);};
   const a=snap();if(dir&&d.s==='menu'&&a&&a.s!=='menu'&&window.teeSoft){hold(1800);teeSoft(run);}else run();} // retour au départ : fondu papier
-function settle(d,dir){
-  setTimeout(()=>{busy=0;quiet=0;const a=snap();if(!a)return;
+function settle(d,dir){const n=essai;
+  setTimeout(()=>{if(n!==essai)return;busy=0;quiet=0;const a=snap();if(!a)return;
     if(main(a)!==main(d)){const j=idx+dir;if(dir&&j>=0&&j<stack.length&&stack[j]){hold(800);history.go(dir);return;}} // impossible à rouvrir : on passe
     replace(a);},450);}
 

@@ -1,0 +1,40 @@
+{
+ "id": "royalaberdeen",
+ "nom": "Royal Aberdeen Golf Club",
+ "parcours": "Balgownie Links",
+ "club_court": "Royal Aberdeen",
+ "court": "Royal Aberdeen",
+ "ville": "Aberdeen",
+ "zone": "Aberdeenshire",
+ "pays": "Écosse",
+ "region": "Grampian",
+ "cle": "golfRoyalaberdeen",
+ "osm": {
+  "fichier": "royal-aberdeen-golf-club-w6225692.osm",
+  "way": "6225692"
+ },
+ "trous": {
+  "1": "829978497",
+  "2": "830291156",
+  "3": "830291157",
+  "4": "830291158",
+  "5": "830297710",
+  "6": "830297725",
+  "7": "830297728",
+  "8": "830297737",
+  "9": "830297742",
+  "10": "830654007",
+  "11": "830665164",
+  "12": "830667769",
+  "13": "830672162",
+  "14": "830680529",
+  "15": "830680530",
+  "16": "830650865",
+  "17": "830682580",
+  "18": "830647823"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441224702571"
+}

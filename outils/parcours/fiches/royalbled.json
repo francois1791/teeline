@@ -1,0 +1,40 @@
+{
+ "id": "royalbled",
+ "nom": "Royal Bled Golf",
+ "parcours": "King's Course",
+ "club_court": "Royal Bled",
+ "court": "Royal Bled",
+ "ville": "Bled",
+ "zone": "Haute-Carniole",
+ "pays": "Slovénie",
+ "region": "Haute-Carniole",
+ "cle": "golfRoyalbled",
+ "osm": {
+  "fichier": "royal-golf-bled-r6892705.osm",
+  "rel": "6892705"
+ },
+ "trous": {
+  "1": "1361958930",
+  "2": "1361958929",
+  "3": "1361958928",
+  "4": "1361958927",
+  "5": "1361958926",
+  "6": "1361958925",
+  "7": "1361958924",
+  "8": "1361958923",
+  "9": "1361958922",
+  "10": "1361958921",
+  "11": "1361958920",
+  "12": "1361958919",
+  "13": "1361958918",
+  "14": "1361958917",
+  "15": "1361958916",
+  "16": "1361958915",
+  "17": "1361958914",
+  "18": "1361958913"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+38612009901"
+}

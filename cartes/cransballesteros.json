@@ -1,0 +1,41 @@
+{
+ "parcours": "cransballesteros",
+ "nom": "Golf-Club Crans-sur-Sierre (Severiano Ballesteros)",
+ "lieu": "Crans-Montana (Valais), Suisse",
+ "site": "https://www.golfcrans.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25138-crans-sur-sierre-golf-club-severiano-ballesteros-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "black": 494, "white": 475, "yellow": 461, "blue": 420, "red": 392},
+  {"n": 2, "par": 4, "hcp": 3, "black": 408, "white": 394, "yellow": 375, "blue": 341, "red": 300},
+  {"n": 3, "par": 3, "hcp": 15, "black": 163, "white": 150, "yellow": 141, "blue": 128, "red": 123},
+  {"n": 4, "par": 4, "hcp": 1, "black": 460, "white": 445, "yellow": 435, "blue": 340, "red": 301},
+  {"n": 5, "par": 4, "hcp": 7, "black": 333, "white": 314, "yellow": 296, "blue": 280, "red": 236},
+  {"n": 6, "par": 4, "hcp": 9, "black": 296, "white": 284, "yellow": 277, "blue": 265, "red": 250},
+  {"n": 7, "par": 4, "hcp": 17, "black": 303, "white": 294, "yellow": 275, "blue": 264, "red": 245},
+  {"n": 8, "par": 3, "hcp": 11, "black": 160, "white": 153, "yellow": 146, "blue": 138, "red": 130},
+  {"n": 9, "par": 5, "hcp": 5, "black": 579, "white": 553, "yellow": 467, "blue": 437, "red": 399},
+  {"n": 10, "par": 4, "hcp": 10, "black": 371, "white": 352, "yellow": 305, "blue": 280, "red": 271},
+  {"n": 11, "par": 3, "hcp": 16, "black": 183, "white": 163, "yellow": 145, "blue": 121, "red": 113},
+  {"n": 12, "par": 4, "hcp": 8, "black": 381, "white": 359, "yellow": 348, "blue": 303, "red": 268},
+  {"n": 13, "par": 3, "hcp": 18, "black": 178, "white": 162, "yellow": 118, "blue": 96, "red": 93},
+  {"n": 14, "par": 5, "hcp": 2, "black": 541, "white": 533, "yellow": 505, "blue": 467, "red": 430},
+  {"n": 15, "par": 5, "hcp": 6, "black": 518, "white": 483, "yellow": 481, "blue": 440, "red": 412},
+  {"n": 16, "par": 3, "hcp": 14, "black": 181, "white": 172, "yellow": 160, "blue": 148, "red": 134},
+  {"n": 17, "par": 4, "hcp": 4, "black": 360, "white": 351, "yellow": 315, "blue": 270, "red": 245},
+  {"n": 18, "par": 4, "hcp": 12, "black": 368, "white": 360, "yellow": 323, "blue": 286, "red": 256}
+ ]
+}

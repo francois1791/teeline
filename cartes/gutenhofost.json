@@ -1,0 +1,41 @@
+{
+ "parcours": "gutenhofost",
+ "nom": "Colony Club Gutenhof (Ostkurs)",
+ "lieu": "Himberg (Basse-Autriche), Autriche",
+ "site": "https://www.colonygolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25278-gutenhof-colony-golf-club-the-east-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 312, "yellow": 302, "blue": 291, "red": 268, "orange": 257},
+  {"n": 2, "par": 5, "hcp": 17, "white": 479, "yellow": 462, "blue": 451, "red": 412, "orange": 392},
+  {"n": 3, "par": 4, "hcp": 3, "white": 362, "yellow": 344, "blue": 333, "red": 304, "orange": 292},
+  {"n": 4, "par": 3, "hcp": 11, "white": 189, "yellow": 179, "blue": 164, "red": 150, "orange": 140},
+  {"n": 5, "par": 4, "hcp": 5, "white": 367, "yellow": 358, "blue": 337, "red": 320, "orange": 303},
+  {"n": 6, "par": 4, "hcp": 9, "white": 393, "yellow": 383, "blue": 372, "red": 334, "orange": 326},
+  {"n": 7, "par": 3, "hcp": 7, "white": 151, "yellow": 151, "blue": 139, "red": 128, "orange": 117},
+  {"n": 8, "par": 5, "hcp": 13, "white": 462, "yellow": 448, "blue": 437, "red": 403, "orange": 388},
+  {"n": 9, "par": 4, "hcp": 1, "white": 338, "yellow": 330, "blue": 319, "red": 301, "orange": 284},
+  {"n": 10, "par": 3, "hcp": 6, "white": 164, "yellow": 164, "blue": 142, "red": 121, "orange": 110},
+  {"n": 11, "par": 5, "hcp": 18, "white": 452, "yellow": 441, "blue": 434, "red": 398, "orange": 389},
+  {"n": 12, "par": 4, "hcp": 16, "white": 340, "yellow": 340, "blue": 325, "red": 297, "orange": 286},
+  {"n": 13, "par": 4, "hcp": 4, "white": 416, "yellow": 405, "blue": 393, "red": 359, "orange": 347},
+  {"n": 14, "par": 5, "hcp": 2, "white": 586, "yellow": 544, "blue": 524, "red": 465, "orange": 456},
+  {"n": 15, "par": 4, "hcp": 8, "white": 397, "yellow": 389, "blue": 378, "red": 337, "orange": 337},
+  {"n": 16, "par": 3, "hcp": 12, "white": 147, "yellow": 147, "blue": 142, "red": 132, "orange": 115},
+  {"n": 17, "par": 4, "hcp": 14, "white": 371, "yellow": 313, "blue": 291, "red": 272, "orange": 255},
+  {"n": 18, "par": 5, "hcp": 10, "white": 478, "yellow": 478, "blue": 454, "red": 417, "orange": 401}
+ ]
+}

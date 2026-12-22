@@ -1,0 +1,40 @@
+{
+ "id": "hilversumsche",
+ "nom": "Hilversumsche Golf Club",
+ "club_court": "Hilversumsche",
+ "court": "Hilversumsche",
+ "ville": "Hilversum",
+ "zone": "Hollande-Septentrionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Septentrionale",
+ "cle": "golfHilversumsche",
+ "osm": {
+  "fichier": "hilversumsche-golf-club-w6320907.osm",
+  "way": "6320907"
+ },
+ "trous": {
+  "1": "1353941555",
+  "2": "1353941559",
+  "3": "1353941553",
+  "4": "1161473135",
+  "5": "1353941533",
+  "6": "1353941530",
+  "7": "1353941552",
+  "8": "1353941563",
+  "9": "1353941564",
+  "10": "1353941566",
+  "11": "1353941565",
+  "12": "1353941554",
+  "13": "1161480859",
+  "14": "1353941546",
+  "15": "1353941531",
+  "16": "1353941532",
+  "17": "1161480856",
+  "18": "1353941556"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31356857060",
+ "greens_departs": true
+}

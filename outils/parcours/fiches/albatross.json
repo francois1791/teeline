@@ -1,0 +1,39 @@
+{
+ "id": "albatross",
+ "nom": "Albatross Golf Resort",
+ "club_court": "Albatross",
+ "court": "Albatross",
+ "ville": "Vysoký Újezd",
+ "zone": "Prague",
+ "pays": "Tchéquie",
+ "region": "Prague",
+ "cle": "golfAlbatross",
+ "osm": {
+  "fichier": "albatross-golf-resort-r2149640.osm",
+  "rel": "2149640"
+ },
+ "trous": {
+  "1": "425957891",
+  "2": "425957901",
+  "3": "425957904",
+  "4": "425957907",
+  "5": "425957914",
+  "6": "425957915",
+  "7": "425957920",
+  "8": "425957923",
+  "9": "425957925",
+  "10": "425990789",
+  "11": "425990788",
+  "12": "425990783",
+  "13": "425990792",
+  "14": "425990791",
+  "15": "425990795",
+  "16": "425990796",
+  "17": "425990794",
+  "18": "425990793"
+ },
+ "relief": "cz",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+420311549510"
+}

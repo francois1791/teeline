@@ -1,0 +1,40 @@
+{
+ "parcours": "karlovyvary",
+ "nom": "Golf Resort Karlovy Vary",
+ "lieu": "Karlovy Vary (Karlovy Vary), Tchéquie",
+ "site": "https://www.golfresort.cz/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22003-golf-resort-karlovy-vary/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 402, "yellow": 384, "blue": 372, "red": 331},
+  {"n": 2, "par": 5, "hcp": 5, "white": 451, "yellow": 428, "blue": 374, "red": 374},
+  {"n": 3, "par": 4, "hcp": 13, "white": 375, "yellow": 308, "blue": 308, "red": 284},
+  {"n": 4, "par": 3, "hcp": 3, "white": 203, "yellow": 190, "blue": 171, "red": 158},
+  {"n": 5, "par": 4, "hcp": 15, "white": 390, "yellow": 321, "blue": 321, "red": 296},
+  {"n": 6, "par": 5, "hcp": 1, "white": 505, "yellow": 482, "blue": 428, "red": 428},
+  {"n": 7, "par": 4, "hcp": 7, "white": 391, "yellow": 378, "blue": 317, "red": 317},
+  {"n": 8, "par": 3, "hcp": 17, "white": 175, "yellow": 166, "blue": 166, "red": 143},
+  {"n": 9, "par": 5, "hcp": 9, "white": 425, "yellow": 410, "blue": 394, "red": 359},
+  {"n": 10, "par": 3, "hcp": 10, "white": 147, "yellow": 138, "blue": 129, "red": 112},
+  {"n": 11, "par": 5, "hcp": 16, "white": 454, "yellow": 429, "blue": 392, "red": 351},
+  {"n": 12, "par": 4, "hcp": 4, "white": 374, "yellow": 360, "blue": 308, "red": 308},
+  {"n": 13, "par": 3, "hcp": 14, "white": 176, "yellow": 162, "blue": 162, "red": 136},
+  {"n": 14, "par": 4, "hcp": 6, "white": 365, "yellow": 346, "blue": 303, "red": 303},
+  {"n": 15, "par": 4, "hcp": 18, "white": 357, "yellow": 342, "blue": 307, "red": 295},
+  {"n": 16, "par": 4, "hcp": 2, "white": 384, "yellow": 369, "blue": 339, "red": 339},
+  {"n": 17, "par": 3, "hcp": 8, "white": 193, "yellow": 163, "blue": 151, "red": 134},
+  {"n": 18, "par": 5, "hcp": 12, "white": 431, "yellow": 418, "blue": 418, "red": 371}
+ ]
+}

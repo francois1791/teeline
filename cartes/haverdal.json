@@ -1,0 +1,41 @@
+{
+ "parcours": "haverdal",
+ "nom": "Haverdals Golfklubb",
+ "lieu": "Haverdal (Halland), Suède",
+ "site": "http://www.haverdalsgk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37186-haverdals-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 407, "yellow": 360, "blue": 338, "red": 317, "orange": 270},
+  {"n": 2, "par": 4, "hcp": 14, "white": 336, "yellow": 313, "blue": 300, "red": 267, "orange": 220},
+  {"n": 3, "par": 5, "hcp": 10, "white": 463, "yellow": 448, "blue": 409, "red": 393, "orange": 322},
+  {"n": 4, "par": 4, "hcp": 18, "white": 345, "yellow": 338, "blue": 307, "red": 263, "orange": 232},
+  {"n": 5, "par": 3, "hcp": 4, "white": 159, "yellow": 151, "blue": 141, "red": 136, "orange": 70},
+  {"n": 6, "par": 5, "hcp": 8, "white": 471, "yellow": 447, "blue": 398, "red": 373, "orange": 320},
+  {"n": 7, "par": 3, "hcp": 12, "white": 168, "yellow": 157, "blue": 124, "red": 108, "orange": 82},
+  {"n": 8, "par": 4, "hcp": 2, "white": 405, "yellow": 351, "blue": 351, "red": 298, "orange": 273},
+  {"n": 9, "par": 4, "hcp": 16, "white": 386, "yellow": 340, "blue": 297, "red": 297, "orange": 224},
+  {"n": 10, "par": 4, "hcp": 5, "white": 383, "yellow": 343, "blue": 285, "red": 285, "orange": 245},
+  {"n": 11, "par": 4, "hcp": 13, "white": 315, "yellow": 288, "blue": 265, "red": 246, "orange": 195},
+  {"n": 12, "par": 4, "hcp": 9, "white": 319, "yellow": 310, "blue": 287, "red": 276, "orange": 213},
+  {"n": 13, "par": 5, "hcp": 7, "white": 475, "yellow": 462, "blue": 453, "red": 378, "orange": 350},
+  {"n": 14, "par": 3, "hcp": 3, "white": 124, "yellow": 114, "blue": 103, "red": 92, "orange": 50},
+  {"n": 15, "par": 5, "hcp": 17, "white": 507, "yellow": 452, "blue": 367, "red": 367, "orange": 340},
+  {"n": 16, "par": 3, "hcp": 15, "white": 175, "yellow": 163, "blue": 154, "red": 144, "orange": 90},
+  {"n": 17, "par": 4, "hcp": 1, "white": 417, "yellow": 380, "blue": 356, "red": 348, "orange": 304},
+  {"n": 18, "par": 4, "hcp": 11, "white": 359, "yellow": 340, "blue": 305, "red": 293, "orange": 245}
+ ]
+}

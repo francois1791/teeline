@@ -1,0 +1,39 @@
+{
+ "parcours": "theisland",
+ "nom": "The Island Golf Club",
+ "lieu": "Donabate (Dublin), Irlande",
+ "site": "https://www.theislandgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20083-the-island-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "blue",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 398, "blue": 386, "yellow": 370},
+  {"n": 2, "par": 4, "hcp": 8, "white": 364, "blue": 337, "yellow": 310},
+  {"n": 3, "par": 5, "hcp": 16, "white": 462, "blue": 453, "yellow": 370},
+  {"n": 4, "par": 3, "hcp": 14, "white": 143, "blue": 125, "yellow": 115},
+  {"n": 5, "par": 4, "hcp": 6, "white": 391, "blue": 343, "yellow": 334},
+  {"n": 6, "par": 4, "hcp": 18, "white": 336, "blue": 313, "yellow": 305},
+  {"n": 7, "par": 4, "hcp": 12, "white": 307, "blue": 301, "yellow": 300},
+  {"n": 8, "par": 4, "hcp": 10, "white": 389, "blue": 368, "yellow": 360},
+  {"n": 9, "par": 4, "hcp": 2, "white": 374, "blue": 366, "yellow": 329},
+  {"n": 10, "par": 5, "hcp": 9, "white": 479, "blue": 462, "yellow": 450},
+  {"n": 11, "par": 4, "hcp": 13, "white": 385, "blue": 362, "yellow": 290},
+  {"n": 12, "par": 4, "hcp": 3, "white": 401, "blue": 384, "yellow": 330},
+  {"n": 13, "par": 3, "hcp": 7, "white": 190, "blue": 197, "yellow": 190},
+  {"n": 14, "par": 4, "hcp": 15, "white": 333, "blue": 315, "yellow": 300},
+  {"n": 15, "par": 5, "hcp": 17, "white": 506, "blue": 474, "yellow": 450},
+  {"n": 16, "par": 3, "hcp": 11, "white": 173, "blue": 158, "yellow": 130},
+  {"n": 17, "par": 4, "hcp": 5, "white": 385, "blue": 355, "yellow": 320},
+  {"n": 18, "par": 4, "hcp": 1, "white": 423, "blue": 421, "yellow": 370}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "stgeorges",
+ "nom": "St. George's Golf and Country Club",
+ "club_court": "St. George's",
+ "court": "St. George's Toronto",
+ "ville": "Toronto",
+ "zone": "Ontario",
+ "pays": "Canada",
+ "region": "Ontario",
+ "cle": "golfStgeorges",
+ "osm": {
+  "fichier": "st-george-s-golf-country-club-w32119876.osm",
+  "way": "32119876"
+ },
+ "trous": {
+  "1": "785739980",
+  "2": "785846169",
+  "3": "785855899",
+  "4": "785875497",
+  "5": "785878842",
+  "6": "785913955",
+  "7": "785919779",
+  "8": "785927979",
+  "9": "785965367",
+  "10": "786024314",
+  "11": "786037849",
+  "12": "786053596",
+  "13": "786168061",
+  "14": "786237828",
+  "15": "786237840",
+  "16": "786243782",
+  "17": "785730807",
+  "18": "786243797"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+14162313393",
+ "note_carte": "Les départs or du club sont rangés sous jaune."
+}

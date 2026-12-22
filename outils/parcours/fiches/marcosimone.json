@@ -1,0 +1,40 @@
+{
+ "id": "marcosimone",
+ "nom": "Marco Simone Golf & Country Club",
+ "parcours": "Championship Course",
+ "club_court": "Marco Simone",
+ "court": "Marco Simone",
+ "ville": "Guidonia Montecelio",
+ "zone": "Rome",
+ "pays": "Italie",
+ "region": "Latium",
+ "cle": "golfMarcosimone",
+ "osm": {
+  "fichier": "marco-simone-golf-and-country-club-r13264416.osm",
+  "rel": "13264416"
+ },
+ "trous": {
+  "1": "987169574",
+  "2": "987169576",
+  "3": "987169579",
+  "4": "987169581",
+  "5": "987169580",
+  "6": "987169575",
+  "7": "987169556",
+  "8": "987169555",
+  "9": "987169562",
+  "10": "987169571",
+  "11": "987169570",
+  "12": "987169569",
+  "13": "987169568",
+  "14": "987169578",
+  "15": "987169577",
+  "16": "987169567",
+  "17": "987169573",
+  "18": "987169572"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390774366469"
+}

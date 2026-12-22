@@ -1,0 +1,40 @@
+{
+ "parcours": "grandducal",
+ "nom": "Golf-Club Grand-Ducal",
+ "lieu": "Senningerberg (Luxembourg), Luxembourg",
+ "site": "https://www.gcgd.lu",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/16294-grand-ducal-de-luxembourg-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 347, "yellow": 333, "blue": 313, "red": 306},
+  {"n": 2, "par": 5, "hcp": 9, "white": 462, "yellow": 449, "blue": 424, "red": 420},
+  {"n": 3, "par": 4, "hcp": 15, "white": 292, "yellow": 278, "blue": 262, "red": 249},
+  {"n": 4, "par": 3, "hcp": 11, "white": 188, "yellow": 164, "blue": 157, "red": 157},
+  {"n": 5, "par": 4, "hcp": 1, "white": 400, "yellow": 383, "blue": 357, "red": 354},
+  {"n": 6, "par": 4, "hcp": 3, "white": 415, "yellow": 380, "blue": 379, "red": 365},
+  {"n": 7, "par": 3, "hcp": 13, "white": 182, "yellow": 163, "blue": 161, "red": 143},
+  {"n": 8, "par": 4, "hcp": 17, "white": 286, "yellow": 273, "blue": 242, "red": 223},
+  {"n": 9, "par": 4, "hcp": 5, "white": 344, "yellow": 330, "blue": 316, "red": 308},
+  {"n": 10, "par": 4, "hcp": 2, "white": 334, "yellow": 325, "blue": 310, "red": 291},
+  {"n": 11, "par": 5, "hcp": 8, "white": 499, "yellow": 484, "blue": 435, "red": 430},
+  {"n": 12, "par": 3, "hcp": 12, "white": 187, "yellow": 160, "blue": 163, "red": 122},
+  {"n": 13, "par": 4, "hcp": 4, "white": 340, "yellow": 321, "blue": 300, "red": 310},
+  {"n": 14, "par": 3, "hcp": 14, "white": 161, "yellow": 145, "blue": 128, "red": 123},
+  {"n": 15, "par": 5, "hcp": 6, "white": 488, "yellow": 462, "blue": 424, "red": 408},
+  {"n": 16, "par": 4, "hcp": 16, "white": 336, "yellow": 326, "blue": 284, "red": 289},
+  {"n": 17, "par": 3, "hcp": 18, "white": 136, "yellow": 123, "blue": 131, "red": 104},
+  {"n": 18, "par": 5, "hcp": 10, "white": 462, "yellow": 436, "blue": 393, "red": 391}
+ ]
+}

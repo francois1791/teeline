@@ -17,7 +17,6 @@ const bascule = fs.readFileSync(path.join(racine, 'beta', 'bascule.py'), 'utf8')
 const bloc = (bascule.match(/\nCACHE = \[[\s\S]*?\n\n/) || [])[0];
 if (!bloc) throw new Error('liste CACHE introuvable dans beta/bascule.py');
 const donnees = new Set([...bloc.matchAll(/'(data[^'/]*\.json)'/g)].map(m => m[1]));
-const traces = new Set([...bloc.matchAll(/'traces\/([^'/]+\.svg)'/g)].map(m => m[1]));
 const cartes = new Set([...bloc.matchAll(/lidar\/([a-z0-9]+)\//g)].map(m => m[1]));
 if (!donnees.size || !cartes.size) throw new Error('beta/bascule.py a changé : aucune donnée ou aucune carte LiDAR dans CACHE.');
 
@@ -29,8 +28,7 @@ let retires = 0;
 const retirer = p => { retires++; fs.rmSync(p, { recursive: true, force: true }); };
 
 for (const f of fs.readdirSync(www)) if (/^data.*\.json$/.test(f) && !donnees.has(f)) retirer(path.join(www, f));
-const dTraces = path.join(www, 'traces'), dLidar = path.join(www, 'lidar');
-if (fs.existsSync(dTraces)) for (const f of fs.readdirSync(dTraces)) if (!traces.has(f)) retirer(path.join(dTraces, f));
+const dLidar = path.join(www, 'lidar');
 if (fs.existsSync(dLidar)) for (const d of fs.readdirSync(dLidar)) if (!cartes.has(d)) retirer(path.join(dLidar, d));
 // les fiches des cartes de score servent à fabriquer les parcours, pas à l'app
 if (fs.existsSync(path.join(www, 'cartes'))) retirer(path.join(www, 'cartes'));

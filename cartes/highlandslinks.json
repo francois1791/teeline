@@ -1,0 +1,39 @@
+{
+ "parcours": "highlandslinks",
+ "nom": "Cape Breton Highlands Links",
+ "lieu": "Ingonish Beach (Nouvelle-Écosse), Canada",
+ "site": "https://parcs.canada.ca/pn-np/ns/cbreton/activ/golf",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/27054-the-cape-breton-highlands-golf-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "blue": 370, "white": 363, "yellow": 298},
+  {"n": 2, "par": 4, "hcp": 3, "blue": 409, "white": 401, "yellow": 283},
+  {"n": 3, "par": 3, "hcp": 15, "blue": 146, "white": 141, "yellow": 127},
+  {"n": 4, "par": 4, "hcp": 17, "blue": 296, "white": 251, "yellow": 207},
+  {"n": 5, "par": 3, "hcp": 5, "blue": 150, "white": 144, "yellow": 104},
+  {"n": 6, "par": 5, "hcp": 11, "blue": 491, "white": 436, "yellow": 366},
+  {"n": 7, "par": 5, "hcp": 1, "blue": 521, "white": 507, "yellow": 390},
+  {"n": 8, "par": 4, "hcp": 13, "blue": 292, "white": 283, "yellow": 240},
+  {"n": 9, "par": 4, "hcp": 9, "blue": 307, "white": 295, "yellow": 288},
+  {"n": 10, "par": 3, "hcp": 18, "blue": 133, "white": 129, "yellow": 109},
+  {"n": 11, "par": 5, "hcp": 4, "blue": 468, "white": 468, "yellow": 341},
+  {"n": 12, "par": 3, "hcp": 12, "blue": 219, "white": 187, "yellow": 147},
+  {"n": 13, "par": 4, "hcp": 2, "blue": 398, "white": 377, "yellow": 342},
+  {"n": 14, "par": 4, "hcp": 10, "blue": 364, "white": 341, "yellow": 272},
+  {"n": 15, "par": 5, "hcp": 8, "blue": 494, "white": 485, "yellow": 412},
+  {"n": 16, "par": 5, "hcp": 16, "blue": 421, "white": 414, "yellow": 373},
+  {"n": 17, "par": 3, "hcp": 14, "blue": 174, "white": 156, "yellow": 143},
+  {"n": 18, "par": 4, "hcp": 6, "blue": 375, "white": 354, "yellow": 315}
+ ]
+}

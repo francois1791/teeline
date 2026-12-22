@@ -30,8 +30,8 @@ TEXTES={
    'Course maps',
  "Les contours des golfs, les greens, les fairways, les bunkers, les plans d'eau et les lignes de jeu viennent d'{0}. © les contributeurs d'OpenStreetMap. Ces données sont disponibles sous la licence Open Database License (ODbL).":
    'The outlines of the golf courses, the greens, fairways, bunkers, water features and lines of play come from {0}. © OpenStreetMap contributors. This data is available under the Open Database License (ODbL).',
- "Là où OpenStreetMap était incomplet, le tracé est complété à la main d'après les photos aériennes de l'IGN en France, de Geobasis NRW, de la Bayerische Vermessungsverwaltung, de GeoBasis-DE / LGB, du LGL, de GeoBasis-DE/M-V, du LVermGeo SH, du LGLN, du GeoSN et du LVermGeoRP en Allemagne, du PNOA en Espagne, de la Direção-Geral do Território au Portugal, et d'après la photo satellite Esri World Imagery à l'île Maurice.":
-   'Where OpenStreetMap was incomplete, the layout has been completed by hand from aerial photographs from IGN in France and from Geobasis NRW, the Bayerische Vermessungsverwaltung, GeoBasis-DE / LGB, the LGL, GeoBasis-DE/M-V, LVermGeo SH, the LGLN, GeoSN and LVermGeoRP in Germany, from PNOA in Spain, from the Direção-Geral do Território in Portugal, and from Esri World Imagery satellite imagery in Mauritius.',
+ "Là où OpenStreetMap était incomplet, le tracé est complété à la main d'après les photos aériennes de l'IGN en France, de Geobasis NRW, de la Bayerische Vermessungsverwaltung, de GeoBasis-DE / LGB, du LGL, de GeoBasis-DE/M-V, du LVermGeo SH, du LGLN, du GeoSN et du LVermGeoRP en Allemagne, du PNOA en Espagne, de la Direção-Geral do Território au Portugal, de Digitaal Vlaanderen et du Service public de Wallonie en Belgique, et d'après la photo satellite Esri World Imagery à l'île Maurice.":
+   'Where OpenStreetMap was incomplete, the layout has been completed by hand from aerial photographs from IGN in France and from Geobasis NRW, the Bayerische Vermessungsverwaltung, GeoBasis-DE / LGB, the LGL, GeoBasis-DE/M-V, LVermGeo SH, the LGLN, GeoSN and LVermGeoRP in Germany, from PNOA in Spain, from the Direção-Geral do Território in Portugal, from Digitaal Vlaanderen and the Service public de Wallonie in Belgium, and from Esri World Imagery satellite imagery in Mauritius.',
  "Chaque parcours détaille ses sources : dans l'app, touchez la ligne « © OpenStreetMap · IGN » sous la carte.":
    'Each course lists its sources: in the app, tap the “© OpenStreetMap · IGN” line under the map.',
  'Relief':
@@ -42,20 +42,64 @@ TEXTES={
    '<b>Mauritius.</b> The relief of Heritage, Mont Choisy and Anahita comes from the 2021 elevation survey by the Land Drainage Authority of Mauritius.',
  'https://creativecommons.org/licenses/by/4.0/deed.fr':
    'https://creativecommons.org/licenses/by/4.0/deed.en',
- "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus.":
-   '<b>Spain.</b> The relief and the aerial photographs used to check the layouts come from PNOA, the national plan for aerial observation of the territory of the Sistema Cartográfico Nacional (scne.es), under the {0} licence. Derived from PNOA-LiDAR and PNOA CC-BY 4.0 scne.es: Tee Line derives the contour lines and banks from it.',
+ "<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.":
+   '<b>Spain.</b> The relief and the aerial photographs used to check the layouts come from PNOA, the national plan for aerial observation of the territory of the Sistema Cartográfico Nacional (scne.es), under the {0} licence. Derived from PNOA-LiDAR and PNOA CC-BY 4.0 scne.es: Tee Line derives the contour lines and banks from it. Part of the relief is redistributed by {1}.',
  "<b>Portugal.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent de la {0}, sous licence {1} ; le relief est redistribué par {2}. Fonte: Direção-Geral do Território (DGT). Données transformées : Tee Line en tire les courbes de niveau et les talus.":
   "<b>Portugal.</b> The terrain and the aerial photo used to check the outlines come from the {0}, under the {1} licence; the terrain is redistributed by {2}. Fonte: Direção-Geral do Território (DGT). Transformed data: Tee Line derives contour lines and slopes from it.",
  "<b>Angleterre.</b> Le relief vient des relevés laser de l'{0}, sous {1}, redistribués par {2}. © Environment Agency copyright and/or database right 2022. Contains public sector information licensed under the Open Government Licence v3.0. Tee Line en tire les courbes de niveau et les talus.":
   "<b>England.</b> The terrain comes from laser surveys by the {0}, under the {1}, redistributed by {2}. © Environment Agency copyright and/or database right 2022. Contains public sector information licensed under the Open Government Licence v3.0. Tee Line derives contour lines and slopes from them.",
+ "<b>Écosse.</b> Le relief vient des relevés laser {0} et de ceux du {1} de 2025 et 2026, sous {2}. Crown copyright Scottish Government, SEPA and Scottish Water (2012). Crown copyright Scottish Government © Crown copyright and database right (2025). Les premiers sont redistribués par {3}. Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Scotland.</b> The terrain comes from the {0} laser surveys and from the {1} surveys of 2025 and 2026, under the {2}. Crown copyright Scottish Government, SEPA and Scottish Water (2012). Crown copyright Scottish Government © Crown copyright and database right (2025). The former are redistributed by {3}. Tee Line derives contour lines and slopes from them.",
+ "gouvernement écossais": "Scottish Government",
+ "<b>Pays de Galles.</b> Le relief vient des relevés laser du gouvernement gallois et de {0}, sous {1}, redistribués par {2}. Contains Natural Resources Wales information © Natural Resources Wales and Database Right. Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Wales.</b> The terrain comes from laser surveys by the Welsh Government and {0}, under the {1}, redistributed by {2}. Contains Natural Resources Wales information © Natural Resources Wales and Database Right. Tee Line derives contour lines and slopes from them.",
+ "<b>Pays-Bas.</b> Le relief et la hauteur des arbres viennent de l'{0} (Actueel Hoogtebestand Nederland), domaine public {1}. La photo aérienne qui sert à contrôler les tracés vient de {2}, sous licence {3}.":
+  "<b>Netherlands.</b> The terrain and tree heights come from {0} (Actueel Hoogtebestand Nederland), public domain {1}. The aerial photo used to check the course outlines comes from {2}, under the {3} licence.",
+ "<b>Belgique.</b> En Flandre et à Bruxelles, le relief vient du Digitaal Hoogtemodel Vlaanderen II de l'{0}, sous sa licence de réutilisation gratuite. En Wallonie, il vient des relevés laser du {1}, sous licence {2}. Les deux sont redistribués par {3}. Données modifiées : Tee Line en tire les courbes de niveau et les talus. Les photos aériennes qui servent à compléter les tracés viennent des mêmes services, sous les mêmes licences (Flandre : bevat overheidsinformatie, verkregen onder de modellicentie voor gratis hergebruik Vlaanderen v1.0).":
+  "<b>Belgium.</b> In Flanders and Brussels, the terrain comes from the Digitaal Hoogtemodel Vlaanderen II by the {0}, under its free reuse licence. In Wallonia, it comes from laser surveys by the {1}, under the {2} licence. Both are redistributed by {3}. Modified data: Tee Line derives contour lines and slopes from them. The aerial photographs used to complete the layouts come from the same agencies, under the same licences (Flanders: bevat overheidsinformatie, verkregen onder de modellicentie voor gratis hergebruik Vlaanderen v1.0).",
+ "<b>Danemark.</b> Le relief vient du Danmarks Højdemodel de {0}, sous licence {1}, redistribué par {2}. Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Denmark.</b> The terrain comes from the Danmarks Højdemodel by {0}, under the {1} licence, redistributed by {2}. Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Suisse.</b> Le relief vient de swissALTI3D, redistribué par {0}. Source : {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Switzerland.</b> The terrain comes from swissALTI3D, redistributed by {0}. Source: {1}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "Office fédéral de topographie swisstopo":
+  "Federal Office of Topography swisstopo",
+ "<b>Autriche.</b> Le relief vient des relevés laser du {0} et du Land Salzburg, sous licence {1}, redistribués par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Austria.</b> The terrain comes from laser surveys by the {0} and Land Salzburg, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from them.",
+ "<b>Norvège.</b> Le relief vient du modèle de terrain de {0}, sous licence {1}, redistribué par {2}. ©Kartverket. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Norway.</b> The terrain comes from the terrain model of {0}, under the {1} licence, redistributed by {2}. ©Kartverket. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Finlande.</b> Le relief vient du modèle altimétrique à 2 m du {0}, sous licence {1}, redistribué par {2}. Contains data from the National Land Survey of Finland, Elevation model 2 m, 2025. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Finland.</b> The terrain comes from the 2 m elevation model of the {0}, under the {1} licence, redistributed by {2}. Contains data from the National Land Survey of Finland, Elevation model 2 m, 2025. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Tchéquie.</b> Le relief vient du modèle de terrain DMR 4G du {0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Czechia.</b> The terrain comes from the DMR 4G terrain model of the {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Pologne.</b> Le relief vient du modèle numérique de terrain du {0}, données publiques de la ressource nationale PZGiK, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Poland.</b> The terrain comes from the digital terrain model of {0}, public data from the national PZGiK resource, redistributed by {1}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Slovaquie.</b> Le relief vient du modèle de terrain DMR 5.0 de l'{0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Slovakia.</b> The terrain comes from the DMR 5.0 terrain model of {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Luxembourg.</b> Le relief vient du LiDAR 2019 de l'{0}, domaine public CC0, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Luxembourg.</b> The terrain comes from the 2019 LiDAR of the {0}, CC0 public domain, redistributed by {1}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Estonie.</b> Le relief vient des données altimétriques 2021-2024 du {0}, sous {1}, redistribuées par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Estonia.</b> The terrain comes from the 2021-2024 elevation data of the {0}, under the {1}, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Chypre.</b> Le relief vient du modèle de terrain 2019 du {0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Cyprus.</b> The terrain comes from the 2019 terrain model of the {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "licence de données ouvertes 2025": "2025 open data licence",
+ "modèle numérique d'élévation à haute résolution": "High Resolution Digital Elevation Model",
+ "Licence du gouvernement ouvert - Canada": "Open Government Licence - Canada",
+ "<b>Canada.</b> Le relief et la hauteur des arbres viennent du {0} de Ressources naturelles Canada. Contient de l'information visée par la {1}.":
+  "<b>Canada.</b> The terrain and tree heights come from the {0} by Natural Resources Canada. Contains information licensed under the {1}.",
+ "<b>Irlande.</b> À Portmarnock, Royal Dublin, Baltray et Druids Glen, le relief et la hauteur des arbres viennent du {0} et de l'Office of Public Works : Contains Irish Public Sector Data (Geological Survey Ireland &amp; the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International ({1}) licence. Les données sont modifiées : maille réduite à 1 m.":
+  "<b>Ireland.</b> At Portmarnock, Royal Dublin, Baltray and Druids Glen, the terrain and tree heights come from {0} and the Office of Public Works: Contains Irish Public Sector Data (Geological Survey Ireland &amp; the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International ({1}) licence. The data is modified: resampled to 1 m.",
+ "<b>Suède.</b> Le relief vient des relevés laser de {0}, sous licence {1}, redistribués par {2}. ©Lantmäteriet, Markhöjdmodell. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+  "<b>Sweden.</b> The terrain comes from laser surveys by {0}, under the {1} licence, redistributed by {2}. ©Lantmäteriet, Markhöjdmodell. Modified data: Tee Line derives contour lines and slopes from them.",
+ '<b>Hesse, Berlin et Hambourg.</b> Le relief vient des relevés laser de la {0} et de la {1}, données ouvertes publiées sous la licence {2}, et, à Hambourg, de {3} (Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung), sous licence {4}. Ces relevés sont redistribués par {5}. Tee Line en tire les courbes de niveau et les talus. La photo aérienne qui sert à contrôler les tracés à Berlin vient de GeoBasis-DE / LGB.':
+   '<b>Hesse, Berlin and Hamburg.</b> The terrain comes from the laser surveys of the {0} and the {1}, open data published under the {2} licence, and, in Hamburg, of the {3} (Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung), under the {4} licence. These surveys are redistributed by {5}. Tee Line derives the contour lines and banks from them. The aerial photographs used to check the layouts in Berlin come from GeoBasis-DE / LGB.',
  '<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.':
    '<b>Germany.</b> In North Rhine-Westphalia, the relief, the trees and the aerial photographs used to check the layouts come from {0}, open data published under the {1} licence. In Bavaria, they come from the {2} (www.geodaten.bayern.de), under the {3} licence; Tee Line derives the contour lines, banks and tree heights from them. In Brandenburg, they come from {4} (Landesvermessung und Geobasisinformation Brandenburg), under the {5} licence. In Baden-Württemberg, they come from the {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), under the same licence. In Mecklenburg-Vorpommern, they come from {7} (© GeoBasis-DE/M-V 2026), under the {8} licence. In Schleswig-Holstein, they come from the {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), under the same licence. In Lower Saxony, they come from the {10} (LGLN (2026), CC BY 4.0), under the same licence. In Saxony, they come from the {11} (GeoSN), under the {12} licence. In Rhineland-Palatinate, they come from the {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, data modified), under the same licence. They are processed in the same way.',
  'Cartes de score':
    'Scorecards',
  'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
    'Par, stroke indexes and hole lengths come from the scorecards published by the clubs. For a few courses, they were taken from golf directories until the club’s own card is available. The source of each scorecard is given in the course’s sources.',
- "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'espace membre.":
-   'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in Members.',
+ "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'app.":
+   'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in the app.',
  'Vent':
    'Wind',
  "Prévisions de {0}, l'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l'axe du trou.":
@@ -149,24 +193,22 @@ TEXTES={
    'No analytics tools, no tracking cookies.',
  'Tout effacer en un geste':
    'Erase everything in one go',
- '« Supprimer mon compte » efface tout, tout de suite et définitivement.':
-   '“Delete my account” erases everything, immediately and permanently.',
+ 'Supprimer le compte efface vos données du serveur, tout de suite et définitivement.':
+   'Deleting your account erases your data from the server, immediately and permanently.',
  'Qui est responsable':
    'Who is responsible',
  "Le responsable de vos données est {0}, {1}, {2}, l'éditeur de Tee Line. Pour toute question ou demande : {3}.":
    'The data controller is {0}, {1}, {2}, France, the publisher of Tee Line. For any question or request: {3}.',
  'Ce que le compte enregistre':
    'What the account stores',
- "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
-   '<b>Your email address</b>, only to send you the sign-in code. It is neither shown to other players nor used for advertising.',
+ "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
+   '<b>Your email address</b>, only to send you the sign-in code and to reply to your “Report a problem” messages. It is neither shown to other players nor used for advertising.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Your display name</b>, if you choose one.',
- '<b>Le type de compte</b> (gratuit, abonné, VIP).':
-   '<b>The account type</b> (free, subscriber, VIP).',
- "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
-   '<b>A Face ID / Touch ID passkey</b>, if you turn it on. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
- '<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.':
-   '<b>The names of your guests</b>, if you are a subscriber and add any.',
+ '<b>Le type de compte</b> (membre ou contributeur VIP).':
+   '<b>The account type</b> (member or VIP contributor).',
+ "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
+   '<b>A Face ID / Touch ID passkey</b>, if you turn it on in the web version. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
  "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
    '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance and where the ball came to rest.',
  "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
@@ -199,8 +241,8 @@ TEXTES={
    'Who receives the data',
  '<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.':
    '<b>Supabase</b> (Supabase Pte. Ltd.) hosts the accounts and rounds on servers located in <b>Paris</b>.',
- '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
-   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and hosts the contact mailbox. It sees your email address and the content of those messages.',
+ '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
+   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) delivers the sign-in emails and your “Report a problem” messages, and hosts the contact mailbox. It sees your email address and the content of those messages.',
  "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
    '<b>GitHub</b> (GitHub, Inc.) hosts the site and the app. Like any hosting provider, it sees the IP address of the device that loads the app. It also keeps an encrypted backup copy of the database for 30 days.',
  '<b>Les autres joueurs</b> ne voient rien de vous.':
@@ -215,8 +257,10 @@ TEXTES={
    'Accounts are stored in Paris. However, Supabase (Singapore, United States) and GitHub (United States) may process data outside the European Union, for example for technical support or backups. These transfers are covered by safeguards: the European Commission’s standard contractual clauses for Supabase, and the EU-U.S. Data Privacy Framework and standard contractual clauses for GitHub.',
  'Combien de temps':
    'For how long',
- '<b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.':
-   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. The <b>Delete my account</b> button (in “My account”) erases them immediately and permanently.',
+ "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement.":
+   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. <b>Deleting your account</b>, in the app, erases them immediately and permanently.',
+ "<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.":
+   '<b>“Report a problem” messages</b>: a copy is emailed to the contact mailbox, with your display name and address so that we can reply. It stays there for one year at most, even if the account is deleted. To have it erased sooner, write to {0}.',
  "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
    '<b>Backup copies</b>: 30 days at most, then they are erased.',
  "<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n'est pas envoyée.":
@@ -242,8 +286,8 @@ TEXTES={
    'The account is optional. It is used to keep your rounds and statistics across your devices. It is created with an email address that is your own. An account is personal.',
  "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
    'If you are under 16, ask a parent for permission before creating an account.',
- "Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
-   'You can delete your account at any time, in “My account”. The publisher may close an account that is used to harm the service or other players.',
+ "Vous pouvez supprimer votre compte à tout moment, dans l'app. L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
+   'You can delete your account at any time, in the app. The publisher may close an account that is used to harm the service or other players.',
  'Sur le parcours':
    'On the course',
  'Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.':

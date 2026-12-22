@@ -1,0 +1,39 @@
+{
+ "id": "karlovyvary",
+ "nom": "Golf Resort Karlovy Vary",
+ "club_court": "Karlovy Vary",
+ "court": "Karlovy Vary",
+ "ville": "Karlovy Vary",
+ "zone": "Karlovy Vary",
+ "pays": "Tchéquie",
+ "region": "Karlovy Vary",
+ "cle": "golfKarlovyvary",
+ "osm": {
+  "fichier": "golf-resort-karlovy-vary-w240477816.osm",
+  "way": "240477816"
+ },
+ "trous": {
+  "1": "1270342074",
+  "2": "1270342067",
+  "3": "1270342066",
+  "4": "1270342063",
+  "5": "1270342064",
+  "6": "1270342065",
+  "7": "1270342073",
+  "8": "1270342072",
+  "9": "1270342071",
+  "10": "1270342070",
+  "11": "1270342069",
+  "12": "1270342068",
+  "13": "1270342079",
+  "14": "1270342078",
+  "15": "1270342076",
+  "16": "1270342077",
+  "17": "1270430530",
+  "18": "1270342075"
+ },
+ "relief": "cz",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+420353331001"
+}

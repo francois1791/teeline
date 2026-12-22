@@ -1,0 +1,41 @@
+{
+ "parcours": "fontana",
+ "nom": "Fontana Golf Club",
+ "lieu": "Oberwaltersdorf (Basse-Autriche), Autriche",
+ "site": "https://fontana.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25254-fontana-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 1, "black": 416, "white": 398, "yellow": 370, "blue": 328, "red": 360},
+  {"n": 2, "par": 3, "hcp": 9, "black": 145, "white": 133, "yellow": 111, "blue": 88, "red": 88},
+  {"n": 3, "par": 4, "hcp": 15, "black": 344, "white": 313, "yellow": 274, "blue": 236, "red": 266},
+  {"n": 4, "par": 5, "hcp": 7, "black": 525, "white": 491, "yellow": 467, "blue": 384, "red": 453},
+  {"n": 5, "par": 3, "hcp": 17, "black": 171, "white": 149, "yellow": 130, "blue": 105, "red": 116},
+  {"n": 6, "par": 4, "hcp": 11, "black": 398, "white": 381, "yellow": 354, "blue": 289, "red": 339},
+  {"n": 7, "par": 4, "hcp": 13, "black": 363, "white": 344, "yellow": 318, "blue": 230, "red": 307},
+  {"n": 8, "par": 4, "hcp": 5, "black": 392, "white": 366, "yellow": 336, "blue": 271, "red": 322},
+  {"n": 9, "par": 5, "hcp": 3, "black": 515, "white": 495, "yellow": 471, "blue": 397, "red": 461},
+  {"n": 10, "par": 4, "hcp": 10, "black": 432, "white": 398, "yellow": 361, "blue": 327, "red": 351},
+  {"n": 11, "par": 4, "hcp": 14, "black": 409, "white": 388, "yellow": 364, "blue": 268, "red": 352},
+  {"n": 12, "par": 4, "hcp": 8, "black": 442, "white": 417, "yellow": 370, "blue": 341, "red": 360},
+  {"n": 13, "par": 5, "hcp": 4, "black": 533, "white": 517, "yellow": 483, "blue": 421, "red": 475},
+  {"n": 14, "par": 4, "hcp": 18, "black": 339, "white": 323, "yellow": 300, "blue": 230, "red": 290},
+  {"n": 15, "par": 3, "hcp": 16, "black": 161, "white": 138, "yellow": 119, "blue": 94, "red": 115},
+  {"n": 16, "par": 4, "hcp": 6, "black": 447, "white": 429, "yellow": 363, "blue": 297, "red": 356},
+  {"n": 17, "par": 3, "hcp": 12, "black": 193, "white": 187, "yellow": 153, "blue": 137, "red": 153},
+  {"n": 18, "par": 5, "hcp": 2, "black": 513, "white": 497, "yellow": 476, "blue": 418, "red": 467}
+ ]
+}

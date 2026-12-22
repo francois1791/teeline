@@ -1,5 +1,5 @@
 """Données d'un nouveau parcours pour Tee Line : OpenStreetMap + relief IGN + carte de score.
-Usage : python3 prep_course.py <id>   -> new/data-<id>.json et new/<id>.svg (tracé de l'écran de chargement)
+Usage : python3 prep_course.py <id>   -> new/data-<id>.json
 Les fichiers .osm viennent de api.openstreetmap.org/api/0.6/map?bbox=... (dossier osm/)."""
 import sys, os, math, json, base64, subprocess, xml.etree.ElementTree as ET
 import numpy as np
@@ -50,6 +50,7 @@ def fiche(cid):
     La fiche : osm (fichier .osm, way ou rel du contour), nom_trous (début du nom des trous quand le golf a plusieurs parcours),
     sauf_nom_trous (début du nom des trous de l'autre parcours), trous ({"1": "id du way"} quand les numéros d'OpenStreetMap ne suffisent pas),
     hors_contour (le contour d'OpenStreetMap oublie des trous), reperes (couleurs de l'app), couleurs (couleur de l'app -> colonne de la carte),
+    decalage ([est, sud] en mètres : tout le golf est décalé dans OpenStreetMap, mesuré par outils/controle/decalage.py),
     borner_departs : un repère estimé ne recule jamais derrière le début de la ligne de jeu (ligne d'OSM plus courte que la carte).
     departs ("aires" par défaut : repères posés dans les aires de départ dessinées ; "centres" : l'ancienne règle)."""
     F = json.load(open(f'{RAC}/outils/parcours/fiches/{cid}.json', encoding='utf-8'))
@@ -65,7 +66,7 @@ def fiche(cid):
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('decalage', 'decalage'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -96,6 +97,8 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     r = ET.parse(osm_path).getroot()
     tg = lambda e: {t.get('k'): t.get('v') for t in e.findall('tag')}
     nodes = {n.get('id'): (float(n.get('lon')), float(n.get('lat')), tg(n)) for n in r.findall('node')}
+    if C.get('decalage'):   # tout le golf est dessiné à côté dans OpenStreetMap (photo mal calée) : on le ramène sur le relief, en mètres vers l'est et vers le sud
+        de, ds = C['decalage']; nodes = {i: (lo + de / (111320 * math.cos(math.radians(la))), la - ds / 110574, t) for i, (lo, la, t) in nodes.items()}
     ways = {w.get('id'): ([x.get('ref') for x in w.findall('nd')], tg(w)) for w in r.findall('way')}
     co = lambda nds: [nodes[i][:2] for i in nds if i in nodes]
     if C.get('rel'):
@@ -153,8 +156,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     areas = [dict(k='course', p=ring(list(g.exterior.coords)[:-1]), id=C.get('rel') or C.get('way')) for g in parts]; lines = []; holes = []; pins = []; raw = []
     for n, pts, t in hw:
         par, hcp, *d = C['card'][n]
-        if t.get('par') and int(t['par']) != par: print('  ! par OSM différent trou', n, t.get('par'), par)
+        if t.get('par') and t['par'] != str(par): print('  ! par OSM différent trou', n, t.get('par'), par)
         holes.append(dict(n=n, par=par, hcp=hcp, dist=dict(zip(COLS, d)), p=ring(pts)))
+    skip = {w for w in skip if w not in ways or not kind(ways[w][1])}   # un étang peut être un trou (« inner ») du contour du golf : on le garde
     for wid, (nds, t) in ways.items():
         pts = co(nds)
         if len(pts) < 2 or wid in skip or t.get('golf') == 'hole' or t.get('leisure') == 'golf_course': continue
@@ -174,6 +178,18 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             if m.get('type') == 'way' and m.get('role') == 'outer' and m.get('ref') in ways:
                 pts = co(ways[m.get('ref')][0])
                 if len(pts) >= 4 and pts[0] == pts[-1] and inside.intersects(Polygon(pts)) and not kind(ways[m.get('ref')][1]): areas.append(dict(k=k, p=ring(pts[:-1]), id=m.get('ref')))
+        morceaux = [co(ways[m.get('ref')][0]) for m in rr.findall('member') if m.get('type') == 'way' and m.get('role') == 'outer' and m.get('ref') in ways and ways[m.get('ref')][0][0] != ways[m.get('ref')][0][-1]]
+        for i, g in enumerate(polygonize(unary_union([LineString(p) for p in morceaux if len(p) > 1])) if morceaux else []):   # rive d'un lac dessinée en plusieurs morceaux
+            if inside.intersects(g): areas.append(dict(k=k, p=ring(list(g.exterior.coords)[:-1]), id=f"{rr.get('id')}-{i}"))
+    for rr in r.findall('relation'):   # île dans un plan d'eau (« inner ») : l'eau s'arrête autour, sinon elle recouvre un green en île
+        if kind(tg(rr)) != 'water' or rr.get('id') == C.get('rel'): continue
+        for m in rr.findall('member'):
+            if m.get('type') != 'way' or m.get('role') != 'inner' or m.get('ref') not in ways: continue
+            nds, t = ways[m.get('ref')]
+            if len(nds) < 4 or nds[0] != nds[-1] or kind(t) == 'water': continue
+            ile = ring(co(nds)[:-1]); c = Polygon(ile).representative_point()
+            for a in areas:
+                if a['k'] == 'water' and Polygon(a['p']).buffer(0).contains(c): a.setdefault('h', []).append(ile)
     for i, (x, y, t) in nodes.items():
         if not inside.contains(Point(x, y)): continue
         if t.get('golf') == 'pin': pins.append(list(P(x, y)))
@@ -237,7 +253,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             else: p = along(h['p'], want); tees.append(dict(c=c, p=p, h=h['n'], est=1)); est.append((h['n'], c))
             got[c[0]] = round(dd(p))
         rep.append((h['n'], round(L.length), h['dist'][C['cols'][0]], h['og'])); h.pop('og')
-    # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
+    # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/relief.bin
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
     if C.get('relief') and not os.path.exists(bil):   # hors de France : le module de la source (outils/lidar/sources.py)
@@ -251,17 +267,6 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     out = dict(src=C['src'], ext=[x0, z0, x1, z1], proj=dict(lon0=lon0, lat0=lat0, mx=mx, my=my), dem=dict(w=DW, h=DH, b64=base64.b64encode(np.round(dem * 10).astype('<i2').tobytes()).decode()),
                areas=areas, lines=lines, blds=[], trees=[], holes=holes, pins=pins, tees=tees, lh=None)
     json.dump(out, open(f'{OUT}/data-{cid}.json', 'w'), separators=(',', ':'))
-    # tracé de l'écran de chargement
-    cx = [p[0] for a in areas if a['k'] == 'course' for p in a['p']]; cz = [p[1] for a in areas if a['k'] == 'course' for p in a['p']]; bx0, bx1, bz0, bz1 = min(cx), max(cx), min(cz), max(cz); s = 200 / max(bx1 - bx0, bz1 - bz0)
-    pt = lambda p: ' '.join(f'{(x - bx0) * s:.1f},{(z - bz0) * s:.1f}' for x, z in p)
-    sv = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {round((bx1 - bx0) * s)} {round((bz1 - bz0) * s)}" stroke-linejoin="round">'
-    for a in areas:
-        if a['k'] == 'course': sv += f'<polygon points="{pt(a["p"])}" fill="#d3dcae" stroke="#2b2a26" stroke-width="1.4"/>'
-    for k, st in (('fairway', 'fill="#bfd48c"'), ('water', 'fill="#9cc3d3" stroke="#2b2a26" stroke-width=".5"'), ('tee', 'fill="#a9c97a"'), ('green', 'fill="#93bf63" stroke="#2b2a26" stroke-width=".5"'), ('bunker', 'fill="#f3ead0" stroke="#2b2a26" stroke-width=".5"')):
-        for a in areas:
-            if a['k'] == k: sv += f'<polygon points="{pt(a["p"])}" {st}/>'
-    for h in holes: sv += f'<polyline points="{pt(h["p"])}" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"/>'
-    open(f'{OUT}/{cid}.svg', 'w').write(sv + '</svg>')
     from collections import Counter
     info = dict(centre=[round(lat0, 5), round(lon0, 5)], emprise=[round(WM), round(HM)], dem=[DW, DH], surfaces=dict(Counter(a['k'] for a in areas)), chemins=len(lines), pins=len(pins),
                 par=sum(h['par'] for h in holes), long={c: sum(h['dist'][c] for h in holes) for c in COLS}, estimes=len(est), octets=os.path.getsize(f'{OUT}/data-{cid}.json'), pars=[h['par'] for h in holes])

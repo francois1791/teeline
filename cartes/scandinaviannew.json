@@ -1,0 +1,41 @@
+{
+ "parcours": "scandinaviannew",
+ "nom": "The Scandinavian Golf Club (New Course)",
+ "lieu": "Farum (Seeland), Danemark",
+ "site": "https://thescandinavian.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32258-scandinavian-golf-club-new-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 504, "yellow": 486, "blue": 473, "red": 456, "orange": 391},
+  {"n": 2, "par": 3, "hcp": 17, "white": 149, "yellow": 140, "blue": 123, "red": 95, "orange": 76},
+  {"n": 3, "par": 4, "hcp": 9, "white": 386, "yellow": 360, "blue": 347, "red": 322, "orange": 273},
+  {"n": 4, "par": 5, "hcp": 3, "white": 556, "yellow": 536, "blue": 520, "red": 497, "orange": 439},
+  {"n": 5, "par": 3, "hcp": 15, "white": 167, "yellow": 151, "blue": 144, "red": 111, "orange": 105},
+  {"n": 6, "par": 4, "hcp": 1, "white": 448, "yellow": 434, "blue": 412, "red": 375, "orange": 307},
+  {"n": 7, "par": 5, "hcp": 7, "white": 506, "yellow": 478, "blue": 457, "red": 431, "orange": 399},
+  {"n": 8, "par": 4, "hcp": 11, "white": 372, "yellow": 352, "blue": 332, "red": 304, "orange": 265},
+  {"n": 9, "par": 3, "hcp": 13, "white": 147, "yellow": 121, "blue": 109, "red": 102, "orange": 70},
+  {"n": 10, "par": 4, "hcp": 4, "white": 413, "yellow": 388, "blue": 379, "red": 351, "orange": 296},
+  {"n": 11, "par": 4, "hcp": 8, "white": 398, "yellow": 354, "blue": 338, "red": 267, "orange": 218},
+  {"n": 12, "par": 5, "hcp": 2, "white": 588, "yellow": 536, "blue": 525, "red": 492, "orange": 484},
+  {"n": 13, "par": 3, "hcp": 18, "white": 178, "yellow": 166, "blue": 146, "red": 137, "orange": 127},
+  {"n": 14, "par": 4, "hcp": 12, "white": 334, "yellow": 307, "blue": 294, "red": 275, "orange": 258},
+  {"n": 15, "par": 4, "hcp": 14, "white": 298, "yellow": 277, "blue": 267, "red": 251, "orange": 232},
+  {"n": 16, "par": 4, "hcp": 10, "white": 377, "yellow": 362, "blue": 337, "red": 298, "orange": 277},
+  {"n": 17, "par": 3, "hcp": 16, "white": 161, "yellow": 151, "blue": 137, "red": 119, "orange": 102},
+  {"n": 18, "par": 5, "hcp": 6, "white": 499, "yellow": 434, "blue": 420, "red": 387, "orange": 352}
+ ]
+}

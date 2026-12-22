@@ -1,0 +1,40 @@
+{
+ "parcours": "eleafaldo",
+ "nom": "Eléa Golf Club",
+ "lieu": "Geroskipou (Paphos), Chypre",
+ "site": "https://eleaestate.com/golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26132-elea-golf-club/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "black": 384, "white": 358, "yellow": 330, "red": 293},
+  {"n": 2, "par": 5, "hcp": 6, "black": 507, "white": 487, "yellow": 432, "red": 402},
+  {"n": 3, "par": 3, "hcp": 16, "black": 135, "white": 115, "yellow": 95, "red": 77},
+  {"n": 4, "par": 4, "hcp": 2, "black": 396, "white": 361, "yellow": 339, "red": 304},
+  {"n": 5, "par": 4, "hcp": 4, "black": 411, "white": 392, "yellow": 375, "red": 337},
+  {"n": 6, "par": 4, "hcp": 10, "black": 334, "white": 308, "yellow": 272, "red": 247},
+  {"n": 7, "par": 3, "hcp": 14, "black": 179, "white": 156, "yellow": 135, "red": 107},
+  {"n": 8, "par": 4, "hcp": 8, "black": 338, "white": 318, "yellow": 294, "red": 272},
+  {"n": 9, "par": 5, "hcp": 18, "black": 465, "white": 440, "yellow": 414, "red": 384},
+  {"n": 10, "par": 4, "hcp": 13, "black": 287, "white": 268, "yellow": 222, "red": 222},
+  {"n": 11, "par": 3, "hcp": 1, "black": 148, "white": 125, "yellow": 109, "red": 92},
+  {"n": 12, "par": 5, "hcp": 9, "black": 561, "white": 528, "yellow": 496, "red": 448},
+  {"n": 13, "par": 4, "hcp": 15, "black": 356, "white": 326, "yellow": 295, "red": 263},
+  {"n": 14, "par": 3, "hcp": 3, "black": 137, "white": 119, "yellow": 96, "red": 75},
+  {"n": 15, "par": 4, "hcp": 11, "black": 346, "white": 321, "yellow": 281, "red": 240},
+  {"n": 16, "par": 4, "hcp": 5, "black": 346, "white": 326, "yellow": 299, "red": 264},
+  {"n": 17, "par": 4, "hcp": 7, "black": 440, "white": 416, "yellow": 379, "red": 351},
+  {"n": 18, "par": 4, "hcp": 17, "black": 424, "white": 407, "yellow": 379, "red": 331}
+ ]
+}

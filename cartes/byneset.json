@@ -1,0 +1,40 @@
+{
+ "parcours": "byneset",
+ "nom": "Byneset Golfklubb (Nord)",
+ "lieu": "Trondheim (Trøndelag), Norvège",
+ "site": "https://www.bynesetgolf.no/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36807-byneset-golf-north-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "white": 450, "yellow": 439, "blue": 429, "red": 377},
+  {"n": 2, "par": 4, "hcp": 2, "white": 431, "yellow": 381, "blue": 354, "red": 354},
+  {"n": 3, "par": 4, "hcp": 12, "white": 335, "yellow": 285, "blue": 279, "red": 260},
+  {"n": 4, "par": 4, "hcp": 10, "white": 320, "yellow": 310, "blue": 280, "red": 270},
+  {"n": 5, "par": 3, "hcp": 18, "white": 170, "yellow": 160, "blue": 153, "red": 135},
+  {"n": 6, "par": 4, "hcp": 4, "white": 365, "yellow": 335, "blue": 315, "red": 315},
+  {"n": 7, "par": 5, "hcp": 6, "white": 465, "yellow": 435, "blue": 435, "red": 395},
+  {"n": 8, "par": 4, "hcp": 14, "white": 340, "yellow": 330, "blue": 285, "red": 265},
+  {"n": 9, "par": 3, "hcp": 16, "white": 180, "yellow": 160, "blue": 144, "red": 140},
+  {"n": 10, "par": 4, "hcp": 7, "white": 355, "yellow": 345, "blue": 335, "red": 300},
+  {"n": 11, "par": 4, "hcp": 3, "white": 425, "yellow": 350, "blue": 325, "red": 325},
+  {"n": 12, "par": 4, "hcp": 11, "white": 364, "yellow": 330, "blue": 330, "red": 264},
+  {"n": 13, "par": 3, "hcp": 13, "white": 140, "yellow": 122, "blue": 116, "red": 100},
+  {"n": 14, "par": 5, "hcp": 5, "white": 552, "yellow": 484, "blue": 417, "red": 417},
+  {"n": 15, "par": 3, "hcp": 9, "white": 190, "yellow": 160, "blue": 131, "red": 131},
+  {"n": 16, "par": 4, "hcp": 15, "white": 318, "yellow": 309, "blue": 309, "red": 292},
+  {"n": 17, "par": 5, "hcp": 17, "white": 461, "yellow": 440, "blue": 440, "red": 314},
+  {"n": 18, "par": 4, "hcp": 1, "white": 406, "yellow": 370, "blue": 318, "red": 312}
+ ]
+}

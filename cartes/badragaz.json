@@ -1,0 +1,40 @@
+{
+ "parcours": "badragaz",
+ "nom": "Golf Club Bad Ragaz",
+ "lieu": "Bad Ragaz (Saint-Gall), Suisse",
+ "site": "https://www.golfclubragaz.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25112-bad-ragaz-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 342, "yellow": 330, "blue": 303, "red": 290},
+  {"n": 2, "par": 4, "hcp": 13, "white": 338, "yellow": 305, "blue": 275, "red": 270},
+  {"n": 3, "par": 3, "hcp": 17, "white": 134, "yellow": 128, "blue": 120, "red": 105},
+  {"n": 4, "par": 5, "hcp": 7, "white": 439, "yellow": 437, "blue": 400, "red": 382},
+  {"n": 5, "par": 4, "hcp": 3, "white": 393, "yellow": 382, "blue": 350, "red": 340},
+  {"n": 6, "par": 4, "hcp": 1, "white": 381, "yellow": 370, "blue": 350, "red": 335},
+  {"n": 7, "par": 4, "hcp": 15, "white": 333, "yellow": 318, "blue": 313, "red": 290},
+  {"n": 8, "par": 4, "hcp": 9, "white": 351, "yellow": 335, "blue": 317, "red": 300},
+  {"n": 9, "par": 3, "hcp": 5, "white": 191, "yellow": 187, "blue": 170, "red": 168},
+  {"n": 10, "par": 4, "hcp": 14, "white": 334, "yellow": 320, "blue": 300, "red": 285},
+  {"n": 11, "par": 3, "hcp": 16, "white": 147, "yellow": 137, "blue": 130, "red": 125},
+  {"n": 12, "par": 5, "hcp": 2, "white": 528, "yellow": 505, "blue": 496, "red": 440},
+  {"n": 13, "par": 4, "hcp": 4, "white": 386, "yellow": 386, "blue": 330, "red": 330},
+  {"n": 14, "par": 3, "hcp": 12, "white": 171, "yellow": 152, "blue": 143, "red": 140},
+  {"n": 15, "par": 4, "hcp": 8, "white": 299, "yellow": 275, "blue": 270, "red": 240},
+  {"n": 16, "par": 5, "hcp": 18, "white": 442, "yellow": 437, "blue": 404, "red": 385},
+  {"n": 17, "par": 3, "hcp": 10, "white": 170, "yellow": 161, "blue": 156, "red": 151},
+  {"n": 18, "par": 4, "hcp": 6, "white": 328, "yellow": 325, "blue": 320, "red": 290}
+ ]
+}

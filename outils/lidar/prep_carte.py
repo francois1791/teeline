@@ -4,6 +4,7 @@ Refait d'après prep_lidar.py / prep_relief.py / prep_m1.py et les fichiers du P
 import sys, os, json, math, base64
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
+import leger
 from scipy import ndimage as ndi
 from skimage import measure
 from PIL import Image
@@ -25,13 +26,13 @@ def build(data_path, cid, OUT):
     sea = old <= 0.3; k = sea & (dem < 0.5); dem[k] = old[k]
     if G.nodata is not None:
         nd = cv2.remap(G.nodata.astype(np.float32), MX, MZ, cv2.INTER_LINEAR) > 0; dem[nd] = old[nd]
-    dem.astype('<f4').tofile(f'{OUT}/dem_mesh.f32')
+    leger.ecrire_relief(f'{OUT}/relief.bin', dem)
     info = {'ecart_ancien_relief': r2(np.abs(dem - old)[~sea].mean())}
     # ---- 2. ombre des creux (ao.png, demi-résolution, gris + alpha) ----
     ground = cv2.GaussianBlur(mnt, (0, 0), 0.8); blur = cv2.GaussianBlur(ground, (0, 0), 6)
     ao = np.clip((blur - ground) * 0.9, 0, 1)
     a8 = np.clip(cv2.resize(ao, ((G.GW + 1) // 2, (G.GH + 1) // 2), interpolation=cv2.INTER_AREA) * 255 + .5, 0, 255).astype(np.uint8)
-    Image.merge('LA', [Image.fromarray(np.zeros_like(a8)), Image.fromarray(a8)]).save(f'{OUT}/ao.png', optimize=True)
+    leger.ecrire_ombre(f'{OUT}/ao.png', a8)
     # ---- 3. courbes de niveau ----
     s1 = cv2.GaussianBlur(mnt, (0, 0), 4.0); s2 = cv2.GaussianBlur(mnt, (0, 0), 1.6); s3 = cv2.GaussianBlur(mnt, (0, 0), 2.0)
     cm = np.where(course, s1, np.nan); lo, hi = math.floor(np.nanmin(cm)), math.ceil(np.nanmax(cm))

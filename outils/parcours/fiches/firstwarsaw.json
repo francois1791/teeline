@@ -1,0 +1,39 @@
+{
+ "id": "firstwarsaw",
+ "nom": "First Warsaw Golf & Country Club",
+ "club_court": "First Warsaw",
+ "court": "First Warsaw",
+ "ville": "Rajszew",
+ "zone": "Varsovie",
+ "pays": "Pologne",
+ "region": "Varsovie",
+ "cle": "golfFirstwarsaw",
+ "osm": {
+  "fichier": "first-warsaw-golf-country-club-w95257770.osm",
+  "way": "95257770"
+ },
+ "trous": {
+  "1": "787829564",
+  "2": "787829565",
+  "3": "787829566",
+  "4": "787874078",
+  "5": "787878403",
+  "6": "787889972",
+  "7": "787965215",
+  "8": "788142534",
+  "9": "788227919",
+  "10": "788230713",
+  "11": "788254534",
+  "12": "788563886",
+  "13": "788637211",
+  "14": "788537836",
+  "15": "788641800",
+  "16": "788486426",
+  "17": "788650485",
+  "18": "788520745"
+ },
+ "relief": "pl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+48227824555"
+}

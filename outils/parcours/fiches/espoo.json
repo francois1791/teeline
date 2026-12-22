@@ -1,0 +1,40 @@
+{
+ "id": "espoo",
+ "nom": "Espoon Golfseura",
+ "club_court": "Espoo",
+ "court": "Espoo",
+ "ville": "Espoo",
+ "zone": "Helsinki",
+ "pays": "Finlande",
+ "region": "Helsinki",
+ "cle": "golfEspoo",
+ "osm": {
+  "fichier": "espoon-golf-espoon-golfseura-r6059833.osm",
+  "rel": "6059833"
+ },
+ "trous": {
+  "1": "763325970",
+  "2": "763389965",
+  "3": "763341065",
+  "4": "763389975",
+  "5": "763389983",
+  "6": "763393456",
+  "7": "763399228",
+  "8": "763399233",
+  "9": "763399242",
+  "10": "763399249",
+  "11": "763414017",
+  "12": "763414023",
+  "13": "763414032",
+  "14": "763418203",
+  "15": "763418212",
+  "16": "763418219",
+  "17": "763421264",
+  "18": "763421271"
+ },
+ "relief": "fi",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+358981903443",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 58, bleus = 54, rouges = 50 ; le dernier est orange."
+}

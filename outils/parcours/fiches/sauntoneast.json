@@ -36,5 +36,9 @@
  "relief": "uk",
  "borner_departs": true,
  "contour_trous": 75,
- "tel": "+441271812436"
+ "tel": "+441271812436",
+ "decalage": [
+  2.5,
+  0.5
+ ]
 }

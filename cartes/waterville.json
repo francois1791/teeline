@@ -1,0 +1,41 @@
+{
+ "parcours": "waterville",
+ "nom": "Waterville Golf Links",
+ "lieu": "Waterville (Kerry), Irlande",
+ "site": "https://watervillegolflinks.ie/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20700-waterville-house-golf-links/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "green",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "black": 407, "blue": 373, "white": 358, "green": 344, "red": 277},
+  {"n": 2, "par": 4, "hcp": 1, "black": 424, "blue": 393, "white": 370, "green": 356, "red": 340},
+  {"n": 3, "par": 4, "hcp": 3, "black": 389, "blue": 375, "white": 358, "green": 340, "red": 294},
+  {"n": 4, "par": 3, "hcp": 17, "black": 182, "blue": 169, "white": 157, "green": 141, "red": 124},
+  {"n": 5, "par": 5, "hcp": 13, "black": 536, "blue": 489, "white": 459, "green": 439, "red": 407},
+  {"n": 6, "par": 3, "hcp": 15, "black": 177, "blue": 159, "white": 152, "green": 137, "red": 135},
+  {"n": 7, "par": 4, "hcp": 7, "black": 388, "blue": 369, "white": 349, "green": 320, "red": 302},
+  {"n": 8, "par": 4, "hcp": 9, "black": 399, "blue": 379, "white": 368, "green": 361, "red": 285},
+  {"n": 9, "par": 4, "hcp": 5, "black": 407, "blue": 379, "white": 361, "green": 343, "red": 301},
+  {"n": 10, "par": 4, "hcp": 2, "black": 434, "blue": 411, "white": 398, "green": 379, "red": 295},
+  {"n": 11, "par": 5, "hcp": 12, "black": 455, "blue": 435, "white": 422, "green": 408, "red": 336},
+  {"n": 12, "par": 3, "hcp": 14, "black": 183, "blue": 155, "white": 146, "green": 132, "red": 95},
+  {"n": 13, "par": 5, "hcp": 18, "black": 461, "blue": 443, "white": 433, "green": 401, "red": 355},
+  {"n": 14, "par": 4, "hcp": 4, "black": 417, "blue": 380, "white": 362, "green": 352, "red": 300},
+  {"n": 15, "par": 4, "hcp": 6, "black": 391, "blue": 368, "white": 347, "green": 334, "red": 289},
+  {"n": 16, "par": 4, "hcp": 10, "black": 353, "blue": 322, "white": 315, "green": 309, "red": 293},
+  {"n": 17, "par": 3, "hcp": 16, "black": 177, "blue": 155, "white": 150, "green": 140, "red": 110},
+  {"n": 18, "par": 5, "hcp": 8, "black": 538, "blue": 508, "white": 488, "green": 481, "red": 371}
+ ]
+}

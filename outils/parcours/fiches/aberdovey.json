@@ -1,0 +1,40 @@
+{
+ "id": "aberdovey",
+ "nom": "Aberdovey Golf Club",
+ "club_court": "Aberdovey",
+ "court": "Aberdovey",
+ "ville": "Aberdovey",
+ "zone": "Gwynedd",
+ "pays": "Pays de Galles",
+ "region": "Galles du Nord",
+ "cle": "golfAberdovey",
+ "osm": {
+  "fichier": "clwb-golff-aberdyfi-w293588090.osm",
+  "way": "293588090"
+ },
+ "trous": {
+  "1": "945834658",
+  "2": "946009377",
+  "3": "946009378",
+  "4": "946009679",
+  "5": "946010123",
+  "6": "946010512",
+  "7": "946010736",
+  "8": "946010737",
+  "9": "946011110",
+  "10": "946040232",
+  "11": "946040240",
+  "12": "946040242",
+  "13": "946053804",
+  "14": "946053807",
+  "15": "946053809",
+  "16": "946053811",
+  "17": "946053813",
+  "18": "946053815"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441654767493",
+ "note_carte": "Sur place, les départs blancs de cette carte sont argentés (Silver) et les jaunes sont dorés (Gold)."
+}

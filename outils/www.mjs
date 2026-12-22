@@ -21,4 +21,7 @@ for (const f of [...fichiers, 'icon-512.png']) {
   fs.mkdirSync(path.dirname(vers), { recursive: true });
   fs.copyFileSync(de, vers);
 }
+// la version, jointe au message « Signaler un problème » (compte.js) : dans l'app, il n'y a pas de cache pour la donner
+const cache = f => fs.existsSync(f) ? (fs.readFileSync(f, 'utf8').match(/const C='([^']+)'/) || [])[1] : '';
+fs.writeFileSync(path.join(www, 'version.txt'), ['app', cache(path.join(racine, 'sw.js')), cache(path.join(racine, 'beta', 'sw.js'))].filter(Boolean).join(' '));
 console.log(`www/ prêt : ${fichiers.length + 1} fichiers.`);

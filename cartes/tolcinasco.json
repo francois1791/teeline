@@ -1,0 +1,39 @@
+{
+ "parcours": "tolcinasco",
+ "nom": "Golf Tolcinasco (Rosso et Blu)",
+ "lieu": "Pieve Emanuele (Lombardie), Italie",
+ "site": "https://www.golftolcinasco.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23788-castello-di-tolcinasco-golf-country-club-the-red-blue-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 481, "yellow": 463, "red": 420},
+  {"n": 2, "par": 4, "hcp": 5, "white": 359, "yellow": 336, "red": 295},
+  {"n": 3, "par": 4, "hcp": 11, "white": 406, "yellow": 365, "red": 304},
+  {"n": 4, "par": 4, "hcp": 13, "white": 389, "yellow": 361, "red": 314},
+  {"n": 5, "par": 3, "hcp": 15, "white": 191, "yellow": 161, "red": 136},
+  {"n": 6, "par": 4, "hcp": 3, "white": 420, "yellow": 380, "red": 336},
+  {"n": 7, "par": 4, "hcp": 7, "white": 353, "yellow": 328, "red": 299},
+  {"n": 8, "par": 3, "hcp": 1, "white": 161, "yellow": 114, "red": 100},
+  {"n": 9, "par": 5, "hcp": 17, "white": 468, "yellow": 439, "red": 386},
+  {"n": 10, "par": 4, "hcp": 16, "white": 313, "yellow": 305, "red": 263},
+  {"n": 11, "par": 4, "hcp": 6, "white": 376, "yellow": 350, "red": 308},
+  {"n": 12, "par": 5, "hcp": 12, "white": 465, "yellow": 422, "red": 399},
+  {"n": 13, "par": 4, "hcp": 8, "white": 347, "yellow": 326, "red": 269},
+  {"n": 14, "par": 3, "hcp": 18, "white": 153, "yellow": 140, "red": 114},
+  {"n": 15, "par": 5, "hcp": 10, "white": 507, "yellow": 478, "red": 414},
+  {"n": 16, "par": 3, "hcp": 14, "white": 187, "yellow": 155, "red": 137},
+  {"n": 17, "par": 4, "hcp": 4, "white": 354, "yellow": 340, "red": 296},
+  {"n": 18, "par": 4, "hcp": 2, "white": 387, "yellow": 364, "red": 271}
+ ]
+}

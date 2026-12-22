@@ -1,0 +1,41 @@
+{
+ "parcours": "stgeorges",
+ "nom": "St. George's Golf and Country Club",
+ "lieu": "Toronto (Ontario), Canada",
+ "site": "https://www.stgeorges.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/27367-st-georges-golf-and-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "black": 338, "blue": 338, "white": 332, "yellow": 332, "red": 307},
+  {"n": 2, "par": 4, "hcp": 4, "black": 433, "blue": 398, "white": 384, "yellow": 370, "red": 289},
+  {"n": 3, "par": 3, "hcp": 12, "black": 190, "blue": 182, "white": 176, "yellow": 176, "red": 155},
+  {"n": 4, "par": 5, "hcp": 10, "black": 433, "blue": 421, "white": 407, "yellow": 407, "red": 361},
+  {"n": 5, "par": 4, "hcp": 6, "black": 415, "blue": 379, "white": 366, "yellow": 335, "red": 252},
+  {"n": 6, "par": 3, "hcp": 18, "black": 185, "blue": 123, "white": 114, "yellow": 114, "red": 106},
+  {"n": 7, "par": 4, "hcp": 2, "black": 411, "blue": 402, "white": 389, "yellow": 293, "red": 265},
+  {"n": 8, "par": 3, "hcp": 14, "black": 197, "blue": 185, "white": 178, "yellow": 158, "red": 122},
+  {"n": 9, "par": 5, "hcp": 16, "black": 492, "blue": 477, "white": 470, "yellow": 470, "red": 392},
+  {"n": 10, "par": 4, "hcp": 11, "black": 340, "blue": 340, "white": 328, "yellow": 285, "red": 258},
+  {"n": 11, "par": 5, "hcp": 17, "black": 483, "blue": 459, "white": 450, "yellow": 450, "red": 394},
+  {"n": 12, "par": 4, "hcp": 5, "black": 360, "blue": 344, "white": 332, "yellow": 332, "red": 275},
+  {"n": 13, "par": 3, "hcp": 13, "black": 186, "blue": 186, "white": 174, "yellow": 147, "red": 110},
+  {"n": 14, "par": 4, "hcp": 1, "black": 434, "blue": 419, "white": 391, "yellow": 314, "red": 272},
+  {"n": 15, "par": 5, "hcp": 7, "black": 512, "blue": 503, "white": 462, "yellow": 418, "red": 388},
+  {"n": 16, "par": 3, "hcp": 15, "black": 187, "blue": 174, "white": 155, "yellow": 155, "red": 120},
+  {"n": 17, "par": 4, "hcp": 3, "black": 444, "blue": 425, "white": 401, "yellow": 377, "red": 313},
+  {"n": 18, "par": 4, "hcp": 9, "black": 425, "blue": 366, "white": 355, "yellow": 355, "red": 299}
+ ]
+}

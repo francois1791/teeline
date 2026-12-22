@@ -1,0 +1,39 @@
+{
+ "id": "royaldublin",
+ "nom": "The Royal Dublin Golf Club",
+ "club_court": "Royal Dublin",
+ "court": "Royal Dublin",
+ "ville": "Dublin",
+ "zone": "Dublin",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfRoyaldublin",
+ "osm": {
+  "fichier": "royal-dublin-golf-club-w27539721.osm",
+  "way": "27539721"
+ },
+ "trous": {
+  "1": "546603159",
+  "2": "546608302",
+  "3": "546608307",
+  "4": "546608320",
+  "5": "546608325",
+  "6": "546614634",
+  "7": "546614640",
+  "8": "546621845",
+  "9": "546621849",
+  "10": "546779553",
+  "11": "546780480",
+  "12": "546780482",
+  "13": "546780483",
+  "14": "546780484",
+  "15": "546780485",
+  "16": "546780486",
+  "17": "1152885837",
+  "18": "546780488"
+ },
+ "relief": "ie",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35318336346"
+}

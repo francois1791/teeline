@@ -1,0 +1,41 @@
+{
+ "id": "sempachwoodside",
+ "nom": "Golf Sempach",
+ "parcours": "Woodside",
+ "club_court": "Sempach",
+ "court": "Sempach Woodside",
+ "ville": "Hildisrieden",
+ "zone": "Lucerne",
+ "pays": "Suisse",
+ "region": "Lucerne",
+ "cle": "golfSempachwoodside",
+ "osm": {
+  "fichier": "golf-club-sempachersee-w116533426.osm",
+  "way": "116533426"
+ },
+ "trous": {
+  "1": "1004956208",
+  "2": "1004993703",
+  "3": "1004993701",
+  "4": "1004998394",
+  "5": "1005008958",
+  "6": "1005008949",
+  "7": "1005008946",
+  "8": "1005008944",
+  "9": "1005017232",
+  "10": "1005017226",
+  "11": "1005017216",
+  "12": "1005017214",
+  "13": "1005017209",
+  "14": "1004998389",
+  "15": "1004993696",
+  "16": "1004956210",
+  "17": "1004956212",
+  "18": "1004956213"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41414627171",
+ "note_carte": "Sur place, les départs noirs de cette carte sont dorés."
+}

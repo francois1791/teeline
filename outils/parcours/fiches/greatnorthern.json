@@ -1,0 +1,40 @@
+{
+ "id": "greatnorthern",
+ "nom": "Great Northern",
+ "club_court": "Great Northern",
+ "court": "Great Northern",
+ "ville": "Kerteminde",
+ "zone": "Fionie",
+ "pays": "Danemark",
+ "region": "Fionie",
+ "cle": "golfGreatnorthern",
+ "osm": {
+  "fichier": "great-northern-w366342088.osm",
+  "way": "366342088"
+ },
+ "trous": {
+  "1": "1090197239",
+  "2": "1090197240",
+  "3": "1090197241",
+  "4": "1341815692",
+  "5": "1341815693",
+  "6": "1341815695",
+  "7": "1341815696",
+  "8": "1341815697",
+  "9": "1341815699",
+  "10": "1341815700",
+  "11": "1341815701",
+  "12": "1341815702",
+  "13": "1341815703",
+  "14": "1341815691",
+  "15": "1341815704",
+  "16": "1341815705",
+  "17": "1341815706",
+  "18": "1341815707"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4533337711",
+ "note_carte": "Sur place, les départs portent un nom : blancs = GN, jaunes = I, bleus = II, rouges = III, orange = IV."
+}

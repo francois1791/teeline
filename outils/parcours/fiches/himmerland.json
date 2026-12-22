@@ -1,0 +1,41 @@
+{
+ "id": "himmerland",
+ "nom": "HimmerLand",
+ "parcours": "New Course",
+ "club_court": "HimmerLand",
+ "court": "HimmerLand",
+ "ville": "Farsø",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfHimmerland",
+ "osm": {
+  "fichier": "himmerland-w105136582.osm",
+  "way": "105136582"
+ },
+ "trous": {
+  "1": "737653896",
+  "2": "737656161",
+  "3": "737661085",
+  "4": "737669592",
+  "5": "737680643",
+  "6": "737689491",
+  "7": "737692501",
+  "8": "737700663",
+  "9": "737704936",
+  "10": "737709423",
+  "11": "737998194",
+  "12": "738006902",
+  "13": "738014905",
+  "14": "738027570",
+  "15": "738030947",
+  "16": "738033416",
+  "17": "738038300",
+  "18": "738196895"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4596496100",
+ "note_carte": "Des départs noirs, le trou 11 se joue en par 5."
+}

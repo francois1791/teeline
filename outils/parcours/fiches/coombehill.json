@@ -1,0 +1,39 @@
+{
+ "id": "coombehill",
+ "nom": "Coombe Hill Golf Club",
+ "club_court": "Coombe Hill",
+ "court": "Coombe Hill",
+ "ville": "Kingston upon Thames",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfCoombehill",
+ "osm": {
+  "fichier": "coombe-hill-golf-club-w4782157.osm",
+  "way": "4782157"
+ },
+ "trous": {
+  "1": "956666560",
+  "2": "956681196",
+  "3": "956687284",
+  "4": "956959258",
+  "5": "956966516",
+  "6": "956970980",
+  "7": "957129446",
+  "8": "957146397",
+  "9": "957205695",
+  "10": "957208071",
+  "11": "957546642",
+  "12": "957593800",
+  "13": "957600731",
+  "14": "957611018",
+  "15": "957615215",
+  "16": "957211771",
+  "17": "957622323",
+  "18": "957627589"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442083367600"
+}

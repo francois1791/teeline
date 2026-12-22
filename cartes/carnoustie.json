@@ -1,0 +1,39 @@
+{
+ "parcours": "carnoustie",
+ "nom": "Carnoustie Golf Links (Championship Course)",
+ "lieu": "Carnoustie (Angus), Écosse",
+ "site": "https://www.carnoustiegolflinks.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/16950-carnoustie-golf-links-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 367, "yellow": 356, "blue": 333},
+  {"n": 2, "par": 4, "hcp": 4, "white": 398, "yellow": 372, "blue": 349},
+  {"n": 3, "par": 4, "hcp": 14, "white": 315, "yellow": 297, "blue": 283},
+  {"n": 4, "par": 4, "hcp": 16, "white": 343, "yellow": 333, "blue": 327},
+  {"n": 5, "par": 4, "hcp": 12, "white": 354, "yellow": 337, "blue": 320},
+  {"n": 6, "par": 5, "hcp": 2, "white": 475, "yellow": 457, "blue": 443},
+  {"n": 7, "par": 4, "hcp": 8, "white": 360, "yellow": 341, "blue": 320},
+  {"n": 8, "par": 3, "hcp": 18, "white": 153, "yellow": 144, "blue": 122},
+  {"n": 9, "par": 4, "hcp": 6, "white": 380, "yellow": 380, "blue": 368},
+  {"n": 10, "par": 4, "hcp": 3, "white": 408, "yellow": 381, "blue": 304},
+  {"n": 11, "par": 4, "hcp": 15, "white": 331, "yellow": 321, "blue": 302},
+  {"n": 12, "par": 4, "hcp": 9, "white": 438, "yellow": 372, "blue": 361},
+  {"n": 13, "par": 3, "hcp": 17, "white": 147, "yellow": 129, "blue": 111},
+  {"n": 14, "par": 4, "hcp": 1, "white": 435, "yellow": 420, "blue": 402},
+  {"n": 15, "par": 4, "hcp": 7, "white": 420, "yellow": 400, "blue": 382},
+  {"n": 16, "par": 3, "hcp": 13, "white": 224, "yellow": 215, "blue": 194},
+  {"n": 17, "par": 4, "hcp": 5, "white": 396, "yellow": 385, "blue": 342},
+  {"n": 18, "par": 4, "hcp": 11, "white": 406, "yellow": 385, "blue": 350}
+ ]
+}

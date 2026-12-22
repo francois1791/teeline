@@ -1,0 +1,40 @@
+{
+ "id": "kennemer",
+ "nom": "Kennemer Golf & Country Club",
+ "parcours": "Pennink et Colt",
+ "club_court": "Kennemer",
+ "court": "Kennemer",
+ "ville": "Zandvoort",
+ "zone": "Hollande-Septentrionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Septentrionale",
+ "cle": "golfKennemer",
+ "osm": {
+  "fichier": "kennemer-golf-country-club-w757288966.osm",
+  "way": "757288966"
+ },
+ "trous": {
+  "1": "1017147375",
+  "2": "1017147376",
+  "3": "1017147377",
+  "4": "1017147383",
+  "5": "1017151884",
+  "6": "1017151889",
+  "7": "1017151892",
+  "8": "1017151898",
+  "9": "1017151900",
+  "10": "1355265241",
+  "11": "1355265245",
+  "12": "1355265249",
+  "13": "1355265248",
+  "14": "1355265246",
+  "15": "1355265244",
+  "16": "1355265243",
+  "17": "1355265247",
+  "18": "1355265242"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31235718436"
+}

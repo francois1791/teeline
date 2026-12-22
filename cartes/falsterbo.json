@@ -1,0 +1,40 @@
+{
+ "parcours": "falsterbo",
+ "nom": "Falsterbo Golfklubb",
+ "lieu": "Falsterbo (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37113-falsterbo-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 410, "yellow": 395, "blue": 360, "red": 325},
+  {"n": 2, "par": 3, "hcp": 17, "white": 175, "yellow": 155, "blue": 140, "red": 140},
+  {"n": 3, "par": 5, "hcp": 11, "white": 510, "yellow": 480, "blue": 410, "red": 410},
+  {"n": 4, "par": 4, "hcp": 1, "white": 405, "yellow": 360, "blue": 320, "red": 310},
+  {"n": 5, "par": 4, "hcp": 5, "white": 370, "yellow": 365, "blue": 325, "red": 325},
+  {"n": 6, "par": 3, "hcp": 15, "white": 155, "yellow": 145, "blue": 135, "red": 125},
+  {"n": 7, "par": 4, "hcp": 9, "white": 290, "yellow": 290, "blue": 265, "red": 265},
+  {"n": 8, "par": 3, "hcp": 13, "white": 180, "yellow": 170, "blue": 160, "red": 130},
+  {"n": 9, "par": 4, "hcp": 3, "white": 385, "yellow": 370, "blue": 345, "red": 310},
+  {"n": 10, "par": 4, "hcp": 8, "white": 350, "yellow": 350, "blue": 330, "red": 295},
+  {"n": 11, "par": 3, "hcp": 18, "white": 145, "yellow": 135, "blue": 125, "red": 115},
+  {"n": 12, "par": 4, "hcp": 2, "white": 370, "yellow": 350, "blue": 305, "red": 305},
+  {"n": 13, "par": 5, "hcp": 6, "white": 515, "yellow": 505, "blue": 455, "red": 455},
+  {"n": 14, "par": 3, "hcp": 10, "white": 210, "yellow": 195, "blue": 180, "red": 170},
+  {"n": 15, "par": 5, "hcp": 14, "white": 470, "yellow": 430, "blue": 430, "red": 375},
+  {"n": 16, "par": 4, "hcp": 4, "white": 355, "yellow": 340, "blue": 290, "red": 275},
+  {"n": 17, "par": 4, "hcp": 12, "white": 345, "yellow": 335, "blue": 305, "red": 270},
+  {"n": 18, "par": 5, "hcp": 16, "white": 440, "yellow": 440, "blue": 395, "red": 395}
+ ]
+}

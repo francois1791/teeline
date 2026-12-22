@@ -105,9 +105,28 @@ revenu sur `main`, ces deux cases restent **décochées** dans **Authentication 
 - **Allow anonymous sign-ins** (sinon n'importe qui peut créer des comptes sans email) ;
 - **Allow manual linking**.
 
-S'il revient un jour : recocher les deux. Les invités sont des comptes provisoires sans email ; ceux qui ne gardent
-pas leur partie sont effacés au bout de 7 jours (tâche `pg_cron`, ou à la main dans SQL Editor :
-`select public.purger_invites_anonymes();`).
+Depuis le 22 décembre 2026, le serveur est fermé lui aussi (migration `20261224010000_fermer_multijoueur.sql`) :
+ses fonctions et ses deux tables (`salons`, `salon_joueurs`) refusent toute demande de l'app, avec ou sans compte.
+Rien n'est effacé, seuls les droits sont retirés.
+
+S'il revient un jour : recocher les deux cases, puis rendre les droits avec une nouvelle migration :
+
+```sql
+grant execute on function
+  public.creer_salon(text, int, text, text, text),
+  public.rejoindre_salon(text, text, text, text),
+  public.lancer_salon(uuid),
+  public.quitter_salon(uuid),
+  public.etat_salon(uuid),
+  public.publier_etat(uuid, jsonb),
+  public.est_membre(uuid)
+to authenticated;
+grant execute on function public.infos_salon(text) to anon, authenticated; -- lu avant d'avoir un compte
+grant select on public.salons, public.salon_joueurs to authenticated;      -- pour le direct entre téléphones
+```
+
+Les invités sont des comptes provisoires sans email ; ceux qui ne gardent pas leur partie sont effacés au bout de
+7 jours (tâche `pg_cron`, ou à la main dans SQL Editor : `select public.purger_invites_anonymes();`).
 
 ## Vent
 
@@ -126,6 +145,17 @@ Ses conditions d'utilisation interdisent d'appeler son service depuis une app : 
 **Pour vérifier** (SQL Editor) : `select parcours, jsonb_array_length(previsions) as heures, maj from public.vent order by maj;`
 Chaque parcours doit avoir une cinquantaine d'heures et une mise à jour de moins de deux heures.
 En cas de panne : `select status_code, error_msg, created from net._http_response order by created desc limit 20;`
+
+## Signalements par email
+
+« Signaler un problème » arrive dans l'Espace master et, par email, sur contact@teeline.eu : la base appelle la fonction
+`signaler` (`supabase/functions/signaler`), qui envoie l'email par la boîte OVH. « Répondre » écrit au joueur.
+Un envoi raté est réessayé tous les quarts d'heure pendant deux jours.
+
+**Réglage unique** : Supabase > **Edge Functions** > **Secrets** > nom `SMTP_MOT_DE_PASSE`, valeur = le mot de passe de la
+boîte contact@teeline.eu. S'il change chez OVH, le changer ici aussi (et dans Authentication > Emails > SMTP Settings).
+
+**Pour vérifier** (SQL Editor) : `select cree_le, envoye_le from public.retours order by cree_le desc limit 10;`
 
 ## Sauvegardes
 

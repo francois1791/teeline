@@ -1,0 +1,40 @@
+{
+ "parcours": "halmstadnorra",
+ "nom": "Halmstad Golfklubb (Norra banan)",
+ "lieu": "Tylösand (Halland), Suède",
+ "site": "https://www.hgk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37174-halmstad-golf-club-north-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 372, "yellow": 352, "blue": 322, "red": 289},
+  {"n": 2, "par": 5, "hcp": 13, "white": 477, "yellow": 462, "blue": 437, "red": 383},
+  {"n": 3, "par": 4, "hcp": 11, "white": 340, "yellow": 320, "blue": 274, "red": 260},
+  {"n": 4, "par": 3, "hcp": 17, "white": 160, "yellow": 149, "blue": 129, "red": 116},
+  {"n": 5, "par": 5, "hcp": 1, "white": 533, "yellow": 480, "blue": 464, "red": 459},
+  {"n": 6, "par": 4, "hcp": 9, "white": 320, "yellow": 310, "blue": 295, "red": 281},
+  {"n": 7, "par": 3, "hcp": 15, "white": 180, "yellow": 170, "blue": 152, "red": 132},
+  {"n": 8, "par": 4, "hcp": 7, "white": 370, "yellow": 357, "blue": 345, "red": 321},
+  {"n": 9, "par": 4, "hcp": 3, "white": 391, "yellow": 366, "blue": 350, "red": 336},
+  {"n": 10, "par": 4, "hcp": 6, "white": 360, "yellow": 330, "blue": 314, "red": 290},
+  {"n": 11, "par": 5, "hcp": 18, "white": 472, "yellow": 435, "blue": 396, "red": 368},
+  {"n": 12, "par": 4, "hcp": 2, "white": 386, "yellow": 358, "blue": 358, "red": 305},
+  {"n": 13, "par": 3, "hcp": 16, "white": 151, "yellow": 135, "blue": 125, "red": 100},
+  {"n": 14, "par": 5, "hcp": 4, "white": 490, "yellow": 490, "blue": 462, "red": 386},
+  {"n": 15, "par": 4, "hcp": 14, "white": 292, "yellow": 282, "blue": 274, "red": 251},
+  {"n": 16, "par": 3, "hcp": 8, "white": 159, "yellow": 154, "blue": 148, "red": 143},
+  {"n": 17, "par": 4, "hcp": 12, "white": 310, "yellow": 300, "blue": 287, "red": 265},
+  {"n": 18, "par": 4, "hcp": 10, "white": 345, "yellow": 331, "blue": 299, "red": 290}
+ ]
+}

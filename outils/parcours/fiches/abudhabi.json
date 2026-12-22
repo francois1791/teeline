@@ -1,0 +1,41 @@
+{
+ "id": "abudhabi",
+ "nom": "Abu Dhabi Golf Club",
+ "parcours": "The National Course",
+ "club_court": "Abu Dhabi GC",
+ "court": "Abu Dhabi National",
+ "ville": "Abou Dabi",
+ "zone": "Abou Dabi",
+ "pays": "Émirats arabes unis",
+ "region": "Abou Dabi",
+ "cle": "golfAbudhabi",
+ "osm": {
+  "fichier": "abu-dhabi-golf-course-w871972187.osm",
+  "way": "871972187"
+ },
+ "trous": {
+  "1": "1204964292",
+  "2": "1204964294",
+  "3": "1204964295",
+  "4": "1204964296",
+  "5": "1204964301",
+  "6": "1204964302",
+  "7": "1204964303",
+  "8": "1204964304",
+  "9": "1204964305",
+  "10": "1204964306",
+  "11": "1204964307",
+  "12": "1204964308",
+  "13": "1204964314",
+  "14": "1204964328",
+  "15": "1204972116",
+  "16": "1204972123",
+  "17": "1205029170",
+  "18": "1205029194"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+97128853555",
+ "note_carte": "Sur place, les départs portent une autre couleur : bleu = vert."
+}

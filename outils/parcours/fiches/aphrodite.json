@@ -1,0 +1,40 @@
+{
+ "id": "aphrodite",
+ "nom": "Aphrodite Hills Golf",
+ "parcours": "PGA National",
+ "club_court": "Aphrodite Hills",
+ "court": "Aphrodite Hills",
+ "ville": "Kouklia",
+ "zone": "Paphos",
+ "pays": "Chypre",
+ "region": "Paphos",
+ "cle": "golfAphrodite",
+ "osm": {
+  "fichier": "aphrodite-hills-golf-course-r3258611.osm",
+  "rel": "3258611"
+ },
+ "trous": {
+  "1": "244625548",
+  "2": "244612437",
+  "3": "241597772",
+  "4": "241597773",
+  "5": "241597771",
+  "6": "241597770",
+  "7": "241597774",
+  "8": "241597775",
+  "9": "241597776",
+  "10": "244612436",
+  "11": "1044284588",
+  "12": "1044284587",
+  "13": "1044284586",
+  "14": "1044284585",
+  "15": "1044284584",
+  "16": "1044284583",
+  "17": "1044284582",
+  "18": "244609616"
+ },
+ "relief": "cy",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35726828200"
+}

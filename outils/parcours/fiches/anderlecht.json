@@ -1,0 +1,39 @@
+{
+ "id": "anderlecht",
+ "nom": "Royal Amicale Anderlecht Golf Club",
+ "club_court": "Anderlecht",
+ "court": "Anderlecht",
+ "ville": "Anderlecht",
+ "zone": "Bruxelles",
+ "pays": "Belgique",
+ "region": "Bruxelles",
+ "cle": "golfAnderlecht",
+ "osm": {
+  "fichier": "royal-amicale-anderlecht-golf-club-w23609680.osm",
+  "way": "23609680"
+ },
+ "trous": {
+  "1": "1558098769",
+  "2": "1558098770",
+  "3": "1558098771",
+  "4": "1558098772",
+  "5": "1558098773",
+  "6": "1558098774",
+  "7": "1558098775",
+  "8": "1558098776",
+  "9": "1558098777",
+  "10": "1558098778",
+  "11": "1558098779",
+  "12": "1558098780",
+  "13": "1558098781",
+  "14": "1558098782",
+  "15": "1558098783",
+  "16": "1558098784",
+  "17": "1558098785",
+  "18": "1558098786"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 60,
+ "tel": "+3225211687"
+}

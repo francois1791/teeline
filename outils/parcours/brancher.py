@@ -13,7 +13,7 @@ beta/LISEZMOI.md, la ligne du vent (outils/parcours/vent_sql.py).
 
 La fiche (outils/parcours/fiches/<id>.json) donne : nom (le club), parcours (le nom du parcours quand le club en a plusieurs),
 court, ville, zone, cle (préfixe des réglages gardés dans le téléphone), principal (couleur par défaut), notes_plus."""
-import sys, os, re, json
+import sys, os, re, json, subprocess
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.normpath(ICI + '/../..')
 sys.path.insert(0, RAC + '/outils/lidar'); import sources
@@ -86,6 +86,17 @@ def remplacer_dict(s, debut, cle, valeur):
     return s[:i] + corps + s[j:]
 
 
+def alleger(cid):
+    """Un nouveau parcours part sans l'ancien relief grossier (dem.b64, les trois quarts du fichier) : la bêta lit relief.bin.
+    Un parcours déjà en ligne garde le sien, car les apps installées avant la v122 en ont besoin."""
+    f = f'data-{cid}.json'
+    vieux = subprocess.run(['git', '-C', RAC, 'show', f'origin/main:{f}'], capture_output=True)
+    if vieux.returncode == 0 and b'"b64"' in vieux.stdout: return
+    D = json.load(open(f'{RAC}/{f}', encoding='utf-8'))
+    if D['dem'].pop('b64', None) is not None and os.path.getsize(f'{RAC}/lidar/{cid}/relief.bin') > 1000:
+        open(f'{RAC}/{f}', 'w', encoding='utf-8').write(json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+
+
 def main():
     ids = [a for a in sys.argv[1:] if not a.startswith('--')]; essai = '--essai' in sys.argv
     p = f'{RAC}/beta/index.html'; s = open(p, encoding='utf-8').read()
@@ -93,6 +104,7 @@ def main():
     ps = f'{RAC}/beta/statistiques.js'; ss = open(ps, encoding='utf-8').read()
     pv = f'{RAC}/beta/vip.js'; sv = open(pv, encoding='utf-8').read()
     for cid in ids:
+        if not essai: alleger(cid)
         assert re.fullmatch('[a-z]+', cid), "l'identifiant d'un parcours n'a que des minuscules sans accent (outils/controle/audit.py)"
         F, D, bloc, pars = entree(cid)
         m = re.search(r"\n %s:\{ll:.*\n  (?:cr:.*?,)?notes:.*\]\}," % cid, s)

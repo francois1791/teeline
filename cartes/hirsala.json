@@ -1,0 +1,41 @@
+{
+ "parcours": "hirsala",
+ "nom": "Hirsala Golf",
+ "lieu": "Kirkkonummi (Helsinki), Finlande",
+ "site": "https://hirsalagolf.fi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/36639-hirsala-golf/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "black": 380, "white": 354, "yellow": 330, "blue": 294, "red": 294},
+  {"n": 2, "par": 3, "hcp": 18, "black": 129, "white": 120, "yellow": 109, "blue": 109, "red": 98},
+  {"n": 3, "par": 4, "hcp": 12, "black": 352, "white": 324, "yellow": 305, "blue": 305, "red": 280},
+  {"n": 4, "par": 5, "hcp": 16, "black": 491, "white": 477, "yellow": 456, "blue": 377, "red": 377},
+  {"n": 5, "par": 4, "hcp": 10, "black": 381, "white": 356, "yellow": 328, "blue": 328, "red": 296},
+  {"n": 6, "par": 4, "hcp": 8, "black": 331, "white": 311, "yellow": 292, "blue": 282, "red": 273},
+  {"n": 7, "par": 4, "hcp": 6, "black": 353, "white": 324, "yellow": 324, "blue": 305, "red": 262},
+  {"n": 8, "par": 3, "hcp": 14, "black": 180, "white": 171, "yellow": 164, "blue": 142, "red": 126},
+  {"n": 9, "par": 5, "hcp": 4, "black": 510, "white": 486, "yellow": 466, "blue": 466, "red": 393},
+  {"n": 10, "par": 4, "hcp": 13, "black": 291, "white": 279, "yellow": 262, "blue": 262, "red": 246},
+  {"n": 11, "par": 4, "hcp": 7, "black": 375, "white": 346, "yellow": 330, "blue": 309, "red": 288},
+  {"n": 12, "par": 5, "hcp": 15, "black": 454, "white": 430, "yellow": 415, "blue": 386, "red": 351},
+  {"n": 13, "par": 4, "hcp": 5, "black": 394, "white": 373, "yellow": 343, "blue": 343, "red": 299},
+  {"n": 14, "par": 3, "hcp": 17, "black": 179, "white": 158, "yellow": 135, "blue": 120, "red": 100},
+  {"n": 15, "par": 5, "hcp": 11, "black": 502, "white": 465, "yellow": 447, "blue": 447, "red": 398},
+  {"n": 16, "par": 3, "hcp": 9, "black": 159, "white": 130, "yellow": 124, "blue": 113, "red": 90},
+  {"n": 17, "par": 4, "hcp": 3, "black": 404, "white": 377, "yellow": 360, "blue": 360, "red": 334},
+  {"n": 18, "par": 5, "hcp": 1, "black": 437, "white": 420, "yellow": 390, "blue": 368, "red": 308}
+ ]
+}

@@ -179,5 +179,25 @@
    ]
   }
  ],
- "note": "Fairways absents d'OpenStreetMap (trous 13) : herbe tondue repérée sur la photo IGN (BD ORTHO) et le LiDAR HD, formes relues sur les planches."
+ "note": "Fairways absents d'OpenStreetMap (trous 13) : herbe tondue repérée sur la photo IGN (BD ORTHO) et le LiDAR HD, formes relues sur les planches.",
+ "tees": {
+  "11": {
+   "white": [
+    39.5,
+    470.2
+   ],
+   "yellow": [
+    45.8,
+    459.9
+   ],
+   "blue": [
+    52.1,
+    449.7
+   ],
+   "red": [
+    68.0,
+    397.3
+   ]
+  }
+ }
 }

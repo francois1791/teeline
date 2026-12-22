@@ -15,6 +15,8 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
+GROS = {'cz'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
+PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
 
@@ -24,9 +26,9 @@ def tuile(z, x, y):
     os.makedirs(f'{CACHE}/{z}', exist_ok=True); p = f'{CACHE}/{z}/{x}_{y}.webp'; vide = p[:-5] + '.vide'; a = None
     if not os.path.exists(p) and not os.path.exists(vide):
         for essai in range(4):
-            r = subprocess.run(['curl', '-sS', '-m', '60', '-o', p + '.part', '-w', '%{http_code}', URL.format(z=z, x=x, y=y)], capture_output=True, text=True); code = r.stdout.strip()
-            if code == '200': os.replace(p + '.part', p); break
-            if code == '404': open(vide, 'w').close(); break
+            r = subprocess.run(['curl', '-sS', '-m', '60', '-o', p + PART, '-w', '%{http_code}', URL.format(z=z, x=x, y=y)], capture_output=True, text=True); code = r.stdout.strip()
+            if code == '200': os.replace(p + PART, p); break
+            if code == '404': open(vide, 'w').close(); os.path.exists(p + PART) and os.remove(p + PART); break
             time.sleep(3 * (essai + 1))
         else: raise SystemExit(f'Mapterhorn ne répond pas pour {z}/{x}/{y} : {code} {r.stderr[:160]}')
     if os.path.exists(p):
@@ -64,7 +66,9 @@ def fetch(data_path, cid, out='raw'):
     e0 = math.floor(min(e for e, n in EN) - 15); n0 = math.floor(min(n for e, n in EN) - 15); e1 = math.ceil(max(e for e, n in EN) + 15); n1 = math.ceil(max(n for e, n in EN) + 15)
     W, H = (e1 - e0) * 2, (n1 - n0) * 2
     sol, trou, z, pas = lire(*R.transform(*np.meshgrid(e0 + (np.arange(W) + .5) / 2, n1 - (np.arange(H) + .5) / 2)))
-    if z < 15: raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
+    fiche = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parcours', 'fiches', cid + '.json')
+    gros = os.path.exists(fiche) and json.load(open(fiche)).get('relief') in GROS
+    if z < (14 if gros else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
     sol.astype('<f4').tofile(f'{out}/{cid}_mnt.f32'); np.zeros((H, W), '<f4').tofile(f'{out}/{cid}_mnh.f32')
     json.dump({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, open(f'{out}/{cid}.json', 'w'))
     print(cid, 'mnt', W, H, f'zoom {z}, pixel {pas:.2f} m', 'hors relevé %.1f %%' % (100 * trou.mean()), 'min %.1f max %.1f' % (sol.min(), sol.max()))
@@ -79,11 +83,16 @@ def grille(S0, W0, N0, E0, DW, DH):
     return lire(*_coord(S0, W0, N0, E0, DW, DH))[0].astype('<f4')
 
 
-def photo(s, w, n, e, W, H):
-    """À la place d'une photo libre absente : relief ombré (BGR) sur une grille lon/lat, où l'on voit greens, départs et bunkers."""
-    z = lire(*_coord(s, w, n, e, W, H))[0]; pas = max(.2, (n - s) * 111320 / H); z = cv2.GaussianBlur(z, (0, 0), max(.6, .6 / pas))
+def ombrer(z, pas):
+    """Relief ombré (BGR) : greens, départs et bunkers s'y voient."""
+    z = cv2.GaussianBlur(z, (0, 0), max(.6, .6 / pas))
     gy, gx = np.gradient(z, pas); loc = z - cv2.GaussianBlur(z, (0, 0), 8 / pas)   # creux et bosses à l'échelle d'un bunker
     v = np.clip(150 + 260 * (gx + gy) + 90 * loc, 20, 245).astype(np.uint8); return cv2.merge([v, v, v])
+
+
+def photo(s, w, n, e, W, H):
+    """À la place d'une photo libre absente : relief ombré sur une grille lon/lat."""
+    return ombrer(lire(*_coord(s, w, n, e, W, H))[0], max(.2, (n - s) * 111320 / H))
 
 
 if __name__ == '__main__': fetch(sys.argv[1], sys.argv[2])

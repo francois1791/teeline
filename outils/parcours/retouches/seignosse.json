@@ -1230,5 +1230,25 @@
    ]
   }
  ],
- "src": " + bunkers tracés d'après la photo aérienne IGN"
+ "src": " + bunkers tracés d'après la photo aérienne IGN",
+ "tees": {
+  "3": {
+   "white": [
+    -259.6,
+    214.3
+   ],
+   "yellow": [
+    -283.1,
+    206.5
+   ],
+   "blue": [
+    -283.1,
+    206.5
+   ],
+   "red": [
+    -289.7,
+    193.4
+   ]
+  }
+ }
 }

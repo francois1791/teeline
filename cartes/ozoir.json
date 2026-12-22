@@ -1,0 +1,40 @@
+{
+ "parcours": "ozoir",
+ "nom": "Golf d'Ozoir-la-Ferrière (Château et Monthéty)",
+ "lieu": "Ozoir-la-Ferrière (Seine-et-Marne), France",
+ "site": "https://www.golfozoir.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24306-golf-d-ozoir-la-ferriere-the-monthety-chateau-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 462, "yellow": 442, "blue": 422, "red": 400},
+  {"n": 2, "par": 3, "hcp": 13, "white": 161, "yellow": 146, "blue": 136, "red": 116},
+  {"n": 3, "par": 4, "hcp": 3, "white": 336, "yellow": 322, "blue": 302, "red": 284},
+  {"n": 4, "par": 4, "hcp": 7, "white": 343, "yellow": 320, "blue": 289, "red": 272},
+  {"n": 5, "par": 3, "hcp": 11, "white": 185, "yellow": 166, "blue": 137, "red": 116},
+  {"n": 6, "par": 4, "hcp": 9, "white": 353, "yellow": 329, "blue": 307, "red": 283},
+  {"n": 7, "par": 4, "hcp": 5, "white": 366, "yellow": 341, "blue": 304, "red": 282},
+  {"n": 8, "par": 5, "hcp": 17, "white": 436, "yellow": 407, "blue": 376, "red": 358},
+  {"n": 9, "par": 4, "hcp": 1, "white": 423, "yellow": 401, "blue": 347, "red": 325},
+  {"n": 10, "par": 3, "hcp": 6, "white": 150, "yellow": 137, "blue": 123, "red": 103},
+  {"n": 11, "par": 5, "hcp": 16, "white": 455, "yellow": 436, "blue": 399, "red": 353},
+  {"n": 12, "par": 4, "hcp": 10, "white": 336, "yellow": 320, "blue": 288, "red": 263},
+  {"n": 13, "par": 4, "hcp": 4, "white": 353, "yellow": 336, "blue": 316, "red": 288},
+  {"n": 14, "par": 4, "hcp": 18, "white": 283, "yellow": 268, "blue": 224, "red": 185},
+  {"n": 15, "par": 3, "hcp": 12, "white": 187, "yellow": 174, "blue": 161, "red": 151},
+  {"n": 16, "par": 4, "hcp": 2, "white": 362, "yellow": 342, "blue": 316, "red": 308},
+  {"n": 17, "par": 4, "hcp": 14, "white": 326, "yellow": 311, "blue": 283, "red": 262},
+  {"n": 18, "par": 5, "hcp": 8, "white": 462, "yellow": 433, "blue": 405, "red": 367}
+ ]
+}

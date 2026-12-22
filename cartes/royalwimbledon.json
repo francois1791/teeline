@@ -1,0 +1,40 @@
+{
+ "parcours": "royalwimbledon",
+ "nom": "Royal Wimbledon Golf Club",
+ "lieu": "Londres (Grand Londres), Angleterre",
+ "site": "https://www.rwgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/33943-royal-wimbledon-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "black": 387, "white": 362, "yellow": 338, "red": 309},
+  {"n": 2, "par": 4, "hcp": 7, "black": 390, "white": 380, "yellow": 361, "red": 275},
+  {"n": 3, "par": 4, "hcp": 13, "black": 370, "white": 342, "yellow": 295, "red": 272},
+  {"n": 4, "par": 4, "hcp": 1, "black": 369, "white": 344, "yellow": 334, "red": 287},
+  {"n": 5, "par": 3, "hcp": 11, "black": 161, "white": 135, "yellow": 123, "red": 97},
+  {"n": 6, "par": 4, "hcp": 17, "black": 262, "white": 244, "yellow": 230, "red": 222},
+  {"n": 7, "par": 5, "hcp": 9, "black": 454, "white": 436, "yellow": 421, "red": 321},
+  {"n": 8, "par": 3, "hcp": 3, "black": 195, "white": 179, "yellow": 163, "red": 108},
+  {"n": 9, "par": 4, "hcp": 15, "black": 253, "white": 242, "yellow": 239, "red": 235},
+  {"n": 10, "par": 5, "hcp": 14, "black": 454, "white": 420, "yellow": 407, "red": 354},
+  {"n": 11, "par": 4, "hcp": 8, "black": 377, "white": 355, "yellow": 339, "red": 292},
+  {"n": 12, "par": 4, "hcp": 4, "black": 413, "white": 382, "yellow": 372, "red": 325},
+  {"n": 13, "par": 3, "hcp": 10, "black": 144, "white": 137, "yellow": 122, "red": 118},
+  {"n": 14, "par": 5, "hcp": 16, "black": 441, "white": 407, "yellow": 365, "red": 340},
+  {"n": 15, "par": 4, "hcp": 2, "black": 387, "white": 351, "yellow": 305, "red": 299},
+  {"n": 16, "par": 4, "hcp": 6, "black": 366, "white": 351, "yellow": 333, "red": 297},
+  {"n": 17, "par": 3, "hcp": 18, "black": 123, "white": 116, "yellow": 112, "red": 109},
+  {"n": 18, "par": 4, "hcp": 12, "black": 301, "white": 279, "yellow": 268, "red": 221}
+ ]
+}

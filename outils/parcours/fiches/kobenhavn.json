@@ -1,0 +1,39 @@
+{
+ "id": "kobenhavn",
+ "nom": "Københavns Golf Klub",
+ "club_court": "København",
+ "court": "København",
+ "ville": "Kongens Lyngby",
+ "zone": "Seeland",
+ "pays": "Danemark",
+ "region": "Seeland",
+ "cle": "golfKobenhavn",
+ "osm": {
+  "fichier": "kbenhavns-golf-klub-w35977420.osm",
+  "way": "35977420"
+ },
+ "trous": {
+  "1": "319536669",
+  "2": "319536672",
+  "3": "319536675",
+  "4": "319536678",
+  "5": "319544596",
+  "6": "319544599",
+  "7": "319544602",
+  "8": "319536681",
+  "9": "319536684",
+  "10": "319536652",
+  "11": "319544585",
+  "12": "319544589",
+  "13": "319544591",
+  "14": "319544593",
+  "15": "319536656",
+  "16": "319536660",
+  "17": "319536661",
+  "18": "319536664"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4539630483"
+}

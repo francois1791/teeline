@@ -1,0 +1,37 @@
+{
+ "id": "gouverneurmontaplan",
+ "nom": "Golf du Gouverneur",
+ "parcours": "Montaplan",
+ "club_court": "Gouverneur",
+ "court": "Gouverneur Montaplan",
+ "ville": "Monthieux",
+ "zone": "Ain",
+ "cle": "golfGouverneurmontaplan",
+ "osm": {
+  "fichier": "golf-du-gouverneur-r8362488.osm",
+  "rel": "8362488"
+ },
+ "trous": {
+  "1": "595067848",
+  "2": "595067830",
+  "3": "595067825",
+  "4": "595067826",
+  "5": "595067828",
+  "6": "595067827",
+  "7": "595067829",
+  "8": "595067844",
+  "9": "595067843",
+  "10": "595067842",
+  "11": "595067841",
+  "12": "595067840",
+  "13": "595067839",
+  "14": "595067845",
+  "15": "595067838",
+  "16": "595067846",
+  "17": "595067837",
+  "18": "595067849"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33472264034"
+}

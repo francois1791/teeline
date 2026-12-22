@@ -1,0 +1,41 @@
+{
+ "parcours": "golfvenezia",
+ "nom": "Circolo Golf Venezia",
+ "lieu": "Venise (Vénétie), Italie",
+ "site": "https://www.circologolfvenezia.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24202-venezia-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 348, "yellow": 340, "blue": 309, "red": 297, "orange": 230},
+  {"n": 2, "par": 3, "hcp": 15, "white": 131, "yellow": 128, "blue": 123, "red": 116, "orange": 110},
+  {"n": 3, "par": 4, "hcp": 13, "white": 307, "yellow": 302, "blue": 270, "red": 262, "orange": 250},
+  {"n": 4, "par": 4, "hcp": 3, "white": 380, "yellow": 355, "blue": 311, "red": 305, "orange": 270},
+  {"n": 5, "par": 3, "hcp": 7, "white": 188, "yellow": 186, "blue": 174, "red": 164, "orange": 152},
+  {"n": 6, "par": 5, "hcp": 17, "white": 442, "yellow": 439, "blue": 403, "red": 398, "orange": 384},
+  {"n": 7, "par": 4, "hcp": 1, "white": 411, "yellow": 384, "blue": 336, "red": 333, "orange": 327},
+  {"n": 8, "par": 5, "hcp": 5, "white": 520, "yellow": 500, "blue": 448, "red": 443, "orange": 380},
+  {"n": 9, "par": 3, "hcp": 11, "white": 155, "yellow": 154, "blue": 150, "red": 148, "orange": 143},
+  {"n": 10, "par": 4, "hcp": 8, "white": 360, "yellow": 358, "blue": 311, "red": 309, "orange": 299},
+  {"n": 11, "par": 5, "hcp": 2, "white": 491, "yellow": 489, "blue": 443, "red": 441, "orange": 396},
+  {"n": 12, "par": 3, "hcp": 14, "white": 167, "yellow": 162, "blue": 132, "red": 127, "orange": 114},
+  {"n": 13, "par": 5, "hcp": 12, "white": 492, "yellow": 490, "blue": 438, "red": 436, "orange": 423},
+  {"n": 14, "par": 4, "hcp": 6, "white": 385, "yellow": 358, "blue": 311, "red": 309, "orange": 280},
+  {"n": 15, "par": 4, "hcp": 4, "white": 336, "yellow": 326, "blue": 286, "red": 281, "orange": 275},
+  {"n": 16, "par": 4, "hcp": 18, "white": 321, "yellow": 319, "blue": 297, "red": 290, "orange": 242},
+  {"n": 17, "par": 4, "hcp": 10, "white": 357, "yellow": 348, "blue": 313, "red": 311, "orange": 296},
+  {"n": 18, "par": 4, "hcp": 16, "white": 295, "yellow": 295, "blue": 272, "red": 270, "orange": 243}
+ ]
+}

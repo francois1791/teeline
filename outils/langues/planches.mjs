@@ -154,6 +154,8 @@ for (const lg of LANGUES) {
     // la langue : comme si le joueur l'avait choisie dans les Réglages, gardée dans le téléphone. En français, et avec
     // --telephone, rien n'est gardé : l'app suit le téléphone (le contrôle « la page est en … » dit si elle a pris la bonne langue).
     if (!telephone(lg)) await ctx.addInitScript(l => { try { l === 'fr' ? localStorage.removeItem('tee.langue') : localStorage.setItem('tee.langue', l); } catch (e) {} }, lg);
+    // la bienvenue du premier lancement est déjà passée, sauf pour les écrans qui la montrent (premiere)
+    if (!E.premiere) await ctx.addInitScript(() => { try { if (!localStorage.getItem('tee.bienvenue')) localStorage.setItem('tee.bienvenue', '2'); } catch (e) {} });
     if (E.compte) await ctx.addInitScript(u => { try { if (!localStorage.getItem('tee.test.vu')) { localStorage.setItem('tee.test.vu', '1'); localStorage.setItem('tee.test.session', JSON.stringify({ user: u })); } } catch (e) {} }, faux.utilisateur(E.compte));
     if (E.memoire) await ctx.addInitScript(m => { try { if (!localStorage.getItem('tee.test.mem')) { localStorage.setItem('tee.test.mem', '1'); for (const [k, v] of Object.entries(m)) localStorage.setItem(k, v); } } catch (e) {} }, E.memoire);
     const page = await ctx.newPage(), erreurs = [];

@@ -1,0 +1,41 @@
+{
+ "parcours": "rosendaelsche",
+ "nom": "Rosendaelsche Golfclub",
+ "lieu": "Arnhem (Gueldre), Pays-Bas",
+ "site": "https://rosendaelsche.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23008-rosendaelsche-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 366, "yellow": 356, "blue": 335, "red": 305, "orange": 265},
+  {"n": 2, "par": 4, "hcp": 3, "white": 389, "yellow": 381, "blue": 334, "red": 302, "orange": 244},
+  {"n": 3, "par": 4, "hcp": 7, "white": 375, "yellow": 339, "blue": 313, "red": 301, "orange": 231},
+  {"n": 4, "par": 5, "hcp": 13, "white": 504, "yellow": 463, "blue": 402, "red": 394, "orange": 388},
+  {"n": 5, "par": 4, "hcp": 1, "white": 408, "yellow": 372, "blue": 342, "red": 329, "orange": 255},
+  {"n": 6, "par": 3, "hcp": 9, "white": 198, "yellow": 178, "blue": 174, "red": 147, "orange": 143},
+  {"n": 7, "par": 4, "hcp": 17, "white": 395, "yellow": 354, "blue": 347, "red": 313, "orange": 279},
+  {"n": 8, "par": 5, "hcp": 15, "white": 519, "yellow": 486, "blue": 437, "red": 410, "orange": 369},
+  {"n": 9, "par": 3, "hcp": 5, "white": 152, "yellow": 141, "blue": 130, "red": 112, "orange": 105},
+  {"n": 10, "par": 4, "hcp": 12, "white": 377, "yellow": 350, "blue": 331, "red": 292, "orange": 285},
+  {"n": 11, "par": 4, "hcp": 8, "white": 376, "yellow": 369, "blue": 302, "red": 286, "orange": 248},
+  {"n": 12, "par": 3, "hcp": 4, "white": 168, "yellow": 161, "blue": 152, "red": 146, "orange": 133},
+  {"n": 13, "par": 4, "hcp": 16, "white": 292, "yellow": 282, "blue": 272, "red": 257, "orange": 253},
+  {"n": 14, "par": 4, "hcp": 2, "white": 432, "yellow": 403, "blue": 337, "red": 327, "orange": 288},
+  {"n": 15, "par": 5, "hcp": 14, "white": 476, "yellow": 439, "blue": 421, "red": 390, "orange": 370},
+  {"n": 16, "par": 3, "hcp": 18, "white": 127, "yellow": 127, "blue": 110, "red": 110, "orange": 110},
+  {"n": 17, "par": 5, "hcp": 10, "white": 510, "yellow": 469, "blue": 445, "red": 410, "orange": 379},
+  {"n": 18, "par": 4, "hcp": 6, "white": 387, "yellow": 364, "blue": 331, "red": 289, "orange": 279}
+ ]
+}

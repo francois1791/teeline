@@ -1,0 +1,40 @@
+{
+ "parcours": "celadnaold",
+ "nom": "Prosper Golf Resort Čeladná (Old Course)",
+ "lieu": "Čeladná (Moravie-Silésie), Tchéquie",
+ "site": "https://www.prosper-golf.cz/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/21964-prosper-golf-resort-celadna-old-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 497, "yellow": 457, "blue": 432, "red": 413},
+  {"n": 2, "par": 4, "hcp": 1, "white": 395, "yellow": 352, "blue": 330, "red": 301},
+  {"n": 3, "par": 3, "hcp": 7, "white": 195, "yellow": 175, "blue": 154, "red": 134},
+  {"n": 4, "par": 4, "hcp": 13, "white": 329, "yellow": 301, "blue": 278, "red": 257},
+  {"n": 5, "par": 4, "hcp": 11, "white": 376, "yellow": 357, "blue": 345, "red": 318},
+  {"n": 6, "par": 3, "hcp": 15, "white": 171, "yellow": 145, "blue": 122, "red": 105},
+  {"n": 7, "par": 5, "hcp": 3, "white": 559, "yellow": 530, "blue": 511, "red": 454},
+  {"n": 8, "par": 4, "hcp": 17, "white": 385, "yellow": 345, "blue": 326, "red": 307},
+  {"n": 9, "par": 4, "hcp": 9, "white": 332, "yellow": 311, "blue": 289, "red": 256},
+  {"n": 10, "par": 5, "hcp": 4, "white": 526, "yellow": 520, "blue": 496, "red": 459},
+  {"n": 11, "par": 4, "hcp": 14, "white": 391, "yellow": 368, "blue": 358, "red": 274},
+  {"n": 12, "par": 4, "hcp": 2, "white": 418, "yellow": 364, "blue": 355, "red": 320},
+  {"n": 13, "par": 4, "hcp": 16, "white": 306, "yellow": 295, "blue": 269, "red": 255},
+  {"n": 14, "par": 4, "hcp": 18, "white": 391, "yellow": 363, "blue": 332, "red": 299},
+  {"n": 15, "par": 3, "hcp": 6, "white": 154, "yellow": 147, "blue": 143, "red": 116},
+  {"n": 16, "par": 5, "hcp": 8, "white": 506, "yellow": 484, "blue": 449, "red": 449},
+  {"n": 17, "par": 3, "hcp": 10, "white": 198, "yellow": 181, "blue": 171, "red": 155},
+  {"n": 18, "par": 4, "hcp": 12, "white": 429, "yellow": 374, "blue": 374, "red": 328}
+ ]
+}

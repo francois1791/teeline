@@ -1,0 +1,40 @@
+{
+ "parcours": "parnubay",
+ "nom": "Pärnu Bay Golf Links",
+ "lieu": "Pärnu (Pärnu), Estonie",
+ "site": "https://www.parnubaygolf.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24825-parnu-bay-golf-links-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 463, "yellow": 438, "blue": 428, "red": 385},
+  {"n": 2, "par": 3, "hcp": 13, "white": 156, "yellow": 130, "blue": 114, "red": 91},
+  {"n": 3, "par": 5, "hcp": 1, "white": 504, "yellow": 474, "blue": 465, "red": 413},
+  {"n": 4, "par": 3, "hcp": 17, "white": 173, "yellow": 155, "blue": 146, "red": 131},
+  {"n": 5, "par": 4, "hcp": 3, "white": 386, "yellow": 362, "blue": 356, "red": 315},
+  {"n": 6, "par": 4, "hcp": 11, "white": 381, "yellow": 342, "blue": 333, "red": 303},
+  {"n": 7, "par": 5, "hcp": 7, "white": 461, "yellow": 429, "blue": 420, "red": 384},
+  {"n": 8, "par": 4, "hcp": 15, "white": 338, "yellow": 300, "blue": 292, "red": 237},
+  {"n": 9, "par": 4, "hcp": 9, "white": 382, "yellow": 340, "blue": 331, "red": 283},
+  {"n": 10, "par": 5, "hcp": 2, "white": 532, "yellow": 498, "blue": 491, "red": 386},
+  {"n": 11, "par": 3, "hcp": 4, "white": 215, "yellow": 169, "blue": 157, "red": 142},
+  {"n": 12, "par": 4, "hcp": 8, "white": 389, "yellow": 346, "blue": 307, "red": 288},
+  {"n": 13, "par": 4, "hcp": 18, "white": 303, "yellow": 294, "blue": 286, "red": 252},
+  {"n": 14, "par": 3, "hcp": 16, "white": 139, "yellow": 130, "blue": 120, "red": 111},
+  {"n": 15, "par": 4, "hcp": 12, "white": 305, "yellow": 260, "blue": 253, "red": 197},
+  {"n": 16, "par": 4, "hcp": 10, "white": 355, "yellow": 299, "blue": 292, "red": 251},
+  {"n": 17, "par": 3, "hcp": 14, "white": 167, "yellow": 158, "blue": 152, "red": 128},
+  {"n": 18, "par": 5, "hcp": 6, "white": 494, "yellow": 454, "blue": 447, "red": 385}
+ ]
+}

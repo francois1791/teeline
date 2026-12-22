@@ -1,0 +1,38 @@
+{
+ "parcours": "midsurreybarton",
+ "nom": "Royal Mid-Surrey Golf Club (Pam Barton)",
+ "lieu": "Richmond (Grand Londres), Angleterre",
+ "site": "https://www.rmsgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/33938-royal-mid-surrey-golf-club-pam-barton-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "red",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "red": 302, "yellow": 294},
+  {"n": 2, "par": 4, "hcp": 17, "red": 278, "yellow": 265},
+  {"n": 3, "par": 3, "hcp": 13, "red": 140, "yellow": 133},
+  {"n": 4, "par": 4, "hcp": 3, "red": 363, "yellow": 355},
+  {"n": 5, "par": 4, "hcp": 5, "red": 331, "yellow": 320},
+  {"n": 6, "par": 3, "hcp": 15, "red": 112, "yellow": 101},
+  {"n": 7, "par": 4, "hcp": 1, "red": 417, "yellow": 411},
+  {"n": 8, "par": 4, "hcp": 7, "red": 312, "yellow": 304},
+  {"n": 9, "par": 4, "hcp": 11, "red": 290, "yellow": 280},
+  {"n": 10, "par": 3, "hcp": 10, "red": 150, "yellow": 150},
+  {"n": 11, "par": 4, "hcp": 18, "red": 242, "yellow": 237},
+  {"n": 12, "par": 4, "hcp": 8, "red": 322, "yellow": 315},
+  {"n": 13, "par": 4, "hcp": 16, "red": 247, "yellow": 238},
+  {"n": 14, "par": 4, "hcp": 2, "red": 369, "yellow": 361},
+  {"n": 15, "par": 3, "hcp": 12, "red": 134, "yellow": 124},
+  {"n": 16, "par": 4, "hcp": 4, "red": 373, "yellow": 369},
+  {"n": 17, "par": 4, "hcp": 14, "red": 262, "yellow": 262},
+  {"n": 18, "par": 4, "hcp": 6, "red": 404, "yellow": 399}
+ ]
+}

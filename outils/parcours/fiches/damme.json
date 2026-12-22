@@ -1,0 +1,39 @@
+{
+ "id": "damme",
+ "nom": "Damme Golf & Country Club",
+ "club_court": "Damme",
+ "court": "Damme",
+ "ville": "Damme",
+ "zone": "Flandre-Occidentale",
+ "pays": "Belgique",
+ "region": "Flandre-Occidentale",
+ "cle": "golfDamme",
+ "osm": {
+  "fichier": "damme-golf-en-country-club-r11028144.osm",
+  "rel": "11028144"
+ },
+ "trous": {
+  "1": "793944262",
+  "2": "794202725",
+  "3": "794205506",
+  "4": "794202724",
+  "5": "794202723",
+  "6": "794205507",
+  "7": "794205508",
+  "8": "794205509",
+  "9": "794205510",
+  "10": "794205512",
+  "11": "794205524",
+  "12": "794561378",
+  "13": "794561376",
+  "14": "794561386",
+  "15": "794561393",
+  "16": "794561356",
+  "17": "794208766",
+  "18": "794208779"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3250353572"
+}

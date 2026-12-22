@@ -1,0 +1,40 @@
+{
+ "id": "kristianstadostra",
+ "nom": "Kristianstads Golfklubb",
+ "parcours": "Östra banan",
+ "club_court": "Kristianstad",
+ "court": "Kristianstad Östra",
+ "ville": "Åhus",
+ "zone": "Scanie",
+ "pays": "Suède",
+ "region": "Scanie",
+ "cle": "golfKristianstadostra",
+ "osm": {
+  "fichier": "kristianstads-golfklubb-r2270155.osm",
+  "rel": "2270155"
+ },
+ "trous": {
+  "1": "1206980736",
+  "2": "1206980750",
+  "3": "1206980753",
+  "4": "1206980761",
+  "5": "1206980770",
+  "6": "1206980779",
+  "7": "1206980789",
+  "8": "1206980797",
+  "9": "1206980802",
+  "10": "1207010681",
+  "11": "1207010687",
+  "12": "1207010690",
+  "13": "1207010699",
+  "14": "1207010704",
+  "15": "1207010711",
+  "16": "1207010716",
+  "17": "1207010726",
+  "18": "1207010735"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4644247656"
+}

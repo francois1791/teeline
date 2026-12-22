@@ -1,0 +1,38 @@
+{
+ "parcours": "llavaneras",
+ "nom": "Club de Golf Llavaneras",
+ "lieu": "Sant Andreu de Llavaneres (Catalogne), Espagne",
+ "site": "https://www.golfllavaneras.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23339-llavaneras-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 254, "red": 234},
+  {"n": 2, "par": 3, "hcp": 13, "white": 147, "red": 125},
+  {"n": 3, "par": 5, "hcp": 1, "white": 500, "red": 421},
+  {"n": 4, "par": 4, "hcp": 5, "white": 316, "red": 298},
+  {"n": 5, "par": 3, "hcp": 7, "white": 181, "red": 156},
+  {"n": 6, "par": 4, "hcp": 9, "white": 308, "red": 268},
+  {"n": 7, "par": 5, "hcp": 3, "white": 448, "red": 406},
+  {"n": 8, "par": 3, "hcp": 15, "white": 135, "red": 112},
+  {"n": 9, "par": 4, "hcp": 11, "white": 295, "red": 264},
+  {"n": 10, "par": 4, "hcp": 12, "white": 282, "red": 256},
+  {"n": 11, "par": 4, "hcp": 2, "white": 283, "red": 257},
+  {"n": 12, "par": 4, "hcp": 4, "white": 328, "red": 301},
+  {"n": 13, "par": 4, "hcp": 10, "white": 270, "red": 247},
+  {"n": 14, "par": 4, "hcp": 8, "white": 305, "red": 270},
+  {"n": 15, "par": 3, "hcp": 18, "white": 120, "red": 95},
+  {"n": 16, "par": 5, "hcp": 6, "white": 440, "red": 397},
+  {"n": 17, "par": 4, "hcp": 16, "white": 262, "red": 230},
+  {"n": 18, "par": 3, "hcp": 14, "white": 128, "red": 119}
+ ]
+}

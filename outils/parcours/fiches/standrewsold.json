@@ -1,0 +1,41 @@
+{
+ "id": "standrewsold",
+ "nom": "St Andrews Links",
+ "parcours": "Old Course",
+ "club_court": "St Andrews",
+ "court": "St Andrews Old Course",
+ "ville": "St Andrews",
+ "zone": "Fife",
+ "pays": "Écosse",
+ "region": "Fife",
+ "cle": "golfStandrewsold",
+ "osm": {
+  "fichier": "old-course-w1019045811.osm",
+  "way": "1019045811"
+ },
+ "trous": {
+  "1": "236999244",
+  "2": "236999252",
+  "3": "236999260",
+  "4": "236999250",
+  "5": "236999245",
+  "6": "236999263",
+  "7": "294611909",
+  "8": "294611910",
+  "9": "294611911",
+  "10": "294611912",
+  "11": "294611914",
+  "12": "294611915",
+  "13": "294611917",
+  "14": "294611919",
+  "15": "294611923",
+  "16": "294611927",
+  "17": "236999254",
+  "18": "236999246"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441334466666",
+ "note_carte": "Sur place, les départs blancs de cette carte sont noirs et les jaunes sont verts."
+}
