@@ -642,6 +642,7 @@ TeeL.dico('en', {
 'Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.': 'The club numbers its tees 64, 59, 57 and 52: they are filed under white, yellow, blue and red.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
+'Un trou se joue, puis les coups de toutes vos parties s’y posent.': 'A hole is played, then the shots from all your rounds land on it.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, vous, la distance. Puis vous marchez et la distance descend.': 'The playing screen comes together: the map, the hole and its par, the pin, you, the distance. Then you walk and the distance goes down.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Shots arrive one by one on the line of their club. The bars grow and the distances get more precise.',
 'Statistiques': 'Statistics',
