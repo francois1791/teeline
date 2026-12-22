@@ -1,4 +1,4 @@
-# Le banc d'essais, un fichier par machine : quelques minutes au lieu d'une heure. Ne part que si tests/LANCER change (une ligne par fichier à lancer, ou « tout »).
+# Le banc d'essais, un fichier par machine : quelques minutes au lieu d'une heure. Ne part que si tests/LANCER change (une ligne par fichier à lancer, ou « tout » ; « webkit: » devant = moteur de Safari).
 name: Banc d'essais
 on:
   push:
@@ -31,6 +31,7 @@ jobs:
         env:
           FICHIER: ${{ matrix.fichier }}
         run: |
-          npm ci --silent && npx playwright install --with-deps chromium >/dev/null 2>&1
+          npm ci --silent; M=chromium; case "$FICHIER" in webkit:*) M=webkit; FICHIER=${FICHIER#webkit:};; esac
+          npx playwright install --with-deps $M >/dev/null 2>&1
           # une seule page à la fois : la 3D y est calculée par le processeur, à deux les écrans dépassent les délais
-          npx playwright test $FICHIER --project=chromium --workers=1 --trace off --reporter=line 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^\s*$'; exit ${PIPESTATUS[0]}
+          npx playwright test $FICHIER --project=$M --workers=1 --trace off --reporter=line 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^\s*$'; exit ${PIPESTATUS[0]}
