@@ -374,6 +374,7 @@ body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-are
 /* chargement neutre */
 #load{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--pp)!important;color:var(--ik)!important;transition:opacity .4s}
 #load.out{opacity:0;pointer-events:none;transition:opacity .5s}
+body:has(#pick:not([hidden])) #load{display:none!important} /* sous l'accueil on ne le voit pas : son trait tournait pour rien, sans fin (batterie) */
 /* 21 déc. · chargement global (piste D) : le pointillé du trait de suivi devient trait plein, puis le plein s'en va ; rien d'écrit */
 .teeFil{position:relative;display:block;width:128px;height:8px;margin:0 auto;color:var(--ik)}
 .teeFil::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) -1px 50%/10px 8px repeat-x}
