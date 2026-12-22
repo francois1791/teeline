@@ -98,9 +98,9 @@ function basculer(b){
     const haut=b.getBoundingClientRect().top;setTimeout(()=>{const but=cat?innerHeight*.45:84;if(b.isConnected&&haut>but)pk.scrollBy({top:b.getBoundingClientRect().top-(cat?96:84),behavior:calme()?'auto':'smooth'});},calme()?0:380);
   }else{plier(b,false);if(cat)zone(b).querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));setTimeout(()=>{if(scenes.length&&!d.querySelector('.dU[aria-expanded="true"]'))quitterScene();},380);}}
 
-export function ouvrir(){
+export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (nav.js)
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
-  style();const d=page(),el=$('pickList'),m=motAccueil(),de=m&&!calme()?m.getBoundingClientRect():null;
+  style();const d=page(),el=$('pickList'),m=motAccueil(),de=m&&net!==true&&!calme()?m.getBoundingClientRect():null;
   const poser=()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;
     d.innerHTML=`<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')

@@ -1,5 +1,5 @@
 """Données d'un nouveau parcours pour Tee Line : OpenStreetMap + relief IGN + carte de score.
-Usage : python3 prep_course.py <id>   -> new/data-<id>.json et new/<id>.svg (tracé de l'écran de chargement)
+Usage : python3 prep_course.py <id>   -> new/data-<id>.json
 Les fichiers .osm viennent de api.openstreetmap.org/api/0.6/map?bbox=... (dossier osm/)."""
 import sys, os, math, json, base64, subprocess, xml.etree.ElementTree as ET
 import numpy as np
@@ -254,17 +254,6 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     out = dict(src=C['src'], ext=[x0, z0, x1, z1], proj=dict(lon0=lon0, lat0=lat0, mx=mx, my=my), dem=dict(w=DW, h=DH, b64=base64.b64encode(np.round(dem * 10).astype('<i2').tobytes()).decode()),
                areas=areas, lines=lines, blds=[], trees=[], holes=holes, pins=pins, tees=tees, lh=None)
     json.dump(out, open(f'{OUT}/data-{cid}.json', 'w'), separators=(',', ':'))
-    # tracé de l'écran de chargement
-    cx = [p[0] for a in areas if a['k'] == 'course' for p in a['p']]; cz = [p[1] for a in areas if a['k'] == 'course' for p in a['p']]; bx0, bx1, bz0, bz1 = min(cx), max(cx), min(cz), max(cz); s = 200 / max(bx1 - bx0, bz1 - bz0)
-    pt = lambda p: ' '.join(f'{(x - bx0) * s:.1f},{(z - bz0) * s:.1f}' for x, z in p)
-    sv = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {round((bx1 - bx0) * s)} {round((bz1 - bz0) * s)}" stroke-linejoin="round">'
-    for a in areas:
-        if a['k'] == 'course': sv += f'<polygon points="{pt(a["p"])}" fill="#d3dcae" stroke="#2b2a26" stroke-width="1.4"/>'
-    for k, st in (('fairway', 'fill="#bfd48c"'), ('water', 'fill="#9cc3d3" stroke="#2b2a26" stroke-width=".5"'), ('tee', 'fill="#a9c97a"'), ('green', 'fill="#93bf63" stroke="#2b2a26" stroke-width=".5"'), ('bunker', 'fill="#f3ead0" stroke="#2b2a26" stroke-width=".5"')):
-        for a in areas:
-            if a['k'] == k: sv += f'<polygon points="{pt(a["p"])}" {st}/>'
-    for h in holes: sv += f'<polyline points="{pt(h["p"])}" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"/>'
-    open(f'{OUT}/{cid}.svg', 'w').write(sv + '</svg>')
     from collections import Counter
     info = dict(centre=[round(lat0, 5), round(lon0, 5)], emprise=[round(WM), round(HM)], dem=[DW, DH], surfaces=dict(Counter(a['k'] for a in areas)), chemins=len(lines), pins=len(pins),
                 par=sum(h['par'] for h in holes), long={c: sum(h['dist'][c] for h in holes) for c in COLS}, estimes=len(est), octets=os.path.getsize(f'{OUT}/data-{cid}.json'), pars=[h['par'] for h in holes])

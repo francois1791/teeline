@@ -12,7 +12,7 @@ import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from '
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOUX='cubic-bezier(.45,0,.25,1)',calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate;
-const INK='#2b2a26',MUT='#6b665a',VER='#e4572e',ROU='#b63b17',PAP='#ece4d2',FIL='rgba(43,42,38,.18)',PALE='#b7ae99';
+const INK='#2b2a26',MUT='#6b665a',VER='#e4572e',PAP='#ece4d2',FIL='rgba(43,42,38,.18)',PALE='#b7ae99';
 const CHB='<svg class="ch" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 
 /* ---------- nombres et dates ---------- */
@@ -274,7 +274,6 @@ function brancher(d){
   for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{s=null;});}
 // l'app se recharge (revoir un trou, changer de langue) : au retour, nav.js rouvre la page et elle se retrouve comme on l'avait laissée
 addEventListener('pagehide',()=>{if(!page()||page().hidden)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
-window.TEE_MB=()=>fermer(true);
 function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,m.V);return m.y||0;}}catch(e){}return 0;}
 
 async function relire(y){
