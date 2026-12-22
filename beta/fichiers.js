@@ -47,6 +47,13 @@ const chemin=url=>new URL(url,location.href).pathname;
 // le fichier tel qu'il est sur le site, sans passer par les copies du navigateur (elles peuvent dater de 10 minutes)
 const surLeSite=c=>fetch(SITE+c,{cache:'no-store'});
 
+/* ---------- mètres vrais ----------
+   Les cartes sont dessinées avec 110 574 m par degré de latitude : c'est la valeur de l'équateur. Ailleurs un degré est plus long,
+   et les distances lues sur la carte étaient trop courtes (2 m sur 450 en France, 4 m sur 600 en Suède).
+   echelle : par combien multiplier l'est-ouest et le nord-sud d'une carte pour compter en vrais mètres (ellipsoïde du GPS). */
+export function echelle({lat0,mx,my}){const f=lat0*Math.PI/180;
+  return [(111412.84*Math.cos(f)-93.5*Math.cos(3*f))/mx,(111132.92-559.82*Math.cos(2*f)+1.175*Math.cos(4*f))/my];}
+
 /* ---------- lire un fichier de parcours ---------- */
 export async function lire(url){
   if(!DANS_APP)return fetch(url);
