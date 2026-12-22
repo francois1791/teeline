@@ -14,20 +14,17 @@ export const ECRANS = [
   { id: 'accueil', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
     await S.photo('accueil', 'Accueil, première visite');
-    if (await S.$('#lgB').count()) {   // le globe : absent d'une copie de l'app d'avant la traduction (--app)
-      await S.$('#lgB').click(); await S.$('#lgM').waitFor();
-      await S.photo('accueil-langue', 'Accueil : le menu de langue');
-      await S.$('#lgB').click();
-    }
-    await S.$('#pickList [data-act="all"]').last().click(); await S.$('#pickAll .hRow').first().waitFor();
-    await S.photo('liste-regions', 'Liste des parcours : les pays, les régions du pays du joueur');
+    await S.$('#pickList [data-act="all"]').click(); await S.$('#pickAll .hPy').first().waitFor(); await S.attendre(1200);
+    await S.photo('liste-pays', 'Liste des parcours : les pays');
+    await S.$('#pickAll .hPy').first().click(); await S.$('#pickAll .hRe').first().waitFor();
+    await S.photo('liste-regions', 'Un pays ouvert : ses régions');
     await S.$('#pickAll .hRe').first().click(); await S.$('#pickAll .hGf').first().waitFor();
     await S.photo('liste-region-ouverte', 'Une région ouverte : ses golfs, avec leur téléphone'); // toucher le téléphone lance l'appel : rien à photographier
     await S.$('#pickAll .hGf').first().click(); await S.$('#pickAll .hPc').first().waitFor();
     await S.photo('liste-golf-ouvert', 'Un golf ouvert : ses parcours');
     await S.$('#pickAll .hRe.op').click();                       // la région se referme
     await S.$('#pickAll .hPy').last().click(); await S.attendre(200); await S.$('#pickAll .hFoot').scrollIntoViewIfNeeded();
-    await S.photo('liste-pays', 'Un autre pays ouvert');
+    await S.photo('liste-autre-pays', 'Un autre pays ouvert');
     await S.$('#pickAll .hFind input').fill('bia');
     await S.photo('liste-recherche', 'Recherche d’un parcours');
     await S.$('#pickAll .hFind input').fill('zzz');
@@ -42,11 +39,26 @@ export const ECRANS = [
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
     await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
   } },
+  { id: 'decouvrir-membre', titre: 'Accueil', gps: false, async jouer(S) {
+    await S.accueil();
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.photo('decouvrir-espace-membre', 'Découvrir : l’Espace membre et « Devenir membre »');
+    // le bouton ouvre la connexion ; une fois connecté, on se retrouve sur l'accueil avec « Espace membre »
+    await S.$('#pickDec .dM .dFin').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
+    await S.photo('decouvrir-connexion', 'Se connecter, depuis Découvrir');
+    await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
+    await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor(); await S.$('#accLater').click();
+    await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
+    await S.photo('decouvrir-connecte', 'Accueil, connecté depuis Découvrir');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.photo('decouvrir-deja-membre', 'Découvrir : l’Espace membre, une fois connecté');
+  } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
-    await S.accueil(); await S.$('#pickList [data-g]').first().waitFor(); await S.attendre(400);
-    await S.photo('accueil-ici', 'Accueil, le joueur est sur un golf');
-    await S.$('#pickList [data-act="all"]').last().click(); await S.$('#pickAll .hRow').first().waitFor();
+    await S.accueil(); await S.attendre(400);   // l'accueil est le même au golf ou ailleurs : la position ne sert qu'à la liste
+    await S.$('#pickList [data-act="all"]').click(); await S.$('#pickAll .hRow').first().waitFor(); await S.attendre(1200);
     await S.photo('liste-pres', 'Liste des parcours, les plus proches d’abord');
   } },
 
@@ -154,44 +166,47 @@ export const ECRANS = [
     await S.photo('fin-partie', 'Partie terminée');
   } },
 
-  { id: 'connexion', titre: 'Espace membre', gps: false, async jouer(S) {
+  { id: 'reglages', titre: 'Réglages', gps: false, async jouer(S) {
     await S.accueil(); await S.compte();
-    await S.photo('membre', 'Espace membre : se connecter');
-    await S.$('#accMail').fill('nora'); await S.$('#accSend').click(); await S.$('#accBody .accMsg').waitFor();
-    await S.photo('membre-adresse', 'Adresse refusée');
-    await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
-    await S.photo('membre-code', 'Code envoyé par e-mail');
-    await S.$('#accCode').fill('000000'); await S.$('#accBody .accMsg').waitFor();
-    await S.photo('membre-code-faux', 'Code refusé');
-    await S.avancer(61e3); await S.attendre(1300); await S.$('#accRe').click(); await S.$('#accBody .accMsg.ok').waitFor();
-    await S.photo('membre-code-renvoye', 'Nouveau code envoyé');
-    await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor();
-    await S.photo('membre-face-id', 'Bienvenue : activer Face ID');
-    await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
-    await S.photo('membre-face-id-annule', 'Face ID : opération annulée');
-    await S.$('#accLater').click(); await S.$('#accMP').waitFor();
-    await S.photo('compte-nouveau', 'Mon compte, nouveau membre');
-    await S.$('#accMP').click(); await S.$('#mp .mpVide').waitFor(); await S.attendre(800);
-    await S.photo('historique-vide', 'Historique sans partie');
-    await S.$('#mpStats').click(); await S.$('#stBody .stVide').waitFor(); await S.attendre(900);
-    await S.photo('statistiques-vide', 'Statistiques sans partie');
-    await S.$('#stX').click(); await S.$('#mpX').click(); await S.attendre(400);
-    await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
+    await S.photo('reglages', 'Réglages, sans compte');
+    await S.$('#accLg').click(); await S.$('#accBody [data-lg]').first().waitFor(); await S.attendre(400);
+    await S.photo('reglages-langue', 'Réglages : la langue');
+    await S.$('#accInf').click(); await S.$('#accBody .accPli a').first().waitFor(); await S.attendre(400);
+    await S.photo('reglages-credits', 'Réglages : crédits et mentions');
   } },
 
-  { id: 'compte', titre: 'Mon compte', gps: false, compte: 'camille', async jouer(S) {
+  { id: 'connexion', titre: 'Se connecter', gps: false, async jouer(S) {
+    await S.accueil(); await S.compte(); await S.$('#accIn').click(); await S.$('#accMail').waitFor(); await S.attendre(500);
+    await S.photo('connexion', 'Se connecter');
+    await S.$('#accMail').fill('nora'); await S.$('#accSend').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('connexion-adresse', 'Adresse refusée');
+    await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
+    await S.photo('connexion-code', 'Code envoyé par e-mail');
+    await S.$('#accCode').fill('000000'); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('connexion-code-faux', 'Code refusé');
+    await S.avancer(61e3); await S.attendre(1300); await S.$('#accRe').click(); await S.$('#accBody .accMsg.ok').waitFor();
+    await S.photo('connexion-code-renvoye', 'Nouveau code envoyé');
+    await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor();
+    await S.photo('connexion-face-id', 'Activer Face ID');
+    await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
+    await S.photo('connexion-face-id-annule', 'Face ID : opération annulée');
+    // connecté : les réglages se ferment, « Espace membre » arrive sur l'accueil
+    await S.$('#accLater').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
+    await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
+    await membre(S, '#pickMb .mbV');
+    await S.photo('membre-vide', 'Espace membre sans partie');
+  } },
+
+  { id: 'compte', titre: 'Réglages d’un membre', gps: false, compte: 'camille', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
     await S.photo('accueil-membre', 'Accueil, membre connecté');
     await S.compte();
-    await S.photos('compte', 'Mon compte', '#acc');
-    await S.$('#accPs').click(); await S.$('#accPseudo').waitFor();
-    await S.photo('compte-pseudo', 'Pseudo');
+    await S.photos('reglages-membre', 'Réglages d’un membre', '#acc');
+    await S.$('#accPs').click(); await S.$('#accPseudo').waitFor(); await S.attendre(500);
+    await S.photo('reglages-pseudo', 'Pseudo');
     await S.$('#accPseudo').fill(''); await S.$('#accPsOk').click(); await S.$('#accBody .accMsg').waitFor();
-    await S.photo('compte-pseudo-vide', 'Pseudo : champ vide');
-    await S.$('#accHome').click();
-    await S.$('#accSty').click(); await S.$('#accBody .accStyR').first().waitFor(); await S.attendre(700);
-    await S.photo('compte-style', 'Style de la carte');
-    await S.$('#accX').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor();
+    await S.photo('reglages-pseudo-vide', 'Pseudo : champ vide');
+    await S.$('#accX').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
     await S.photo('signaler', 'Signaler un problème');
     await S.$('#accBugOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('signaler-vide', 'Signaler un problème : rien d’écrit');
@@ -203,48 +218,51 @@ export const ECRANS = [
     await S.photo('contributeur-3', 'Devenir contributeur : la validation');
     await S.$('#accCtbOk').click(); await S.$('#accBody .accCtbW').waitFor();
     await S.photo('contributeur-demande', 'Demande de contributeur envoyée');
-    await S.$('#accHome').click(); await S.$('#accBug').click();
-    await S.$('#accBugT').fill('Le chiffre du trou 7 est trop petit au soleil.'); await S.$('#accBugOk').click(); await S.$('#accBody .accMsg.ok').waitFor(); await S.defiler('#acc', 'bas');
+    await S.$('#accX').click(); await S.$('#accBugT').waitFor();
+    await S.$('#accBugT').fill('Le chiffre du trou 7 est trop petit au soleil.'); await S.$('#accBugOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('signaler-merci', 'Signalement envoyé');
-    await S.$('#accDel').click(); await S.$('#accDelTx').waitFor();
-    await S.photo('supprimer-compte', 'Supprimer mon compte');
-    await S.$('#accDelNo').click();
-    await S.$('#accMP').click(); await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
-    await S.photo('historique', 'Historique des parties');
-    await S.$('#mp .mpCard').first().click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
-    await S.photos('historique-partie', 'Une partie, trou par trou', '#mp');
+    await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
+    await S.photo('supprimer-compte', 'Supprimer le compte');
+    await S.$('#accDelNo').click(); await S.$('#accX').click();
+    await membre(S, '#mb-je .mbAb');
+    await S.photos('membre', 'Espace membre d’un membre', '#pick');
+    await S.$('#mb-je [data-a="abo"]').click(); await S.attendre(300);
+    await S.photo('membre-abonnement', 'Espace membre : l’abonnement');
+    await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
+    await S.photos('partie-detail', 'Une partie, trou par trou', '#mp');
     await S.$('#mpDelA').click(); await S.$('#mpDelNo').waitFor();
-    await S.photo('historique-supprimer', 'Supprimer une partie');
-    await S.$('#mpDelNo').click(); await S.$('#mpBack').click();
-    await S.$('#mpStats').click(); await S.$('#stAboB').waitFor(); await S.attendre(500); await S.$('#stAboB').click();
-    await S.photo('statistiques-apercu', 'Statistiques : aperçu du membre');
-    await S.$('#stX').click(); await S.$('#mpX').click(); await S.attendre(300);
+    await S.photo('partie-supprimer', 'Supprimer une partie');
+    await S.$('#mpDelNo').click(); await S.$('#mpX').click();
+    await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
     // le mot à taper pour confirmer est lu dans la page : il change avec la langue
     await S.compte(); await S.$('#accDel').click();
-    await S.$('#accDelTx').fill((await S.$('#accBody .accTxt b').textContent()).trim()); await S.$('#accDelOk').click(); await S.$('#accMail').waitFor();
+    await S.$('#accDelTx').fill((await S.$('#accBody p b').last().textContent()).trim()); await S.$('#accDelOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('compte-supprime', 'Compte supprimé');
   } },
 
-  { id: 'abonne', titre: 'Historique et statistiques', gps: false, compte: 'alex', async jouer(S) {
+  { id: 'abonne', titre: 'Espace membre', gps: false, compte: 'alex', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
-    await S.page.evaluate(() => import('./mesparties.js').then(m => m.ouvrir()));   // l'accueil « La ligne » n'a plus de ligne « Ton jeu » : l'historique s'ouvre par l'espace membre await S.$('#mp .mpCard').first().waitFor(); await S.attendre(400);
-    await S.photos('historique-abonne', 'Historique d’un abonné', '#mp');
-    await S.$('#mp .mpCard').first().click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
-    await S.photos('historique-partie-clubs', 'Une partie, club par club', '#mp');
+    await membre(S, '#mbTr .mbBa');
+    await S.photos('membre-abonne', 'Espace membre d’un abonné', '#pick');
+    await S.defiler('#pick', 'haut');
+    await S.$('#mb-sc [data-a="menu"][data-v="golf"]').click(); await S.attendre(500);
+    await S.photo('membre-parcours', 'Espace membre : choisir un parcours');
+    await S.$('#mb-sc [data-a="menu"][data-v="n"]').click(); await S.attendre(500);
+    await S.photo('membre-periode', 'Espace membre : choisir les parties');
+    await S.$('#mb-sc [data-a="menu"][data-v="n"]').click();
+    await S.$('#mb-je [data-a="jeu"]').first().click(); await S.attendre(500);
+    await S.photo('membre-mesure', 'Espace membre : une mesure ouverte');
+    await S.$('#mb-cl [data-a="club"]:not([disabled])').first().click(); await S.attendre(500);
+    await S.photo('membre-club', 'Espace membre : un club ouvert');
+    await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
+    await S.photos('partie-detail-clubs', 'Une partie, club par club', '#mp');
     await S.defiler('#mp', 'haut'); await S.$('#mp .mpRow').first().click();
     await S.page.waitForFunction(() => document.body.classList.contains('review'), null, { timeout: 90000 }); await S.attendre(2500);
     await S.photo('revoir-trou', 'Revoir un trou sur la carte');
+    // l'app se recharge en quittant la carte : la partie et, dessous, l'espace membre sont là où on les avait laissés
     await S.$('#revBack').click(); await S.$('#mp .mpRow').first().waitFor({ timeout: 60000 });
-    await S.$('#mpBack').click(); await S.$('#mpStats').click(); await S.$('#stBody .stL').first().waitFor({ timeout: 30000 }); await S.attendre(600);
-    await S.photos('statistiques-resume', 'Statistiques : résumé', '#st');
-    for (const [t, nom, titre] of [['clu', 'clubs', 'Statistiques : clubs'], ['tro', 'trous', 'Statistiques : trous'], ['evo', 'evolution', 'Statistiques : évolution']]) {
-      await S.$(`#st .stTab[data-t="${t}"]`).click(); await S.attendre(700);
-      await S.photos('statistiques-' + nom, titre, '#st');
-    }
-    await S.defiler('#st', 'haut'); await S.page.evaluate(() => document.querySelector('#stBody [data-pt]')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))); await S.attendre(400);
-    await S.photo('statistiques-evolution-point', 'Statistiques : une partie sur la courbe');
-    await S.$('#stBody [data-pc]').first().click(); await S.attendre(400);
-    await S.photo('statistiques-parcours', 'Statistiques : choisir un parcours');
+    await S.$('#mpX').click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(600);
+    await S.photo('membre-retour', 'Espace membre, au retour de la carte');
   } },
 
   { id: 'clubs', titre: 'Pendant la partie', compte: 'alex', async jouer(S) {
@@ -266,7 +284,7 @@ export const ECRANS = [
     await S.$('#pickVip .vBand').click(); await S.$('#vipM .vRow').first().waitFor(); await S.attendre(400);
     await S.photos('vip-releves', 'Mes relevés', '#vipM');
     await S.$('#vMX').click(); await S.compte();
-    await S.photo('vip-compte', 'Mon compte d’un VIP contributeur');
+    await S.photo('vip-compte', 'Réglages d’un VIP contributeur');
     await S.$('#accX').click();
     await S.parcours('phare'); await S.partie(); await S.attendre(1200);
     await S.gps('phare', 1, -4, 2, 3);
@@ -296,7 +314,7 @@ export const ECRANS = [
     await S.accueil(); await S.$('#pickVip .vBand').waitFor({ timeout: 15000 });
     await S.photo('master-accueil', 'Accueil du master : relevés à valider');
     await S.compte();
-    await S.photo('master-compte', 'Mon compte du master');
+    await S.photo('master-compte', 'Réglages du master');
     await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
     await S.photos('master-demandes', 'Demandes de relevés', '#vipM');
     await S.defiler('#vipM', 'haut'); await S.$('#vipM [data-r]').first().click(); await S.$('#vVal').waitFor(); await S.attendre(1500);
@@ -317,7 +335,7 @@ export const ECRANS = [
     await S.photo('master-retirer', 'Retirer le statut');
     await S.$('#vCfNo').click(); await S.$('#vQ').fill('zzz'); await S.$('#vipM .vEmpty').waitFor();
     await S.photo('master-recherche-vide', 'Recherche d’un joueur sans résultat');
-    await S.$('#vMX').click(); await S.$('#accX').click().catch(() => {});
+    await S.$('#vMX').click();
     // en partie : le master peut poser un repère à la main, sans GPS
     await S.parcours('phare'); await S.partie(); await S.attendre(1200);
     await S.menu('edit'); await S.$('#vGo').click(); await S.$('#vipSh [data-m="main"]').click(); await S.attendre(1200);
@@ -333,3 +351,6 @@ export const ECRANS = [
 async function dernierePartie(S) {
   await S.attendre(1500);
 }
+
+// l'espace membre s'ouvre en animation, puis se remplit quand les parties sont lues
+async function membre(S, pret) { await S.$('#pickList [data-act="membre"]').click(); await S.$(pret).first().waitFor({ timeout: 30000 }); await S.attendre(1300); }

@@ -16,10 +16,10 @@ RACINE = os.path.dirname(ICI)
 # fichiers de l'app copiés tels quels, puis corrigés ci-dessous
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
-       'conditions.html', 'mesparties.js', 'nav.js', 'langue.js', 'langues/en.js',
+       'conditions.html', 'membre.js', 'mesparties.js', 'nav.js', 'langue.js', 'langues/en.js',
        'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'decouvrir.js', 'decouvrir-scenes.js',
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES] + \
-      [f'img/decouvrir/{n}.jpg' for n in ('trou', 'green', 'parcours')]  # images de la page Découvrir
+      [f'img/decouvrir/{n}.jpg' for n in ('trou', 'green', 'parcours', 'style-sauge', 'style-carnet', 'style-lisere', 'style-talus')]  # images de la page Découvrir
 
 # dans la bêta, les données, les tracés, les polices et les bibliothèques sont un cran plus haut
 CHEMINS = {
@@ -42,7 +42,7 @@ CHEMINS = {
 
 # ce que le service worker de l'app principale garde pour jouer sans réseau sur le parcours
 POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700']
-CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js', 'clubs.js', 'parties.js', 'mesparties.js', 'statistiques.js', 'vip.js',
+CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'compte.js', 'clubs.js', 'parties.js', 'membre.js', 'mesparties.js', 'statistiques.js', 'vip.js',
          'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
          'traces/phare.svg', 'traces/ilbarritz.svg', 'traces/chiberta.svg', 'traces/imperatrice.svg',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \

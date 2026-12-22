@@ -5,11 +5,13 @@ ac
 acc
 all
 ameliorer
+an
 ancien
 ao
 ap
 app
 apple
+approches
 aquarelle
 armed
 att
@@ -39,6 +41,7 @@ ce
 celadon
 center
 centripetal
+ch
 charge
 chart
 chev
@@ -54,10 +57,12 @@ clubs
 co
 code
 cont
+cote
 cotes
 coup
 coups
 course
+court
 cpt
 cred
 ctb
@@ -71,6 +76,7 @@ dem
 demo
 dep
 depart
+departs
 der
 devenir
 devers
@@ -83,13 +89,16 @@ double
 dpxq
 dr
 drapeau
+drive
 driver
 drop
 ecoulement
 ecran
+em
 email
 en
 encre
+end
 envoye
 er
 essences
@@ -113,12 +122,15 @@ flow
 forwards
 fr
 free
+fw
 game
 geolocation
+gir
 gl
 glide
 go
 gol
+golf
 gps
 grain
 grass
@@ -134,12 +146,15 @@ herbe
 hidden
 historique
 hybride
+impacts
 implicit
 in
 inbox
+inf
 ink
 instant
 inv
+je
 jeu
 jo
 keydown
@@ -147,6 +162,7 @@ km
 last
 left
 lehmann
+lg
 li
 lidar
 ligne
@@ -156,6 +172,8 @@ list
 liste
 live
 local
+login
+long
 lp
 main
 major
@@ -169,6 +187,7 @@ mesure
 mesurer
 mi
 mid
+middle
 minor
 mousse
 mow
@@ -192,10 +211,14 @@ open
 or
 originale
 out
+pa
 par
 parcours
 partie
+pc
 pd
+pe
+pen
 penalite
 penalites
 pentes
@@ -212,6 +235,7 @@ pointerleave
 pointermove
 pointerup
 pointille
+pq
 pr
 preparer
 pret
@@ -220,6 +244,7 @@ ps
 pt
 put
 putter
+putts
 px
 quitter
 re
@@ -245,6 +270,7 @@ rs
 sand
 sans
 sauge
+sauves
 sc
 scallop
 screen
@@ -270,6 +296,7 @@ sy
 ta
 talus
 tanaka
+td
 tee
 tg
 tonte
@@ -291,6 +318,7 @@ tshadow
 tufts
 two
 tz
+un
 up
 uv
 ve
@@ -299,6 +327,7 @@ verrou
 vide
 vip
 vl
+vo
 water
 waves
 wedge
@@ -307,3 +336,5 @@ white
 wood
 yards
 yd
+za
+zb

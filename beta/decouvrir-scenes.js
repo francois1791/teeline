@@ -9,7 +9,6 @@
 //   f.vu('.a', [[2,5]])                visible de 2 à 5 s
 //   f.doigt([{t:3,x:80,y:120}])        un toucher ; h = durée de l'appui, x2 / y2 = où le doigt glisse
 //   f.pas('.a', [t0,t1,…], hauteur)    une colonne de nombres qui avance d'un cran à chaque temps
-import {court} from './clubs.js';
 const W=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',LN='rgba(43,42,38,.28)',VERT='#3f6b3a',GRIS='#aaa392';
 const n=m=>TeeU.n(m),u=()=>TeeU.u,IMG='img/decouvrir/';
 const CHV='<svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="#6b665a" stroke-width="1.3"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>';
@@ -59,250 +58,188 @@ const PANNEAU=(y,h,vals,{note,fin}={})=>B(0,y,W,h,'dPan',`background:${IK};color
 const appui=(f,t,{reste=5,T}={})=>{f('.f',[[t,{sx:0,o:1}],[t+.7,{sx:1}],[t+.86,{o:0}],[t+.9,{sx:0}]]);f('.av',[[t+.7,{o:1}],[t+.72,{o:0}]]);f('.ap',[[t+.7,{o:0}],[t+.72,{o:1}]]);f('.re',[[t+.7,{sx:1}],[t+.7+reste,{sx:0}]]);};
 
 /* ---------- les scènes ---------- */
+// Une scène montre UNE idée : un geste et ce qu'il produit. Le reste se lit dans le texte du sujet.
 export const SCENES={};
 
 /* 1 · Jouer */
-SCENES.parcours=()=>{const R=40,lig=(y,t,cl,{cap,in:i=0,s,chv=1}={})=>B(0,y,W,R,cl,'',(cap?CAP(20+i,13,t,{c:IK,s:12}):X(20+i,s?5:10,t,{f:1,s:17})+(s?CAP(20+i,24,s,{s:9}):''))+(chv?B(W-29,13,9,14,'','',CHV):'')+L(20,R-1,W-40));
-  return {h:384,T:10,fixe:7.6,alt:tt('La liste s’ouvre de pays en région jusqu’à un golf, puis une ligne glisse et l’étoile des favoris apparaît.'),
-  html:B(20,18,W-40,42,'',`border:1px solid ${IK}`,`<svg width="14" height="14" viewBox="0 0 14 14" style="left:14px;top:13px" fill="none" stroke="${IK}" stroke-width="1.3"><rect x="1" y="1" width="8" height="8"/><path d="m9 9 4 4"/></svg>`+X(40,12,tt('Golf, ville, région'),{c:'#8f897b'}))
-   +L(20,76,W-40,IK)+FEN(0,77,W,307,
-     lig(0,TeeL.nom('France'),'',{cap:1})
-     +B(0,R,W,R*3,'reg','opacity:0',lig(0,TeeL.nom('Bretagne'),'',{in:14})+lig(R,TeeL.nom('Nouvelle-Aquitaine'),'',{in:14})
-        +B(0,R*2,W,R*2,'gol','opacity:0',B(W-76,0,56,R-1,'','',`<svg width="20" height="20" viewBox="0 0 20 20" style="left:18px;top:10px"><path class="et" d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.7l-5.1 2.9L6 11.8l-4.3-4 5.8-.7z" fill="${PP}" stroke="${AC}" stroke-width="1.3" stroke-linejoin="round"/></svg>`)
-          +lig(0,'Le Phare','ph',{in:28,s:'Biarritz',chv:0})+lig(R,'L’Impératrice','',{in:28,s:'Biarritz',chv:0}))
-        +B(0,R*2,W,R,'occ','',lig(0,TeeL.nom('Occitanie'),'',{in:14})))
-     +B(0,R,W,R*3,'aut','',lig(0,TeeL.nom('Allemagne'),'',{cap:1})+lig(R,TeeL.nom('Espagne'),'',{cap:1})+lig(R*2,TeeL.nom('Île Maurice'),'',{cap:1})))
-   +'<div class="dDo"></div>',
-  film(f){f('.aut',[[1.6,{y:0}],[2,{y:R*3}],[3.6,{y:R*3}],[4,{y:R*5}]]);f('.reg',[[1.7,{o:0}],[2.1,{o:1}]]);f('.occ',[[3.6,{y:0}],[4,{y:R*2}]]);f('.gol',[[3.7,{o:0}],[4.1,{o:1}]]);
-    f('.ph',[[5.6,{x:0}],[6.1,{x:-58}],[7.9,{x:-58}],[8.2,{x:0}]]);f('.et',[[6.95,{fill:PP}],[7.05,{fill:AC}]]);
-    f.doigt([{t:1.5,x:120,y:97},{t:3.5,x:130,y:177},{t:5.6,x:200,y:217,h:.5,x2:142},{t:6.9,x:269,y:217}]);}};};
+SCENES.parcours=()=>{const R=44,lig=(y,t,cl,{cap,in:i=0,s,chv=1}={})=>B(0,y,W,R,cl,'',(cap?CAP(20+i,15,t,{c:IK,s:12}):X(20+i,s?6:12,t,{f:1,s:17})+(s?CAP(20+i,27,s,{s:9}):''))+(chv?B(W-29,15,9,14,'','',CHV):'')+L(20,R-1,W-40));
+  return {h:R*7+14,T:7.8,fixe:5.6,alt:tt('Une région s’ouvre sur ses golfs. Une ligne glisse vers la gauche et l’étoile des favoris apparaît.'),
+  html:FEN(0,7,W,R*7,
+     lig(0,TeeL.nom('France'),'',{cap:1})+lig(R,TeeL.nom('Bretagne'),'',{in:14})+lig(R*2,TeeL.nom('Nouvelle-Aquitaine'),'',{in:14})
+     +B(0,R*3,W,R*2,'gol','opacity:0',B(W-76,0,56,R-1,'','',`<svg width="20" height="20" viewBox="0 0 20 20" style="left:18px;top:12px"><path class="et" d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.7l-5.1 2.9L6 11.8l-4.3-4 5.8-.7z" fill="${PP}" stroke="${AC}" stroke-width="1.3" stroke-linejoin="round"/></svg>`)
+        +lig(0,'Le Phare','ph',{in:28,s:'Biarritz',chv:0})+lig(R,'L’Impératrice','',{in:28,s:'Biarritz',chv:0}))
+     +B(0,R*3,W,R*4,'aut',`background:${PP}`,lig(0,TeeL.nom('Occitanie'),'',{in:14})+lig(R,TeeL.nom('Espagne'),'',{cap:1})+lig(R*2,TeeL.nom('Allemagne'),'',{cap:1})+lig(R*3,TeeL.nom('Île Maurice'),'',{cap:1})))
+   +`<style>.dSi .ph{background:${PP}}</style><div class="dDo"></div>`,
+  film(f){f('.aut',[[1.3,{y:0}],[1.8,{y:R*2}]]);f('.gol',[[1.3,{o:0}],[1.7,{o:1}]]);
+    f('.ph',[[3.5,{x:0}],[4.1,{x:-58}],[6.3,{x:-58}],[6.6,{x:0}]]);f('.et',[[5.15,{fill:PP}],[5.25,{fill:AC}]]);
+    f.doigt([{t:1.2,x:150,y:7+R*2.5},{t:3.5,x:210,y:7+R*3.5,h:.6,x2:152},{t:5.1,x:269,y:7+R*3.5}]);}};};
 
-SCENES.preparer=()=>{const c=[['#fff',tt('Blancs')],['#f2c230',tt('Jaunes')],['#2b6fd6',tt('Bleus')],['#d6362b',tt('Rouges')]],q=(W-136)/4;
-  return {h:404,T:10,fixe:7.2,alt:tt('Le nombre de trous, le premier trou et la couleur des repères se choisissent, puis « Départ » lance la partie.'),
-  html:FEN(0,0,W,196,`<img src="${IMG}parcours.jpg" width="${W}" height="424" alt="" class="im" style="top:-8px">`)+L(0,196,W,IK)
-   +DBL(18,208,W-36)
-   +CAP(18,225,tt('Trous'))+X(158,224,'18',{m:1})+X(256,224,'9',{m:1})+L(18,248,W-36)
-   +CAP(18,263,tt('1er trou'))+X(158,262,'1',{m:1})+X(256,262,'10',{m:1})+L(18,286,W-36)
-   +B(110,210,97,39,'t18',`border:2px solid ${IK}`)+B(110,248,97,39,'t1',`border:2px solid ${IK}`)
-   +CAP(18,306,tt('Repères'))
-   +c.map(([k,t],i)=>B(118+q*i,292,q,44,'','',B(q/2-6,6,12,12,'',`background:${k};border:1px solid ${IK}`)+CAP(0,26,t,{s:7.5,k:.04,st:`width:${q}px;text-align:center;`}))).join('')
-   +B(118,289,q,47,'rp',`border:2px solid ${IK}`)+DBL(18,338,W-36)+BTN(18,350,W-36,42,ttc('lancer','Départ'),1,'go')+'<div class="dDo"></div>',
-  film(f){f('.im',[[0,{y:0}],[4.4,{y:0}],[5.6,{y:-190}]]);
-    f('.t18',[[1.75,{x:0}],[2,{x:97}],[3.05,{x:97}],[3.3,{x:0}]]);f('.t1',[[4.35,{x:0}],[4.6,{x:97}]]);f('.rp',[[5.85,{x:0}],[6.1,{x:q}]]);f('.go',[[7.9,{o:1}],[8,{o:.7}],[8.15,{o:1}]]);
-    f.doigt([{t:1.7,x:256,y:230},{t:3,x:158,y:230},{t:4.3,x:256,y:268},{t:5.8,x:118+q*1.5,y:312},{t:7.85,x:158,y:371}]);}};};
+SCENES.preparer=()=>{const c=[['#fff',tt('Blancs')],['#f2c230',tt('Jaunes')],['#2b6fd6',tt('Bleus')],['#d6362b',tt('Rouges')]],q=(W-136)/4,h=236,y=h+14;
+  return {h:h+208,T:7,fixe:4.4,alt:tt('On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.'),
+  html:`<img src="${IMG}parcours.jpg" width="${Math.round(h*950/1271)}" height="${h}" alt="" style="left:${(W-h*950/1271)/2}px;top:4px">`+L(0,h+4,W,IK)
+   +DBL(18,y,W-36)+CAP(18,y+16,tt('Trous'))+X(157,y+15,'18',{m:1})+X(252,y+15,'9',{m:1})+L(18,y+38,W-36)
+   +CAP(18,y+54,tt('1er trou'))+X(157,y+53,'1',{m:1})+X(252,y+53,'10',{m:1})+L(18,y+76,W-36)
+   +B(110,y+2,95,39,'t18',`border:2px solid ${IK}`)+B(110,y+40,95,39,'t1',`border:2px solid ${IK}`)
+   +CAP(18,y+96,tt('Repères'))
+   +c.map(([k,t],i)=>B(118+q*i,y+82,q,44,'','',B(q/2-6,6,12,12,'',`background:${k};border:1px solid ${IK}`)+CAP(0,26,t,{s:7.5,k:.04,st:`width:${q}px;text-align:center;`}))).join('')
+   +B(118,y+79,q,47,'rp',`border:2px solid ${IK}`)+DBL(18,y+128,W-36)+BTN(18,y+140,W-36,42,ttc('lancer','Départ'),1,'go')+'<div class="dDo"></div>',
+  film(f){f('.t18',[[1.35,{x:0}],[1.65,{x:94}]]);f('.rp',[[3.05,{x:0}],[3.35,{x:q}]]);f('.go',[[5.05,{o:1}],[5.15,{o:.7}],[5.35,{o:1}]]);
+    f.doigt([{t:1.3,x:252,y:y+21},{t:3,x:118+q*1.5,y:y+102},{t:5,x:158,y:y+161}]);}};};
 
-SCENES.ecran=()=>{const Z=[[1,3,10,8,121,38,tt('Le trou et son par')],[3,5,130,8,62,38,tt('La précision du GPS')],[5,7,143,182+BAS,36,32,tt('Vous')],[7,9,116,4+BAS,46,46,tt('Le drapeau')],[9,11,8,306,176,96,tt('La distance au drapeau')],[11,13,W-50,6,42,42,tt('Les autres fonctions')]];
-  return {h:470,T:13.6,fixe:10,alt:tt('Chaque élément de l’écran de jeu est entouré à son tour, avec son nom.'),
-  html:FEN(0,0,W,300,`<div style="left:0;top:${BAS}px">${TROU}${P0('',JOUEUR,...BAL)}${DRAP(...PIN)}</div>`)+TAG(12,10,[tt('Trou {0}',4),tt('Par {0}',4),GPS()],'tg')+PLUS()+PANNEAU(300,124,[n(metres(BAL,PIN))])
-   +B(0,0,W,424,'vl','background:rgba(236,228,210,.0)')+`<div class="cad" style="left:0;top:0;border:2px solid ${AC}"></div>`
-   +B(0,424,W,46,'',`background:${PP};border-top:1px solid ${IK}`,Z.map((z,i)=>X(W/2,14,z[6],{m:1,s:14,cl:'n'+i,st:'opacity:0;'})).join('')),
-  film(f){const K=[];Z.forEach(([a,b,x,y,w,h],i)=>{const v={left:x+'px',top:y+'px',width:w+'px',height:h+'px'};K.push([a+(i?.3:0),v],[b,v]);f.vu('.n'+i,[[a+.05,b-.15]],.2);});
-    f('.cad',[[0,{o:0,...K[0][1]}],[.8,{o:0}],[1.1,{o:1}],...K.slice(1),[13.1,{o:1}],[13.3,{o:0}]]);}};};
+// une fenêtre de lumière passe d'un élément à l'autre ; le reste de l'écran pâlit
+SCENES.ecran=()=>{const Z=[[0,300,W,124,tt('La distance au drapeau')],[141,182+BAS,40,36,tt('Vous')],[8,6,128,42,tt('Le trou et son par')],[W-52,4,46,46,tt('Les autres fonctions')]],P=2.5,D=.9;
+  return {h:476,T:D+P*4+.4,fixe:2.2,alt:tt('L’écran de jeu, éclairé partie par partie : la distance au drapeau, vous, le trou et son par, les autres fonctions.'),
+  html:B(0,0,W,424,'','overflow:hidden',FEN(0,0,W,300,`<div style="left:0;top:${BAS}px">${TROU}${P0('',JOUEUR,...BAL)}${DRAP(...PIN)}</div>`)+TAG(12,10,[tt('Trou {0}',4),tt('Par {0}',4),GPS()],'tg')+PLUS()+PANNEAU(300,124,[n(metres(BAL,PIN))])
+     +`<div class="cad" style="left:0;top:0;box-shadow:0 0 0 600px rgba(236,228,210,.8)"></div>`)
+   +L(0,424,W,IK)+Z.map((z,i)=>X(W/2,440,z[4],{m:1,f:1,s:18,cl:'n'+i,st:'opacity:0;'})).join(''),
+  film(f){const K=[];Z.forEach(([x,y,w,h],i)=>{const a=D+i*P,v={left:x+'px',top:y+'px',width:w+'px',height:h+'px'};if(i)K.push([a+.45,v]);else K.push([0,{o:0,...v}],[a,{o:0}],[a+.4,{o:1}]);K.push([a+P,v]);f.vu('.n'+i,[[a+.2,a+P-.1]],.2);});
+    f('.cad',[...K,[D+P*4+.2,{o:0}]]);}};};
 
-SCENES.gps=()=>{const E=[['','±18 m','#b0281e'],['','±7 m','#d99a2b'],['','GPS','#4f8a3c']],lg=[['transparent',tt('Pas de position sur ce golf')],['#b0281e',tt('Plus de 10 m')],['#d99a2b',tt('Entre 5 et 10 m')],['#4f8a3c',tt('5 m ou mieux')]];
-  const cel=(c,t)=>`<b style="background:${c};border-color:${c==='transparent'?'#8f897b':c}"></b>${t}`;
-  return {h:404,T:10.4,fixe:8.4,alt:tt('Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se précise sur la carte.'),
-  html:FEN(0,0,W,230,`<div style="left:0;top:-60px">${TROU}${P0('ce',`<div class="dPr"></div>`,...BAL)}${P0('jo',JOUEUR,...BAL)}</div>`)
-   +[cel('transparent','GPS'),...E.map(e=>cel(e[2],e[1]))].map((g,i)=>TAG(12,12,[tt('Trou {0}',4),tt('Par {0}',4),g],'e'+i)).join('')
-   +L(0,230,W,IK)+lg.map(([c,t],i)=>B(0,238+i*40,W,40,'','',B(22,14,12,12,'',`border-radius:50%;background:${c};border:1.4px solid ${c==='transparent'?'#8f897b':c}`)+X(48,12,t,{})+(i<3?L(20,39,W-40):''))).join('')
-   +B(12,240,W-24,37,'cd',`border:2px solid ${IK}`),
-  film(f){const t=[0,2.4,4.8,7.2,10.4];for(let i=0;i<4;i++)f.vu('.e'+i,[[t[i],t[i+1]]],.01);
-    f('.cd',t.slice(0,4).flatMap((a,i)=>[[a+(i?.25:0),{y:i*40}],[t[i+1],{y:i*40}]]));
-    f('.jo',[[2.4,{o:0}],[2.7,{o:1}],[4.8,{x:-9,y:7}],[5.1,{x:4,y:-3}],[7.2,{x:4,y:-3}],[7.5,{x:0,y:0}]]);f('.ce',[[2.4,{o:0,s:3.6}],[2.7,{o:1}],[4.8,{s:3.6,x:-9,y:7}],[5.2,{s:1.8,x:4,y:-3}],[7.2,{s:1.8}],[7.6,{s:.8,x:0,y:0}]]);}};};
+SCENES.gps=()=>{const E=[['transparent','GPS',tt('Pas de position')],['#b0281e','±18 m',tt('Plus de 10 m')],['#d99a2b','±7 m',tt('Entre 5 et 10 m')],['#4f8a3c','GPS',tt('5 m ou mieux')]],P=2.2,h=250;
+  return {h:h+70,T:P*4+.6,fixe:P*3+1.4,alt:tt('Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.'),
+  html:FEN(0,0,W,h,`<div style="left:0;top:-60px">${TROU}${P0('ce',`<div class="dPr"></div>`,...BAL)}${P0('jo',JOUEUR,...BAL)}</div>`)+L(0,h,W,IK)
+   +E.map(([c,g,t],i)=>{const r=c==='transparent'?'#8f897b':c;return B(0,0,W,h+70,'e'+i,i?'opacity:0':'',TAG(12,12,[tt('Trou {0}',4),tt('Par {0}',4),`<b style="background:${c};border-color:${r}"></b>${g}`])+B(18,h+27,16,16,'',`border-radius:50%;background:${c};border:1.6px solid ${r}`)+X(48,h+24,t,{f:1,s:18}));}).join(''),
+  film(f){E.forEach((_,i)=>f('.e'+i,[...(i?[[P*i-.01,{o:0}]]:[]),[P*i,{o:1}],...(i<3?[[P*(i+1)-.01,{o:1}],[P*(i+1),{o:0}]]:[])]));
+    f('.jo',[[P,{o:0,x:-9,y:7}],[P+.3,{o:1}],[P*2,{x:-9,y:7}],[P*2+.4,{x:4,y:-3}],[P*3,{x:4,y:-3}],[P*3+.4,{x:0,y:0}]]);f('.ce',[[P,{o:0,s:1,x:-9,y:7}],[P+.3,{o:1}],[P*2,{s:1,x:-9,y:7}],[P*2+.4,{s:.5,x:4,y:-3}],[P*3,{s:.5,x:4,y:-3}],[P*3+.4,{s:.22,x:0,y:0}]]);}};};
 
-SCENES.coup=()=>{const m=pasA(1.9,4.7),v=m.map(([,k])=>n(metres(entre(TEE,BAL,k),PIN))),c0=-(HT-300);
-  return {h:450,T:12,fixe:8,alt:tt('Le joueur marche jusqu’à sa balle, maintient le panneau du bas, et le coup est noté.'),
+SCENES.coup=()=>{const m=pasA(1.9,4.4),v=m.map(([,k])=>n(metres(entre(TEE,BAL,k),PIN))),c0=-(HT-300);
+  return {h:450,T:9.6,fixe:7.4,alt:tt('Le joueur marche jusqu’à sa balle, maintient le panneau du bas, et le coup est noté.'),
   html:FEN(0,0,W,300,B(0,0,W,HT,'cam','',TROU+TRAIT(TEE,BAL,'tr')+P0('jo',JOUEUR)+P0('ba',BALLE)+POINT(...BAL,1,'p1',1)+DRAP(...PIN)))
    +PANNEAU(300,150,v,{note:tt('{0}{1} coup noté',1,'er'),fin:v.at(-1)})+'<div class="dDo cl"></div>',
   film(f){f('.jo',[[0,xy(TEE)],...m.map(([t,k])=>[t,xy(entre(TEE,BAL,k))])]);f('.cam',[[0,{y:c0}],...m.map(([t,k])=>[t,{y:c0*(1-k)}])]);f.pas('.nb',m.map(e=>e[0]),52);
-    f('.ba',[[0,{...xy(TEE),o:0,s:1}],[.69,{o:0}],[.7,{o:1}],...vol(TEE,BAL,.7,1),[5.9,{o:1}],[5.95,{o:0}]]);appui(f,5.2);
-    f('.tr',[[5.95,{o:0,strokeDashoffset:1}],[6,{o:1}],[6.7,{strokeDashoffset:0}]]);f('.p1',[[5.95,{o:0}],[6.2,{o:1}]]);f.doigt([{t:5.2,x:238,y:372,h:.7}]);}};};
+    f('.ba',[[0,{...xy(TEE),o:0,s:1}],[.69,{o:0}],[.7,{o:1}],...vol(TEE,BAL,.7,1),[5.7,{o:1}],[5.75,{o:0}]]);appui(f,5);
+    f('.tr',[[5.75,{o:0,strokeDashoffset:1}],[5.8,{o:1}],[6.5,{strokeDashoffset:0}]]);f('.p1',[[5.75,{o:0}],[6,{o:1}]]);f.doigt([{t:5,x:238,y:372,h:.7}]);}};};
 
-const VPX=[158,175],K2=W/786;
-SCENES.finir=()=>{const PU=[164,226],h=285,GREEN=`<img src="${IMG}green.jpg" width="${W}" height="${h}" alt="">`;
-  return {h:435,T:13,fixe:10.8,alt:tt('Un putt est marqué, le panneau glisse vers la gauche, le drapeau vert est touché, puis le résultat du trou s’affiche.'),
-  html:FEN(0,0,W,h,GREEN+TRAIT([176,h],PU,'t2',h)+TRAIT(PU,VPX,'t3',h)+DRAP(...VPX)+POINT(...PU,3,'p3')+P0('jo',JOUEUR)+P0('ba',BALLE))
+const VPX=[158,175];
+SCENES.finir=()=>{const PU=[164,226],h=285,GREEN=`<img src="${IMG}green.jpg" width="${W}" height="${h}" alt="">`,fl='<path d="M0 5h24M20 1l4 4-4 4"/>';
+  return {h:h+150,T:8.8,fixe:7,alt:tt('La balle rentre. Le panneau glisse vers la gauche, le drapeau vert est touché, et le résultat du trou s’affiche.'),
+  html:FEN(0,0,W,h,GREEN+TRAIT([176,h],PU,'t2',h)+TRAIT(PU,VPX,'t3',h)+DRAP(...VPX)+POINT(...PU,3,'')+P0('jo',JOUEUR)+P0('ba',BALLE))
    +B(0,h,W,150,'fi',`background:${VERT};overflow:hidden`,`<svg width="30" height="38" viewBox="0 0 26 36" style="right:33px;top:54px"><path d="M4 33V3" stroke="${PP}" stroke-width="1.6"/><path d="M4.6 3c4-2 7 2 13 0v10c-6 2-9-2-13 0z" fill="${PP}"/></svg>`)
-   +B(0,h,W,150,'gl','',PANNEAU(0,150,[n(15),n(10),n(5),n(3),n(1)],{note:tt('{0}{1} coup noté',3,'e'),fin:n(15)}))
-   +B(0,h,W,150,'rs',`background:${PP};border-top:1px solid ${IK};opacity:0`,X(18,18,'4',{s:58,l:.9})+CAP(74,48,tt('Par'),{s:14,c:IK})+BTN(18,88,W-36,46,`${tt('Trou {0}',5)} <svg width="26" height="10" viewBox="0 0 26 10" fill="none" stroke="${PP}" style="position:static;margin-left:8px"><path d="M0 5h24M20 1l4 4-4 4"/></svg>`,1))
-   +B(0,0,W,435,'nx',`background:${PP};opacity:0`)+'<div class="dDo cl"></div>',
-  film(f){f('.jo',[[0,xy(PU)],[4.2,xy(PU)],[5.4,xy([VPX[0]+9,VPX[1]+9])]]);f('.t2',[[0,{strokeDashoffset:0}]]);f('.p3',[[1.75,{o:0}],[2,{o:1}]]);
-    f('.f',[[1.05,{sx:0,o:1}],[1.75,{sx:1}],[1.9,{o:0}]]);f('.av',[[1.75,{o:1}],[1.77,{o:0}],[4,{o:0}],[4.15,{o:1}]]);f('.ap',[[1.75,{o:0}],[1.77,{o:1}],[4,{o:1}],[4.1,{o:0}]]);f('.re',[[1.75,{sx:1}],[6.75,{sx:0}]]);
-    f('.ba',[[0,{...xy(PU),o:0,s:1}],[2.7,{o:0}],[2.75,{o:1}],[3.7,xy(VPX)],[3.8,{o:0}]]);
-    f.pas('.nb',[0,4.45,4.7,4.95,5.3],52);f('.gl',[[6.2,{x:0}],[6.7,{x:-96}]]);f('.t3',[[8.2,{strokeDashoffset:1,o:1}],[8.8,{strokeDashoffset:0}]]);
-    f('.rs',[[8.1,{o:0}],[8.35,{o:1}]]);f('.nx',[[11.6,{o:0}],[12,{o:1}]]);f.doigt([{t:1.05,x:238,y:350,h:.7},{t:6.2,x:250,y:350,h:.5,x2:160},{t:7.9,x:268,y:358},{t:11.3,x:158,y:396}]);}};};
+   +B(0,h,W,150,'gl','',PANNEAU(0,150,[n(5),n(3),n(1)])+`<svg width="30" height="10" viewBox="0 0 26 10" fill="none" stroke="${PP}" stroke-width="1.2" style="right:18px;top:90px;transform:scaleX(-1)">${fl}</svg>`)
+   +B(0,h,W,150,'rs',`background:${PP};border-top:1px solid ${IK};opacity:0`,X(18,18,'4',{s:58,l:.9})+CAP(74,48,tt('Par'),{s:14,c:IK})+BTN(18,88,W-36,46,`${tt('Trou {0}',5)} <svg width="26" height="10" viewBox="0 0 26 10" fill="none" stroke="${PP}" style="position:static;margin-left:8px">${fl}</svg>`,1))+'<div class="dDo cl"></div>',
+  film(f){f('.t2',[[0,{strokeDashoffset:0}]]);f('.ba',[[0,{...xy(PU),o:1}],[.9,xy(PU)],[1.9,xy(VPX)],[2,{o:0}]]);
+    f('.jo',[[0,xy([PU[0]+10,PU[1]+9])],[1.9,xy([PU[0]+10,PU[1]+9])],[2.9,xy([VPX[0]+9,VPX[1]+9])]]);f.pas('.nb',[0,2.3,2.7],52);
+    f('.gl',[[3.6,{x:0}],[4.2,{x:-96}]]);f('.t3',[[5.4,{strokeDashoffset:1,o:0}],[5.41,{o:1}],[6,{strokeDashoffset:0}]]);f('.rs',[[5.5,{o:0}],[5.8,{o:1}]]);
+    f.doigt([{t:3.6,x:250,y:h+65,h:.6,x2:154},{t:5.3,x:268,y:h+73}]);}};};
 
-SCENES.penalites=()=>{const O=[52,120],Z=[196,112],D=[176,150],y0=250,tu=(x,a,b,s)=>B(x,y0+42,(W-36)/2,92,'',`border:1px solid ${IK}`,s+CAP(0,54,a,{s:9.5,k:.08,c:IK,st:`width:${(W-38)/2}px;text-align:center;`})+CAP(0,70,b,{s:8.5,k:.08,st:`width:${(W-38)/2}px;text-align:center;`}));
-  return {h:434,T:14.4,fixe:4.8,alt:tt('Les deux pénalités : on rejoue du même endroit, ou on avance jusqu’au point de drop. À chaque fois le compte des coups monte de deux.'),
-  html:FEN(0,0,W,y0,`<div style="left:0;top:-4px">${TROU}${TRAIT(TEE,BAL,'')}${PIQUET(BAL[0]-15,BAL[1]+4,'q1','#faf7f0')}${PIQUET(Z[0],Z[1],'q2',AC)}${TRAIT(BAL,Z,'tz')}${POINT(...BAL,1,'')}${POINT(...D,tt('Drop'),'pd')}${P0('jo',JOUEUR)}${P0('ba',BALLE)}${DRAP(...PIN)}</div>`)
-   +B(0,y0,W,184,'',`background:${PP};border-top:1px solid ${IK}`)+CAP(18,y0+16,tt('Pénalité'))+CAP(W-50,y0+16,tt('Coups'),{r:1})+NB(W-40,y0+11,[1,2,3],'nb',{s:20,h:22,w:26,c:IK})
-   +tu(18,tt('Hors limites'),tt('Balle perdue'),PIQUET((W-38)/4,42,'','#faf7f0'))+tu(17+(W-36)/2,tt('Zone à pénalité'),tt('Injouable'),PIQUET((W-38)/4-9,42,'',AC)+PIQUET((W-38)/4+9,42,'','#f2c230'))
-   +B(18,y0+42,(W-36)/2,92,'c1',`border:2px solid ${AC};opacity:0`)+B(17+(W-36)/2,y0+42,(W-36)/2,92,'c2',`border:2px solid ${AC};opacity:0`)
-   +X(18,y0+146,tt('On rejoue du même endroit.'),{cl:'m1',s:12,st:'opacity:0;'})+X(18,y0+146,tt('On va au point de drop.'),{cl:'m2',s:12,st:'opacity:0;'})+'<div class="dDo"></div>',
-  film(f){f('.jo',[[0,xy(BAL)],[10.6,xy(BAL)],[11.8,xy(D)]]);
-    f('.ba',[[0,{...xy(BAL),o:0,s:1}],[.75,{o:0}],[.8,{o:1}],...vol(BAL,O,.8,1,-6),[2.6,{o:1}],[2.9,{o:0}],[7.5,{o:0,...xy(BAL)}],[7.6,{o:1}],...vol(BAL,Z,7.6,1,6),[9.9,{o:1}],[10.2,{o:0}]]);
-    f.pas('.nb',[0,3.4,3.9,6.8,9.9,10.4],22,[0,1,2,0,1,2]);f('.q1',[[3.4,{o:0,y:-8}],[3.7,{o:1,y:0}],[6.4,{o:1}],[6.7,{o:0}]]);f('.q2',[[9.9,{o:0,y:-8}],[10.2,{o:1,y:0}]]);f('.tz',[[9.9,{o:0,strokeDashoffset:1}],[10,{o:1}],[10.4,{strokeDashoffset:0}]]);
-    f('.pd',[[11.9,{o:0}],[12.2,{o:1}]]);f.vu('.c1',[[3.3,6.4]]);f.vu('.c2',[[9.8,13.9]]);f.vu('.m1',[[3.8,6.4]]);f.vu('.m2',[[10.3,13.9]]);f.doigt([{t:3.2,x:88,y:y0+88},{t:9.7,x:228,y:y0+88}]);}};};
+// le cas le plus fréquent, en entier : la balle est injouable, on avance jusqu'au point de drop
+SCENES.penalites=()=>{const Z=[196,122],D=[172,156],h=285,w2=(W-36)/2,m=pasA(3.4,4.8,8),v=m.map(([,k])=>n(metres(entre(Z,D,k),PIN))),tu=(x,a,b,s)=>B(x,46,w2,90,'',`border:1px solid ${IK}`,s+CAP(0,53,a,{s:9.5,k:.08,c:IK,st:`width:${w2-2}px;text-align:center;`})+CAP(0,69,b,{s:8.5,k:.08,st:`width:${w2-2}px;text-align:center;`}));
+  return {h:h+150,T:9.8,fixe:7.6,alt:tt('La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et maintient le panneau.'),
+  html:FEN(0,0,W,h,`<div style="left:0;top:10px">${TROU}${TRAIT(TEE,BAL,'')}${TRAIT(BAL,Z,'')}${TRAIT(Z,D,'td')}${PIQUET(Z[0]-15,Z[1]+4,'pq',AC)}${POINT(...BAL,1,'',1)}${POINT(...Z,2,'p2')}${P0('ba',BALLE,...Z)}${P0('jo',JOUEUR)}${POINT(...D,tt('Drop'),'pd')}${DRAP(...PIN)}</div>`)
+   +B(0,h,W,150,'','',PANNEAU(0,150,v,{note:tt('Drop noté'),fin:v.at(-1)})+CAP(W-18,28,tt('Drop ici'),{r:1,c:PP,cl:'av'}))
+   +B(0,h,W,150,'pe',`background:${PP};border-top:1px solid ${IK}`,CAP(18,18,tt('Pénalité'))+tu(18,tt('Hors limites'),tt('Balle perdue'),PIQUET(w2/2,42,'','#faf7f0'))+tu(17+w2,tt('Zone à pénalité'),tt('Injouable'),PIQUET(w2/2-9,42,'',AC)+PIQUET(w2/2+9,42,'','#f2c230'))+B(17+w2,46,w2,90,'ch',`border:2px solid ${IK};opacity:0`))+'<div class="dDo cl"></div>',
+  film(f){f('.jo',[[0,xy([Z[0]+9,Z[1]+9])],[3.4,xy([Z[0]+9,Z[1]+9])],...m.slice(1).map(([t,k])=>[t,xy(entre(Z,D,k))])]);
+    f('.ch',[[1.5,{o:0}],[1.6,{o:1}]]);f('.pe',[[1.9,{y:0}],[2.3,{y:152}]]);f('.pq',[[2,{o:0,y:-8}],[2.3,{o:1,y:0}]]);f('.ba',[[2,{o:1}],[2.2,{o:0}]]);f('.p2',[[2,{o:0}],[2.2,{o:1}]]);
+    f.pas('.nb',m.map(e=>e[0]),52);appui(f,5.4);f('.td',[[6.1,{o:0,strokeDashoffset:1}],[6.15,{o:1}],[6.6,{strokeDashoffset:0}]]);f('.pd',[[6.1,{o:0}],[6.4,{o:1}]]);
+    f.doigt([{t:1.5,x:18+w2*1.5,y:h+92},{t:5.4,x:238,y:h+72,h:.7}]);}};};
 
 /* 2 · En jeu */
-SCENES.carte=()=>{const PA=[5,3,5,4,3,4,4,3,4],CO=[5,3,6,4],cw=22,x0=68,cx=i=>x0+cw*i+cw/2,cel=(x,t,v,cl='',c=IK)=>CAP(x,30,t,{s:9,k:.1})+X(x,56,v,{cl,c});
-  return {h:330,T:11,fixe:8,alt:tt('La carte de score : le score, le temps, le vent, la nuit, puis un trou se remplit dans le tableau.'),
-  html:DBL(18,18,W-36)+cel(18,tt('Score'),'')+NB(18,54,['<span style="color:#b0281e">+1</span>',tt('Par')],'sc',{s:13,h:18,w:50,c:IK})+V(88,22,60)+cel(98,tt('Coups'),'')+NB(98,54,['18','20'],'co',{s:13,h:18,w:40,c:IK})+V(158,22,60)+cel(168,tt('Temps'),'0:52')+V(232,22,60)+cel(240,tt('Fin vers'),'18:10')+L(18,48,W-36)+DBL(18,82,W-36)
-   +B(18,102,W-36,66,'ve','',L(0,0,W-36,IK)+CAP(0,11,tt('Vent · dans le dos'),{s:9,k:.1})+X(0,36,`<span style="color:${AC}">↑</span> ${TeeU.v(19)} ${TeeU.uv}`,{})+V(158,0,66)+CAP(168,11,tt('Nuit dans {0}','2 h 20'),{s:9,k:.1})+X(168,36,'18:42',{})+L(0,28,W-36)+L(0,65,W-36,IK))
+SCENES.carte=()=>{const PA=[5,3,5,4,3,4,4,3,4],CO=[5,3,6,4],cw=(W-86)/9,x0=68,cx=i=>x0+cw*i+cw/2,cel=(x,t,v)=>CAP(x,30,t,{s:9,k:.1})+(v?X(x,56,v):'');
+  return {h:320,T:6.8,fixe:4,alt:tt('Un coup s’écrit dans la carte de score, et le score se met à jour.'),
+  html:DBL(18,18,W-36)+cel(18,tt('Score'))+NB(18,54,['<span style="color:#b0281e">+1</span>',tt('Par')],'sc',{s:13,h:18,w:50,c:IK})+V(88,22,60)+cel(98,tt('Coups'))+NB(98,54,['18','20'],'co',{s:13,h:18,w:40,c:IK})+V(158,22,60)+cel(168,tt('Temps'),'0:52')+V(232,22,60)+cel(240,tt('Fin vers'),'18:10')+L(18,48,W-36)+DBL(18,82,W-36)
+   +B(18,102,W-36,66,'','',L(0,0,W-36,IK)+CAP(0,11,tt('Vent · dans le dos'),{s:9,k:.1})+X(0,36,`<span style="color:${AC}">↑</span> ${TeeU.v(19)} ${TeeU.uv}`,{})+V(158,0,66)+CAP(168,11,tt('Nuit dans {0}','2 h 20'),{s:9,k:.1})+X(168,36,'18:42',{})+L(0,28,W-36)+L(0,65,W-36,IK))
    +DBL(18,190,W-36)+[[tt('Trou'),PA.map((_,i)=>i+1),MU],[tt('Par'),PA,IK],[tt('Coups'),PA.map((_,i)=>CO[i]||'·'),IK]].map(([t,v,c],r)=>CAP(18,204+r*36,t,{s:9,k:.1})+v.map((k,i)=>X(cx(i),202+r*36,i===4&&r===2?'':k,{m:1,c})).join('')+(r<2?L(18,228+r*36,W-36):'')).join('')
    +X(cx(4),274,'·',{m:1,cl:'v0'})+X(cx(4),274,'2',{m:1,cl:'v1',c:'#3a6e2c',w:600,st:'opacity:0;'})+Array.from({length:9},(_,i)=>V(x0+cw*i,194,106)).join('')+DBL(18,302,W-36)
-   +B(cx(4)-12,266,24,34,'cu',`border:2px solid ${IK}`)+B(12,12,W-24,80,'k0',`border:2px solid ${AC};opacity:0`)+B(12,96,W-24,78,'k1',`border:2px solid ${AC};opacity:0`)+'<div class="dDo"></div>',
-  film(f){f.vu('.k0',[[.8,2.6]]);f.vu('.k1',[[3,4.8]]);f('.v0',[[5.7,{o:1}],[5.8,{o:0}]]);f('.v1',[[5.8,{o:0}],[6.1,{o:1}]]);f.pas('.co',[0,5.8],18);f.pas('.sc',[0,5.8],18);f('.cu',[[6.6,{x:0}],[6.9,{x:cw}],[8.5,{x:cw}],[8.7,{x:cw*3}]]);f.doigt([{t:8.4,x:cx(7),y:209}]);}};};
+   +B(cx(4)-cw/2,266,cw+1,34,'cu',`border:2px solid ${IK}`)+B(12,12,142,80,'k0',`border:2px solid ${AC};opacity:0`),
+  film(f){f('.v0',[[1.5,{o:1}],[1.6,{o:0}]]);f('.v1',[[1.6,{o:0}],[1.9,{o:1}]]);f.pas('.co',[0,2.9],18);f.pas('.sc',[0,2.9],18);f.vu('.k0',[[2.5,4.6]]);f('.cu',[[5,{x:0}],[5.3,{x:cw}]]);}};};
 
-SCENES.mesurer=()=>{const h=374,k=.87,c=q=>[W*(1-k)+q[0]*k,q[1]*k+2],mm=(a,b)=>n(metres(a,b)/k)+' '+u(),tee=c(TEE),pin=c(PIN),me=c(BAL),p0=entre(me,pin,.45),p1=[me[0]-8,me[1]-90],p2=entre(tee,pin,.42),o3=[206,244],p3=[150,140],seg=[tt('Moi'),tt('Départ'),tt('Libre')],w=(W-36)/3;
-  // une suite de moments : [temps, origine, point]
-  const M=[[0,me,p0],[1.6,me,p0],[3,me,p1],[4.6,me,p1],[5,tee,p2],[7.4,tee,p2],[7.8,o3,p2],[8.4,o3,p2],[9.6,o3,p3],[13,o3,p3]],N=[];
-  for(let i=1;i<M.length;i++)for(let j=0;j<6;j++){const k=j/6;N.push([M[i-1][0]+(M[i][0]-M[i-1][0])*k,entre(M[i-1][1],M[i][1],k),entre(M[i-1][2],M[i][2],k)]);}
-  const pt=[pin[0],pin[1]];
-  return {h:h+58,T:13,fixe:4,alt:tt('Un point glisse sur la carte ; la distance jusqu’à lui et la distance jusqu’au drapeau changent. Puis l’origine passe au départ, puis à un point libre.'),
-  html:FEN(0,0,W,h,`<div style="left:${W*(1-k)}px;top:2px;width:${W}px;height:${HT}px;transform:scale(${k});transform-origin:0 0">${TROU}</div>`+P0('',JOUEUR,...me)+`<svg width="${W}" height="${h}" style="left:0;top:0"><g class="ar" fill="none" stroke="${IK}" stroke-opacity=".45" stroke-dasharray="2 4"><circle cx="0" cy="0" r="${50*PXM*k}"/><circle cx="0" cy="0" r="${100*PXM*k}"/></g></svg>`
-     +'<div class="l1 dLi"></div><div class="l2 dLi"></div>'+DRAP(...pin)+P0('or',`<div class="dOr"></div>`)+P0('po',`<div class="dVi"></div>`)
-     +P0('e1',`<div class="dEt">${COL(N.map(q=>mm(q[1],q[2])),'n1',22)}</div>`)+P0('e2',`<div class="dEt">${COL(N.map(q=>mm(q[2],pt)),'n2',22)}</div>`))
-   +L(0,h,W,IK)+B(18,h+10,W-36,38,'',`border:1px solid ${IK}`)+seg.map((t,i)=>CAP(18+w*i+w/2,h+23,t,{m:1,c:IK})).join('')+B(18,h+10,w,38,'sg',`border:2px solid ${IK}`)+'<div class="dDo"></div>',
-  film(f){const T=N.map(q=>q[0]),ligne=(cl,a,b)=>f(cl,N.map(q=>{const s=a(q),e=b(q),L=Math.hypot(e[0]-s[0],e[1]-s[1]);return [q[0],{transform:`translate(${s[0]}px,${s[1]}px) rotate(${Math.atan2(e[1]-s[1],e[0]-s[0])}rad)`,width:L+'px'}];}));
-    ligne('.l1',q=>q[1],q=>q[2]);ligne('.l2',q=>q[2],()=>pt);f('.or',[...N.map(q=>[q[0],{...xy(q[1]),o:q[0]<4.6?0:1}])]);f('.po',N.map(q=>[q[0],xy(q[2])]));
-    f('.e1',N.map(q=>[q[0],xy(entre(q[1],q[2],.5))]));f('.e2',N.map(q=>[q[0],xy(entre(q[2],pt,.5))]));f.pas('.n1',T,22);f.pas('.n2',T,22);
-    f('.sg',[[4.6,{x:0}],[4.8,{x:w}],[7.4,{x:w}],[7.6,{x:w*2}]]);f('.ar',[[0,{x:p3[0],y:p3[1],o:0,s:.3}],[10.9,{o:0,s:.3}],[11.5,{o:1,s:1}]]);
-    f.doigt([{t:1.6,...xy(p0),h:1.4,x2:p1[0],y2:p1[1]},{t:4.55,x:18+w*1.5,y:h+29},{t:7.35,x:18+w*2.5,y:h+29},{t:8.4,...xy(p2),h:1.2,x2:p3[0],y2:p3[1]},{t:10.6,...xy(p3),h:.8}]);}};};
+SCENES.mesurer=()=>{const h=374,k=.87,c=q=>[W*(1-k)+q[0]*k,q[1]*k+2],mm=(a,b)=>n(metres(a,b)/k)+' '+u(),pin=c(PIN),me=c(BAL),p0=entre(me,pin,.45),p1=[me[0]-14,me[1]-92],p2=[me[0]-2,me[1]-38],w=(W-36)/3;
+  // le point : où il est, et quand
+  const M=[[0,p0],[1.3,p0],[2.7,p1],[4.2,p1],[5.6,p2],[8.4,p2]],Q=[];for(let i=1;i<M.length;i++)for(let j=0;j<8;j++)Q.push([M[i-1][0]+(M[i][0]-M[i-1][0])*j/8,entre(M[i-1][1],M[i][1],doux(j/8))]);
+  return {h:h+58,T:8.4,fixe:3.6,alt:tt('Le doigt déplace un point sur la carte. La distance jusqu’au point et la distance du point au drapeau suivent.'),
+  html:FEN(0,0,W,h,`<div style="left:${W*(1-k)}px;top:2px;width:${W}px;height:${HT}px;transform:scale(${k});transform-origin:0 0">${TROU}</div>`+P0('',JOUEUR,...me)+'<div class="l1 dLi"></div><div class="l2 dLi"></div>'+DRAP(...pin)+P0('po',`<div class="dVi"></div>`)
+     +P0('e1',`<div class="dEt">${COL(Q.map(q=>mm(me,q[1])),'n1',22)}</div>`)+P0('e2',`<div class="dEt">${COL(Q.map(q=>mm(q[1],pin)),'n2',22)}</div>`))
+   +L(0,h,W,IK)+B(18,h+10,W-36,38,'',`border:1px solid ${IK}`)+[tt('Moi'),tt('Départ'),tt('Libre')].map((t,i)=>CAP(18+w*i+w/2,h+23,t,{m:1,c:i?MU:IK})).join('')+B(18,h+10,w,38,'',`border:2px solid ${IK}`)+'<div class="dDo"></div>',
+  film(f){const ligne=(cl,g)=>f(cl,Q.map(q=>{const [s,e]=g(q[1]);return [q[0],{transform:`translate(${s[0]}px,${s[1]}px) rotate(${Math.atan2(e[1]-s[1],e[0]-s[0])}rad)`,width:Math.hypot(e[0]-s[0],e[1]-s[1])+'px'}];}));
+    ligne('.l1',p=>[me,p]);ligne('.l2',p=>[p,pin]);f('.po',Q.map(q=>[q[0],xy(q[1])]));f('.e1',Q.map(q=>[q[0],xy(entre(me,q[1],.5))]));f('.e2',Q.map(q=>[q[0],xy(entre(q[1],pin,.5))]));
+    f.pas('.n1',Q.map(q=>q[0]),22);f.pas('.n2',Q.map(q=>q[0]),22);f('.dDo',[[.8,{...xy(p0),o:0,s:1.25}],[1.1,{o:1,s:1}],...Q.filter(q=>q[0]>=1.3&&q[0]<=5.6).map(q=>[q[0],xy(q[1])]),[5.7,xy(p2)],[6,{o:0}]]);}};};
 
 SCENES.reperage=()=>{const LO=[459,171,425,367,148,315,350,201,286],PA=[5,3,5,4,3,4,4,3,4],cw=(W-36-44)/9,x0=62,cx=i=>x0+cw*i+cw/2;
-  return {h:436,T:11,fixe:6.5,alt:tt('Du parcours entier vu de dessus, on descend sur un trou en touchant son numéro.'),
+  return {h:436,T:8,fixe:3.6,alt:tt('Le parcours vu de dessus. Le numéro 4 est touché, et la vue descend sur ce trou.'),
   html:FEN(0,0,W,300,`<div class="vu" style="left:0;top:0;width:${W}px;height:424px;transform-origin:130px 110px"><img src="${IMG}parcours.jpg" width="224" height="300" style="left:46px" alt=""></div>`+B(0,0,W,300,'tr','opacity:0',`<div class="tm" style="left:0;top:0">${TROU}${DRAP(...PIN)}</div>`))+L(0,300,W,IK)
    +B(0,301,W,135,'t1','',DBL(18,12,W-36)+[[tt('Trou'),PA.map((_,i)=>i+1),IK],[tt('Par'),PA,MU],[u(),LO.map(v=>n(v)),MU]].map(([t,v,c],r)=>CAP(18,25+r*33,t,{s:9,k:.1})+v.map((k,i)=>X(cx(i),24+r*33,k,{m:1,c,s:r===2?10.5:12,w:r?500:600})).join('')+(r<2?L(18,46+r*33,W-36):'')).join('')+DBL(18,116,W-36)+B(cx(3)-cw/2,14,cw+1,104,'c4',`border:2px solid ${IK};opacity:0`))
    +B(0,301,W,135,'t2','opacity:0',X(18,18,n(367),{s:58,l:.9})+X(128,46,u(),{s:18,c:MU})+CAP(19,82,tt('Longueur'))+CAP(W-18,30,tt('Trou {0}',4),{r:1,c:IK})+CAP(W-18,50,tt('Par {0}',4),{r:1}))+'<div class="dDo"></div>',
-  film(f){f('.c4',[[2.3,{o:0}],[2.4,{o:1}]]);f('.vu',[[2.7,{s:1,o:1}],[3.5,{s:2.4,o:1}],[3.8,{s:2.8,o:0}],[8.9,{s:2.8,o:0}],[9.2,{s:2.4,o:1}],[9.9,{s:1}]]);f('.tr',[[3.3,{o:0,s:.8}],[3.8,{o:1,s:1}],[8.8,{o:1,s:1}],[9.2,{o:0,s:.8}]]);
-    f('.tm',[[4.4,{y:0}],[6.2,{y:-(HT-300)}],[6.8,{y:-(HT-300)}],[8.4,{y:0}]]);f('.t1',[[2.8,{o:1}],[3.1,{o:0}],[9,{o:0}],[9.4,{o:1}]]);f('.t2',[[3.1,{o:0}],[3.5,{o:1}],[8.8,{o:1}],[9.1,{o:0}]]);
-    f.doigt([{t:2.2,x:cx(3),y:333},{t:4.6,x:240,y:200,h:1.2,y2:100}]);}};};
+  film(f){f('.c4',[[1.5,{o:0}],[1.6,{o:1}]]);f('.vu',[[1.9,{s:1,o:1}],[2.7,{s:2.4,o:1}],[3,{s:2.8,o:0}]]);f('.tr',[[2.5,{o:0,s:.8}],[3,{o:1,s:1}]]);
+    f('.tm',[[4,{y:0}],[6.8,{y:-(HT-300)}]]);f('.t1',[[2,{o:1}],[2.3,{o:0}]]);f('.t2',[[2.3,{o:0}],[2.7,{o:1}]]);f.doigt([{t:1.4,x:cx(3),y:333}]);}};};
 
-SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],w=134,h=97,X0=i=>18+(i%2)*147,Y0=i=>18+(i>>1)*142;
-  return {h:302,T:9.6,fixe:3,alt:tt('Les quatre styles de carte, choisis l’un après l’autre.'),
-  html:S.map(([k,t],i)=>`<img src="img/styles/${k}.jpg" width="${w}" height="${h}" alt="" style="left:${X0(i)}px;top:${Y0(i)}px">`+X(X0(i),Y0(i)+h+9,t,{f:1,s:15})).join('')
-   +B(X0(0)-1,Y0(0)-1,w+2,h+2,'cd',`border:2px solid ${IK}`,B(6,6,9,9,'',`background:${AC}`))+'<div class="dDo"></div>',
-  film(f){const o=[0,1,3,2,0],t=[0,2,4,6,8],K=[];o.forEach((i,j)=>{const v={x:X0(i)-X0(0),y:Y0(i)-Y0(0)};K.push([t[j]+(j?.12:0),v],[Math.min(9.6,(t[j+1]||9.55)),v]);});f('.cd',K);f.doigt([1,2,3,4].map(j=>({t:t[j],x:X0(o[j])+70,y:Y0(o[j])+50})));}};};
+// le même endroit dessiné des quatre façons : chaque style recouvre le précédent
+SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],h=287,P=2.3;
+  return {h:h+58,T:P*4+.4,fixe:P+.55,alt:tt('Le même trou dessiné dans les quatre styles, l’un après l’autre.'),
+  html:FEN(0,0,W,h,S.map(([k],i)=>`<img class="s${i}" src="${IMG}style-${k}.jpg" width="${W}" height="${h}" alt="">`).join('')+B(0,0,1,h,'li',`background:${IK};opacity:0`))+L(0,h,W,IK)+S.map(([,t],i)=>X(18,h+18,t,{f:1,s:18,cl:'n'+i,st:i?'opacity:0;':''})).join(''),
+  film(f){const K=[];for(let i=1;i<4;i++){const t=P*i;f('.s'+i,[[t,{clipPath:'inset(0 100% 0 0)'}],[t+1,{clipPath:'inset(0 0% 0 0)'}]]);K.push([t-.01,{o:0,x:0}],[t,{o:1}],[t+1,{x:W}],[t+1.01,{o:0}]);}
+    f('.li',K);S.forEach((_,i)=>f.vu('.n'+i,[[i?P*i+.45:0,i<3?P*(i+1)+.2:P*4+.4]],.25));}};};
 
-SCENES.quitter=()=>{const mot=(t,cl,y,on)=>B(0,y,W,44,cl,'',B(on?26:27,on?18:19,on?9:7,on?9:7,'',on?`border-radius:50%;background:${AC}`:`border-radius:50%;background:${PP};border:1px solid ${IK}`)+X(52,4,t,{f:1,s:30}));
-  return {h:420,T:12,fixe:7,alt:tt('« Menu principal » ramène à l’accueil. Le point « Reprendre » descend la ligne ; le toucher rouvre la partie au même trou.'),
-  html:FEN(0,0,W,300,`<div style="left:0;top:${BAS}px">${TROU}${TRAIT(TEE,BAL,'')}${POINT(...BAL,1,'',1)}${P0('',JOUEUR,...BAL)}${DRAP(...PIN)}</div>`)+TAG(12,10,[tt('Trou {0}',4),tt('Par {0}',4),GPS()])+PLUS()+PANNEAU(300,120,[n(metres(BAL,PIN))])
-   +B(0,0,W,420,'me','opacity:0;background:rgba(236,228,210,.82)',B(18,140,W-36,138,'',`background:${PP};border:1px solid ${IK}`,[[tt('Menu principal'),IK],[tt('Abandonner'),'#b0281e'],[tt('Retour à la partie'),IK]].map(([t,c],i)=>CAP(22,17+i*46,t,{c,s:11})+(i?L(0,i*46,W-38):'')).join('')))
-   +B(0,0,W,420,'ac',`opacity:0;background:${PP}`,V(30,20,400,IK)+B(0,0,W,60,'rp','',B(26,18,9,9,'pt',`border-radius:50%;background:${AC}`)+B(0,0,W,60,'rm','',X(52,4,tt('Reprendre'),{f:1,s:30})+CAP(52,42,`Le Phare · ${tt('Trou {0}',4)}`)))+mot(tt('Les parcours'),'lp',160)+mot(tt('Découvrir'),'de',290))+'<div class="dDo"></div>',
-  film(f){f.vu('.me',[[1.4,3.05]],.12);f('.ac',[[3.12,{o:0}],[3.35,{o:1}],[9.3,{o:1}],[9.7,{o:0}]]);f('.rp',[[3.6,{y:0}],[5.3,{y:120}]]);f('.rm',[[5.2,{o:0,x:-8}],[5.6,{o:1,x:0}]]);f('.lp',[[3.6,{y:0}],[5.3,{y:60}]]);f('.de',[[3.6,{y:0}],[5.3,{y:20}]]);
-    f.doigt([{t:1.2,x:W-29,y:27},{t:3,x:130,y:164},{t:9.1,x:110,y:144}]);}};};
+/* 3 · Espace membre : les impacts. Les coups sont inventés ; le trou 15 du Phare est le vrai tracé (en mètres : départ en 0,0, drapeau en 0,386) */
+const T15=[['f','M-49.7 146.7L-54.9 148.9L-57 152.1L-57.3 159.6L-32.5 251.1L-28.3 254.6L-30.3 258.4L-26.1 285.4L-9.7 355.6L-22.4 370L-16.3 381.4L-16.6 393L-14.6 399.3L-9.8 406.1L-2.2 408.6L16.5 403.6L21.1 385.9L19 358.3L15.7 349.4L15.5 312.7L-19.6 195.4L-20.4 178.1L-27 153.6L-34.9 144.6L-39.1 143.9Z'],['t','M-24.7 15.6L-1.5 11.2L4.7 8.5L6.3 6.7L0 -3.7L-0 -10.6L-1.8 -13.3L-3.9 -14.5L-32 2.6Z'],['b','M-10.6 54.1L-12.4 53.5L-14.2 54.7L-12.9 57.4L-5.6 60.1L-4.3 59.9L-3.9 58.6L-4.6 57.3Z'],['b','M-5.5 78L-8.3 82.2L-7.4 84.4L-4.6 83.1L-2 79.6L-1.8 78.6L-3.1 77.4Z'],['b','M-25.3 63.2L-27.5 65.3L-27.5 66.2L-25.9 67.5L-20.9 63.3L-20.1 61.3L-21.9 60.3L-23.2 60.6L-24.1 61Z'],['b','M8.9 364.2L7.4 364.9L6.8 366.1L9.1 367.7L10.2 367.7L11.4 366.5L13.5 366.5L12.7 365.2Z'],['b','M-6.2 363.5L-7.6 363.9L-8.3 365.1L-6.6 368.2L-3.9 368.3L-1.7 366.9L-2.5 364Z'],['b','M-19.1 367.8L-20 369.3L-19.7 372.3L-19 373.2L-16.7 372.1L-15.4 372.2L-13.4 370.6L-13.6 368.7L-14.9 367.6Z'],['b','M-4 228.3L-6.5 231.2L-6.9 232.8L-4.4 234.6L-0.6 232.9L1.6 223.9L0.5 222.1L-1.3 221.7L-3.3 222.9Z'],['b','M-32.5 251.1L-34.4 251.7L-34.3 254.9L-31.5 258L-29.4 258.1L-28.3 256.3L-28.8 253.5Z'],['g','M-13.2 394.4L-14.2 386.5L-13 379.9L-9.5 375.4L-5.3 373.4L-1.4 372.8L2.4 373.8L5.8 376.5L8 381.1L7.7 388.6L5.8 395.2L1.7 400.9L-2.7 402.4L-6.2 402.3L-9.9 400.5Z']];
+// x, y, et 1 si le coup est au bon endroit (fairway ou green)
+const DEP15=[[-17,205,1],[-29,243,1],[-23,203,1],[-8,234,0],[-39,205,1],[-16,238,1],[-9,252,1],[-26,224,1],[-26,270,1],[-37,213,1],[-20,228,1],[-23,220,1],[-13,231,1],[-19,245,1],[-13,196,0],[-24,202,1]],
+  APP15=[[-12,371.1,0],[3.7,360.2,0],[-3.2,360.6,0],[7.4,383.9,1],[9.5,377.2,0],[1.4,379.3,1],[-8.3,383.4,1],[-12.7,378.6,0],[3.9,382.5,1],[-5.5,402.8,0],[-1.5,376.4,1],[-0.6,377,1],[-5.3,378.7,1],[15.2,382.2,0],[-0.5,388.4,1],[15.1,379.9,0]];
+const PALE={f:'#e0d6bd',t:'#e0d6bd',b:'#f5efdf',g:'#cfc39f'};
+const LIGNE='M0 0L-23.7 242.4L0 386';
+const ROND=c=>`<div style="left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:${c};border:1.6px solid ${PP}"></div>`,CARRE=c=>`<div style="left:-5px;top:-5px;width:10px;height:10px;background:${c};border:1px solid ${PP}"></div>`;
+// un coup qui se pose : il tombe de haut, marque le papier, et reste
+const pose=(f,sel,t)=>f(sel,[[t,{o:0,y:-26,s:1.6}],[t+.08,{o:1}],[t+.28,{y:0,s:.8}],[t+.4,{s:1}]]);
+const LEG=(y,L)=>L.map(([x,s,t])=>P0('',s,x,y+6)+CAP(x+11,y,t,{s:9,k:.1})).join('');
+SCENES.impacts=()=>{const k=.98,h=436,fa=(x,y)=>[182+x*k,h-14-y*k],kz=5.1,fz=(x,y)=>[W/2+(x+2)*kz,214-(y-384)*kz],P=fa(0,386),
+    trace=(F,s,ep)=>`<svg width="${W}" height="${h}" style="left:0;top:0;overflow:visible"><g transform="matrix(${s} 0 0 ${-s} ${F(0,0).join(' ')})" stroke="${IK}" stroke-linejoin="round" stroke-width="${ep/s}">${T15.map(([z,d])=>`<path d="${d}" fill="${PALE[z]}"/>`).join('')}<path d="${LIGNE}" fill="none" stroke-dasharray="${2/s} ${5/s}"/></g></svg>`;
+  return {h:h+44,T:10.4,fixe:8.8,alt:tt('Tous vos départs tombent un à un sur le trou, puis la vue descend sur le green où tombent vos approches.'),
+  html:FEN(0,0,W,h,B(0,0,W,h,'za',`transform-origin:${P[0]}px ${P[1]}px`,trace(fa,k,1)+DRAP(...P)+DEP15.map(([x,y,b],i)=>P0('',P0('d'+i,ROND(b?IK:AC)),...fa(x,y))).join(''))
+      +B(0,0,W,h,'zb',`transform-origin:${fz(0,386).map(v=>v+'px').join(' ')}`,trace(fz,kz,1)+DRAP(...fz(0,386))+APP15.map(([x,y,b],i)=>P0('',P0('a'+i,CARRE(b?IK:AC)),...fz(x,y))).join('')))
+   +TAG(12,12,[tt('Trou {0}',15),tt('Par {0}',4)])+L(0,h,W,IK)
+   +B(0,h,W,44,'l0','',LEG(17,[[26,ROND(IK),tt('Fairway')],[132,ROND(AC),tt('à côté')]]))+B(0,h,W,44,'l1','opacity:0',LEG(17,[[26,CARRE(IK),tt('Green')],[132,CARRE(AC),tt('à côté')]])),
+  film(f){DEP15.forEach((_,i)=>pose(f,'.d'+i,.7+3.4*(i/DEP15.length)**.8));APP15.forEach((_,i)=>pose(f,'.a'+i,6.1+2.3*(i/APP15.length)**.85));
+    f('.za',[[4.7,{s:1,o:1}],[5.3,{s:2.6,o:1}],[5.7,{s:4.9,o:0}]]);f('.zb',[[4.7,{s:.2,o:0}],[5.15,{s:.45,o:0}],[5.7,{s:1,o:1}]]);f('.l0',[[4.9,{o:1}],[5.1,{o:0}]]);f('.l1',[[5.4,{o:0}],[5.6,{o:1}]]);}};};
 
-/* 3 · Statistiques */
-SCENES.resume=()=>{const R=[[tt('Fairways touchés'),tt('{0} %',66)],[tt('Greens en régulation'),tt('{0} %',34)],[tt('Putts par trou'),TeeL.dec('1.6')],[tt('Pars sauvés'),tt('{0} %',39)],[tt('Drive moyen'),TeeU.f(218)],[tt('Plus long drive'),TeeU.f(327)],[tt('Pénalités par partie'),TeeL.dec('1.1')]],A=[28,64],F=[150,56],G=[262,58],H=[272,66],r=34;
-  return {h:126+7*r+22,T:12,fixe:10.5,alt:tt('Un trou se joue en haut ; chaque statistique s’allume au moment où elle compte.'),
-  html:`<svg width="${W}" height="118" style="left:0;top:0"><path d="M78 40C120 22 190 30 222 40c14 6 10 34-6 38-40 8-100 12-136 2-20-6-18-32-2-40z" fill="#d5dabf"/><ellipse cx="270" cy="62" rx="27" ry="24" fill="#b6c8a5" stroke="#7d9a72"/><rect x="18" y="54" width="20" height="20" fill="#d5dabf" stroke="#7d9a72" stroke-width=".8"/><path d="M28 64 150 56l112 2" fill="none" stroke="${IK}" stroke-dasharray="1.5 4"/></svg>`
-   +DRAP(...H)+P0('ba',BALLE)+DBL(18,120,W-36)+R.map(([a,b],i)=>B(18,126+i*r,W-36,r-1,'r'+i,'opacity:.42',X(0,9,a)+`<div style="right:0;top:9px;font-size:13px;line-height:1.2;font-weight:600;white-space:nowrap">${b}</div>`)+(i<6?L(18,125+(i+1)*r,W-36):'')).join('')+DBL(18,126+7*r,W-36),
-  film(f){f('.ba',[[0,{...xy(A),s:1,o:1}],...vol(A,F,.8,1.1,0),[3.4,xy(F)],...vol(F,G,3.6,1,0),[6,xy(G)],[6.9,xy([270,63])],[7.6,xy([270,63])],[8,{...xy(H),o:1}],[8.1,{o:0}]]);
-    const al=(i,a,b)=>f('.r'+i,[[a,{o:.42}],[a+.25,{o:1}],[b,{o:1}],[b+.3,{o:.42}],[9.2,{o:.42}],[9.5,{o:1}]]);al(0,2,3.4);al(4,2,3.4);al(5,2,3.4);al(1,4.7,6);al(2,6,8.4);al(3,6.9,8.4);f('.r6',[[9.2,{o:.42}],[9.5,{o:1}]]);}};};
+// des coups au hasard, toujours les mêmes
+const hasard=g=>{const r=()=>{g=(g*16807)%2147483647;return g/2147483647;};return (m,e)=>m+e*Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r());};
+// les pourcentages montent à mesure que les coups tombent : une colonne de nombres par case, un cran tous les « p » coups
+const COMPTE=(A,noms,p=6)=>{const c=[noms.map(()=>0)];for(let j=p;j<A.length+p;j+=p){const Q=A.slice(0,j);c.push(noms.map((_,i)=>Math.round(100*Q.filter(a=>a[2]===i).length/Q.length)));}return c;};
+const CASES=(C,noms)=>noms.map((t,i)=>{const w=(W-36)/noms.length;return NB(18+w*i,18,C.map(l=>tt('{0} %',l[i])),'pc',{s:noms.length>3?20:24,h:30,w,c:IK})+CAP(18+w*i,52,t,{s:9,k:.1});}).join('');
+const tempsDe=(i,N)=>.7+4.6*(i/N)**.75;
+const PLUIE=(f,A,p=6)=>{A.forEach((_,i)=>pose(f,'.i'+i,tempsDe(i,A.length)));const t=[0];for(let j=p;j<A.length+p;j+=p)t.push(tempsDe(Math.min(A.length,j)-1,A.length)+.3);f.pas('.pc',t,30);};
 
-SCENES.clubs=()=>{const C=[[tt('Driver'),223],[tt('Bois 3'),195],[tt('Fer 5'),155],[tt('Fer 7'),139],[tt('Fer 9'),122],['Pitching wedge',106]],y=v=>40+(230-v)*2.35,un=n(1000)/1000,CO=[190,201,196,186,199,194,198];
-  return {h:372,T:11,fixe:8.4,alt:tt('Les coups d’un club tombent sur la règle, leur moyenne se pose, et l’écart trop grand entre deux clubs s’allume.'),
-  html:V(66,24,336,IK)+Array.from({length:16},(_,i)=>100+i*10).filter(g=>g/un>=100&&g/un<=232).map(g=>L(g%50?60:54,y(g/un),g%50?6:12,g%50?MU:IK)+(g%50?'':X(46,y(g/un)-7,g,{r:1,s:11,c:MU}))).join('')
-   +C.map(([t,v],i)=>B(0,y(v)-9,W,18,'c'+i,'',L(66,9,16,IK)+X(90,1,t,{s:12.5})+X(W-18,1,TeeU.f(v),{r:1,s:12.5,w:600}))).join('')
-   +CO.map((v,i)=>P0('b'+i,BALLE,66,y(v))).join('')
-   +[[195,155,'k0'],[223,195,'k1']].map(([a,b,cl])=>B(64,y(a),5,y(b)-y(a),cl,`background:${AC};transform-origin:top`)+CAP(90,(y(a)+y(b))/2-6,`${tt('écart')} ${n(a-b)} ${u()}`,{c:'#b0281e',s:9.5,cl:cl+'t'})).join(''),
-  film(f){f('.c1',[[4.3,{o:0}],[4.7,{o:1}]]);CO.forEach((v,i)=>f('.b'+i,[[0,{o:0,x:150-i*8,y:-60}],[1+i*.38,{o:0,x:150-i*8,y:-60}],[1.1+i*.38,{o:1}],[1.5+i*.38,{x:0,y:0}],[4.1,{o:1,x:0,y:0}],[4.5,{o:0,y:y(195)-y(v)}]]));
-    f('.k0',[[5.4,{sy:0}],[5.9,{sy:1}]]);f('.k0t',[[5.8,{o:0}],[6.1,{o:1}]]);f('.k1',[[6.2,{sy:0}],[6.7,{sy:1}]]);f('.k1t',[[6.6,{o:0}],[6.9,{o:1}]]);}};};
+SCENES.departs=()=>{const g=hasard(77),un=n(1000)/1000,y=v=>330-(v-172)*2.2,noms=[tt('Gauche'),tt('Fairway'),tt('Droite')],A=Array.from({length:48},()=>{const l=Math.max(-34,Math.min(34,g(0,14))),v=Math.max(177,Math.min(270,g(216,19)));return [l,v,l<-15?0:l>15?2:1];}),X0=172,m=3.3;
+  return {h:374,T:8.4,fixe:7,alt:tt('Tous vos départs tombent autour du même fairway. Les pourcentages à gauche, sur le fairway et à droite se comptent.'),
+  html:CASES(COMPTE(A,noms),noms)+B(X0-15*m,88,30*m,252,'','background:#e0d6bd')+[-15,15].map(s=>`<svg width="2" height="252" style="left:${X0+s*m-1}px;top:88px"><path d="M1 0v252" stroke="${IK}" stroke-dasharray="4 4"/></svg>`).join('')
+   +Array.from({length:12},(_,i)=>150+i*25).filter(v=>v/un>174&&v/un<276).map(v=>L(52,y(v/un),W-70)+X(42,y(v/un)-7,v+(v/un+25/un>=276?' '+u():''),{r:1,s:10.5,c:MU})).join('')+CAP(X0,350,tt('fairway'),{m:1,s:9,k:.1})
+   +A.map(([l,v,q],i)=>P0('',P0('i'+i,CARRE(q===1?IK:AC)),X0+l*m,y(v))).join(''),
+  film(f){PLUIE(f,A);}};};
 
-SCENES.choisir=()=>{const G=['DR','B3','B5','B7','H3','H4','H5','F4','F5','F6','F7','F8','F9','PW','GW','SW','LW','PT'],cw=(W-36)/6,y0=276;
-  return {h:430,T:9.4,fixe:5,alt:tt('Un coup est touché sur la carte, la grille des clubs s’ouvre, le club est choisi.'),
-  html:FEN(0,0,W,430,`<div class="cam" style="left:0;top:0">${TROU}${TRAIT(TEE,BAL,'')}${POINT(...BAL,1,'p1',1)}<div class="dSe se" style="left:${BAL[0]-13}px;top:${BAL[1]-13}px"></div>${DRAP(...PIN)}</div>`)
-   +P0('cl',`<div class="dEt" style="padding:0 8px;height:22px;line-height:20px">DR</div>`,BAL[0]-2,BAL[1])
-   +B(0,y0-26,W,180,'fe',`background:${PP};border-top:1px solid ${IK}`,CAP(18,14,`${tt('Coup {0}',1)} · ${TeeU.f(207)}`,{c:IK})+B(18,40,W-36,102,'',`border:1px solid ${IK}`)+G.map((c,i)=>X(18+cw*(i%6)+cw/2,49+34*(i/6|0),c==='DR'||c==='PT'?c:court(c),{m:1,s:12})).join('')+[1,2].map(i=>L(18,40+34*i,W-36)).join('')+[1,2,3,4,5].map(i=>V(18+cw*i,40,102)).join('')+B(18,40,cw+1,35,'dr',`border:2px solid ${IK};opacity:0`))+'<div class="dDo"></div>',
-  film(f){f('.se',[[1.3,{o:0,s:.6}],[1.55,{o:1,s:1}],[6.1,{o:1}],[6.3,{o:0}]]);f('.fe',[[1.6,{y:190}],[2.1,{y:0}],[5.8,{y:0}],[6.3,{y:190}]]);f('.dr',[[3.55,{o:0}],[3.6,{o:1}]]);f('.cl',[[6.2,{o:0}],[6.5,{o:1}]]);f.doigt([{t:1.3,...xy(BAL)},{t:3.5,x:18+cw/2,y:y0+31}]);}};};
+SCENES.approches=()=>{const g=hasard(4242),k=3.5,C=[158,212],noms=[tt('Green'),tt('Court'),tt('Côtés'),tt('Long')],A=Array.from({length:54},()=>{let x=g(1,11),y=g(-3,12);const d=Math.hypot(x,y);if(d>33){x*=33/d;y*=33/d;}return [x,y,Math.hypot(x*1.1,y)<11.5?0:Math.abs(x)>Math.abs(y)?2:y<0?1:3];});
+  return {h:360,T:8.6,fixe:7.2,alt:tt('Toutes vos approches tombent autour d’un même drapeau : sur le green, court, sur les côtés ou long.'),
+  html:CASES(COMPTE(A,noms),noms)+[10,20,30].map(r=>B(C[0]-r*k,C[1]-r*k,r*2*k,r*2*k,'',`border:1px solid rgba(43,42,38,.35);border-radius:50%`)).join('')+[10,20,30].map(r=>X(C[0]+r*k*.72+5,C[1]-r*k*.72-11,r+(r===30?' '+u():''),{s:10,c:MU})).join('')
+   +CAP(C[0],C[1]+30*k+18,tt('court'),{m:1,s:9,k:.1})+DRAP(...C)+A.map(([x,y,q],i)=>P0('',P0('i'+i,CARRE(q?AC:IK)),C[0]+x*k,C[1]-y*k)).join(''),
+  film(f){PLUIE(f,A);}};};
 
-SCENES.trous=()=>{const D=[[165,214,1],[158,190,1],[171,204,1],[132,206,0],[186,196,0],[163,232,1]],k=.62,w=150,cw=(W-36)/9;
-  const R=[[tt('Par'),'4'],[tt('Moyenne'),TeeL.dec('4.7')],[tt('Meilleur'),'3'],[tt('Fairway'),tt('{0} sur {1}',4,6)],[tt('Green en rég.'),tt('{0} sur {1}',2,6)],[tt('Putts'),TeeL.dec('1.8')],[tt('Drive'),TeeU.f(210)]];
-  return {h:388,T:9.6,fixe:7,alt:tt('Un trou est choisi ; ses coups de départ apparaissent un par un sur la carte, à côté de vos moyennes.'),
-  html:B(18,18,W-36,60,'',`border:1px solid ${IK}`)+Array.from({length:18},(_,i)=>X(18+cw*(i%9)+cw/2,26+30*(i/9|0),i+1,{m:1,s:12,c:MU})).join('')+L(18,48,W-36)+B(18,18,cw+1,31,'cu',`border:2px solid ${IK}`)
-   +FEN(18,92,w-6,262,`<div style="left:-4px;top:-2px;width:${W}px;height:${HT}px;transform:scale(${k});transform-origin:0 0">${TROU}${DRAP(...PIN)}${D.map(([x,y,f],i)=>P0('d'+i,`<div style="left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:${f?IK:AC}"></div>`,x,y)).join('')}</div>`,'ca',`border:1px solid ${IK}`)
-   +B(174,92,W-192,262,'ta','',R.map(([a,b],i)=>`<div style="left:0;right:0;top:${i*37}px;height:37px;border-bottom:1px solid ${LN}">${CAP(0,13,a,{s:8,k:0})}<div style="right:0;top:11px;font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap;background:${PP};padding-left:4px">${b}</div></div>`).join('')+`<div style="left:0;right:0;top:0;height:1px;background:${IK}"></div>`)
-   +B(18,364,8,8,'',`border-radius:50%;background:${IK}`)+CAP(32,363,tt('Fairway'),{s:9,k:.1})+B(110,364,8,8,'',`border-radius:50%;background:${AC}`)+CAP(124,363,tt('à côté'),{s:9,k:.1})+'<div class="dDo"></div>',
-  film(f){f('.cu',[[.95,{x:0}],[1.2,{x:cw*3}]]);f('.ca',[[1.2,{o:0}],[1.6,{o:1}]]);f('.ta',[[1.2,{o:0}],[1.6,{o:1}]]);D.forEach((_,i)=>f('.d'+i,[[2.6+i*.45,{o:0,s:2.2}],[2.95+i*.45,{o:1,s:1}]]));f.doigt([{t:.9,x:18+cw*3.5,y:33}]);}};};
+/* 4 · Espace membre : le compte, les parcours */
+SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',cw=40,mot=(t,cl,y)=>B(0,y,W,44,cl,'',B(27,19,7,7,'',`border-radius:50%;background:${PP};border:1px solid ${IK}`)+X(52,4,t,{f:1,s:30}));
+  return {h:290,T:9.6,fixe:8.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Espace membre » arrive sur l’accueil.'),
+  html:B(0,0,W,290,'s1','',X(18,56,tt('Se connecter'),{f:1,s:26})+B(18,104,W-36,52,'',`border:1px solid ${IK}`,X(14,17,[...M].map((c,i)=>`<span class="m${i}">${c}</span>`).join(''),{s:14}))+BTN(18,168,W-36,50,tt('Recevoir le code'),1))
+   +B(0,0,W,290,'s2','opacity:0',X(18,56,tt('Code envoyé'),{f:1,s:26})+[...C].map((c,i)=>B(18+i*48,104,cw,52,'',`border:1px solid ${IK}`,X(14.5,15,c,{s:18,cl:'k'+i}))).join(''))
+   +B(0,0,W,290,'s3','opacity:0',V(30,18,254,IK)+B(26,58,9,9,'pt',`border-radius:50%;background:${AC}`)+X(52,44,tt('Espace membre'),{f:1,s:30,cl:'em',c:IK})+mot(tt('Les parcours'),'',122)+mot(tt('Découvrir'),'',204))+'<div class="dDo"></div>',
+  film(f){[...M].forEach((_,i)=>f('.m'+i,[[.7+i*.08,{o:0}],[.71+i*.08,{o:1}]]));f('.s1',[[2.9,{o:1}],[3.2,{o:0}]]);f('.s2',[[3.2,{o:0}],[3.5,{o:1}],[5.6,{o:1}],[5.9,{o:0}]]);[...C].forEach((_,i)=>f('.k'+i,[[3.9+i*.2,{o:0}],[3.92+i*.2,{o:1}]]));
+    f('.s3',[[5.9,{o:0}],[6.2,{o:1}]]);f('.pt',[[6.2,{y:-40}],[7.2,{y:0}]]);f('.em',[[7.2,{o:0,x:-8}],[7.7,{o:1,x:0}]]);f.doigt([{t:2.5,x:158,y:193}]);}};};
 
-SCENES.evolution=()=>{const V9=[9,5,7,4,2,9,4,4,7],px=i=>52+i*30,py=v=>40+(10-v)*13.5,moy=V9.map((_,i)=>{const a=V9.slice(Math.max(0,i-4),i+1);return a.reduce((x,y)=>x+y)/a.length;}),d=A=>A.map((v,i)=>`${i?'L':'M'}${px(i)} ${py(v)}`).join('');
-  const R=[[tt('Meilleure carte {0} trous',18),'+4'],[tt('Plus long drive'),TeeU.f(327)],[tt('Birdies ou mieux'),'22'],[tt('Plus long putt rentré'),TeeU.f(10)]];
-  return {h:356,T:10,fixe:8,alt:tt('La courbe de l’écart au par se trace partie après partie, puis les records s’inscrivent.'),
-  html:CAP(18,14,tt('Écart au par · 18 trous'),{s:9.5})+[10,5,0].map(v=>L(48,py(v),W-66)+X(38,py(v)-7,(v?'+':'')+v,{r:1,s:10.5,c:MU})).join('')
-   +`<svg width="${W}" height="190" style="left:0;top:0" fill="none"><path class="a" pathLength="1" stroke-dasharray="1" d="${d(V9)}" stroke="#8f897b"/><path class="b" pathLength="1" stroke-dasharray="1" d="${d(moy)}" stroke="${IK}" stroke-width="2"/>${V9.map((v,i)=>`<rect class="q${i}" x="${px(i)-3}" y="${py(v)-3}" width="6" height="6" fill="${i===8?AC:MU}"/>`).join('')}</svg>`
-   +B(18,187,6,6,'',`background:${MU}`)+CAP(30,185,tt('Partie'),{s:9,k:.1})+L(98,190,14,IK,2)+CAP(118,185,tt('Moyenne sur 5'),{s:9,k:.1})
-   +DBL(18,206,W-36)+R.map(([a,b],i)=>B(18,210+i*34,W-36,34,'r'+i,'',X(0,10,a,{s:12.5})+`<div style="right:0;top:10px;font-size:12.5px;line-height:1.2;font-weight:600;white-space:nowrap">${b}</div>`+(i<3?L(0,33,W-36):''))).join('')+DBL(18,346,W-36),
-  film(f){f('.a',[[.7,{strokeDashoffset:1}],[3.6,{strokeDashoffset:0}]]);f('.b',[[3.7,{strokeDashoffset:1}],[5.3,{strokeDashoffset:0}]]);V9.forEach((_,i)=>f('.q'+i,[[.65+i*.36,{o:0}],[.75+i*.36,{o:1}]]));R.forEach((_,i)=>f('.r'+i,[[5.5+i*.35,{o:0,x:-8}],[5.9+i*.35,{o:1,x:0}]]));}};};
+SCENES.ameliorer=()=>{const T=tt('Trou 4 : ce bunker n’existe plus.'),Mo=T.split(' '),h=170,b=[196,96];
+  return {h:h+186,T:9.4,fixe:6,alt:tt('Un bunker qui n’existe plus est signalé, puis il quitte la carte.'),
+  html:FEN(0,0,W,h,`<div style="left:0;top:-110px">${TROU}</div><svg class="bu" width="46" height="34" viewBox="0 0 46 34" style="left:${b[0]-23}px;top:${b[1]-17}px"><path d="M6 12C10 2 22 6 30 4s14 6 11 15-12 7-18 10S2 24 6 12z" fill="#f7f0df" stroke="${IK}" stroke-width="1.2"/></svg><div class="ro" style="left:${b[0]-32}px;top:${b[1]-32}px;width:64px;height:64px;border-radius:50%;border:1.6px solid ${AC}"></div>`)+L(0,h,W,IK)
+   +CAP(18,h+16,tt('Signaler un problème'))+B(18,h+38,W-36,70,'',`border:1px solid ${IK}`,`<div style="left:12px;top:11px;width:${W-62}px;font-size:14px;line-height:1.6">${Mo.map((m,i)=>`<span class="w${i}">${m} </span>`).join('')}</div>`)+BTN(18,h+120,W-36,46,tt('Envoyer'),1,'en')+BTN(18,h+120,W-36,46,tt('Envoyé'),0,'ok')+'<div class="dDo"></div>',
+  film(f){f('.ro',[[.4,{o:0,s:1.5}],[.8,{o:1,s:1}],[6.4,{o:1}],[6.7,{o:0}]]);Mo.forEach((_,i)=>f('.w'+i,[[1.2+i*.24,{o:0}],[1.3+i*.24,{o:1}]]));f('.en',[[4.3,{o:1}],[4.4,{o:0}]]);f('.ok',[[4.3,{o:0}],[4.4,{o:1}]]);f('.bu',[[6.3,{o:1,s:1}],[7.2,{o:0,s:.7}]]);f.doigt([{t:4.2,x:158,y:h+143}]);}};};
 
-/* 4 · Fast play */
+SCENES.drapeau=()=>{const h=285,N=[128,214],S=[[tt('Au drapeau du jour'),0,2.3],[tt('Le téléphone relève sa place'),2.3,6],[tt('Le drapeau bouge pour tous'),6.6,10.2]],e=[N[0]-VPX[0],N[1]-VPX[1]];
+  return {h:h+58,T:10.2,fixe:8.6,alt:tt('Le contributeur va au drapeau du jour. Le téléphone relève sa place en vingt secondes, puis le drapeau se déplace sur la carte.'),
+  html:FEN(0,0,W,h,`<img src="${IMG}green.jpg" width="${W}" height="${h}" alt=""><svg width="${W}" height="${h}" style="left:0;top:0;overflow:visible"><circle class="tour" cx="${N[0]}" cy="${N[1]}" r="24" fill="none" stroke="${AC}" stroke-width="2.5" pathLength="1" stroke-dasharray="1" transform="rotate(-90 ${N[0]} ${N[1]})"/></svg>`+P0('jo',JOUEUR)+DRAP(...VPX,'dr')+B(N[0]+32,N[1]-11,50,22,'sx',`border:1px solid ${IK};background:${PP}`,NB(0,1,['20 s','15 s','10 s','5 s','0 s'].map(s=>`<div style="position:static;width:48px;text-align:center">${s}</div>`),'se',{s:11,h:18,w:48,c:IK})))
+   +L(0,h,W,IK)+S.map(([t],i)=>X(18,h+19,t,{f:1,s:18,cl:'n'+i,st:i?'opacity:0;':''})).join(''),
+  film(f){f('.jo',[[0,xy([206,262])],[.7,xy([206,262])],[2.1,xy(N)]]);f('.tour',[[2.29,{o:0,strokeDashoffset:1}],[2.3,{o:1}],[5.9,{strokeDashoffset:0}],[6.3,{o:1}],[6.6,{o:0}]]);f.vu('.sx',[[2.3,6.2]]);f.pas('.se',[2.3,3.2,4.1,5,5.9],18);
+    f('.dr',[[6.9,{x:0,y:0}],[7.3,{y:-14}],[7.9,{x:e[0],y:e[1]-14}],[8.2,{y:e[1]}]]);S.forEach(([,a,b],i)=>f.vu('.n'+i,[[a,b]]));}};};
+
+/* 5 · Fast play */
 SCENES.verrou=()=>{const m=pasA(1.4,6.4,18),v=m.map(([,k])=>n(237-83*k));
-  return {h:330,T:9,fixe:5,alt:tt('L’écran verrouillé de l’iPhone : la distance au drapeau descend pendant que le joueur marche.'),
+  return {h:330,T:8.4,fixe:5,alt:tt('L’écran verrouillé de l’iPhone : la distance au drapeau descend pendant que le joueur marche.'),
   html:B(0,0,W,330,'','background:linear-gradient(#33506f,#4c6c83)',X(W/2,34,'10:24',{m:1,s:62,c:'#f3efe4',f:1,l:1})
     +B(12,176,W-24,118,'','background:#2b2a26;border-radius:26px;overflow:hidden',NB(20,18,v,'nb',{s:52,h:48,w:104,c:'#f3efe4'})+X(118,45,u(),{s:17,c:'#b9b2a2'})+CAP(20,86,tt('au drapeau'),{c:'#b9b2a2',s:9})+V(170,18,82,'rgba(243,239,228,.28)')
-     +X(186,16,'1',{s:22,c:'#f3efe4'})+CAP(186,42,tt('Coups'),{c:'#b9b2a2',s:9})+X(186,60,`${TeeU.v(12)}<span style="font-size:10px;color:#b9b2a2;margin-left:4px;text-transform:uppercase">${TeeU.uv}</span>`,{s:22,c:'#f3efe4'})+CAP(186,86,tt('Vent de face'),{c:'#b9b2a2',s:8.5,k:.08}))),
+     +X(186,16,'2',{s:22,c:'#f3efe4'})+CAP(186,42,tt('Coups'),{c:'#b9b2a2',s:9})+X(186,60,`${TeeU.v(12)}<span style="font-size:10px;color:#b9b2a2;margin-left:4px;text-transform:uppercase">${TeeU.uv}</span>`,{s:22,c:'#f3efe4'})+CAP(186,86,tt('Vent de face'),{c:'#b9b2a2',s:8.5,k:.08}))),
   film(f){f.pas('.nb',m.map(e=>e[0]),48);}};};
-
-/* 5 · Espace membre */
-SCENES.sans=()=>{const o='<svg width="14" height="11" viewBox="0 0 14 11" fill="none" stroke="#2b2a26" stroke-width="1.7"><path d="m1 5.5 4 4L13 1"/></svg>',R=[[tt('Tous les parcours'),o,o,o],[tt('Jouer et marquer ses coups'),o,o,o],[tt('Mesurer, repérer'),o,o,o],[tt('Carte de score'),o,o,o],[tt('Parties gardées'),tt('24 h'),o,o],[tt('Signaler un défaut'),'',o,o],[tt('Club de chaque coup'),'','',o],[tt('Statistiques complètes'),'','',o]],x=[196,238,284],r=34;
-  return {h:64+R.length*r+16,T:11,fixe:9,alt:tt('Ce qui est ouvert sans compte, avec un compte, et avec l’abonnement.'),
-  html:[tt('Sans compte'),tt('Membre'),tt('Abonné')].map((t,i)=>`<div style="left:${x[i]-24}px;top:14px;width:48px;text-align:center;font-size:${t.length>8&&!t.includes(' ')?7.6:8.5}px;line-height:1.35;letter-spacing:${t.length>8&&!t.includes(' ')?0:.03}em;text-transform:uppercase;color:${MU}">${t}</div>`).join('')+DBL(18,48,W-36)
-   +R.map(([t,...c],i)=>B(0,54+i*r,W,r,'','',`<div style="left:18px;top:0;width:148px;height:${r}px;display:flex;align-items:center;font-size:11.5px;line-height:1.2">${t}</div>`+c.map((v,j)=>v?`<div class="c${j} i${i}" style="left:${x[j]-20}px;top:0;width:40px;height:${r}px;display:flex;align-items:center;justify-content:center;font-size:11px;white-space:nowrap">${v.replace('<svg','<svg style="position:static"')}</div>`:B(x[j]-4,r/2,8,1,'',`background:${LN}`)).join('')+(i<R.length-1?L(18,r-1,W-36):''))).join('')+DBL(18,54+R.length*r,W-36)
-   +B(x[0]-24,8,48,54+R.length*r,'cd',`border:2px solid ${AC};opacity:0`),
-  film(f){for(let j=0;j<3;j++)for(let i=0;i<R.length;i++)if(R[i][j+1])f(`.c${j}.i${i}`,[[.8+j*2.7+i*.2,{o:0,s:.6}],[1.05+j*2.7+i*.2,{o:1,s:1}]]);f('.cd',[[.5,{o:0,x:0}],[.8,{o:1}],[3.2,{x:0}],[3.5,{x:x[1]-x[0]}],[5.9,{x:x[1]-x[0]}],[6.2,{x:x[2]-x[0]}],[8.7,{o:1}],[9,{o:0}]]);}};};
-
-SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',P='Nora',cw=40,lettres=(s,cl)=>[...s].map((c,i)=>`<span class="${cl}${i}">${c}</span>`).join('');
-  return {h:300,T:12.4,fixe:6.4,alt:tt('Une adresse e-mail, un code à six chiffres, un pseudo : le compte est ouvert et la partie est gardée.'),
-  html:B(0,0,W,300,'s1','',CAP(18,56,tt('E-mail'))+B(18,76,W-36,48,'',`border:1px solid ${IK}`,X(14,15,lettres(M,'m'),{s:14}))+BTN(18,136,W-36,46,tt('Recevoir le code'),1))
-   +B(0,0,W,300,'s2','opacity:0',X(18,56,tt('Code envoyé'),{s:18})+[...C].map((c,i)=>B(18+i*48,94,cw,48,'',`border:1px solid ${IK};background:rgba(43,42,38,.06)`,X(14.5,14,c,{s:18,cl:'k'+i}))).join(''))
-   +B(0,0,W,300,'s3','opacity:0',X(18,56,tt('Pseudo'),{s:18})+B(18,94,W-36,48,'',`border:1px solid ${IK}`,X(14,15,lettres(P,'p'),{s:14}))+BTN(18,154,W-36,46,tt('Enregistrer'),1))
-   +B(0,0,W,300,'s4','opacity:0',X(18,40,tt('Historique des parties'),{s:16})+DBL(18,78,W-36)+B(18,84,W-36,44,'li','',X(0,14,tt('21 déc.'))+X(92,14,'Le Phare')+`<div style="right:0;top:14px;font-weight:600;font-size:13px;line-height:1.2">76</div>`)+DBL(18,130,W-36))+'<div class="dDo"></div>',
-  film(f){[...M].forEach((_,i)=>f('.m'+i,[[.8+i*.1,{o:0}],[.81+i*.1,{o:1}]]));f('.s1',[[3.3,{o:1}],[3.6,{o:0}]]);f('.s2',[[3.6,{o:0}],[3.9,{o:1}],[6.5,{o:1}],[6.8,{o:0}]]);[...C].forEach((_,i)=>f('.k'+i,[[4.4+i*.26,{o:0}],[4.42+i*.26,{o:1}]]));
-    f('.s3',[[6.8,{o:0}],[7.1,{o:1}],[9.4,{o:1}],[9.7,{o:0}]]);[...P].forEach((_,i)=>f('.p'+i,[[7.5+i*.16,{o:0}],[7.51+i*.16,{o:1}]]));f('.s4',[[9.7,{o:0}],[10,{o:1}]]);f('.li',[[10.1,{o:0,x:-10}],[10.6,{o:1,x:0}]]);f.doigt([{t:3,x:158,y:160},{t:9.1,x:158,y:178}]);}};};
-
-SCENES.historique=()=>{const R=[[tt('18 déc.'),'Le Phare',76],[tt('11 déc.'),'Chiberta',74],[tt('4 déc.'),'Le Phare',73],[tt('27 nov.'),'Le Phare',78]],H=[[1,4,['DR','F5','PW','PT']],[2,4,['H4','SW','PT','PT']],[3,6,['B3','B3','GW','SW','PT','PT']],[4,4,['DR','F7','PT','PT']]],PO=[TEE,BAL,[126,58],[129,47],PIN];
-  return {h:400,T:12,fixe:9.6,alt:tt('Une partie s’ouvre depuis l’historique, puis un trou se rejoue sur la carte, coup après coup.'),
-  html:B(0,0,W,400,'a','',CAP(18,20,tt('Historique des parties'))+DBL(18,46,W-36)+R.map(([d,p,s],i)=>B(18,52+i*46,W-36,46,'','',X(0,15,d,{c:MU})+X(82,15,p)+X(W-70,15,s,{w:600,r:1,st:`right:${40}px;`})+B(W-46,16,9,14,'','',CHV)+(i<3?L(0,45,W-36):''))).join('')+DBL(18,238,W-36))
-   +B(0,0,W,400,'b','opacity:0',CAP(18,20,'Le Phare')+CAP(W-18,20,tt('18 déc.'),{r:1})+X(18,48,'76',{s:62,l:1})+X(100,86,'+7',{s:15,c:'#b0281e',w:600})+L(18,122,W-36)+H.map(([t,s,c],i)=>B(18,122+i*62,W-36,62,'','',X(0,22,t,{c:MU})+X(30,22,s,{w:600})+c.map((k,j)=>`<div style="left:${58+j*37}px;top:14px;width:32px;height:32px;border:1px solid ${IK};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">${court(k)}</div>`).join('')+(i<3?L(0,61,W-36):''))).join(''))
-   +B(0,0,W,400,'c',`opacity:0;background:${PP}`,`<div style="left:0;top:${BAS}px">${TROU}${PO.slice(1).map((p,i)=>TRAIT(PO[i],p,'t'+i)).join('')}${DRAP(...PIN)}${POINT(...PO[1],1,'q0',1)}${POINT(...PO[2],2,'q1',1)}${P0('ba',BALLE)}</div>`+TAG(12,12,[tt('Trou {0}',4),tt('Par {0}',4)])+PLUS(12,CROIX))+'<div class="dDo"></div>',
-  film(f){f('.a',[[2,{o:1}],[2.3,{o:0}]]);f('.b',[[2.3,{o:0}],[2.6,{o:1}],[5,{o:1}],[5.3,{o:0}]]);f('.c',[[5.2,{o:0}],[5.6,{o:1}]]);
-    f('.ba',[[0,{...xy(PO[0]),s:1,o:1}],...vol(PO[0],PO[1],6.2,1,0),...vol(PO[1],PO[2],7.7,.8,0),[9,xy(PO[2])],[9.4,xy(PO[3])],[9.9,xy(PO[3])],[10.2,xy(PO[4])],[10.3,{o:0}]]);[[6.2,1],[7.7,.8],[9,.4],[9.9,.3]].forEach(([t,d],i)=>f('.t'+i,[[t-.01,{o:0,strokeDashoffset:1}],[t,{o:1}],[t+d,{strokeDashoffset:0}]]));f('.q0',[[7.1,{o:0}],[7.3,{o:1}]]);f('.q1',[[8.5,{o:0}],[8.7,{o:1}]]);
-    f.doigt([{t:1.7,x:140,y:76},{t:4.7,x:60,y:340}]);}};};
-
-SCENES.ameliorer=()=>{const M=tt('Trou 12 : le bunker de droite a disparu.').split(' ');
-  return {h:316,T:9,fixe:3.9,alt:tt('Un défaut de carte est écrit puis envoyé.'),
-  html:X(18,24,tt('Signaler un problème'),{s:17})+B(18,60,W-36,112,'',`border:2px solid ${IK}`,`<div style="left:12px;top:12px;width:${W-64}px;font-size:14px;line-height:1.5">${M.map((m,i)=>`<span class="w${i}">${m} </span>`).join('')}</div>`)+BTN(18,188,W-36,46,tt('Envoyer'),1)+X(18,254,tt('Merci, c’est envoyé.'),{c:'#b0281e',cl:'ok',w:600})+'<div class="dDo"></div>',
-  film(f){M.forEach((_,i)=>f('.w'+i,[[.9+i*.28,{o:0}],[1+i*.28,{o:1}]]));f('.ok',[[4.9,{o:0}],[5.2,{o:1}]]);f.doigt([{t:4.5,x:158,y:211}]);}};};
-
-SCENES.drapeau=()=>{const h=285,N=[128,214],pr=['±6,0','±4,2','±3,1','±2,6'].map(v=>TeeL.dec(v.replace(',','.')));
-  return {h:h+150,T:15,fixe:7.4,alt:tt('Au drapeau du jour, le téléphone relève sa position, le relevé est envoyé et validé, puis le drapeau se déplace pour tous les joueurs.'),
-  html:FEN(0,0,W,h,`<img src="${IMG}green.jpg" width="${W}" height="${h}" alt=""><svg width="${W}" height="${h}" style="left:0;top:0;overflow:visible"><path class="arc" pathLength="1" stroke-dasharray="1" d="M${VPX[0]} ${VPX[1]}Q130 180 ${N[0]} ${N[1]}" fill="none" stroke="${AC}" stroke-width="1.6"/><circle class="tour" cx="${N[0]}" cy="${N[1]}" r="24" fill="none" stroke="${AC}" stroke-width="2.5" pathLength="1" stroke-dasharray="1" transform="rotate(-90 ${N[0]} ${N[1]})"/></svg>`+P0('jo',JOUEUR)+DRAP(...VPX,'dr'))
-   +TAG(12,10,[tt('Trou {0}',4),tt('Drapeau')])+B(0,h,W,150,'',`background:${PP};border-top:1px solid ${IK}`)
-   +B(0,h,W,150,'e1','',CAP(18,28,tt('Drapeau du jour'),{c:IK})+BTN(18,84,W-36,46,tt('Placer le drapeau'),1))
-   +B(0,h,W,150,'e2','opacity:0',NB(18,18,pr.map(v=>v+`<span style="font-size:14px;letter-spacing:0;color:${MU};margin-left:7px">m</span>`),'pr',{s:28,h:32,w:150,c:IK})+CAP(18,56,tt('Précision'),{s:9})+NB(W-62,20,['20 s','15 s','10 s','5 s','0 s'],'se',{s:14,h:20,w:50,c:IK})+BTN(18,84,W-36,46,tt('Envoyer'),1,'en'))
-   +B(0,h,W,150,'e3','opacity:0',CAP(18,28,tt('Envoyé'),{c:IK,s:12})+X(18,56,tt('Réponse dans Mes relevés.'),{c:MU}))
-   +B(0,h,W,150,'e4','opacity:0',`<div style="left:18px;top:24px;background:${IK};color:${PP};font-size:10px;letter-spacing:.16em;line-height:1;padding:7px 9px;text-transform:uppercase">${tt('Validé')}</div>`+`<div style="left:18px;top:64px;width:${W-36}px;font-size:13px;line-height:1.5">${tt('Le drapeau bouge pour tous les joueurs.')}</div>`)+'<div class="dDo"></div>',
-  film(f){f('.jo',[[0,xy([196,250])],[.8,xy([196,250])],[2.2,xy(N)]]);f('.e1',[[3,{o:1}],[3.2,{o:0}]]);f('.e2',[[3.2,{o:0}],[3.4,{o:1}],[8.3,{o:1}],[8.5,{o:0}]]);f('.e3',[[8.5,{o:0}],[8.7,{o:1}],[10.4,{o:1}],[10.6,{o:0}]]);f('.e4',[[10.6,{o:0}],[10.9,{o:1}]]);
-    f('.tour',[[3.39,{o:0,strokeDashoffset:1}],[3.4,{o:1}],[7,{strokeDashoffset:0}],[10.8,{o:1}],[11.1,{o:0}]]);f('.en',[[3.4,{o:.3}],[7,{o:.3}],[7.2,{o:1}]]);f.pas('.pr',[3.4,4.4,5.4,6.6],32);f.pas('.se',[3.4,4.3,5.2,6.1,7],20);
-    f('.arc',[[11.1,{strokeDashoffset:1}],[12,{strokeDashoffset:0}],[13,{o:1}],[13.3,{o:0}]]);f('.dr',[[11.3,{x:0,y:0}],[12.2,{x:N[0]-VPX[0],y:N[1]-VPX[1]}]]);f.doigt([{t:2.9,x:158,y:h+107},{t:8,x:158,y:h+107}]);}};};
-
-/* 6 · Réglages et sources */
-SCENES.reglages=()=>{const r=54,sw=(cl,y)=>B(W-58,y+15,40,22,cl,`border:1px solid ${IK};overflow:hidden`,B(0,0,40,22,cl+'f',`background:${IK}`)+B(3,3,14,14,cl+'b',`background:${PP}`));
-  return {h:58+3*r+130,T:11,fixe:3,alt:tt('Dans Mon compte, les distances passent de mètres en yards et le survol des trous s’éteint. La langue se choisit sur l’accueil.'),
-  html:CAP(18,20,tt('Mon compte'))+L(18,46,W-36,IK)+X(18,64,tt('Style de la carte'))+X(W-18,64,tt('Sauge complet'),{r:1,w:600})+L(18,46+r,W-36)+`<div style="left:18px;top:${46+r}px;width:206px;height:${r}px;display:flex;align-items:center;font-size:13px;line-height:1.3">${tt('Survol au début des trous')}</div>`+sw('su',46+r)+L(18,46+r*2,W-36)
-   +X(18,64+r*2,tt('Distances'))+X(W-18,64+r*2,tt('Mètres'),{r:1,w:600,cl:'m'})+X(W-18,64+r*2,tt('Yards'),{r:1,w:600,cl:'y',st:'opacity:0;'})+L(18,46+r*3,W-36,IK)
-   +B(0,46+r*3+18,W,120,'','',FEN(18,0,W-36,104,NB(18,20,[367,401],'nb',{s:58})+X(128,45,'m',{s:18,c:GRIS,cl:'m'})+X(128,45,'yd',{s:18,c:GRIS,cl:'y',st:'opacity:0;'}),'',`background:${IK}`))+'<div class="dDo"></div>',
-  film(f){const B2=[2.4,5];f('.m',[[B2[0],{o:1}],[B2[0]+.05,{o:0}],[B2[1],{o:0}],[B2[1]+.05,{o:1}]]);f('.y',[[B2[0],{o:0}],[B2[0]+.05,{o:1}],[B2[1],{o:1}],[B2[1]+.05,{o:0}]]);f.pas('.nb',[0,B2[0],B2[1]],52,[0,1,0]);
-    f('.sub',[[7.4,{x:18}],[7.6,{x:0}],[9.4,{x:0}],[9.6,{x:18}]]);f('.suf',[[7.4,{o:1}],[7.6,{o:.35}],[9.4,{o:.35}],[9.6,{o:1}]]);f.doigt([{t:2.3,x:270,y:54+r*2.4},{t:4.9,x:270,y:54+r*2.4},{t:7.3,x:W-38,y:72+r},{t:9.3,x:W-38,y:72+r}]);}};};
-
-SCENES.sources=()=>{const E=[tt('Le relief : relevés publics, LiDAR'),tt('Les trous : OpenStreetMap'),tt('Les bosquets : photo aérienne')],m=[[0,0],[1,1],[2,2]];
-  return {h:372,T:11,fixe:9,alt:tt('La carte se construit : le relief, puis les trous, puis les bosquets.'),
-  html:FEN(0,0,W,260,`<svg width="${W}" height="260" style="left:0;top:0" fill="none">
-    <g class="g0" stroke="#8a8471" stroke-width="1">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M-10 ${50+i*30}C60 ${20+i*30} 110 ${84+i*26} 170 ${52+i*28}S270 ${26+i*30} 330 ${66+i*26}"/>`).join('')}</g>
-    <g class="g1"><path d="M120 236C108 190 120 150 138 118c10-18 18-34 42-34 26 0 34 20 26 44-10 34-30 62-34 108z" fill="#d5dabf" stroke="#8fa27d"/><ellipse cx="186" cy="54" rx="26" ry="20" fill="#b6c8a5" stroke="#5f7f57" stroke-width="1.3"/><ellipse cx="226" cy="70" rx="10" ry="7" fill="#e4dac4" stroke="#8a8471"/><rect x="134" y="240" width="24" height="16" fill="#d5dabf" stroke="#8fa27d"/><path d="M146 248C142 190 160 140 186 56" stroke="${IK}" stroke-dasharray="2 4"/></g>
-    <g class="g2" fill="#bcc3b2"><path d="M60 90c14-14 34-8 32 10s8 26-4 40-34 6-32-12-8-26 4-38z"/><path d="M50 176c16-10 34 0 30 18s-10 34-26 30-18-38-4-48z"/><path d="M246 116c18-10 36 2 32 22s4 34-12 42-32-6-28-24-8-32 8-40z"/><path d="M226 196c14-8 30 0 28 16s-10 26-24 22-16-32-4-38z"/></g></svg>`+DRAP(186,58,'dr'))
-   +L(0,260,W,IK)+E.map((t,i)=>B(0,268+i*32,W,32,'r'+i,'',B(18,11,9,9,'',`border:1px solid ${IK};background:${['#ece4d2','#b6c8a5','#bcc3b2'][i]}`)+X(38,8,t,{s:11}))).join(''),
-  film(f){m.forEach(([i])=>{const t=.7+i*2.5;f('.g'+i,[[t,{o:0}],[t+.9,{o:1}]]);f('.r'+i,[[t,{o:0,x:-8}],[t+.5,{o:1,x:0}]]);});f('.dr',[[8,{o:0,y:-10}],[8.4,{o:1,y:0}]]);}};};
 
 /* ---------- le film ---------- */
 const CLE=['x','y','s','sx','sy'];
@@ -340,7 +277,7 @@ export const CSS=`.dS{position:relative;overflow:hidden;border:1px solid var(--i
 .dSi .dTag b{width:9px;height:9px;margin-right:6px;border-radius:50%;border:1.4px solid}
 .dSi .dPl{display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.1em}.dSi .dPl svg{position:static}
 .dSi .dJo{left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:rgba(43,100,176,.22);border:1px solid rgba(43,100,176,.7)}.dSi .dJo::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#2b64b0}
-.dSi .dPr{left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;background:rgba(43,100,176,.14);border:1px solid rgba(43,100,176,.5)}
+.dSi .dPr{left:-72px;top:-72px;width:144px;height:144px;border-radius:50%;background:rgba(43,100,176,.14);border:1px solid rgba(43,100,176,.5)}
 .dSi .dBa{left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.2px solid ${IK}}
 .dSi .dPt{width:8px;height:8px;border-radius:50%;background:${IK}}.dSi .dPt b{position:absolute;top:-5px;font:600 12px/18px "IBM Plex Mono",monospace;color:#4a463d;white-space:nowrap}
 .dSi .dSe{width:26px;height:26px;border-radius:50%;border:2px solid ${AC};background:rgba(236,228,210,.5)}.dSi .dSe::after{content:"";position:absolute;left:7px;top:7px;width:8px;height:8px;border-radius:50%;background:${AC}}

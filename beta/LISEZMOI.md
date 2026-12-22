@@ -248,34 +248,34 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Lot 88 · Espagne, El Saler** (21 décembre 2026) : `elsaler` (Campo de Golf Parador de El Saler, près de Valence, par 72). OpenStreetMap n'avait aucune ligne de jeu : ordre des trous déduit de la photo et vérifié par les longueurs de la carte, greens, départs, fairways et quelques bunkers tracés sur la photo du PNOA. Nouveau dans `prep_course.py` : `trous_dessines` dans la fiche (lignes tracées à la main) et surfaces d'OpenStreetMap mal fermées refermées. `fetch_es.py` : la mer, sans relevé, est mise à zéro. Cache v107.
 - **Lot 89 · Espagne, Golf del Sur** (21 décembre 2026) : `golfdelsur` (Tenerife, Îles Canaries, par 72) : boucle Links (trous 1 à 9) puis boucle Norte (10 à 18), les deux boucles en herbe sur la photo ; la troisième (Sur) y est à l'abandon et n'est pas reprise. Lignes de jeu tracées sur la photo du PNOA, trois séries de départs (blanc, jaune, rouge). Nouveau dans `prep_course.py` : `contour_trous` dans la fiche (le contour suit les lignes de jeu). Cache v108.
 - **Lot 90 · Espagne, Valderrama et La Reserva** (21 décembre 2026) : `valderrama` (par 71) et `lareservasotogrande` (La Reserva Club, Sotogrande, par 72), en Andalousie. Relief du PNOA à la maille 0,5 m. Repères estimés quand l'aire de départ n'est pas dans OSM : un à Valderrama (rouge du 15), cinq à La Reserva (dont rouges des 11 et 14, blancs des 12 et 17). Cache v109.
-- **Lot 91 · Découvrir devient la documentation de l'app** (21 décembre 2026, demande de francois : « ultra sérieuse et complète, la clef de voûte de l'application ») : la page « Découvrir » explique toute l'app. Six catégories, chacune un point du trait (Jouer, En jeu, Statistiques, Fast play, Espace membre, Réglages et sources) ; la toucher l'ouvre sur ses sujets (27 en tout), toucher un sujet ouvre une scène animée et un texte court. Une seule catégorie et un seul sujet ouverts à la fois. Les textes sont dans `beta/decouvrir.js` (table `DOC`), les 25 scènes dans `beta/decouvrir-scenes.js` : dessinées en code (aucune vidéo, aucun GIF), elles suivent la langue et l'unité ; elles s'arrêtent hors de l'écran et restent fixes si le téléphone demande moins d'animations. Trois images sans texte dans `beta/img/decouvrir/` (`trou`, `green`, `parcours`) ; les six captures du lot 85 sont retirées. Fast play est dit « En préparation », les rubriques réservées portent « Abonnés », sans prix. Cache v110.
+- **Lot 91 · Découvrir devient la documentation de l'app** (21 et 22 décembre 2026, demandes de francois) : la page « Découvrir » explique l'app en quatre catégories, chacune un point du trait (Jouer, En jeu, Espace membre, Fast play) ; la toucher l'ouvre sur ses sujets (19 en tout), toucher un sujet ouvre une scène animée et un texte court. Une seule catégorie et un seul sujet ouverts à la fois. Allégée le 22 décembre : plus de « Quitter, reprendre, abandonner », plus de statistiques détaillées (à découvrir dans l'Espace membre), plus de réglages, de sources ni de données. L'Espace membre montre d'abord les impacts (trou par trou, départs, approches), puis propose « Devenir membre » : le bouton ouvre la connexion (`devenirMembre()` de `compte.js`, appelé sans partie) ; une fois connecté, on se retrouve sur l'accueil, et le bouton comme « Ouvrir un compte » disparaissent de la page. Les textes sont dans `beta/decouvrir.js` (table `DOC`), les 18 scènes dans `beta/decouvrir-scenes.js` : dessinées en code (aucune vidéo, aucun GIF), elles suivent la langue et l'unité ; elles s'arrêtent hors de l'écran et restent fixes si le téléphone demande moins d'animations. **Une scène = une seule idée** (un geste et ce qu'il produit), dix secondes environ ; le reste va dans le texte. Images sans texte dans `beta/img/decouvrir/` : `trou`, `green`, `parcours`, et le même trou dans les quatre styles (`style-…`). Le trou 15 des impacts est le vrai tracé, simplifié ; les coups sont inventés. Fast play est dit « En préparation », les impacts portent « Abonnés », sans prix. Cache v112.
 
-  **Règle (francois, 21 décembre 2026) : quand un écran, un geste, une couleur ou un texte de l'app change, le sujet correspondant de Découvrir change dans la même livraison** : le texte dans `decouvrir.js`, la scène dans `decouvrir-scenes.js`, l'anglais dans `langues/en.js`. Le nom de la scène est l'`id` du sujet (« Au poignet » et « Vos données » n'ont pas de scène) :
+  **Règle (francois, 21 décembre 2026) : quand un écran, un geste, une couleur ou un texte de l'app change, le sujet correspondant de Découvrir change dans la même livraison** : le texte dans `decouvrir.js`, la scène dans `decouvrir-scenes.js`, l'anglais dans `langues/en.js`. Le nom de la scène est l'`id` du sujet (« Au poignet » n'a pas de scène) :
 
   | Ce qui change dans l'app | Sujet à revoir (`id`) |
   |---|---|
-  | Liste des parcours, recherche, favoris, téléphone du golf | `parcours` |
+  | Liste des parcours, favoris | `parcours` |
   | Écran de départ (trous, premier trou, repères) | `preparer` |
-  | Écran de jeu, menu « ··· », étiquettes du haut | `ecran`, et `quitter` pour « Menu principal » |
+  | Écran de jeu, menu « ··· », étiquettes du haut | `ecran` |
   | Position, seuils et couleurs du GPS | `gps` |
   | Panneau du bas, appui long, « Annuler », déplacer un coup | `coup` |
-  | Fin de trou, drapeau vert, résumé de partie | `finir` |
+  | Fin de trou, drapeau vert, résultat du trou | `finir` |
   | Pénalités, drop | `penalites` |
   | Carte de score, vent, nuit, heure de fin | `carte` |
-  | Mesure (Moi, Départ, Libre, arcs) | `mesurer` |
+  | Mesure (Moi, Départ, Libre) | `mesurer` |
   | Repérage du parcours | `reperage` |
-  | Styles de carte | `style`, `reglages` |
-  | Accueil, Reprendre, Abandonner | `quitter` |
-  | Statistiques : Résumé, Clubs, Trous, Évolution | `resume`, `clubs`, `trous`, `evolution` |
-  | Grille des clubs | `choisir` |
+  | Styles de carte | `style` (refaire les quatre images `style-…`) |
+  | Espace membre : impacts des trous, départs, approches (`membre.js`) | `impacts`, `departs`, `approches` |
+  | Connexion, code, mot « Espace membre » de l'accueil, durée de la partie sans compte | `devenir` |
+  | Signaler un problème, devenir contributeur, chemin par les Réglages | `ameliorer`, `drapeau` |
   | Bloc de l'écran verrouillé, montre | `verrou`, « Au poignet » (retirer « En préparation » à la sortie) |
-  | Ce qui est ouvert à chacun, durée de la partie sans compte | `sans` |
-  | Connexion, code, pseudo | `devenir` |
-  | Historique, revoir un trou | `historique` |
-  | Signaler un problème, devenir contributeur | `ameliorer`, `drapeau` |
-  | Relevé d'un drapeau ou d'un départ | `drapeau` |
-  | Mon compte, langue, unités, survol | `reglages` |
-  | Sources des cartes, vent, crédits | `sources` |
-  | Données gardées, suppression du compte (à relire avec la page Confidentialité) | « Vos données » |
+- **Lot 92 · Espace membre et Réglages** (22 décembre 2026, planches choisies par francois ; le lot 91 est la documentation « Découvrir ») :
+  - **Réglages** (`compte.js`, `#acc`) : le carré en haut à droite de l'accueil, pour tous. Des lignes, en trois groupes : langue (elle se déplie, le globe de l'accueil disparaît), distances, survol des trous ; se connecter, ou pseudo et Face ID ; signaler un problème, crédits et mentions, confidentialité (les liens du bas de l'accueil disparaissent) ; tout en bas, en petit, se déconnecter et supprimer le compte. La page s'affiche tout de suite avec ce que le téléphone sait, le compte est relu derrière. En sont partis : l'historique, les statistiques, le style de la carte (il reste au départ, au repérage et dans le menu de la partie) et la liste des invités (elle ne servait qu'au jeu à plusieurs). Les textes passent au tutoiement.
+  - **Espace membre** (`membre.js`, `#pickMb`) : visible seulement une fois connecté, en tête de l'accueil (« Reprendre » reste au-dessus pendant une partie) ; à la connexion il arrive en descendant le trait. Une seule page qu'on fait défiler : score (grand chiffre, courbe, répartition), parties et records, jeu (courbes, coups sur 18 trous), départs et approches (où tombent les balles), clubs, trous (les barres se parcourent du doigt, la carte montre les impacts, le green en gros plan). Une règle : toucher une ligne l'ouvre. Filtre : parcours, nombre de parties. Un membre sans abonnement voit le grand chiffre, ses parties et deux lignes de « Jeu ».
+  - Les calculs restent dans `statistiques.js`, sans aucun écran. Une étendue d'eau de moins de 200 m² (piscine, bassin) n'est pas dessinée sur la carte d'un trou. Les tests « ce point est-il dans ce contour » passent par des tranches de huit mètres : trente fois plus rapide.
+  - `mesparties.js` ne garde que le détail d'une partie (« Voir les coups ») : revoir un trou, supprimer. Il annonce une suppression par l'événement `tee:efface`.
+  - Retour arrière (`nav.js`) : l'espace membre est un fond comme l'accueil (`b:1` dans l'historique) ; son état (ligne ouverte, défilement) est gardé dans `sessionStorage` (`tee.mb`) quand l'app se recharge pour revoir un trou.
+  - La rubrique « Swing » (montre) attend de savoir quelles mesures la montre donne.
+  - Cache v111.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
