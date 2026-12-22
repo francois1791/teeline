@@ -4,9 +4,9 @@
 import {ON,client} from './compte.js';
 import {profilLocal,enAttente,setEnAttente} from './clubs.js';
 
-let timer=0,running=false,lastErr='';
-export const derniereErreur=()=>lastErr;
-export const nbEnAttente=()=>{const me=profilLocal()?.id;return Object.values(enAttente()).filter(e=>e.owner===me).length;};
+const RELANCE=[1,5,15]; // minutes avant un nouvel essai, quand l'envoi n'a pas marché
+let timer=0,running=false,essais=0; // essais : combien de ces attentes sont passées
+const nbEnAttente=()=>{const me=profilLocal()?.id;return Object.values(enAttente()).filter(e=>e.owner===me).length;};
 export const joueurConnecte=()=>ON?profilLocal()?.id||null:null;
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
@@ -59,22 +59,25 @@ export async function envoyer(){
   const me=joueurConnecte();if(!me||running)return;
   if(navigator.onLine===false)return;
   const mine=Object.entries(enAttente()).filter(([,e])=>e.owner===me);if(!mine.length)return;
-  running=true;
+  running=true;let echec=false;
   try{
     const c=await client();
     for(const [id,e] of mine){
       const {error}=await c.rpc('enregistrer_partie',{p:e.p,c:e.c});
-      if(error){lastErr=/PGRST202|enregistrer_partie|function/i.test(error.code+' '+error.message)?'serveur':'reseau';console.warn('envoi partie',error);break;}
-      lastErr='';
+      if(error){echec=true;console.warn('envoi partie',error);
+        if(/^(2|4|P0)/.test(error.code||''))continue; // cette partie-là est refusée (22, 23, 42, P0 : ses données) : les suivantes partent quand même
+        break;} // pas de réponse, ou serveur en panne : inutile d'insister
       const o=enAttente();if(o[id]&&JSON.stringify(o[id].p)===JSON.stringify(e.p)&&JSON.stringify(o[id].c)===JSON.stringify(e.c))delete o[id];setEnAttente(o);
     }
-  }catch(err){lastErr='reseau';console.warn('envoi partie',err);}
+  }catch(err){echec=true;console.warn('envoi partie',err);}
   running=false;
   dispatchEvent(new CustomEvent('tee:envoi'));
-  if(nbEnAttente()&&!lastErr){clearTimeout(timer);timer=setTimeout(envoyer,2500);} // une partie a changé pendant l'envoi
+  if(!echec)essais=0;
+  if(nbEnAttente()){clearTimeout(timer);
+    timer=echec?setTimeout(()=>{essais++;envoyer();},RELANCE[Math.min(essais,2)]*60e3):setTimeout(envoyer,2500);} // sans échec : une partie a changé pendant l'envoi
 }
 
-// relances : retour du réseau, retour dans l'app, connexion au compte
+// autres relances : retour du réseau, retour dans l'app, connexion au compte
 addEventListener('online',()=>envoyer());
 addEventListener('tee:compte',()=>{adopter();envoyer();});
 document.addEventListener('visibilitychange',()=>{envoyer();});

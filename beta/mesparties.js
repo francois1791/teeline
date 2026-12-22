@@ -40,6 +40,8 @@ async function supprimer(p){
   try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};if(o[p.id]){delete o[p.id];localStorage.setItem('tee.envoi.v1',JSON.stringify(o));}}catch(e){}
   try{const c=await client();const {error}=await c.from('parties').delete().eq('id',p.id);if(error)throw error;}
   catch(e){if(!p.attente){supp=0;erreur=tt('Suppression impossible (pas de réseau ?). Réessaie.');if(cur===p){dessiner();$('mpBody').scrollTop=0;}return;}}
+  // la partie se jouait encore : sans cela « Reprendre » la ramènerait
+  try{for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===p.id){localStorage.removeItem(k);dispatchEvent(new Event('tee:accueil'));}}catch(e){}
   supp=0;dispatchEvent(new CustomEvent('tee:efface',{detail:p.id}));if(cur===p)fermer();
 }
 function revoir(p,trou){

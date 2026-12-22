@@ -94,6 +94,8 @@ function analyse(t){
 // gardées en mémoire tant que l'app est ouverte : au retour sur la page, seules les parties nouvelles ou changées sont relues
 let STOCK={qui:null,lignes:{},coups:{},trous:{}};
 const enAttente=()=>{try{return Object.values(JSON.parse(localStorage.getItem('tee.envoi.v1'))||{}).filter(e=>e.owner===moi());}catch(e){return [];}};
+// la partie se joue-t-elle encore ? Oui tant que ce téléphone la garde ; abandonnée, elle reste sur le serveur sans heure de fin
+const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===id);}catch(e){return false;}};
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
 const COLS='trou,numero,genre,lat,lon,club,metres';
 // les coups d'une liste de parties, par paquets de huit (un paquet tient dans une réponse du serveur, mille lignes)
@@ -113,10 +115,10 @@ async function partie(p,coups,attente){
         trous.push(analyse({g,h,cid:p.parcours,pid:p.id,date:p.debut,score:s,depart:p.depart||'white',
           coups:parT[k].sort((a,b)=>a.numero-b.numero).map(c=>({genre:c.genre,club:c.club,pos:c.lat!=null?local(g,c.lat,c.lon):h.pin}))}));}
       if(!attente)STOCK.trous[p.id]=trous;}}
-  const e=finis.reduce((a,x)=>a+x.e,0);
-  return {id:p.id,cid:p.parcours,date:p.debut,enCours:!p.fin,attente:!!attente,total:p.total,n,ordre,finis,trous,ligne:p,coups:coups||[],
+  const e=finis.reduce((a,x)=>a+x.e,0),enCours=!p.fin&&ici(p.id);
+  return {id:p.id,cid:p.parcours,date:p.debut,enCours,attente:!!attente,total:p.total,n,ordre,finis,trous,ligne:p,coups:coups||[],
     s:finis.reduce((a,x)=>a+x.s,0),e,e18:finis.length>=Math.min(9,n)?e/finis.length*18:null, // écart ramené à 18 trous : à partir de neuf trous joués
-    suivant:p.fin?0:ordre.find(k=>sc[k-1]==null)||ordre.at(-1)};
+    suivant:!enCours?0:ordre.find(k=>sc[k-1]==null)||ordre.at(-1)};
 }
 // → {parties (de la plus ancienne à la plus récente), reseau: false si le serveur n'a pas répondu}, ou null si le joueur a changé entre-temps
 export async function charger(){
