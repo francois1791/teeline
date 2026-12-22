@@ -88,7 +88,10 @@ def main():
     polices = ','.join(f"'{p}'" for p in POLICES)
     tete = (f"const C='golf-phare-v{v}';\n"
             f"const FONTS=[{polices}].map(f=>`fonts/${{f}}.woff2`);\n"
-            f"const FILES=[{','.join(items)}];\n")
+            f"const FILES=[{','.join(items)}];\n"
+            # sans cette ligne, l'app principale ne garde plus rien pour le mode avion (oubliée le 22 décembre, lot 124)
+            "// les parcours ouverts, gardés à part, sans numéro de version : une mise à jour de l'app ne les efface pas du téléphone\n"
+            "const PARC='tee-parcours',parcours=/\\/(data[^/]*\\.json|lidar\\/.+)$/;\n")
     open(p, 'w', encoding='utf-8').write(s[:debut] + tete + s[fin:])
     print(f'Bascule prête : app principale = bêta, cache golf-phare-v{v}. Relire, essayer, puis commit.')
 
