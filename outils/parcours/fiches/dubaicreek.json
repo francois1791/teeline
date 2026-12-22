@@ -1,0 +1,40 @@
+{
+ "id": "dubaicreek",
+ "nom": "Dubai Creek Golf & Yacht Club",
+ "parcours": "Championship Course",
+ "club_court": "Dubai Creek",
+ "court": "Dubai Creek",
+ "ville": "Dubaï",
+ "zone": "Dubaï",
+ "pays": "Émirats arabes unis",
+ "region": "Dubaï",
+ "cle": "golfDubaicreek",
+ "osm": {
+  "fichier": "-w10741345.osm",
+  "way": "10741345"
+ },
+ "trous": {
+  "1": "488231396",
+  "2": "488231389",
+  "3": "488231382",
+  "4": "488231373",
+  "5": "488231363",
+  "6": "488231356",
+  "7": "488231350",
+  "8": "488231343",
+  "9": "488231337",
+  "10": "489091279",
+  "11": "489091273",
+  "12": "489091267",
+  "13": "489091259",
+  "14": "489091252",
+  "15": "489091243",
+  "16": "489091235",
+  "17": "489091229",
+  "18": "489091221"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+97142956000"
+}

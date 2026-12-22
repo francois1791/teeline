@@ -1,0 +1,41 @@
+{
+ "id": "jumeirahearth",
+ "nom": "Jumeirah Golf Estates",
+ "parcours": "Earth Course",
+ "club_court": "Jumeirah",
+ "court": "Jumeirah Earth",
+ "ville": "Dubaï",
+ "zone": "Dubaï",
+ "pays": "Émirats arabes unis",
+ "region": "Dubaï",
+ "cle": "golfJumeirahearth",
+ "osm": {
+  "fichier": "-w213572534.osm",
+  "way": "213572534"
+ },
+ "trous": {
+  "1": "359732898",
+  "2": "359714044",
+  "3": "359714042",
+  "4": "359714033",
+  "5": "359714032",
+  "6": "359714036",
+  "7": "359710017",
+  "8": "359710020",
+  "9": "359732901",
+  "10": "360192000",
+  "11": "360181294",
+  "12": "360181293",
+  "13": "360181292",
+  "14": "360181283",
+  "15": "360181296",
+  "16": "360173953",
+  "17": "360173947",
+  "18": "360181254"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+97148182000",
+ "note_carte": "Sur place, les départs portent un nom : blanc = Championship, jaune = Tournament, bleu = Signature, rouge = Forward."
+}

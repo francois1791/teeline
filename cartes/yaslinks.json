@@ -1,0 +1,41 @@
+{
+ "parcours": "yaslinks",
+ "nom": "Yas Links Abu Dhabi",
+ "lieu": "Abou Dabi (Abou Dabi), Émirats arabes unis",
+ "site": "https://www.yaslinks.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28757-yas-links-golf-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "black": 346, "white": 333, "yellow": 306, "blue": 294, "red": 240},
+  {"n": 2, "par": 5, "hcp": 8, "black": 488, "white": 478, "yellow": 445, "blue": 428, "red": 362},
+  {"n": 3, "par": 4, "hcp": 2, "black": 404, "white": 387, "yellow": 366, "blue": 336, "red": 313},
+  {"n": 4, "par": 3, "hcp": 12, "black": 194, "white": 185, "yellow": 173, "blue": 155, "red": 131},
+  {"n": 5, "par": 4, "hcp": 10, "black": 370, "white": 355, "yellow": 331, "blue": 326, "red": 264},
+  {"n": 6, "par": 4, "hcp": 6, "black": 428, "white": 403, "yellow": 393, "blue": 367, "red": 299},
+  {"n": 7, "par": 5, "hcp": 14, "black": 540, "white": 501, "yellow": 464, "blue": 447, "red": 409},
+  {"n": 8, "par": 3, "hcp": 18, "black": 170, "white": 159, "yellow": 147, "blue": 126, "red": 99},
+  {"n": 9, "par": 4, "hcp": 4, "black": 440, "white": 429, "yellow": 391, "blue": 383, "red": 348},
+  {"n": 10, "par": 4, "hcp": 15, "black": 360, "white": 343, "yellow": 318, "blue": 304, "red": 284},
+  {"n": 11, "par": 5, "hcp": 9, "black": 528, "white": 512, "yellow": 496, "blue": 461, "red": 423},
+  {"n": 12, "par": 4, "hcp": 5, "black": 443, "white": 401, "yellow": 377, "blue": 355, "red": 326},
+  {"n": 13, "par": 3, "hcp": 17, "black": 141, "white": 133, "yellow": 116, "blue": 104, "red": 88},
+  {"n": 14, "par": 4, "hcp": 11, "black": 328, "white": 301, "yellow": 283, "blue": 262, "red": 243},
+  {"n": 15, "par": 4, "hcp": 1, "black": 441, "white": 414, "yellow": 399, "blue": 374, "red": 316},
+  {"n": 16, "par": 4, "hcp": 7, "black": 384, "white": 373, "yellow": 336, "blue": 319, "red": 266},
+  {"n": 17, "par": 3, "hcp": 13, "black": 184, "white": 172, "yellow": 166, "blue": 150, "red": 120},
+  {"n": 18, "par": 5, "hcp": 3, "black": 591, "white": 556, "yellow": 539, "blue": 510, "red": 436}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "majlis",
+ "nom": "Emirates Golf Club (The Majlis)",
+ "lieu": "Dubaï (Dubaï), Émirats arabes unis",
+ "site": "https://www.dubaigolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22875-emirates-golf-club-the-majlis-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "yellow",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 429, "blue": 379, "yellow": 358, "white": 358, "red": 291},
+  {"n": 2, "par": 4, "hcp": 13, "black": 321, "blue": 316, "yellow": 316, "white": 303, "red": 247},
+  {"n": 3, "par": 5, "hcp": 15, "black": 550, "blue": 485, "yellow": 457, "white": 457, "red": 412},
+  {"n": 4, "par": 3, "hcp": 11, "black": 165, "blue": 152, "yellow": 152, "white": 144, "red": 128},
+  {"n": 5, "par": 4, "hcp": 3, "black": 412, "blue": 394, "yellow": 377, "white": 377, "red": 319},
+  {"n": 6, "par": 4, "hcp": 7, "black": 443, "blue": 407, "yellow": 394, "white": 394, "red": 331},
+  {"n": 7, "par": 3, "hcp": 17, "black": 170, "blue": 146, "yellow": 146, "white": 139, "red": 113},
+  {"n": 8, "par": 4, "hcp": 1, "black": 420, "blue": 397, "yellow": 397, "white": 356, "red": 269},
+  {"n": 9, "par": 4, "hcp": 5, "black": 446, "blue": 402, "yellow": 364, "white": 364, "red": 314},
+  {"n": 10, "par": 5, "hcp": 10, "black": 502, "blue": 482, "yellow": 482, "white": 478, "red": 419},
+  {"n": 11, "par": 3, "hcp": 16, "black": 155, "blue": 147, "yellow": 136, "white": 136, "red": 110},
+  {"n": 12, "par": 4, "hcp": 2, "black": 435, "blue": 409, "yellow": 390, "white": 390, "red": 335},
+  {"n": 13, "par": 5, "hcp": 12, "black": 503, "blue": 494, "yellow": 494, "white": 483, "red": 430},
+  {"n": 14, "par": 4, "hcp": 4, "black": 397, "blue": 385, "yellow": 366, "white": 366, "red": 316},
+  {"n": 15, "par": 3, "hcp": 14, "black": 174, "blue": 163, "yellow": 149, "white": 149, "red": 132},
+  {"n": 16, "par": 4, "hcp": 8, "black": 408, "blue": 362, "yellow": 321, "white": 321, "red": 263},
+  {"n": 17, "par": 4, "hcp": 18, "black": 328, "blue": 304, "yellow": 304, "white": 291, "red": 243},
+  {"n": 18, "par": 5, "hcp": 6, "black": 516, "blue": 482, "yellow": 482, "white": 467, "red": 420}
+ ]
+}
