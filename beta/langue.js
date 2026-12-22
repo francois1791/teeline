@@ -13,15 +13,15 @@
 const LANGUES={en:'en-GB'};   // langues traduites → région, pour les dates et les nombres
 let D=null,N=null,lg='fr',regle=null,SEP=',';
 
-const NOMS={fr:'Français',en:'English'};   // le nom de chaque langue, écrit dans cette langue (lu par VoiceOver dans le menu)
+const NOMS={fr:'Français',en:'English'};   // le nom de chaque langue, écrit dans cette langue
 
 /* Choix de la langue.
-   1. Le joueur a choisi sur l'accueil (le globe, voir TeeL.menu) : son choix est gardé dans le téléphone et passe avant tout.
+   1. Le joueur a choisi dans Réglages, ligne « Langue » (compte.js) : son choix est gardé dans le téléphone et passe avant tout.
    2. Sinon l'app suit le téléphone : la première de ses langues qui est le français ou une langue traduite ; aucune : l'anglais.
    L'app iPhone et l'app Android font de même : leur navigateur reçoit les langues du téléphone (sur iPhone, celles des réglages,
    ou la langue choisie pour Tee Line dans Réglages › Tee Line). Un iPhone ne donne souvent que sa première langue.
    outils/ios-reglages.mjs déclare le français et l'anglais à iOS, pour que ses propres fenêtres suivent dans l'app.
-   Dans l'adresse, ?langue=en ou ?langue=fr fait le même choix que le globe ; ?langue=auto l'oublie (retour au téléphone). */
+   Dans l'adresse, ?langue=en ou ?langue=fr fait le même choix que cette ligne ; ?langue=auto l'oublie (retour au téléphone). */
 const CLE='tee.langue';
 const connue=c=>c==='fr'||!!LANGUES[c];
 const duTelephone=()=>{let L=[];try{L=navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language];}catch(e){}
@@ -86,7 +86,7 @@ window.TeeL={
   get langue(){return lg;},                                  // 'fr', ou la langue chargée
   choisie,                                                   // vrai : la langue vient d'un choix du joueur ; faux : elle suit le téléphone
   region,                                                    // la région du téléphone : 'FR', 'GB'… ('' si le navigateur ne la donne pas)
-  yards:['GB','IE','US'].includes(region),                   // les distances partent en yards (le joueur garde la main dans Mon compte)
+  yards:['GB','IE','US'].includes(region),                   // les distances partent en yards (le joueur garde la main dans Réglages)
   get loc(){return lg==='fr'?'fr-FR':LANGUES[lg];},          // pour toLocaleDateString, toLocaleString…
   dec:x=>String(x).replace('.',SEP),                         // « 3.5 » → « 3,5 » en français
   manques,
@@ -127,21 +127,9 @@ window.TeeL={
     if(code===lg&&code===voulue)return;
     const u=new URL(location.href);u.searchParams.delete('langue');
     if(u.href!==location.href)location.replace(u.href);else location.reload();},
-  // le globe de l'accueil : « b » est le bouton ; le petit menu (FR, EN…) est posé juste après lui, une ligne par langue
-  menu(b){if(!b)return;
-    const m=document.createElement('div');m.id='lgM';m.className='lgM';m.hidden=true;
-    m.setAttribute('role','menu');m.setAttribute('translate','no');if(b.id)m.setAttribute('aria-labelledby',b.id);
-    m.innerHTML=TeeL.langues.map(c=>`<button type="button" role="menuitemradio" data-lg="${c}" lang="${c}" aria-checked="${c===lg}" aria-label="${NOMS[c]||c}">${c.toUpperCase()}</button>`).join('');
-    // un voile invisible derrière le menu : toucher ailleurs le referme, sans rien lancer dessous
-    const v=document.createElement('div');v.className='lgV';v.hidden=true;
-    b.after(m,v);
-    const fermer=()=>{m.hidden=v.hidden=true;b.setAttribute('aria-expanded','false');};
-    m.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{fermer();TeeL.choisir(x.dataset.lg);});
-    b.onclick=()=>{if(!m.hidden)return fermer();m.hidden=v.hidden=false;b.setAttribute('aria-expanded','true');
-      // les autres langues sont mises en mémoire dès que le menu s'ouvre : elles marcheront aussi sans réseau
-      for(const c in LANGUES)if(c!==lg)fetch('langues/'+c+'.js').catch(()=>{});};
-    v.onclick=fermer;
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});},
+  // Réglages, ligne « Langue » (compte.js) : le nom de chaque langue, et leurs fichiers mis en mémoire dès que la ligne se déplie (elles marcheront aussi sans réseau)
+  nomLangue:c=>NOMS[c]||c,
+  preparer(){for(const c in LANGUES)if(c!==lg)fetch('langues/'+c+'.js').catch(()=>{});},
 };
 
 // le fichier de la langue, chargé tout de suite pour que les autres scripts trouvent leurs textes prêts. S'il manque, l'app reste en français.

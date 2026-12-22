@@ -8,7 +8,8 @@ Langue livrée : l'anglais britannique (`beta/langues/en.js`).
 
 ## Comment l'app choisit sa langue
 
-1. **Le choix du joueur.** Sur l'accueil, le globe ouvre un petit menu (FR, EN). Le choix est gardé dans le téléphone
+1. **Le choix du joueur.** Dans les Réglages (le carré en haut à droite de l'accueil), la ligne « Langue » se déplie
+   et propose les langues de l'app, chacune écrite dans sa langue. Le choix est gardé dans le téléphone
    (`localStorage`, clé `tee.langue`, le français aussi) et la page se recharge dans la langue choisie. Il passe
    avant tout. `?langue=en` ou `?langue=fr` dans l'adresse fait le même choix ; `?langue=auto` l'oublie.
 2. **Sinon, la langue du téléphone** : la première de ses langues qui est le français ou une langue traduite ;
@@ -21,7 +22,7 @@ première. `outils/ios-reglages.mjs`, lancé à chaque construction (`npm run io
 l'anglais à iOS (`CFBundleLocalizations` dans Info.plist) : c'est ce qui fait suivre les fenêtres d'iOS dans l'app
 (les boutons de la demande de position) et apparaître la ligne « Langue » dans Réglages › Tee Line.
 
-**Les unités suivent la région du téléphone** (`TeeL.region`, `TeeL.yards`). Sans choix du joueur dans Mon compte,
+**Les unités suivent la région du téléphone** (`TeeL.region`, `TeeL.yards`). Sans choix du joueur dans les Réglages,
 les distances partent en yards au Royaume-Uni, en Irlande et aux États-Unis. Le vent et les grandes distances
 suivent le même réglage : mph et miles avec les yards, km/h et km avec les mètres (`TeeU`, dans `index.html`).
 
@@ -49,7 +50,7 @@ Règles :
   Pas de phrase collée par morceaux (`'Il reste ' + n + ' trous'`).
 - Jamais de pluriel bricolé (`'coup' + (n > 1 ? 's' : '')`) : `ttn`.
 - Dates et nombres : `toLocaleDateString(TeeL.loc, …)`, `TeeL.dec(3.5)` pour la virgule.
-- Distances de jeu : `TeeU.f(m)` (mètres ou yards, voir le réglage de Mon compte).
+- Distances de jeu : `TeeU.f(m)` (mètres ou yards, voir la ligne « Distances » des Réglages).
 - Les balises fixes de `index.html` (textes, `aria-label`, `placeholder`, `title`, `alt`) s'écrivent en français,
   sans rien autour : `TeeL.page()` les traduit au démarrage. `translate="no"` met une balise à l'abri (le logo),
   `data-tc="sens"` donne le sens d'un mot qui en a plusieurs.
@@ -75,7 +76,7 @@ Dans ce dossier, après `npm install` (acorn, parse5) :
 
 `reglages.mjs` contient ce que l'outil doit savoir de l'app (noms propres, tables laissées telles quelles, mots
 techniques). `retouches.txt` garde les endroits réglés à la main lors du premier balisage (pluriels, accords, le
-globe, la grille des clubs) : chaque retouche est un « avant, après », aujourd'hui déjà posé dans `main`.
+menu de langue, la grille des clubs) : chaque retouche est un « avant, après », aujourd'hui déjà posé dans `main`.
 
 **Après chaque changement de texte dans l'app** : `node baliser.mjs --ecrire`, puis `node controler.mjs`.
 Le contrôle doit finir par « Tout est traduit, rien à signaler ».
@@ -105,7 +106,7 @@ Options utiles : `--langues fr`, `--ecrans accueil,partie`, `--sortie dossier`, 
 `--app <autre copie du dépôt>`, `--bilan` (refait le contrôle et la planche d'un passage déjà fait, en quelques
 secondes : après avoir complété `planches-pareils.txt`, par exemple).
 
-D'ordinaire le téléphone simulé est français, et l'autre langue est celle que le joueur aurait choisie au globe.
+D'ordinaire le téléphone simulé est français, et l'autre langue est celle que le joueur aurait choisie dans les Réglages.
 `--telephone en-GB` fait le passage de l'anglais sur un téléphone britannique qui n'a rien choisi : l'app doit
 prendre l'anglais toute seule, avec les yards, les miles et les mph. Avec un téléphone dans une langue que l'app
 n'a pas (`--telephone de-DE`), c'est encore le passage de l'anglais qui se fait sur ce téléphone : anglais et mètres.
@@ -124,7 +125,7 @@ textes), relancer.
 1. Copier `beta/langues/en.js` en `beta/langues/<code>.js`, traduire la colonne de droite, puis à la fin les `motifs`
    et les `mots` (notes des parcours) et les `lieux` (pays et régions qui ont un nom dans cette langue).
 2. Dans `beta/langue.js` : ajouter le code à `LANGUES` (avec sa région, pour les dates) et son nom à `NOMS`.
-   Le menu du globe gagne sa ligne tout seul. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs` :
+   La ligne « Langue » des Réglages gagne la sienne toute seule. Ajouter le même code à `LANGUES` dans `outils/ios-reglages.mjs` :
    l'app iPhone la déclarera à iOS à sa prochaine construction.
 3. Ajouter le fichier aux listes `APP` et `CACHE` de `beta/bascule.py`.
 4. Les pages d'information : créer `outils/pages/pages_<code>.py` sur le modèle de `pages_en.py` et ajouter le code à
@@ -145,7 +146,7 @@ Ce que l'outil peut dire, et quoi faire :
 - **« À régler à la main »** (un pluriel bricolé, une valeur collée à un mot) : réécrire la ligne avec `ttn` ou une
   phrase entière dans `tt`, comme dans le tableau plus haut.
 - **« le code de cette retouche a changé »** : `retouches.txt` garde les endroits balisés à la main lors du premier
-  balisage (pluriels, accords, le globe, la liste des parcours). Si l'on réécrit une de ces lignes, l'outil s'arrête et
+  balisage (pluriels, accords, la liste des parcours). Si l'on réécrit une de ces lignes, l'outil s'arrête et
   nomme le bloc. Vérifier que la nouvelle ligne garde son texte dans `tt`, `ttn`, `ttc` ou `TeeL`, puis retirer le bloc
   de `retouches.txt` (ou y mettre le nouveau code).
 

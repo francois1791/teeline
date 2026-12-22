@@ -1,6 +1,6 @@
 /* Précédent / suivant du navigateur (et geste de retour sur iPhone) : une vraie pile d'écrans.
    Chaque écran (accueil, menu du parcours, Repérage et son trou, partie, revoir un trou) et chaque
-   fenêtre par-dessus (compte, Mes parties, Statistiques, carte de score…) devient une entrée de
+   fenêtre par-dessus (réglages, espace membre, détail d'une partie, carte de score…) devient une entrée de
    l'historique. Précédent revient à l'écran d'avant, Suivant y retourne.
    L'état est lu dans la page (snap) après chaque changement visible : rien à brancher bouton par
    bouton. Ce qu'on ferme avec son propre bouton compte comme un Précédent, Suivant le rouvre.
@@ -13,17 +13,16 @@ const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
   ['cfm','#cfmNo'],['penDlg','#penX'],['vipSh','#vShX'],['vipA','#vALater'],
-  ['st','#stX'],['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
+  ['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
 // celles qu'on sait rouvrir quand on revient dessus avec Suivant (les autres sont sautées)
 const OPEN={
-  acc:()=>clk('.acctBtn.memB')||document.querySelector('.acctBtn')?.click(),
-  mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m||undefined)),
-  st:()=>import('./statistiques.js').then(m=>m.ouvrir()),
+  acc:()=>clk('.acctBtn'),
+  mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m)),
   sheet:()=>$('bOpt')?.click(),
   penDlg:()=>$('pen')?.click()};
 const KEY='tee.nav';
 const key=d=>d?JSON.stringify(d):'';
-const main=d=>d?[d.s,d.g,d.r,d.L].join('|'):''; // ce qui doit absolument correspondre
+const main=d=>d?[d.s,d.g,d.r,d.b,d.L].join('|'):''; // ce qui doit absolument correspondre
 let idx=0,stack=[],busy=0,quiet=0,want=null,busyT=0;
 const store=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(stack));}catch(e){}};
 try{stack=JSON.parse(sessionStorage.getItem(KEY))||[];}catch(e){stack=[];}
@@ -40,7 +39,7 @@ const hold=ms=>{busy=1;clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;quiet=0;
 /* l'écran affiché, décrit en quelques champs */
 function snap(){
   const N=window.TEE_NAV;let d;
-  if(vis('pick'))d={s:'pick'};
+  if(vis('pick')){d={s:'pick'};if(vis('pickMb'))d.b=1;} // b : l'espace membre est ouvert sur l'accueil, sous les fenêtres
   else if(N)d=N.snap();
   else if(window.TEE_CID)d={s:'menu',g:window.TEE_CID,r:'',h:0,t:''}; // parcours choisi, en chargement
   else return null;
@@ -70,11 +69,12 @@ function layers(d){
   for(const [id,...sels] of LAYERS)if(vis(id)&&id!==d.L)closeLayer(id,sels);
   if(!d.L)return;
   if(!vis(d.L)){if(OPEN[d.L])OPEN[d.L](d);}
-  else if(d.L==='mp'&&window.TEE_MP&&window.TEE_MP()!==(d.m||'')){if(d.m)OPEN.mp(d);else clk('#mpBack');}}
+  else if(d.L==='mp'&&window.TEE_MP&&window.TEE_MP()!==d.m)OPEN.mp(d);}
+async function fond(d){const o=vis('pickMb');if(d.b&&!o)(await import('./membre.js')).ouvrir(true);else if(!d.b&&o&&window.TEE_MB)window.TEE_MB();}
 function apply(d,dir){
   if(!d)return;hold(1500);
   const N=window.TEE_NAV;
-  if(d.s==='pick'){if(!vis('pick')){reload();return;}layers(d);settle(d,dir);return;}
+  if(d.s==='pick'){if(!vis('pick')){reload();return;}fond(d).catch(()=>{}).then(()=>{layers(d);settle(d,dir);});return;}
   if(vis('pick')){const b=document.querySelector(`#pick [data-g="${d.g}"]`);want=d;if(b)b.click();else reload();return;}
   if(!N){want=d;return;} // l'app se charge : on finira quand elle sera prête
   if(N.cid!==d.g||N.rev()!==(d.r||'')){reload();return;} // autre parcours : il faut ses données
@@ -99,8 +99,10 @@ addEventListener('tee:pret',()=>{const d=want;want=null;busy=0;if(d)apply(d,0);e
 
 /* au chargement : reprendre sa place dans la pile, ou en commencer une */
 {const st=history.state;
- if(st&&st.tee===2&&typeof st.i==='number'){idx=st.i;stack.length=Math.max(stack.length,idx+1);stack[idx]=st.d||null;want=st.d&&(st.d.s!=='pick'||st.d.L)?st.d:null;}
+ if(st&&st.tee===2&&typeof st.i==='number'){idx=st.i;stack.length=Math.max(stack.length,idx+1);stack[idx]=st.d||null;want=st.d&&(st.d.s!=='pick'||st.d.L||st.d.b)?st.d:null;}
  else{idx=0;stack=[null];history.replaceState({tee:2,i:0,d:null},'');}
+ // retour de « revoir un trou » quand l'entrée d'avant n'est plus là (?mp=<partie>) : la partie se rouvre sur l'espace membre
+ const mp=new URLSearchParams(location.search).get('mp');if(mp){want={s:'pick',b:1,L:'mp',m:mp};history.replaceState(history.state,'',location.pathname);}
  store();}
 
 /* changer de document (autre parcours, revoir une partie) : une entrée de plus, puis rechargement */

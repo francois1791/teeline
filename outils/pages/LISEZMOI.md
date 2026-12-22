@@ -18,7 +18,7 @@ Un texte français changé sans son anglais reste en français dans la page angl
 ## Comment une page choisit sa langue
 
 Une page porte toutes ses langues, chacune dans son bloc (`data-lg`), et n'en montre qu'une : celle de l'app. Elle charge
-`langue.js`, le même fichier que l'app : elle suit donc le globe de l'accueil, sinon ce que l'app décide seule. Sans script,
+`langue.js`, le même fichier que l'app : elle suit donc la langue choisie dans les Réglages, sinon ce que l'app décide seule. Sans script,
 elle montre le français.
 
 À la racine, tant que la bêta n'y est pas basculée, `langue.js` n'existe pas : les pages y sortent en français seul, comme avant.
