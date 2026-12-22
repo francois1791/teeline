@@ -6,7 +6,7 @@ import WebKit
 final class TeeViewController: CAPBridgeViewController {
     private lazy var memoire = Memoire()
     private let trou = VibrationDuTrou()
-    private var lancement: UIView?
+    private var lancement: UIViewController?
 
     // La page n'est pas encore demandée : ce script passera avant sa première ligne.
     override func capacitorDidLoad() {
@@ -23,18 +23,22 @@ final class TeeViewController: CAPBridgeViewController {
         super.viewDidLoad()
         // iOS 26 et plus floute ce qui passe sous l'heure : le trait y passe, il doit rester net
         if #available(iOS 26, *) { webView?.scrollView.topEdgeEffect.isHidden = true }
-        guard let v = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()?.view else { return }
-        v.frame = view.bounds
-        v.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        v.isUserInteractionEnabled = false
-        view.addSubview(v)
-        lancement = v
+        guard let e = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController() else { return }
+        addChild(e) // enfant de cet écran, il en connaît la barre d'état : sans cela, le trait commencerait plus haut que celui de la page
+        e.view.frame = view.bounds
+        e.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        e.view.isUserInteractionEnabled = false
+        view.addSubview(e.view)
+        e.didMove(toParent: self)
+        lancement = e
         // page trop longue à venir : on lève l'écran, celui de chargement est dessous
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.lever() }
     }
 
     private func lever() {
-        lancement?.removeFromSuperview()
+        lancement?.willMove(toParent: nil)
+        lancement?.view.removeFromSuperview()
+        lancement?.removeFromParent()
         lancement = nil
     }
 
