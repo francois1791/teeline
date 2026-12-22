@@ -303,7 +303,7 @@ button.ghost{border-color:transparent}
 .home[hidden]{display:none}
 .home.hCut{z-index:7;pointer-events:none;overflow:hidden}
 .hIn{position:relative;width:min(100%,440px);height:max(100%,600px);margin:0 auto}
-.hHd{position:absolute;left:24px;right:24px;top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;justify-content:space-between}
+.hHd{position:absolute;z-index:1;left:24px;right:24px;top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;justify-content:space-between}
 .hVip{position:absolute;left:24px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 68px)}
 .hVip:empty{display:none}
 /* la table commence à la section d'or de l'écran (38,2 % de la hauteur), sans jamais toucher le bouton du bas */
@@ -351,7 +351,7 @@ button.ghost{border-color:transparent}
 .home .hAb{position:absolute;right:0;bottom:22px;min-height:0!important;margin:0!important;padding:10px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   font:500 11px/14px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
 .home .hAb.sur{color:var(--ko)!important}
-.home .hLeg,.home .hVip{left:52px}.home .hLeg{gap:16px}
+.home .hVip{left:52px}
 /* 1A Cascade : le haut de la table, puis chaque ligne, puis le bas, à 60 ms d'écart */
 @keyframes hCasc{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .home.casc .hG{animation:hCasc .28s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
@@ -362,152 +362,36 @@ button.ghost{border-color:transparent}
 .tlNm{font:600 15px/1 "IBM Plex Mono",monospace;letter-spacing:0;white-space:nowrap;text-transform:none}
 .tlI{position:relative}
 .tlI::after{content:"";position:absolute;left:50%;top:.24em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--ac)}
-.memB{border:0!important;background:none!important;padding:0!important;min-height:44px;min-width:44px;justify-content:flex-end}
-.memB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.memB i{width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);border-radius:0!important;display:grid;place-items:center;color:var(--mu);font:500 13px "IBM Plex Mono",monospace;font-style:normal}
-.memB.in i{background:transparent;color:var(--mu);border-color:var(--ik)}
+.memB{display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:1px solid var(--ik);background:none;color:var(--mu);-webkit-tap-highlight-color:transparent}
+.memB:active{background:rgba(43,42,38,.08)}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
-/* compte joueur (facultatif) */
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
 .joinB span{flex:1;display:grid}.joinB b{font:600 16px "IBM Plex Mono",monospace}.joinB small{font:500 12.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}.joinB em{font-style:normal;font:600 22px "IBM Plex Mono",monospace}
 .pTop,.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mTop{margin-top:-6px}.mTop #chg{margin:0}
-.acctBtn{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;font:600 12.5px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
-.acctBtn span{overflow:hidden;text-overflow:ellipsis}
-.acctBtn.in{background:var(--ik);color:var(--pp);border-color:var(--ik)}
-#accBody{display:grid;gap:10px}
-#accBody.busy{opacity:.55;pointer-events:none}
-#accBody input{font:500 17px "IBM Plex Sans Condensed",system-ui,sans-serif;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--ik);background:var(--soft);color:var(--ik);border-radius:0;-webkit-user-select:text;user-select:text}
-#accCode{font:600 26px "IBM Plex Mono",monospace!important;letter-spacing:.35em;text-align:center}
-#accBody .big{display:flex;align-items:center;justify-content:center;gap:8px}
-.accOr{text-align:center;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase}
-.accSmall{font-size:12.5px!important}.accSmall a,#accBody a{color:inherit}
-.accMsg{color:var(--ac)!important;font-weight:700}.accMsg.ok{color:var(--ik)!important}
-.accRow{display:flex;gap:8px;align-items:center}.accRow input{flex:1}.accRow button{padding:0 14px;font-weight:700;min-height:48px}
-.accRow span{flex:1;font-weight:600}
-.accHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.accType{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--ik)}
-.accType.t-abonne,.accType.t-master{background:var(--ik);color:var(--pp)}.accType.t-pro{background:var(--ac);border-color:var(--ac);color:#fff}
-.accMail{font-size:13px;color:var(--mu)}
-.accOkLine{color:var(--ik)!important;font-weight:600}
-.accDanger{color:var(--ac)!important}
-.accGuests{display:grid;gap:6px}
-/* Mon compte / connexion : page plein écran (planches B2 + C1) */
-#acc{position:fixed;inset:0;z-index:50;background:var(--pp);color:var(--ik);overflow-y:auto;-webkit-overflow-scrolling:touch}
-#acc[hidden]{display:none}
-.accPg{width:min(460px,100%);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));min-height:100%;position:relative}
-.accTop{display:flex;align-items:center;justify-content:space-between;min-height:48px}
-#accX{display:flex;align-items:center;gap:4px;border:0;background:none;padding:0 6px 0 0;min-height:44px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ik)}
-#accTl{font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-#accBody{display:grid;gap:10px;padding-top:6px}
-#accBody p{margin:0}
-.accH{font:600 34px/1.06 "IBM Plex Mono",monospace;margin:18px 0 0;letter-spacing:-.01em}
-.accTxt{font-size:16px;line-height:1.45}
-.accSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}
-.accSteps i{display:block;height:4px;background:var(--ln)}.accSteps .on i{background:var(--ik)}
-.accSteps span{display:block;margin-top:6px;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.accSteps .cur span{color:var(--ik)}
-#accBody .lab{margin:8px 0 -4px}
-#accMail{border-width:2px!important}
-.accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:6px 0 2px}
-.accBoxes span{height:60px;border:1px solid var(--ik);background:var(--soft);display:grid;place-items:center;font:600 28px "IBM Plex Mono",monospace}
-.accBoxes span.cur{border:2.5px solid var(--ac)}
-#accBody .accBoxes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent}
-.accLinks{display:flex;justify-content:space-between;gap:10px}
-.accLink{border:0!important;background:none!important;padding:0!important;min-height:36px;font:500 13.5px "IBM Plex Sans Condensed",sans-serif;color:var(--ik);text-decoration:underline}
-.accLink:disabled{text-decoration:none;color:var(--mu);opacity:1}
-.accFid{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:16px;border-top:1px solid var(--ln)}
-.accFid span{flex:1;display:grid}.accFid b{font-size:15px}.accFid small{font-size:13px;color:var(--mu)}
-.accFid button{min-height:40px;padding:0 12px;font:600 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase}
-.accFoot{margin-top:18px!important;color:var(--mu)}
-.accGarde{display:flex;align-items:baseline;gap:10px;padding:12px 0;margin:4px 0 6px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.accGarde b{font:600 24px 'IBM Plex Mono',monospace}.accGarde em{font:600 17px 'IBM Plex Mono',monospace;color:var(--ac);font-style:normal}.accGarde span{margin-left:auto;color:var(--mu);font-size:15px}
-.accBugT{width:100%;font:16px/1.45 'IBM Plex Sans Condensed',sans-serif;color:var(--ik);background:transparent;border:1px solid var(--ik);border-radius:0;padding:12px;margin:10px 0 14px;resize:vertical}
-.accCtbL{margin-top:22px;border-top:1px solid var(--ln)!important}
-.accDemo{position:relative;height:280px;margin:20px -20px 0;overflow:hidden;background:#24371f;cursor:pointer}
-.accDemo svg{position:absolute;inset:0;width:100%;height:100%}
-.accDemo p{position:absolute;left:20px;right:20px;bottom:12px;margin:0;display:flex;gap:8px;align-items:baseline;font:500 14.5px "IBM Plex Sans Condensed",sans-serif;color:#ece4d2}
-.accDemo p i{font:600 12px "IBM Plex Mono",monospace;font-style:normal;color:#e4572e}
-.accDemo .dOld,.accDemo .dArr,.accDemo .dRing,.accDemo .dNew,.accDemo .dTx{transition:opacity .5s,transform .6s;transform-box:fill-box;transform-origin:center}
-.accDemo .dArr,.accDemo .dNew,.accDemo .dTx{opacity:0}.accDemo .dOld{opacity:.8}
-.accDemo.s1 .dRing{animation:accPulse 1.4s ease-in-out infinite}
-.accDemo.s2 .dTx{opacity:1}.accDemo.s2 .dRing{transform:scale(.55)}
-.accDemo.s3 .dOld{opacity:.35}.accDemo.s3 .dArr,.accDemo.s3 .dNew{opacity:1}.accDemo.s3 .dRing{transform:scale(.55);opacity:.6}
-@keyframes accPulse{50%{transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.accDemo *{transition:none!important;animation:none!important}}
-.accDots{display:flex;gap:4px;justify-content:center;margin-top:4px}
-.accDots button{width:28px;height:28px;padding:0!important;border:0!important;background:none!important;display:grid;place-items:center;min-height:0!important}
-.accDots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ln)}.accDots button.on::after{background:var(--ik)}
-.accCtbT{margin:12px 0 18px}
-.accCtbW{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);padding:16px;margin:22px 0 10px}
-.accCtbW>i{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 6px rgba(228,87,46,.18);flex:none}
-.accCtbW b{display:block;font:600 15px "IBM Plex Mono",monospace}.accCtbW small{display:block;color:var(--mu);font-size:13.5px}
 /* fin de partie sans compte : « Devenez membre Tee Line » (la partie est gardée) */
 #sheet.invite.end .shf{display:none!important}
 .shMem{display:none;padding:6px 0 4px}#sheet.invite.end .shMem{display:block}
 .shMem .big{width:100%}.shMem .shMemS{text-align:center;color:var(--mu);font-size:14.5px;margin:8px 0 0}
 .shMemL{display:flex;justify-content:center;gap:30px;margin-top:16px}
 .shMemL button{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:4px 0;color:var(--mu);font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;min-height:40px}
-.accFace{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--ik);background:var(--soft);padding:22px 18px;margin-top:4px}
-.accFace b{font:600 20px "IBM Plex Mono",monospace;margin-top:10px}.accFace p{font-size:14.5px;color:var(--mu);margin-top:6px!important;line-height:1.4}
-.accCard{position:relative;overflow:hidden;background:#2b2a26;color:#ece4d2;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;margin-top:8px}
-.accTopo{position:absolute;right:-50px;top:-30px;width:260px;height:260px;fill:none;stroke:currentColor;opacity:.2;pointer-events:none}
-.accCardT{display:flex;justify-content:space-between;align-items:center}.accCardT b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.2em}
-.accCard .tlLogo{color:inherit;gap:8px}.accCard .tlLogo svg{width:20px;height:20px}.accCard .tlNm{font-size:13px}
-.accCard .accType{border:0;background:transparent;color:inherit;outline:1px solid currentColor}
-.accCard .accType.t-master,.accCard .accType.t-abonne{background:#ffc83d;color:#2b2a26;outline:0}.accCard .accType.t-pro{background:var(--ac);color:#fff;outline:0}
-.accCard small{margin-top:26px;font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.accCard strong{font:600 32px/1.08 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
-.accCardB{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font:500 11.5px "IBM Plex Mono",monospace;opacity:.75}
-.accCardB span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.accTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.accTile{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border:1px solid var(--ik);text-align:left;min-height:62px;background:transparent;color:var(--ik)}
-.accTile span{display:grid;min-width:0}.accTile b{font-size:15px;font-weight:700}.accTile small{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.accTile.off{opacity:.55}
-/* VIP contributeur : borne géodésique orange sur la carte de membre */
-.accType.accVip{background:var(--ac)!important;color:#fff!important;outline:0!important;display:inline-flex;align-items:center;gap:6px}
-.accGeo{position:absolute;right:22px;top:58px;opacity:.95}.accCard.vip .accVd{color:#f08a68;opacity:1}
-.accVst{display:flex;gap:18px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);padding:9px 2px;margin-top:10px}
-.accVst b{display:block;font:600 22px "IBM Plex Mono",monospace;white-space:nowrap}.accVst small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.accTile.accTV{grid-column:1/3;border:2px solid var(--ac);position:relative}
-.accBdg{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#fff;font:600 12px/19px "IBM Plex Mono",monospace;font-style:normal;text-align:center;padding:0 5px;border:2px solid var(--pp)}
-.accLines{display:grid}
-.accLine{display:flex;align-items:center;gap:12px;min-height:52px;padding:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;color:var(--ik)!important;text-align:left;text-decoration:none;width:100%}
-.accLine span{flex:1;font:600 16px "IBM Plex Sans Condensed",sans-serif;letter-spacing:0;text-transform:none}
-.accLine em{font-style:normal;font-size:14px;color:var(--mu);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.accDelBtn{display:flex;align-items:center;gap:8px;border:0!important;background:none!important;padding:0!important;min-height:44px;margin-top:6px;font:600 14px "IBM Plex Sans Condensed",sans-serif;color:var(--ac)!important;justify-self:start}
-.accDelBox{display:grid;gap:10px;border-top:5px solid var(--ac);padding-top:6px;margin-top:10px}
-.accDelL div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.accDelL span{flex:1}.accDelL b{font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.accDelL b.d{color:var(--ac)}
-#accDelTx{font-family:"IBM Plex Mono",monospace!important;letter-spacing:.1em;text-transform:uppercase}
-#accBody button.big:disabled{opacity:.4}
-/* chantier 3 : sac de clubs, mes parties, choix du club après un coup */
-.accGames{display:grid;border-top:1px solid var(--ln)}
-.accGame{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
-.accGame span{flex:1;display:grid}.accGame span b{font-weight:600}.accGame small{font-size:12px;color:var(--mu)}
-.accGame em{font:600 22px/1 "IBM Plex Mono",monospace;font-style:normal;text-align:right;display:grid}.accGame em small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.accWait{border-left:4px solid var(--ac);padding-left:8px}
 /* rond « club du prochain coup » : sous le bouton nuit, menu en cascade */
 #clubFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%!important;background:var(--pp);border:1px solid var(--ik);color:var(--ik);display:none;place-items:center;font:600 15px "IBM Plex Mono",monospace;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
 body.game.clubs #clubFab{display:grid}
-/* « Mes parties » : liste en cartes (une barre par trou) + partie ouverte = journal des clubs */
-#mp{position:fixed;inset:0;z-index:60;background:var(--pp);color:var(--ik);display:flex;flex-direction:column;font-family:"IBM Plex Sans Condensed",sans-serif;padding-top:env(safe-area-inset-top)}
+/* une partie, trou par trou : les coups et leurs clubs (« Voir les coups », mesparties.js) */
+#mp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding-top:var(--tS);background:var(--pp);color:var(--mu);font-family:"IBM Plex Mono",monospace!important}
 #mp[hidden]{display:none}
 #mp button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:0;text-align:left;padding:0}
-.mpTop{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 14px;border-bottom:1px solid var(--ik);flex:none}
-.mpTop b{font:600 21px "IBM Plex Mono",monospace;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mpTop small{font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
-#mp #mpBack{font:600 26px/1 "IBM Plex Mono",monospace;width:30px;min-height:44px;margin-left:-6px}
-#mp #mpX{width:44px;min-height:44px;display:grid;place-items:center}
-#mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
-#mp .mpCard{display:block;width:100%;border:1px solid var(--ik);padding:12px;margin-bottom:10px}
-#mp .mpCard:active,#mp .mpRow:active{background:var(--soft)}
-.mpL1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mpL1 b{font-size:16px;font-weight:600}.mpL1 small{color:var(--mu);font-size:12.5px}
-.mpL2,.mpSum{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
-.mpL2 em,.mpSum em{font:600 32px/1 "IBM Plex Mono",monospace;font-style:normal}.mpSum em{font-size:40px}
+.mpTop{display:flex;align-items:center;gap:14px;height:44px;padding:0 24px;flex:none}
+.mpTop b{flex:0 1 auto;min-width:0;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpTop small{margin-left:auto;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+#mp #mpX{flex:none;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);display:grid;place-items:center}
+#mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
+#mp .mpRow:active{background:var(--soft)}
+.mpSum{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.mpSum em{font:500 104px/.82 "IBM Plex Mono",monospace;font-style:normal;letter-spacing:-.03em;color:var(--ik)}
 .mpDv{font:600 16px "IBM Plex Mono",monospace;color:var(--mu)}.mpDv.u{color:var(--ok)}.mpDv.o{color:var(--ko)}
-.mpL2 small,.mpSum small{color:var(--mu);font-size:13px}
-.mpBars{display:flex;gap:2px;align-items:flex-end;height:30px;margin-top:8px}.mpBars i{flex:1;max-width:16px;background:var(--ik)}.mpBars i.u{background:var(--ac)}.mpBars i.p{background:var(--mu);opacity:.55}
-.mpHint{color:var(--mu);font-size:12.5px;margin:8px 0 4px}
+.mpSum small{color:var(--mu);font-size:13px}
 .mpRows{border-top:1px solid var(--ln)}
 .mpDel{padding:26px 0 10px;text-align:center}.mpDel p{color:var(--mu);font-size:15px;margin:0 0 12px}.mpDel div{display:flex;gap:10px}
 #mp .mpDelA{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;color:var(--mu);font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;min-height:40px}
@@ -519,7 +403,7 @@ body.game.clubs #clubFab{display:grid}
 .mpS.b{border-radius:50%;border:1px solid var(--ok);color:var(--ok)}
 .mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ok),0 0 0 3.5px var(--pp),0 0 0 5px var(--ok);color:var(--ok)}
 .mpS.o{border:1px solid var(--ik)}.mpS.d{border:1px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
-.mpChain{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;min-width:0}
+.mpChain{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
 .mpC{display:inline-grid;justify-items:center}.mpC small{font:500 12px "IBM Plex Mono",monospace;color:var(--mu);min-height:14px}
 .mpP{display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ik);background:#ece4d2;color:#2b2a26}
 .mpP svg{width:20px;height:20px}.mpP b{font:600 13px/1 "IBM Plex Mono",monospace}
@@ -527,10 +411,7 @@ body.game.clubs #clubFab{display:grid}
 .mpP.nu i{width:8px;height:8px;border-radius:50%;background:#2b2a26}
 .mpP.pen{border-color:var(--ko);color:var(--ko);font:600 12px "IBM Plex Mono",monospace;border-style:dashed}
 .mpP.drop,.mpP.lost{font:600 12px "IBM Plex Mono",monospace}
-.mpAr{font:600 10px "IBM Plex Mono",monospace;color:var(--mu);margin-bottom:12px}
-.mpGo{font:600 18px "IBM Plex Mono",monospace;color:var(--mu);flex:none}
-.mpLeg{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin-top:14px}.mpLeg .mpS{width:22px;height:22px;font-size:11px;margin:0 2px 0 6px}
-.mpVide,.mpErr{color:var(--mu);font-size:14px;padding:16px 0}.mpErr{color:var(--ac);font-weight:600}
+.mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace;padding:16px 0}.mpErr{color:#b63b17}
 /* revoir une partie : lecture seule */
 #revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.review #ball,body.review #holed,body.review #pen,body.review #gpsPill,body.review #shotMove,body.review #shotDel,body.review #shotClub,body.review #nextTee{display:none!important}
 body.review #gBot{justify-content:space-between}
@@ -551,18 +432,14 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 @keyframes cPop{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){#clubMenu .c,#clubFab,#clubVeil,#ball em{transition:none!important;animation:none!important}}
 #shotClub{font-family:"IBM Plex Mono",monospace!important}
-#accTl{visibility:hidden}.accTiles small:empty{display:none}.accLines+.accDelBtn{margin-top:22px}
-.mpChain{gap:6px 8px!important}
 body:has(#sheet:not([hidden])) #nextTee{display:none!important}
 body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:calc(100% - 162px)!important;min-height:50px!important;z-index:5!important;box-shadow:none!important}
 body:has(#gBot.done) #clubFab,body:has(#sheet:not([hidden])) #clubFab{display:none!important}
 #gBot.done #sLab{color:var(--ac)!important}
-#mpX[hidden]{display:none!important}
-#accOk[hidden]{display:none!important}
 #gTop .nav,#bOpt,#clubFab{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
 #startGrid button{min-height:44px!important}#chg{min-height:44px!important;white-space:nowrap}
 /* ===== Épure (déc. 2026) : rien qui ne serve pas au moment présent ===== */
-#mS,.mTop .acctBtn{display:none!important}
+#mS{display:none!important}
 .mTop{margin:0 0 2px}#chg{font-size:12px!important;opacity:.8}
 #startGrid{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 #startGrid button{min-height:36px!important;padding:0!important;font-size:14px}
@@ -1222,113 +1099,75 @@ body.game.vipEd #gpsPill,body.game.vipEd #toast,body.game.vipEd #shotBar,body.ga
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
 @media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip .fr,#mesSeg .fr{transition:none}}
-/* ===== Lot 5 : Mon compte (P4A, 2 La pastille), Espace membre (P4D), Mes parties (P4B) ===== */
-#acc{color:var(--mu)}
-#acc .accPg{width:auto!important;max-width:560px;padding:var(--tS) 24px calc(36px + env(safe-area-inset-bottom))!important}
-#acc .accTop{height:44px;min-height:44px!important;justify-content:flex-start!important;gap:14px}
-#acc #accX{width:44px;height:44px;min-height:44px!important;box-sizing:border-box;flex:none;border:1px solid var(--ik)!important;background:var(--pp)!important;padding:0!important;display:grid!important;place-items:center;font-size:0!important;color:var(--mu)!important;border-radius:0!important;gap:0}
-#acc #accX svg{width:16px;height:16px;stroke-width:1.4}
-#acc #accX{display:flex!important;align-items:center;justify-content:center;line-height:0}
-#acc #accTl{visibility:visible!important;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--mu)!important}
-#acc #accBody{gap:0!important;padding-top:0!important;display:block!important}
-#acc #accBody>*+*{margin-top:12px}
-.accMe{display:flex;align-items:center;gap:16px;margin-top:32px!important}
-.accIni{width:64px;height:64px;box-sizing:border-box;flex:none;border:1px solid var(--ik);display:grid;place-items:center;font:500 24px "IBM Plex Mono",monospace;color:var(--ik)}
-.accMe.abonne .accIni{background:#ffc83d;color:#2b2a26}.accMe.vip .accIni{background:#b63b17;color:#ece4d2}.accMe.master .accIni{background:#2b2a26;color:#ffc83d}
-.accWho{display:flex;flex-direction:column;gap:8px;min-width:0}
-.accWho>b{font:500 14px "IBM Plex Mono",monospace;color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.accSt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-.accSt i{font-style:normal;padding:3px 6px 2px}
-.accMe.abonne .accSt i{background:#ffc83d;color:#2b2a26}.accMe.vip .accSt i{background:#b63b17;color:#ece4d2}.accMe.master .accSt i{background:#2b2a26;color:#ffc83d}
-#acc .accLines{margin-top:32px!important;display:block!important;border:0!important;gap:0!important}
-.accDbl{height:5px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}.accDbl.b{height:3px;border-top:0}
-#acc .accLine{display:grid!important;grid-template-columns:minmax(0,1fr) auto 32px;align-items:stretch;width:100%;height:52px;min-height:52px!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;
-  border-radius:0!important;background:none!important;color:var(--mu)!important;text-decoration:none!important;font:500 14px "IBM Plex Mono",monospace!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;gap:0!important;text-align:left}
-#acc .accLine:nth-last-child(2){border-bottom-color:var(--ik)!important}
-#acc .accLine>svg{display:none!important}
-#acc .accLine>span{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
-#acc .accLine>em{display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-style:normal;font-size:14px;color:var(--ik);white-space:nowrap;max-width:none!important;overflow:visible!important}
-#acc .accLine>span{font:500 14px "IBM Plex Mono",monospace!important;color:var(--mu)}
-#acc .accLine.acc>em{color:#b63b17}
-#acc .accLine>.accCh{display:grid;place-items:center;border-left:1px solid var(--ln)}
-#acc .accLine>.accCh::after,#mp .mpCh::after{content:"";width:6px;height:6px;border-top:1.4px solid var(--mu);border-right:1.4px solid var(--mu);transform:rotate(45deg);margin-left:-3px}
-#acc .accLine:active{background:rgba(43,42,38,.06)!important}
-#acc .accOutB{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:32px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;
-  font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
-#acc .accDelBtn{display:block;margin:20px auto 0!important;background:none!important;border:0!important;color:var(--mu)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;
-  text-decoration:underline;text-underline-offset:3px;padding:8px!important;min-height:0!important;box-shadow:none!important}
-#acc .accDelBtn svg{display:none}
-/* P4D · Espace membre : E-MAIL, le champ, le bouton */
-#acc .accLog{display:flex;flex-direction:column;margin-top:calc(34vh - 110px)}
-#acc .accLab{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-#acc input{height:56px;min-height:56px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:none!important;padding:0 16px!important;font:500 16px "IBM Plex Mono",monospace!important;color:var(--ik)!important;border-radius:0!important;box-shadow:none!important}
-#acc .accLog #accMail{margin-top:10px!important}
-#acc #accBody .big{height:56px;min-height:56px!important;width:100%;box-sizing:border-box;margin-top:12px!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;
-  display:flex;align-items:center;justify-content:center;gap:10px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important;padding:0!important}
-#acc #accBody .big.alt,#acc #accBody .ghost{background:none!important;color:var(--mu)!important;border:1px solid var(--ik)!important}
-#acc #accBody .ghost{height:56px;width:100%;margin-top:12px!important;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase!important;border-radius:0!important}
-#acc #accBody .big.danger{background:var(--ac)!important}
-#acc .accH{font:500 22px/1.2 "IBM Plex Mono",monospace!important;color:var(--ik);margin:32px 0 0!important;letter-spacing:0!important}
-#acc .accTxt,#acc #accBody p{font:500 14px/1.5 "IBM Plex Mono",monospace;color:var(--mu)}
-#acc .accSmall{font-size:12px!important;line-height:1.5}
-#acc .accFoot{margin-top:20px!important}
-#acc .accMsg{color:var(--ac)!important;font-weight:500}
-/* Mon compte rangé en rubriques, interrupteurs carrés (activer / désactiver) */
-#acc .accGrp{display:block;margin:0}
-#acc .accSec{margin:22px 0 0;padding:0 0 9px;border-bottom:1px solid var(--ik);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-#acc .accGrp .accLine{border-bottom:1px solid rgba(43,42,38,.3)!important}
-#acc .accGrp>.accLine:last-child{border-bottom:0!important}
-#acc .accLines>.accGrp:last-of-type>.accLine:last-child{border-bottom:1px solid var(--ik)!important}
-#acc .accLine.accSw{grid-template-columns:minmax(0,1fr) 44px;align-items:center}
-#acc .accLine.accSw>span{height:100%}
-#acc .accTg{position:relative;display:block;width:44px;height:24px;box-sizing:border-box;border:1px solid var(--ik);background:none;transition:background-color .15s}
-#acc .accTg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;box-sizing:border-box;background:var(--mu);transition:transform .15s,background-color .15s}
-#acc [aria-checked="true"]>.accTg{background:var(--ik)}
-#acc [aria-checked="true"]>.accTg::after{transform:translateX(20px);background:var(--pp)}
-#acc .accSw:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#acc #accBody .accHint{margin:0;padding:0 0 12px;font:500 12px/1.45 "IBM Plex Mono",monospace;color:var(--mu)}
-@media (prefers-reduced-motion:reduce){#acc .accTg,#acc .accTg::after{transition:none}}
-/* piste B « Deux portes » : deux grandes cases en tête, puis les rubriques */
-#acc .accPortes{display:grid;grid-template-columns:1fr 1fr;margin-top:28px!important;border:1px solid var(--ik)}
-#acc .accPorte{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;height:120px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important}
-#acc .accPorte+.accPorte{border-left:1px solid var(--ik)!important}
-#acc .accPorte>svg{position:absolute;left:14px;top:14px;color:var(--ik)}
-#acc .accPorte>.accCh{position:absolute;right:14px;top:18px;display:block;width:8px;height:8px;box-sizing:border-box;border-top:1.4px solid var(--mu);border-right:1.4px solid var(--mu);transform:rotate(45deg)}
-#acc .accPorte>b{font:600 20px/1.1 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}
-#acc .accPorte>em{margin-top:6px;font:500 10.5px/1 "IBM Plex Mono",monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#b63b17}
-#acc .accPorte:active{background:rgba(43,42,38,.06)!important}
-#acc #accBody .accLines.accB{margin-top:4px!important}
-/* P4B · Mes parties : un tableau DATE | PARCOURS | SCORE */
-/* l'entrée Statistiques, en tête de l'historique (19 déc. : l'accueil « Ton jeu » y mène) */
-#mp .mpSt{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:52px;min-height:0!important;box-sizing:border-box;margin:0 0 18px!important;padding:0 14px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:600 18px/1 "IBM Plex Sans Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important}
-#mp .mpSt svg{color:var(--mu)}
-#mp .mpSt:active{background:rgba(43,42,38,.06)!important}
-#mp{color:var(--mu);padding-top:var(--tS);font-family:"IBM Plex Mono",monospace!important}
-#mp .mpTop{height:44px;min-height:44px!important;padding:0 24px!important;border:0!important;gap:14px!important}
-#mp #mpX,#mp #mpBack{order:-1;flex:none;width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;margin:0!important;padding:0!important;font-size:0!important;color:var(--mu)!important}
-#mp #mpX[hidden],#mp #mpBack[hidden]{display:none!important}
-#mp .mpTop b{flex:0 1 auto!important;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
-#mp .mpTop small{margin-left:auto;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important}
-#mp #mpBody{padding:32px 24px calc(32px + env(safe-area-inset-bottom))!important}
-.mpTab{border-top:1px solid var(--ik);padding-top:2px}
-.mpHd{display:grid;grid-template-columns:72px minmax(0,1fr) 56px 32px;height:28px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.mpHd span{display:flex;align-items:center}.mpHd span+span{border-left:1px solid var(--ln);padding-left:10px}
-#mp .mpCard{display:grid!important;grid-template-columns:72px minmax(0,1fr) 56px 32px;align-items:stretch;width:100%;height:56px;box-sizing:border-box;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;background:none!important;color:var(--mu);text-align:left;font:500 14px "IBM Plex Mono",monospace!important}
-#mp .mpCard:last-of-type{border-bottom-color:var(--ik)!important}
-#mp .mpCard:active{background:rgba(43,42,38,.06)!important}
-.mpCard>span{display:flex;align-items:center;min-width:0}
-.mpCard>span+span,.mpCard>.mpCh{border-left:1px solid var(--ln)}
-.mpG{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:4px;padding-left:10px}
-.mpG b{font-weight:500;font-size:14px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mpG small{display:flex;align-items:center;gap:8px;font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase}
-.mpDash{width:14px;height:2px;background:var(--ac);flex:none}
-.mpSc{justify-content:flex-end;padding-right:10px}
-.mpCh{display:grid;place-items:center}
-.mpDbl{height:3px;border-bottom:1px solid var(--ik)}
-.mpFoot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-#mp .mpVide,#mp .mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace}
-#mp .mpSum em{font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)}
-#mp .mpRow{border-radius:0!important}
+/* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
+   on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
+#acc{position:fixed;inset:0;z-index:50;background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 "IBM Plex Mono",monospace}
+#acc[hidden]{display:none}
+.accPg{position:relative;width:min(100%,440px);min-height:100%;box-sizing:border-box;margin:0 auto;padding:calc(var(--tS) + 76px) 24px max(24px,env(safe-area-inset-bottom)) 52px}
+#accTl{position:relative;margin:0 0 18px;padding:8px 0;font:600 34px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important}
+#accTl .hPt{top:25px}
+#accBody.busy{opacity:.55;pointer-events:none}
+#accBody p{margin:0 0 20px;text-wrap:balance}
+#acc a{color:inherit}
+#acc button{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:none;-webkit-tap-highlight-color:transparent}
+#acc button:focus-visible,#acc a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#acc #accX{border:1px solid var(--ik);color:var(--mu)}
+#acc #accX:active{background:rgba(43,42,38,.08)}
+.accG{margin:0 0 28px}
+#acc .accL{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:52px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3);text-decoration:none}
+#acc .accL:active{background:rgba(43,42,38,.06)}
+.accL>span{flex:1 0 auto}
+.accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:13px;color:var(--mu)}
+.accL.n em{color:#b63b17}
+.accL.v::after{content:"";flex:none;width:6px;height:6px;margin:0 3px 0 -4px;box-sizing:border-box;border-top:1.3px solid var(--mu);border-right:1.3px solid var(--mu);transform:rotate(45deg);transition:transform .2s ease-out}
+.accL.v[aria-expanded="true"]::after{transform:rotate(135deg)}
+#acc .accL.o{min-height:44px;padding-left:16px;font-size:13px;color:var(--mu)}
+#acc .accL.o[aria-checked="true"]{color:var(--ik)}
+.accL.o[aria-checked="true"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin:34px 0 0}
+#acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+#acc .accLk:disabled{text-decoration:none}
+/* les pages : une phrase, un champ, un bouton */
+#acc input,#acc textarea{display:block;width:100%;height:56px;box-sizing:border-box;margin:0;padding:0 16px;border:1px solid var(--ik);border-radius:0;background:none;box-shadow:none;color:var(--ik);font:500 16px/1.4 "IBM Plex Mono",monospace;-webkit-user-select:text;user-select:text}
+#acc textarea{height:auto;padding:14px 16px;resize:vertical}
+#acc input::placeholder,#acc textarea::placeholder{color:var(--mu);opacity:1}
+#acc .accB{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin:12px 0 0;border:1px solid var(--ik);background:var(--ik);color:var(--pp);font-size:13px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
+#acc .accB.g{background:none;color:var(--mu)}
+#acc .accB.d{border-color:var(--ac);background:var(--ac);color:#fff}
+#acc .accB:disabled{opacity:.4}
+#accOk[hidden]{display:none!important}
+#accBody .accMsg{font-size:13px;color:#b63b17}
+#accBody .accMsg.ok{color:var(--ok)}
+#accBody .accNote{margin:14px 0 0;font-size:12px;color:var(--mu)}
+.accL+.accNote{padding:0 0 4px}
+.accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.accBoxes span{height:60px;border:1px solid var(--ik);display:grid;place-items:center;font-size:28px;font-weight:600}
+.accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac);border-color:var(--ac)}
+#acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
+.accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
+.accDelL{margin:0 0 20px;border-top:1px solid var(--ik)}
+.accDelL div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(43,42,38,.3)}
+.accDelL b{flex:none;font-weight:500;font-size:13px;color:var(--mu)}.accDelL b.d{color:#b63b17}
+#accDelTx{letter-spacing:.1em;text-transform:uppercase}
+/* « Devenir contributeur » : la démonstration en trois temps */
+.accDemo{position:relative;height:250px;margin:4px 0 0;overflow:hidden;background:#24371f;cursor:pointer}
+.accDemo svg{position:absolute;inset:0;width:100%;height:100%}
+.accDemo p{position:absolute;left:16px;right:16px;bottom:12px;margin:0!important;display:flex;gap:8px;align-items:baseline;font:500 14px/1.35 "IBM Plex Sans Condensed",sans-serif;color:#ece4d2}
+.accDemo p i{font:600 12px "IBM Plex Mono",monospace;font-style:normal;color:#e4572e}
+.accDemo .dOld,.accDemo .dArr,.accDemo .dRing,.accDemo .dNew,.accDemo .dTx{transition:opacity .5s,transform .6s;transform-box:fill-box;transform-origin:center}
+.accDemo .dArr,.accDemo .dNew,.accDemo .dTx{opacity:0}.accDemo .dOld{opacity:.8}
+.accDemo.s1 .dRing{animation:accPulse 1.4s ease-in-out infinite}
+.accDemo.s2 .dTx{opacity:1}.accDemo.s2 .dRing{transform:scale(.55)}
+.accDemo.s3 .dOld{opacity:.35}.accDemo.s3 .dArr,.accDemo.s3 .dNew{opacity:1}.accDemo.s3 .dRing{transform:scale(.55);opacity:.6}
+@keyframes accPulse{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.accDemo *{transition:none!important;animation:none!important}}
+.accDots{display:flex;gap:4px;justify-content:center;margin:4px 0 12px}
+#acc .accDots button{width:28px;height:28px;display:grid;place-items:center}
+.accDots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ln)}
+#acc .accDots button.on{background:none!important}.accDots button.on::after{background:var(--ik)}
+.accCtbW{display:flex;align-items:center;gap:14px;border:1px solid var(--ln);padding:16px;margin:0 0 12px}
+.accCtbW>i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.accCtbW b{display:block;font-weight:600}.accCtbW small{display:block;font-size:12.5px;color:var(--mu)}
 /* ===== Lot 6 · panneaux posés sur la carte de partie : le même papier à 99,6 % (sinon Chrome laisse le haut de la carte vide) ===== */
 body.game #shotBar,body.game #provBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!important}
 /* ===== Lot 7 (17 déc.) · partie A : carte de score, sortir (4F), menu (10B, 5A, 9A), pénalités (10C) ===== */
@@ -1458,7 +1297,7 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 @media (prefers-reduced-motion:reduce){.home .hRow>.hTel{transition:none}}
 .hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 
-/* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
+/* ===== 19 déc. · style de la carte (menu « ··· » de la partie, écran de départ, repérage) ===== */
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 /* lot 21 · le même bouton sur l'écran de départ, à côté de Repérage */
 html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display:none!important}
@@ -1471,20 +1310,13 @@ html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display
 #stySh .styX{width:44px;height:44px;min-height:44px!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;display:grid;place-items:center}
 #stySh .styG{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #stySh .styC{display:block;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ik)!important;text-align:left}
-#stySh .styI,#acc .accStyI{position:relative;display:block;border:1px solid rgba(43,42,38,.35);overflow:hidden;box-sizing:border-box}
+#stySh .styI{position:relative;display:block;border:1px solid rgba(43,42,38,.35);overflow:hidden;box-sizing:border-box}
 #stySh .styI{aspect-ratio:164/118}
-#stySh .styI img,#acc .accStyI img{display:block;width:100%;height:100%;object-fit:cover}
-#stySh .styC[aria-pressed="true"] .styI,#acc .accStyR[aria-pressed="true"] .accStyI{border:2px solid var(--ik)}
-#stySh .styC[aria-pressed="true"] .styI::before,#acc .accStyR[aria-pressed="true"] .accStyI::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;background:var(--ac)}
+#stySh .styI img{display:block;width:100%;height:100%;object-fit:cover}
+#stySh .styC[aria-pressed="true"] .styI{border:2px solid var(--ik)}
+#stySh .styC[aria-pressed="true"] .styI::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;background:var(--ac)}
 #stySh .styC b{display:block;margin-top:8px;font:600 17px/1.1 "IBM Plex Sans Condensed",sans-serif}
 #stySh .styC small{display:block;margin-top:3px;font:500 11px/1.3 "IBM Plex Mono",monospace;color:var(--mu)}
-#acc .accSty{margin-top:8px;border-top:1px solid var(--ik)}
-#acc .accStyR{display:grid!important;grid-template-columns:124px minmax(0,1fr) 22px;gap:16px;align-items:center;width:100%;min-height:0!important;margin:0!important;padding:16px 0!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;text-align:left}
-#acc .accStyI{width:124px;height:90px}
-#acc .accStyT b{display:block;font:600 19px/1.1 "IBM Plex Sans Condensed",sans-serif}
-#acc .accStyT small{display:block;margin-top:4px;font:500 12px/1.35 "IBM Plex Mono",monospace;color:var(--mu)}
-#acc .accStyB{position:relative;width:20px;height:20px;box-sizing:border-box;border:1px solid var(--ik)}
-#acc .accStyR[aria-pressed="true"] .accStyB::after{content:"";position:absolute;inset:4px;background:var(--ac)}
 /* ===== Lot 6 · Réduire les animations : rien ne glisse ni ne s'efface, partout (les évènements de fin arrivent quand même) ===== */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
@@ -1572,19 +1404,6 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 #sheet .shSrc a{display:block;padding:10px 0 10px 12px;opacity:.9}
 #sheet.end .shSrc{display:none}
 #sheet .shWx b .wxSrc{margin-left:auto;padding-right:2px;font:500 8.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mu);opacity:.9}
-.hLeg{position:absolute;left:24px;right:24px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:20px;font:500 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-.hLeg a{color:var(--mu);text-decoration:none;padding:12px 0;-webkit-tap-highlight-color:transparent}
-.hLeg a:active{color:var(--ik)}
-.hAll:not([hidden])~.hLeg{display:none}
-/* langue : le globe, même carré que le bouton membre ; son petit menu dessous, dessiné comme le menu « ··· » de la partie */
-.lgB{position:relative;z-index:3;margin-left:auto;margin-right:8px;width:44px;height:44px;min-height:44px!important;box-sizing:border-box;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--mu)!important;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.lgB[aria-expanded="true"]{background:var(--ik)!important;color:var(--pp)!important}
-.lgM{position:absolute;top:52px;right:52px;z-index:3;width:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);display:flex;flex-direction:column}
-.lgM[hidden],.lgV[hidden]{display:none}
-.lgV{position:fixed;inset:0;z-index:2}
-.lgM button{height:44px;min-height:44px!important;width:100%;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.08em;display:grid;place-items:center}
-.lgM button+button{border-top:1px solid var(--ln)!important}
-.lgM button[aria-checked="true"]{background:var(--ik)!important;color:var(--pp)!important}
 #srcSh{position:fixed;inset:0;z-index:40;background:rgba(43,42,38,.3);display:flex;align-items:flex-end;justify-content:center}
 #srcSh[hidden]{display:none}
 #srcSh .srcIn{width:100%;max-width:560px;max-height:82%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:var(--pp);border-top:1px solid var(--ik);padding:18px 24px calc(20px + env(safe-area-inset-bottom));color:var(--ik)}
@@ -1648,12 +1467,11 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  if(a&&a.protocol===location.protocol&&a.host===location.host){e.preventDefault();location.href=a.href;}},true);
 </script>
 <div id="pick" class="home" hidden><div class="hIn">
- <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button id="lgB" class="lgB" type="button" aria-label="Langue" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18"/></svg></button><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
+ <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div>
  <i class="hLn" aria-hidden="true"></i>
  <div id="pickVip" class="hVip"></div>
  <div id="pickList" class="hTab"></div>
  <div id="pickAll" class="hAll" hidden></div>
- <nav class="hLeg" aria-label="Informations"><a href="credits.html" target="_blank">Crédits</a><a href="mentions-legales.html" target="_blank">Mentions légales</a><a href="confidentialite.html" target="_blank">Confidentialité</a></nav>
 </div></div>
 <div id="load" role="status" aria-label="Chargement"><span class="teeFil" aria-hidden="true"><i></i></span><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
 <div id="view"></div>
@@ -1662,7 +1480,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <header id="mTop" class="tlTop"><span class="tlL"><h1 id="mName"></h1></span><span class="sp"></span><span class="tlR"></span></header>
 <div id="menu">
  <div class="mc">
-  <div hidden><h1 id="mT"></h1><p id="mS"></p><button class="acctBtn"><span>Compte</span></button></div>
+  <div hidden><h1 id="mT"></h1><p id="mS"></p></div>
   <div class="mSum" id="mSum"><div class="mNb" id="mNb" role="radiogroup" aria-label="Nombre de trous"><button data-n="18" role="radio">18</button><button data-n="9" role="radio">9</button></div><span hidden><span id="mLab"></span><b id="mHole"></b><i id="mDot"></i><b id="mTee"></b></span></div>
   <div class="mRun" id="mRun" hidden><span class="lab">En cours</span><b id="mRunH">Trou 1</b><small id="mRunN"></small><button id="mNew" class="mLink"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nouvelle</span></button></div>
   <div id="mPick">
@@ -1768,7 +1586,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 </div></div>
 
 <script>
-/* unité des distances de jeu : mètres ou yards, choisie dans Mon compte (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change.
+/* unité des distances de jeu : mètres ou yards, choisie dans Réglages (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change.
    Sans choix du joueur : yards si la région du téléphone est le Royaume-Uni, l'Irlande ou les États-Unis (TeeL.yards, langue.js), mètres ailleurs.
    Les grandes distances et le vent suivent le même réglage : miles et mph avec les yards, km et km/h avec les mètres. */
 window.TeeU={get yd(){try{const v=localStorage.getItem('tee.unite');if(v)return v==='yd';}catch(e){}return !!(window.TeeL&&TeeL.yards);},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':tt('mètres');},
@@ -1787,8 +1605,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
-import {ON as COMPTES,client as clientCompte} from './compte.js';
-import {PARCOURS as PAR_DE} from './parcours.js';
+import {ON as COMPTES} from './compte.js';
 import {lire} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
@@ -2044,8 +1861,6 @@ function pickCourse(){return new Promise(res=>{
   /* trou où en est la partie gardée sur ce téléphone (une partie finie ne compte plus) */
   const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  const SORTIE='<svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg>';
-  /* D · Trois lignes (19 déc.) : JOUER (reprendre, « tu es ici », ton habituel ou « où joues-tu ? »), TON JEU (dernière partie), PARCOURS (recherche, distance) */
   const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));},ICI=1.5; // « tu es ici » : à moins de 1,5 km du centre du parcours
   let POS=null;try{POS=JSON.parse(sessionStorage.getItem('tee.pos'))||null;}catch(_){}
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
@@ -2057,20 +1872,9 @@ function pickCourse(){return new Promise(res=>{
     else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
     GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
       if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
-  /* dernière partie finie (compte connecté) : gardée dans ce téléphone pour s'afficher tout de suite, puis relue sur le serveur */
-  const DK='tee.dernier.v1';
-  const dernier=()=>{try{const d=JSON.parse(localStorage.getItem(DK));return d&&d.owner===joueurConnecte()?d:null;}catch(_){return null;}};
-  let lu=null;
-  async function relire(){const me=joueurConnecte();if(!me||lu===me)return;lu=me;
-    try{const c=await clientCompte();const r=await c.from('parties').select('parcours,debut,fin,scores,trou_debut').not('fin','is',null).order('debut',{ascending:false}).limit(1);
-      if(r.error)throw r.error;const g=(r.data||[])[0];
-      if(!g){localStorage.setItem(DK,JSON.stringify({owner:me,vide:true}));}
-      else{const par=PAR_DE[g.parcours]?.par||[],sc=g.scores||[];let coups=0,p=0;sc.forEach((x,k)=>{if(x!=null){coups+=x;p+=par[k]||0;}});
-        localStorage.setItem(DK,JSON.stringify({owner:me,parcours:g.parcours,debut:g.debut,coups,par:p}));}
-      if(!pk.classList.contains('busy'))draw();}catch(_){lu=null;}}
-  const jourL=d=>new Date(d).toLocaleDateString(TeeL.loc,{weekday:'short',day:'numeric',month:'short'});
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
-     Rien n'est imposé : plus de golf proposé d'office, plus de « Ton jeu » (les parties sont dans l'espace membre). */
+     Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Espace membre » (parties et statistiques, membre.js) vient en premier (lot du 22/12). */
+  const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
@@ -2082,20 +1886,20 @@ function pickCourse(){return new Promise(res=>{
     const r=partieEnCours();let n=0;el.classList.add('hLi');el.classList.toggle('trois',!!r);
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
+     +(membre()?mot({act:'membre',b:tt('Espace membre'),aria:tt('Espace membre')},n++):'')
      +mot({act:'all',b:tt('Les parcours'),aria:tt('Les parcours')},n++)
      +(DECOUVRIR?mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++):'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
     brancher(el);armAb();};
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
-      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);removeEventListener('tee:unite',draw);
+      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   function brancher(root){
     root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
     root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
       if(a==='all')ouvrirListe();
-      else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir()).catch(()=>{});
-      else if(a==='jeu')import('./mesparties.js').then(m=>m.ouvrir());
-      else document.querySelector('#pick .acctBtn')?.click();});}
+      else if(a==='membre')import('./membre.js').then(m=>m.ouvrir());
+      else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir()).catch(()=>{});});}
   /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
   const all=document.getElementById('pickAll');
   const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -2113,23 +1917,19 @@ function pickCourse(){return new Promise(res=>{
       ti.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
       [all.querySelector('.hFind'),...all.querySelector('.hAllT').children].slice(0,16).forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*45,easing:'ease-out',fill:'backwards'}));};
     if(!de){poser();return;}
-    pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m)),hl=pk.querySelector('.hLeg');if(hl)autres.push(hl);
+    pk.classList.add('busy');const autres=[...el.children].filter(e=>!e.contains(m));
     autres.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
     setTimeout(()=>{autres.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));pk.classList.remove('busy');poser();},170);}
   function fermerListe(){if(!pk.classList.contains('all'))return;const ti=all.querySelector('.hTi span'),de=ti&&!calme()?ti.getBoundingClientRect():null;
     const poser=()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;
       if(!de)return;const m=motListe();if(!m)return;const b=m.closest('.hL'),d=de.top-m.getBoundingClientRect().top;
       b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
-      const autres=[...el.children].filter(e=>e!==b),hl=pk.querySelector('.hLeg');if(hl)autres.push(hl);
-      autres.forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,easing:'ease-out',fill:'backwards'}));};
+      [...el.children].filter(e=>e!==b).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,easing:'ease-out',fill:'backwards'}));};
     if(!de){poser();return;}
     const reste=[...all.children].filter(e=>!e.classList.contains('hTi'));reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
     setTimeout(poser,150);}
   /* 2 · Près de toi, puis régions (20 déc.) : les trois plus proches (à moins de 300 km), tes parcours joués, puis les régions fermées ; la recherche cherche partout */
   const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
-  const joues=()=>{let j=[];try{j=JSON.parse(localStorage.getItem('tee.joues'))||[];}catch(_){}
-    const d=dernier();if(d&&d.parcours&&!j.includes(d.parcours))j.push(d.parcours);
-    ids.forEach(i=>{if(saved(i)&&!j.includes(i))j.unshift(i);});return j.filter(i=>COURSES[i]);};
   const ouvertes=new Set();
   /* étiquettes de rangement : le golf vient de « full », la région et le pays de la zone (département) ; un parcours peut les forcer avec pays: et region: */
   const REGIONS={'Nouvelle-Aquitaine':['Pays basque','Béarn','Landes','Gironde','Dordogne','Lot-et-Garonne','Pyrénées-Atlantiques','Corrèze','Creuse','Haute-Vienne','Charente','Charente-Maritime','Deux-Sèvres','Vienne'],
@@ -2219,16 +2019,16 @@ function pickCourse(){return new Promise(res=>{
       clearTimeout(t);try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);},calme()?0:180);};});}
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
-  const hauts=()=>libres().map(b=>b.getBoundingClientRect().top);
+  const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
   const DOUX='cubic-bezier(.45,0,.25,1)';
-  function glisser(av,delay,ms){if(calme())return;libres().forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
-  /* arrivée de « Reprendre » : le point vermillon descend le long de la ligne, le mot sort du point, les autres mots s'écartent */
-  function arrivee(){const rp=el.querySelector('.hRp');if(!rp||calme())return;
-    rp.style.display='none';el.classList.remove('trois');const av=hauts();rp.style.display='';el.classList.add('trois');glisser(av,200,1300);
-    const pt=rp.querySelector('.hPt'),ln=pk.querySelector('.hLn'),d=ln.getBoundingClientRect().top-pt.getBoundingClientRect().top;
+  function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
+  /* un mot arrive en haut de la ligne (« Reprendre » pendant une partie, « Espace membre » après la connexion) : le point vermillon descend le trait, le mot sort du point, les autres s'écartent */
+  function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
+    x.style.display='none';if(rp)el.classList.remove('trois');const av=hauts(L);x.style.display='';if(rp)el.classList.add('trois');glisser(av,200,1300,L);
+    const pt=x.querySelector('.hPt'),ln=pk.querySelector('.hLn'),d=ln.getBoundingClientRect().top-pt.getBoundingClientRect().top;
     pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
-    rp.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:1800,easing:'ease-out',fill:'backwards'}));
-    const p2=libres()[0]&&libres()[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
+    x.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:1800,easing:'ease-out',fill:'backwards'}));
+    const p2=L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
@@ -2268,13 +2068,20 @@ function pickCourse(){return new Promise(res=>{
     if(v){v.style.transformOrigin=`50% ${Math.round((m.t+m.b)/2)}px`;v.animate([{transform:'scale(.96)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.7,0,.2,1)'});}
     setTimeout(()=>enlever(m),560);}
   /* retour d'un parcours : la table se referme sur la ligne qu'on avait ouverte */
-  draw();addEventListener('tee:compte',draw); // connexion / déconnexion : la partie en cours suit le compte
-  addEventListener('tee:unite',draw);         // mètres ou yards changés dans Mon compte : les distances de l'accueil suivent
+  draw();
+  /* connexion, déconnexion : la partie en cours et « Espace membre » suivent le compte. Tout se passe dans les réglages, par-dessus l'accueil :
+     il se redessine à leur fermeture, et « Espace membre » arrive alors sous les yeux du joueur */
+  const acc=document.getElementById('acc');
+  function compte(){if(!acc.hidden)return;const avait=el.querySelector('[data-act="membre"]');draw();const m=el.querySelector('[data-act="membre"]');
+    if(m&&!avait&&m===el.querySelector('.hL')&&!pk.classList.contains('all')&&!pk.classList.contains('casc'))arrivee(m);}
+  const veille=new MutationObserver(compte);veille.observe(acc,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('tee:compte',compte);
+  addEventListener('tee:unite',draw);         // mètres ou yards changés dans Réglages : les distances de l'accueil suivent
   pk.classList.remove('busy');pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  if(partieEnCours()&&!calme())arrivee();
+  if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
   else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
   });}
 if(!CID)CID=await pickCourse();
@@ -2439,7 +2246,7 @@ function holeTexture(h){hLast=h;const key=h.n+teeC;if(hTex&&hKey===key)return hT
 
 function themeUI(){FU.uBg.value.set(...K.fade);}
 themeUI();
-/* style de la carte choisi dans le menu ··· ou dans Mon compte : on repeint la carte du parcours et celle du trou affiché */
+/* style de la carte choisi dans le menu ···, au départ ou en repérage : on repeint la carte du parcours et celle du trou affiché */
 function carteStyle(id){if(!CARTE||id===CARTE.style||!CARTE.setStyle(id))return;
   seed=11;paintGround(g,cx,cz,sx,CW,CH,true);tex.needsUpdate=true;
   if(hTex){const h=hLast,was=terrain.material.map===hTex,im=hTex.image;hTex.dispose();hTex=null;hKey='';if(im)im.width=im.height=0;if(h&&was)terrain.material.map=holeTexture(h);}
@@ -2853,7 +2660,7 @@ function camGlisse(ms){GC.tw=reduce?null:{s:performance.now(),d:ms,t0:GC.tgt.clo
    1. On arrive sur le green en plan serré : depuis le ciel au Départ, par un court voyage depuis le trou d'avant ensuite.
    2. Un temps sur le green. 3. La caméra descend le long du trou jusqu'au départ, à vitesse constante, en plan serré
    (50 m de terrain), en passant des bornes de distance au drapeau : 50, 100, 150, 200 et 300 m.
-   On le coupe dans Mon compte (« Survol au début des trous », tee.survol) : on retrouve alors le saut d'avant. */
+   On le coupe dans Réglages (« Survol des trous », tee.survol) : on retrouve alors le saut d'avant. */
 const TR={on:false,go:false,M:180/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles pendant le survol, avant le zoom de base (× 1,45 = 180 m ; 50 m jusqu'au 19 déc., trop près et trop lent sur iPhone)
 const SV={fixe:400,rampe:300,v:80,v45:110,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (80 sur les par 3, 110 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
@@ -2891,7 +2698,7 @@ function lin(t,d,r){t=Math.max(0,Math.min(d,t));const v=1/(d-r);return t<r?v*t*t
 function poseCam(y){const p=camera.position.clone(),d=camera.getWorldDirection(new THREE.Vector3());
   const t=d.y<-.05?p.clone().addScaledVector(d,(y-p.y)/d.y):p.clone().addScaledVector(d,800),o=p.clone().sub(t),R=Math.max(1,o.length()),hz=Math.hypot(o.x,o.z);
   return {t,R,el:Math.asin(Math.max(-1,Math.min(1,o.y/R))),a:hz>R*.02?Math.atan2(-o.x,-o.z):Math.atan2(camera.up.x,camera.up.z)};}
-/* lance le survol du trou h ; renvoie false s'il n'y en a pas (coupé dans Mon compte, trou déjà commencé, partie relue) */
+/* lance le survol du trou h ; renvoie false s'il n'y en a pas (coupé dans Réglages, trou déjà commencé, partie relue) */
 function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre=0;marques(null);
   if(!survolOn()||!veut||REV||shotsOf(h.n).length||(G.done&&G.done[h.n]))return false;
   const T=teeOf(h),Pn=pinOf(h),y0=H(Pn[0],Pn[1]),s0=poseCam(y0); // d'où part la caméra : la vue du menu au Départ, celle du trou d'avant ensuite
@@ -2980,7 +2787,7 @@ let mode='menu';
 function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){camReset();terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
-let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
+let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
   if(G.fin&&!G.owner&&!G.mj){const b=build();if(b)garderInvite(b[0],b[1]);}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite
@@ -3012,7 +2819,7 @@ function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))s
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
 // message quand une partie en cours va être remplacée
-const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans « Mes parties ».'):tt('Elle sera effacée.');
+const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans ton espace membre.'):tt('Elle sera effacée.');
 const GL=()=>(G&&G.nb)||NH; // trous à jouer
 const order=()=>Array.from({length:GL()},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
@@ -3188,7 +2995,7 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
 /* 19 déc. : le doigt qui relâche l'appui long ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant).
    LACHE : 1 = doigt encore posé après l'appui long, 2 = il vient de se lever. */
 let LACHE=0;['pointerup','pointercancel','touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{if(LACHE===1){LACHE=2;setTimeout(()=>{LACHE=0;},400);}},{capture:true,passive:true}));
-/* l'unité change dans Mon compte : la distance, les longueurs et l'en-tête du trou se réécrivent */
+/* l'unité change dans Réglages : la distance, les longueurs et l'en-tête du trou se réécrivent */
 addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.innerHTML='';r.dataset.v='';if(mode==='game'&&G){updateDist();renderShots();}});
 /* 20 déc. : tout le panneau est le bouton. Appui long (0,7 s) = balle marquée, pour chaque coup : le panneau se remplit, lâcher avant annule.
    Un simple toucher ne note rien. Glisser le panneau à gauche découvre le drapeau vert ; le toucher finit le trou, sinon le panneau revient seul. */
@@ -3981,7 +3788,7 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
   if(on&&(Math.abs(x-meX)>.3||Math.abs(y-meY)>.3)){meX=x;meY=y;meR.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;}}
 {const l=document.getElementById('load');if(window.teeAttente)l.remove(); // 4A : rien entre l'accueil et la carte
  else{await Promise.race([LL_P,new Promise(r=>setTimeout(r,2500))]);setLoad(1);setTimeout(()=>{l.classList.add('out');setTimeout(()=>l.remove(),520);},loadEnd());}}
-/* ---------- revoir une partie de « Mes parties » sur la carte, trou par trou (lecture seule) ---------- */
+/* ---------- revoir une partie sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
 function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));});}
@@ -4034,16 +3841,17 @@ window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
 dispatchEvent(new Event('tee:pret'));
 }
 </script>
-<div id="acc" hidden role="dialog" aria-label="Mon compte"><div class="accPg">
- <div class="accTop"><button id="accX"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Retour</button><span id="accTl">Mon compte</span></div>
+<div id="acc" hidden role="dialog" aria-labelledby="accTl"><div class="accPg">
+ <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button id="accX" class="memB" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <i class="hLn" aria-hidden="true"></i>
+ <h1 id="accTl"></h1>
  <div id="accBody"></div>
 </div></div>
-<div id="mp" hidden role="dialog" aria-label="Historique des parties">
- <div class="mpTop"><button id="mpBack" aria-label="Retour à la liste" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpT">Historique des parties</b><small id="mpSub"></small><button id="mpX" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div id="mp" hidden role="dialog" aria-labelledby="mpT">
+ <div class="mpTop"><button id="mpX" type="button" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpT"></b><small id="mpSub"></small></div>
  <div id="mpBody"></div>
 </div>
-<script>TeeL.page();TeeL.menu(document.getElementById('lgB'));</script>
+<script>TeeL.page();</script>
 <script type="module" src="compte.js"></script>
-<script type="module" src="mesparties.js"></script>
 </body>
 </html>

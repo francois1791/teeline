@@ -1,7 +1,7 @@
 // Faux serveur des comptes pour les planches de langue (planches.mjs).
 //
-// L'app parle à Supabase. Pour photographier les écrans d'un joueur connecté (Mon compte, Historique,
-// Statistiques, Mes relevés, Espace master) sans toucher la vraie base ni envoyer un seul e-mail,
+// L'app parle à Supabase. Pour photographier les écrans d'un joueur connecté (Réglages, Espace membre,
+// Mes relevés, Espace master) sans toucher la vraie base ni envoyer un seul e-mail,
 // on branche ce faux serveur sur le crochet prévu par l'app (window.__teeMock, voir beta/compte.js).
 // Il garde en mémoire quelques joueurs inventés, toujours les mêmes, et répond comme la base :
 // chaque joueur ne voit que ses parties, le master voit les demandes de tout le monde.

@@ -1,45 +1,15 @@
-// Tee Line : « Historique des parties » (joueur connecté).
-// Liste : une carte par partie, une barre par trou (orange = sous le par).
-// Partie ouverte : le journal des clubs, trou par trou ; toucher un trou le rejoue sur la carte.
+// Tee Line : une partie, trou par trou : les coups et leurs clubs. S'ouvre depuis l'espace membre (membre.js, « Voir les coups »).
+// Toucher un trou le rejoue sur la carte ; la partie se supprime ici. Les parties sont lues dans statistiques.js.
 import {ON,client} from './compte.js';
-import {profilLocal,court,matiere} from './clubs.js';
+import {court,matiere} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
+import {chargerUne} from './statistiques.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let games=[],coupsDe={},vue='liste',cur=null,charge=false,erreur='',supp=0;
-
-const moi=()=>profilLocal()?.id||null;
-function enAttente(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.values(o).filter(e=>e.owner===moi());}catch(e){return [];}}
+let voulue='',cur=null,erreur='',supp=0; // la partie demandée, celle qui est lue ; supp : 1 la question, 2 en cours
 const ecart=x=>x===0?'par':(x>0?'+':'')+x;
-const ordre=g=>{const n=(PARCOURS[g.parcours]?.par||[]).length||18,s=g.trou_debut||1;return Array.from({length:n},(_,i)=>(s-1+i)%n+1);};
-// trous finis : [trou, coups, par]
-function finis(g){const par=PARCOURS[g.parcours]?.par||[],sc=g.scores||[];return ordre(g).filter(n=>sc[n-1]!=null).map(n=>[n,sc[n-1],par[n-1]||0]);}
-function bilan(g){const f=finis(g);return {coups:f.reduce((a,x)=>a+x[1],0),par:f.reduce((a,x)=>a+x[2],0),n:f.length};}
-
-async function charger(){
-  charge=true;erreur='';dessiner();
-  let rows=[];
-  try{const c=await client();const r=await c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores').order('debut',{ascending:false}).limit(40);
-    if(r.error)throw r.error;rows=r.data||[];}
-  catch(e){erreur=tt('Pas de réseau : seules les parties gardées dans ce téléphone sont affichées.');}
-  // les parties pas encore envoyées sont plus récentes que celles du serveur
-  const att=enAttente(),ids=new Set(att.map(e=>e.p.id));
-  games=[...att.map(e=>({...e.p,attente:true})),...rows.filter(g=>!ids.has(g.id))].sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));
-  for(const e of att)coupsDe[e.p.id]=e.c;
-  charge=false;dessiner();
-}
-async function coups(id){
-  if(coupsDe[id])return coupsDe[id];
-  const c=await client();const r=await c.from('coups').select('trou,numero,genre,lat,lon,club,metres').eq('partie',id).order('trou').order('numero');
-  if(r.error)throw r.error;return coupsDe[id]=r.data||[];
-}
-
 const jourC=d=>new Date(d).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'});
-function carte(g){const b=bilan(g),n=g.trous??b.n,full=PARCOURS[g.parcours]?.par?.length||n,enCours=!g.fin;
-  const ord=ordre(g),sc=g.scores||[],cur=enCours?ord.find(k=>sc[k-1]==null)||ord.at(-1):0;
-  const sous=[enCours?`<i class="mpDash"></i>${tt('Trou')} ${cur}`:'',n!==full&&!enCours?tt('{0} trous',n):'',g.attente?tt('En attente'):''].filter(Boolean).join(' · ');
-  return `<button class="mpCard" data-id="${esc(g.id)}"><span class="mpD">${jourC(g.debut)}</span><span class="mpG"><b>${esc(nomParcours(g.parcours))}</b>${sous?`<small>${sous}</small>`:''}</span><span class="mpSc">${enCours?'—':b.n?b.coups:(g.total??'—')}</span><i class="mpCh"></i></button>`;}
 // symbole du score : rond birdie, double rond eagle, carré bogey, double carré au-delà
 const symb=(s,p,fini)=>{if(!fini)return `<span class="mpS">${s||'·'}</span>`;const x=s-p;return `<span class="mpS ${x<=-2?'e':x===-1?'b':x===1?'o':x>=2?'d':''}">${s}</span>`;};
 function pastille(c){
@@ -49,61 +19,41 @@ function pastille(c){
   if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||tt('perdue')}</small></span>`;
   if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b><u style="background:${matiere(c.club)}"></u></span><small>${m}</small></span>`;
   return `<span class="mpC"><span class="mpP nu"><i></i></span><small>${m}</small></span>`;}
-function detail(g){
-  const cs=coupsDe[g.id];const par=PARCOURS[g.parcours]?.par||[],b=bilan(g);
-  let rows='';
-  if(!cs)rows=`<p class="mpVide" role="status" aria-label="${tt('Chargement des coups…')}"><span class="teeFil"><i></i></span></p>`;
-  else{const parTrou={};for(const c of cs)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
-    rows=ordre(g).filter(n=>parTrou[n]).map(n=>{const l=parTrou[n].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
-      return `<button class="mpRow" data-trou="${n}" aria-label="${tt('Revoir le trou {0} sur la carte',n)}"><b class="mpN">${n}</b>${symb(s,par[n-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
-      ||`<p class="mpVide">${tt('Aucun coup enregistré dans cette partie.')}</p>`;}
-  return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':b.coups>b.par?' o':''}">${ecart(b.coups-b.par)}</span>`:''}${g.fin?'':`<small>${ttn(b.n,'{n} trou · en cours','{n} trous · en cours')}</small>`}</div>
+function detail(p){
+  const par=PARCOURS[p.cid]?.par||[],n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
+  const rows=p.ordre.filter(k=>parTrou[k]).map(k=>{const l=parTrou[k].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
+      return `<button class="mpRow" data-trou="${k}" aria-label="${tt('Revoir le trou {0} sur la carte',k)}"><b class="mpN">${k}</b>${symb(s,par[k-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
+      ||`<p class="mpVide">${tt('Aucun coup enregistré dans cette partie.')}</p>`;
+  return `<div class="mpSum"><em>${n?p.s:(p.total??0)}</em>${n?`<span class="mpDv${p.e<0?' u':p.e>0?' o':''}">${ecart(p.e)}</span>`:''}${p.enCours?`<small>${ttn(n,'{n} trou · en cours','{n} trous · en cours')}</small>`:''}</div>
   <div class="mpRows">${rows}</div>
   <div class="mpDel">${supp===1?`<p>${tt('La partie, ses coups et ses statistiques seront effacés.')}</p><div><button id="mpDelNo" class="mpDelB">${tt('Annuler')}</button><button id="mpDelOk" class="mpDelB d">${tt('Supprimer')}</button></div>`
     :supp===2?`<p>${tt('Suppression…')}</p>`:`<button id="mpDelA" class="mpDelA">${tt('Supprimer cette partie')}</button>`}</div>`;}
-
 function dessiner(){
-  const el=$('mpBody'),t=$('mpT'),st=$('mpSub'),bk=$('mpBack');if(!el)return;
-  if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=jourC(cur.debut);bk.hidden=false;$('mpX').hidden=true;$('mp').classList.add('mpIn');el.innerHTML=detail(cur);
-    el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
-    const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
-    on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));return;}
-  t.textContent=tt('Historique des parties');st.textContent='';bk.hidden=true;$('mpX').hidden=false;$('mp').classList.remove('mpIn');
-  const ans=[...new Set(games.map(g=>new Date(g.debut).getFullYear()))].sort();
-  el.innerHTML=`<button id="mpStats" type="button" class="mpSt"><span>${tt('Statistiques')}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>${(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')}${(games.length?`<div class="mpTab"><div class="mpHd"><span>${tt('Date')}</span><span>${tt('Parcours')}</span><span>${tt('Score')}</span><span></span></div>${games.map(carte).join('')}<div class="mpDbl"></div></div>
-      <div class="mpFoot"><span>${ttn(games.length,'{n} partie','{n} parties')}</span><span>${ans.length?ans[0]+(ans.length>1?'–'+ans.at(-1):''):''}</span></div>`
-      :(charge?`<p class="mpVide" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`:`<p class="mpVide">${tt("Aucune partie pour l'instant.")}</p>`))}`;
-  el.querySelectorAll('.mpCard[data-id]').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
-  const sb=$('mpStats');if(sb)sb.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
+  const el=$('mpBody');$('mpT').textContent=cur?nomParcours(cur.cid):'';$('mpSub').textContent=cur?jourC(cur.date):'';
+  el.innerHTML=(erreur?`<p class="mpErr" role="status">${esc(erreur)}</p>`:'')+(cur?detail(cur):erreur?'':`<p class="mpVide" role="status" aria-label="${tt('Chargement des coups…')}"><span class="teeFil"><i></i></span></p>`);
+  el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));}
+// supprimer une partie : ses coups partent avec (et donc ses statistiques) ; l'espace membre se met à jour (tee:efface)
+async function supprimer(p){
+  supp=2;erreur='';dessiner();
+  try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};if(o[p.id]){delete o[p.id];localStorage.setItem('tee.envoi.v1',JSON.stringify(o));}}catch(e){}
+  try{const c=await client();const {error}=await c.from('parties').delete().eq('id',p.id);if(error)throw error;}
+  catch(e){if(!p.attente){supp=0;erreur=tt('Suppression impossible (pas de réseau ?). Réessaie.');if(cur===p){dessiner();$('mpBody').scrollTop=0;}return;}}
+  supp=0;dispatchEvent(new CustomEvent('tee:efface',{detail:p.id}));if(cur===p)fermer();
 }
-// supprimer une partie : ses coups partent avec (et donc ses statistiques)
-async function supprimer(g){
-  supp=2;dessiner();
-  try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};if(o[g.id]){delete o[g.id];localStorage.setItem('tee.envoi.v1',JSON.stringify(o));}}catch(e){}
-  {try{const c=await client();const {error}=await c.from('parties').delete().eq('id',g.id);if(error)throw error;}
-    catch(e){if(!g.attente){supp=0;erreur=tt('Suppression impossible (pas de réseau ?). Réessayez.');vue='liste';cur=null;dessiner();return;}}}
-  supp=0;delete coupsDe[g.id];games=games.filter(x=>x.id!==g.id);vue='liste';cur=null;dessiner();
-}
-async function ouvrirPartie(id){
-  cur=games.find(g=>g.id===id);if(!cur)return;supp=0;vue='partie';dessiner();$('mpBody').scrollTop=0;
-  try{await coups(id);}catch(e){erreur='';$('mpBody').innerHTML=`<p class="mpErr">${tt('Impossible de lire les coups (pas de réseau ?).')}</p>`;return;}
-  if(vue==='partie'&&cur?.id===id)dessiner();
-}
-function revoir(g,trou){
-  try{localStorage.setItem('tee.revoir',JSON.stringify({id:g.id,parcours:g.parcours,depart:g.depart,trou_debut:g.trou_debut,debut:g.debut,coups:coupsDe[g.id]||[]}));}catch(e){return;}
+function revoir(p,trou){
+  const g=p.ligne;
+  try{localStorage.setItem('tee.revoir',JSON.stringify({id:p.id,parcours:p.cid,depart:g.depart,trou_debut:g.trou_debut,debut:g.debut,coups:p.coups}));}catch(e){return;}
   document.body.style.opacity=.6;
-  teeGo(`${location.pathname}?golf=${encodeURIComponent(g.parcours)}&revoir=${encodeURIComponent(g.id)}&trou=${trou}`);
+  teeGo(`${location.pathname}?golf=${encodeURIComponent(p.cid)}&revoir=${encodeURIComponent(p.id)}&trou=${trou}`);
 }
+const fermer=()=>{$('mp').hidden=true;voulue='';cur=null;};
 export async function ouvrir(id){
-  if(!ON)return;
-  $('mp').hidden=false;vue='liste';cur=null;dessiner();
-  await charger();
-  if(id&&games.some(g=>g.id===id))await ouvrirPartie(id);
+  if(!ON||!id)return;
+  voulue=id;cur=null;erreur='';supp=0;$('mp').hidden=false;dessiner();$('mpBody').scrollTop=0;
+  let p=null;try{p=await chargerUne(id);if(!p)erreur=tt('Cette partie n’existe plus.');}catch(e){erreur=tt('Impossible de lire les coups (pas de réseau ?).');}
+  if(voulue!==id)return;cur=p;dessiner();
 }
-window.TEE_MP=()=>vue==='partie'&&cur?cur.id:''; // précédent / suivant (nav.js)
-$('mpX').onclick=()=>{$('mp').hidden=true;};
-$('mpBack').onclick=()=>{vue='liste';cur=null;dessiner();};
-addEventListener('tee:envoi',()=>{if(!$('mp').hidden&&vue==='liste')charger();});
-// retour de la carte (« revoir ») : la partie se rouvre
-{const q=new URLSearchParams(location.search).get('mp');
- if(q){history.replaceState(history.state,'',location.pathname);ouvrir(q);}}
+window.TEE_MP=()=>$('mp').hidden?'':voulue; // précédent / suivant (nav.js)
+$('mpX').onclick=fermer;
