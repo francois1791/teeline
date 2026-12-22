@@ -227,7 +227,8 @@ function brancher(b){
     if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages
     if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
     else if(q==='sv')choisirSurvol(v==='1');
-    else{try{localStorage.setItem('tee.decouvrir',v);}catch(e){}dispatchEvent(new Event('tee:accueil'));}
+    else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){} // remise : Découvrir repose sa question à la fin
+      dispatchEvent(new Event('tee:accueil'));}
     x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));});
   on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();return;}
     G.une(()=>{loc='granted';if(view==='aff')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view==='aff')draw(true);},{timeout:20000,maximumAge:300000});});

@@ -71,13 +71,11 @@ function style(){
 @media (prefers-reduced-motion:reduce){.hDec .dP,.hDec .dP.op,.hDec .dU::before{transition:none}}
 .home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:52px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
-.hDec .dGar{position:relative;margin:64px 0 34px}
-.hDec .dGar h2{position:relative;margin:0;font:600 22px/1.25 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}.hDec .dGar h2 .hPt{top:14px}
-.hDec .dGar div{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 12px}
-.home .hDec .dGar button{height:48px;min-height:0!important;margin:0!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase;text-align:center;-webkit-tap-highlight-color:transparent}
-.home .hDec .dGar button+button{border-left:0!important}.home .hDec .dGar button:active{background:var(--ik)!important;color:var(--pp)!important}
-.hDec .dGar button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.hDec .dGar p{margin:0;font:500 12px/1.5 "IBM Plex Mono",monospace;color:var(--mu)}`;
+.hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
+.hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Mono",monospace}
+.hDec .dGar span{margin-right:auto}
+.home .hDec .dGar button{height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
+.hDec .dGar button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}`;
   document.head.appendChild(s);}
 
 function page(){
@@ -113,10 +111,10 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
     d.innerHTML=`<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
-      +(repondu()?'':`<div class="dGar"><h2><i class="hPt"></i>${lie(tt('Garder « Découvrir » sur l’accueil ?'))}</h2><div><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div><p>${tt('Ce choix se change dans Réglages.')}</p></div>`);
+      +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
     d.querySelector('.hAllX').onclick=fermer;
-    d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));fermer();}); // l'accueil se redessine dessous, puis la page se ferme
+    d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));b.dataset.gar==='0'?ranger():fermer();}); // l'accueil se redessine dessous, puis la page se ferme
     const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
     if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
     ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
@@ -128,15 +126,32 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
 
 export function fermer(net){
   const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden)return;
-  const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient sans le faire redescendre
+  const el=$('pickList'),ti=d.querySelector('.hTi span'),de=net!==true&&ti&&!calme()&&pk.scrollTop<40?ti.getBoundingClientRect():null; // page descendue : le titre n'est plus à l'écran, on revient en fondu, sans le faire redescendre
+  const doux=net!==true&&!calme();
   const poser=()=>{pk.classList.remove('all');quitterScene();d.hidden=true;d.innerHTML='';pk.scrollTop=0;
-    if(!de)return;const m=motAccueil();if(!m){[...el.children].forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out',fill:'backwards'}));return;}const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
+    if(!de){if(doux)[...el.children].forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out',fill:'backwards'}));return;}const m=motAccueil();if(!m)return;const b=m.closest('.hL'),dy=de.top-m.getBoundingClientRect().top;
     b.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:640,easing:DOUX,fill:'backwards'});
     const autres=[...el.children].filter(e=>e!==b);
     autres.forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:380,delay:640,easing:'ease-out',fill:'backwards'}));};
-  if(!de){poser();return;}
-  const part=!motAccueil(),reste=[...d.children].filter(e=>part||!e.classList.contains('hTi')); // part : Découvrir vient d'être caché, son titre s'efface aussi
-reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
+  if(!doux){poser();return;}
+  [...d.children].filter(e=>!de||!e.classList.contains('hTi')).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
   setTimeout(poser,150);}
+/* « Cacher » : la page se range. De bas en haut, chaque ligne rentre dans le trait, puis le titre dans son point ;
+   le point descend jusqu'au premier mot de l'accueil, et les mots ressortent du trait un par un. */
+function ranger(){
+  const pk=$('pick'),d=$('pickDec'),el=$('pickList');if(calme()){fermer(true);return;}
+  pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
+  const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
+  const L=[...d.querySelectorAll('.dC,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
+  L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
+  const t1=260+Math.max(0,L.length-1)*50;
+  if(haut)mot.animate([{clipPath:'inset(0 0 0 0)',transform:'none'},{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'}],{duration:340,delay:t1,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>{const y=haut?pt.getBoundingClientRect().top:0; // page descendue : le point part du haut du trait
+    fermer(true);const p=el.querySelector('.hPt.on');if(!p){pk.classList.remove('busy');return;}
+    const b=p.closest('.hL'),dep=y||pk.querySelector('.hLn').getBoundingClientRect().top,T=760;
+    p.animate([{transform:`translateY(${dep-p.getBoundingClientRect().top}px)`,opacity:haut?1:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:T,easing:DOUX,fill:'backwards'});
+    b.querySelectorAll('.hT,s').forEach(e=>e.animate(sort,{duration:420,delay:T-40,easing:'ease-out',fill:'backwards'}));
+    [...el.querySelectorAll('.hL,.hAb')].filter(e=>e!==b).forEach((e,k)=>e.animate(sort,{duration:420,delay:T+60+k*90,easing:'ease-out',fill:'backwards'}));
+    setTimeout(()=>pk.classList.remove('busy'),T);},t1+(haut?360:40));}
 // connecté pendant qu'on lisait : la page se ferme sous la connexion ; quand celle-ci s'en va, « Statistiques » arrive sur l'accueil
 addEventListener('tee:compte',()=>{const d=$('pickDec');if(d&&!d.hidden&&d.querySelector('.dFin')&&connecte())fermer(true);});
