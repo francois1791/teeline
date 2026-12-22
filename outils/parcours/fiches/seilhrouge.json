@@ -1,0 +1,39 @@
+{
+ "id": "seilhrouge",
+ "nom": "UGOLF Toulouse-Seilh",
+ "parcours": "Rouge",
+ "club_court": "Toulouse-Seilh",
+ "court": "Toulouse-Seilh Rouge",
+ "ville": "Seilh",
+ "zone": "Haute-Garonne",
+ "pays": "France",
+ "region": null,
+ "cle": "golfSeilhrouge",
+ "osm": {
+  "fichier": "golf-de-toulouse-seilh-w24735988.osm",
+  "way": "24735988"
+ },
+ "trous": {
+  "1": "211298042",
+  "2": "211298044",
+  "3": "211298041",
+  "4": "211298063",
+  "5": "211298050",
+  "6": "211298032",
+  "7": "211298054",
+  "8": "211298064",
+  "9": "211298053",
+  "10": "211298049",
+  "11": "211298056",
+  "12": "211298061",
+  "13": "211298059",
+  "14": "211298055",
+  "15": "211298034",
+  "16": "211298038",
+  "17": "211298062",
+  "18": "212043180"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33562131414"
+}

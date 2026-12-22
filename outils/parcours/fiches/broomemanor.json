@@ -1,0 +1,39 @@
+{
+ "id": "broomemanor",
+ "nom": "Broome Manor Golf Complex",
+ "club_court": "Broome Manor",
+ "court": "Broome Manor",
+ "ville": "Swindon",
+ "zone": "Wiltshire",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfBroomemanor",
+ "osm": {
+  "fichier": "broome-manor-golf-complex-w155581650.osm",
+  "way": "155581650"
+ },
+ "trous": {
+  "1": "1289342112",
+  "2": "1289342115",
+  "3": "1289342118",
+  "4": "1289342122",
+  "5": "1289342126",
+  "6": "1289342129",
+  "7": "1289342132",
+  "8": "1289342136",
+  "9": "1289342138",
+  "10": "1289342141",
+  "11": "1289342146",
+  "12": "1289342151",
+  "13": "1289342156",
+  "14": "1289342158",
+  "15": "1289342163",
+  "16": "1289342165",
+  "17": "1289342169",
+  "18": "1289342173"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441793495761"
+}

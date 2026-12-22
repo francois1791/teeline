@@ -1,0 +1,40 @@
+{
+ "parcours": "broomemanor",
+ "nom": "Broome Manor Golf Complex",
+ "lieu": "Swindon (Wiltshire), Angleterre",
+ "site": "http://www.bmgc.co.uk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/32627-broome-manor-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 6, "blue": 481, "white": 463, "yellow": 442, "red": 379},
+  {"n": 2, "par": 4, "hcp": 8, "blue": 357, "white": 357, "yellow": 349, "red": 331},
+  {"n": 3, "par": 3, "hcp": 16, "blue": 158, "white": 147, "yellow": 143, "red": 125},
+  {"n": 4, "par": 4, "hcp": 4, "blue": 332, "white": 332, "yellow": 321, "red": 317},
+  {"n": 5, "par": 4, "hcp": 10, "blue": 316, "white": 316, "yellow": 315, "red": 285},
+  {"n": 6, "par": 3, "hcp": 18, "blue": 133, "white": 133, "yellow": 114, "red": 99},
+  {"n": 7, "par": 4, "hcp": 12, "blue": 291, "white": 291, "yellow": 279, "red": 272},
+  {"n": 8, "par": 4, "hcp": 14, "blue": 276, "white": 276, "yellow": 273, "red": 269},
+  {"n": 9, "par": 4, "hcp": 2, "blue": 390, "white": 390, "yellow": 389, "red": 364},
+  {"n": 10, "par": 4, "hcp": 15, "blue": 285, "white": 285, "yellow": 284, "red": 268},
+  {"n": 11, "par": 3, "hcp": 17, "blue": 144, "white": 144, "yellow": 125, "red": 117},
+  {"n": 12, "par": 5, "hcp": 3, "blue": 550, "white": 514, "yellow": 490, "red": 449},
+  {"n": 13, "par": 4, "hcp": 1, "blue": 402, "white": 402, "yellow": 379, "red": 283},
+  {"n": 14, "par": 4, "hcp": 9, "blue": 347, "white": 347, "yellow": 319, "red": 305},
+  {"n": 15, "par": 3, "hcp": 13, "blue": 182, "white": 182, "yellow": 169, "red": 154},
+  {"n": 16, "par": 4, "hcp": 11, "blue": 364, "white": 364, "yellow": 329, "red": 301},
+  {"n": 17, "par": 5, "hcp": 5, "blue": 464, "white": 464, "yellow": 458, "red": 407},
+  {"n": 18, "par": 4, "hcp": 7, "blue": 406, "white": 370, "yellow": 365, "red": 349}
+ ]
+}
