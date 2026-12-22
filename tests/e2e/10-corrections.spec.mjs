@@ -99,11 +99,11 @@ test.describe('navigateur (P-05)', () => {
       await expect(sous(page)).toHaveText('GPS refusé');
       await expect(sous(page)).toHaveClass(/gpsKo/);
       await expect(sous(page)).not.toHaveClass(/gpsReg/); // dans un navigateur, pas de lien vers les réglages
-      // toucher la carte place la balle (mode démo) : la distance s'affiche, la raison reste
+      // toucher la carte place la balle (mode démo) : la distance s'affiche, la raison s'efface (lot 122)
       const c = await page.locator('#view canvas').first().boundingBox();
       await page.mouse.click(c.x + c.width / 2, c.y + c.height / 2);
       await expect(page.locator('#remV')).toHaveAttribute('aria-label', /\d+ mètres/);
-      await expect(sous(page)).toHaveText('GPS refusé');
+      await expect(sous(page)).toHaveText('au drapeau');
       expect(erreurs).toEqual([]);
     } finally { await ctx.close(); }
   });
