@@ -15,6 +15,7 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
+GROS = {'cz'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
 PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
@@ -65,7 +66,9 @@ def fetch(data_path, cid, out='raw'):
     e0 = math.floor(min(e for e, n in EN) - 15); n0 = math.floor(min(n for e, n in EN) - 15); e1 = math.ceil(max(e for e, n in EN) + 15); n1 = math.ceil(max(n for e, n in EN) + 15)
     W, H = (e1 - e0) * 2, (n1 - n0) * 2
     sol, trou, z, pas = lire(*R.transform(*np.meshgrid(e0 + (np.arange(W) + .5) / 2, n1 - (np.arange(H) + .5) / 2)))
-    if z < 15: raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
+    fiche = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parcours', 'fiches', cid + '.json')
+    gros = os.path.exists(fiche) and json.load(open(fiche)).get('relief') in GROS
+    if z < (14 if gros else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
     sol.astype('<f4').tofile(f'{out}/{cid}_mnt.f32'); np.zeros((H, W), '<f4').tofile(f'{out}/{cid}_mnh.f32')
     json.dump({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, open(f'{out}/{cid}.json', 'w'))
     print(cid, 'mnt', W, H, f'zoom {z}, pixel {pas:.2f} m', 'hors relevé %.1f %%' % (100 * trou.mean()), 'min %.1f max %.1f' % (sol.min(), sol.max()))

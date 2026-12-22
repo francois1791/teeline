@@ -3,6 +3,7 @@
 Les retouches sont ce qu'on a tracé à la main d'après la photo aérienne quand la source (OSM) a un trou :
   "areas" : surfaces ajoutées à la FIN de areas (greenbook.json désigne les surfaces par leur rang).
             {"id":"r5-green","k":"green","p":[[x,z],...]}  ou  {"id":"r5-b1","k":"bunker","e":[cx,cz,rx,rz]} (ellipse)
+            un plan d'eau peut avoir des îles : "h":[[[x,z],...]]
   "lines" : {"17":[[x,z],...]}  ligne de jeu d'un trou, du départ au drapeau
   "tees"  : {"17":{"white":[x,z],"blue":[x,z]}}  repères d'un trou (remplacent ceux du trou)
   "retirer" : ["123",...]  surfaces de la source effacées (contour décalé ou faux, redessiné dans "areas")
@@ -23,6 +24,7 @@ if S.get('retirer'): n0=len(D['areas']);D['areas']=[a for a in D['areas'] if str
 ids={a.get('id'):i for i,a in enumerate(D['areas'])}
 for a in S.get('areas',[]):
     n={'k':a['k'],'p':poly(a),'id':a['id']}
+    if a.get('h'): n['h']=[[r1(p) for p in q] for q in a['h']]
     if a['id'] in ids: D['areas'][ids[a['id']]]=n;print('surface remplacée',a['id'])
     else: D['areas'].append(n);print('surface ajoutée',a['id'],a['k'],len(n['p']),'points')
 H={h['n']:h for h in D['holes']}

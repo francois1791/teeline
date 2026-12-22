@@ -1,0 +1,40 @@
+{
+ "parcours": "linna",
+ "nom": "Linna Golf",
+ "lieu": "Hämeenlinna (Häme), Finlande",
+ "site": "https://www.linnagolf.fi/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36596-linna-golf",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 356, "yellow": 315, "blue": 303, "red": 264},
+  {"n": 2, "par": 5, "hcp": 9, "white": 492, "yellow": 472, "blue": 415, "red": 390},
+  {"n": 3, "par": 3, "hcp": 15, "white": 199, "yellow": 160, "blue": 143, "red": 127},
+  {"n": 4, "par": 4, "hcp": 13, "white": 375, "yellow": 324, "blue": 311, "red": 290},
+  {"n": 5, "par": 4, "hcp": 11, "white": 393, "yellow": 360, "blue": 347, "red": 310},
+  {"n": 6, "par": 4, "hcp": 7, "white": 434, "yellow": 388, "blue": 345, "red": 294},
+  {"n": 7, "par": 3, "hcp": 17, "white": 196, "yellow": 174, "blue": 160, "red": 132},
+  {"n": 8, "par": 4, "hcp": 1, "white": 417, "yellow": 371, "blue": 359, "red": 299},
+  {"n": 9, "par": 4, "hcp": 3, "white": 376, "yellow": 327, "blue": 322, "red": 298},
+  {"n": 10, "par": 5, "hcp": 6, "white": 499, "yellow": 452, "blue": 440, "red": 393},
+  {"n": 11, "par": 4, "hcp": 14, "white": 301, "yellow": 284, "blue": 271, "red": 236},
+  {"n": 12, "par": 4, "hcp": 2, "white": 370, "yellow": 347, "blue": 336, "red": 294},
+  {"n": 13, "par": 3, "hcp": 16, "white": 201, "yellow": 166, "blue": 154, "red": 128},
+  {"n": 14, "par": 4, "hcp": 12, "white": 421, "yellow": 363, "blue": 350, "red": 271},
+  {"n": 15, "par": 5, "hcp": 8, "white": 487, "yellow": 466, "blue": 453, "red": 397},
+  {"n": 16, "par": 3, "hcp": 18, "white": 190, "yellow": 155, "blue": 140, "red": 111},
+  {"n": 17, "par": 5, "hcp": 4, "white": 544, "yellow": 500, "blue": 488, "red": 432},
+  {"n": 18, "par": 4, "hcp": 10, "white": 373, "yellow": 341, "blue": 326, "red": 293}
+ ]
+}

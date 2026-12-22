@@ -1,0 +1,41 @@
+{
+ "parcours": "miklagard",
+ "nom": "Miklagard Golf",
+ "lieu": "Kløfta (Oslo), Norvège",
+ "site": "https://www.miklagardgolf.no/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36866-miklagard-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 385, "yellow": 370, "blue": 360, "red": 325, "orange": 300},
+  {"n": 2, "par": 4, "hcp": 16, "white": 360, "yellow": 331, "blue": 299, "red": 279, "orange": 260},
+  {"n": 3, "par": 4, "hcp": 10, "white": 366, "yellow": 342, "blue": 334, "red": 285, "orange": 253},
+  {"n": 4, "par": 5, "hcp": 4, "white": 542, "yellow": 524, "blue": 475, "red": 471, "orange": 445},
+  {"n": 5, "par": 3, "hcp": 14, "white": 217, "yellow": 190, "blue": 160, "red": 146, "orange": 126},
+  {"n": 6, "par": 5, "hcp": 8, "white": 535, "yellow": 496, "blue": 488, "red": 448, "orange": 407},
+  {"n": 7, "par": 3, "hcp": 18, "white": 166, "yellow": 151, "blue": 144, "red": 135, "orange": 108},
+  {"n": 8, "par": 4, "hcp": 6, "white": 390, "yellow": 336, "blue": 314, "red": 297, "orange": 249},
+  {"n": 9, "par": 3, "hcp": 12, "white": 146, "yellow": 136, "blue": 136, "red": 107, "orange": 107},
+  {"n": 10, "par": 4, "hcp": 5, "white": 408, "yellow": 396, "blue": 352, "red": 352, "orange": 287},
+  {"n": 11, "par": 4, "hcp": 1, "white": 416, "yellow": 391, "blue": 383, "red": 339, "orange": 311},
+  {"n": 12, "par": 5, "hcp": 11, "white": 525, "yellow": 476, "blue": 465, "red": 438, "orange": 400},
+  {"n": 13, "par": 4, "hcp": 13, "white": 370, "yellow": 332, "blue": 302, "red": 271, "orange": 237},
+  {"n": 14, "par": 4, "hcp": 15, "white": 286, "yellow": 280, "blue": 260, "red": 240, "orange": 189},
+  {"n": 15, "par": 3, "hcp": 17, "white": 130, "yellow": 120, "blue": 115, "red": 100, "orange": 90},
+  {"n": 16, "par": 5, "hcp": 7, "white": 548, "yellow": 516, "blue": 516, "red": 495, "orange": 469},
+  {"n": 17, "par": 3, "hcp": 3, "white": 205, "yellow": 185, "blue": 172, "red": 147, "orange": 125},
+  {"n": 18, "par": 5, "hcp": 9, "white": 550, "yellow": 525, "blue": 405, "red": 400, "orange": 373}
+ ]
+}

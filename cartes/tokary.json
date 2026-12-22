@@ -1,0 +1,40 @@
+{
+ "parcours": "tokary",
+ "nom": "Tokary Golf Club",
+ "lieu": "Tokary (Poméranie), Pologne",
+ "site": "https://www.tokarygolf.pl",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/tokary-golf-club/scorecard/",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 347, "yellow": 342, "red": 308, "orange": 161},
+  {"n": 2, "par": 4, "hcp": 15, "white": 275, "yellow": 270, "red": 238, "orange": 137},
+  {"n": 3, "par": 3, "hcp": 7, "white": 146, "yellow": 111, "red": 106, "orange": 68},
+  {"n": 4, "par": 4, "hcp": 13, "white": 315, "yellow": 288, "red": 279, "orange": 171},
+  {"n": 5, "par": 4, "hcp": 9, "white": 343, "yellow": 332, "red": 296, "orange": 151},
+  {"n": 6, "par": 5, "hcp": 18, "white": 406, "yellow": 371, "red": 342, "orange": 176},
+  {"n": 7, "par": 6, "hcp": 16, "white": 561, "yellow": 549, "red": 529, "orange": 275},
+  {"n": 8, "par": 3, "hcp": 5, "white": 190, "yellow": 176, "red": 163, "orange": 80},
+  {"n": 9, "par": 4, "hcp": 6, "white": 393, "yellow": 347, "red": 329, "orange": 162},
+  {"n": 10, "par": 5, "hcp": 4, "white": 456, "yellow": 450, "red": 421, "orange": 268},
+  {"n": 11, "par": 4, "hcp": 12, "white": 265, "yellow": 263, "red": 241, "orange": 161},
+  {"n": 12, "par": 3, "hcp": 17, "white": 136, "yellow": 107, "red": 80, "orange": 80},
+  {"n": 13, "par": 3, "hcp": 2, "white": 143, "yellow": 139, "red": 113, "orange": 113},
+  {"n": 14, "par": 5, "hcp": 14, "white": 455, "yellow": 439, "red": 411, "orange": 255},
+  {"n": 15, "par": 4, "hcp": 8, "white": 365, "yellow": 348, "red": 330, "orange": 147},
+  {"n": 16, "par": 3, "hcp": 1, "white": 212, "yellow": 188, "red": 168, "orange": 83},
+  {"n": 17, "par": 4, "hcp": 11, "white": 450, "yellow": 438, "red": 398, "orange": 232},
+  {"n": 18, "par": 3, "hcp": 10, "white": 148, "yellow": 129, "red": 123, "orange": 84}
+ ]
+}

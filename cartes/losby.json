@@ -1,0 +1,41 @@
+{
+ "parcours": "losby",
+ "nom": "Losby Golfklubb (Østmork)",
+ "lieu": "Finstadjordet (Oslo), Norvège",
+ "site": "https://losby.no/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/36862-losby-golf-club-ostmork-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "white": 478, "yellow": 454, "blue": 421, "red": 367, "orange": 285},
+  {"n": 2, "par": 3, "hcp": 18, "white": 117, "yellow": 107, "blue": 95, "red": 72, "orange": 72},
+  {"n": 3, "par": 5, "hcp": 10, "white": 486, "yellow": 455, "blue": 429, "red": 398, "orange": 315},
+  {"n": 4, "par": 4, "hcp": 6, "white": 377, "yellow": 350, "blue": 350, "red": 313, "orange": 273},
+  {"n": 5, "par": 4, "hcp": 2, "white": 410, "yellow": 387, "blue": 315, "red": 315, "orange": 245},
+  {"n": 6, "par": 3, "hcp": 12, "white": 173, "yellow": 151, "blue": 135, "red": 120, "orange": 80},
+  {"n": 7, "par": 4, "hcp": 14, "white": 382, "yellow": 311, "blue": 311, "red": 250, "orange": 220},
+  {"n": 8, "par": 3, "hcp": 16, "white": 159, "yellow": 136, "blue": 121, "red": 98, "orange": 98},
+  {"n": 9, "par": 4, "hcp": 4, "white": 376, "yellow": 376, "blue": 283, "red": 283, "orange": 223},
+  {"n": 10, "par": 3, "hcp": 5, "white": 211, "yellow": 191, "blue": 176, "red": 158, "orange": 158},
+  {"n": 11, "par": 5, "hcp": 15, "white": 501, "yellow": 487, "blue": 472, "red": 408, "orange": 228},
+  {"n": 12, "par": 4, "hcp": 13, "white": 304, "yellow": 301, "blue": 301, "red": 246, "orange": 242},
+  {"n": 13, "par": 3, "hcp": 7, "white": 183, "yellow": 160, "blue": 141, "red": 122, "orange": 122},
+  {"n": 14, "par": 5, "hcp": 9, "white": 539, "yellow": 516, "blue": 430, "red": 430, "orange": 350},
+  {"n": 15, "par": 4, "hcp": 3, "white": 359, "yellow": 338, "blue": 325, "red": 285, "orange": 245},
+  {"n": 16, "par": 4, "hcp": 1, "white": 434, "yellow": 381, "blue": 321, "red": 321, "orange": 241},
+  {"n": 17, "par": 5, "hcp": 17, "white": 505, "yellow": 460, "blue": 440, "red": 376, "orange": 310},
+  {"n": 18, "par": 4, "hcp": 11, "white": 391, "yellow": 325, "blue": 325, "red": 272, "orange": 220}
+ ]
+}

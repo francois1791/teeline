@@ -1,0 +1,40 @@
+{
+ "id": "modrylas",
+ "nom": "Modry Las Golf Club",
+ "club_court": "Modry Las",
+ "court": "Modry Las",
+ "ville": "Choszczno",
+ "zone": "Poméranie-Occidentale",
+ "pays": "Pologne",
+ "region": "Poméranie-Occidentale",
+ "cle": "golfModrylas",
+ "osm": {
+  "fichier": "modry-las-w234106336.osm",
+  "way": "234106336"
+ },
+ "trous": {
+  "1": "969230701",
+  "2": "969237599",
+  "3": "969240383",
+  "4": "969241213",
+  "5": "969242534",
+  "6": "969243994",
+  "7": "971370628",
+  "8": "971372656",
+  "9": "971375744",
+  "10": "971382059",
+  "11": "971390622",
+  "12": "971390628",
+  "13": "971392622",
+  "14": "972065946",
+  "15": "972376440",
+  "16": "972378318",
+  "17": "972380409",
+  "18": "972382016"
+ },
+ "relief": "pl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+48667710410",
+ "note_carte": "Sur place, les départs portent un nom : noirs = Black Knight, blancs = Tournament, jaunes = Players, bleus = Club, rouges = Forward."
+}

@@ -1,0 +1,39 @@
+{
+ "id": "grandducal",
+ "nom": "Golf-Club Grand-Ducal",
+ "club_court": "Grand-Ducal",
+ "court": "Grand-Ducal",
+ "ville": "Senningerberg",
+ "zone": "Luxembourg",
+ "pays": "Luxembourg",
+ "region": "Luxembourg",
+ "cle": "golfGrandducal",
+ "osm": {
+  "fichier": "golf-club-grand-ducal-w8110230.osm",
+  "way": "8110230"
+ },
+ "trous": {
+  "1": "1342957603",
+  "2": "1342957602",
+  "3": "1342957601",
+  "4": "1342957600",
+  "5": "1342957599",
+  "6": "1342957598",
+  "7": "1342957597",
+  "8": "1342957596",
+  "9": "1342957595",
+  "10": "1342957594",
+  "11": "1342957593",
+  "12": "1342957592",
+  "13": "1342957591",
+  "14": "1342957590",
+  "15": "1342957589",
+  "16": "1342957588",
+  "17": "1342957587",
+  "18": "1342957586"
+ },
+ "relief": "lu",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3523400901"
+}

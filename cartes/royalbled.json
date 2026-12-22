@@ -1,0 +1,41 @@
+{
+ "parcours": "royalbled",
+ "nom": "Royal Bled Golf (King's Course)",
+ "lieu": "Bled (Haute-Carniole), Slovénie",
+ "site": "https://www.royalbled.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/21221-bled-golf-country-club-kings-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 387, "white": 358, "yellow": 346, "blue": 313, "red": 308},
+  {"n": 2, "par": 5, "hcp": 3, "black": 554, "white": 524, "yellow": 512, "blue": 464, "red": 425},
+  {"n": 3, "par": 3, "hcp": 13, "black": 170, "white": 164, "yellow": 151, "blue": 132, "red": 125},
+  {"n": 4, "par": 4, "hcp": 7, "black": 396, "white": 377, "yellow": 367, "blue": 355, "red": 311},
+  {"n": 5, "par": 5, "hcp": 17, "black": 500, "white": 492, "yellow": 471, "blue": 454, "red": 424},
+  {"n": 6, "par": 4, "hcp": 5, "black": 310, "white": 302, "yellow": 302, "blue": 273, "red": 252},
+  {"n": 7, "par": 3, "hcp": 15, "black": 179, "white": 170, "yellow": 152, "blue": 152, "red": 142},
+  {"n": 8, "par": 4, "hcp": 11, "black": 296, "white": 286, "yellow": 286, "blue": 241, "red": 241},
+  {"n": 9, "par": 4, "hcp": 1, "black": 409, "white": 391, "yellow": 383, "blue": 372, "red": 355},
+  {"n": 10, "par": 3, "hcp": 12, "black": 154, "white": 129, "yellow": 119, "blue": 97, "red": 83},
+  {"n": 11, "par": 4, "hcp": 4, "black": 428, "white": 389, "yellow": 379, "blue": 347, "red": 317},
+  {"n": 12, "par": 5, "hcp": 18, "black": 468, "white": 428, "yellow": 422, "blue": 398, "red": 380},
+  {"n": 13, "par": 3, "hcp": 16, "black": 192, "white": 174, "yellow": 164, "blue": 130, "red": 123},
+  {"n": 14, "par": 4, "hcp": 14, "black": 392, "white": 392, "yellow": 378, "blue": 356, "red": 345},
+  {"n": 15, "par": 4, "hcp": 10, "black": 372, "white": 367, "yellow": 337, "blue": 318, "red": 311},
+  {"n": 16, "par": 5, "hcp": 6, "black": 545, "white": 511, "yellow": 501, "blue": 469, "red": 415},
+  {"n": 17, "par": 4, "hcp": 2, "black": 474, "white": 440, "yellow": 433, "blue": 411, "red": 391},
+  {"n": 18, "par": 4, "hcp": 8, "black": 427, "white": 401, "yellow": 393, "blue": 355, "red": 339}
+ ]
+}

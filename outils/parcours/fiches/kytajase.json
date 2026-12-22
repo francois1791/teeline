@@ -1,0 +1,41 @@
+{
+ "id": "kytajase",
+ "nom": "Kytäjä Golf",
+ "parcours": "South East",
+ "club_court": "Kytäjä",
+ "court": "Kytäjä South East",
+ "ville": "Hyvinkää",
+ "zone": "Helsinki",
+ "pays": "Finlande",
+ "region": "Helsinki",
+ "cle": "golfKytajase",
+ "osm": {
+  "fichier": "kytaja-golf-south-east-w27746464.osm",
+  "way": "27746464"
+ },
+ "trous": {
+  "1": "777119940",
+  "2": "777284420",
+  "3": "777284421",
+  "4": "777284422",
+  "5": "777284423",
+  "6": "777284424",
+  "7": "777284425",
+  "8": "777284426",
+  "9": "777284427",
+  "10": "777284428",
+  "11": "777284429",
+  "12": "777284430",
+  "13": "777284431",
+  "14": "777284432",
+  "15": "777284433",
+  "16": "777284434",
+  "17": "777284435",
+  "18": "777284436"
+ },
+ "relief": "fi",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+358300870880",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 64, jaunes = 59, bleus = 55, rouges = 49."
+}

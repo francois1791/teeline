@@ -1,0 +1,41 @@
+{
+ "id": "egccsea",
+ "nom": "Estonian Golf & Country Club",
+ "parcours": "Sea Course",
+ "club_court": "Estonian",
+ "court": "Estonian Sea",
+ "ville": "Jõelähtme",
+ "zone": "Tallinn",
+ "pays": "Estonie",
+ "region": "Tallinn",
+ "cle": "golfEgccsea",
+ "osm": {
+  "fichier": "estonian-golf-country-club-w144601252.osm",
+  "way": "144601252"
+ },
+ "trous": {
+  "1": "1264811858",
+  "2": "1264811865",
+  "3": "1264811875",
+  "4": "1264816469",
+  "5": "1264826833",
+  "6": "1264826839",
+  "7": "1268643851",
+  "8": "1268643861",
+  "9": "1268643867",
+  "10": "1268674135",
+  "11": "1268674144",
+  "12": "1268792441",
+  "13": "1268792447",
+  "14": "1268792461",
+  "15": "1268817966",
+  "16": "1268817977",
+  "17": "1268817982",
+  "18": "1268817990"
+ },
+ "relief": "ee",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3726025290",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 65, jaunes = 62, bleus = 57, rouges = 53, orange = 51."
+}

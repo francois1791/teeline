@@ -1,0 +1,40 @@
+{
+ "id": "penatiheritage",
+ "nom": "Penati Golf Resort",
+ "parcours": "Heritage",
+ "club_court": "Penati",
+ "court": "Penati Heritage",
+ "ville": "Šajdíkove Humence",
+ "zone": "Trnava",
+ "pays": "Slovaquie",
+ "region": "Trnava",
+ "cle": "golfPenatiheritage",
+ "osm": {
+  "fichier": "penati-golf-resort-w135848930.osm",
+  "way": "135848930"
+ },
+ "trous": {
+  "1": "1549128874",
+  "2": "1549128883",
+  "3": "1549892537",
+  "4": "1549892541",
+  "5": "1549892547",
+  "6": "1549892551",
+  "7": "1549907311",
+  "8": "1549907314",
+  "9": "1549907319",
+  "10": "1549907323",
+  "11": "1549907328",
+  "12": "1550422603",
+  "13": "1550422609",
+  "14": "1550422613",
+  "15": "1550422618",
+  "16": "1550422623",
+  "17": "1550505914",
+  "18": "1550505919"
+ },
+ "relief": "sk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+421917907777"
+}
