@@ -1,0 +1,41 @@
+{
+ "id": "royalcountydown",
+ "nom": "Royal County Down Golf Club",
+ "parcours": "Championship Links",
+ "club_court": "Royal County Down",
+ "court": "Royal County Down",
+ "ville": "Newcastle",
+ "zone": "County Down",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfRoyalcountydown",
+ "osm": {
+  "fichier": "royal-county-down-golf-course-w78134737.osm",
+  "way": "78134737"
+ },
+ "trous": {
+  "1": "1063115952",
+  "2": "1063115953",
+  "3": "1063115954",
+  "4": "1063115955",
+  "5": "1063115956",
+  "6": "1063115957",
+  "7": "1063115958",
+  "8": "1063115959",
+  "9": "1063115960",
+  "10": "1063115961",
+  "11": "1063115962",
+  "12": "1063115963",
+  "13": "1063115964",
+  "14": "1063115965",
+  "15": "1063115966",
+  "16": "1063115967",
+  "17": "1063115968",
+  "18": "1063115969"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442843723314",
+ "note_carte": "Sur place, les départs portent un nom : blanc = Championship, jaune = Medal, bleu = Stableford, rouge = Forward."
+}

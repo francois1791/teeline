@@ -1,0 +1,41 @@
+{
+ "id": "cabotlinks",
+ "nom": "Cabot Cape Breton",
+ "parcours": "Cabot Links",
+ "club_court": "Cabot Cape Breton",
+ "court": "Cabot Links",
+ "ville": "Inverness",
+ "zone": "Nouvelle-Écosse",
+ "pays": "Canada",
+ "region": "Nouvelle-Écosse",
+ "cle": "golfCabotlinks",
+ "osm": {
+  "fichier": "cabot-links-golf-resort-w854966311.osm",
+  "way": "854966311"
+ },
+ "trous": {
+  "1": "785660202",
+  "2": "785914960",
+  "3": "857505987",
+  "4": "785660205",
+  "5": "785660206",
+  "6": "785660207",
+  "7": "785660208",
+  "8": "785660209",
+  "9": "785660210",
+  "10": "785660211",
+  "11": "785660212",
+  "12": "785660213",
+  "13": "785660214",
+  "14": "785660216",
+  "15": "785660215",
+  "16": "785660217",
+  "17": "785660218",
+  "18": "785660219"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+19022584653",
+ "note_carte": "Les départs argent du club sont rangés sous blanc."
+}

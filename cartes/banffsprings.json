@@ -1,0 +1,40 @@
+{
+ "parcours": "banffsprings",
+ "nom": "Fairmont Banff Springs Golf Club (Stanley Thompson 18)",
+ "lieu": "Banff (Alberta), Canada",
+ "site": "https://www.banffspringsgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/26182-fairmont-banff-springs-golf-course-stanley-thompson-18/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "black": 379, "white": 350, "yellow": 323, "red": 266},
+  {"n": 2, "par": 3, "hcp": 15, "black": 156, "white": 134, "yellow": 116, "red": 73},
+  {"n": 3, "par": 5, "hcp": 3, "black": 483, "white": 458, "yellow": 425, "red": 365},
+  {"n": 4, "par": 3, "hcp": 13, "black": 176, "white": 151, "yellow": 72, "red": 72},
+  {"n": 5, "par": 4, "hcp": 5, "black": 388, "white": 358, "yellow": 328, "red": 268},
+  {"n": 6, "par": 4, "hcp": 11, "black": 341, "white": 315, "yellow": 281, "red": 219},
+  {"n": 7, "par": 5, "hcp": 1, "black": 550, "white": 494, "yellow": 473, "red": 401},
+  {"n": 8, "par": 3, "hcp": 17, "black": 137, "white": 114, "yellow": 83, "red": 83},
+  {"n": 9, "par": 5, "hcp": 7, "black": 458, "white": 419, "yellow": 372, "red": 320},
+  {"n": 10, "par": 3, "hcp": 10, "black": 199, "white": 180, "yellow": 117, "red": 76},
+  {"n": 11, "par": 4, "hcp": 12, "black": 381, "white": 356, "yellow": 326, "red": 276},
+  {"n": 12, "par": 4, "hcp": 8, "black": 404, "white": 379, "yellow": 357, "red": 295},
+  {"n": 13, "par": 3, "hcp": 16, "black": 206, "white": 175, "yellow": 136, "red": 92},
+  {"n": 14, "par": 4, "hcp": 2, "black": 402, "white": 376, "yellow": 324, "red": 274},
+  {"n": 15, "par": 4, "hcp": 4, "black": 434, "white": 370, "yellow": 370, "red": 301},
+  {"n": 16, "par": 4, "hcp": 14, "black": 379, "white": 352, "yellow": 318, "red": 256},
+  {"n": 17, "par": 4, "hcp": 18, "black": 342, "white": 308, "yellow": 287, "red": 230},
+  {"n": 18, "par": 5, "hcp": 6, "black": 529, "white": 505, "yellow": 418, "red": 362}
+ ]
+}
