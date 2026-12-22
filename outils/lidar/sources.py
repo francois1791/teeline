@@ -75,13 +75,13 @@ SOURCES = {
                cr='© OpenStreetMap · AHN', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de l'AHN, le modèle altimétrique national des Pays-Bas (Actueel Hoogtebestand Nederland, domaine public CC0 ; relief à la maille 0,5 m).",
                court='AHN (DTM et DSM 0,5 m)', nom_photo='photo aérienne de Beeldmateriaal Nederland'),
     # Belgique : relief lu chez Mapterhorn. Flandre : agentschap Digitaal Vlaanderen, licence modèle de réutilisation gratuite ; Wallonie : SPW, CC BY 4.0.
-    # Conditions des services de photo pas claires dans les deux régions : contrôle sur le relief ombré.
-    'vl': dict(module='fetch_mapterhorn', photo='module',
+    # Photos : Flandre, licence ouverte flamande (réutilisation gratuite, aussi commerciale, source à citer) ; Wallonie, CC BY 4.0 (lues le 22/12/2026).
+    'vl': dict(module='fetch_mapterhorn', photo='https://geo.api.vlaanderen.be/OMWRGBMRVL/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ortho&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · Digitaal Vlaanderen', relief="Relief, courbes de niveau et talus des bunkers : relevés laser de la Flandre (Digitaal Hoogtemodel Vlaanderen II, agentschap Digitaal Vlaanderen, licence de réutilisation gratuite ; relief à la maille 1 m).",
-               court='Digitaal Vlaanderen (DHMV II)', nom_photo='relief laser de Digitaal Vlaanderen'),
-    'wa': dict(module='fetch_mapterhorn', photo='module',
+               court='Digitaal Vlaanderen (DHMV II)', nom_photo='photo aérienne de Digitaal Vlaanderen'),
+    'wa': dict(module='fetch_mapterhorn', photo='https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_LAST/MapServer/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=0&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).",
-               court='Service public de Wallonie (MNT 0,5 m)', nom_photo='relief laser du Service public de Wallonie'),
+               court='Service public de Wallonie (MNT 0,5 m)', nom_photo='photo aérienne du Service public de Wallonie'),
     # Canada : modèle numérique d'élévation à haute résolution (MNEHR), Licence du gouvernement ouvert - Canada.
     'ca': dict(module='fetch_ca', photo='module',
                cr='© OpenStreetMap · Gouvernement du Canada', relief="Relief, courbes de niveau, arbres et talus des bunkers : modèle numérique d'élévation à haute résolution du Canada (Ressources naturelles Canada, Licence du gouvernement ouvert – Canada ; relief à la maille 1 m).",
