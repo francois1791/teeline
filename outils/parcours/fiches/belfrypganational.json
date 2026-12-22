@@ -1,0 +1,40 @@
+{
+ "id": "belfrypganational",
+ "nom": "The Belfry",
+ "parcours": "PGA National",
+ "club_court": "The Belfry",
+ "court": "PGA National",
+ "ville": "Wishaw",
+ "zone": "Warwickshire",
+ "pays": "Angleterre",
+ "region": "Midlands de l'Ouest",
+ "cle": "golfBelfrypganational",
+ "osm": {
+  "fichier": "the-belfry-w4367849.osm",
+  "way": "4367849"
+ },
+ "trous": {
+  "1": "1540949234",
+  "2": "1540949236",
+  "3": "1540949238",
+  "4": "1540949241",
+  "5": "1540949243",
+  "6": "1540949244",
+  "7": "1540949246",
+  "8": "1540949251",
+  "9": "1540949256",
+  "10": "1540949258",
+  "11": "1540949259",
+  "12": "1540949261",
+  "13": "1540949263",
+  "14": "1540949264",
+  "15": "1540949265",
+  "16": "1540949266",
+  "17": "1540949269",
+  "18": "1540949271"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441675238600"
+}

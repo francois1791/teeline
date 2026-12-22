@@ -1,0 +1,39 @@
+{
+ "id": "pyrfordlakes",
+ "nom": "Pyrford Lakes Golf Club",
+ "club_court": "Pyrford Lakes",
+ "court": "Pyrford Lakes",
+ "ville": "Woking",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfPyrfordlakes",
+ "osm": {
+  "fichier": "pyrford-golf-club-r3393965.osm",
+  "rel": "3393965"
+ },
+ "trous": {
+  "1": "782761653",
+  "2": "782761654",
+  "3": "782761655",
+  "4": "845731277",
+  "5": "782761657",
+  "6": "782761658",
+  "7": "782761659",
+  "8": "782761660",
+  "9": "782761661",
+  "10": "782761662",
+  "11": "782761666",
+  "12": "782761667",
+  "13": "782761668",
+  "14": "782761669",
+  "15": "782761670",
+  "16": "782761671",
+  "17": "782761672",
+  "18": "782761673"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441483723555"
+}

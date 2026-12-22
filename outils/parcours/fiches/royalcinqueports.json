@@ -1,0 +1,38 @@
+{
+ "id": "royalcinqueports",
+ "nom": "Royal Cinque Ports Golf Club",
+ "club_court": "Royal Cinque Ports",
+ "court": "Royal Cinque Ports",
+ "ville": "Deal",
+ "zone": "Kent",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfRoyalcinqueports",
+ "osm": {
+  "fichier": "royal-cinque-ports-golf-club-w24494291.osm",
+  "way": "24494291"
+ },
+ "trous": {
+  "1": "178363308",
+  "2": "178363319",
+  "3": "178363320",
+  "4": "178363321",
+  "5": "178363322",
+  "6": "178363323",
+  "7": "178363324",
+  "8": "178363325",
+  "9": "178363326",
+  "10": "178363309",
+  "11": "178363310",
+  "12": "178363312",
+  "13": "178363313",
+  "14": "178363314",
+  "15": "178363315",
+  "16": "178363316",
+  "17": "178363317",
+  "18": "178363318"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441304374007"
+}

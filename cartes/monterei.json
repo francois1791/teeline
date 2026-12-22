@@ -1,0 +1,40 @@
+{
+ "parcours": "monterei",
+ "nom": "Monte Rei Golf & Country Club",
+ "lieu": "Vila Nova de Cacela (Algarve), Portugal",
+ "site": "https://www.monte-rei.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25203-monte-rei-golf-country-club-north-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. Le club nomme ses départs bleu, or, argent et rouge : ils sont rangés ici sous blanc, jaune, bleu et rouge. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 394, "yellow": 347, "blue": 339, "red": 296},
+  {"n": 2, "par": 5, "hcp": 6, "white": 509, "yellow": 476, "blue": 468, "red": 433},
+  {"n": 3, "par": 4, "hcp": 2, "white": 379, "yellow": 348, "blue": 336, "red": 281},
+  {"n": 4, "par": 4, "hcp": 14, "white": 358, "yellow": 327, "blue": 306, "red": 283},
+  {"n": 5, "par": 3, "hcp": 16, "white": 170, "yellow": 155, "blue": 137, "red": 108},
+  {"n": 6, "par": 5, "hcp": 4, "white": 535, "yellow": 508, "blue": 488, "red": 419},
+  {"n": 7, "par": 3, "hcp": 8, "white": 214, "yellow": 165, "blue": 144, "red": 115},
+  {"n": 8, "par": 5, "hcp": 12, "white": 497, "yellow": 449, "blue": 430, "red": 379},
+  {"n": 9, "par": 3, "hcp": 18, "white": 154, "yellow": 139, "blue": 125, "red": 99},
+  {"n": 10, "par": 4, "hcp": 5, "white": 414, "yellow": 391, "blue": 358, "red": 314},
+  {"n": 11, "par": 3, "hcp": 11, "white": 206, "yellow": 182, "blue": 163, "red": 91},
+  {"n": 12, "par": 4, "hcp": 7, "white": 344, "yellow": 319, "blue": 302, "red": 251},
+  {"n": 13, "par": 4, "hcp": 9, "white": 404, "yellow": 361, "blue": 348, "red": 257},
+  {"n": 14, "par": 3, "hcp": 17, "white": 181, "yellow": 155, "blue": 136, "red": 100},
+  {"n": 15, "par": 4, "hcp": 1, "white": 378, "yellow": 348, "blue": 335, "red": 294},
+  {"n": 16, "par": 5, "hcp": 13, "white": 525, "yellow": 496, "blue": 478, "red": 389},
+  {"n": 17, "par": 4, "hcp": 3, "white": 404, "yellow": 379, "blue": 358, "red": 321},
+  {"n": 18, "par": 5, "hcp": 15, "white": 501, "yellow": 485, "blue": 462, "red": 411}
+ ]
+}

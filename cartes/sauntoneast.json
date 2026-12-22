@@ -1,0 +1,39 @@
+{
+ "parcours": "sauntoneast",
+ "nom": "Saunton Golf Club (East Course)",
+ "lieu": "Braunton (Devon), Angleterre",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33995-saunton-golf-club-east-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "blue": 437, "white": 430, "red": 357},
+  {"n": 2, "par": 5, "hcp": 13, "blue": 481, "white": 456, "red": 422},
+  {"n": 3, "par": 4, "hcp": 9, "blue": 368, "white": 336, "red": 328},
+  {"n": 4, "par": 4, "hcp": 1, "blue": 403, "white": 391, "red": 396},
+  {"n": 5, "par": 3, "hcp": 17, "blue": 112, "white": 103, "red": 95},
+  {"n": 6, "par": 4, "hcp": 15, "blue": 338, "white": 314, "red": 273},
+  {"n": 7, "par": 4, "hcp": 3, "blue": 391, "white": 368, "red": 348},
+  {"n": 8, "par": 4, "hcp": 11, "blue": 347, "white": 326, "red": 285},
+  {"n": 9, "par": 4, "hcp": 7, "blue": 358, "white": 346, "red": 338},
+  {"n": 10, "par": 4, "hcp": 8, "blue": 308, "white": 286, "red": 270},
+  {"n": 11, "par": 4, "hcp": 12, "blue": 331, "white": 319, "red": 289},
+  {"n": 12, "par": 4, "hcp": 4, "blue": 379, "white": 362, "red": 353},
+  {"n": 13, "par": 3, "hcp": 18, "blue": 133, "white": 126, "red": 110},
+  {"n": 14, "par": 4, "hcp": 2, "blue": 416, "white": 395, "red": 377},
+  {"n": 15, "par": 5, "hcp": 14, "blue": 437, "white": 423, "red": 398},
+  {"n": 16, "par": 4, "hcp": 6, "blue": 397, "white": 371, "red": 338},
+  {"n": 17, "par": 3, "hcp": 16, "blue": 189, "white": 170, "red": 152},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 373, "white": 354, "red": 320}
+ ]
+}

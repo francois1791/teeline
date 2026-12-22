@@ -1,0 +1,19 @@
+{
+ "id": "monterei",
+ "nom": "Monte Rei Golf & Country Club",
+ "club_court": "Monte Rei",
+ "court": "Monte Rei",
+ "ville": "Vila Nova de Cacela",
+ "cle": "golfMonteRei",
+ "osm": {
+  "fichier": "monte-rei-golf-course-w664019473.osm",
+  "way": "664019473"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "tel": "+351281950950",
+ "note_carte": "Le club nomme ses départs bleu, or, argent et rouge : ils sont rangés sous blanc, jaune, bleu et rouge. Greens et bunkers refaits en 2026 : la carte montre leur forme d'avant."
+}
