@@ -264,5 +264,6 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Compte** (`PAGES.moi`) : toucher son nom. Pseudo, e-mail, statut, Face ID ; Mon sac, Espace master ou Mes relevés ; se déconnecter, supprimer le compte. Le petit mot au-dessus du titre (`#accFil`, table `PARENT`) ramène à la page d'avant, la croix ferme tout. Précédent du navigateur suit les mêmes pages (`window.TEE_ACC`).
   - **Page Découvrir : Non** (`tee.decouvrir` = 0) retire « Découvrir » de l'accueil. **Position** dit si l'app a le droit de lire le GPS et le demande sinon. **Mon sac** (`tee.sac`, abonnés, `monSac()` dans `clubs.js`) : seuls ces clubs sont proposés pendant la partie. Les trois sont gardés dans le téléphone.
   - Cache v114.
+- **Lot 96 · Statistiques pour tous les membres** (22 décembre 2026, décision de francois : l'app devient gratuite) : l'espace membre n'a plus de partie voilée ni d'invitation à s'abonner. La rubrique « Clubs » ne paraît qu'à ceux qui peuvent choisir leurs clubs, ou qui en ont déjà. Le choix du club et « Mon sac » restent liés à `estAbonne()` (clubs.js) et le serveur aussi les réserve (`est_abonne()`, migration 20261214233000). Cache v115.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
