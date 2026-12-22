@@ -329,7 +329,7 @@ function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');i
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
   const st=$('vPose');if(st)st.disabled=Date.now()-M.t0<10000||M.fixes.length<3;
   if(M.fixes.length>=2){const m=moyenne(M.fixes);if(!M.vu){M.vu=true;H.vue&&H.vue(m.p,70);}const p=$('vPrec');if(p)p.innerHTML=`±${fr(m.prec)}<small>m</small>`;const b=$('vBars');if(b)b.innerHTML=barres(m.prec);}}
-const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));if(!r||!r.le)return '';return tt('Posé {0}',quand(r.le));};
+const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));return r&&r.maj?tt('Posé {0}',quand(r.maj)):'';};
 function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
   const tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?tt('Édition'):M.genre==='drapeau'?tt('Drapeau'):tt('Départ');
   const msg=M.msg?`<p class="vMsg${M.ok?' ok':''}">${esc(M.msg)}</p>`:'';let h='';

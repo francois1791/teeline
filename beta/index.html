@@ -328,7 +328,7 @@ button.ghost{border-color:transparent}
 .mpP.drop,.mpP.lost{font:600 12px "IBM Plex Mono",monospace}
 .mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace;padding:16px 0}.mpErr{color:#b63b17}
 /* revoir une partie : lecture seule */
-#revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.review #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel,body.review #nextTee{display:none!important}
+#revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.game.review #gBot #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel{display:none!important}
 body.review #gBot{justify-content:space-between}
 body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(100% - 76px)!important}
 #ball em{display:none;font:600 14px "IBM Plex Mono",monospace;font-style:normal;background:var(--ac);color:#fff;padding:2px 6px;animation:cPop .4s cubic-bezier(.3,1.6,.5,1)}
@@ -2603,7 +2603,7 @@ function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;sel
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
-  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();}
+  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();else if(REV)boutonSuivant();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);penB.disabled=document.querySelector('#gMenu [data-m="pen"]').disabled=d;
   ballB.setAttribute('aria-label',G.drop===n?tt('Drop ici : appui long'):tt('Marquer la balle ici : appui long'));}
@@ -2697,9 +2697,11 @@ document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{
   if(G.drop===n)G.drop=0;
   const [px,pz]=pinOf(holeBy(n));const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();};
 const scoreWord=d=>({'-3':tt('Albatros'),'-2':tt('Eagle'),'-1':tt('Birdie'),'0':tt('Par'),'1':tt('Bogey'),'2':tt('Double bogey')}[d]||(d>0?`+${d}`:`${d}`));
+// le grand bouton du bas : le trou suivant, ou la fin de la partie
+function boutonSuivant(){nextTee.innerHTML=`<span>${G.i<GL()-1?`${tt('Trou')} ${order().at(G.i+1)}`:tt('Fin de partie')}</span><i class="arr" aria-hidden="true"></i>`;nextTee.hidden=false;}
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?tt('Trou en un'):scoreWord(d);selectShot(-1);toastEl.hidden=true;
-  nextTee.innerHTML=`<span>${G.i<GL()-1?`${tt('Trou')} ${order().at(G.i+1)}`:tt('Fin de partie')}</span><i class="arr" aria-hidden="true"></i>`;{const l=document.getElementById('sLab');l.textContent=word;l.className=d<0?'u':d>0?'o':'';}nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
+  boutonSuivant();{const l=document.getElementById('sLab');l.textContent=word;l.className=d<0?'u':d>0?'o':'';}document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
 /* recorded shots of the hole being played */
 const shotGrp=new THREE.Group();scene.add(shotGrp);
 const ballG=new THREE.SphereGeometry(1.5,20,14);

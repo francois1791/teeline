@@ -6,8 +6,17 @@ import {profilLocal,enAttente,setEnAttente} from './clubs.js';
 
 const RELANCE=[1,5,15]; // minutes avant un nouvel essai, quand l'envoi n'a pas marché
 let timer=0,running=false,essais=0; // essais : combien de ces attentes sont passées
-const nbEnAttente=()=>{const me=profilLocal()?.id;return Object.values(enAttente()).filter(e=>e.owner===me).length;};
 export const joueurConnecte=()=>ON?profilLocal()?.id||null:null;
+
+// Partie supprimée pendant que le serveur ne répondait pas : il en a peut-être déjà reçu les premiers trous.
+// Le téléphone retient qu'elle est à effacer là-bas aussi, et le fait avant le prochain envoi. { id: compte }
+const EFFACEES='tee.effacees';
+export function effacees(){try{return JSON.parse(localStorage.getItem(EFFACEES))||{};}catch(e){return {};}}
+const setEffacees=o=>{try{Object.keys(o).length?localStorage.setItem(EFFACEES,JSON.stringify(o)):localStorage.removeItem(EFFACEES);}catch(e){}};
+export function effacerPlusTard(id){const me=joueurConnecte();if(me)setEffacees({...effacees(),[id]:me});}
+// ce qui reste à dire au serveur pour ce joueur : les parties à envoyer, celles à effacer
+const aEnvoyer=me=>Object.entries(enAttente()).filter(([,e])=>e.owner===me);
+const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=>id);
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
 // Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), et disparaît
@@ -58,10 +67,12 @@ export async function envoyer(){
   clearTimeout(timer);
   const me=joueurConnecte();if(!me||running)return;
   if(navigator.onLine===false)return;
-  const mine=Object.entries(enAttente()).filter(([,e])=>e.owner===me);if(!mine.length)return;
+  const mine=aEnvoyer(me),mortes=aEffacer(me);if(!mine.length&&!mortes.length)return;
   running=true;let echec=false;
   try{
     const c=await client();
+    if(mortes.length){const {error}=await c.from('parties').delete().in('id',mortes);if(error)throw error;
+      const o=effacees();for(const id of mortes)delete o[id];setEffacees(o);}
     for(const [id,e] of mine){
       const {error}=await c.rpc('enregistrer_partie',{p:e.p,c:e.c});
       if(error){echec=true;console.warn('envoi partie',error);
@@ -73,7 +84,8 @@ export async function envoyer(){
   running=false;
   dispatchEvent(new CustomEvent('tee:envoi'));
   if(!echec)essais=0;
-  if(nbEnAttente()){clearTimeout(timer);
+  const qui=joueurConnecte();
+  if(qui&&(aEnvoyer(qui).length||aEffacer(qui).length)){clearTimeout(timer);
     timer=echec?setTimeout(()=>{essais++;envoyer();},RELANCE[Math.min(essais,2)]*60e3):setTimeout(envoyer,2500);} // sans échec : une partie a changé pendant l'envoi
 }
 
