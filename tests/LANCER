@@ -11,3 +11,5 @@ e2e/11 -g (Bro.Hof.Stadium|Druids.Glen|Hamburg.Falkenstein|L.Impératrice|Lübke
 e2e/11 -g (Budersand|Emirates.Majlis|Hampton.Court.Palace|La.Boulie.Vallée|Marco.Simone|Royal.Dublin|Tokary).:.le
 e2e/11 -g (Béthemont|European.Club|Heritage|La.Wantzenau|Miklagard|Royal.Porthcawl|Torekov).:.le
 e2e/03-gps.spec.mjs
+e2e/14-penalites.spec.mjs
+e2e/19-fil.spec.mjs

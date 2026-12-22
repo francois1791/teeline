@@ -60,6 +60,7 @@ test.describe('premier lancement', () => {
 });
 
 test.describe('le retour du pouce', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'les doigts simulés n\'existent que dans Chromium ; sur iPhone, essayé par le fil de l\'app native');
   for (const calme of [true, false]) test(`${calme ? 'moins d\'animations' : 'animé'} : de la liste à l'accueil, et des réglages page par page ; un petit geste ne fait rien`, async ({ page, journal }) => {
     await page.emulateMedia({ reducedMotion: calme ? 'reduce' : 'no-preference' });
     await ouvrirAccueil(page); await page.waitForTimeout(1000);

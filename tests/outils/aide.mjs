@@ -105,7 +105,7 @@ export async function ouvrirParcours(page, id, chemin = CHEMIN) {
   await page.goto(`${chemin}?golf=${id}`);
   await page.waitForFunction(() => document.body?.classList.contains('menu'), null, { timeout: 60_000 });
   await expect(page.locator('#start')).toBeVisible();
-  await expect(page.locator('#load')).toHaveCount(0, { timeout: 15_000 });
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 60_000 }); // la 3D calculée par le processeur est lente sur les machines de GitHub
 }
 
 // Lance une partie depuis l'écran de départ : 1er trou 1 ou 10 (parcours de 18 trous), 18 ou 9 trous
@@ -224,7 +224,7 @@ export async function dansLeTrou(page) {
 // Après un simple rechargement de la page, l'app revient directement dans la partie : les deux sont acceptés.
 export async function reprendre(page, texte) {
   await expect(page.locator('body')).toHaveClass(/\b(menu|game)\b/);
-  await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 }); // le trait du chargement est parti
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 60_000 }); // le trait du chargement est parti
   await page.waitForTimeout(500);
   if (/\bgame\b/.test(await page.locator('body').getAttribute('class'))) return;
   if (texte) await expect(page.locator('#menu')).toContainText(texte);
