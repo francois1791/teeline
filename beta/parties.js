@@ -17,6 +17,8 @@ export function effacerPlusTard(id){const me=joueurConnecte();if(me)setEffacees(
 // ce qui reste à dire au serveur pour ce joueur : les parties à envoyer, celles à effacer
 const aEnvoyer=me=>Object.entries(enAttente()).filter(([,e])=>e.owner===me);
 const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=>id);
+// le serveur a répondu et refuse ces données-là (codes 22, 23, 42, P0) : ce n'est pas une panne, le reste peut partir
+const refus=e=>/^(2|4|P0)/.test(e.code||'');
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
 // Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), et disparaît
@@ -71,12 +73,13 @@ export async function envoyer(){
   running=true;let echec=false;
   try{
     const c=await client();
-    if(mortes.length){const {error}=await c.from('parties').delete().in('id',mortes);if(error)throw error;
-      const o=effacees();for(const id of mortes)delete o[id];setEffacees(o);}
+    if(mortes.length){const {error}=await c.from('parties').delete().in('id',mortes);
+      if(!error){const o=effacees();for(const id of mortes)delete o[id];setEffacees(o);}
+      else if(refus(error)){echec=true;console.warn('effacer partie',error);}else throw error;}
     for(const [id,e] of mine){
       const {error}=await c.rpc('enregistrer_partie',{p:e.p,c:e.c});
       if(error){echec=true;console.warn('envoi partie',error);
-        if(/^(2|4|P0)/.test(error.code||''))continue; // cette partie-là est refusée (22, 23, 42, P0 : ses données) : les suivantes partent quand même
+        if(refus(error))continue; // cette partie-là est refusée : les suivantes partent quand même
         break;} // pas de réponse, ou serveur en panne : inutile d'insister
       const o=enAttente();if(o[id]&&JSON.stringify(o[id].p)===JSON.stringify(e.p)&&JSON.stringify(o[id].c)===JSON.stringify(e.c))delete o[id];setEnAttente(o);
     }
