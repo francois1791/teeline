@@ -6,7 +6,7 @@
 // RÈGLE : quand un écran, un geste, une couleur ou un texte de l'app change, le sujet correspondant change dans la même livraison
 // (texte ici, scène dans decouvrir-scenes.js, anglais dans langues/en.js). Le tableau « écran → sujet » est dans LISEZMOI.md, lot 91.
 //
-// La table DOC : {mot, sujets:[{id = nom de la scène, mot, etat?, texte:[phrases], defs?:[[terme, sens]]}]} ; {membre:1} = le bouton « Devenir membre »
+// La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, etat?, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
 import {SCENES,CSS,poser as poserScene} from './decouvrir-scenes.js';
 import {profilLocal} from './clubs.js';
 // guillemets et ponctuation double ne se séparent jamais de leur mot en fin de ligne
@@ -26,20 +26,18 @@ const DOC=()=>[
   {id:'reperage',mot:tt('Le Repérage'),texte:[tt('Le parcours vu de dessus. Touchez un numéro pour descendre sur le trou, avant la partie, pendant, ou depuis chez vous.')]},
   {id:'style',mot:tt('Le style de la carte'),texte:[tt('Quatre dessins du même terrain. Le choix se change à tout moment.')]}]},
  {mot:tt('Espace membre'),sujets:[
-  {id:'impacts',mot:tt('Vos impacts, trou par trou'),etat:tt('Abonnés'),texte:[tt('Tous vos coups sur un trou, partie après partie : les départs sur la carte, les approches sur le green.')]},
-  {id:'departs',mot:tt('Vos départs'),etat:tt('Abonnés'),texte:[tt('Tous vos départs ramenés sur un seul fairway. Vous voyez de quel côté part la balle.')]},
-  {id:'approches',mot:tt('Vos approches'),etat:tt('Abonnés'),texte:[tt('Toutes vos approches autour d’un même drapeau. Le reste de votre jeu est à découvrir dans l’Espace membre.')]},
-  {membre:1},
-  {id:'devenir',mot:tt('Ouvrir un compte'),texte:[tt('Une adresse e-mail, un code à six chiffres. Pas de mot de passe. « Espace membre » arrive sur l’accueil, et vos parties y sont gardées.'),tt('Sans compte, vous jouez partout : la partie reste 24 heures dans le téléphone.')]},
+  {id:'stats',scenes:['impacts','clubs'],mot:tt('Statistiques'),etat:tt('Abonnés'),texte:[tt('Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.'),tt('Touchez un coup pour choisir son club : vos distances se précisent à chaque partie. Plus vous jouez, plus les statistiques en disent.')]},
+  {id:'devenir',compte:1,mot:tt('Ouvrir un compte'),texte:[tt('Une adresse e-mail, un code à six chiffres. Pas de mot de passe. « Espace membre » arrive sur l’accueil, et vos parties y sont gardées.'),tt('Sans compte, vous jouez partout : la partie reste 24 heures dans le téléphone.')]},
   {id:'ameliorer',mot:tt('Améliorer les parcours'),texte:[tt('Un bunker qui a disparu, un départ déplacé, une idée : écrivez-nous dans Réglages, « Signaler un problème ». Nous vérifions, puis la carte est corrigée.')]},
   {id:'drapeau',mot:tt('Le mode contributeur'),texte:[tt('Le contributeur place les drapeaux et les départs du jour. Nous validons, et ils bougent pour tous les joueurs.'),tt('La demande se fait dans Réglages, « Signaler un problème », puis « Devenir contributeur ».')]}]},
  {mot:tt('Fast play'),sujets:[
   {id:'verrou',mot:tt('L’écran verrouillé'),etat:tt('En préparation'),texte:[tt('Sur iPhone, la distance au drapeau, le nombre de coups et le vent se liront sans ouvrir l’app.')]},
   {id:'',mot:tt('Au poignet'),etat:tt('En préparation'),texte:[tt('Lire la distance, marquer un coup, finir le trou, sans sortir le téléphone du sac.')]}]}];
 
-// « Devenir membre », juste après les impacts : ouvre la connexion par-dessus la page. Déjà membre : rien à proposer, « Ouvrir un compte » s'en va aussi
+// déjà membre : « Ouvrir un compte », et son bouton qui ouvre la connexion par-dessus la page, n'ont plus lieu d'être
 const connecte=()=>{const p=profilLocal();return !!p&&!p.anon;};
-const invite=()=>connecte()?'':`<div class="dM"><button type="button" class="dFin">${tt('Devenir membre')}</button><p>${tt('Un e-mail, un code, c’est tout.')}</p></div>`;
+// une animation et le texte qui la suit ; un sujet peut en enchaîner plusieurs
+const corps=s=>{const A=s.scenes||[s.id],p=t=>t?`<p>${lie(t)}</p>`:'';return A.map((a,i)=>`<div class="dScene" data-s="${a}"></div>${p(s.texte[i])}`).join('')+s.texte.slice(A.length).map(p).join('');};
 
 const $=id=>document.getElementById(id);
 const DOUX='cubic-bezier(.45,0,.25,1)';
@@ -62,13 +60,13 @@ function style(){
 .hDec .dP>div{min-height:0;overflow:hidden;margin-left:-30px;padding-left:30px}
 .hDec .dG{padding:2px 0 22px}
 .hDec .dT{padding:4px 0 22px}
+.hDec .dT p+.dScene{margin-top:26px}
 .hDec .dT p{margin:16px 0 0;font:500 13px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
 .hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:12px 0 0;font:600 13px/1.5 "IBM Plex Mono",monospace;color:var(--ik)}.hDec .dT dd{margin:0;font:500 13px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
-.hDec .dM{padding:18px 0 22px;border-top:1px solid var(--ln)}.home .hDec .dM .dFin{margin:0!important}.hDec .dM p{margin:12px 0 0;font:500 12px/1.5 "IBM Plex Mono",monospace;color:var(--mu)}
 .hDec .dFinS{height:34px}
 .hDec .dC:focus-visible,.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.hDec .dP,.hDec .dP.op,.hDec .dU::before{transition:none}}
-.home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:52px;min-height:0!important;margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:52px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:500 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .home .hDec .dRet{display:block;width:100%;height:48px;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--mu)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:.18em!important;text-transform:uppercase;text-align:center;-webkit-tap-highlight-color:transparent}`;
   document.head.appendChild(s);}
@@ -78,13 +76,13 @@ function page(){
   d=document.createElement('div');d.id='pickDec';d.className='hAll hDec';d.hidden=true;
   $('pickAll').after(d);return d;} // juste après la liste : les liens du bas de l'accueil se cachent tout seuls
 
-// la scène en cours : lancée quand son sujet s'ouvre, arrêtée hors de l'écran, enlevée quand il se ferme
-let scene=null,oeil=null;
-function quitterScene(){if(oeil){oeil.disconnect();oeil=null;}if(scene){scene.enlever();scene=null;}}
-function lancerScene(p){quitterScene();const ou=p.querySelector('.dScene');if(!ou||!SCENES[ou.dataset.s])return;
-  const s=scene=poserScene(ou,ou.dataset.s,calme());if(!s)return;
-  if(!window.IntersectionObserver){s.jouer();return;}
-  oeil=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?s.jouer():s.arreter();},{threshold:.15});oeil.observe(ou);}
+// les scènes du sujet ouvert : lancées quand il s'ouvre, chacune arrêtée hors de l'écran, enlevées quand il se ferme
+let scenes=[];
+function quitterScene(){for(const {s,oeil} of scenes){if(oeil)oeil.disconnect();s.enlever();}scenes=[];}
+function lancerScene(p){quitterScene();
+  for(const ou of p.querySelectorAll('.dScene')){const s=SCENES[ou.dataset.s]&&poserScene(ou,ou.dataset.s,calme());if(!s)continue;
+    let oeil=null;if(window.IntersectionObserver){oeil=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?s.jouer():s.arreter();},{threshold:.15});oeil.observe(ou);}else s.jouer();
+    scenes.push({s,oeil});}}
 
 const zone=b=>document.getElementById(b.getAttribute('aria-controls'));
 function plier(b,ouvert,net){const p=zone(b);p.classList.toggle('net',!!net);p.classList.toggle('op',ouvert);b.setAttribute('aria-expanded',String(ouvert));if(net){void p.offsetHeight;p.classList.remove('net');}}
@@ -97,21 +95,20 @@ function basculer(b){
     quitterScene();pk.scrollTop+=b.getBoundingClientRect().top-y;
     if(!cat)lancerScene(zone(b));plier(b,true);
     const haut=b.getBoundingClientRect().top;setTimeout(()=>{const but=cat?innerHeight*.45:84;if(b.isConnected&&haut>but)pk.scrollBy({top:b.getBoundingClientRect().top-(cat?96:84),behavior:calme()?'auto':'smooth'});},calme()?0:380);
-  }else{plier(b,false);if(cat)zone(b).querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));setTimeout(()=>{if(scene&&!d.querySelector('.dU[aria-expanded="true"]'))quitterScene();},380);}}
+  }else{plier(b,false);if(cat)zone(b).querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));setTimeout(()=>{if(scenes.length&&!d.querySelector('.dU[aria-expanded="true"]'))quitterScene();},380);}}
 
 export function ouvrir(){
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
   style();const d=page(),el=$('pickList'),m=motAccueil(),de=m&&!calme()?m.getBoundingClientRect():null;
   const poser=()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;
     d.innerHTML=`<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
-      +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.membre?invite():s.id==='devenir'&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT"><div class="dScene" data-s="${s.id}"></div>${s.texte.map(t=>`<p>${lie(t)}</p>`).join('')}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
+      +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
-      +`<button type="button" class="dFin">${tt('Les parcours')}</button><button type="button" class="dRet">${tt('Retour')}</button>`;
+      +`<button type="button" class="dRet">${tt('Retour')}</button>`;
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
     d.querySelector('.hAllX').onclick=fermer;
     d.querySelector('.dRet').onclick=fermer;
-    const dm=d.querySelector('.dM .dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
-    d.querySelector(':scope>.dFin').onclick=()=>{fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();};
+    const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
     if(!de)return;const ti=d.querySelector('.hTi'),dy=de.top-ti.querySelector('span').getBoundingClientRect().top;
     ti.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:720,easing:DOUX,fill:'backwards'});
     [...d.querySelectorAll('.dC')].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:300+k*70,easing:'ease-out',fill:'backwards'}));};
@@ -132,4 +129,4 @@ export function fermer(net){
   const reste=[...d.children].filter(e=>!e.classList.contains('hTi'));reste.forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'}));
   setTimeout(poser,150);}
 // connecté pendant qu'on lisait : la page se ferme sous la connexion ; quand celle-ci s'en va, « Espace membre » arrive sur l'accueil
-addEventListener('tee:compte',()=>{const d=$('pickDec');if(d&&!d.hidden&&d.querySelector('.dM')&&connecte())fermer(true);});
+addEventListener('tee:compte',()=>{const d=$('pickDec');if(d&&!d.hidden&&d.querySelector('.dFin')&&connecte())fermer(true);});

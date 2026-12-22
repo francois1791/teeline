@@ -86,14 +86,15 @@ SCENES.preparer=()=>{const c=[['#fff',tt('Blancs')],['#f2c230',tt('Jaunes')],['#
   film(f){f('.t18',[[1.35,{x:0}],[1.65,{x:94}]]);f('.rp',[[3.05,{x:0}],[3.35,{x:q}]]);f('.go',[[5.05,{o:1}],[5.15,{o:.7}],[5.35,{o:1}]]);
     f.doigt([{t:1.3,x:252,y:y+21},{t:3,x:118+q*1.5,y:y+102},{t:5,x:158,y:y+161}]);}};};
 
-// une fenêtre de lumière passe d'un élément à l'autre ; le reste de l'écran pâlit
-SCENES.ecran=()=>{const Z=[[0,300,W,124,tt('La distance au drapeau')],[141,182+BAS,40,36,tt('Vous')],[8,6,128,42,tt('Le trou et son par')],[W-52,4,46,46,tt('Les autres fonctions')]],P=2.5,D=.9;
-  return {h:476,T:D+P*4+.4,fixe:2.2,alt:tt('L’écran de jeu, éclairé partie par partie : la distance au drapeau, vous, le trou et son par, les autres fonctions.'),
-  html:B(0,0,W,424,'','overflow:hidden',FEN(0,0,W,300,`<div style="left:0;top:${BAS}px">${TROU}${P0('',JOUEUR,...BAL)}${DRAP(...PIN)}</div>`)+TAG(12,10,[tt('Trou {0}',4),tt('Par {0}',4),GPS()],'tg')+PLUS()+PANNEAU(300,124,[n(metres(BAL,PIN))])
-     +`<div class="cad" style="left:0;top:0;box-shadow:0 0 0 600px rgba(236,228,210,.8)"></div>`)
-   +L(0,424,W,IK)+Z.map((z,i)=>X(W/2,440,z[4],{m:1,f:1,s:18,cl:'n'+i,st:'opacity:0;'})).join(''),
-  film(f){const K=[];Z.forEach(([x,y,w,h],i)=>{const a=D+i*P,v={left:x+'px',top:y+'px',width:w+'px',height:h+'px'};if(i)K.push([a+.45,v]);else K.push([0,{o:0,...v}],[a,{o:0}],[a+.4,{o:1}]);K.push([a+P,v]);f.vu('.n'+i,[[a+.2,a+P-.1]],.2);});
-    f('.cad',[...K,[D+P*4+.2,{o:0}]]);}};};
+// l'écran se compose pièce par pièce, puis il vit : le joueur marche et la distance descend
+SCENES.ecran=()=>{const F=[PIN[0],PIN[1]+BAS],A=[BAL[0],BAL[1]+BAS],Z=[146,150],m=pasA(6.4,9.4),v=m.map(([,k])=>n(metres(entre(A,Z,k),F))),h=424,note=(cl,y,x2,t)=>`<div class="${cl}" style="left:18px;top:${y-9}px;width:${x2-18}px;height:18px;display:flex;align-items:center;font:600 15px/18px 'IBM Plex Sans Condensed',sans-serif;white-space:nowrap">${t}<span style="flex:1;height:1px;margin-left:8px;background:${IK}"></span></div>`;
+  return {h,T:11.4,fixe:5.6,alt:tt('L’écran de jeu se compose : la carte, le trou et son par, le drapeau, vous, la distance. Puis vous marchez et la distance descend.'),
+  html:B(0,0,W,h,'','overflow:hidden',FEN(0,0,W,h-124,`<div class="ma" style="left:0;top:${BAS}px">${TROU}</div>${DRAP(...F,'dr')}${P0('jo',P0('js',JOUEUR))}`)
+     +note('na',F[1]-22,F[0]-6,tt('Drapeau'))+note('nb1',A[1],A[0]-14,tt('Vous'))
+     +TAG(12,10,[tt('Trou {0}',4),tt('Par {0}',4),GPS()],'tg')+B(0,0,W,50,'pl','',PLUS())+B(0,h-124,W,124,'pa','',PANNEAU(0,124,v))),
+  film(f){f('.ma',[[.2,{o:0}],[1,{o:1}]]);f('.tg',[[1.1,{o:0,y:-10}],[1.5,{o:1,y:0}]]);f('.pl',[[1.3,{o:0,y:-10}],[1.7,{o:1,y:0}]]);
+    f('.dr',[[2,{o:0,y:-26}],[2.1,{o:1}],[2.4,{y:0}]]);f.vu('.na',[[2.4,6]],.3);f('.js',[[3.2,{o:0,s:2.4}],[3.6,{o:1,s:1}]]);f.vu('.nb1',[[3.6,6]],.3);f('.pa',[[4.5,{y:126}],[5.1,{y:0}]]);
+    f('.jo',[[0,xy(A)],...m.map(([t,k])=>[t,xy(entre(A,Z,k))])]);f.pas('.nb',m.map(e=>e[0]),52);}};};
 
 SCENES.gps=()=>{const E=[['transparent','GPS',tt('Pas de position')],['#b0281e','±18 m',tt('Plus de 10 m')],['#d99a2b','±7 m',tt('Entre 5 et 10 m')],['#4f8a3c','GPS',tt('5 m ou mieux')]],P=2.2,h=250;
   return {h:h+70,T:P*4+.6,fixe:P*3+1.4,alt:tt('Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.'),
@@ -190,26 +191,20 @@ SCENES.impacts=()=>{const k=.98,h=436,fa=(x,y)=>[182+x*k,h-14-y*k],kz=5.1,fz=(x,
   film(f){DEP15.forEach((_,i)=>pose(f,'.d'+i,.7+3.4*(i/DEP15.length)**.8));APP15.forEach((_,i)=>pose(f,'.a'+i,6.1+2.3*(i/APP15.length)**.85));
     f('.za',[[4.7,{s:1,o:1}],[5.3,{s:2.6,o:1}],[5.7,{s:4.9,o:0}]]);f('.zb',[[4.7,{s:.2,o:0}],[5.15,{s:.45,o:0}],[5.7,{s:1,o:1}]]);f('.l0',[[4.9,{o:1}],[5.1,{o:0}]]);f('.l1',[[5.4,{o:0}],[5.6,{o:1}]]);}};};
 
-// des coups au hasard, toujours les mêmes
-const hasard=g=>{const r=()=>{g=(g*16807)%2147483647;return g/2147483647;};return (m,e)=>m+e*Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r());};
-// les pourcentages montent à mesure que les coups tombent : une colonne de nombres par case, un cran tous les « p » coups
-const COMPTE=(A,noms,p=6)=>{const c=[noms.map(()=>0)];for(let j=p;j<A.length+p;j+=p){const Q=A.slice(0,j);c.push(noms.map((_,i)=>Math.round(100*Q.filter(a=>a[2]===i).length/Q.length)));}return c;};
-const CASES=(C,noms)=>noms.map((t,i)=>{const w=(W-36)/noms.length;return NB(18+w*i,18,C.map(l=>tt('{0} %',l[i])),'pc',{s:noms.length>3?20:24,h:30,w,c:IK})+CAP(18+w*i,52,t,{s:9,k:.1});}).join('');
-const tempsDe=(i,N)=>.7+4.6*(i/N)**.75;
-const PLUIE=(f,A,p=6)=>{A.forEach((_,i)=>pose(f,'.i'+i,tempsDe(i,A.length)));const t=[0];for(let j=p;j<A.length+p;j+=p)t.push(tempsDe(Math.min(A.length,j)-1,A.length)+.3);f.pas('.pc',t,30);};
-
-SCENES.departs=()=>{const g=hasard(77),un=n(1000)/1000,y=v=>330-(v-172)*2.2,noms=[tt('Gauche'),tt('Fairway'),tt('Droite')],A=Array.from({length:48},()=>{const l=Math.max(-34,Math.min(34,g(0,14))),v=Math.max(177,Math.min(270,g(216,19)));return [l,v,l<-15?0:l>15?2:1];}),X0=172,m=3.3;
-  return {h:374,T:8.4,fixe:7,alt:tt('Tous vos départs tombent autour du même fairway. Les pourcentages à gauche, sur le fairway et à droite se comptent.'),
-  html:CASES(COMPTE(A,noms),noms)+B(X0-15*m,88,30*m,252,'','background:#e0d6bd')+[-15,15].map(s=>`<svg width="2" height="252" style="left:${X0+s*m-1}px;top:88px"><path d="M1 0v252" stroke="${IK}" stroke-dasharray="4 4"/></svg>`).join('')
-   +Array.from({length:12},(_,i)=>150+i*25).filter(v=>v/un>174&&v/un<276).map(v=>L(52,y(v/un),W-70)+X(42,y(v/un)-7,v+(v/un+25/un>=276?' '+u():''),{r:1,s:10.5,c:MU})).join('')+CAP(X0,350,tt('fairway'),{m:1,s:9,k:.1})
-   +A.map(([l,v,q],i)=>P0('',P0('i'+i,CARRE(q===1?IK:AC)),X0+l*m,y(v))).join(''),
-  film(f){PLUIE(f,A);}};};
-
-SCENES.approches=()=>{const g=hasard(4242),k=3.5,C=[158,212],noms=[tt('Green'),tt('Court'),tt('Côtés'),tt('Long')],A=Array.from({length:54},()=>{let x=g(1,11),y=g(-3,12);const d=Math.hypot(x,y);if(d>33){x*=33/d;y*=33/d;}return [x,y,Math.hypot(x*1.1,y)<11.5?0:Math.abs(x)>Math.abs(y)?2:y<0?1:3];});
-  return {h:360,T:8.6,fixe:7.2,alt:tt('Toutes vos approches tombent autour d’un même drapeau : sur le green, court, sur les côtés ou long.'),
-  html:CASES(COMPTE(A,noms),noms)+[10,20,30].map(r=>B(C[0]-r*k,C[1]-r*k,r*2*k,r*2*k,'',`border:1px solid rgba(43,42,38,.35);border-radius:50%`)).join('')+[10,20,30].map(r=>X(C[0]+r*k*.72+5,C[1]-r*k*.72-11,r+(r===30?' '+u():''),{s:10,c:MU})).join('')
-   +CAP(C[0],C[1]+30*k+18,tt('court'),{m:1,s:9,k:.1})+DRAP(...C)+A.map(([x,y,q],i)=>P0('',P0('i'+i,CARRE(q?AC:IK)),C[0]+x*k,C[1]-y*k)).join(''),
-  film(f){PLUIE(f,A);}};};
+// les clubs : chaque coup file sur la ligne de son club, et la barre, le nombre et le trait du plus long coup suivent
+SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybride 4'),165,186],[tt('Fer 5'),155,171],[tt('Fer 7'),139,152],[tt('Fer 9'),119,130],['Pitching wedge',98,109],['Sand wedge',62,78]],R=36,y0=58,x0=122,k=.46,
+    // la moyenne après chaque coup, en part de la moyenne finale ; et le coup lui-même
+    MO=[.72,.8,.86,.92,.96,1],CO=[.72,.88,.98,1.1,1.04,1],P=1.05,quand=(r,i)=>.7+i*P+((r*5)%8)*.11,N=C.length,T=C.flatMap((_,r)=>MO.map((_,i)=>quand(r,i)+.34)).sort((a,b)=>a-b);
+  return {h:y0+N*R+14,T:9.6,fixe:8.4,alt:tt('Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.'),
+  html:X(18,17,tt('Clubs'),{f:1,s:20})+`<div style="right:18px;top:20px;width:120px;height:18px;overflow:hidden;font-size:12px;line-height:18px;text-align:right;color:${MU}"><div class="nt" style="left:0;right:0;top:0">${[0,...T].map((_,i)=>`<div style="position:static;height:18px">${ttcn('club',i,'{n} coup','{n} coups')}</div>`).join('')}</div></div>`+DBL(18,y0-8,W-36)
+   +C.map(([t,mo,mx],r)=>B(0,y0+r*R,W,R,'','',X(18,11,t,{s:t.length>12?11:12.5})+(r<N-1?L(18,R-1,W-36):'')+B(x0,17.5,mx*k,1,'w'+r,`background:${IK};transform-origin:left`)+B(x0+mx*k,14,1,8,'e'+r,`background:${IK}`)+B(x0,12,mo*k,12,'b'+r,`background:${IK};transform-origin:left`)
+      +MO.map((_,i)=>P0(`c${r}-${i}`,`<div style="left:-4px;top:-4px;width:8px;height:8px;background:${AC};border:1px solid ${PP}"></div>`,x0,18)).join('')
+      +`<div style="right:18px;top:9px;width:52px;height:18px;overflow:hidden;font-size:12.5px;line-height:18px;font-weight:600;text-align:right"><div class="v${r}" style="left:0;right:0;top:0">${['–',...MO.map(q=>TeeU.f(mo*q))].map(q=>`<div style="position:static;height:18px">${q}</div>`).join('')}</div></div>`)).join('')+V(x0,y0,N*R-1,IK)+DBL(18,y0+N*R,W-36),
+  film(f){C.forEach(([,mo,mx],r)=>{const K=[[0,{sx:0}]],E=[[0,{x:-mx*k,o:0}]],Wt=[[0,{sx:0}]];let plus=0;
+      MO.forEach((q,i)=>{const t=quand(r,i),d=i===3?mx:Math.min(mx,mo*CO[i]);f(`.c${r}-${i}`,[[t,{o:0,x:0}],[t+.02,{o:1}],[t+.34,{x:d*k}],[t+.5,{o:1}],[t+.75,{o:0}]]);
+        K.push([t+.2,{}],[t+.55,{sx:q}]);if(d>plus){Wt.push([t+.3,{}],[t+.5,{sx:d/mx}]);E.push([t+.3,{}],[t+.5,{x:(d-mx)*k,o:1}]);plus=d;}});
+      f('.b'+r,K);f('.w'+r,Wt);f('.e'+r,E);f.pas('.v'+r,[0,...MO.map((_,i)=>quand(r,i)+.4)],18);});
+    f.pas('.nt',[0,...T],18);}};};
 
 /* 4 · Espace membre : le compte, les parcours */
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',cw=40,mot=(t,cl,y)=>B(0,y,W,44,cl,'',B(27,19,7,7,'',`border-radius:50%;background:${PP};border:1px solid ${IK}`)+X(52,4,t,{f:1,s:30}));
