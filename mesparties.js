@@ -23,16 +23,17 @@ function pastille(c){
 function detail(p){
   const par=PARCOURS[p.cid]?.par||[],n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
   const rows=p.ordre.filter(k=>parTrou[k]).map(k=>{const l=parTrou[k].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
-      return `<button class="mpRow" data-trou="${k}" aria-label="${tt('Revoir le trou {0} sur la carte',k)}"><b class="mpN">${k}</b>${symb(s,par[k-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
+      const r=`<b class="mpN">${k}</b>${symb(s,par[k-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span>`;
+      return p.exemple?`<div class="mpRow">${r}</div>`:`<button class="mpRow" data-trou="${k}" aria-label="${tt('Revoir le trou {0} sur la carte',k)}">${r}</button>`;}).join('')
       ||`<p class="mpVide">${tt('Aucun coup enregistré dans cette partie.')}</p>`;
   return `<div class="mpSum"><em>${n?p.s:(p.total??0)}</em>${n?`<span class="mpDv${p.e<0?' u':p.e>0?' o':''}">${ecart(p.e)}</span>`:''}${p.enCours?`<small>${ttn(n,'{n} trou · en cours','{n} trous · en cours')}</small>`:''}</div>
   <div class="mpRows">${rows}</div>
-  <div class="mpDel">${supp===1?`<p>${tt('La partie, ses coups et ses statistiques seront effacés.')}</p><div><button id="mpDelNo" class="mpDelB">${tt('Annuler')}</button><button id="mpDelOk" class="mpDelB d">${tt('Supprimer')}</button></div>`
-    :supp===2?`<p>${tt('Suppression…')}</p>`:`<button id="mpDelA" class="mpDelA">${tt('Supprimer cette partie')}</button>`}</div>`;}
+  ${p.exemple?'':`<div class="mpDel">${supp===1?`<p>${tt('La partie, ses coups et ses statistiques seront effacés.')}</p><div><button id="mpDelNo" class="mpDelB">${tt('Annuler')}</button><button id="mpDelOk" class="mpDelB d">${tt('Supprimer')}</button></div>`
+    :supp===2?`<p>${tt('Suppression…')}</p>`:`<button id="mpDelA" class="mpDelA">${tt('Supprimer cette partie')}</button>`}</div>`}`;}
 function dessiner(){
-  const el=$('mpBody');$('mpT').textContent=cur?nomParcours(cur.cid):'';$('mpSub').textContent=cur?jourC(cur.date):'';
+  const el=$('mpBody');$('mpT').textContent=cur?nomParcours(cur.cid):'';$('mpSub').textContent=cur?jourC(cur.date)+(cur.exemple?' · '+tt('Exemple'):''):'';
   el.innerHTML=(erreur?`<p class="mpErr" role="status">${esc(erreur)}</p>`:'')+(cur?detail(cur):erreur?'':`<p class="mpVide" role="status" aria-label="${tt('Chargement des coups…')}"><span class="teeFil"><i></i></span></p>`);
-  el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
+  el.querySelectorAll('button.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));}
 // supprimer une partie : ses coups partent avec (et donc ses statistiques) ; l'espace membre se met à jour (tee:efface)

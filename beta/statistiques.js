@@ -18,7 +18,7 @@ const moi=()=>profilLocal()?.id||null;
 
 /* ---------- géométrie des parcours (repère en mètres : x vers l'est, z vers le sud) ---------- */
 const GEO={};
-const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function bb(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const [x,z] of p){if(x<a)a=x;if(z<b)b=z;if(x>c)c=x;if(z>d)d=z;}return [a,b,c,d];}
 // les côtés d'un contour rangés par tranches de huit mètres : on ne regarde que ceux qui sont à la hauteur du point (le fairway du Phare a des centaines de côtés)
 const TR=8;
@@ -28,17 +28,17 @@ function dans(pt,a){const x=pt[0],z=pt[1],b=a.b;if(x<b[0]||x>b[2]||z<b[1]||z>b[3
   let o=false;for(let i=0;i<T.length;i+=2){const xi=T[i][0],zi=T[i][1],xj=T[i+1][0],zj=T[i+1][1];
     if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)o=!o;}return o;}
 // le point de la ligne L le plus proche de pt : s = avance depuis le départ, o = écart (+ à droite, - à gauche), q = ce point, u = le sens de la ligne
-function repere(L,pt){let best=1e9,r=null,av=0;
+export function repere(L,pt){let best=1e9,r=null,av=0;
   for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
     const t=Math.max(0,Math.min(1,((pt[0]-a[0])*dx+(pt[1]-a[1])*dz)/(l*l))),q=[a[0]+t*dx,a[1]+t*dz],e=dist(q,pt);
     if(e<best){best=e;r={s:av+t*l,o:(dx*(pt[1]-a[1])-dz*(pt[0]-a[0])<0?-1:1)*e,q,u:[dx/l,dz/l]};}
     av+=l;}
   return r;}
 // le point à s mètres du départ sur la ligne L
-function avance(L,s){for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=dist(a,b)||1;if(s<=l||i===L.length-1){const t=Math.max(0,Math.min(1,s/l));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}s-=l;}return L[0];}
+export function avance(L,s){for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=dist(a,b)||1;if(s<=l||i===L.length-1){const t=Math.max(0,Math.min(1,s/l));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}s-=l;}return L[0];}
 const aire=p=>Math.abs(p.reduce((a,[x,z],i)=>{const [x2,z2]=p[(i+1)%p.length];return a+x*z2-x2*z;},0))/2;
-const longueur=L=>L.slice(1).reduce((a,p,i)=>a+dist(L[i],p),0);
-async function geo(cid){
+export const longueur=L=>L.slice(1).reduce((a,p,i)=>a+dist(L[i],p),0);
+export async function geo(cid){
   if(GEO[cid])return GEO[cid];
   const r=await lire(RACINE+FICHIER[cid]);const d=await r.json();
   {const [ex,ez]=echelle(d.proj),v=([x,z])=>[x*ex,z*ez]; // la carte entière en vrais mètres : les coups y sont mesurés comme pendant la partie
@@ -52,7 +52,7 @@ async function geo(cid){
   return GEO[cid]={proj:d.proj,poly,holes};
 }
 const LIES=['green','bunker','water','fairway','tee'];
-function lie(g,pt){for(const k of LIES)for(const a of g.poly[k]||[])if(dans(pt,a))return k;return 'rough';}
+export function lie(g,pt){for(const k of LIES)for(const a of g.poly[k]||[])if(dans(pt,a))return k;return 'rough';}
 const local=(g,lat,lon)=>[(lon-g.proj.lon0)*g.proj.mx,-(lat-g.proj.lat0)*g.proj.my];
 // ce point est-il sur le fairway de CE trou ? Dans un contour partagé, il appartient au trou dont la ligne de jeu est la plus proche.
 function monFairway(g,h,pt){for(const a of g.poly.fairway||[]){if(!dans(pt,a))continue;
@@ -109,7 +109,7 @@ async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lo
   await Promise.all(Array.from({length:Math.min(6,lots.length)},async()=>{while(lots.length)await un(lots.shift());}));
   return R;}
 // une partie : son score vient de la carte (scores), ses statistiques des trous dont les coups sont enregistrés
-async function partie(p,coups,attente){
+export async function partie(p,coups,attente){
   const par=PARCOURS[p.parcours]?.par||[],n=par.length||18,sc=p.scores||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
   const finis=ordre.filter(k=>sc[k-1]!=null).map(k=>({n:k,s:sc[k-1],par:par[k-1]||0,e:sc[k-1]-(par[k-1]||0)}));
   let trous=attente?null:STOCK.trous[p.id];
@@ -142,8 +142,12 @@ export async function charger(){
   P.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   return {parties:P,reseau};
 }
+// l'exemple de la page Statistiques (exemple.js) : ses parties n'existent qu'ici, le temps de la visite
+let EX={};
+export const garderExemple=P=>{EX=Object.fromEntries(P.map(p=>[p.id,p]));};
 // une seule partie et ses coups (retour de « revoir un trou » : elle s'ouvre avant que tout le reste soit lu)
 export async function chargerUne(id){
+  if(EX[id])return EX[id];
   const a=enAttente().find(e=>e.p.id===id);if(a)return partie(a.p,a.c,true);
   if(STOCK.qui===moi()&&STOCK.lignes[id])return partie(STOCK.lignes[id],STOCK.coups[id]);
   const c=await client(),r=await c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores').eq('id',id).maybeSingle();

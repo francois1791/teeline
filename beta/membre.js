@@ -7,7 +7,7 @@
 import {ON} from './compte.js';
 import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
-import {charger,oublier,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
+import {charger,oublier,garderExemple,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
@@ -26,8 +26,8 @@ const bornes=(a,b)=>{const m=mois(a)===mois(b)&&Math.abs(new Date(b)-new Date(a)
 const U=()=>TeeU.yd?.9144:1; // mètres dans une unité affichée (mètre ou yard)
 
 /* ---------- l'état de la page ---------- */
-let D=null,L=317,tour=0,sig='';            // les parties lues, la largeur utile, la dernière lecture demandée
-const V={golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null};
+let D=null,L=317,tour=0,sig='',tirage=0;   // les parties lues, la largeur utile, la dernière lecture demandée, le dernier exemple demandé
+const NEUF=()=>({golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null}),V=NEUF();
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
 const page=()=>$('pickMb');
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
@@ -241,12 +241,23 @@ function dessiner(ids,garde){
   const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
   const cle=garde&&garde.dataset.a?`[data-a="${garde.dataset.a}"][data-v="${garde.dataset.v||''}"]`:'',av=garde?garde.getBoundingClientRect().top:0;
   if(!D.parties.length){vide(d);return;}
-  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+Object.keys(BLOCS).map(k=>`<section id="mb-${k}"></section>`).join('');
+  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button></p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+Object.keys(BLOCS).map(k=>`<section id="mb-${k}"></section>`).join('');
   const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;try{e.innerHTML=BLOCS[k](v);}catch(x){e.innerHTML='';console.error(x);}}
   if(cle){const b=d.querySelector(cle);if(b){const y=b.getBoundingClientRect().top-av;if(Math.abs(y)>1)pk.scrollTop+=y;b.focus({preventScroll:true});}}
 }
-function vide(d){d.querySelector('.mbC0').innerHTML=D.reseau?`<p class="mbV">${tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button>`
+function vide(d,ko){d.querySelector('.mbC0').innerHTML=D.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
   :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p>`;}
+const ATTENTE=()=>`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`;
+/* Aucune partie encore : « Voir un exemple » remplit la page de parties tirées au hasard (exemple.js). D.exemple garde la vraie lecture, vide.
+   L'exemple ne dure que le temps de la visite : la page refermée, ou une vraie partie arrivée, il n'en reste rien. */
+async function montrerExemple(){
+  const c=page().querySelector('.mbC0'),t=++tirage;if(!D.exemple)c.innerHTML=ATTENTE();
+  let P=null;try{P=await (await import('./exemple.js')).exemple();}catch(e){console.warn('exemple',e);}
+  if(t!==tirage||D.parties.length&&!D.exemple)return;
+  if(!P){if(!D.exemple)vide(page(),1);return;}
+  garderExemple(P);D={parties:P,reseau:true,qui:D.qui,exemple:D.exemple||D};sig='';Object.assign(V,NEUF());
+  c.innerHTML='';$('pick').scrollTop=0;dessiner();entrer(c);c.querySelector('[data-a="exemple"]')?.focus({preventScroll:true});}
+function sansExemple(){tirage++;if(!D?.exemple)return;D=D.exemple;sig='';Object.assign(V,NEUF());garderExemple([]);}
 const deplier=e=>{if(!e||calme())return;const h=e.offsetHeight;e.animate([{height:0,opacity:0,overflow:'hidden'},{height:h+'px',opacity:1,overflow:'hidden'}],{duration:280,easing:DOUX});};
 
 // tout se touche ici : chaque bouton porte son action (data-a) et sa valeur (data-v)
@@ -261,6 +272,7 @@ const ACTES={
   club(v,b){const o=V.club===v;V.club=o?null:v;dessiner(['cl'],b);if(!o)deplier($('mb-cl').querySelector('.mbO'));},
   gt(v){V.gt=v;V.menu=null;dessiner(['tr']);},
   trou(v){choisirTrou(+v);$('mb-tr').scrollIntoView({behavior:calme()?'auto':'smooth'});},
+  exemple(){montrerExemple();},
   parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
   retour(){fermer();}};
 function choisirTrou(n){const {cid}=golfTrous();if(V.trou[cid]===n)return;V.trou[cid]=n;const e=$('mbTr');if(e)e.innerHTML=leTrou(cid);}
@@ -273,11 +285,11 @@ function brancher(d){
   addEventListener('pointermove',e=>{if(s&&e.buttons)va(e);});
   for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{s=null;});}
 // l'app se recharge (revoir un trou, changer de langue) : au retour, nav.js rouvre la page et elle se retrouve comme on l'avait laissée
-addEventListener('pagehide',()=>{if(!page()||page().hidden)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
+addEventListener('pagehide',()=>{if(!page()||page().hidden||D?.exemple)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
 function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,m.V);return m.y||0;}}catch(e){}return 0;}
 
 async function relire(y){
-  const t=++tour,r=await charger();if(t!==tour||!r)return;
+  const t=++tour,r=await charger();if(t!==tour||!r)return;if(D?.exemple){if(!r.parties.length)return;sansExemple();}
   const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
   const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
 let arrive=0; // l'heure où le titre sera en haut du trait : rien ne sort avant
@@ -289,18 +301,18 @@ export function ouvrir(net){
   style();let d=page();if(!d){d=document.createElement('div');d.id='pickMb';d.className='hAll hMb';d.hidden=true;$('pickAll').after(d);brancher(d);}
   net=net===true;
   ouvrirPage(motAccueil(),net,()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));const y=net?retrouver():0;
-    d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`}</div>`;
+    d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':ATTENTE()}</div>`;
     if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);return d;},
     ms=>{arrive=performance.now()+ms;entrer(d.querySelector('.mbC0'));});}
 RENTRE.pickMb=()=>page().querySelector('.mbC0').children;
 export function fermer(net){
   const pk=$('pick'),d=page();if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;
-  fermerPage(d,net===true,RENTRE.pickMb(),motAccueil,()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;});}
+  fermerPage(d,net===true,RENTRE.pickMb(),motAccueil,()=>{pk.classList.remove('all');d.hidden=true;d.innerHTML='';pk.scrollTop=0;V.menu=null;tour++;sansExemple();});}
 
 addEventListener('tee:unite',()=>dessiner());
 addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});
 addEventListener('tee:efface',e=>{oublier(e.detail);if(V.partie===e.detail)V.partie=undefined;if(page()&&!page().hidden)relire();}); // partie supprimée (mesparties.js)
-addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){D=null;sig='';Object.assign(V,{golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null});}
+addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){sansExemple();D=null;sig='';Object.assign(V,NEUF());}
   if(!page()||page().hidden)return;if(!p)fermer(true);else dessiner();});
 {let l=innerWidth;addEventListener('resize',()=>{if(innerWidth!==l){l=innerWidth;dessiner();}});}
 
@@ -375,8 +387,8 @@ function style(){
 .mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:#b63b17}.mbLg .v i{background:var(--ac)}
 .hMb .mbTs{margin-top:26px}.home .hMb .mbTs .mbR{min-height:38px}
 /* messages, retour */
-.mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
-.home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbX{margin:14px 0 18px}.home .hMb .mbX .mbLk{letter-spacing:.08em;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
+.home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}.home .hMb .mbBt.g{border:1px solid var(--ik);background:none;color:var(--ik)}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
 @media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
 .mbN b{font-size:92px}.mbG b{font-size:22px}.mbF{font-size:10.5px;letter-spacing:0}.home .hMb .mbF>*{gap:6px;padding:0 9px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;

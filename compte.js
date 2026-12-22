@@ -15,6 +15,8 @@ addEventListener('tee:vip',()=>{if(user&&!$('acc').hidden)refresh().then(()=>dra
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 // Face ID (clé d'accès) : liée à l'adresse du site ; dans l'app iPhone (Capacitor), elle attendra un nom de domaine à nous
 const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?.();
+// « Continuer avec Apple » : dans l'app iPhone, par la feuille d'Apple (ConnexionApple.swift) ; sur le site, quand APPLE sera en service (config.js)
+const POM=APPLE||!!window.TeeTel?.apple;
 const CONTACT='mailto:contact@teeline.eu?subject=Tee%20Line';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
 // la vue affichée : '' les réglages, aff (l'affichage), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
@@ -70,10 +72,16 @@ async function refresh(){
   user=u;prof=p;keys=k;rel=r;nRet=nr;nCand=nc;cand=cd;lu=true;
   dispatchEvent(new CustomEvent('tee:compte'));
 }
+// nouveau membre : un pseudo tiré de son e-mail, modifiable ensuite. L'adresse de relais d'Apple (« Masquer mon adresse ») n'en donne pas.
+async function nommer(c){if(!user||anon()||prof?.pseudo)return;const m=user.email||mail;
+  const p=(/@privaterelay\.appleid\.com$/i.test(m)?'':m.split('@')[0].split(/[._+\-]/)[0].slice(0,20))||tt('Joueur');
+  try{const r=await c.from('profils').update({pseudo:p[0].toUpperCase()+p.slice(1)}).eq('id',user.id);if(!r.error)await refresh();}catch(e){}}
 // le compte à afficher : celui du serveur ou, tant qu'il n'a pas répondu, ce que ce téléphone en sait
 function moi(){if(bv&&rejeu)return null;if(lu)return user&&!anon()?prof:null;const p=ON&&profilLocal();return p&&!p.anon?{pseudo:p.pseudo,type_compte:p.type,contributeur:p.vip}:null;}
 const errFr=e=>{
   const m=(e&&(e.code||e.error_code||e.message))||'';
+  if(/^apple/.test(m))return tt('Apple ne répond pas. Ton iPhone est-il connecté à ton compte Apple ?');
+  if(/not enabled|audience/i.test(m+(e?.message||'')))return tt('La connexion Apple n’est pas encore en service.');
   if(/rate|429|too_many|over_email/i.test(m))return tt('Trop de demandes. Attends une minute puis réessaie.');
   if(/expired|invalid|otp/i.test(m))return tt('Code incorrect ou expiré. Redemande un code.');
   if(/email_exists|already.{0,10}registered/i.test(m))return tt('Cette adresse a déjà un compte Tee Line : quitte le mode invité pour t’y connecter.');
@@ -112,10 +120,10 @@ const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:locati
 /* ---------- les pages ---------- */
 const B=(id,t,cl='')=>`<button id="${id}" type="button" class="accB${cl}">${t}</button>`;
 const lien=(id,t)=>`<button id="${id}" type="button" class="accLk">${t}</button>`;
-// les façons d'entrer, les mêmes à la bienvenue et dans « Devenir membre ». Celle d'Apple ne se montre que si elle est en service (config.js).
+// les façons d'entrer, les mêmes à la bienvenue et dans « Devenir membre ». Celle d'Apple ne se montre que là où elle est en service (POM).
 // Le logo est celui qu'Apple fournit pour ce bouton (24 × 44, marges comprises) ; ses règles : noir ou blanc purs, texte à l'identique.
 const POMME='<svg viewBox="0 0 24 44" aria-hidden="true"><path fill="currentColor" d="M12.2337427,16.9879688 C12.8896607,16.9879688 13.7118677,16.5445313 14.2014966,15.9532812 C14.6449341,15.4174609 14.968274,14.6691602 14.968274,13.9208594 C14.968274,13.8192383 14.9590357,13.7176172 14.9405591,13.6344727 C14.2107349,13.6621875 13.3330982,14.1241016 12.8065162,14.7430664 C12.3907935,15.2142188 12.012024,15.9532812 12.012024,16.7108203 C12.012024,16.8216797 12.0305005,16.9325391 12.0397388,16.9694922 C12.0859302,16.9787305 12.1598365,16.9879688 12.2337427,16.9879688 Z M9.92417241,28.1662891 C10.8202857,28.1662891 11.2175318,27.5658008 12.3353638,27.5658008 C13.4716724,27.5658008 13.721106,28.1478125 14.7188404,28.1478125 C15.6980982,28.1478125 16.3540162,27.2424609 16.972981,26.3555859 C17.6658521,25.339375 17.9522388,24.3416406 17.9707154,24.2954492 C17.9060474,24.2769727 16.0306763,23.5101953 16.0306763,21.3576758 C16.0306763,19.491543 17.5088013,18.6508594 17.5919459,18.5861914 C16.612688,17.1819727 15.1253248,17.1450195 14.7188404,17.1450195 C13.6194849,17.1450195 12.7233716,17.8101758 12.1598365,17.8101758 C11.5501099,17.8101758 10.7463794,17.1819727 9.79483648,17.1819727 C7.98413335,17.1819727 6.14571538,18.6785742 6.14571538,21.5054883 C6.14571538,23.2607617 6.8293482,25.1176563 7.67003179,26.3186328 C8.39061773,27.3348438 9.01882085,28.1662891 9.92417241,28.1662891 Z"/></svg>';
-const entrees=()=>(APPLE?`<button id="accApple" type="button" class="accB pomme">${POMME}<span>${tt('Continuer avec Apple')}</span></button>`:'')+B('accMl',tt('Continuer avec un e-mail'),APPLE?' g':'');
+const entrees=()=>(POM?`<button id="accApple" type="button" class="accB pomme">${POMME}<span>${tt('Continuer avec Apple')}</span></button>`:'')+B('accMl',tt('Continuer avec un e-mail'),POM?' g':'');
 const faceId=()=>PASSKEY?B('accPk',tt('Entrer avec Face ID'),' t'):'';
 const infos=()=>`<p class="accNote accLeg"><a href="conditions.html" target="_blank">${tt('Conditions')}</a> · <a href="confidentialite.html" target="_blank">${tt('Confidentialité')}</a></p>`;
 // ce que le téléphone retient : tee.bienvenue (1 : la bienvenue est passée, 2 : une page de l'accueil a été ouverte), tee.membre (1 : un compte s'est déjà connecté ici)
@@ -375,13 +383,14 @@ function brancher(b){
     // Compte d'essai (contrôle d'Apple, App Store) : son mot de passe est un code fixe à 6 chiffres, écrit dans les notes de l'envoi.
     // Si le code reçu par e-mail est refusé, on essaie ce code comme mot de passe. Les comptes des joueurs n'ont pas de mot de passe : rien ne change pour eux.
     if(error&&!anon()){const r=await c.auth.signInWithPassword({email:mail,password:code});if(!r.error)error=null;}
-    if(error)throw error;sentAt=0;rejeu=false;await refresh();
-    if(user&&!anon()&&!prof?.pseudo){ // nouveau membre : pseudo tiré de l'e-mail, modifiable ensuite
-      const p=(mail.split('@')[0].split(/[._+\-]/)[0]||tt('Joueur')).slice(0,20),ps=p[0].toUpperCase()+p.slice(1);
-      try{const r=await c.from('profils').update({pseudo:ps}).eq('id',user.id);if(!r.error)await refresh();}catch(e){}}
+    if(error)throw error;sentAt=0;rejeu=false;await refresh();await nommer(c);
     if(PASSKEY&&c.auth.passkey&&!keys.length)view='face';else entre();}));
   on('accPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithPasskey();if(error)throw error;rejeu=false;await refresh();entre();}));
-  on('accApple',()=>act(async()=>{const c=await client();if(bv)retenir('tee.bienvenue','1');const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
+  on('accApple',()=>act(async()=>{const c=await client();
+    if(window.TeeTel?.apple){const r=await TeeTel.apple();if(!r)return; // la feuille a été refermée
+      const {error}=await c.auth.signInWithIdToken({provider:'apple',token:r.jeton,nonce:r.grain});if(error)throw error;
+      rejeu=false;await refresh();await nommer(c);entre();return;}
+    if(bv)retenir('tee.bienvenue','1');const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
   on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;await refresh();
     if(view==='face')entre();else{msg=tt('Face ID est activé sur ce téléphone.');good=true;}}));
   on('accLater',plusTard);
@@ -398,8 +407,10 @@ function brancher(b){
   on('accCtbOk',()=>act(async()=>{const c=await client();const {data,error}=await c.rpc('demander_contributeur');if(error)throw error;
     if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const dt=$('accDelTx'),ok=()=>(dt.value||'').trim().toUpperCase()===tt('SUPPRIMER');if(dt)dt.oninput=()=>{$('accDelOk').disabled=!ok();};
-  on('accDelOk',()=>act(async()=>{if(!ok())return;const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
-    await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh();msg=tt('Ton compte a été supprimé.');good=true;}));
+  on('accDelOk',()=>act(async()=>{if(!ok())return;const c=await client(),pomme=user?.app_metadata?.providers?.includes('apple');const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
+    await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh();good=true;
+    // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
+    msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{},id=profilLocal()?.id;return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===id));}catch(e){return {};}}
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
