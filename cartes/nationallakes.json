@@ -1,0 +1,41 @@
+{
+ "parcours": "nationallakes",
+ "nom": "The National (Lakes Course)",
+ "lieu": "Bara (Scanie), Suède",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37407-the-national-lakes-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 470, "yellow": 460, "blue": 430, "red": 420, "orange": 420},
+  {"n": 2, "par": 4, "hcp": 7, "white": 365, "yellow": 355, "blue": 330, "red": 330, "orange": 254},
+  {"n": 3, "par": 4, "hcp": 13, "white": 360, "yellow": 340, "blue": 330, "red": 310, "orange": 245},
+  {"n": 4, "par": 3, "hcp": 5, "white": 185, "yellow": 165, "blue": 145, "red": 105, "orange": 105},
+  {"n": 5, "par": 4, "hcp": 15, "white": 310, "yellow": 290, "blue": 290, "red": 252, "orange": 242},
+  {"n": 6, "par": 3, "hcp": 17, "white": 135, "yellow": 125, "blue": 125, "red": 90, "orange": 90},
+  {"n": 7, "par": 4, "hcp": 3, "white": 385, "yellow": 385, "blue": 305, "red": 305, "orange": 305},
+  {"n": 8, "par": 5, "hcp": 9, "white": 500, "yellow": 465, "blue": 465, "red": 417, "orange": 417},
+  {"n": 9, "par": 4, "hcp": 1, "white": 415, "yellow": 390, "blue": 318, "red": 318, "orange": 318},
+  {"n": 10, "par": 5, "hcp": 4, "white": 370, "yellow": 340, "blue": 340, "red": 300, "orange": 300},
+  {"n": 11, "par": 5, "hcp": 16, "white": 460, "yellow": 450, "blue": 415, "red": 376, "orange": 376},
+  {"n": 12, "par": 4, "hcp": 6, "white": 350, "yellow": 340, "blue": 290, "red": 290, "orange": 290},
+  {"n": 13, "par": 4, "hcp": 18, "white": 380, "yellow": 370, "blue": 290, "red": 290, "orange": 290},
+  {"n": 14, "par": 4, "hcp": 10, "white": 280, "yellow": 275, "blue": 275, "red": 255, "orange": 255},
+  {"n": 15, "par": 3, "hcp": 2, "white": 155, "yellow": 155, "blue": 138, "red": 138, "orange": 112},
+  {"n": 16, "par": 4, "hcp": 8, "white": 390, "yellow": 355, "blue": 330, "red": 330, "orange": 308},
+  {"n": 17, "par": 3, "hcp": 14, "white": 176, "yellow": 131, "blue": 131, "red": 116, "orange": 96},
+  {"n": 18, "par": 5, "hcp": 12, "white": 475, "yellow": 465, "blue": 417, "red": 417, "orange": 417}
+ ]
+}

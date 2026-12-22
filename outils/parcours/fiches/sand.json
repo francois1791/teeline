@@ -1,0 +1,40 @@
+{
+ "id": "sand",
+ "nom": "Sand Golf Club",
+ "club_court": "Sand",
+ "court": "Sand",
+ "ville": "Bankeryd",
+ "zone": "Småland",
+ "pays": "Suède",
+ "region": "Småland",
+ "cle": "golfSand",
+ "osm": {
+  "fichier": "sand-golf-club-w104932777.osm",
+  "way": "104932777"
+ },
+ "trous": {
+  "1": "691752376",
+  "2": "691752375",
+  "3": "691752374",
+  "4": "691752373",
+  "5": "691752372",
+  "6": "691752371",
+  "7": "691752370",
+  "8": "691752369",
+  "9": "691752367",
+  "10": "691752366",
+  "11": "691752365",
+  "12": "691752364",
+  "13": "691752363",
+  "14": "691752362",
+  "15": "691752361",
+  "16": "691752360",
+  "17": "691752359",
+  "18": "691752358"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "tel": "+4636308308",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 52, rouges = 46.",
+ "attente": "Le fichier OSM numérote les deux boucles à l'inverse de la carte de score : numérotation à vérifier avant de le publier."
+}

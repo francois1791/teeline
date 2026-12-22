@@ -1,0 +1,40 @@
+{
+ "parcours": "brohofstadium",
+ "nom": "Bro Hof Slott Golf Club (Stadium Course)",
+ "lieu": "Bro (Uppland), Suède",
+ "site": "https://www.brohofslott.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37063-bro-hof-slott-golf-club-stadium-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "white": 555, "yellow": 527, "blue": 491, "red": 438},
+  {"n": 2, "par": 4, "hcp": 4, "white": 425, "yellow": 375, "blue": 375, "red": 287},
+  {"n": 3, "par": 4, "hcp": 12, "white": 351, "yellow": 287, "blue": 287, "red": 242},
+  {"n": 4, "par": 3, "hcp": 16, "white": 188, "yellow": 142, "blue": 142, "red": 122},
+  {"n": 5, "par": 4, "hcp": 2, "white": 429, "yellow": 366, "blue": 329, "red": 288},
+  {"n": 6, "par": 4, "hcp": 14, "white": 422, "yellow": 355, "blue": 311, "red": 287},
+  {"n": 7, "par": 3, "hcp": 18, "white": 190, "yellow": 138, "blue": 138, "red": 98},
+  {"n": 8, "par": 4, "hcp": 10, "white": 415, "yellow": 358, "blue": 358, "red": 300},
+  {"n": 9, "par": 5, "hcp": 6, "white": 541, "yellow": 502, "blue": 453, "red": 395},
+  {"n": 10, "par": 4, "hcp": 3, "white": 394, "yellow": 339, "blue": 339, "red": 288},
+  {"n": 11, "par": 3, "hcp": 15, "white": 160, "yellow": 130, "blue": 130, "red": 93},
+  {"n": 12, "par": 5, "hcp": 7, "white": 501, "yellow": 419, "blue": 382, "red": 357},
+  {"n": 13, "par": 5, "hcp": 9, "white": 531, "yellow": 475, "blue": 475, "red": 421},
+  {"n": 14, "par": 4, "hcp": 17, "white": 383, "yellow": 322, "blue": 322, "red": 281},
+  {"n": 15, "par": 5, "hcp": 1, "white": 503, "yellow": 471, "blue": 471, "red": 416},
+  {"n": 16, "par": 3, "hcp": 5, "white": 194, "yellow": 162, "blue": 162, "red": 116},
+  {"n": 17, "par": 3, "hcp": 11, "white": 126, "yellow": 100, "blue": 100, "red": 70},
+  {"n": 18, "par": 4, "hcp": 13, "white": 338, "yellow": 276, "blue": 276, "red": 211}
+ ]
+}

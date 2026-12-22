@@ -1,0 +1,41 @@
+{
+ "parcours": "stockholmskevinge",
+ "nom": "Stockholms Golfklubb",
+ "lieu": "Danderyd (Uppland), Suède",
+ "site": "https://sgk.nu/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/37512-stockholms-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 339, "yellow": 322, "blue": 322, "red": 287, "orange": 229},
+  {"n": 2, "par": 4, "hcp": 6, "white": 399, "yellow": 388, "blue": 351, "red": 318, "orange": 275},
+  {"n": 3, "par": 4, "hcp": 2, "white": 374, "yellow": 365, "blue": 344, "red": 278, "orange": 278},
+  {"n": 4, "par": 3, "hcp": 16, "white": 157, "yellow": 132, "blue": 126, "red": 113, "orange": 102},
+  {"n": 5, "par": 4, "hcp": 8, "white": 279, "yellow": 265, "blue": 250, "red": 208, "orange": 199},
+  {"n": 6, "par": 3, "hcp": 14, "white": 164, "yellow": 148, "blue": 140, "red": 117, "orange": 117},
+  {"n": 7, "par": 4, "hcp": 4, "white": 330, "yellow": 312, "blue": 302, "red": 292, "orange": 288},
+  {"n": 8, "par": 4, "hcp": 10, "white": 300, "yellow": 282, "blue": 275, "red": 221, "orange": 221},
+  {"n": 9, "par": 3, "hcp": 18, "white": 117, "yellow": 112, "blue": 105, "red": 100, "orange": 95},
+  {"n": 10, "par": 5, "hcp": 9, "white": 525, "yellow": 511, "blue": 429, "red": 423, "orange": 370},
+  {"n": 11, "par": 4, "hcp": 5, "white": 280, "yellow": 273, "blue": 265, "red": 257, "orange": 195},
+  {"n": 12, "par": 3, "hcp": 13, "white": 172, "yellow": 150, "blue": 138, "red": 105, "orange": 105},
+  {"n": 13, "par": 5, "hcp": 3, "white": 487, "yellow": 464, "blue": 411, "red": 400, "orange": 348},
+  {"n": 14, "par": 3, "hcp": 17, "white": 140, "yellow": 129, "blue": 129, "red": 117, "orange": 117},
+  {"n": 15, "par": 4, "hcp": 1, "white": 381, "yellow": 353, "blue": 327, "red": 319, "orange": 220},
+  {"n": 16, "par": 3, "hcp": 15, "white": 153, "yellow": 145, "blue": 138, "red": 127, "orange": 127},
+  {"n": 17, "par": 5, "hcp": 7, "white": 463, "yellow": 447, "blue": 414, "red": 408, "orange": 335},
+  {"n": 18, "par": 4, "hcp": 11, "white": 371, "yellow": 356, "blue": 317, "red": 311, "orange": 250}
+ ]
+}

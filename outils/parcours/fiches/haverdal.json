@@ -1,0 +1,39 @@
+{
+ "id": "haverdal",
+ "nom": "Haverdals Golfklubb",
+ "club_court": "Haverdal",
+ "court": "Haverdal",
+ "ville": "Haverdal",
+ "zone": "Halland",
+ "pays": "Suède",
+ "region": "Halland",
+ "cle": "golfHaverdal",
+ "osm": {
+  "fichier": "haverdals-golfklubb-r10483180.osm",
+  "rel": "10483180"
+ },
+ "trous": {
+  "1": "1011296890",
+  "2": "1011310215",
+  "3": "1011318837",
+  "4": "1011323383",
+  "5": "1011337760",
+  "6": "1011336683",
+  "7": "1011333221",
+  "8": "1011333237",
+  "9": "1011334259",
+  "10": "1011484445",
+  "11": "1011486093",
+  "12": "1011493122",
+  "13": "1011493134",
+  "14": "1011495623",
+  "15": "1011499429",
+  "16": "1011505495",
+  "17": "1011505502",
+  "18": "1011506689"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "tel": "+4635144990",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 57, bleus = 52, rouges = 49, orange = 45."
+}
