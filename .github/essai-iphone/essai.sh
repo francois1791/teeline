@@ -23,7 +23,7 @@ P
 dossier(){ xcrun simctl get_app_container "$D" $ID data; }
 fichier(){ echo "$(dossier)/Library/Application Support/memoire.json"; }
 film(){ echo "== $1 : $2"
-  xcrun simctl io "$D" recordVideo --codec h264 --force "$S/$1.mp4" >/dev/null 2>&1 & F=$!; sleep 2
+  xcrun simctl io "$D" recordVideo --codec=h264 --force "$S/$1.mp4" >/dev/null 2>&1 & F=$!; sleep 2
   xcrun simctl launch "$D" $ID -AppleLanguages "(fr)" -AppleLocale fr_FR >/dev/null; sleep "${3:-7}"
   xcrun simctl io "$D" screenshot "$S/$1.png" >/dev/null 2>&1; kill -INT $F; wait $F 2>/dev/null; lire "$(fichier)"; }
 couper(){ xcrun simctl terminate "$D" $ID; sleep 1; }
