@@ -47,6 +47,7 @@ const motAccueil=()=>document.querySelector('#pickList [data-act="decouvrir"] .h
 function style(){
   if($('decCss'))return;const s=document.createElement('style');s.id='decCss';
   s.textContent=CSS+`#pick.home{overflow-anchor:none}
+#pick.home:has(#pickDec:not([hidden])){scrollbar-width:none}#pick.home:has(#pickDec:not([hidden]))::-webkit-scrollbar{display:none}
 .home .hDec .dC,.home .hDec .dU{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dC{padding:13px 0!important;font:600 28px/1.1 "IBM Plex Sans Condensed",sans-serif!important}
 .home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif!important;border-top:1px solid var(--ln)!important}
