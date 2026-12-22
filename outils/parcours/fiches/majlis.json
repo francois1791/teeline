@@ -1,0 +1,41 @@
+{
+ "id": "majlis",
+ "nom": "Emirates Golf Club",
+ "parcours": "The Majlis",
+ "club_court": "Emirates Golf Club",
+ "court": "Emirates Majlis",
+ "ville": "Dubaï",
+ "zone": "Dubaï",
+ "pays": "Émirats arabes unis",
+ "region": "Dubaï",
+ "cle": "golfMajlis",
+ "osm": {
+  "fichier": "majlis-course-w359502813.osm",
+  "way": "359502813"
+ },
+ "trous": {
+  "1": "1550906187",
+  "2": "359485393",
+  "3": "359459224",
+  "4": "359485403",
+  "5": "359459284",
+  "6": "359459286",
+  "7": "359459253",
+  "8": "359485402",
+  "9": "359485373",
+  "10": "359454079",
+  "11": "359485420",
+  "12": "359485377",
+  "13": "359485421",
+  "14": "359459288",
+  "15": "359485416",
+  "16": "359470946",
+  "17": "359485415",
+  "18": "359485374"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+97144179999",
+ "note_carte": "Les départs or du club sont rangés sous jaune."
+}

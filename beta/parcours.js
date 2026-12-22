@@ -192,5 +192,13 @@ export const PARCOURS={
   oldhead:{nom:'Old Head',par:[4,4,3,4,4,5,3,5,4,5,3,5,3,4,4,3,5,4]},
   portmarnock:{nom:'Portmarnock',par:[4,4,4,4,4,5,3,4,4,4,4,3,5,4,3,5,4,4]},
   europeanclub:{nom:'European Club',par:[4,3,5,4,4,3,4,4,4,4,4,4,5,3,4,4,4,4]},
+  marcosimone:{nom:'Marco Simone',par:[4,4,4,3,4,4,3,5,5,4,4,5,3,4,4,4,3,5]},
+  yaslinks:{nom:'Yas Links',par:[4,5,4,3,4,4,5,3,4,4,5,4,3,4,4,4,3,5]},
+  majlis:{nom:'Emirates Majlis',par:[4,4,5,3,4,4,3,4,4,5,3,4,5,4,3,4,4,5]},
+  jumeirahearth:{nom:'Jumeirah Earth',par:[4,5,4,3,4,3,5,4,4,4,4,4,3,5,4,4,3,5]},
+  dubaicreek:{nom:'Dubai Creek',par:[4,4,4,5,3,4,4,3,4,5,4,4,5,3,4,3,4,4]},
+  lykialinks:{nom:'Lykia Links',par:[4,5,4,3,4,5,4,3,4,4,4,4,5,4,3,5,3,4]},
+  gloriaold:{nom:'Gloria Old',par:[5,3,4,4,5,4,3,4,5,3,4,5,4,3,4,4,5,3]},
+  durban:{nom:'Durban CC',par:[4,3,5,3,4,4,4,5,4,5,4,3,4,5,3,4,4,4]},
 };
 export const nomParcours=id=>PARCOURS[id]?.nom||id;

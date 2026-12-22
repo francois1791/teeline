@@ -1,0 +1,41 @@
+{
+ "parcours": "dubaicreek",
+ "nom": "Dubai Creek Golf & Yacht Club (Championship Course)",
+ "lieu": "Dubaï (Dubaï), Émirats arabes unis",
+ "site": "https://dubaicreekresort.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22870-dubai-creek-golf-yacht-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "red",
+  "green"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "black": 412, "blue": 405, "white": 384, "red": 314, "green": 208},
+  {"n": 2, "par": 4, "hcp": 4, "black": 372, "blue": 369, "white": 315, "red": 287, "green": 170},
+  {"n": 3, "par": 4, "hcp": 14, "black": 307, "blue": 305, "white": 276, "red": 230, "green": 178},
+  {"n": 4, "par": 5, "hcp": 8, "black": 520, "blue": 507, "white": 458, "red": 395, "green": 350},
+  {"n": 5, "par": 3, "hcp": 18, "black": 144, "blue": 137, "white": 129, "red": 106, "green": 104},
+  {"n": 6, "par": 4, "hcp": 6, "black": 375, "blue": 369, "white": 336, "red": 309, "green": 219},
+  {"n": 7, "par": 4, "hcp": 2, "black": 450, "blue": 435, "white": 403, "red": 336, "green": 230},
+  {"n": 8, "par": 3, "hcp": 16, "black": 204, "blue": 179, "white": 155, "red": 125, "green": 120},
+  {"n": 9, "par": 4, "hcp": 10, "black": 395, "blue": 393, "white": 365, "red": 307, "green": 300},
+  {"n": 10, "par": 5, "hcp": 5, "black": 504, "blue": 501, "white": 486, "red": 423, "green": 349},
+  {"n": 11, "par": 4, "hcp": 13, "black": 350, "blue": 347, "white": 319, "red": 268, "green": 193},
+  {"n": 12, "par": 4, "hcp": 1, "black": 420, "blue": 416, "white": 388, "red": 340, "green": 257},
+  {"n": 13, "par": 5, "hcp": 7, "black": 490, "blue": 487, "white": 452, "red": 375, "green": 291},
+  {"n": 14, "par": 3, "hcp": 15, "black": 174, "blue": 154, "white": 123, "red": 91, "green": 88},
+  {"n": 15, "par": 4, "hcp": 11, "black": 399, "blue": 385, "white": 333, "red": 300, "green": 265},
+  {"n": 16, "par": 3, "hcp": 17, "black": 186, "blue": 173, "white": 144, "red": 114, "green": 118},
+  {"n": 17, "par": 4, "hcp": 9, "black": 320, "blue": 317, "white": 303, "red": 240, "green": 166},
+  {"n": 18, "par": 4, "hcp": 3, "black": 387, "blue": 383, "white": 358, "red": 304, "green": 272}
+ ]
+}
