@@ -1,0 +1,40 @@
+{
+ "id": "gutenhofost",
+ "nom": "Colony Club Gutenhof",
+ "parcours": "Ostkurs",
+ "club_court": "Gutenhof",
+ "court": "Gutenhof Ost",
+ "ville": "Himberg",
+ "zone": "Basse-Autriche",
+ "pays": "Autriche",
+ "region": "Basse-Autriche",
+ "cle": "golfGutenhofost",
+ "osm": {
+  "fichier": "colony-club-gutenhof-w26923991.osm",
+  "way": "26923991"
+ },
+ "trous": {
+  "1": "574577027",
+  "2": "574577017",
+  "3": "574577010",
+  "4": "574577006",
+  "5": "574577001",
+  "6": "574576997",
+  "7": "574576995",
+  "8": "574576990",
+  "9": "574576982",
+  "10": "574576978",
+  "11": "574576970",
+  "12": "574576966",
+  "13": "574576952",
+  "14": "574576936",
+  "15": "574576930",
+  "16": "574576927",
+  "17": "574576921",
+  "18": "574576907"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+432235870550"
+}

@@ -15,6 +15,7 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
+PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
 
@@ -24,9 +25,9 @@ def tuile(z, x, y):
     os.makedirs(f'{CACHE}/{z}', exist_ok=True); p = f'{CACHE}/{z}/{x}_{y}.webp'; vide = p[:-5] + '.vide'; a = None
     if not os.path.exists(p) and not os.path.exists(vide):
         for essai in range(4):
-            r = subprocess.run(['curl', '-sS', '-m', '60', '-o', p + '.part', '-w', '%{http_code}', URL.format(z=z, x=x, y=y)], capture_output=True, text=True); code = r.stdout.strip()
-            if code == '200': os.replace(p + '.part', p); break
-            if code == '404': open(vide, 'w').close(); break
+            r = subprocess.run(['curl', '-sS', '-m', '60', '-o', p + PART, '-w', '%{http_code}', URL.format(z=z, x=x, y=y)], capture_output=True, text=True); code = r.stdout.strip()
+            if code == '200': os.replace(p + PART, p); break
+            if code == '404': open(vide, 'w').close(); os.path.exists(p + PART) and os.remove(p + PART); break
             time.sleep(3 * (essai + 1))
         else: raise SystemExit(f'Mapterhorn ne répond pas pour {z}/{x}/{y} : {code} {r.stderr[:160]}')
     if os.path.exists(p):

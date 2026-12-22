@@ -1,0 +1,40 @@
+{
+ "parcours": "kobenhavn",
+ "nom": "Københavns Golf Klub",
+ "lieu": "Kongens Lyngby (Seeland), Danemark",
+ "site": "https://www.kgkgolf.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28710-koebenhavns-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 15, "blue": 177, "white": 167, "yellow": 140, "red": 130},
+  {"n": 2, "par": 4, "hcp": 13, "blue": 268, "white": 268, "yellow": 268, "red": 241},
+  {"n": 3, "par": 4, "hcp": 11, "blue": 330, "white": 330, "yellow": 289, "red": 289},
+  {"n": 4, "par": 5, "hcp": 1, "blue": 509, "white": 454, "yellow": 454, "red": 383},
+  {"n": 5, "par": 4, "hcp": 3, "blue": 401, "white": 377, "yellow": 337, "red": 337},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 424, "white": 400, "yellow": 345, "red": 345},
+  {"n": 7, "par": 4, "hcp": 5, "blue": 363, "white": 363, "yellow": 310, "red": 310},
+  {"n": 8, "par": 4, "hcp": 9, "blue": 379, "white": 369, "yellow": 307, "red": 307},
+  {"n": 9, "par": 4, "hcp": 17, "blue": 270, "white": 256, "yellow": 256, "red": 230},
+  {"n": 10, "par": 4, "hcp": 10, "blue": 391, "white": 305, "yellow": 305, "red": 267},
+  {"n": 11, "par": 5, "hcp": 2, "blue": 468, "white": 457, "yellow": 428, "red": 409},
+  {"n": 12, "par": 3, "hcp": 16, "blue": 140, "white": 140, "yellow": 140, "red": 131},
+  {"n": 13, "par": 4, "hcp": 8, "blue": 345, "white": 341, "yellow": 263, "red": 263},
+  {"n": 14, "par": 4, "hcp": 12, "blue": 392, "white": 330, "yellow": 330, "red": 285},
+  {"n": 15, "par": 4, "hcp": 6, "blue": 347, "white": 323, "yellow": 283, "red": 283},
+  {"n": 16, "par": 3, "hcp": 18, "blue": 149, "white": 135, "yellow": 135, "red": 121},
+  {"n": 17, "par": 5, "hcp": 4, "blue": 532, "white": 503, "yellow": 436, "red": 436},
+  {"n": 18, "par": 3, "hcp": 14, "blue": 190, "white": 175, "yellow": 154, "red": 154}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "innsbruckrinn",
+ "nom": "Golfclub Innsbruck-Igls (Rinn)",
+ "lieu": "Rinn (Tyrol), Autriche",
+ "site": "https://www.golfclub-innsbruck-igls.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25438-innsbruck-igls-golf-club-the-championship-course-in-rinn/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 327, "yellow": 317, "blue": 307, "red": 270, "orange": 189},
+  {"n": 2, "par": 4, "hcp": 11, "white": 360, "yellow": 340, "blue": 320, "red": 300, "orange": 255},
+  {"n": 3, "par": 3, "hcp": 13, "white": 160, "yellow": 140, "blue": 120, "red": 100, "orange": 100},
+  {"n": 4, "par": 4, "hcp": 5, "white": 397, "yellow": 375, "blue": 355, "red": 295, "orange": 268},
+  {"n": 5, "par": 3, "hcp": 15, "white": 185, "yellow": 155, "blue": 140, "red": 125, "orange": 98},
+  {"n": 6, "par": 4, "hcp": 1, "white": 395, "yellow": 340, "blue": 295, "red": 275, "orange": 248},
+  {"n": 7, "par": 5, "hcp": 7, "white": 455, "yellow": 440, "blue": 440, "red": 390, "orange": 390},
+  {"n": 8, "par": 4, "hcp": 17, "white": 325, "yellow": 315, "blue": 300, "red": 230, "orange": 230},
+  {"n": 9, "par": 5, "hcp": 3, "white": 475, "yellow": 455, "blue": 455, "red": 418, "orange": 418},
+  {"n": 10, "par": 4, "hcp": 12, "white": 400, "yellow": 370, "blue": 320, "red": 285, "orange": 285},
+  {"n": 11, "par": 5, "hcp": 6, "white": 495, "yellow": 460, "blue": 415, "red": 360, "orange": 360},
+  {"n": 12, "par": 4, "hcp": 4, "white": 385, "yellow": 370, "blue": 350, "red": 320, "orange": 259},
+  {"n": 13, "par": 4, "hcp": 2, "white": 445, "yellow": 420, "blue": 390, "red": 360, "orange": 278},
+  {"n": 14, "par": 3, "hcp": 14, "white": 170, "yellow": 140, "blue": 100, "red": 90, "orange": 90},
+  {"n": 15, "par": 4, "hcp": 10, "white": 345, "yellow": 290, "blue": 250, "red": 240, "orange": 240},
+  {"n": 16, "par": 3, "hcp": 16, "white": 150, "yellow": 135, "blue": 120, "red": 100, "orange": 100},
+  {"n": 17, "par": 5, "hcp": 8, "white": 455, "yellow": 440, "blue": 440, "red": 365, "orange": 365},
+  {"n": 18, "par": 3, "hcp": 18, "white": 125, "yellow": 115, "blue": 105, "red": 95, "orange": 95}
+ ]
+}

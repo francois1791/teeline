@@ -1,0 +1,40 @@
+{
+ "id": "schmittenhohe",
+ "nom": "Golfclub Zell am See-Kaprun",
+ "parcours": "Schmittenhöhe",
+ "club_court": "Zell am See-Kaprun",
+ "court": "Schmittenhöhe",
+ "ville": "Zell am See",
+ "zone": "Salzbourg",
+ "pays": "Autriche",
+ "region": "Salzbourg",
+ "cle": "golfSchmittenhohe",
+ "osm": {
+  "fichier": "golfclub-zell-am-see-kaprun-saalbach-hinterglemm-r2313779.osm",
+  "rel": "2313779"
+ },
+ "trous": {
+  "1": "173200541",
+  "2": "173200503",
+  "3": "173200492",
+  "4": "173200518",
+  "5": "173200488",
+  "6": "173200516",
+  "7": "173200535",
+  "8": "173200476",
+  "9": "173200480",
+  "10": "173200526",
+  "11": "173200489",
+  "12": "173200477",
+  "13": "173200482",
+  "14": "173200475",
+  "15": "173200474",
+  "16": "173200510",
+  "17": "173200509",
+  "18": "173200500"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+436542561610"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "domaineimperial",
+ "nom": "Golf Club du Domaine Impérial",
+ "club_court": "Domaine Impérial",
+ "court": "Domaine Impérial",
+ "ville": "Gland",
+ "zone": "Vaud",
+ "pays": "Suisse",
+ "region": "Vaud",
+ "cle": "golfDomaineimperial",
+ "osm": {
+  "fichier": "golf-club-du-domaine-imperial-r3333477.osm",
+  "rel": "3333477"
+ },
+ "trous": {
+  "1": "1082256477",
+  "2": "1082261301",
+  "3": "1082264170",
+  "4": "1082300023",
+  "5": "1082301277",
+  "6": "1082303707",
+  "7": "1082287508",
+  "8": "1082305025",
+  "9": "1082306274",
+  "10": "1082322278",
+  "11": "1082332573",
+  "12": "1082329824",
+  "13": "1082333720",
+  "14": "1082342381",
+  "15": "1082343401",
+  "16": "1082344566",
+  "17": "1082331237",
+  "18": "1082340756"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41229990600"
+}

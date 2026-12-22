@@ -1,0 +1,40 @@
+{
+ "id": "cransballesteros",
+ "nom": "Golf-Club Crans-sur-Sierre",
+ "parcours": "Severiano Ballesteros",
+ "club_court": "Crans-sur-Sierre",
+ "court": "Crans-sur-Sierre",
+ "ville": "Crans-Montana",
+ "zone": "Valais",
+ "pays": "Suisse",
+ "region": "Valais",
+ "cle": "golfCransballesteros",
+ "osm": {
+  "fichier": "severiano-ballesteros-course-r5303230.osm",
+  "rel": "5303230"
+ },
+ "trous": {
+  "1": "1173969663",
+  "2": "1173969672",
+  "3": "1173969677",
+  "4": "1173969690",
+  "5": "1173976414",
+  "6": "1173976421",
+  "7": "1173987679",
+  "8": "1173987682",
+  "9": "1173987694",
+  "10": "1174013035",
+  "11": "1173997227",
+  "12": "1174020865",
+  "13": "1174020866",
+  "14": "1174020867",
+  "15": "1174020868",
+  "16": "1174020869",
+  "17": "1174020870",
+  "18": "1174020871"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41274859797"
+}

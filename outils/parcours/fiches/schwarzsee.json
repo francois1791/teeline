@@ -1,0 +1,39 @@
+{
+ "id": "schwarzsee",
+ "nom": "Golfclub Kitzbühel-Schwarzsee-Reith",
+ "club_court": "Kitzbühel-Schwarzsee",
+ "court": "Kitzbühel-Schwarzsee",
+ "ville": "Kitzbühel",
+ "zone": "Tyrol",
+ "pays": "Autriche",
+ "region": "Tyrol",
+ "cle": "golfSchwarzsee",
+ "osm": {
+  "fichier": "golfplatz-kitzbuhel-schwarzsee-w464692352.osm",
+  "way": "464692352"
+ },
+ "trous": {
+  "1": "1518564743",
+  "2": "1518564744",
+  "3": "1518564745",
+  "4": "1290236674",
+  "5": "1518564746",
+  "6": "1518564747",
+  "7": "1518564748",
+  "8": "1518564749",
+  "9": "1518564750",
+  "10": "1518564740",
+  "11": "1518564739",
+  "12": "1518564736",
+  "13": "1518564735",
+  "14": "1518564732",
+  "15": "1518564731",
+  "16": "1518564733",
+  "17": "1518564734",
+  "18": "1518564741"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4353566666070"
+}

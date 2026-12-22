@@ -1,0 +1,41 @@
+{
+ "parcours": "greatnorthern",
+ "nom": "Great Northern",
+ "lieu": "Kerteminde (Fionie), Danemark",
+ "site": "https://greatnorthern.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/39908-great-northern/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 430, "yellow": 405, "blue": 346, "red": 311, "orange": 247},
+  {"n": 2, "par": 5, "hcp": 2, "white": 502, "yellow": 480, "blue": 429, "red": 378, "orange": 334},
+  {"n": 3, "par": 3, "hcp": 16, "white": 217, "yellow": 200, "blue": 183, "red": 166, "orange": 138},
+  {"n": 4, "par": 4, "hcp": 6, "white": 454, "yellow": 435, "blue": 415, "red": 343, "orange": 294},
+  {"n": 5, "par": 4, "hcp": 4, "white": 436, "yellow": 409, "blue": 394, "red": 330, "orange": 298},
+  {"n": 6, "par": 4, "hcp": 10, "white": 387, "yellow": 373, "blue": 323, "red": 256, "orange": 239},
+  {"n": 7, "par": 4, "hcp": 18, "white": 301, "yellow": 286, "blue": 277, "red": 268, "orange": 199},
+  {"n": 8, "par": 5, "hcp": 8, "white": 528, "yellow": 488, "blue": 450, "red": 406, "orange": 379},
+  {"n": 9, "par": 3, "hcp": 12, "white": 183, "yellow": 162, "blue": 146, "red": 120, "orange": 96},
+  {"n": 10, "par": 4, "hcp": 9, "white": 417, "yellow": 391, "blue": 367, "red": 356, "orange": 312},
+  {"n": 11, "par": 4, "hcp": 11, "white": 383, "yellow": 351, "blue": 324, "red": 314, "orange": 267},
+  {"n": 12, "par": 3, "hcp": 17, "white": 198, "yellow": 174, "blue": 161, "red": 135, "orange": 127},
+  {"n": 13, "par": 4, "hcp": 15, "white": 296, "yellow": 283, "blue": 275, "red": 248, "orange": 209},
+  {"n": 14, "par": 5, "hcp": 5, "white": 553, "yellow": 532, "blue": 513, "red": 458, "orange": 412},
+  {"n": 15, "par": 4, "hcp": 7, "white": 372, "yellow": 349, "blue": 317, "red": 303, "orange": 252},
+  {"n": 16, "par": 4, "hcp": 3, "white": 423, "yellow": 393, "blue": 377, "red": 332, "orange": 270},
+  {"n": 17, "par": 3, "hcp": 13, "white": 205, "yellow": 193, "blue": 167, "red": 154, "orange": 132},
+  {"n": 18, "par": 5, "hcp": 1, "white": 490, "yellow": 443, "blue": 428, "red": 364, "orange": 357}
+ ]
+}
