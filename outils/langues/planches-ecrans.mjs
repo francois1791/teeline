@@ -150,10 +150,11 @@ export const ECRANS = [
   { id: 'reglages', titre: 'Réglages', gps: false, async jouer(S) {
     await S.accueil(); await S.compte();
     await S.photo('reglages', 'Réglages, sans compte');
-    await S.$('#accLg').click(); await S.$('#accBody [data-lg]').first().waitFor(); await S.attendre(400);
-    await S.photo('reglages-langue', 'Réglages : la langue');
-    await S.$('#accInf').click(); await S.$('#accBody .accPli a').first().waitFor(); await S.attendre(400);
-    await S.photo('reglages-credits', 'Réglages : crédits et mentions');
+    await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
+    await S.photo('reglages-position', 'Réglages : la position');
+    // la page Découvrir cachée : elle quitte l'accueil
+    await S.$('#accBody [data-q="dec"][data-v="0"]').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.attendre(300);
+    await S.photo('accueil-sans-decouvrir', 'Accueil, Découvrir caché');
   } },
 
   { id: 'connexion', titre: 'Se connecter', gps: false, async jouer(S) {
@@ -171,8 +172,10 @@ export const ECRANS = [
     await S.photo('connexion-face-id', 'Activer Face ID');
     await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('connexion-face-id-annule', 'Face ID : opération annulée');
-    // connecté : les réglages se ferment, « Espace membre » arrive sur l'accueil
-    await S.$('#accLater').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
+    // connecté : le compte arrive sur la ligne des réglages ; on ferme, « Espace membre » arrive sur l'accueil
+    await S.$('#accLater').click(); await S.$('#accMoi').waitFor(); await S.attendre(3000);
+    await S.photo('reglages-connecte', 'Réglages, on vient de se connecter');
+    await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
     await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
     await membre(S, '#pickMb .mbV');
     await S.photo('membre-vide', 'Espace membre sans partie');
@@ -183,11 +186,13 @@ export const ECRANS = [
     await S.photo('accueil-membre', 'Accueil, membre connecté');
     await S.compte();
     await S.photos('reglages-membre', 'Réglages d’un membre', '#acc');
+    await S.$('#accMoi').click(); await S.$('#accPs').waitFor(); await S.attendre(700);
+    await S.photo('compte', 'Le compte d’un membre');
     await S.$('#accPs').click(); await S.$('#accPseudo').waitFor(); await S.attendre(500);
     await S.photo('reglages-pseudo', 'Pseudo');
     await S.$('#accPseudo').fill(''); await S.$('#accPsOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('reglages-pseudo-vide', 'Pseudo : champ vide');
-    await S.$('#accX').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
+    await S.$('#accFil').click(); await S.$('#accFil').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
     await S.photo('signaler', 'Signaler un problème');
     await S.$('#accBugOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('signaler-vide', 'Signaler un problème : rien d’écrit');
@@ -199,12 +204,12 @@ export const ECRANS = [
     await S.photo('contributeur-3', 'Devenir contributeur : la validation');
     await S.$('#accCtbOk').click(); await S.$('#accBody .accCtbW').waitFor();
     await S.photo('contributeur-demande', 'Demande de contributeur envoyée');
-    await S.$('#accX').click(); await S.$('#accBugT').waitFor();
+    await S.$('#accFil').click(); await S.$('#accBugT').waitFor();
     await S.$('#accBugT').fill('Le chiffre du trou 7 est trop petit au soleil.'); await S.$('#accBugOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('signaler-merci', 'Signalement envoyé');
-    await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
+    await S.$('#accMoi').click(); await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
     await S.photo('supprimer-compte', 'Supprimer le compte');
-    await S.$('#accDelNo').click(); await S.$('#accX').click();
+    await S.$('#accDelNo').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' });
     await membre(S, '#mb-je .mbAb');
     await S.photos('membre', 'Espace membre d’un membre', '#pick');
     await S.$('#mb-je [data-a="abo"]').click(); await S.attendre(300);
@@ -216,7 +221,7 @@ export const ECRANS = [
     await S.$('#mpDelNo').click(); await S.$('#mpX').click();
     await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
     // le mot à taper pour confirmer est lu dans la page : il change avec la langue
-    await S.compte(); await S.$('#accDel').click();
+    await S.compte(); await S.$('#accMoi').click(); await S.$('#accDel').click();
     await S.$('#accDelTx').fill((await S.$('#accBody p b').last().textContent()).trim()); await S.$('#accDelOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('compte-supprime', 'Compte supprimé');
   } },
@@ -244,6 +249,10 @@ export const ECRANS = [
     await S.$('#revBack').click(); await S.$('#mp .mpRow').first().waitFor({ timeout: 60000 });
     await S.$('#mpX').click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(600);
     await S.photo('membre-retour', 'Espace membre, au retour de la carte');
+    await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
+    await S.compte(); await S.$('#accMoi').click(); await S.$('#accSac').click(); await S.$('#accSacN').waitFor(); await S.attendre(700);
+    for (const k of ['B7', 'H3', 'H5', 'LW']) await S.$(`#accBody [data-k="${k}"]`).click();
+    await S.photo('mon-sac', 'Mon sac : les clubs du joueur');
   } },
 
   { id: 'clubs', titre: 'Pendant la partie', compte: 'alex', async jouer(S) {
@@ -296,7 +305,7 @@ export const ECRANS = [
     await S.photo('master-accueil', 'Accueil du master : relevés à valider');
     await S.compte();
     await S.photo('master-compte', 'Réglages du master');
-    await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
+    await S.$('#accMoi').click(); await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
     await S.photos('master-demandes', 'Demandes de relevés', '#vipM');
     await S.defiler('#vipM', 'haut'); await S.$('#vipM [data-r]').first().click(); await S.$('#vVal').waitFor(); await S.attendre(1500);
     await S.photo('master-demande', 'Une demande de relevé');
