@@ -8,7 +8,7 @@
    l'adresse, état dans history.state). */
 (()=>{
 const $=id=>document.getElementById(id);
-const vis=id=>{const e=$(id);return !!e&&!e.hidden;};
+const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part');}; // part : les réglages sont en train de sortir
 const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false;e.click();return true;};
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
@@ -43,7 +43,7 @@ function snap(){
   else if(N)d=N.snap();
   else if(window.TEE_CID)d={s:'menu',g:window.TEE_CID,r:'',h:0,t:''}; // parcours choisi, en chargement
   else return null;
-  for(const [id] of LAYERS)if(vis(id)){d.L=id;if(id==='mp'&&window.TEE_MP)d.m=window.TEE_MP();break;}
+  for(const [id] of LAYERS)if(vis(id)){d.L=id;if(id==='mp'&&window.TEE_MP)d.m=window.TEE_MP();if(id==='acc'&&window.TEE_ACC&&window.TEE_ACC())d.a=window.TEE_ACC();break;} // a : la page des réglages
   return d;}
 
 /* après chaque changement visible : nouvelle entrée, ou retour si on vient de refermer */
@@ -69,7 +69,8 @@ function layers(d){
   for(const [id,...sels] of LAYERS)if(vis(id)&&id!==d.L)closeLayer(id,sels);
   if(!d.L)return;
   if(!vis(d.L)){if(OPEN[d.L])OPEN[d.L](d);}
-  else if(d.L==='mp'&&window.TEE_MP&&window.TEE_MP()!==d.m)OPEN.mp(d);}
+  else if(d.L==='mp'&&window.TEE_MP&&window.TEE_MP()!==d.m)OPEN.mp(d);
+  if(d.L==='acc'&&window.TEE_ACC&&window.TEE_ACC()!==(d.a||''))window.TEE_ACC(d.a||'');}
 async function fond(d){const o=vis('pickMb');if(d.b&&!o)(await import('./membre.js')).ouvrir(true);else if(!d.b&&o&&window.TEE_MB)window.TEE_MB();}
 function apply(d,dir){
   if(!d)return;hold(1500);

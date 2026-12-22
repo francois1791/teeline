@@ -182,7 +182,7 @@ for (const lg of LANGUES) {
       async menu(action) { await page.locator('#bOpt').click(); await page.waitForTimeout(150); await page.locator(`#gMenu [data-m="${action}"]`).click(); await page.waitForTimeout(300); },
       // depuis l'accueil : ouvrir les Réglages (le carré en haut à droite), et attendre que le compte soit relu
       async compte() { await page.locator('#pick .acctBtn').first().click(); await page.locator('#acc').waitFor({ state: 'visible' });
-        await page.waitForFunction(() => !document.getElementById('accBody').classList.contains('busy'), null, { timeout: 15000 }); await page.waitForTimeout(300); },
+        await page.waitForFunction(() => !document.getElementById('accBody').classList.contains('busy') && !document.getElementById('acc').classList.contains('glis'), null, { timeout: 15000 }); await page.waitForTimeout(300); },
       // la partie de « racine » qui défile (elle-même ou ce qu'elle contient) : 'haut', 'bas', 'suite' (un écran plus bas) ou 'reste' (ne bouge pas).
       // Répond ce qu'il reste à faire défiler, en pixels.
       defiler(racine, ou) { return page.evaluate(([sel, ou]) => { const r = document.querySelector(sel); if (!r) return 0;

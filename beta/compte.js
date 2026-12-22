@@ -1,8 +1,9 @@
-// Tee Line : la page « Réglages » (le carré en haut à droite), la même pour tous : langue, distances, survol, aide, informations.
+// Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
+// Une fois connecté, le nom du joueur ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
 // On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 // Les parties et les statistiques sont ailleurs : « Espace membre », sur l'accueil (membre.js).
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
-import {profilLocal,setProfilLocal} from './clubs.js';
+import {CLUB,court,estAbonne,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
 
 const $=id=>document.getElementById(id);
@@ -13,8 +14,10 @@ export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?.();
 const CONTACT='mailto:contact@teeline.eu?subject=Tee%20Line';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
-// la vue affichée : '' les réglages, login, code, face, del, bug, ctb, ps ; direct : ouverte sans passer par les réglages ; pli : la ligne dépliée
-let view='',direct=false,pli='',html='';
+// la vue affichée : '' les réglages, moi (le compte), login, code, face, del, bug, ctb, ps, sac ; direct : ouverte sans passer par les réglages
+let view='',direct=false,html='',arrive=false,loc='';
+// d'où l'on vient : le petit mot au-dessus du titre y ramène
+const PARENT={moi:'',login:'',code:'',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
 let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
@@ -87,7 +90,7 @@ const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-la
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
   d.querySelector('p').innerHTML=`<i>${demoI+1}/3</i><span>${DEMO[demoI]}</span>`;document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
-let sentAt=0,tick=0,bugTxt='',pkInfo=false;
+let sentAt=0,tick=0,bugTxt='',pkInfo=false,locInfo=false;
 // invité : on ajoute l'e-mail à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
 
@@ -95,7 +98,7 @@ const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:locati
 const B=(id,t,cl='')=>`<button id="${id}" type="button" class="accB${cl}">${t}</button>`;
 const lien=(id,t)=>`<button id="${id}" type="button" class="accLk">${t}</button>`;
 const PAGES={
-  login:()=>[tt('Se connecter'),`<p>${garde?tt('Ta partie sera gardée : {0}.',`<b>${esc(garde.coups)}</b>${garde.ecart?` (${esc(garde.ecart)})`:''}, ${esc(garde.golf||'')}`):tt('Pour garder tes parties et suivre ton jeu.')}</p>
+  login:()=>[tt('Se connecter'),`<p>${garde?tt('Ta partie sera gardée : {0}.',`<b>${esc(garde.coups)}</b>${garde.ecart?` (${esc(garde.ecart)})`:''}, ${esc(garde.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
     <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="${tt('prenom@exemple.fr')}" value="${esc(mail)}" aria-label="${tt('Adresse e-mail')}">
     ${B('accSend',tt('Recevoir le code'))}${APPLE?B('accApple',tt('Se connecter avec Apple'),' g'):''}
     ${PASSKEY?lien('accPk',tt('Entrer avec Face ID')):''}
@@ -111,76 +114,124 @@ const PAGES={
     ${B('accPsOk',tt('Enregistrer'))}`],
   bug:()=>[tt('Signaler un problème'),`<textarea id="accBugT" maxlength="2000" rows="6" placeholder="${tt('Ce qui ne va pas, ou une idée')}" aria-label="${tt('Ce qui ne va pas, ou une idée')}">${esc(bugTxt)}</textarea>
     ${B('accBugOk',tt('Envoyer'))}
-    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accG" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`],
+    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accT" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`],
   ctb(){const st=cand?.statut;return [tt('Devenir contributeur'),`${demo()}
     <p>${tt('Tu places les départs et les drapeaux du jour. Les fonctions abonné te sont offertes.')}</p>
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>${tt('Demande envoyée')}</b><small>${tt('Notre réponse arrivera ici.')}</small></span></div>`
      :`${st==='refusee'?`<div class="accCtbW"><span><b>${tt('Demande non retenue')}</b><small>${tt('Tu peux redemander plus tard.')}</small></span></div>`:''}${B('accCtbOk',st==='refusee'?tt('Redemander'):tt('Demander'))}`}`];},
+  // le sac : les clubs qu'on a, soulignés ; en partie, seuls ceux-là sont proposés
+  sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
+    <div class="accT">${SAC.map(([t,K])=>`<div class="accC" role="group" aria-label="${t}"><span>${t}</span><span class="accO sac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}"><b>${/^[BHF]\d/.test(k)?k[1]:court(k)}</b></button>`).join('')}</span></div>`).join('')}</div>`],
   del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],[tt('Ta clé Face ID'),1],[tt('Les parties gardées dans ce téléphone'),0]];
     return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):tt('Gardé')}</b></div>`).join('')}</div>
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
     <button id="accDelOk" type="button" class="accB d" disabled>${tt('Supprimer')}</button>${B('accDelNo',tt('Annuler'),' g')}`];}};
 
-/* ---------- les réglages : des lignes, en trois groupes ---------- */
-// une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page ou se déplie
+/* ---------- les réglages : des tableaux posés sur la ligne ---------- */
+// une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
 const ligne=(id,l,v='',cl='',at='')=>`<button id="${id}" type="button" class="accL${cl}"${at}><span>${l}</span>${v===''?'':`<em>${v}</em>`}</button>`;
-const vers=(h,l,cl='')=>`<a class="accL v${cl}" href="${h}"${/^mailto/.test(h)?'':' target="_blank"'}><span>${l}</span></a>`;
-const ouiNon=b=>b?ttc('réglage','Oui'):ttc('réglage','Non'),unite=()=>window.TeeU&&TeeU.yd?tt('Yards'):tt('Mètres');
+// un choix : les réponses côte à côte, celle qu'on a prise est en noir et soulignée. L : [valeur, texte, choisie, langue]
+const choix=(q,l,L)=>`<div class="accC" role="radiogroup" aria-label="${l}"><span>${l}</span><span class="accO">${L.map(([v,t,on,lg])=>`<button type="button" role="radio" data-q="${q}" data-v="${v}" aria-checked="${!!on}"${lg?` lang="${lg}" translate="no"`:''}><b>${t}</b></button>`).join('')}</span></div>`;
+const ouiNon=(q,l,on)=>choix(q,l,[[1,ttc('réglage','Oui'),on],[0,ttc('réglage','Non'),!on]]);
+// un grand mot sur la ligne, avec son petit rond : il ouvre une page
+const motL=(t,s,cl='',at='')=>`<${at.startsWith('href')?'a':'button type="button"'} class="accM${cl}" ${at}><i class="hPt"></i><span>${t}</span><em>${s}</em></${at.startsWith('href')?'a':'button'}>`;
+const lu0=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
+const statut=m=>m.type_compte==='master'?'Master':m.contributeur?'VIP':m.type_compte==='abonne'?tt('Abonné'):tt('Membre');
+// ce qui attend : les demandes (master), ses relevés tranchés (contributeur)
+const nouveau=m=>m.type_compte==='master'?(rel||[]).length+nRet+nCand:m.contributeur?(rel||[]).filter(x=>x.statut!=='attente'&&!x.vu_le).length:0;
+const SAC=[[tt('Bois'),['DR','B3','B5','B7']],[tt('Hybrides'),['H3','H4','H5']],[tt('Fers'),['F4','F5','F6','F7','F8','F9']],[tt('Wedges'),['PW','GW','SW','LW']],[tt('Putter'),['PT']]];
+const nSac=()=>ttn(monSac().length,'{n} club','{n} clubs');
+const LOC={granted:()=>tt('Autorisée'),denied:()=>tt('Refusée'),prompt:()=>tt('À autoriser')};
 function reglages(){
-  const m=moi(),mst=m?.type_compte==='master',vip=!!m?.contributeur,rv=rel||[],nn=rv.filter(x=>x.statut!=='attente'&&!x.vu_le).length,nT=rv.length+nRet+nCand;
-  const wait=m?Object.keys(enAttenteMoi()).length:0;
-  const groupe=(...L)=>`<div class="accG">${L.filter(Boolean).join('')}</div>`;
+  const m=moi(),n=m?nouveau(m):0,wait=m?Object.keys(enAttenteMoi()).length:0;
   return [tt('Réglages'),
-    groupe(ligne('accLg',tt('Langue'),TeeL.nomLangue(TeeL.langue),'',` aria-expanded="${pli==='lg'}"`),
-      pli==='lg'?`<div class="accPli" role="radiogroup" aria-label="${tt('Langue')}" translate="no">${TeeL.langues.map(c=>`<button type="button" role="radio" class="accL o" data-lg="${c}" lang="${c}" aria-checked="${c===TeeL.langue}"><span>${TeeL.nomLangue(c)}</span></button>`).join('')}</div>`:'',
-      ligne('accUn',tt('Distances'),unite()),
-      ligne('accSv',tt('Survol des trous'),ouiNon(survolActif()),'',` role="switch" aria-checked="${survolActif()}"`))
-    +(!ON?'':m?groupe(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir'))),
-      PASSKEY?ligne(keys.length?'accPkOn':'accAddPk','Face ID',ouiNon(keys.length),'',` role="switch" aria-checked="${!!keys.length}"`)+(pkInfo&&keys.length?`<p class="accNote" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:''):'')
-      :groupe(ligne('accIn',tt('Se connecter'),'',' v')))
-    +(mst?groupe(ligne('accVM',tt('Espace master'),nT||'',nT?' v n':' v')):vip?groupe(ligne('accVR',tt('Mes relevés'),nn?ttn(nn,'{n} nouveau','{n} nouveaux'):rv.length||'',nn?' v n':' v')):'')
-    +groupe(user&&!anon()?ligne('accBug',tt('Signaler un problème'),'',' v'):vers(CONTACT,tt('Signaler un problème')),
-      ligne('accInf',tt('Crédits et mentions'),'',' v',` aria-expanded="${pli==='inf'}"`),
-      pli==='inf'?`<div class="accPli">${vers('credits.html',tt('Crédits'),' o')}${vers('mentions-legales.html',tt('Mentions légales'),' o')}${vers('conditions.html',tt('Conditions'),' o')}</div>`:'',
-      vers('confidentialite.html',tt('Confidentialité')))
+    (!ON?'':m?motL(esc(m.pseudo||tt('Mon compte')),n||statut(m),n?' g n':' g','id="accMoi"'):`<button id="accIn" type="button" class="accB accIn">${tt('Se connecter')}</button>`)
+    +`<section><h2><i class="hPt"></i>${tt('Affichage')}</h2><div class="accT">${choix('lg',tt('Langue'),TeeL.langues.map(c=>[c,TeeL.nomLangue(c),c===TeeL.langue,c]))}${
+      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]])}${
+      ouiNon('sv',tt('Survol des trous'),survolActif())}${ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir'))}${
+      window.TeeGeo?ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v'):''}</div>${
+      locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:''}</section>`
+    +(user&&!anon()?motL(tt('Signaler un problème'),'','','id="accBug"'):motL(tt('Signaler un problème'),'','',`href="${CONTACT}"`))
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
-    +(user&&!anon()?`<div class="accPied">${lien('accOut',tt('Se déconnecter'))}${lien('accDel',tt('Supprimer le compte'))}</div>`:'')];
+    +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 }
+// le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
+PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m),T=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
+  return [esc(m.pseudo||tt('Mon compte')),
+    T(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
+      `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
+    +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
+    +T(estAbonne({type:m.type_compte,vip:m.contributeur})?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
+    +(user?T(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
 
 const calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate;
 // « si » : redessiner seulement si quelque chose a changé (le serveur a répondu pendant qu'on lit ou qu'on écrit)
 function draw(si){
-  if(moi()?/^(login|code)$/.test(view):/^(face|del|bug|ctb|ps)$/.test(view)){view='';direct=false;} // le compte a changé entre-temps
+  if(moi()?/^(login|code)$/.test(view):/^(face|del|bug|ctb|ps|moi|sac)$/.test(view)){view='';direct=false;} // le compte a changé entre-temps
   const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
-  $('accTl').innerHTML=`<i class="hPt on"></i><span>${t}</span>`;$('accX').setAttribute('aria-label',view&&!direct?tt('Retour'):tt('Fermer'));
+  const pa=direct?undefined:PARENT[view],f=$('accFil');f.hidden=pa===undefined;
+  if(pa!==undefined){f.innerHTML=`<i class="hPt"></i><span>${pa?PAGES[pa]()[0]:tt('Réglages')}</span>`;f.onclick=()=>aller(pa);}
+  $('accTl').innerHTML=`<i class="hPt on"></i><span>${t}</span>`;
+  {const c=$('acc').classList;[...c].forEach(x=>{if(x.startsWith('v-')&&x!=='v-'+view)c.remove(x);});if(view)c.add('v-'+view);} // nav.js suit les pages par la classe
   b.innerHTML=h;brancher(b);
+  if(arrive&&!view){arrive=false;arriver();}
 }
 // changer de page : elle commence en haut, ses lignes sortent du trait
-function aller(v,d=false){view=v;direct=d;msg='';pli='';pkInfo=false;draw();$('acc').scrollTop=0;entrer();}
-function entrer(){if(calme())return;[$('accTl'),...$('accBody').querySelectorAll('.accL,.accG>.accNote,.accPied,#accBody>:not(.accG)')].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(k,12)*26,easing:'ease-out',fill:'backwards'}));}
-function deplier(q){pli=pli===q?'':q;if(pli==='lg')TeeL.preparer();draw();const e=$('accBody').querySelector('.accPli');$(q==='lg'?'accLg':'accInf').focus({preventScroll:true});if(!e||calme())return;
-  e.animate([{height:0,opacity:0,overflow:'hidden'},{height:e.offsetHeight+'px',opacity:1,overflow:'hidden'}],{duration:240,easing:'cubic-bezier(.45,0,.25,1)'});}
-// connecté : on retrouve l'accueil, où « Espace membre » vient d'arriver ; à la fin d'une partie, un mot dit où elle est rangée
-function entre(){view='';if(garde){garde=null;msg=tt('Ta partie est rangée dans ton espace membre.');good=true;}else fermer();}
-function fermer(){$('acc').hidden=true;garde=null;direct=false;clearInterval(tick);clearInterval(demoT);}
+function aller(v,d=false,anime=true){view=v;direct=d;msg='';pkInfo=locInfo=false;draw();$('acc').scrollTop=0;if(anime)entrer();}
+function entrer(){if(calme())return;[$('accTl'),...$('accBody').querySelectorAll('.accL,.accC,.accM,h2,.accNote,.accPied,#accBody>:not(.accT):not(section):not(.accM)')].forEach((e,k)=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(k,12)*26,easing:'ease-out',fill:'backwards'}));}
+/* On vient de se connecter : la case noire se retire, un point descend le trait depuis le titre, puis le nom sort du point (le geste de « Reprendre » sur l'accueil) */
+function arriver(){const x=$('accMoi');$('acc').scrollTop=0;if(!x||calme())return;
+  const c=document.createElement('span');c.className='accB accIn accGh';c.setAttribute('aria-hidden','true');c.textContent=tt('Se connecter');x.appendChild(c);
+  c.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 100% 0 0)'}],{duration:600,delay:250,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'}).onfinish=()=>c.remove();
+  const p=x.querySelector('.hPt'),d=$('accTl').querySelector('.hPt').getBoundingClientRect().top-p.getBoundingClientRect().top;
+  p.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1300,delay:800,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'});
+  x.querySelectorAll('.accM>span:not(.accGh),em').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:2050,easing:'ease-out',fill:'backwards'}));
+  try{x.animate([{opacity:0},{opacity:1}],{duration:600,delay:2050,fill:'backwards',pseudoElement:'::after'});}catch(e){}}
+/* Ouvrir, fermer : l'accueil et les réglages glissent ensemble le long du trait, comme un seul ruban ; le trait et l'en-tête ne bougent pas.
+   entre : les réglages arrivent (l'accueil sort par le bas) ; sinon l'accueil remonte. Rend faux si rien n'a glissé. */
+let gl=0;
+function glisser(entre,fin){
+  const a=$('acc'),pk=$('pick'),f=$('accFen');if(calme()||!pk||pk.hidden){fin();return false;}
+  const n=++gl,D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!e.classList.contains('hLn'));
+  const O={duration:1000,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},de=y=>`translateY(${y}px)`;
+  a.classList.add('glis');pk.classList.add('glis');
+  const A=[...L.map(e=>e.animate([{transform:de(0)},{transform:de(D)}],O)),...[...f.children].map(e=>e.animate([{transform:de(-D)},{transform:de(0)}],O)),$('accX').firstElementChild.animate([{opacity:0},{opacity:1}],{...O,easing:'linear'})];
+  if(!entre)A.forEach(x=>{x.effect.updateTiming({direction:'reverse',easing:x.effect.getTiming().easing==='linear'?'linear':'cubic-bezier(.8,0,.5,1)'});});
+  setTimeout(()=>{if(n!==gl)return;fin();A.forEach(x=>x.cancel());a.classList.remove('glis');pk.classList.remove('glis');},1010);
+  return true;}
+// connecté : le compte arrive sur la ligne ; ouverte sans passer par les réglages (Découvrir), la page rend l'écran d'où l'on vient
+function entre(){view='';msg='';if(garde){garde=null;msg=tt('Ta partie est rangée dans ton espace membre.');good=true;}else if(direct){fermer();return;}arrive=true;direct=false;}
+// « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
+function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;garde=null;direct=false;arrive=false;clearInterval(tick);clearInterval(demoT);
+  const fin=()=>{a.hidden=true;a.classList.remove('part');};a.classList.add('part');if(net)fin();else glisser(false,fin);}
+// l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
+async function lirePos(){let v='';try{const G=window.TeeGeo;if(!G)return;if(G.natif)v=await G.permise()?'granted':'prompt';else if(navigator.permissions)v=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
+  if(v===loc)return;loc=v;if(!$('acc').hidden&&!view&&!busy)draw(true);}
 
 function brancher(b){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   /* réglages */
-  on('accLg',()=>deplier('lg'));on('accInf',()=>deplier('inf'));
-  b.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>x.dataset.lg===TeeL.langue?deplier('lg'):TeeL.choisir(x.dataset.lg)); // la page se recharge, puis nav.js rouvre les réglages
-  on('accUn',()=>{if(!window.TeeU)return;TeeU.set(TeeU.yd?'m':'yd');$('accUn').querySelector('em').textContent=unite();});
-  on('accSv',()=>{choisirSurvol(!survolActif());const e=$('accSv'),o=survolActif();e.setAttribute('aria-checked',o);e.querySelector('em').textContent=ouiNon(o);});
+  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;if(x.getAttribute('aria-checked')==='true')return;
+    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages
+    if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
+    else if(q==='sv')choisirSurvol(v==='1');
+    else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){}dispatchEvent(new Event('tee:accueil'));}
+    x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));});
+  on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();return;}
+    G.une(()=>{loc='granted';if(!view)draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(!view)draw(true);},{timeout:20000,maximumAge:300000});});
+  b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const S=monSac(),k=x.dataset.k,o=S.includes(k);if(o&&S.length===1)return; // au moins un club
+    choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
+  on('accMoi',()=>aller('moi'));on('accSac',()=>aller('sac'));
   on('accIn',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
-  on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller(''));
+  on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();}); // Face ID déjà activé : on explique qu'il reste activé
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
-  on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer();}));
-  on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves();fermer();}));
+  on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
+  on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves();fermer(true);}));
   /* connexion */
   on('accSend',()=>act(async()=>{
     mail=($('accMail').value||'').trim();
@@ -212,7 +263,7 @@ function brancher(b){
   on('accLater',()=>{entre();draw();});
   /* pseudo, retours, contributeur, suppression */
   on('accPsOk',()=>act(async()=>{const p=$('accPseudo').value.trim();if(!p){msg=tt('Choisis un pseudo.');return;}
-    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='';}));
+    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='moi';}));
   const bt=$('accBugT');if(bt)bt.oninput=()=>{bugTxt=bt.value;};
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg=tt('Écris quelques mots.');return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),(document.querySelector('script[data-v]')?.dataset.v)||''].filter(Boolean).join(' · ');
@@ -228,14 +279,16 @@ function brancher(b){
 }
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{},id=profilLocal()?.id;return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===id));}catch(e){return {};}}
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
-// fin de partie sans compte : ouvre directement la connexion (la partie est rangée dans le compte ensuite)
-export function devenirMembre(info){garde=info||{};open('login');}
+// ouvre directement la connexion : à la fin d'une partie sans compte (info = la partie, rangée dans le compte ensuite), ou depuis Découvrir
+export function devenirMembre(info){garde=info||null;open('login');}
 // la page s'affiche tout de suite avec ce que le téléphone sait ; le compte est relu à chaque ouverture et la page n'est redessinée que s'il a changé
-function open(v=''){
-  $('acc').hidden=false;aller(v,!!v);
+function open(v=''){const a=$('acc');gl++;a.classList.remove('part','glis');
+  a.hidden=false;const seul=!v&&!$('pick').hidden&&!calme();aller(v,!!v,!seul);if(seul)glisser(true,()=>{});lirePos();
   if(ON&&(user||!lu&&profilLocal()))refresh().then(()=>{if(!$('acc').hidden&&!busy)draw(true);},e=>console.warn(e));
 }
-$('accX').onclick=()=>{if(view==='ctb')aller('bug');else if(view==='face'){entre();draw();}else if(view&&!direct)aller('');else fermer();};
+$('accX').onclick=()=>{if(view==='face'){entre();draw();}else fermer();};
+// Précédent du navigateur : la page affichée (nav.js). Lire, ou y aller ; se connecter ne laisse pas de trace.
+window.TEE_ACC=v=>{if(v===undefined)return /^(login|code|face)$/.test(view)?'':view;if(!busy)aller(v);};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=()=>open());
 // retour depuis le lien de l'e-mail : la session arrive dans l'adresse de la page
 const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);

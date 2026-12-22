@@ -21,6 +21,7 @@ beach
 blind
 bois
 bords
+both
 bug
 bunk
 bunker
@@ -41,6 +42,8 @@ click
 clu
 club
 code
+conditions
+confidentialite
 cont
 cote
 cotes
@@ -50,13 +53,16 @@ course
 court
 cpt
 cred
+credits
 ctb
 cur
+dec
 decoupe
 decouvrir
 del
 dem
 demo
+denied
 dep
 depart
 der
@@ -104,6 +110,7 @@ glide
 golf
 gps
 grain
+granted
 grass
 gratuit
 gravure
@@ -134,6 +141,7 @@ lg
 lidar
 ligne
 line
+linear
 lisere
 list
 liste
@@ -154,6 +162,7 @@ mi
 mid
 middle
 minor
+moi
 mousse
 mow
 mp
@@ -192,6 +201,7 @@ pointermove
 pointerup
 pointille
 pret
+prompt
 provisoire
 ps
 put
@@ -206,10 +216,12 @@ repeat
 res
 ret
 rev
+reverse
 rive
 rock
 roll
 rough
+sac
 sand
 sauge
 sauves
@@ -228,6 +240,7 @@ spots
 st
 stipple
 sty
+sv
 talus
 tanaka
 tee

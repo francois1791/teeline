@@ -22,6 +22,10 @@ export const estAbonne=p=>!!p&&(['abonne','master'].includes(p.type)||!!p.vip);
 // choix du club : abonnés (master et VIP compris)
 export const peutChoisirClub=estAbonne;
 
+// le sac : les clubs qu'on a, gardés dans ce téléphone (tee.sac) ; sans choix, tous
+export function monSac(){let l=null;try{l=JSON.parse(localStorage.getItem('tee.sac'));}catch(e){}const S=CLUBS.map(c=>c[0]);l=Array.isArray(l)?S.filter(k=>l.includes(k)):[];return l.length?l:S;}
+export function choisirSac(l){try{l.length<CLUBS.length?localStorage.setItem('tee.sac',JSON.stringify(l)):localStorage.removeItem('tee.sac');}catch(e){}}
+
 // parties en attente d'envoi (hors ligne) : { id: {owner, p, c} }
 export const ENVOI='tee.envoi.v1';
 export function enAttente(){try{return JSON.parse(localStorage.getItem(ENVOI))||{};}catch(e){return {};}}
