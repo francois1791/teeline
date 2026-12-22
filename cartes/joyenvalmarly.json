@@ -1,0 +1,41 @@
+{
+ "parcours": "joyenvalmarly",
+ "nom": "Golf de Joyenval · Marly",
+ "lieu": "Chambourcy (Yvelines), France",
+ "site": "https://www.golfdejoyenval.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfdejoyenval.com/fr/parcours/marly",
+  "document": "https://www.golfdejoyenval.com/models/gallerymedia/assets/a//aa8f893588a26_carnet-de-parcours-marly.pdf",
+  "releve_le": "2026-12-21",
+  "note": "Carnet de parcours officiel du club, une page par trou (repères blanc, jaune, bleu, rouge)."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 326, "yellow": 296, "blue": 264, "red": 241},
+  {"n": 2, "par": 5, "hcp": 9, "white": 497, "yellow": 466, "blue": 457, "red": 393},
+  {"n": 3, "par": 3, "hcp": 15, "white": 155, "yellow": 123, "blue": 103, "red": 88},
+  {"n": 4, "par": 5, "hcp": 5, "white": 481, "yellow": 450, "blue": 433, "red": 351},
+  {"n": 5, "par": 4, "hcp": 13, "white": 322, "yellow": 284, "blue": 273, "red": 238},
+  {"n": 6, "par": 4, "hcp": 1, "white": 397, "yellow": 371, "blue": 336, "red": 303},
+  {"n": 7, "par": 4, "hcp": 11, "white": 359, "yellow": 324, "blue": 297, "red": 250},
+  {"n": 8, "par": 3, "hcp": 7, "white": 192, "yellow": 165, "blue": 138, "red": 97},
+  {"n": 9, "par": 4, "hcp": 3, "white": 335, "yellow": 326, "blue": 301, "red": 251},
+  {"n": 10, "par": 4, "hcp": 2, "white": 326, "yellow": 304, "blue": 282, "red": 264},
+  {"n": 11, "par": 3, "hcp": 14, "white": 181, "yellow": 166, "blue": 151, "red": 118},
+  {"n": 12, "par": 4, "hcp": 8, "white": 283, "yellow": 248, "blue": 238, "red": 223},
+  {"n": 13, "par": 4, "hcp": 4, "white": 408, "yellow": 381, "blue": 368, "red": 340},
+  {"n": 14, "par": 4, "hcp": 18, "white": 336, "yellow": 326, "blue": 270, "red": 214},
+  {"n": 15, "par": 4, "hcp": 12, "white": 378, "yellow": 347, "blue": 338, "red": 308},
+  {"n": 16, "par": 5, "hcp": 10, "white": 469, "yellow": 434, "blue": 406, "red": 379},
+  {"n": 17, "par": 3, "hcp": 6, "white": 192, "yellow": 170, "blue": 159, "red": 128},
+  {"n": 18, "par": 5, "hcp": 16, "white": 455, "yellow": 420, "blue": 382, "red": 369}
+ ]
+}

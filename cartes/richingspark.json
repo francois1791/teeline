@@ -1,0 +1,40 @@
+{
+ "parcours": "richingspark",
+ "nom": "Richings Park Golf Club",
+ "lieu": "Iver (Buckinghamshire), Angleterre",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33883-richings-park-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 255, "yellow": 236, "blue": 246, "red": 212},
+  {"n": 2, "par": 3, "hcp": 8, "white": 182, "yellow": 172, "blue": 150, "red": 145},
+  {"n": 3, "par": 5, "hcp": 6, "white": 490, "yellow": 482, "blue": 469, "red": 442},
+  {"n": 4, "par": 4, "hcp": 18, "white": 314, "yellow": 305, "blue": 278, "red": 275},
+  {"n": 5, "par": 4, "hcp": 10, "white": 300, "yellow": 289, "blue": 267, "red": 259},
+  {"n": 6, "par": 3, "hcp": 16, "white": 151, "yellow": 137, "blue": 127, "red": 120},
+  {"n": 7, "par": 4, "hcp": 2, "white": 372, "yellow": 343, "blue": 353, "red": 317},
+  {"n": 8, "par": 4, "hcp": 14, "white": 312, "yellow": 264, "blue": 276, "red": 242},
+  {"n": 9, "par": 4, "hcp": 4, "white": 385, "yellow": 327, "blue": 345, "red": 310},
+  {"n": 10, "par": 3, "hcp": 15, "white": 155, "yellow": 147, "blue": 113, "red": 120},
+  {"n": 11, "par": 4, "hcp": 3, "white": 378, "yellow": 378, "blue": 329, "red": 322},
+  {"n": 12, "par": 4, "hcp": 17, "white": 295, "yellow": 295, "blue": 269, "red": 265},
+  {"n": 13, "par": 4, "hcp": 7, "white": 319, "yellow": 319, "blue": 297, "red": 291},
+  {"n": 14, "par": 3, "hcp": 11, "white": 178, "yellow": 178, "blue": 162, "red": 159},
+  {"n": 15, "par": 4, "hcp": 1, "white": 375, "yellow": 375, "blue": 339, "red": 348},
+  {"n": 16, "par": 4, "hcp": 5, "white": 389, "yellow": 389, "blue": 338, "red": 304},
+  {"n": 17, "par": 5, "hcp": 13, "white": 488, "yellow": 488, "blue": 465, "red": 428},
+  {"n": 18, "par": 4, "hcp": 9, "white": 361, "yellow": 361, "blue": 329, "red": 325}
+ ]
+}

@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
 """Écrit les quatre pages d'information de Tee Line : Crédits, Mentions légales, Confidentialité, Conditions.
 
-    python3 outils/pages/pages_info.py        (depuis la racine du dépôt)
+    python3 outils/pages/pages_info.py              (depuis la racine du dépôt)
+    python3 outils/pages/pages_info.py --controle   (n'écrit rien : dit si les pages ou leur anglais sont à refaire)
 
 Les pages sortent à la racine et dans beta/ (seul le chemin des polices change). Ne pas les corriger à la main :
 changer le texte ici, relancer, puis monter la version du cache (sw.js et beta/sw.js).
-Les textes de licence sont lus dans LICENSE et fonts/OFL.txt."""
-import html, os, re
-ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','')
-MAJ='20 décembre 2026'            # date affichée en bas des pages : à changer à chaque modification du texte
+Les textes de licence sont lus dans LICENSE et fonts/OFL.txt.
+
+Les langues. Le français s'écrit ici, dans T('…') : c'est la référence. L'anglais est dans pages_en.py, rangé par
+texte français, comme beta/langues/en.js pour l'app. Une page porte toutes ses langues et montre celle de l'app :
+elle charge langue.js, donc suit la langue choisie dans les Réglages, sinon le téléphone. Un texte changé ici sans son anglais
+reste en français dans la page anglaise, et ce script le dit à la fin : il n'y a jamais d'anglais périmé en ligne.
+Là où l'app n'a pas langue.js (la racine, tant que la bêta n'y est pas basculée), la page sort en français seul."""
+import html, importlib, json, os, re, sys
+sys.dont_write_bytecode=True      # pas de dossier __pycache__ dans le dépôt
+ICI=os.path.dirname(os.path.abspath(__file__))
+ROOT=os.path.join(ICI,'..','..','')
+sys.path.insert(0,ICI)
+# date affichée en bas de chaque page : changer celle de la page dont le texte français change
+MAJ={'credits.html':'21 décembre 2026','mentions-legales.html':'20 décembre 2026',
+     'confidentialite.html':'21 décembre 2026','conditions.html':'21 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -21,6 +33,33 @@ SOCIETE=dict(nom='FLS', forme='société par actions simplifiée à associé uni
 # SOCIETE=dict(nom='…', forme='SAS', capital='1 000', siege='adresse du siège', rcs='Bayonne', siren='000 000 000',
 #              tva='FR00000000000', tel='+33 …', directeur='Prénom Nom')
 QUI=SOCIETE['nom'] if SOCIETE else EDITEUR
+
+# ------------------------------------------------------------------ Les langues
+# Les langues des pages, en plus du français : un fichier pages_<code>.py chacune (TEXTES, MOIS, DATE, NOTES, VOIR, RETOUR).
+LANGUES=['en']
+MODS={c:importlib.import_module('pages_'+c) for c in LANGUES}
+LG='fr'          # la langue en cours d'écriture
+VUS=[]           # les textes français rencontrés, dans l'ordre des pages
+MANQUES={}       # langue → textes sans traduction
+def T(fr,*v):
+    """Un texte de page : le français tel quel, ou sa traduction dans la langue en cours (à défaut, le français).
+    {0}, {1}… marquent ce qui ne se traduit pas : un lien, une adresse, un nom."""
+    if fr not in VUS: VUS.append(fr)
+    s=fr
+    if LG!='fr':
+        s=MODS[LG].TEXTES.get(fr)
+        if s is None:
+            if fr not in MANQUES.setdefault(LG,[]): MANQUES[LG].append(fr)
+            s=fr
+    return s.format(*v) if v else s
+def date(fichier):
+    """« 21 décembre 2026 », écrit dans la langue en cours."""
+    if LG=='fr': return MAJ[fichier]
+    j,m,a=MAJ[fichier].split(' ')
+    return MODS[LG].DATE.format(j=j,m=MODS[LG].MOIS[m],a=a)
+def tel(n):
+    """Le numéro tel quel en français ; avec l'indicatif de la France pour un lecteur d'un autre pays."""
+    return '+33 '+n[1:] if LG!='fr' and re.fullmatch(r'0\d( \d\d){4}',n) else n
 
 def couler(t):
     """Recolle les lignes d'un texte de licence coupé à 80 colonnes : un paragraphe par ligne, pour qu'il
@@ -84,27 +123,86 @@ BACK='''<script>
 // ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
 document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);});
 </script>'''
+# la même chose pour une page à plusieurs langues : un ‹ par langue, et le lien qui montre l'autre version
+BACK_LANGUES='''<script>
+// ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
+document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);}));
+// « lire la version française » d'une page traduite, et son retour : change la langue montrée, pas le choix fait dans l'app
+document.querySelectorAll('[data-voir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pageLangue(a.getAttribute('data-voir'));scrollTo(0,0);}));
+</script>'''
 CHEV='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
 PAGES=[('credits.html','Crédits'),('mentions-legales.html','Mentions légales'),('confidentialite.html','Confidentialité'),('conditions.html','Conditions')]
 
 def d(titre,corps,ouvert=False): return f'<details{" open" if ouvert else ""}><summary>{titre}</summary><div>{corps}</div></details>'
-def page(fichier,titre_onglet,h1,corps):
-    nav=''.join(f'<a href="{f}"{" aria-current=\"page\"" if f==fichier else ""}>{t}</a>' for f,t in PAGES)
+def P(*textes): return ''.join(f'<p>{t}</p>' for t in textes)
+def UL(*textes): return '<ul>'+''.join(f'<li>{t}</li>' for t in textes)+'</ul>'
+def corps(fichier,h1,contenu,traduite=None,langues=()):
+    """Ce qui se lit dans une langue : l'en-tête, le contenu, les autres pages, le contact.
+    traduite : 'information' (mentions, données) ou 'contrat' (conditions). La version traduite dit en tête qu'elle
+    est une traduction et mène au français ; seul le contrat dit que le français l'emporte en cas d'écart (une
+    information doit être comprise de qui la lit : on ne lui dit pas que seule une autre langue compte).
+    Le français offre alors le retour, montré seulement si l'app est dans cette langue."""
+    nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if f==fichier else '')+f'>{T(t)}</a>' for f,t in PAGES)
+    note=''
+    if traduite and LG!='fr':
+        note=f'<p class="sub">{MODS[LG].NOTES[traduite]} <a href="#" data-voir="fr">{MODS[LG].VOIR}</a></p>\n'
+    elif traduite:
+        note=''.join(f'<p class="sub" data-pour="{c}" lang="{c}"><a href="#" data-voir="{c}">{MODS[c].RETOUR}</a></p>\n' for c in langues)
+    return (f'<header class="top"><a class="back" href="./" aria-label="{T("Retour")}">{CHEV}</a><h1>{h1}</h1></header>\n'
+            f'{note}{contenu}\n'
+            f'<nav class="autres" aria-label="{T("Autres informations")}">{nav}</nav>\n'
+            '<p class="contact">'+T('Contact : {0} · mise à jour le {1}',LIEN_MAIL,date(fichier))+'</p>')
+def document(titres,par_langue):
+    """La page entière. Une seule langue : la page d'avant, en français. Plusieurs : chacune dans son bloc, et
+    un script dans l'en-tête montre celle de l'app avant le premier affichage. Sans script, c'est le français."""
+    if len(par_langue)==1:
+        return f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{titres["fr"]} · Tee Line</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+{CSS}
+</head>
+<body>
+{par_langue["fr"]}
+{BACK}
+</body>
+</html>
+'''
+    codes=list(par_langue)
+    cachees=','.join('html[data-page=%s] [data-lg]:not([data-lg=%s])'%(c,c) for c in codes)
+    retours=''.join('html[data-app=%s] [data-pour=%s]{display:block}'%(c,c) for c in codes if c!='fr')
+    blocs='\n'.join(f'<div data-lg="{c}" lang="{c}">\n{par_langue[c]}\n</div>' for c in codes)
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{titre_onglet} · Tee Line</title>
+<title>{titres["fr"]} · Tee Line</title>
+<script src="langue.js"></script>
+<script>
+// La page porte plusieurs langues et montre celle de l'app (langue.js : le choix du globe, sinon le téléphone).
+(function(){{var L={json.dumps(codes)},T={json.dumps(titres,ensure_ascii=False)},h=document.documentElement,l='fr';
+try{{l=(window.TeeL&&TeeL.langue)||'fr';}}catch(e){{}}
+if(L.indexOf(l)<0)l=L.indexOf('en')<0?'fr':'en';
+h.setAttribute('data-app',l);
+window.pageLangue=function(c){{h.setAttribute('data-page',c);h.lang=c;document.title=T[c]+' · Tee Line';}};
+pageLangue(l);}})();
+</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 {CSS}
+<style>
+/* une seule langue à l'écran ; sans script, le français */
+html:not([data-page]) [data-lg]:not([data-lg=fr]),{cachees}{{display:none}}
+/* le retour vers une traduction ne se montre que si l'app est dans cette langue */
+[data-pour]{{display:none}}{retours}
+</style>
 </head>
 <body>
-<header class="top"><a class="back" href="./" aria-label="Retour">{CHEV}</a><h1>{h1}</h1></header>
-{corps}
-<nav class="autres" aria-label="Autres informations">{nav}</nav>
-<p class="contact">Contact : <a href="mailto:{MAIL}">{MAIL}</a> · mise à jour le {MAJ}</p>
-{BACK}
+{blocs}
+{BACK_LANGUES}
 </body>
 </html>
 '''
@@ -115,138 +213,215 @@ I_TEL=ic('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
 I_NON=ic('<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>')
 I_SUP=ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>')
 ext=lambda u,t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+LIEN_MAIL=f'<a href="mailto:{MAIL}">{MAIL}</a>'
+def ccby(): return ext(T('https://creativecommons.org/licenses/by/4.0/deed.fr'),'CC BY 4.0')    # la licence, lue dans la langue de la page
 
+# Chaque page est une fonction, appelée une fois par langue : elle rend le titre de l'onglet et ce qui se lit.
 # ------------------------------------------------------------------ Crédits
-credits=page('credits.html','Crédits','Crédits',
- '<p class="sub">Tee Line s\'appuie sur des données et des logiciels ouverts. Voici à qui on les doit.</p>'
- +d('Cartes des parcours',
-   f'<p>Les contours des golfs, les greens, les fairways, les bunkers, les plans d\'eau et les lignes de jeu viennent d\'{ext("https://www.openstreetmap.org/copyright","OpenStreetMap")}. © les contributeurs d\'OpenStreetMap. Ces données sont disponibles sous la licence Open Database License (ODbL).</p>'
-   '<p>Là où OpenStreetMap était incomplet, le tracé est complété à la main d\'après les photos aériennes de l\'IGN en France, et d\'après la photo satellite Esri World Imagery à l\'île Maurice.</p>'
-   '<p>Chaque parcours détaille ses sources : dans l\'app, touchez la ligne « © OpenStreetMap · IGN » sous la carte.</p>',True)
- +d('Relief',
-   f'<p><b>France.</b> Le relief, les courbes de niveau, les arbres et les talus sont calculés à partir du LiDAR HD et du RGE ALTI de l\'{ext("https://geoservices.ign.fr/lidarhd","IGN")}, publiés sous {ext("https://www.etalab.gouv.fr/licence-ouverte-open-licence/","Licence Ouverte 2.0")}. Source : IGN, données téléchargées en décembre 2026.</p>'
-   '<p><b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d\'altitude 2021 de la Land Drainage Authority de Maurice.</p>')
- +d('Cartes de score',
-   '<p>Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.</p>'
-   f'<p>Une erreur sur un parcours ? Écrivez à <a href="mailto:{MAIL}">{MAIL}</a>, ou utilisez « Signaler un problème » dans l\'espace membre.</p>')
- +d('Vent',
-   f'<p>Prévisions de {ext("https://api.met.no/","MET Norway")}, l\'Institut météorologique norvégien, sous licence {ext("https://creativecommons.org/licenses/by/4.0/deed.fr","CC BY 4.0")}. Tee Line convertit la vitesse en km/h et rapporte la direction à l\'axe du trou.</p>')
- +d('Clubs de golf',
-   '<p>Tee Line est une application indépendante. Elle n\'est liée à aucun des clubs affichés, et aucun ne la parraine. Les noms des clubs et des parcours servent seulement à désigner les lieux.</p>')
- +d('Licence de Tee Line',
-   f'<p><b>Le code</b> de Tee Line est libre, sous licence MIT. © {DROITS}.</p>'
-   f'<pre>{esc(MIT)}</pre>'
-   f'<p style="margin-top:12px"><b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)")}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l\'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.</p>')
- +d('Logiciels libres utilisés',
-   '<ul><li><b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.</li>'
-   '<li><b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.</li>'
-   '<li><b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.</li></ul>'
-   '<p>Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :</p>'
-   f'<pre>{esc(BSD)}</pre>')
- +d('Polices',
-   f'<p>IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {ext("https://openfontlicense.org/","SIL Open Font License 1.1")}.</p>'
-   f'<pre>{esc(OFL)}</pre>'))
+def credits(langues=()):
+    return T('Crédits'),corps('credits.html',T('Crédits'),
+     '<p class="sub">'+T('Tee Line s\'appuie sur des données et des logiciels ouverts. Voici à qui on les doit.')+'</p>'
+     +d(T('Cartes des parcours'),
+       P(T('Les contours des golfs, les greens, les fairways, les bunkers, les plans d\'eau et les lignes de jeu viennent d\'{0}. © les contributeurs d\'OpenStreetMap. Ces données sont disponibles sous la licence Open Database License (ODbL).',ext("https://www.openstreetmap.org/copyright","OpenStreetMap")),
+         T('Là où OpenStreetMap était incomplet, le tracé est complété à la main d\'après les photos aériennes de l\'IGN en France, de Geobasis NRW, de la Bayerische Vermessungsverwaltung, de GeoBasis-DE / LGB, du LGL, de GeoBasis-DE/M-V, du LVermGeo SH, du LGLN, du GeoSN et du LVermGeoRP en Allemagne, du PNOA en Espagne, de la Direção-Geral do Território au Portugal, et d\'après la photo satellite Esri World Imagery à l\'île Maurice.'),
+         T('Chaque parcours détaille ses sources : dans l\'app, touchez la ligne « © OpenStreetMap · IGN » sous la carte.')),True)
+     +d(T('Relief'),
+       P(T('<b>France.</b> Le relief, les courbes de niveau, les arbres et les talus sont calculés à partir du LiDAR HD et du RGE ALTI de l\'{0}, publiés sous {1}. Source : IGN, données téléchargées en décembre 2026.',ext("https://geoservices.ign.fr/lidarhd","IGN"),ext("https://www.etalab.gouv.fr/licence-ouverte-open-licence/","Licence Ouverte 2.0")),
+         T('<b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d\'altitude 2021 de la Land Drainage Authority de Maurice.'),
+         T('<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d\'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus.',ccby()),
+         T('<b>Portugal.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent de la {0}, sous licence {1} ; le relief est redistribué par {2}. Fonte: Direção-Geral do Território (DGT). Données transformées : Tee Line en tire les courbes de niveau et les talus.',ext("https://www.dgterritorio.gov.pt/","Direção-Geral do Território"),ccby(),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
+         T('<b>Angleterre.</b> Le relief vient des relevés laser de l\'{0}, sous {1}, redistribués par {2}. © Environment Agency copyright and/or database right 2022. Contains public sector information licensed under the Open Government Licence v3.0. Tee Line en tire les courbes de niveau et les talus.',ext("https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc","Environment Agency"),ext("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","Open Government Licence v3.0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
+         T('<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.',ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW"),ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0"),ext("https://www.geodaten.bayern.de","Bayerische Vermessungsverwaltung"),ccby(),ext("https://data.geobasis-bb.de/geobasis/daten/","GeoBasis-DE / LGB"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lgl-bw.de","LGL"),ext("https://www.geoportal-mv.de","GeoBasis-DE/M-V"),ccby(),ext("https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/","Landesamt für Vermessung und Geoinformation Schleswig-Holstein"),ext("https://opendata.lgln.niedersachsen.de","Landesamt für Geoinformation und Landesvermessung Niedersachsen"),ext("https://www.geodaten.sachsen.de","Landesamt für Geobasisinformation Sachsen"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lvermgeo.rlp.de","Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz"))))
+     +d(T('Cartes de score'),
+       P(T('Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.'),
+         T('Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l\'espace membre.',LIEN_MAIL)))
+     +d(T('Vent'),
+       P(T('Prévisions de {0}, l\'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l\'axe du trou.',ext("https://api.met.no/","MET Norway"),ccby())))
+     +d(T('Clubs de golf'),
+       P(T('Tee Line est une application indépendante. Elle n\'est liée à aucun des clubs affichés, et aucun ne la parraine. Les noms des clubs et des parcours servent seulement à désigner les lieux.')))
+     +d(T('Licence de Tee Line'),
+       P(T('<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.',DROITS))
+       +f'<pre>{esc(MIT)}</pre>'
+       +'<p style="margin-top:12px">'+T('<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l\'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.',ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)"))+'</p>')
+     +d(T('Logiciels libres utilisés'),
+       UL(T('<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.'),
+          T('<b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.'),
+          T('<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.'))
+       +P(T('Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :'))
+       +f'<pre>{esc(BSD)}</pre>')
+     +d(T('Polices'),
+       P(T('IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.',ext("https://openfontlicense.org/","SIL Open Font License 1.1")))
+       +f'<pre>{esc(OFL)}</pre>'))
 
 # ------------------------------------------------------------------ Mentions légales
-if SOCIETE:
+def editeur():
+    if not SOCIETE:
+        return P(T('Tee Line est éditée par {0}, à titre non professionnel : l\'app est gratuite et sans publicité.',EDITEUR),
+                 T('Contact : {0}.',LIEN_MAIL),
+                 T('Comme la loi le permet pour un service édité à titre non professionnel, l\'identité complète de l\'éditeur est tenue à la disposition de l\'hébergeur (article 1-1 de la loi du 21 juin 2004 pour la confiance dans l\'économie numérique).'))
     S=SOCIETE
-    EUROS='euro' if S['capital'].replace(' ','').split(',')[0] in ('0','1') else 'euros'      # « 1 euro », « 1 000 euros »
-    EDITEUR_HTML=(f'<p>Tee Line est éditée par <b>{esc(S["nom"])}</b>, {esc(S["forme"])} au capital de {esc(S["capital"])} {EUROS}.</p>'
-      f'<p>Siège social : {esc(S["siege"])}.<br>Registre du commerce et des sociétés de {esc(S["rcs"])}, numéro {esc(S["siren"])}.'
-      +(f'<br>TVA : {esc(S["tva"])}.' if S.get('tva') else '')
-      +f'<br>Téléphone : {esc(S["tel"])}.<br>Email : <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
-      f'<p>Directeur de la publication : {esc(S["directeur"])}.</p>')
-    RESPONSABLE_HTML=f'<p>Le responsable de vos données est {esc(S["nom"])}, {esc(S["forme"])}, {esc(S["siege"])}, l\'éditeur de Tee Line. Pour toute question ou demande : <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
-else:
-    EDITEUR_HTML=(f'<p>Tee Line est éditée par {EDITEUR}, à titre non professionnel : l\'app est gratuite et sans publicité.</p><p>Contact : <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
-      '<p>Comme la loi le permet pour un service édité à titre non professionnel, l\'identité complète de l\'éditeur est tenue à la disposition de l\'hébergeur (article 1-1 de la loi du 21 juin 2004 pour la confiance dans l\'économie numérique).</p>')
-    RESPONSABLE_HTML=f'<p>Le responsable de vos données est {EDITEUR}, l\'éditeur de Tee Line. Pour toute question ou demande : <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
-mentions=page('mentions-legales.html','Mentions légales','Mentions légales',
- d('Éditeur',
-   EDITEUR_HTML,True)
- +d('Hébergement',
-   '<p><b>Le site et l\'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a>.</p>'
-   '<p><b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</p>',True)
- +d('Propriété intellectuelle',
-   '<p>Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.</p>'
-   '<p>Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.</p>')
- +d('Exactitude des cartes',
-   '<p>Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.</p>')
- +d('Vos données',
-   '<p>Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d\'usage de l\'app sont dans les <a href="conditions.html">Conditions</a>.</p>'))
+    euros='euro' if S['capital'].replace(' ','').split(',')[0] in ('0','1') else 'euros'      # « 1 euro », « 1 000 euros »
+    lignes=[T('Siège social : {0}.',esc(S['siege'])),
+            T('Registre du commerce et des sociétés de {0}, numéro {1}.',esc(S['rcs']),esc(S['siren']))]
+    if S.get('tva'): lignes.append(T('TVA : {0}.',esc(S['tva'])))
+    lignes+=[T('Téléphone : {0}.',esc(tel(S['tel']))),T('Email : {0}.',LIEN_MAIL)]
+    return P(T('Tee Line est éditée par <b>{0}</b>, {1} au capital de {2} {3}.',esc(S['nom']),esc(T(S['forme'])),esc(S['capital']),T(euros)),
+             '<br>'.join(lignes),
+             T('Directeur de la publication : {0}.',esc(S['directeur'])))
+def responsable():
+    if not SOCIETE: return P(T('Le responsable de vos données est {0}, l\'éditeur de Tee Line. Pour toute question ou demande : {1}.',EDITEUR,LIEN_MAIL))
+    S=SOCIETE
+    return P(T('Le responsable de vos données est {0}, {1}, {2}, l\'éditeur de Tee Line. Pour toute question ou demande : {3}.',esc(S['nom']),esc(T(S['forme'])),esc(S['siege']),LIEN_MAIL))
+def mentions(langues=()):
+    return T('Mentions légales'),corps('mentions-legales.html',T('Mentions légales'),
+     d(T('Éditeur'),
+       editeur(),True)
+     +d(T('Hébergement'),
+       P(T('<b>Le site et l\'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. {0}.',ext("https://support.github.com","support.github.com")),
+         T('<b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. {0}.',ext("https://supabase.com","supabase.com"))),True)
+     +d(T('Propriété intellectuelle'),
+       P(T('Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.'),
+         T('Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.')))
+     +d(T('Exactitude des cartes'),
+       P(T('Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.')))
+     +d(T('Vos données'),
+       P(T('Tout est expliqué dans la page <a href="confidentialite.html">Confidentialité</a>. Les règles d\'usage de l\'app sont dans les <a href="conditions.html">Conditions</a>.'))),
+     traduite='information',langues=langues)
 
 # ------------------------------------------------------------------ Confidentialité
-conf=page('confidentialite.html','Confidentialité','Vos données',
- ess((I_TEL,'Sans compte, vos parties restent dans le téléphone','Votre position aussi. L\'app télécharge seulement les cartes et le vent du parcours.'),
-     (I_NON,'Ni pub, ni suivi, ni revente','Aucun outil de mesure d\'audience, aucun cookie de suivi.'),
-     (I_SUP,'Tout effacer en un geste','« Supprimer mon compte » efface tout, tout de suite et définitivement.'))
- +d('Qui est responsable',
-   RESPONSABLE_HTML)
- +d('Ce que le compte enregistre','<ul>'
-   '<li><b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.</li>'
-   '<li><b>Votre pseudo</b>, si vous en choisissez un.</li>'
-   '<li><b>Le type de compte</b> (gratuit, abonné, VIP).</li>'
-   '<li><b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.</li>'
-   '<li><b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.</li>'
-   '<li><b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.</li>'
-   '<li><b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.</li>'
-   '<li><b>Votre demande pour devenir contributeur</b>, si vous en faites une.</li>'
-   '<li><b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.</li>'
-   '</ul>')
- +d('Pourquoi, et de quel droit','<ul>'
-   '<li><b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.</li>'
-   '<li><b>Corriger les cartes</b> avec vos signalements et vos relevés : c\'est l\'intérêt légitime de l\'éditeur et des joueurs d\'avoir des cartes justes.</li>'
-   '<li><b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C\'est aussi un intérêt légitime.</li>'
-   '</ul><p>Vos données ne servent à rien d\'autre : pas de publicité, pas de profilage, pas de décision automatique.</p>')
- +d('Ce que Tee Line n\'enregistre pas','<ul>'
-   '<li>Pas de suivi de votre position en continu : la position sert à l\'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.</li>'
-   '<li>Pas de mot de passe.</li>'
-   '<li>Pas de publicité, pas d\'outil de mesure d\'audience, pas de revente de données.</li>'
-   '<li>Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.</li>'
-   '</ul>')
- +d('Qui reçoit les données','<ul>'
-   '<li><b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>, et envoie les emails de connexion.</li>'
-   '<li><b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.</li>'
-   '<li><b>Les autres joueurs</b> ne voient rien de vous.</li>'
-   '</ul><p>Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.</p><p>Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces deux hébergeurs.</p>')
- +d('Hors de l\'Union européenne',
-   '<p>Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.</p>')
- +d('Combien de temps','<ul>'
-   '<li><b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.</li>'
-   '<li><b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s\'effacent.</li>'
-   '<li><b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.</li>'
-   '</ul><p>Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.</p>')
- +d('Vos droits',
-   f'<p>Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à <a href="mailto:{MAIL}">{MAIL}</a>. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>'))
+def conf(langues=()):
+    return T('Confidentialité'),corps('confidentialite.html',T('Vos données'),
+     ess((I_TEL,T('Sans compte, vos parties restent dans le téléphone'),T('Votre position aussi. L\'app télécharge seulement les cartes et le vent du parcours.')),
+         (I_NON,T('Ni pub, ni suivi, ni revente'),T('Aucun outil de mesure d\'audience, aucun cookie de suivi.')),
+         (I_SUP,T('Tout effacer en un geste'),T('« Supprimer mon compte » efface tout, tout de suite et définitivement.')))
+     +d(T('Qui est responsable'),
+       responsable())
+     +d(T('Ce que le compte enregistre'),UL(
+       T('<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
+       T('<b>Votre pseudo</b>, si vous en choisissez un.'),
+       T('<b>Le type de compte</b> (gratuit, abonné, VIP).'),
+       T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
+       T('<b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.'),
+       T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.'),
+       T('<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.'),
+       T('<b>Votre demande pour devenir contributeur</b>, si vous en faites une.'),
+       T('<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.')))
+     +d(T('Pourquoi, et de quel droit'),UL(
+       T('<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.'),
+       T('<b>Corriger les cartes</b> avec vos signalements et vos relevés : c\'est l\'intérêt légitime de l\'éditeur et des joueurs d\'avoir des cartes justes.'),
+       T('<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C\'est aussi un intérêt légitime.'))
+       +P(T('Vos données ne servent à rien d\'autre : pas de publicité, pas de profilage, pas de décision automatique.')))
+     +d(T('Ce que Tee Line n\'enregistre pas'),UL(
+       T('Pas de suivi de votre position en continu : la position sert à l\'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.'),
+       T('Pas de mot de passe.'),
+       T('Pas de publicité, pas d\'outil de mesure d\'audience, pas de revente de données.'),
+       T('Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.')))
+     +d(T('Qui reçoit les données'),UL(
+       T('<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.'),
+       T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.'),
+       T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
+       T('<b>Les autres joueurs</b> ne voient rien de vous.'))
+       +P(T('Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.'),
+          T('Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces trois prestataires.')))
+     +d(T('Hors de l\'Union européenne'),
+       P(T('Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.')))
+     +d(T('Combien de temps'),UL(
+       T('<b>Compte, parties, messages, relevés</b> : tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») les efface immédiatement et définitivement.'),
+       T('<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s\'effacent.'),
+       T('<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.'))
+       +P(T('Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.')))
+     +d(T('Vos droits'),
+       P(T('Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à {0}. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, ou l\'autorité de protection des données du pays où vous vivez.',LIEN_MAIL))),
+     traduite='information',langues=langues)
 
 # ------------------------------------------------------------------ Conditions
-cond=page('conditions.html','Conditions','Conditions d\'utilisation',
- '<p class="sub">Les règles du jeu de Tee Line, en clair. Utiliser l\'app, c\'est les accepter.</p>'
- +d('Le service',
-   '<p>Tee Line affiche la carte de parcours de golf, la distance au drapeau avec le GPS du téléphone, et garde vos parties. L\'app est éditée par '+esc(QUI)+'. Elle est gratuite et s\'utilise sans compte.</p>',True)
- +d('Le compte',
-   '<p>Le compte est facultatif. Il sert à garder vos parties et vos statistiques d\'un appareil à l\'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.</p>'
-   '<p>Si vous avez moins de 15 ans, demandez l\'accord d\'un parent avant de créer un compte.</p>'
-   '<p>Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L\'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.</p>')
- +d('Sur le parcours',
-   '<p>Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.</p>'
-   '<p>Regardez autour de vous avant de jouer : l\'app ne voit ni les autres joueurs, ni les travaux, ni l\'orage.</p>'
-   '<p>En compétition, vérifiez que l\'usage d\'un appareil de mesure est autorisé par le règlement.</p>')
- +d('Vos contributions',
-   '<p>Quand vous signalez une erreur ou envoyez un relevé de départ ou de drapeau, vous acceptez qu\'il serve à corriger les cartes et qu\'il soit publié avec elles sous la licence ouverte ODbL (voir les <a href="credits.html">Crédits</a>). Envoyez seulement des relevés que vous avez faits vous-même.</p>')
- +d('Ce qui n\'est pas permis',
-   '<p>Chercher à accéder aux données d\'autres joueurs, perturber le service, ou envoyer de faux relevés.</p>'
-   '<p>Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.</p>')
- +d('Disponibilité et responsabilité',
-   '<p>Tee Line est fournie telle quelle. L\'éditeur fait de son mieux pour qu\'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s\'interrompre, changer ou s\'arrêter.</p>'
-   '<p>L\'éditeur ne peut pas être tenu responsable d\'un score, d\'une balle perdue ou d\'un dommage lié à une distance ou une carte inexacte. Rien dans ces conditions ne retire les droits que la loi vous donne.</p>')
- +d('Changements',
-   '<p>Ces conditions peuvent évoluer avec l\'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l\'app.</p>')
- +d('Droit applicable',
-   '<p>Ces conditions suivent le droit français. En cas de désaccord, écrivez d\'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents, dans le respect des règles qui protègent les consommateurs.</p>'))
+def cond(langues=()):
+    return T('Conditions'),corps('conditions.html',T('Conditions d\'utilisation'),
+     '<p class="sub">'+T('Les règles du jeu de Tee Line, en clair. Utiliser l\'app, c\'est les accepter.')+'</p>'
+     +d(T('Le service'),
+       P(T('Tee Line affiche la carte de parcours de golf, la distance au drapeau avec le GPS du téléphone, et garde vos parties. L\'app est éditée par {0}. Elle est gratuite et s\'utilise sans compte.',esc(QUI))),True)
+     +d(T('Le compte'),
+       P(T('Le compte est facultatif. Il sert à garder vos parties et vos statistiques d\'un appareil à l\'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.'),
+         T('Si vous avez moins de 16 ans, demandez l\'accord d\'un parent avant de créer un compte.'),
+         T('Vous pouvez supprimer votre compte à tout moment, dans « Mon compte ». L\'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.')))
+     +d(T('Sur le parcours'),
+       P(T('Les cartes, les distances, le relief et le vent sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS (souvent 3 à 10 mètres). Les repères du club, ses règles locales et les consignes de sécurité priment toujours.'),
+         T('Regardez autour de vous avant de jouer : l\'app ne voit ni les autres joueurs, ni les travaux, ni l\'orage.'),
+         T('En compétition, vérifiez que l\'usage d\'un appareil de mesure est autorisé par le règlement.')))
+     +d(T('Vos contributions'),
+       P(T('Quand vous signalez une erreur ou envoyez un relevé de départ ou de drapeau, vous acceptez qu\'il serve à corriger les cartes et qu\'il soit publié avec elles sous la licence ouverte ODbL (voir les <a href="credits.html">Crédits</a>). Envoyez seulement des relevés que vous avez faits vous-même.')))
+     +d(T('Ce qui n\'est pas permis'),
+       P(T('Chercher à accéder aux données d\'autres joueurs, perturber le service, ou envoyer de faux relevés.'),
+         T('Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.')))
+     +d(T('Disponibilité et responsabilité'),
+       P(T('Tee Line est fournie telle quelle. L\'éditeur fait de son mieux pour qu\'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s\'interrompre, changer ou s\'arrêter.'),
+         T('L\'éditeur ne peut pas être tenu responsable d\'un score, d\'une balle perdue ou d\'un dommage lié à une distance ou une carte inexacte. Cette limite ne joue pas en cas de faute lourde ou intentionnelle de l\'éditeur, ni pour un dommage corporel dû à sa faute, ni dans les cas où la loi interdit de limiter la responsabilité. Rien dans ces conditions ne retire les droits que la loi vous donne.')))
+     +d(T('Changements'),
+       P(T('Ces conditions peuvent évoluer avec l\'app. La date de mise à jour est en bas de page. Si un changement est important, il est annoncé dans l\'app.')))
+     +d(T('Droit applicable'),
+       P(T('Ces conditions suivent le droit français. En cas de désaccord, écrivez d\'abord au contact ci-dessous : la plupart des problèmes se règlent ainsi. À défaut, les tribunaux français sont compétents. Si vous êtes un consommateur et vivez dans un autre pays, vous gardez la protection des règles impératives de ce pays et vous pouvez aussi saisir les tribunaux du lieu où vous vivez.'))),
+     traduite='contrat',langues=langues)
 
-for nom,txt in (('credits.html',credits),('mentions-legales.html',mentions),('confidentialite.html',conf),('conditions.html',cond)):
-    open(ROOT+nom,'w',encoding='utf-8').write(txt)
+# ------------------------------------------------------------------ Contrôle des traductions
+# Les règles d'écriture de chaque langue, les mêmes que pour l'app (outils/langues/controler.mjs).
+REGLES={'en':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ “ ”'),(r'[«»]','guillemets français « », écrire “ ”'),
+              (r'[ \u00a0\u202f][:;?!%]','espace avant : ; ? ! ou %'),(r'\d,\d(?!\d{2}\b)','virgule décimale, écrire un point')]}
+def fautes_de(c,fr,t):
+    """Ce qui cloche dans la traduction t du texte fr : cases {n} ou balises différentes, écriture de la langue."""
+    f=[]
+    cases=lambda s: sorted(set(re.findall(r'\{\d+\}',s)))
+    balises=lambda s: sorted(re.findall(r'<[^>]*>',s))
+    if cases(fr)!=cases(t): f.append('les cases {0}, {1}… ne sont pas celles du français')
+    if balises(fr)!=balises(t): f.append('les balises ne sont pas celles du français')
+    nu=re.sub(r'<[^>]*>','',t)
+    if not re.match(r'https?://',t): f+=[m for r,m in REGLES.get(c,[]) if re.search(r,nu)]
+    return f
+
+# ------------------------------------------------------------------ Écriture
+FABRIQUES=[('credits.html',credits),('mentions-legales.html',mentions),('confidentialite.html',conf),('conditions.html',cond)]
+def fabriquer(fabrique,langues):
+    """La page en français et dans les langues données, avec le chemin des polices de la racine."""
+    global LG
+    titres={}; par_langue={}
+    for LG in ['fr']+list(langues): titres[LG],par_langue[LG]=fabrique(langues)
+    LG='fr'
+    txt=document(titres,par_langue)
     assert txt.count('href="fonts/fonts.css"')==1
-    open(ROOT+'beta/'+nom,'w',encoding='utf-8').write(txt.replace('href="fonts/fonts.css"','href="../fonts/fonts.css"'))
-    print(nom,len(txt),'octets')
+    return txt
+def main():
+    controle='--controle' in sys.argv
+    a_refaire=[]
+    for dossier,polices in (('','fonts/fonts.css'),('beta/','../fonts/fonts.css')):
+        # la page parle les langues de l'app posée à côté d'elle : sans langue.js, le français seul
+        langues=LANGUES if os.path.exists(ROOT+dossier+'langue.js') else []
+        for nom,fabrique in FABRIQUES:
+            txt=fabriquer(fabrique,langues).replace('href="fonts/fonts.css"',f'href="{polices}"')
+            chemin=ROOT+dossier+nom
+            if controle:
+                if not os.path.exists(chemin) or open(chemin,encoding='utf-8').read()!=txt: a_refaire.append(dossier+nom)
+            else:
+                open(chemin,'w',encoding='utf-8').write(txt)
+                print(dossier+nom,len(txt),'octets,',' + '.join(['français']+list(langues)))
+    # ce qui manque à une langue, ce qu'elle garde pour rien, et ce qui y est mal écrit
+    ok=True
+    for c in LANGUES:
+        manques=MANQUES.get(c,[]); perdus=[k for k in MODS[c].TEXTES if k not in VUS]
+        fautes=[f'{m} : {t!r}' for k,t in MODS[c].TEXTES.items() if k in VUS for m in fautes_de(c,k,t)]
+        if fautes:
+            ok=False
+            print(f'\n{c} : {len(fautes)} traduction(s) à corriger dans outils/pages/pages_{c}.py :')
+            for f in fautes: print('   '+f)
+        if manques:
+            ok=False
+            print(f'\n{c} : {len(manques)} texte(s) sans traduction dans outils/pages/pages_{c}.py. En attendant, la page les montre en français :')
+            for k in manques: print('   '+repr(k))
+        if perdus:
+            ok=False
+            print(f'\n{c} : {len(perdus)} traduction(s) de outils/pages/pages_{c}.py ne servent plus (leur texte français a changé ou disparu) :')
+            for k in perdus: print('   '+repr(k))
+    if a_refaire:
+        ok=False
+        print('\nPages à refaire (python3 outils/pages/pages_info.py) : '+', '.join(a_refaire))
+    if ok and controle: print('Pages d\'information : à jour, tout est traduit ('+', '.join(LANGUES)+').')
+    sys.exit(1 if controle and not ok else 0)
+if __name__=='__main__': main()

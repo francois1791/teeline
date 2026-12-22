@@ -1,0 +1,38 @@
+{
+ "id": "richingspark",
+ "nom": "Richings Park Golf Club",
+ "club_court": "Richings Park",
+ "court": "Richings Park",
+ "ville": "Iver",
+ "zone": "Buckinghamshire",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfRichingspark",
+ "osm": {
+  "fichier": "richings-park-golf-and-country-club-w23294627.osm",
+  "way": "23294627"
+ },
+ "trous": {
+  "1": "684861106",
+  "2": "683668221",
+  "3": "683668230",
+  "4": "683776465",
+  "5": "683776474",
+  "6": "683776478",
+  "7": "683501842",
+  "8": "683776494",
+  "9": "683977586",
+  "10": "684861107",
+  "11": "684414915",
+  "12": "684414921",
+  "13": "684414927",
+  "14": "684414935",
+  "15": "684414954",
+  "16": "684414953",
+  "17": "684414958",
+  "18": "684414966"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+441753655352"
+}

@@ -1,0 +1,38 @@
+{
+ "parcours": "hamptoncourt",
+ "nom": "Hampton Court Palace Golf Club",
+ "lieu": "Kingston upon Thames (Grand Londres), Angleterre",
+ "site": "https://www.hamptoncourtgolf.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33176-hampton-court-palace-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 348, "yellow": 299},
+  {"n": 2, "par": 4, "hcp": 13, "white": 309, "yellow": 297},
+  {"n": 3, "par": 4, "hcp": 17, "white": 294, "yellow": 277},
+  {"n": 4, "par": 4, "hcp": 3, "white": 309, "yellow": 305},
+  {"n": 5, "par": 5, "hcp": 11, "white": 463, "yellow": 403},
+  {"n": 6, "par": 4, "hcp": 1, "white": 363, "yellow": 355},
+  {"n": 7, "par": 4, "hcp": 5, "white": 318, "yellow": 265},
+  {"n": 8, "par": 3, "hcp": 15, "white": 139, "yellow": 98},
+  {"n": 9, "par": 4, "hcp": 9, "white": 336, "yellow": 328},
+  {"n": 10, "par": 4, "hcp": 2, "white": 357, "yellow": 351},
+  {"n": 11, "par": 4, "hcp": 18, "white": 270, "yellow": 266},
+  {"n": 12, "par": 3, "hcp": 6, "white": 182, "yellow": 118},
+  {"n": 13, "par": 4, "hcp": 12, "white": 313, "yellow": 307},
+  {"n": 14, "par": 5, "hcp": 14, "white": 435, "yellow": 388},
+  {"n": 15, "par": 4, "hcp": 4, "white": 351, "yellow": 255},
+  {"n": 16, "par": 4, "hcp": 10, "white": 351, "yellow": 313},
+  {"n": 17, "par": 3, "hcp": 16, "white": 130, "yellow": 120},
+  {"n": 18, "par": 4, "hcp": 8, "white": 394, "yellow": 310}
+ ]
+}

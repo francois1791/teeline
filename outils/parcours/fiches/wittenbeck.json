@@ -1,0 +1,40 @@
+{
+ "id": "wittenbeck",
+ "nom": "Ostsee Golf Resort Wittenbeck",
+ "parcours": "Eikhof",
+ "club_court": "Wittenbeck",
+ "court": "Wittenbeck",
+ "ville": "Wittenbeck",
+ "zone": "Mecklembourg-Poméranie-Occidentale",
+ "pays": "Allemagne",
+ "region": "Mecklembourg-Poméranie-Occidentale",
+ "cle": "golfWittenbeck",
+ "osm": {
+  "fichier": "ostsee-golf-resort-wittenbeck-w51675886.osm",
+  "way": "51675886"
+ },
+ "trous": {
+  "1": "261424015",
+  "2": "261424014",
+  "3": "589906927",
+  "4": "589906926",
+  "5": "589906925",
+  "6": "589907500",
+  "7": "589907765",
+  "8": "589907764",
+  "9": "589907763",
+  "10": "589908125",
+  "11": "589908124",
+  "12": "589908563",
+  "13": "589908562",
+  "14": "589909014",
+  "15": "991637824",
+  "16": "991637823",
+  "17": "589909368",
+  "18": "589909365"
+ },
+ "relief": "mv",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+4938293410090"
+}

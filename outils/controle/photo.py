@@ -3,7 +3,9 @@ import sys,os,json,math,subprocess,re
 import numpy as np,cv2
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/';SOR=os.environ.get('TEE_CONTROLE','/tmp/controle/');OUT=SOR+'ph/';os.makedirs(OUT,exist_ok=True)
 FILES={'phare':'data.json'}
+sys.path.insert(0,R+'outils/lidar');import sources;SRC_IGN=sources.IGN['photo'];PHOTO={}   # la photo suit la source du dernier parcours chargé (fiche : relief)
 def load(cid):
+    PHOTO['S']=sources.de_la_fiche(cid);PHOTO['u']=PHOTO['S']['photo']
     D=json.load(open(R+FILES.get(cid,f'data-{cid}.json')));return D
 def bbox(D,m=60):
     xs=[];zs=[]
@@ -14,6 +16,7 @@ def bbox(D,m=60):
         for x,z in h['p']:xs.append(x);zs.append(z)
     return min(xs)-m,min(zs)-m,max(xs)+m,max(zs)+m
 def fetch(D,x0,z0,x1,z1,res,src):
+    PH=PHOTO.get('u') or SRC_IGN
     pr=D['proj'];lon=lambda x:pr['lon0']+x/pr['mx'];lat=lambda z:pr['lat0']-z/pr['my']
     WP=int(round((x1-x0)/res));HP=int(round((z1-z0)/res));im=np.zeros((HP,WP,3),np.uint8);T=1800
     for y in range(0,HP,T):
@@ -21,7 +24,8 @@ def fetch(D,x0,z0,x1,z1,res,src):
             w=min(T,WP-x);h=min(T,HP-y)
             w0=lon(x0+x*res);e0=lon(x0+(x+w)*res);n0=lat(z0+y*res);s0=lat(z0+(y+h)*res)
             ua=f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox={w0},{s0},{e0},{n0}&bboxSR=4326&imageSR=4326&size={w},{h}&format=jpg&f=image'
-            u=f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s0},{w0},{n0},{e0}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg'
+            if PH=='module' and src!='esri':im[y:y+h,x:x+w]=sources.photo(PHOTO['S'],s0,w0,n0,e0,w,h);continue
+            u=PH.format(s=s0,w=w0,n=n0,e=e0,W=w,H=h)
             t=None;tmp=f'{SOR}t{os.getpid()}.jpg'
             for k in range(4):
                 subprocess.run(['curl','-s','--max-time','90',ua if src=='esri' else u,'-o',tmp]);t=cv2.imread(tmp)

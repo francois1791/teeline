@@ -5,6 +5,7 @@
 
 Écrit ou remplace, pour chaque parcours :
   - son entrée dans COURSES (beta/index.html), rangée avant les parcours de l'île Maurice ;
+  - le téléphone de l'accueil du golf dans TEL (beta/index.html), si la fiche porte `tel` ;
   - la taille de son fichier de données dans la table de getJSON (barre de chargement) ;
   - sa ligne dans beta/parcours.js (par de chaque trou), dans FICHIER et COURT de beta/statistiques.js, dans FICHIER de beta/vip.js.
 On peut relancer autant de fois qu'on veut. Reste à faire à la main : la version du cache (beta/sw.js et sw.js), le lot dans
@@ -15,6 +16,7 @@ court, ville, zone, cle (préfixe des réglages gardés dans le téléphone), pr
 import sys, os, re, json
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.normpath(ICI + '/../..')
+sys.path.insert(0, RAC + '/outils/lidar'); import sources
 FR = dict(white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange', black='noir')
 FRP = dict(white='blancs', yellow='jaunes', blue='bleus', red='rouges', orange='orange')
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
@@ -35,6 +37,7 @@ def liste(mots):
 
 def entree(cid):
     F = json.load(open(f'{ICI}/fiches/{cid}.json', encoding='utf-8'))
+    if F.get('attente'): raise SystemExit(f"{cid} : en attente. {F['attente']}")
     D = json.load(open(f'{RAC}/data-{cid}.json', encoding='utf-8'))
     K = json.load(open(f'{RAC}/cartes/{cid}.json', encoding='utf-8'))
     H = sorted(D['holes'], key=lambda h: h['n']); nh = len(H); par = sum(h['par'] for h in H)
@@ -46,7 +49,8 @@ def entree(cid):
     sub = f'{ville} · {club} · {nh} trous · par {par}' if parc else f'{ville} · {nh} trous · par {par}'
     kinds = {a['k'] for a in D['areas']}
     quoi = ['Greens'] + [n for k, n in (('tee', 'départs'), ('bunker', 'bunkers'), ('fairway', 'fairways'), ('water', "obstacles d'eau")) if k in kinds]
-    notes = ["Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m)."]
+    S = sources.SOURCES.get(F.get('relief'), sources.IGN)
+    notes = [S['relief']]
     notes.append(f"{', '.join(quoi)} et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL)." + (' ' + F['note_trace'] if F.get('note_trace') else ''))
     coul = ', '.join(FR[c] for c in tees)
     a, m, j = K['source']['releve_le'].split('-'); date = f'{int(j)} {MOIS[int(m) - 1]} {a}'
@@ -67,8 +71,9 @@ def entree(cid):
     pr = D['proj']
     l1 = (f" {cid}:{{ll:[{pr['lat0']:.5f},{pr['lon0']:.5f}],lidar:'lidar/{cid}/',nh:{nh},par:{par},len:{js(milliers(total) + ' m')},lenT:{js(FRP[main])},"
           f"full:{js(club)},zone:{js(F['zone'])},pk:{js(pk)},file:'data-{cid}.json',name:{js(parc or club)},short:{js(court)},sub:{js(sub)},"
-          f"key:{js(F['cle'])},tees:[{','.join(js(t) for t in tees)}],main:{js(main)},")
-    l2 = '  notes:[' + ','.join(js(n) for n in notes) + ']},'
+          f"key:{js(F['cle'])},tees:[{','.join(js(t) for t in tees)}],main:{js(main)},"
+          + ''.join(f"{k}:{js(F[k])}," for k in ('pays', 'region') if F.get(k)))   # hors de France : pays et région forcés
+    l2 = '  ' + (f"cr:{js(S['cr'])}," if S['cr'] else '') + 'notes:[' + ','.join(js(n) for n in notes) + ']},'
     return F, D, l1 + '\n' + l2, [h['par'] for h in H]
 
 
@@ -104,6 +109,14 @@ def main():
         ss = remplacer_dict(ss, 'const FICHIER={', cid, js(f'data-{cid}.json')); ss = remplacer_dict(ss, 'const COURT={', cid, js(F['court']))
         sv = remplacer_dict(sv, 'const FICHIER={', cid, js(f'data-{cid}.json'))
         print(f"{cid} : {F['court']} ({F['zone']}), {len(pars)} trous, par {sum(pars)}, données {taille} octets")
+        if F.get('tel'):
+            # Téléphone de l'accueil du golf (format +33…), rangé dans TEL sous le nom du golf.
+            assert re.fullmatch(r'\+\d[\d ]{7,16}', F['tel']), 'tel : indicatif complet, par exemple +33559037180'
+            golf = F['nom'].split(' · ')[0]; i = s.index('const TEL={') + 11; j = s.index('};', i); cle = js(golf) + ':'
+            corps = s[i:j]; k = corps.find(cle)
+            if k >= 0: corps = re.sub(re.escape(cle) + r"'[^']*'", lambda m: cle + js(F['tel']), corps, count=1)
+            else: corps += ',' + cle + js(F['tel'])
+            s = s[:i] + corps + s[j:]
         if essai: print(bloc)
     if not essai:
         for q, t in ((p, s), (pj, sj), (ps, ss), (pv, sv)): open(q, 'w', encoding='utf-8').write(t)

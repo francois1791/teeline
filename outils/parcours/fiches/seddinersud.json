@@ -1,0 +1,39 @@
+{
+ "id": "seddinersud",
+ "nom": "Golf- und Country Club Seddiner See",
+ "parcours": "Südplatz",
+ "club_court": "Seddiner See",
+ "court": "Seddiner See Süd",
+ "ville": "Michendorf",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "cle": "golfSeddinerSud",
+ "osm": {
+  "fichier": "golf-und-country-club-seddiner-see-w31720925.osm",
+  "way": "31720925"
+ },
+ "trous": {
+  "1": "1164796375",
+  "2": "1526674576",
+  "3": "1526674601",
+  "4": "1526674619",
+  "5": "1526674545",
+  "6": "1526674600",
+  "7": "1526674632",
+  "8": "1526674638",
+  "9": "1526674598",
+  "10": "1526674571",
+  "11": "1526674552",
+  "12": "1526674587",
+  "13": "1526674625",
+  "14": "1526674616",
+  "15": "1526674580",
+  "16": "1526674568",
+  "17": "1526674594",
+  "18": "1526674636"
+ },
+ "relief": "brandenburg",
+ "tel": "+49332057320",
+ "borner_departs": true
+}

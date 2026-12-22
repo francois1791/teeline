@@ -1,0 +1,40 @@
+{
+ "id": "waltonheathold",
+ "nom": "Walton Heath Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Walton Heath",
+ "court": "Walton Heath Old",
+ "ville": "Walton-on-the-Hill",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfWaltonheathold",
+ "osm": {
+  "fichier": "walton-heath-golf-course-w22084377.osm",
+  "way": "22084377"
+ },
+ "trous": {
+  "1": "1095315735",
+  "2": "1095315736",
+  "3": "1095315737",
+  "4": "1095315738",
+  "5": "1095315739",
+  "6": "1095315740",
+  "7": "1095315741",
+  "8": "1095315742",
+  "9": "1095315743",
+  "10": "1095315744",
+  "11": "1095315745",
+  "12": "1095315746",
+  "13": "1095315747",
+  "14": "1095315748",
+  "15": "1095315749",
+  "16": "1095315750",
+  "17": "1095315751",
+  "18": "1095315752"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441737812152"
+}

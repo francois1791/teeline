@@ -1,0 +1,38 @@
+{
+ "id": "hamptoncourt",
+ "nom": "Hampton Court Palace Golf Club",
+ "club_court": "Hampton Court Palace",
+ "court": "Hampton Court Palace",
+ "ville": "Kingston upon Thames",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfHamptoncourt",
+ "osm": {
+  "fichier": "hampton-court-palace-golf-club-w293556109.osm",
+  "way": "293556109"
+ },
+ "trous": {
+  "1": "675520476",
+  "2": "675520485",
+  "3": "675559568",
+  "4": "613850671",
+  "5": "675560167",
+  "6": "675560747",
+  "7": "675678461",
+  "8": "675871352",
+  "9": "613850667",
+  "10": "675695431",
+  "11": "613866363",
+  "12": "675696312",
+  "13": "675729060",
+  "14": "675729067",
+  "15": "675730665",
+  "16": "675730678",
+  "17": "675730688",
+  "18": "675730698"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "tel": "+442089772423"
+}

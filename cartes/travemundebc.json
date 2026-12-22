@@ -1,0 +1,38 @@
+{
+ "parcours": "travemundebc",
+ "nom": "Lübeck-Travemünder Golf-Klub · B + C",
+ "lieu": "Travemünde, Lübeck (Schleswig-Holstein), Allemagne",
+ "site": "https://www.ltgk.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31746-luebeck-travemuender-golf-club-b-course",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur deux pages publiques (boucles B et C), en yards convertis en mètres (totaux des pages : B 3099 / 2653 m, C 3005 / 2656 m). Les handicaps publiés valent pour chaque boucle de 9 trous : ceux de la boucle B sont gardés (impairs), ceux de la boucle C sont décalés d'un rang (pairs). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 1, "yellow": 501, "red": 452},
+  {"n": 2, "par": 4, "hcp": 5, "yellow": 371, "red": 306},
+  {"n": 3, "par": 5, "hcp": 9, "yellow": 482, "red": 398},
+  {"n": 4, "par": 3, "hcp": 17, "yellow": 162, "red": 126},
+  {"n": 5, "par": 4, "hcp": 3, "yellow": 350, "red": 288},
+  {"n": 6, "par": 4, "hcp": 7, "yellow": 281, "red": 235},
+  {"n": 7, "par": 5, "hcp": 11, "yellow": 447, "red": 405},
+  {"n": 8, "par": 4, "hcp": 13, "yellow": 334, "red": 297},
+  {"n": 9, "par": 3, "hcp": 15, "yellow": 161, "red": 146},
+  {"n": 10, "par": 4, "hcp": 14, "yellow": 349, "red": 301},
+  {"n": 11, "par": 3, "hcp": 18, "yellow": 136, "red": 129},
+  {"n": 12, "par": 5, "hcp": 2, "yellow": 526, "red": 443},
+  {"n": 13, "par": 4, "hcp": 10, "yellow": 303, "red": 267},
+  {"n": 14, "par": 3, "hcp": 12, "yellow": 190, "red": 176},
+  {"n": 15, "par": 4, "hcp": 4, "yellow": 338, "red": 295},
+  {"n": 16, "par": 4, "hcp": 6, "yellow": 349, "red": 305},
+  {"n": 17, "par": 5, "hcp": 16, "yellow": 448, "red": 393},
+  {"n": 18, "par": 4, "hcp": 8, "yellow": 366, "red": 347}
+ ]
+}

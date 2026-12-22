@@ -1,0 +1,39 @@
+{
+ "id": "lareservasotogrande",
+ "nom": "La Reserva Club Sotogrande",
+ "club_court": "La Reserva",
+ "court": "La Reserva",
+ "ville": "San Roque",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfLareservasotogrande",
+ "osm": {
+  "fichier": "la-reserva-golf-club-w237391514.osm",
+  "way": "237391514"
+ },
+ "trous": {
+  "1": "1333221547",
+  "2": "1333221526",
+  "3": "1087253657",
+  "4": "1087253658",
+  "5": "1333221545",
+  "6": "1333221527",
+  "7": "1087253648",
+  "8": "1087253638",
+  "9": "1087253622",
+  "10": "1333200485",
+  "11": "1333221535",
+  "12": "1333221540",
+  "13": "1333221541",
+  "14": "1333221542",
+  "15": "1087926730",
+  "16": "1333221537",
+  "17": "1087926732",
+  "18": "1333221544"
+ },
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true,
+ "tel": "+34956785252"
+}

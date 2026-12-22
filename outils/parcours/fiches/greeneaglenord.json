@@ -1,0 +1,40 @@
+{
+ "id": "greeneaglenord",
+ "parcours": "Porsche Nord Course",
+ "court": "Green Eagle Nord",
+ "cle": "golfGreenEagleNord",
+ "osm": {
+  "fichier": "green-eagle-r2674922.osm",
+  "rel": "2674922"
+ },
+ "trous": {
+  "1": "609338001",
+  "18": "609338547",
+  "17": "609338548",
+  "16": "609338550",
+  "15": "609338551",
+  "14": "609338552",
+  "13": "609338553",
+  "12": "609338554",
+  "11": "609338555",
+  "10": "609338556",
+  "9": "609338557",
+  "8": "609338558",
+  "7": "609338559",
+  "6": "609338560",
+  "5": "609338561",
+  "4": "609338562",
+  "3": "609338563",
+  "2": "609338565"
+ },
+ "nom": "Green Eagle Golf Courses",
+ "club_court": "Green Eagle",
+ "ville": "Winsen (Luhe)",
+ "zone": "Basse-Saxe",
+ "pays": "Allemagne",
+ "region": "Basse-Saxe",
+ "relief": "ni",
+ "tel": "+494171782241",
+ "hors_contour": true,
+ "borner_departs": true
+}

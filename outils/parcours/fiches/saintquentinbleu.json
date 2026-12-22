@@ -1,0 +1,17 @@
+{
+ "id": "saintquentinbleu",
+ "nom": "Golf Bluegreen Saint-Quentin-en-Yvelines",
+ "parcours": "Bleu",
+ "club_court": "Saint-Quentin",
+ "court": "Saint-Quentin Bleu",
+ "ville": "Trappes",
+ "zone": "Yvelines",
+ "cle": "golfSaintQuentinBleu",
+ "osm": {
+  "fichier": "golf-de-saint-quentin-en-yvelines-w22673458.osm",
+  "way": "22673458"
+ },
+ "parcours_osm": "Bleu",
+ "borner_departs": true,
+ "tel": "+33130508640"
+}

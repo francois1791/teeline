@@ -1,0 +1,40 @@
+{
+ "id": "lacalaamerica",
+ "nom": "La Cala Resort",
+ "ville": "Mijas",
+ "tel": "+34952669016",
+ "parcours": "Campo América",
+ "club_court": "La Cala",
+ "court": "La Cala América",
+ "cle": "golfLacalaamerica",
+ "osm": {
+  "fichier": "la-cala-resort-r3308721.osm",
+  "way": "170984725"
+ },
+ "trous": {
+  "1": "170983795",
+  "2": "170983796",
+  "3": "170983805",
+  "4": "170983807",
+  "5": "170983792",
+  "6": "170983808",
+  "7": "170983806",
+  "8": "170983801",
+  "9": "170983797",
+  "10": "170983804",
+  "11": "170983798",
+  "12": "170983809",
+  "13": "170983811",
+  "14": "170983793",
+  "15": "170983803",
+  "16": "170983810",
+  "17": "170983791",
+  "18": "170983802"
+ },
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "relief": "es",
+ "hors_contour": true,
+ "borner_departs": true
+}

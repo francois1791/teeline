@@ -1,0 +1,63 @@
+{
+ "parcours": "camiralstadium",
+ "nom": "Camiral Golf & Wellness, Stadium Course",
+ "lieu": "Caldes de Malavella (Catalogne), Espagne",
+ "site": "https://www.camiral.com/golf/stadium-course/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.camiral.com/golf/stadium-course/",
+  "document": "https://www.camiral.com/media/k42hzcf3/scorecard_stadium_camiralqdl-rc-web_smaller.pdf",
+  "releve_le": "2026-12-21",
+  "note": "Carte de score du club (PDF), en mètres. Le club numérote ses départs 65, 60, 56 et 49 : ils sont rangés ici sous blanc, jaune, bleu et rouge."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "totaux_imprimes": {
+  "white": [
+   3275,
+   3255,
+   6530
+  ],
+  "yellow": [
+   2991,
+   3051,
+   6042
+  ],
+  "blue": [
+   2793,
+   2839,
+   5632
+  ],
+  "red": [
+   2510,
+   2489,
+   4999
+  ]
+ },
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 398, "yellow": 361, "blue": 321, "red": 296},
+  {"n": 2, "par": 4, "hcp": 5, "white": 350, "yellow": 324, "blue": 311, "red": 260},
+  {"n": 3, "par": 5, "hcp": 13, "white": 489, "yellow": 457, "blue": 432, "red": 387},
+  {"n": 4, "par": 4, "hcp": 9, "white": 376, "yellow": 359, "blue": 342, "red": 324},
+  {"n": 5, "par": 3, "hcp": 7, "white": 190, "yellow": 174, "blue": 162, "red": 145},
+  {"n": 6, "par": 4, "hcp": 11, "white": 370, "yellow": 312, "blue": 281, "red": 245},
+  {"n": 7, "par": 5, "hcp": 17, "white": 496, "yellow": 476, "blue": 450, "red": 416},
+  {"n": 8, "par": 3, "hcp": 15, "white": 169, "yellow": 136, "blue": 120, "red": 100},
+  {"n": 9, "par": 4, "hcp": 1, "white": 437, "yellow": 392, "blue": 374, "red": 337},
+  {"n": 10, "par": 4, "hcp": 12, "white": 368, "yellow": 347, "blue": 317, "red": 263},
+  {"n": 11, "par": 3, "hcp": 16, "white": 172, "yellow": 150, "blue": 130, "red": 109},
+  {"n": 12, "par": 5, "hcp": 14, "white": 482, "yellow": 472, "blue": 462, "red": 400},
+  {"n": 13, "par": 4, "hcp": 6, "white": 363, "yellow": 350, "blue": 328, "red": 315},
+  {"n": 14, "par": 4, "hcp": 4, "white": 405, "yellow": 381, "blue": 353, "red": 304},
+  {"n": 15, "par": 5, "hcp": 18, "white": 450, "yellow": 445, "blue": 401, "red": 364},
+  {"n": 16, "par": 3, "hcp": 10, "white": 183, "yellow": 160, "blue": 136, "red": 112},
+  {"n": 17, "par": 4, "hcp": 8, "white": 421, "yellow": 364, "blue": 352, "red": 293},
+  {"n": 18, "par": 4, "hcp": 2, "white": 411, "yellow": 382, "blue": 360, "red": 329}
+ ]
+}

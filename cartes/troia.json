@@ -1,0 +1,40 @@
+{
+ "parcours": "troia",
+ "nom": "Troia Golf",
+ "lieu": "Troia (Alentejo), Portugal",
+ "site": "https://www.troiagolf.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25187-troia-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 473, "yellow": 422, "blue": 405, "red": 362},
+  {"n": 2, "par": 3, "hcp": 15, "white": 186, "yellow": 165, "blue": 150, "red": 110},
+  {"n": 3, "par": 4, "hcp": 11, "white": 368, "yellow": 341, "blue": 300, "red": 274},
+  {"n": 4, "par": 3, "hcp": 17, "white": 141, "yellow": 123, "blue": 112, "red": 90},
+  {"n": 5, "par": 4, "hcp": 7, "white": 393, "yellow": 351, "blue": 324, "red": 285},
+  {"n": 6, "par": 4, "hcp": 5, "white": 401, "yellow": 372, "blue": 354, "red": 309},
+  {"n": 7, "par": 5, "hcp": 1, "white": 515, "yellow": 463, "blue": 433, "red": 383},
+  {"n": 8, "par": 4, "hcp": 13, "white": 305, "yellow": 279, "blue": 254, "red": 225},
+  {"n": 9, "par": 4, "hcp": 9, "white": 379, "yellow": 354, "blue": 336, "red": 318},
+  {"n": 10, "par": 4, "hcp": 14, "white": 313, "yellow": 301, "blue": 262, "red": 251},
+  {"n": 11, "par": 3, "hcp": 16, "white": 165, "yellow": 152, "blue": 134, "red": 124},
+  {"n": 12, "par": 4, "hcp": 12, "white": 367, "yellow": 334, "blue": 312, "red": 273},
+  {"n": 13, "par": 4, "hcp": 8, "white": 365, "yellow": 349, "blue": 310, "red": 247},
+  {"n": 14, "par": 5, "hcp": 4, "white": 475, "yellow": 466, "blue": 444, "red": 422},
+  {"n": 15, "par": 4, "hcp": 6, "white": 420, "yellow": 353, "blue": 338, "red": 300},
+  {"n": 16, "par": 4, "hcp": 10, "white": 405, "yellow": 369, "blue": 326, "red": 316},
+  {"n": 17, "par": 3, "hcp": 18, "white": 160, "yellow": 155, "blue": 141, "red": 108},
+  {"n": 18, "par": 5, "hcp": 2, "white": 486, "yellow": 448, "blue": 414, "red": 394}
+ ]
+}

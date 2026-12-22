@@ -1,0 +1,19 @@
+{
+ "id": "valedoloboroyal",
+ "nom": "Vale do Lobo Golf Club",
+ "club_court": "Vale do Lobo",
+ "court": "Royal",
+ "ville": "Almancil",
+ "cle": "golfValeDoLoboRoyal",
+ "osm": {
+  "fichier": "vale-do-lobo-r3511048.osm",
+  "rel": "19952110"
+ },
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "relief": "pt",
+ "borner_departs": true,
+ "parcours": "Royal Course",
+ "tel": "+351289353465"
+}

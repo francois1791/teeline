@@ -1,0 +1,18 @@
+{
+ "id": "stdionys",
+ "court": "St. Dionys",
+ "cle": "golfStDionys",
+ "osm": {
+  "fichier": "golf-club-st-dionys-w89547398.osm",
+  "way": "89547398"
+ },
+ "nom": "Golf-Club St. Dionys",
+ "club_court": "St. Dionys",
+ "ville": "St. Dionys",
+ "zone": "Basse-Saxe",
+ "pays": "Allemagne",
+ "region": "Basse-Saxe",
+ "relief": "ni",
+ "tel": "+494133213311",
+ "borner_departs": true
+}

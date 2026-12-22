@@ -1,0 +1,17 @@
+{
+ "id": "gutlarchenhof",
+ "nom": "Golf Club Gut Lärchenhof",
+ "court": "Gut Lärchenhof",
+ "ville": "Pulheim",
+ "zone": "Rhénanie-du-Nord-Westphalie",
+ "pays": "Allemagne",
+ "region": "Rhénanie-du-Nord-Westphalie",
+ "cle": "golfGutLarchenhof",
+ "osm": {
+  "fichier": "golf-club-gut-larchenhof-w150420278.osm",
+  "way": "150420278"
+ },
+ "relief": "nrw",
+ "tel": "+492238923900",
+ "borner_departs": true
+}

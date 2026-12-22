@@ -1,0 +1,40 @@
+{
+ "id": "sauntoneast",
+ "nom": "Saunton Golf Club",
+ "parcours": "East Course",
+ "club_court": "Saunton",
+ "court": "Saunton East",
+ "ville": "Braunton",
+ "zone": "Devon",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfSauntoneast",
+ "osm": {
+  "fichier": "saunton-golf-course-r9452839.osm",
+  "rel": "9452839"
+ },
+ "trous": {
+  "1": "1537579909",
+  "2": "1537579910",
+  "3": "1537579911",
+  "4": "1537579912",
+  "5": "1537579913",
+  "6": "1537579914",
+  "7": "1537579915",
+  "8": "1537579916",
+  "9": "1537579917",
+  "10": "1537579918",
+  "11": "1537579919",
+  "12": "1537579920",
+  "13": "1537579921",
+  "14": "1537579922",
+  "15": "1537579923",
+  "16": "1537579924",
+  "17": "1537579925",
+  "18": "1537579926"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441271812436"
+}

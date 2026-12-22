@@ -1,0 +1,39 @@
+{
+ "id": "motzenersee",
+ "nom": "Berliner Golf & Country Club Motzener See",
+ "parcours": "A + B",
+ "club_court": "Motzener See",
+ "court": "Motzener See",
+ "ville": "Mittenwalde",
+ "zone": "Brandebourg",
+ "pays": "Allemagne",
+ "region": "Brandebourg",
+ "cle": "golfMotzenerSee",
+ "osm": {
+  "fichier": "berliner-golf-country-club-motzener-see-w258769759.osm",
+  "way": "258769759"
+ },
+ "trous": {
+  "1": "643062345",
+  "2": "643041401",
+  "3": "642930372",
+  "4": "642820435",
+  "5": "642668037",
+  "6": "642257245",
+  "7": "642203455",
+  "8": "642203456",
+  "9": "643093651",
+  "10": "643129242",
+  "11": "643150814",
+  "12": "643155775",
+  "13": "643493822",
+  "14": "643493815",
+  "15": "643493807",
+  "16": "643493802",
+  "17": "643493792",
+  "18": "643493787"
+ },
+ "relief": "brandenburg",
+ "tel": "+493376950130",
+ "borner_departs": true
+}

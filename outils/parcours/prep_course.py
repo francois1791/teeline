@@ -4,7 +4,7 @@ Les fichiers .osm viennent de api.openstreetmap.org/api/0.6/map?bbox=... (dossie
 import sys, os, math, json, base64, subprocess, xml.etree.ElementTree as ET
 import numpy as np
 from shapely.geometry import Polygon, LineString, Point, box, MultiPolygon
-from shapely.ops import polygonize, unary_union
+from shapely.ops import transform as shapely_transform, polygonize, unary_union
 Y = lambda *v: tuple(int(round(x * 0.9144)) for x in v)   # yards -> mètres
 COLS = ('white', 'yellow', 'blue', 'red')   # par défaut ; une fiche peut en donner d'autres
 CFG = {
@@ -60,11 +60,12 @@ def fiche(cid):
     j, m, a = K['source']['releve_le'][8:], K['source']['releve_le'][5:7], K['source']['releve_le'][:4]
     site = K['site'].replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
     carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score publique, à confirmer (relevée le {j}/{m}/{a})" if K['source'].get('genre') == 'page publique' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
-    src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + IGN LiDAR HD + {carte}"
+    sys.path.insert(0, RAC + '/outils/lidar'); import sources
+    src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + {sources.SOURCES.get(F.get('relief'), sources.IGN)['court']} + {carte}"
     C = dict(osm=F['osm']['fichier'], src=src, card=card, cols=cols, departs=F.get('departs', 'aires'))
     for k in ('way', 'rel'):
         if F['osm'].get(k): C[k] = str(F['osm'][k])
-    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
+    for a, b in (('nom_trous', 'name'), ('sauf_nom_trous', 'name_not'), ('trous', 'trous'), ('trous_dessines', 'trous_dessines'), ('contour_trous', 'contour_trous'), ('parcours_osm', 'course_name'), ('relief', 'relief'), ('hors_contour', 'hors_contour'), ('garder_sens', 'garder_sens'), ('greens_departs', 'greens_departs'), ('ways_en_plus', 'ways_en_plus'), ('borner_departs', 'borner_departs')):
         if F.get(a): C[b] = F[a]
     return C
 def aires_des_trous(holes, tpoly):
@@ -106,7 +107,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         cpoly = unary_union([Polygon(co(ways[w][0])) for w in C['way'].split(',')]); skip = set(C['way'].split(','))
     # trous
     hw = []
-    if C.get('trous'):   # table écrite à la main : numéro du trou -> way (ou ways mis bout à bout) d'OpenStreetMap
+    if C.get('trous_dessines'):   # aucune ligne de jeu dans OpenStreetMap : tracées à la main sur la photo aérienne (fiche, [lon, lat] du départ au green)
+        hw = [(int(n), [tuple(q) for q in p], {}) for n, p in C['trous_dessines'].items()]; C['garder_sens'] = [h[0] for h in hw]
+    elif C.get('trous'):   # table écrite à la main : numéro du trou -> way (ou ways mis bout à bout) d'OpenStreetMap
         for n, ws in C['trous'].items():
             ws = [str(w) for w in (ws if isinstance(ws, list) else [ws])]; pts = []
             for w in ws:
@@ -127,6 +130,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             hw.append((int(t['ref']), co(nds), t))
     hw.sort(key=lambda h: h[0]); assert [h[0] for h in hw] == list(range(1, len(C['card']) + 1)), ('trous trouvés', [h[0] for h in hw])
     if C.get('hors_contour'): cpoly = unary_union([cpoly] + [LineString(p).buffer(0.00045) for _, p, _ in hw])   # … et le contour s'élargit autour d'eux
+    if C.get('contour_trous'):   # une partie du golf est fermée ou n'appartient pas au parcours : on garde ce qui est à moins de tant de mètres d'une ligne de jeu
+        kx = math.cos(math.radians(cpoly.centroid.y)); q = unary_union([LineString([(x * kx, y) for x, y in p]) for _, p, _ in hw]); d = C['contour_trous'] / 110574
+        q = q.buffer(d).buffer(d * .7).buffer(-d * .7); q = shapely_transform(lambda x, y: (x / kx, y), q); cpoly = cpoly.intersection(q)
     if C.get('name') or C.get('name_not') or C.get('course_name') or C.get('trous'):   # un des parcours d'un même golf : on cadre sur ses trous
         xs = [x for _, p, _ in hw for x, y in p]; ys = [y for _, p, _ in hw for x, y in p]; m = 0.0011
         cpoly = cpoly.intersection(box(min(xs) - m * 1.4, min(ys) - m, max(xs) + m * 1.4, max(ys) + m))
@@ -152,6 +158,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     for wid, (nds, t) in ways.items():
         pts = co(nds)
         if len(pts) < 2 or wid in skip or t.get('golf') == 'hole' or t.get('leisure') == 'golf_course': continue
+        if nds[0] != nds[-1] and len(pts) >= 6 and t.get('golf') in ('green', 'bunker', 'tee', 'fairway'):   # surface dont OpenStreetMap a oublié de refermer le contour
+            q = ring(pts); tour = sum(math.dist(u, v) for u, v in zip(q, q[1:]))
+            if math.dist(q[0], q[-1]) < .25 * tour: nds = nds + nds[:1]; pts = pts + pts[:1]; print('  contour refermé', t['golf'], wid)
         if nds[0] == nds[-1] and len(pts) >= 4:
             k = kind(t)
             if k and inside.intersects(Polygon(pts)): areas.append(dict(k=k, p=ring(pts[:-1]), id=wid))
@@ -231,8 +240,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     # relief provisoire (RGE ALTI) : le LiDAR le remplace ensuite dans lidar/<id>/dem_mesh.f32
     WM, HM = (E0 - W0) * mx, (N0 - S0) * my; cell = max(2.0, max(WM, HM) / 760); DW, DH = int(round(WM / cell)), int(round(HM / cell))
     bil = f'{OUT}/{cid}.bil'
-    if C.get('relief') == 'maurice' and not os.path.exists(bil):
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fetch_maurice; fetch_maurice.grille(S0, W0, N0, E0, DW, DH).tofile(bil)
+    if C.get('relief') and not os.path.exists(bil):   # hors de France : le module de la source (outils/lidar/sources.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../lidar'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import sources; __import__(sources.SOURCES[C['relief']]['module']).grille(S0, W0, N0, E0, DW, DH).tofile(bil)
     if not os.path.exists(bil) or os.path.getsize(bil) != DW * DH * 4:
         url = f'https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={S0},{W0},{N0},{E0}&WIDTH={DW}&HEIGHT={DH}&FORMAT=image/x-bil;bits=32'
         b = subprocess.run(['curl', '-s', '--max-time', '120', url], capture_output=True).stdout; assert len(b) == DW * DH * 4, b[:300]; open(bil, 'wb').write(b)

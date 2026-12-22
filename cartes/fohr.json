@@ -1,0 +1,38 @@
+{
+ "parcours": "fohr",
+ "nom": "Golf Club Föhr · Rot + Gelb",
+ "lieu": "Nieblum, Föhr (Schleswig-Holstein), Allemagne",
+ "site": "https://www.golfclubfoehr.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31674-foehr-golf-club-yellow-red-course",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : jaune 5976 m, rouge 5065 m). Boucle rouge puis boucle jaune ; le golf a une troisième boucle (bleue). À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "yellow": 351, "red": 290},
+  {"n": 2, "par": 4, "hcp": 1, "yellow": 359, "red": 280},
+  {"n": 3, "par": 3, "hcp": 13, "yellow": 148, "red": 111},
+  {"n": 4, "par": 5, "hcp": 7, "yellow": 458, "red": 383},
+  {"n": 5, "par": 4, "hcp": 9, "yellow": 379, "red": 303},
+  {"n": 6, "par": 3, "hcp": 11, "yellow": 148, "red": 116},
+  {"n": 7, "par": 5, "hcp": 17, "yellow": 465, "red": 387},
+  {"n": 8, "par": 4, "hcp": 15, "yellow": 384, "red": 349},
+  {"n": 9, "par": 4, "hcp": 3, "yellow": 330, "red": 311},
+  {"n": 10, "par": 4, "hcp": 2, "yellow": 377, "red": 323},
+  {"n": 11, "par": 5, "hcp": 6, "yellow": 449, "red": 373},
+  {"n": 12, "par": 3, "hcp": 18, "yellow": 169, "red": 147},
+  {"n": 13, "par": 4, "hcp": 8, "yellow": 297, "red": 250},
+  {"n": 14, "par": 3, "hcp": 12, "yellow": 131, "red": 114},
+  {"n": 15, "par": 4, "hcp": 16, "yellow": 393, "red": 332},
+  {"n": 16, "par": 4, "hcp": 10, "yellow": 322, "red": 271},
+  {"n": 17, "par": 5, "hcp": 14, "yellow": 455, "red": 389},
+  {"n": 18, "par": 4, "hcp": 4, "yellow": 361, "red": 336}
+ ]
+}

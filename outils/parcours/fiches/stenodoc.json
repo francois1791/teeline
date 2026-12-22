@@ -1,0 +1,40 @@
+{
+ "id": "stenodoc",
+ "nom": "St Enodoc Golf Club",
+ "parcours": "Church Course",
+ "club_court": "St Enodoc",
+ "court": "St Enodoc",
+ "ville": "Rock",
+ "zone": "Cornouailles",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfStenodoc",
+ "osm": {
+  "fichier": "st-enodoc-golf-club-w113859577.osm",
+  "way": "113859577"
+ },
+ "trous": {
+  "1": "1294760611",
+  "2": "1294771468",
+  "3": "1294771457",
+  "4": "1294771471",
+  "5": "1294771469",
+  "6": "1294771462",
+  "7": "1294771470",
+  "8": "1294771456",
+  "9": "1294771466",
+  "10": "1294771460",
+  "11": "1294771472",
+  "12": "1294771463",
+  "13": "1294771459",
+  "14": "1294771467",
+  "15": "1294771474",
+  "16": "1294771473",
+  "17": "1294771461",
+  "18": "1294771475"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441208863216"
+}

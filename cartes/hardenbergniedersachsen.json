@@ -1,0 +1,41 @@
+{
+ "parcours": "hardenbergniedersachsen",
+ "nom": "Golf Resort Hardenberg",
+ "lieu": "Northeim (Basse-Saxe), Allemagne",
+ "site": "https://www.gchardenberg.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31289-hardenberg-golf-club-niedersachsen-course/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres ; les totaux de son tableau des départs (6461 / 6057 / 5649 / 5135 m) ne collent pas tous avec la carte. Les départs noirs ne sont pas repris. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 500, "yellow": 491, "blue": 491, "red": 408, "orange": 376},
+  {"n": 2, "par": 4, "hcp": 11, "white": 380, "yellow": 380, "blue": 337, "red": 337, "orange": 285},
+  {"n": 3, "par": 5, "hcp": 5, "white": 479, "yellow": 452, "blue": 452, "red": 388, "orange": 388},
+  {"n": 4, "par": 3, "hcp": 17, "white": 164, "yellow": 151, "blue": 144, "red": 129, "orange": 123},
+  {"n": 5, "par": 4, "hcp": 9, "white": 301, "yellow": 287, "blue": 281, "red": 238, "orange": 238},
+  {"n": 6, "par": 4, "hcp": 13, "white": 308, "yellow": 308, "blue": 285, "red": 278, "orange": 241},
+  {"n": 7, "par": 4, "hcp": 15, "white": 306, "yellow": 300, "blue": 294, "red": 250, "orange": 243},
+  {"n": 8, "par": 3, "hcp": 7, "white": 189, "yellow": 180, "blue": 160, "red": 155, "orange": 120},
+  {"n": 9, "par": 4, "hcp": 1, "white": 347, "yellow": 329, "blue": 322, "red": 282, "orange": 276},
+  {"n": 10, "par": 5, "hcp": 16, "white": 505, "yellow": 478, "blue": 473, "red": 468, "orange": 411},
+  {"n": 11, "par": 3, "hcp": 10, "white": 166, "yellow": 138, "blue": 127, "red": 122, "orange": 95},
+  {"n": 12, "par": 4, "hcp": 4, "white": 413, "yellow": 353, "blue": 324, "red": 324, "orange": 275},
+  {"n": 13, "par": 4, "hcp": 14, "white": 359, "yellow": 359, "blue": 351, "red": 299, "orange": 295},
+  {"n": 14, "par": 3, "hcp": 18, "white": 148, "yellow": 137, "blue": 130, "red": 101, "orange": 101},
+  {"n": 15, "par": 5, "hcp": 8, "white": 490, "yellow": 470, "blue": 464, "red": 414, "orange": 370},
+  {"n": 16, "par": 4, "hcp": 6, "white": 393, "yellow": 393, "blue": 323, "red": 315, "orange": 315},
+  {"n": 17, "par": 4, "hcp": 2, "white": 333, "yellow": 333, "blue": 314, "red": 299, "orange": 244},
+  {"n": 18, "par": 4, "hcp": 12, "white": 367, "yellow": 338, "blue": 338, "red": 330, "orange": 274}
+ ]
+}

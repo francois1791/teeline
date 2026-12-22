@@ -1,0 +1,18 @@
+{
+ "id": "badneuenahr",
+ "court": "Bad Neuenahr",
+ "cle": "golfBadNeuenahr",
+ "osm": {
+  "fichier": "golfclub-bad-neuenahr-ahrweiler-w97141471.osm",
+  "way": "97141471"
+ },
+ "nom": "Golf- und Landclub Bad Neuenahr-Ahrweiler",
+ "club_court": "Bad Neuenahr",
+ "ville": "Bad Neuenahr-Ahrweiler",
+ "zone": "Rhénanie-Palatinat",
+ "pays": "Allemagne",
+ "region": "Rhénanie-Palatinat",
+ "relief": "rp",
+ "tel": "+492641950950",
+ "borner_departs": true
+}

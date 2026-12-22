@@ -1,0 +1,40 @@
+{
+ "id": "heron",
+ "nom": "The Heron Country Club",
+ "parcours": "Heron + Hawk",
+ "club_court": "Heron Country Club",
+ "court": "Heron",
+ "ville": "Brentwood",
+ "zone": "Essex",
+ "pays": "Angleterre",
+ "region": "Est de l'Angleterre",
+ "cle": "golfHeron",
+ "osm": {
+  "fichier": "the-heron-country-club-w23618344.osm",
+  "way": "23618344"
+ },
+ "trous": {
+  "1": "868033378",
+  "2": "868047224",
+  "3": "868050581",
+  "4": "868050591",
+  "5": "868058685",
+  "6": "868060196",
+  "7": "868066185",
+  "8": "868069191",
+  "9": "868072587",
+  "10": "865637016",
+  "11": "865641025",
+  "12": "865647411",
+  "13": "865660810",
+  "14": "865660820",
+  "15": "865663707",
+  "16": "865681524",
+  "17": "865681536",
+  "18": "865685534"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441277811289"
+}

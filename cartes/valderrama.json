@@ -1,0 +1,40 @@
+{
+ "parcours": "valderrama",
+ "nom": "Real Club Valderrama",
+ "lieu": "San Roque (Cadix, Andalousie), Espagne",
+ "site": "https://www.valderrama.com/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23373-real-club-valderrama/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 5921 / 5520 / 5322 / 4874 m). Les autres séries de départs ne sont pas reprises. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 339, "yellow": 319, "blue": 309, "red": 286},
+  {"n": 2, "par": 4, "hcp": 7, "white": 345, "yellow": 322, "blue": 312, "red": 284},
+  {"n": 3, "par": 3, "hcp": 17, "white": 153, "yellow": 134, "blue": 124, "red": 109},
+  {"n": 4, "par": 5, "hcp": 3, "white": 488, "yellow": 460, "blue": 437, "red": 417},
+  {"n": 5, "par": 4, "hcp": 13, "white": 332, "yellow": 314, "blue": 296, "red": 258},
+  {"n": 6, "par": 3, "hcp": 15, "white": 138, "yellow": 122, "blue": 120, "red": 115},
+  {"n": 7, "par": 4, "hcp": 1, "white": 410, "yellow": 390, "blue": 369, "red": 342},
+  {"n": 8, "par": 4, "hcp": 9, "white": 296, "yellow": 270, "blue": 257, "red": 231},
+  {"n": 9, "par": 4, "hcp": 5, "white": 386, "yellow": 364, "blue": 354, "red": 330},
+  {"n": 10, "par": 4, "hcp": 18, "white": 333, "yellow": 303, "blue": 293, "red": 261},
+  {"n": 11, "par": 5, "hcp": 8, "white": 476, "yellow": 449, "blue": 439, "red": 397},
+  {"n": 12, "par": 3, "hcp": 2, "white": 180, "yellow": 165, "blue": 158, "red": 133},
+  {"n": 13, "par": 4, "hcp": 16, "white": 341, "yellow": 315, "blue": 306, "red": 286},
+  {"n": 14, "par": 4, "hcp": 12, "white": 315, "yellow": 299, "blue": 294, "red": 273},
+  {"n": 15, "par": 3, "hcp": 14, "white": 183, "yellow": 183, "blue": 173, "red": 146},
+  {"n": 16, "par": 4, "hcp": 6, "white": 354, "yellow": 327, "blue": 317, "red": 289},
+  {"n": 17, "par": 5, "hcp": 10, "white": 455, "yellow": 405, "blue": 395, "red": 374},
+  {"n": 18, "par": 4, "hcp": 4, "white": 397, "yellow": 379, "blue": 369, "red": 343}
+ ]
+}

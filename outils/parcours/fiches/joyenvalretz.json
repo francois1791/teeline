@@ -1,0 +1,17 @@
+{
+ "id": "joyenvalretz",
+ "nom": "Golf de Joyenval",
+ "parcours": "Retz",
+ "club_court": "Joyenval",
+ "court": "Joyenval Retz",
+ "ville": "Chambourcy",
+ "zone": "Yvelines",
+ "cle": "golfJoyenvalRetz",
+ "osm": {
+  "fichier": "golf-de-joyenval-r2351017.osm",
+  "rel": "2351017"
+ },
+ "parcours_osm": "Retz",
+ "borner_departs": true,
+ "tel": "+33139222750"
+}

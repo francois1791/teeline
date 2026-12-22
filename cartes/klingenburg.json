@@ -1,0 +1,39 @@
+{
+ "parcours": "klingenburg",
+ "nom": "Golf Club Schloss Klingenburg",
+ "lieu": "Jettingen-Scheppach (Bavière), Allemagne",
+ "site": "https://www.golf-klingenburg.de/",
+ "etat": "à confirmer",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30930-schloss-klingenburg-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-21",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres (totaux de la page : 6177 / 6007 / 5593 m). Pars identiques à ceux d'OpenStreetMap. Les séries rouge (5354 m) et orange (5270 m) ne sont pas détaillées sur la page. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 247, "yellow": 247, "blue": 224},
+  {"n": 2, "par": 4, "hcp": 15, "white": 338, "yellow": 329, "blue": 303},
+  {"n": 3, "par": 5, "hcp": 3, "white": 474, "yellow": 467, "blue": 436},
+  {"n": 4, "par": 3, "hcp": 17, "white": 165, "yellow": 156, "blue": 150},
+  {"n": 5, "par": 4, "hcp": 11, "white": 360, "yellow": 333, "blue": 303},
+  {"n": 6, "par": 5, "hcp": 7, "white": 498, "yellow": 492, "blue": 463},
+  {"n": 7, "par": 4, "hcp": 9, "white": 327, "yellow": 321, "blue": 301},
+  {"n": 8, "par": 3, "hcp": 5, "white": 200, "yellow": 186, "blue": 168},
+  {"n": 9, "par": 4, "hcp": 1, "white": 398, "yellow": 381, "blue": 349},
+  {"n": 10, "par": 5, "hcp": 4, "white": 557, "yellow": 531, "blue": 518},
+  {"n": 11, "par": 3, "hcp": 10, "white": 189, "yellow": 189, "blue": 163},
+  {"n": 12, "par": 4, "hcp": 12, "white": 324, "yellow": 324, "blue": 304},
+  {"n": 13, "par": 3, "hcp": 14, "white": 155, "yellow": 155, "blue": 146},
+  {"n": 14, "par": 5, "hcp": 16, "white": 408, "yellow": 402, "blue": 393},
+  {"n": 15, "par": 4, "hcp": 6, "white": 394, "yellow": 366, "blue": 326},
+  {"n": 16, "par": 5, "hcp": 18, "white": 442, "yellow": 442, "blue": 415},
+  {"n": 17, "par": 4, "hcp": 2, "white": 351, "yellow": 343, "blue": 311},
+  {"n": 18, "par": 4, "hcp": 8, "white": 350, "yellow": 343, "blue": 320}
+ ]
+}

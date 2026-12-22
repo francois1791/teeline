@@ -1,0 +1,40 @@
+{
+ "id": "sunningdaleold",
+ "nom": "Sunningdale Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Sunningdale",
+ "court": "Sunningdale Old",
+ "ville": "Sunningdale",
+ "zone": "Berkshire",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfSunningdaleold",
+ "osm": {
+  "fichier": "sunningdale-golf-club-r15410213.osm",
+  "rel": "15410213"
+ },
+ "trous": {
+  "1": "966762298",
+  "2": "966762299",
+  "3": "966762300",
+  "4": "966762301",
+  "5": "966762302",
+  "6": "966762303",
+  "7": "966762304",
+  "8": "966762305",
+  "9": "966762306",
+  "10": "966762307",
+  "11": "966762308",
+  "12": "966762309",
+  "13": "966762310",
+  "14": "966762311",
+  "15": "966762313",
+  "16": "966762314",
+  "17": "966762315",
+  "18": "966762316"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441344621681"
+}
