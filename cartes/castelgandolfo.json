@@ -1,0 +1,39 @@
+{
+ "parcours": "castelgandolfo",
+ "nom": "Country Club Castelgandolfo",
+ "lieu": "Castel Gandolfo (Rome), Italie",
+ "site": "https://www.countryclubcastelgandolfo.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23686-castelgandolfo-country-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 403, "yellow": 386, "red": 323},
+  {"n": 2, "par": 3, "hcp": 15, "white": 195, "yellow": 175, "red": 144},
+  {"n": 3, "par": 4, "hcp": 7, "white": 367, "yellow": 346, "red": 306},
+  {"n": 4, "par": 4, "hcp": 1, "white": 374, "yellow": 349, "red": 314},
+  {"n": 5, "par": 5, "hcp": 5, "white": 474, "yellow": 453, "red": 405},
+  {"n": 6, "par": 4, "hcp": 11, "white": 350, "yellow": 334, "red": 290},
+  {"n": 7, "par": 3, "hcp": 17, "white": 140, "yellow": 137, "red": 110},
+  {"n": 8, "par": 5, "hcp": 3, "white": 486, "yellow": 474, "red": 422},
+  {"n": 9, "par": 4, "hcp": 13, "white": 294, "yellow": 279, "red": 254},
+  {"n": 10, "par": 4, "hcp": 6, "white": 416, "yellow": 397, "red": 334},
+  {"n": 11, "par": 5, "hcp": 10, "white": 489, "yellow": 453, "red": 419},
+  {"n": 12, "par": 3, "hcp": 16, "white": 148, "yellow": 127, "red": 108},
+  {"n": 13, "par": 4, "hcp": 4, "white": 425, "yellow": 383, "red": 318},
+  {"n": 14, "par": 4, "hcp": 14, "white": 343, "yellow": 318, "red": 281},
+  {"n": 15, "par": 5, "hcp": 2, "white": 470, "yellow": 454, "red": 414},
+  {"n": 16, "par": 4, "hcp": 12, "white": 335, "yellow": 318, "red": 267},
+  {"n": 17, "par": 3, "hcp": 18, "white": 151, "yellow": 138, "red": 120},
+  {"n": 18, "par": 4, "hcp": 8, "white": 362, "yellow": 350, "red": 314}
+ ]
+}

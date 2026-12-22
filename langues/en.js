@@ -585,6 +585,8 @@ TeeL.dico('en', {
 "Relief, courbes de niveau et talus des bunkers : relevés laser du gouvernement écossais, 2025-2026 (Crown copyright Scottish Government © Crown copyright and database right (2025), Open Government Licence v3.0 ; relief à la maille 0,5 m), complétés par LiDAR for Scotland (Crown copyright Scottish Government, SEPA and Scottish Water (2012)).": "Relief, contour lines and bunker banks: Scottish Government laser surveys, 2025-2026 (Crown copyright Scottish Government © Crown copyright and database right (2025), Open Government Licence v3.0; 0.5 m grid), completed with LiDAR for Scotland (Crown copyright Scottish Government, SEPA and Scottish Water (2012)).",
 "Relief, courbes de niveau et talus des bunkers : relevés laser du gouvernement gallois et de Natural Resources Wales (Contains Natural Resources Wales information © Natural Resources Wales and Database Right, Open Government Licence v3.0 ; relief à la maille 1 m).": "Relief, contour lines and bunker banks: Welsh Government and Natural Resources Wales laser surveys (Contains Natural Resources Wales information © Natural Resources Wales and Database Right, Open Government Licence v3.0; 1 m grid).",
 "Sur place, les départs blancs de cette carte sont noirs et les jaunes sont verts.": "On site, the white tees on this map are black and the yellow tees are green.",
+"Sur place, les départs bleus de cette carte sont verts et les jaunes sont dorés.": "On site, the blue tees on this map are green and the yellow tees are gold.",
+"Sur place, les départs jaunes de cette carte sont dorés et les bleus sont verts.": "On site, the yellow tees on this map are gold and the blue tees are green.",
 "Sur place, les départs jaunes de cette carte sont verts.": "On site, the yellow tees on this map are green.",
 "Sur place, les départs bleus de cette carte sont verts.": "On site, the blue tees on this map are green.",
 "Sur place, les départs rouges de cette carte sont verts.": "On site, the red tees on this map are green.",
@@ -819,7 +821,7 @@ lieux: {
   'Galles du Sud': 'South Wales', 'Galles du Nord': 'North Wales',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', "Sud-Est de l'Angleterre": 'South East England', 'Grand Londres': 'Greater London', "Est de l'Angleterre": 'East of England', "Sud-Ouest de l'Angleterre": 'South West England', "Nord-Ouest de l'Angleterre": 'North West England', "Midlands de l'Ouest": 'West Midlands', "Midlands de l'Est": 'East Midlands', 'Yorkshire du Nord': 'North Yorkshire', 'Cornouailles': 'Cornwall', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',
-  'Émirats arabes unis': 'United Arab Emirates', 'Abou Dabi': 'Abu Dhabi', 'Dubaï': 'Dubai', 'Turquie': 'Turkey', 'Afrique du Sud': 'South Africa', 'Latium': 'Lazio',
+  'Émirats arabes unis': 'United Arab Emirates', 'Abou Dabi': 'Abu Dhabi', 'Dubaï': 'Dubai', 'Turquie': 'Turkey', 'Afrique du Sud': 'South Africa', 'Latium': 'Lazio', 'Lombardie': 'Lombardy', 'Piémont': 'Piedmont', 'Vénétie': 'Veneto', 'Venise': 'Venice',
   'Irlande': 'Ireland', 'Nouvelle-Écosse': 'Nova Scotia', 'Colombie-Britannique': 'British Columbia',
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus

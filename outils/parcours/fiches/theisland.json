@@ -1,0 +1,40 @@
+{
+ "id": "theisland",
+ "nom": "The Island Golf Club",
+ "club_court": "The Island",
+ "court": "The Island",
+ "ville": "Donabate",
+ "zone": "Dublin",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfTheisland",
+ "osm": {
+  "fichier": "the-island-golf-club-w37118892.osm",
+  "way": "37118892"
+ },
+ "trous": {
+  "1": "1067440549",
+  "2": "1067440550",
+  "3": "1067440551",
+  "4": "1067440552",
+  "5": "1067440553",
+  "6": "1442117559",
+  "7": "1442117556",
+  "8": "1442117557",
+  "9": "1442117558",
+  "10": "1442117562",
+  "11": "1067440557",
+  "12": "1067440556",
+  "13": "1067440546",
+  "14": "1067440544",
+  "15": "1067440554",
+  "16": "1067440548",
+  "17": "1067440555",
+  "18": "1442117566"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35318436205",
+ "note_carte": "Sur place, les départs bleus de cette carte sont verts et les jaunes sont dorés."
+}
