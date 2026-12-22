@@ -31,9 +31,10 @@ final class VibrationDuTrou {
             ], relativeTime: t, duration: duree)
         }
         return try CHHapticPattern(events: [
-            coup(0, 0.5, 0.7), coup(0.07, 0.35, 0.8),               // le bord
-            coup(0.16, 1, 0.2), coup(0.16, 0.45, 0.1, duree: 0.08), // la chute
-            coup(0.27, 0.55, 0.4), coup(0.345, 0.35, 0.45), coup(0.395, 0.2, 0.5),
+            coup(0, 0.8, 0.6), coup(0.08, 0.7, 0.65),               // le bord
+            coup(0.18, 1, 0.3), coup(0.18, 1, 0.3, duree: 0.2),     // la chute : un grondement à pleine force
+            coup(0.45, 1, 0.4), coup(0.45, 0.8, 0.3, duree: 0.06),  // le fond
+            coup(0.56, 0.8, 0.45), coup(0.56, 0.6, 0.35, duree: 0.04), coup(0.64, 0.6, 0.5),
         ], parameters: [])
     }
 }

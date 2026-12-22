@@ -1250,7 +1250,7 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
  window.teeVibre=ms=>{try{const H=module();if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);else if(SAFARI)basculer();}catch(e){}};
  window.teeTic=()=>{try{const H=module();if(H)H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}catch(e){}};
  /* la balle tombe dans le trou : elle touche le bord, tombe, se cale au fond (VibrationDuTrou.swift dans l'app iPhone ; le même dessin sur Android) */
- window.teeTrou=()=>{try{if(window.TeeTel)TeeTel.trou();else if(navigator.vibrate)navigator.vibrate([14,56,10,80,46,64,16,60,12,38,8]);else teeVibre(15);}catch(e){}};
+ window.teeTrou=()=>{try{if(window.TeeTel)TeeTel.trou();else if(navigator.vibrate)navigator.vibrate([24,56,20,80,200,70,60,50,40,40,25]);else teeVibre(15);}catch(e){}};
  addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest)return;const b=e.target.closest('button,a[href],summary,[role="button"],[role="link"]');if(b&&!b.disabled&&b.id!=='ball'&&b.id!=='sxAb')teeVibre(10);},true);}
 window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Geolocation;
  if(!N){const g=navigator.geolocation;return g?{natif:false,suivre:(ok,ko,o)=>g.watchPosition(ok,ko,o),arreter:id=>g.clearWatch(id),une:(ok,ko,o)=>g.getCurrentPosition(ok,ko,o)}:null;}
