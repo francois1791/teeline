@@ -14,6 +14,8 @@ import base64, hashlib, os, posixpath, queue, re, subprocess, sys, threading, ti
 import paramiko
 
 HOTE, IDENTIFIANT, MOT_DE_PASSE = (os.environ.get(n, '').strip() for n in ('OVH_HOTE', 'OVH_IDENTIFIANT', 'OVH_MOT_DE_PASSE'))
+# OVH montre aussi l'adresse web de l'hébergement (identifiant.clusterNNN.hosting.ovh.net) : les fichiers, eux, arrivent sur ftp.clusterNNN…
+HOTE = re.sub(r'^(?!ftp\.|ssh\.)[^.]+(?=\.cluster\d+\.hosting\.ovh\.net$)', 'ftp', HOTE)
 PORT = int(os.environ.get('OVH_PORT') or 22)
 EMPREINTE = os.environ.get('OVH_EMPREINTE', '').strip()
 DOSSIER = os.environ.get('OVH_DOSSIER') or 'www'
