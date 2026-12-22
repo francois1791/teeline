@@ -156,7 +156,7 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
     areas = [dict(k='course', p=ring(list(g.exterior.coords)[:-1]), id=C.get('rel') or C.get('way')) for g in parts]; lines = []; holes = []; pins = []; raw = []
     for n, pts, t in hw:
         par, hcp, *d = C['card'][n]
-        if t.get('par') and int(t['par']) != par: print('  ! par OSM différent trou', n, t.get('par'), par)
+        if t.get('par') and t['par'] != str(par): print('  ! par OSM différent trou', n, t.get('par'), par)
         holes.append(dict(n=n, par=par, hcp=hcp, dist=dict(zip(COLS, d)), p=ring(pts)))
     skip = {w for w in skip if w not in ways or not kind(ways[w][1])}   # un étang peut être un trou (« inner ») du contour du golf : on le garde
     for wid, (nds, t) in ways.items():
@@ -181,6 +181,15 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
         morceaux = [co(ways[m.get('ref')][0]) for m in rr.findall('member') if m.get('type') == 'way' and m.get('role') == 'outer' and m.get('ref') in ways and ways[m.get('ref')][0][0] != ways[m.get('ref')][0][-1]]
         for i, g in enumerate(polygonize(unary_union([LineString(p) for p in morceaux if len(p) > 1])) if morceaux else []):   # rive d'un lac dessinée en plusieurs morceaux
             if inside.intersects(g): areas.append(dict(k=k, p=ring(list(g.exterior.coords)[:-1]), id=f"{rr.get('id')}-{i}"))
+    for rr in r.findall('relation'):   # île dans un plan d'eau (« inner ») : l'eau s'arrête autour, sinon elle recouvre un green en île
+        if kind(tg(rr)) != 'water' or rr.get('id') == C.get('rel'): continue
+        for m in rr.findall('member'):
+            if m.get('type') != 'way' or m.get('role') != 'inner' or m.get('ref') not in ways: continue
+            nds, t = ways[m.get('ref')]
+            if len(nds) < 4 or nds[0] != nds[-1] or kind(t) == 'water': continue
+            ile = ring(co(nds)[:-1]); c = Polygon(ile).representative_point()
+            for a in areas:
+                if a['k'] == 'water' and Polygon(a['p']).buffer(0).contains(c): a.setdefault('h', []).append(ile)
     for i, (x, y, t) in nodes.items():
         if not inside.contains(Point(x, y)): continue
         if t.get('golf') == 'pin': pins.append(list(P(x, y)))

@@ -578,6 +578,8 @@ TeeL.dico('en', {
 "Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).": 'Relief, contour lines and bunker banks: Service public de Wallonie laser surveys (CC BY 4.0, modified data; 0.5 m grid).',
 "Relief, courbes de niveau, arbres et talus des bunkers : modèle numérique d'élévation à haute résolution du Canada (Ressources naturelles Canada, Licence du gouvernement ouvert – Canada ; relief à la maille 1 m).": 'Relief, contour lines, trees and bunker banks: Canada’s High Resolution Digital Elevation Model (Natural Resources Canada, Open Government Licence – Canada; 1 m grid).',
 "Relief, courbes de niveau, arbres et talus des bunkers : relevés laser du Geological Survey Ireland et de l'Office of Public Works (CC BY 4.0, données modifiées ; relief à la maille 1 m).": 'Relief, contour lines, trees and bunker banks: laser surveys by Geological Survey Ireland and the Office of Public Works (CC BY 4.0, modified data; 1 m grid).',
+"Sur place, les départs portent un numéro : noir = 74, blanc = 70, jaune = 66, bleu = 62, rouge = 54.": 'On site, the tees carry a number: black = 74, white = 70, yellow = 66, blue = 62, red = 54.',
+"Sur place, les départs portent un nom : blanc = Championship, jaune = Tournament, bleu = Signature, rouge = Forward.": 'On site, the tees carry a name: white = Championship, yellow = Tournament, blue = Signature, red = Forward.',
 "Sur place, les départs portent un numéro : blanc = 60, jaune = 56, bleu = 52, rouge = 47.": 'On site, the tees carry a number: white = 60, yellow = 56, blue = 52, red = 47.',
 "Sur place, les départs portent un nom : blanc = Dutch Futures, jaune = Scotland, bleu = The Dutch, rouge = Tartan.": 'On site, the tees carry a name: white = Dutch Futures, yellow = Scotland, blue = The Dutch, red = Tartan.',
 "Sur place, les départs portent un numéro : blanc = 65, jaune = 60, bleu = 55, rouge = 51, orange = 46.": 'On site, the tees carry a number: white = 65, yellow = 60, blue = 55, red = 51, orange = 46.',
@@ -791,6 +793,7 @@ lieux: {
   'Allemagne': 'Germany', 'Espagne': 'Spain', 'Suède': 'Sweden', 'Italie': 'Italy', 'Belgique': 'Belgium', 'Suisse': 'Switzerland',
   'Pays-Bas': 'Netherlands', 'Angleterre': 'England', "Sud-Est de l'Angleterre": 'South East England', 'Grand Londres': 'Greater London', "Est de l'Angleterre": 'East of England', "Sud-Ouest de l'Angleterre": 'South West England', "Nord-Ouest de l'Angleterre": 'North West England', "Midlands de l'Ouest": 'West Midlands', "Midlands de l'Est": 'East Midlands', 'Yorkshire du Nord': 'North Yorkshire', 'Cornouailles': 'Cornwall', 'Écosse': 'Scotland', 'Pays de Galles': 'Wales', 'Irlande': 'Ireland',
   'Irlande du Nord': 'Northern Ireland',
+  'Émirats arabes unis': 'United Arab Emirates', 'Abou Dabi': 'Abu Dhabi', 'Dubaï': 'Dubai', 'Turquie': 'Turkey', 'Afrique du Sud': 'South Africa', 'Latium': 'Lazio',
   'Irlande': 'Ireland', 'Nouvelle-Écosse': 'Nova Scotia', 'Colombie-Britannique': 'British Columbia',
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus

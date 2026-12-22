@@ -1,0 +1,40 @@
+{
+ "parcours": "jumeirahearth",
+ "nom": "Jumeirah Golf Estates (Earth Course)",
+ "lieu": "Dubaï (Dubaï), Émirats arabes unis",
+ "site": "https://www.jumeirahgolfestates.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/25941-jumeirah-golf-estates-earth-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 415, "yellow": 380, "blue": 358, "red": 326},
+  {"n": 2, "par": 5, "hcp": 9, "white": 533, "yellow": 497, "blue": 469, "red": 400},
+  {"n": 3, "par": 4, "hcp": 5, "white": 413, "yellow": 369, "blue": 341, "red": 303},
+  {"n": 4, "par": 3, "hcp": 15, "white": 224, "yellow": 202, "blue": 158, "red": 122},
+  {"n": 5, "par": 4, "hcp": 7, "white": 372, "yellow": 344, "blue": 308, "red": 273},
+  {"n": 6, "par": 3, "hcp": 17, "white": 170, "yellow": 168, "blue": 159, "red": 93},
+  {"n": 7, "par": 5, "hcp": 11, "white": 523, "yellow": 469, "blue": 434, "red": 381},
+  {"n": 8, "par": 4, "hcp": 3, "white": 422, "yellow": 406, "blue": 375, "red": 335},
+  {"n": 9, "par": 4, "hcp": 1, "white": 456, "yellow": 424, "blue": 397, "red": 323},
+  {"n": 10, "par": 4, "hcp": 8, "white": 400, "yellow": 369, "blue": 335, "red": 296},
+  {"n": 11, "par": 4, "hcp": 12, "white": 367, "yellow": 345, "blue": 320, "red": 291},
+  {"n": 12, "par": 4, "hcp": 4, "white": 435, "yellow": 364, "blue": 335, "red": 304},
+  {"n": 13, "par": 3, "hcp": 18, "white": 187, "yellow": 163, "blue": 144, "red": 126},
+  {"n": 14, "par": 5, "hcp": 10, "white": 572, "yellow": 520, "blue": 490, "red": 389},
+  {"n": 15, "par": 4, "hcp": 16, "white": 339, "yellow": 294, "blue": 259, "red": 227},
+  {"n": 16, "par": 4, "hcp": 6, "white": 444, "yellow": 410, "blue": 377, "red": 302},
+  {"n": 17, "par": 3, "hcp": 14, "white": 178, "yellow": 163, "blue": 136, "red": 85},
+  {"n": 18, "par": 5, "hcp": 2, "white": 595, "yellow": 554, "blue": 524, "red": 396}
+ ]
+}
