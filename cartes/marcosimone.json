@@ -1,0 +1,41 @@
+{
+ "parcours": "marcosimone",
+ "nom": "Marco Simone Golf & Country Club (Championship Course)",
+ "lieu": "Guidonia Montecelio (Rome), Italie",
+ "site": "https://www.golfmarcosimone.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23741-marco-simone-golf-country-club-championship-course/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "green",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "black": 407, "white": 382, "yellow": 362, "green": 336, "orange": 274},
+  {"n": 2, "par": 4, "hcp": 1, "black": 435, "white": 411, "yellow": 388, "green": 365, "orange": 349},
+  {"n": 3, "par": 4, "hcp": 3, "black": 414, "white": 393, "yellow": 371, "green": 342, "orange": 302},
+  {"n": 4, "par": 3, "hcp": 17, "black": 172, "white": 156, "yellow": 133, "green": 113, "orange": 103},
+  {"n": 5, "par": 4, "hcp": 13, "black": 344, "white": 330, "yellow": 302, "green": 266, "orange": 227},
+  {"n": 6, "par": 4, "hcp": 15, "black": 348, "white": 323, "yellow": 295, "green": 258, "orange": 231},
+  {"n": 7, "par": 3, "hcp": 5, "black": 203, "white": 182, "yellow": 169, "green": 152, "orange": 132},
+  {"n": 8, "par": 5, "hcp": 9, "black": 480, "white": 460, "yellow": 421, "green": 375, "orange": 338},
+  {"n": 9, "par": 5, "hcp": 7, "black": 537, "white": 496, "yellow": 450, "green": 420, "orange": 382},
+  {"n": 10, "par": 4, "hcp": 4, "black": 414, "white": 386, "yellow": 359, "green": 347, "orange": 307},
+  {"n": 11, "par": 4, "hcp": 16, "black": 301, "white": 281, "yellow": 265, "green": 247, "orange": 219},
+  {"n": 12, "par": 5, "hcp": 12, "black": 499, "white": 467, "yellow": 421, "green": 381, "orange": 356},
+  {"n": 13, "par": 3, "hcp": 18, "black": 137, "white": 131, "yellow": 123, "green": 103, "orange": 91},
+  {"n": 14, "par": 4, "hcp": 6, "black": 465, "white": 442, "yellow": 402, "green": 360, "orange": 310},
+  {"n": 15, "par": 4, "hcp": 2, "black": 438, "white": 402, "yellow": 375, "green": 339, "orange": 292},
+  {"n": 16, "par": 4, "hcp": 10, "black": 322, "white": 302, "yellow": 277, "green": 255, "orange": 225},
+  {"n": 17, "par": 3, "hcp": 14, "black": 188, "white": 173, "yellow": 166, "green": 151, "orange": 133},
+  {"n": 18, "par": 5, "hcp": 8, "black": 570, "white": 517, "yellow": 478, "green": 442, "orange": 404}
+ ]
+}

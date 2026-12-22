@@ -1,0 +1,40 @@
+{
+ "id": "yaslinks",
+ "nom": "Yas Links Abu Dhabi",
+ "club_court": "Yas Links",
+ "court": "Yas Links",
+ "ville": "Abou Dabi",
+ "zone": "Abou Dabi",
+ "pays": "Émirats arabes unis",
+ "region": "Abou Dabi",
+ "cle": "golfYaslinks",
+ "osm": {
+  "fichier": "yas-links-r2244379.osm",
+  "rel": "2244379"
+ },
+ "trous": {
+  "1": "1028616484",
+  "2": "1028616491",
+  "3": "1028616487",
+  "4": "1028616492",
+  "5": "1028616488",
+  "6": "1028616489",
+  "7": "1028616490",
+  "8": "1028616486",
+  "9": "1028616485",
+  "10": "1028616494",
+  "11": "1028616495",
+  "12": "1028616497",
+  "13": "1028616500",
+  "14": "1028616498",
+  "15": "1028616499",
+  "16": "1028616496",
+  "17": "1028616501",
+  "18": "1028616493"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+97124043000",
+ "note_carte": "Sur place, les départs portent un numéro : noir = 74, blanc = 70, jaune = 66, bleu = 62, rouge = 54."
+}
