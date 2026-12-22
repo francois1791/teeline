@@ -1,0 +1,40 @@
+{
+ "parcours": "dunluce",
+ "nom": "Royal Portrush Golf Club (Dunluce Links)",
+ "lieu": "Portrush (County Antrim), Irlande du Nord",
+ "site": "https://www.royalportrushgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/18761-royal-portrush-golf-club-dunluce/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "green",
+  "black"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "blue": 380, "white": 349, "green": 331, "black": 301},
+  {"n": 2, "par": 5, "hcp": 13, "blue": 523, "white": 490, "green": 471, "black": 471},
+  {"n": 3, "par": 3, "hcp": 17, "blue": 159, "white": 142, "green": 133, "black": 118},
+  {"n": 4, "par": 4, "hcp": 1, "blue": 459, "white": 416, "green": 398, "black": 377},
+  {"n": 5, "par": 4, "hcp": 15, "blue": 349, "white": 343, "green": 332, "black": 306},
+  {"n": 6, "par": 3, "hcp": 11, "blue": 173, "white": 169, "green": 155, "black": 144},
+  {"n": 7, "par": 5, "hcp": 5, "blue": 554, "white": 505, "green": 486, "black": 426},
+  {"n": 8, "par": 4, "hcp": 9, "blue": 393, "white": 379, "green": 335, "black": 287},
+  {"n": 9, "par": 4, "hcp": 3, "blue": 394, "white": 382, "green": 374, "black": 335},
+  {"n": 10, "par": 4, "hcp": 16, "blue": 417, "white": 341, "green": 315, "black": 300},
+  {"n": 11, "par": 5, "hcp": 8, "blue": 434, "white": 432, "green": 400, "black": 391},
+  {"n": 12, "par": 5, "hcp": 12, "blue": 485, "white": 456, "green": 434, "black": 412},
+  {"n": 13, "par": 3, "hcp": 18, "blue": 175, "white": 151, "green": 142, "black": 129},
+  {"n": 14, "par": 4, "hcp": 2, "blue": 430, "white": 353, "green": 335, "black": 326},
+  {"n": 15, "par": 4, "hcp": 10, "blue": 382, "white": 338, "green": 331, "black": 331},
+  {"n": 16, "par": 3, "hcp": 4, "blue": 216, "white": 188, "green": 176, "black": 153},
+  {"n": 17, "par": 4, "hcp": 14, "blue": 370, "white": 329, "green": 304, "black": 304},
+  {"n": 18, "par": 4, "hcp": 6, "blue": 433, "white": 390, "green": 357, "black": 330}
+ ]
+}

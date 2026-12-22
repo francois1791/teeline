@@ -1,0 +1,41 @@
+{
+ "parcours": "tobiano",
+ "nom": "Tobiano Golf Course",
+ "lieu": "Kamloops (Colombie-Britannique), Canada",
+ "site": "https://www.tobianogolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/26605-tobiano-golf-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 1, "black": 527, "white": 522, "yellow": 504, "blue": 475, "red": 447},
+  {"n": 2, "par": 4, "hcp": 17, "black": 320, "white": 316, "yellow": 299, "blue": 272, "red": 236},
+  {"n": 3, "par": 3, "hcp": 11, "black": 148, "white": 143, "yellow": 123, "blue": 107, "red": 83},
+  {"n": 4, "par": 4, "hcp": 5, "black": 466, "white": 390, "yellow": 388, "blue": 324, "red": 324},
+  {"n": 5, "par": 4, "hcp": 3, "black": 439, "white": 433, "yellow": 411, "blue": 385, "red": 354},
+  {"n": 6, "par": 4, "hcp": 15, "black": 422, "white": 396, "yellow": 381, "blue": 316, "red": 263},
+  {"n": 7, "par": 3, "hcp": 9, "black": 180, "white": 167, "yellow": 136, "blue": 112, "red": 100},
+  {"n": 8, "par": 5, "hcp": 7, "black": 539, "white": 534, "yellow": 520, "blue": 498, "red": 377},
+  {"n": 9, "par": 4, "hcp": 13, "black": 382, "white": 359, "yellow": 359, "blue": 337, "red": 304},
+  {"n": 10, "par": 5, "hcp": 4, "black": 510, "white": 504, "yellow": 479, "blue": 451, "red": 417},
+  {"n": 11, "par": 4, "hcp": 8, "black": 384, "white": 378, "yellow": 364, "blue": 338, "red": 300},
+  {"n": 12, "par": 3, "hcp": 14, "black": 219, "white": 212, "yellow": 136, "blue": 127, "red": 120},
+  {"n": 13, "par": 5, "hcp": 2, "black": 529, "white": 509, "yellow": 436, "blue": 432, "red": 336},
+  {"n": 14, "par": 4, "hcp": 10, "black": 414, "white": 402, "yellow": 351, "blue": 342, "red": 304},
+  {"n": 15, "par": 3, "hcp": 16, "black": 142, "white": 142, "yellow": 140, "blue": 116, "red": 96},
+  {"n": 16, "par": 5, "hcp": 12, "black": 518, "white": 510, "yellow": 494, "blue": 470, "red": 442},
+  {"n": 17, "par": 3, "hcp": 18, "black": 164, "white": 157, "yellow": 127, "blue": 112, "red": 104},
+  {"n": 18, "par": 4, "hcp": 6, "black": 433, "white": 425, "yellow": 400, "blue": 371, "red": 294}
+ ]
+}

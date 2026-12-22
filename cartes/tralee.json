@@ -1,0 +1,40 @@
+{
+ "parcours": "tralee",
+ "nom": "Tralee Golf Club",
+ "lieu": "Ardfert (Kerry), Irlande",
+ "site": "https://www.traleegolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20699-tralee-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "green",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "blue": 381, "white": 360, "green": 342, "red": 324},
+  {"n": 2, "par": 5, "hcp": 4, "blue": 533, "white": 511, "green": 490, "red": 435},
+  {"n": 3, "par": 3, "hcp": 16, "blue": 177, "white": 142, "green": 123, "red": 110},
+  {"n": 4, "par": 4, "hcp": 8, "blue": 386, "white": 369, "green": 346, "red": 286},
+  {"n": 5, "par": 4, "hcp": 6, "blue": 389, "white": 381, "green": 362, "red": 315},
+  {"n": 6, "par": 4, "hcp": 10, "blue": 386, "white": 375, "green": 358, "red": 314},
+  {"n": 7, "par": 3, "hcp": 18, "blue": 137, "white": 127, "green": 111, "red": 94},
+  {"n": 8, "par": 4, "hcp": 2, "blue": 354, "white": 343, "green": 327, "red": 285},
+  {"n": 9, "par": 5, "hcp": 14, "blue": 484, "white": 472, "green": 429, "red": 408},
+  {"n": 10, "par": 4, "hcp": 3, "blue": 419, "white": 389, "green": 356, "red": 321},
+  {"n": 11, "par": 5, "hcp": 7, "blue": 549, "white": 511, "green": 485, "red": 421},
+  {"n": 12, "par": 4, "hcp": 1, "blue": 417, "white": 398, "green": 367, "red": 345},
+  {"n": 13, "par": 3, "hcp": 15, "blue": 144, "white": 134, "green": 120, "red": 94},
+  {"n": 14, "par": 4, "hcp": 11, "blue": 359, "white": 356, "green": 346, "red": 268},
+  {"n": 15, "par": 4, "hcp": 13, "blue": 274, "white": 265, "green": 241, "red": 212},
+  {"n": 16, "par": 3, "hcp": 9, "blue": 180, "white": 166, "green": 126, "red": 109},
+  {"n": 17, "par": 4, "hcp": 5, "blue": 329, "white": 304, "green": 287, "red": 232},
+  {"n": 18, "par": 5, "hcp": 17, "blue": 448, "white": 440, "green": 400, "red": 376}
+ ]
+}

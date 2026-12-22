@@ -1,0 +1,39 @@
+{
+ "id": "jasper",
+ "nom": "Fairmont Jasper Park Lodge Golf Club",
+ "club_court": "Jasper Park Lodge",
+ "court": "Jasper Park",
+ "ville": "Jasper",
+ "zone": "Alberta",
+ "pays": "Canada",
+ "region": "Alberta",
+ "cle": "golfJasper",
+ "osm": {
+  "fichier": "fairmont-jasper-park-lodge-golf-course-w1568766580.osm",
+  "way": "1568766580"
+ },
+ "trous": {
+  "1": "1318242815",
+  "2": "1318242816",
+  "3": "1318242817",
+  "4": "1318242818",
+  "5": "1318242819",
+  "6": "1318242820",
+  "7": "1318242821",
+  "8": "1318242822",
+  "9": "1318242823",
+  "10": "1318242824",
+  "11": "1318242825",
+  "12": "1318242826",
+  "13": "1318242827",
+  "14": "1318242828",
+  "15": "1318242829",
+  "16": "1318242830",
+  "17": "1318242831",
+  "18": "1318242832"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+17808526090"
+}

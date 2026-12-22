@@ -1,0 +1,41 @@
+{
+ "parcours": "oldhead",
+ "nom": "Old Head Golf Links",
+ "lieu": "Kinsale (Cork), Irlande",
+ "site": "https://www.oldhead.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.oldhead.com/uploads/files/Old-Head-Scorecard.pdf",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club, en yards convertis en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "black": 408, "blue": 382, "white": 357, "yellow": 346, "red": 329},
+  {"n": 2, "par": 4, "hcp": 10, "black": 368, "blue": 355, "white": 344, "yellow": 301, "red": 272},
+  {"n": 3, "par": 3, "hcp": 18, "black": 163, "blue": 161, "white": 149, "yellow": 139, "red": 123},
+  {"n": 4, "par": 4, "hcp": 2, "black": 390, "blue": 387, "white": 379, "yellow": 355, "red": 326},
+  {"n": 5, "par": 4, "hcp": 8, "black": 393, "blue": 374, "white": 352, "yellow": 334, "red": 302},
+  {"n": 6, "par": 5, "hcp": 4, "black": 507, "blue": 499, "white": 490, "yellow": 434, "red": 403},
+  {"n": 7, "par": 3, "hcp": 16, "black": 176, "blue": 164, "white": 144, "yellow": 137, "red": 102},
+  {"n": 8, "par": 5, "hcp": 12, "black": 496, "blue": 496, "white": 476, "yellow": 454, "red": 395},
+  {"n": 9, "par": 4, "hcp": 6, "black": 416, "blue": 411, "white": 394, "yellow": 375, "red": 347},
+  {"n": 10, "par": 5, "hcp": 11, "black": 501, "blue": 479, "white": 471, "yellow": 445, "red": 396},
+  {"n": 11, "par": 3, "hcp": 15, "black": 189, "blue": 181, "white": 168, "yellow": 150, "red": 134},
+  {"n": 12, "par": 5, "hcp": 1, "black": 516, "blue": 507, "white": 491, "yellow": 465, "red": 389},
+  {"n": 13, "par": 3, "hcp": 13, "black": 154, "blue": 146, "white": 133, "yellow": 111, "red": 111},
+  {"n": 14, "par": 4, "hcp": 3, "black": 413, "blue": 391, "white": 376, "yellow": 350, "red": 338},
+  {"n": 15, "par": 4, "hcp": 17, "black": 313, "blue": 300, "white": 260, "yellow": 241, "red": 241},
+  {"n": 16, "par": 3, "hcp": 9, "black": 170, "blue": 163, "white": 149, "yellow": 146, "red": 110},
+  {"n": 17, "par": 5, "hcp": 5, "black": 570, "blue": 549, "white": 526, "yellow": 424, "red": 424},
+  {"n": 18, "par": 4, "hcp": 7, "black": 397, "blue": 376, "white": 365, "yellow": 320, "red": 283}
+ ]
+}

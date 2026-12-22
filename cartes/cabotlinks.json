@@ -1,0 +1,41 @@
+{
+ "parcours": "cabotlinks",
+ "nom": "Cabot Cape Breton (Cabot Links)",
+ "lieu": "Inverness (Nouvelle-Écosse), Canada",
+ "site": "https://cabotcapebreton.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/29155-cabot-links/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "green",
+  "white",
+  "orange",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 10, "black": 494, "green": 485, "white": 471, "orange": 406, "blue": 247},
+  {"n": 2, "par": 3, "hcp": 8, "black": 226, "green": 210, "white": 203, "orange": 146, "blue": 105},
+  {"n": 3, "par": 4, "hcp": 16, "black": 302, "green": 286, "white": 265, "orange": 234, "blue": 183},
+  {"n": 4, "par": 4, "hcp": 6, "black": 411, "green": 375, "white": 370, "orange": 247, "blue": 206},
+  {"n": 5, "par": 3, "hcp": 14, "black": 163, "green": 157, "white": 154, "orange": 151, "blue": 70},
+  {"n": 6, "par": 4, "hcp": 4, "black": 425, "green": 402, "white": 397, "orange": 250, "blue": 178},
+  {"n": 7, "par": 3, "hcp": 18, "black": 176, "green": 170, "white": 128, "orange": 112, "blue": 69},
+  {"n": 8, "par": 5, "hcp": 2, "black": 530, "green": 503, "white": 471, "orange": 389, "blue": 288},
+  {"n": 9, "par": 4, "hcp": 12, "black": 329, "green": 311, "white": 293, "orange": 242, "blue": 201},
+  {"n": 10, "par": 4, "hcp": 13, "black": 352, "green": 325, "white": 297, "orange": 280, "blue": 206},
+  {"n": 11, "par": 5, "hcp": 1, "black": 567, "green": 530, "white": 448, "orange": 389, "blue": 283},
+  {"n": 12, "par": 4, "hcp": 5, "black": 411, "green": 389, "white": 375, "orange": 334, "blue": 174},
+  {"n": 13, "par": 4, "hcp": 11, "black": 402, "green": 384, "white": 370, "orange": 326, "blue": 215},
+  {"n": 14, "par": 3, "hcp": 17, "black": 99, "green": 87, "white": 84, "orange": 78, "blue": 69},
+  {"n": 15, "par": 4, "hcp": 9, "black": 378, "green": 352, "white": 348, "orange": 256, "blue": 186},
+  {"n": 16, "par": 4, "hcp": 7, "black": 418, "green": 393, "white": 355, "orange": 305, "blue": 233},
+  {"n": 17, "par": 3, "hcp": 15, "black": 155, "green": 130, "white": 117, "orange": 78, "blue": 77},
+  {"n": 18, "par": 4, "hcp": 3, "black": 434, "green": 413, "white": 358, "orange": 297, "blue": 247}
+ ]
+}

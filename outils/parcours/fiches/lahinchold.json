@@ -1,0 +1,40 @@
+{
+ "id": "lahinchold",
+ "nom": "Lahinch Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Lahinch",
+ "court": "Lahinch Old",
+ "ville": "Lahinch",
+ "zone": "Clare",
+ "pays": "Irlande",
+ "region": "Munster",
+ "cle": "golfLahinchold",
+ "osm": {
+  "fichier": "old-course-w233132474.osm",
+  "way": "233132474"
+ },
+ "trous": {
+  "1": "672985482",
+  "2": "672985509",
+  "3": "673199211",
+  "4": "673212961",
+  "5": "673212968",
+  "6": "673212978",
+  "7": "673418975",
+  "8": "673418977",
+  "9": "673418980",
+  "10": "673421894",
+  "11": "673426407",
+  "12": "673462358",
+  "13": "673475931",
+  "14": "673479374",
+  "15": "673483248",
+  "16": "673489244",
+  "17": "673489258",
+  "18": "672433148"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353657081003"
+}
