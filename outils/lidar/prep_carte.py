@@ -83,7 +83,10 @@ def build(data_path, cid, OUT):
     W('labels.json', labels); info['cotes'] = len(labels)
     # ---- 5. feuillages (canopy_vec.json) : végétation de plus de 2,2 m, dans le parcours ----
     bld = G.mask([b['p'] for b in D.get('blds', [])], 1.5)
-    veg = ndi.binary_opening((G.mnh > 2.2) & ~bld, iterations=1)
+    # sur un lac, le relevé des hauteurs laisse des triangles sans arbre : rien à plus de 3 m de la rive (les îles gardent leurs arbres)
+    lac = G.mask([a['p'] for a in D['areas'] if a['k'] == 'water']) & ~G.mask([h for a in D['areas'] if a['k'] == 'water' for h in a.get('h', [])], 2.0)
+    lac = ndi.binary_erosion(lac, iterations=max(1, int(round(3 / px))))
+    veg = ndi.binary_opening((G.mnh > 2.2) & ~bld & ~lac, iterations=1)
     vs = (cv2.GaussianBlur((veg & course).astype(np.float32), (0, 0), 1.0) > .5).astype(np.uint8)
     # contours extérieurs ET clairières : une clairière entourée d'arbres (un fairway en forêt) est un anneau en sens inverse,
     # que le remplissage du canvas (règle « non nul ») laisse vide

@@ -1,0 +1,40 @@
+{
+ "id": "richmondprinces",
+ "nom": "Richmond Park Golf Course",
+ "parcours": "Prince's",
+ "club_court": "Richmond Park",
+ "court": "Richmond Park Prince's",
+ "ville": "Londres",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfRichmondprinces",
+ "osm": {
+  "fichier": "richmond-park-golf-course-w4268580.osm",
+  "way": "4268580"
+ },
+ "trous": {
+  "1": "792304335",
+  "2": "792304351",
+  "3": "793177827",
+  "4": "793177835",
+  "5": "793177841",
+  "6": "793278528",
+  "7": "793278537",
+  "8": "793278546",
+  "9": "793278551",
+  "10": "793288129",
+  "11": "793288137",
+  "12": "793288143",
+  "13": "793288149",
+  "14": "792312899",
+  "15": "792312891",
+  "16": "793288156",
+  "17": "793288162",
+  "18": "792304341"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442088763205"
+}

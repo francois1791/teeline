@@ -1,0 +1,41 @@
+{
+ "parcours": "thraciancliffs",
+ "nom": "Thracian Cliffs Golf & Beach Resort",
+ "lieu": "Kavarna (Dobritch), Bulgarie",
+ "site": "https://www.thraciancliffs.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/29140-thracian-cliffs-golf-resort-spa",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "yellow",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "black": 342, "yellow": 326, "blue": 283, "white": 275, "red": 234},
+  {"n": 2, "par": 5, "hcp": 1, "black": 559, "yellow": 519, "blue": 501, "white": 485, "red": 441},
+  {"n": 3, "par": 5, "hcp": 13, "black": 485, "yellow": 453, "blue": 412, "white": 406, "red": 376},
+  {"n": 4, "par": 4, "hcp": 9, "black": 349, "yellow": 319, "blue": 313, "white": 263, "red": 240},
+  {"n": 5, "par": 3, "hcp": 15, "black": 137, "yellow": 128, "blue": 116, "white": 106, "red": 100},
+  {"n": 6, "par": 3, "hcp": 5, "black": 211, "yellow": 191, "blue": 179, "white": 102, "red": 86},
+  {"n": 7, "par": 4, "hcp": 3, "black": 346, "yellow": 324, "blue": 302, "white": 219, "red": 210},
+  {"n": 8, "par": 4, "hcp": 11, "black": 269, "yellow": 256, "blue": 241, "white": 232, "red": 225},
+  {"n": 9, "par": 4, "hcp": 7, "black": 383, "yellow": 359, "blue": 342, "white": 336, "red": 289},
+  {"n": 10, "par": 5, "hcp": 6, "black": 479, "yellow": 473, "blue": 456, "white": 412, "red": 353},
+  {"n": 11, "par": 4, "hcp": 4, "black": 357, "yellow": 343, "blue": 326, "white": 293, "red": 219},
+  {"n": 12, "par": 4, "hcp": 12, "black": 362, "yellow": 345, "blue": 333, "white": 327, "red": 257},
+  {"n": 13, "par": 4, "hcp": 18, "black": 412, "yellow": 388, "blue": 364, "white": 358, "red": 283},
+  {"n": 14, "par": 5, "hcp": 16, "black": 530, "yellow": 487, "blue": 457, "white": 450, "red": 399},
+  {"n": 15, "par": 3, "hcp": 8, "black": 159, "yellow": 153, "blue": 145, "white": 116, "red": 106},
+  {"n": 16, "par": 4, "hcp": 2, "black": 454, "yellow": 397, "blue": 378, "white": 371, "red": 337},
+  {"n": 17, "par": 4, "hcp": 10, "black": 418, "yellow": 413, "blue": 375, "white": 356, "red": 287},
+  {"n": 18, "par": 3, "hcp": 14, "black": 171, "yellow": 157, "blue": 152, "white": 135, "red": 91}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "koelnerchampionship",
+ "nom": "Kölner Golfclub (Championship)",
+ "lieu": "Cologne (Rhénanie-du-Nord-Westphalie), Allemagne",
+ "site": "https://www.koelner-golfclub.de",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.koelner-golfclub.de/fileadmin/content/Bewegen/PDFs/Scorekarte_CC_final.pdf",
+  "releve_le": "2026-12-22",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 335, "yellow": 312, "blue": 286, "red": 266, "orange": 195},
+  {"n": 2, "par": 5, "hcp": 11, "white": 473, "yellow": 455, "blue": 437, "red": 389, "orange": 356},
+  {"n": 3, "par": 3, "hcp": 17, "white": 76, "yellow": 76, "blue": 76, "red": 60, "orange": 60},
+  {"n": 4, "par": 4, "hcp": 3, "white": 434, "yellow": 413, "blue": 366, "red": 335, "orange": 268},
+  {"n": 5, "par": 4, "hcp": 5, "white": 450, "yellow": 422, "blue": 385, "red": 360, "orange": 299},
+  {"n": 6, "par": 5, "hcp": 13, "white": 454, "yellow": 432, "blue": 416, "red": 402, "orange": 317},
+  {"n": 7, "par": 4, "hcp": 15, "white": 292, "yellow": 270, "blue": 251, "red": 231, "orange": 155},
+  {"n": 8, "par": 4, "hcp": 1, "white": 402, "yellow": 386, "blue": 366, "red": 358, "orange": 277},
+  {"n": 9, "par": 3, "hcp": 7, "white": 159, "yellow": 139, "blue": 120, "red": 120, "orange": 81},
+  {"n": 10, "par": 4, "hcp": 12, "white": 306, "yellow": 277, "blue": 256, "red": 229, "orange": 229},
+  {"n": 11, "par": 5, "hcp": 8, "white": 485, "yellow": 462, "blue": 438, "red": 388, "orange": 342},
+  {"n": 12, "par": 4, "hcp": 4, "white": 445, "yellow": 447, "blue": 422, "red": 390, "orange": 360},
+  {"n": 13, "par": 4, "hcp": 14, "white": 316, "yellow": 297, "blue": 277, "red": 252, "orange": 229},
+  {"n": 14, "par": 4, "hcp": 16, "white": 315, "yellow": 299, "blue": 268, "red": 237, "orange": 223},
+  {"n": 15, "par": 3, "hcp": 18, "white": 116, "yellow": 116, "blue": 110, "red": 93, "orange": 90},
+  {"n": 16, "par": 5, "hcp": 10, "white": 500, "yellow": 492, "blue": 458, "red": 381, "orange": 330},
+  {"n": 17, "par": 3, "hcp": 6, "white": 154, "yellow": 139, "blue": 125, "red": 110, "orange": 92},
+  {"n": 18, "par": 4, "hcp": 2, "white": 306, "yellow": 297, "blue": 278, "red": 255, "orange": 231}
+ ]
+}

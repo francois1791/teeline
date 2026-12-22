@@ -1,0 +1,40 @@
+{
+ "parcours": "closehousecolt",
+ "nom": "Close House (Colt)",
+ "lieu": "Newcastle upon Tyne (Northumberland), Angleterre",
+ "site": "https://www.closehouse.com/golf",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/32790-close-house-estate-colt-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "black": 398, "white": 343, "yellow": 304, "red": 248},
+  {"n": 2, "par": 4, "hcp": 2, "black": 358, "white": 325, "yellow": 298, "red": 245},
+  {"n": 3, "par": 4, "hcp": 16, "black": 320, "white": 299, "yellow": 289, "red": 268},
+  {"n": 4, "par": 3, "hcp": 8, "black": 202, "white": 182, "yellow": 162, "red": 138},
+  {"n": 5, "par": 4, "hcp": 14, "black": 364, "white": 312, "yellow": 278, "red": 240},
+  {"n": 6, "par": 4, "hcp": 10, "black": 407, "white": 350, "yellow": 324, "red": 286},
+  {"n": 7, "par": 5, "hcp": 18, "black": 480, "white": 451, "yellow": 410, "red": 410},
+  {"n": 8, "par": 4, "hcp": 12, "black": 436, "white": 400, "yellow": 365, "red": 296},
+  {"n": 9, "par": 3, "hcp": 4, "black": 188, "white": 169, "yellow": 155, "red": 133},
+  {"n": 10, "par": 5, "hcp": 13, "black": 454, "white": 431, "yellow": 402, "red": 347},
+  {"n": 11, "par": 4, "hcp": 3, "black": 365, "white": 341, "yellow": 307, "red": 254},
+  {"n": 12, "par": 3, "hcp": 9, "black": 181, "white": 168, "yellow": 152, "red": 138},
+  {"n": 13, "par": 4, "hcp": 11, "black": 422, "white": 387, "yellow": 355, "red": 355},
+  {"n": 14, "par": 3, "hcp": 17, "black": 160, "white": 144, "yellow": 120, "red": 120},
+  {"n": 15, "par": 4, "hcp": 1, "black": 341, "white": 323, "yellow": 319, "red": 220},
+  {"n": 16, "par": 4, "hcp": 7, "black": 418, "white": 377, "yellow": 356, "red": 318},
+  {"n": 17, "par": 5, "hcp": 15, "black": 481, "white": 461, "yellow": 436, "red": 382},
+  {"n": 18, "par": 4, "hcp": 5, "black": 405, "white": 387, "yellow": 295, "red": 295}
+ ]
+}

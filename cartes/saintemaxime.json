@@ -1,0 +1,40 @@
+{
+ "parcours": "saintemaxime",
+ "nom": "Golf de Sainte-Maxime",
+ "lieu": "Sainte-Maxime (Var), France",
+ "site": "https://bluegreen.fr/sainte-maxime/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24260-golf-bluegreen-sainte-maxime",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 381, "yellow": 363, "blue": 331, "red": 300},
+  {"n": 2, "par": 5, "hcp": 1, "white": 517, "yellow": 472, "blue": 472, "red": 449},
+  {"n": 3, "par": 4, "hcp": 9, "white": 345, "yellow": 314, "blue": 287, "red": 255},
+  {"n": 4, "par": 3, "hcp": 15, "white": 166, "yellow": 135, "blue": 114, "red": 110},
+  {"n": 5, "par": 5, "hcp": 17, "white": 443, "yellow": 390, "blue": 347, "red": 347},
+  {"n": 6, "par": 5, "hcp": 13, "white": 443, "yellow": 387, "blue": 343, "red": 297},
+  {"n": 7, "par": 3, "hcp": 7, "white": 166, "yellow": 170, "blue": 144, "red": 144},
+  {"n": 8, "par": 4, "hcp": 5, "white": 313, "yellow": 284, "blue": 244, "red": 234},
+  {"n": 9, "par": 3, "hcp": 11, "white": 166, "yellow": 143, "blue": 129, "red": 101},
+  {"n": 10, "par": 4, "hcp": 6, "white": 275, "yellow": 264, "blue": 252, "red": 241},
+  {"n": 11, "par": 5, "hcp": 12, "white": 424, "yellow": 409, "blue": 379, "red": 366},
+  {"n": 12, "par": 3, "hcp": 4, "white": 169, "yellow": 158, "blue": 138, "red": 121},
+  {"n": 13, "par": 5, "hcp": 14, "white": 419, "yellow": 398, "blue": 370, "red": 352},
+  {"n": 14, "par": 4, "hcp": 2, "white": 368, "yellow": 358, "blue": 307, "red": 256},
+  {"n": 15, "par": 3, "hcp": 8, "white": 166, "yellow": 138, "blue": 123, "red": 111},
+  {"n": 16, "par": 4, "hcp": 16, "white": 332, "yellow": 260, "blue": 227, "red": 216},
+  {"n": 17, "par": 3, "hcp": 10, "white": 176, "yellow": 160, "blue": 146, "red": 138},
+  {"n": 18, "par": 5, "hcp": 18, "white": 433, "yellow": 411, "blue": 390, "red": 339}
+ ]
+}

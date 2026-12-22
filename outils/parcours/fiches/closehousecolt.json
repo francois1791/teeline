@@ -1,0 +1,40 @@
+{
+ "id": "closehousecolt",
+ "nom": "Close House",
+ "parcours": "Colt",
+ "club_court": "Close House",
+ "court": "Close House Colt",
+ "ville": "Newcastle upon Tyne",
+ "zone": "Northumberland",
+ "pays": "Angleterre",
+ "region": "Nord-Est de l'Angleterre",
+ "cle": "golfClosehousecolt",
+ "osm": {
+  "fichier": "close-house-hotel-golf-club-r4014993.osm",
+  "rel": "4014993"
+ },
+ "trous": {
+  "1": "759875060",
+  "2": "759875061",
+  "3": "760050955",
+  "4": "760053328",
+  "5": "760058152",
+  "6": "761486542",
+  "7": "761486554",
+  "8": "761486567",
+  "9": "761486982",
+  "10": "761495713",
+  "11": "761495719",
+  "12": "761502776",
+  "13": "761506436",
+  "14": "761508608",
+  "15": "761508615",
+  "16": "761508623",
+  "17": "761513474",
+  "18": "759875062"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441661852255"
+}

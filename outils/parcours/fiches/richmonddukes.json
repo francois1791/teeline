@@ -1,0 +1,40 @@
+{
+ "id": "richmonddukes",
+ "nom": "Richmond Park Golf Course",
+ "parcours": "Duke's",
+ "club_court": "Richmond Park",
+ "court": "Richmond Park Duke's",
+ "ville": "Londres",
+ "zone": "Grand Londres",
+ "pays": "Angleterre",
+ "region": "Grand Londres",
+ "cle": "golfRichmonddukes",
+ "osm": {
+  "fichier": "richmond-park-golf-course-w4268580.osm",
+  "way": "4268580"
+ },
+ "trous": {
+  "1": "781898483",
+  "2": "790824767",
+  "3": "790824768",
+  "4": "790824769",
+  "5": "790824770",
+  "6": "781898488",
+  "7": "781898489",
+  "8": "790824773",
+  "9": "788257597",
+  "10": "788257601",
+  "11": "790824774",
+  "12": "790824775",
+  "13": "790824776",
+  "14": "790824771",
+  "15": "790428255",
+  "16": "790428261",
+  "17": "790824777",
+  "18": "790824772"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442088763205"
+}
