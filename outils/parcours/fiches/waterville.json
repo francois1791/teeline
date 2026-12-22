@@ -1,0 +1,39 @@
+{
+ "id": "waterville",
+ "nom": "Waterville Golf Links",
+ "club_court": "Waterville",
+ "court": "Waterville",
+ "ville": "Waterville",
+ "zone": "Kerry",
+ "pays": "Irlande",
+ "region": "Munster",
+ "cle": "golfWaterville",
+ "osm": {
+  "fichier": "waterville-golf-links-w135746746.osm",
+  "way": "135746746"
+ },
+ "trous": {
+  "1": "844388657",
+  "2": "844388659",
+  "3": "844397816",
+  "4": "844388691",
+  "5": "844388696",
+  "6": "844388684",
+  "7": "844388686",
+  "8": "844397801",
+  "9": "844430759",
+  "10": "844431806",
+  "11": "844397787",
+  "12": "844388668",
+  "13": "844430755",
+  "14": "844397814",
+  "15": "844430757",
+  "16": "844397799",
+  "17": "844388674",
+  "18": "844431808"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353669474102"
+}

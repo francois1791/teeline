@@ -1,0 +1,40 @@
+{
+ "id": "ballybunionold",
+ "nom": "Ballybunion Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Ballybunion",
+ "court": "Ballybunion Old",
+ "ville": "Ballybunion",
+ "zone": "Kerry",
+ "pays": "Irlande",
+ "region": "Munster",
+ "cle": "golfBallybunionold",
+ "osm": {
+  "fichier": "ballybunion-golf-club-r19920899.osm",
+  "rel": "19920899"
+ },
+ "trous": {
+  "1": "1416088737",
+  "2": "1416081162",
+  "3": "1416088730",
+  "4": "1416082218",
+  "5": "1416082545",
+  "6": "1416082541",
+  "7": "1416082235",
+  "8": "1456409681",
+  "9": "1416082226",
+  "10": "1416082229",
+  "11": "1416088728",
+  "12": "1416088724",
+  "13": "1416081361",
+  "14": "1456412423",
+  "15": "1416088734",
+  "16": "1416080376",
+  "17": "1416080382",
+  "18": "1416139449"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3536827146"
+}

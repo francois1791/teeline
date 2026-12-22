@@ -1,0 +1,41 @@
+{
+ "id": "cabotcliffs",
+ "nom": "Cabot Cape Breton",
+ "parcours": "Cabot Cliffs",
+ "club_court": "Cabot Cape Breton",
+ "court": "Cabot Cliffs",
+ "ville": "Inverness",
+ "zone": "Nouvelle-Écosse",
+ "pays": "Canada",
+ "region": "Nouvelle-Écosse",
+ "cle": "golfCabotcliffs",
+ "osm": {
+  "fichier": "cabot-cliffs-w676091202.osm",
+  "way": "676091202"
+ },
+ "trous": {
+  "1": "1214465802",
+  "2": "1214507958",
+  "3": "1214521062",
+  "4": "1214524433",
+  "5": "1214527221",
+  "6": "1214527512",
+  "7": "1225145994",
+  "8": "1214536378",
+  "9": "1214542666",
+  "10": "1214542668",
+  "11": "1214542685",
+  "12": "1214552896",
+  "13": "1214552898",
+  "14": "1214552907",
+  "15": "1225137784",
+  "16": "1214559848",
+  "17": "1225137783",
+  "18": "1225137782"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+19022584653",
+ "note_carte": "Les départs argent du club sont rangés sous blanc."
+}

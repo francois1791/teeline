@@ -1,0 +1,40 @@
+{
+ "parcours": "ballybunionold",
+ "nom": "Ballybunion Golf Club (Old Course)",
+ "lieu": "Ballybunion (Kerry), Irlande",
+ "site": "https://ballybuniongolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20636-old-course-at-ballybunion-golf-club/scorecard-and-layout",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "green",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "blue": 370, "white": 353, "green": 318, "red": 315},
+  {"n": 2, "par": 4, "hcp": 1, "blue": 401, "white": 368, "green": 348, "red": 327},
+  {"n": 3, "par": 3, "hcp": 9, "blue": 199, "white": 191, "green": 177, "red": 166},
+  {"n": 4, "par": 5, "hcp": 17, "blue": 482, "white": 461, "green": 446, "red": 434},
+  {"n": 5, "par": 5, "hcp": 13, "blue": 507, "white": 479, "green": 440, "red": 385},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 350, "white": 339, "green": 316, "red": 287},
+  {"n": 7, "par": 4, "hcp": 5, "blue": 389, "white": 380, "green": 369, "red": 329},
+  {"n": 8, "par": 3, "hcp": 15, "blue": 144, "white": 126, "green": 111, "red": 94},
+  {"n": 9, "par": 4, "hcp": 3, "blue": 422, "white": 402, "green": 392, "red": 373},
+  {"n": 10, "par": 4, "hcp": 12, "blue": 326, "white": 305, "green": 291, "red": 233},
+  {"n": 11, "par": 4, "hcp": 2, "blue": 431, "white": 364, "green": 347, "red": 319},
+  {"n": 12, "par": 3, "hcp": 8, "blue": 191, "white": 176, "green": 156, "red": 149},
+  {"n": 13, "par": 5, "hcp": 18, "blue": 455, "white": 450, "green": 445, "red": 395},
+  {"n": 14, "par": 3, "hcp": 14, "blue": 120, "white": 116, "green": 114, "red": 112},
+  {"n": 15, "par": 3, "hcp": 4, "blue": 191, "white": 183, "green": 168, "red": 165},
+  {"n": 16, "par": 5, "hcp": 16, "blue": 469, "white": 453, "green": 429, "red": 353},
+  {"n": 17, "par": 4, "hcp": 6, "blue": 365, "white": 353, "green": 327, "red": 304},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 350, "white": 338, "green": 336, "red": 276}
+ ]
+}

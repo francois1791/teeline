@@ -1,0 +1,41 @@
+{
+ "id": "dunluce",
+ "nom": "Royal Portrush Golf Club",
+ "parcours": "Dunluce Links",
+ "club_court": "Royal Portrush",
+ "court": "Royal Portrush Dunluce",
+ "ville": "Portrush",
+ "zone": "County Antrim",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfDunluce",
+ "osm": {
+  "fichier": "dunluce-links-w1413316756.osm",
+  "way": "1413316756"
+ },
+ "trous": {
+  "1": "1161638276",
+  "2": "1161638277",
+  "3": "1161683082",
+  "4": "1161638278",
+  "5": "1161638281",
+  "6": "1161638294",
+  "7": "1161638296",
+  "8": "1161683080",
+  "9": "1161638280",
+  "10": "1161639161",
+  "11": "1161638279",
+  "12": "1161636866",
+  "13": "1161679886",
+  "14": "1161638264",
+  "15": "1161639160",
+  "16": "1161638266",
+  "17": "1161638265",
+  "18": "1161638293"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442870822311",
+ "attente": "Fairways absents d'OpenStreetMap (cinq dessinés sur dix-huit), pas de photo libre en Irlande du Nord."
+}

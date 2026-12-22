@@ -1,0 +1,40 @@
+{
+ "id": "portmarnock",
+ "nom": "Portmarnock Golf Club",
+ "parcours": "Championship Course",
+ "club_court": "Portmarnock",
+ "court": "Portmarnock",
+ "ville": "Portmarnock",
+ "zone": "Dublin",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfPortmarnock",
+ "osm": {
+  "fichier": "portmarnock-golf-club-w28277942.osm",
+  "way": "28277942"
+ },
+ "trous": {
+  "1": "1152775971",
+  "2": "1152775987",
+  "3": "1152777672",
+  "4": "1152780390",
+  "5": "1152782576",
+  "6": "1152782590",
+  "7": "1152784465",
+  "8": "1152785418",
+  "9": "1152787134",
+  "10": "1152788654",
+  "11": "1152790701",
+  "12": "971723704",
+  "13": "1152792771",
+  "14": "1152793704",
+  "15": "1152795038",
+  "16": "1152798014",
+  "17": "1152801165",
+  "18": "972099192"
+ },
+ "relief": "ie",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35318462968"
+}

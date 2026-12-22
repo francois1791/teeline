@@ -1,0 +1,41 @@
+{
+ "parcours": "greywolf",
+ "nom": "Greywolf Golf Course",
+ "lieu": "Panorama (Colombie-Britannique), Canada",
+ "site": "https://www.greywolfgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/26669-greywolf-golf-course",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "black",
+  "blue",
+  "yellow",
+  "white",
+  "green"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "black": 350, "blue": 330, "yellow": 253, "white": 253, "green": 238},
+  {"n": 2, "par": 4, "hcp": 15, "black": 340, "blue": 315, "yellow": 315, "white": 260, "green": 206},
+  {"n": 3, "par": 5, "hcp": 1, "black": 448, "blue": 391, "yellow": 358, "white": 358, "green": 358},
+  {"n": 4, "par": 4, "hcp": 11, "black": 422, "blue": 390, "yellow": 360, "white": 329, "green": 329},
+  {"n": 5, "par": 5, "hcp": 13, "black": 498, "blue": 479, "yellow": 433, "white": 397, "green": 397},
+  {"n": 6, "par": 3, "hcp": 7, "black": 160, "blue": 142, "yellow": 142, "white": 130, "green": 70},
+  {"n": 7, "par": 4, "hcp": 5, "black": 349, "blue": 324, "yellow": 324, "white": 295, "green": 249},
+  {"n": 8, "par": 4, "hcp": 9, "black": 383, "blue": 361, "yellow": 315, "white": 219, "green": 219},
+  {"n": 9, "par": 3, "hcp": 17, "black": 140, "blue": 119, "yellow": 119, "white": 96, "green": 86},
+  {"n": 10, "par": 5, "hcp": 12, "black": 509, "blue": 489, "yellow": 439, "white": 355, "green": 355},
+  {"n": 11, "par": 4, "hcp": 14, "black": 299, "blue": 291, "yellow": 282, "white": 282, "green": 215},
+  {"n": 12, "par": 3, "hcp": 18, "black": 144, "blue": 120, "yellow": 120, "white": 93, "green": 93},
+  {"n": 13, "par": 4, "hcp": 2, "black": 380, "blue": 344, "yellow": 303, "white": 283, "green": 229},
+  {"n": 14, "par": 5, "hcp": 4, "black": 465, "blue": 452, "yellow": 392, "white": 320, "green": 320},
+  {"n": 15, "par": 3, "hcp": 16, "black": 145, "blue": 118, "yellow": 118, "white": 118, "green": 80},
+  {"n": 16, "par": 4, "hcp": 8, "black": 337, "blue": 319, "yellow": 297, "white": 279, "green": 229},
+  {"n": 17, "par": 4, "hcp": 10, "black": 382, "blue": 345, "yellow": 277, "white": 277, "green": 277},
+  {"n": 18, "par": 4, "hcp": 6, "black": 367, "blue": 340, "yellow": 299, "white": 299, "green": 243}
+ ]
+}

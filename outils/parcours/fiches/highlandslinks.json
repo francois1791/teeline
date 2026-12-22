@@ -1,0 +1,39 @@
+{
+ "id": "highlandslinks",
+ "nom": "Cape Breton Highlands Links",
+ "club_court": "Highlands Links",
+ "court": "Highlands Links",
+ "ville": "Ingonish Beach",
+ "zone": "Nouvelle-Écosse",
+ "pays": "Canada",
+ "region": "Nouvelle-Écosse",
+ "cle": "golfHighlandslinks",
+ "osm": {
+  "fichier": "highland-links-golf-course-w116983433.osm",
+  "way": "116983433"
+ },
+ "trous": {
+  "1": "816604042",
+  "2": "816604043",
+  "3": "857975387",
+  "4": "816604045",
+  "5": "816604046",
+  "6": "816604047",
+  "7": "816604048",
+  "8": "816604049",
+  "9": "816604050",
+  "10": "816604051",
+  "11": "816604052",
+  "12": "816604053",
+  "13": "816604054",
+  "14": "816604055",
+  "15": "816604056",
+  "16": "816604057",
+  "17": "816604058",
+  "18": "816604059"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+19022852600"
+}

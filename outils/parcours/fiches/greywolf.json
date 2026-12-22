@@ -1,0 +1,44 @@
+{
+ "id": "greywolf",
+ "nom": "Greywolf Golf Course",
+ "club_court": "Greywolf",
+ "court": "Greywolf",
+ "ville": "Panorama",
+ "zone": "Colombie-Britannique",
+ "pays": "Canada",
+ "region": "Colombie-Britannique",
+ "cle": "golfGreywolf",
+ "osm": {
+  "fichier": "greywolf-golf-course-r21216862.osm",
+  "rel": "21216862"
+ },
+ "trous": {
+  "1": "1209190796",
+  "2": "1209268518",
+  "3": "1209268536",
+  "4": "1209268544",
+  "5": "1209268513",
+  "6": "1209190784",
+  "7": "1209190776",
+  "8": "1209190769",
+  "9": "1209190806",
+  "10": "1208932484",
+  "11": "1208932483",
+  "12": "1212600753",
+  "13": "1209183595",
+  "14": "1209190749",
+  "15": "1209190757",
+  "16": "1209190740",
+  "17": "1209183578",
+  "18": "1209190792"
+ },
+ "relief": "ca",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+12503414100",
+ "note_carte": "Les départs or du club sont rangés sous jaune. Les départs gris, les plus longs, ne sont pas repris.",
+ "decalage": [
+  0,
+  -4
+ ]
+}

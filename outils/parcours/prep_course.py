@@ -178,6 +178,9 @@ def run(cid, C=None, osm_path=None, OUT='./new'):
             if m.get('type') == 'way' and m.get('role') == 'outer' and m.get('ref') in ways:
                 pts = co(ways[m.get('ref')][0])
                 if len(pts) >= 4 and pts[0] == pts[-1] and inside.intersects(Polygon(pts)) and not kind(ways[m.get('ref')][1]): areas.append(dict(k=k, p=ring(pts[:-1]), id=m.get('ref')))
+        morceaux = [co(ways[m.get('ref')][0]) for m in rr.findall('member') if m.get('type') == 'way' and m.get('role') == 'outer' and m.get('ref') in ways and ways[m.get('ref')][0][0] != ways[m.get('ref')][0][-1]]
+        for i, g in enumerate(polygonize(unary_union([LineString(p) for p in morceaux if len(p) > 1])) if morceaux else []):   # rive d'un lac dessinée en plusieurs morceaux
+            if inside.intersects(g): areas.append(dict(k=k, p=ring(list(g.exterior.coords)[:-1]), id=f"{rr.get('id')}-{i}"))
     for i, (x, y, t) in nodes.items():
         if not inside.contains(Point(x, y)): continue
         if t.get('golf') == 'pin': pins.append(list(P(x, y)))
