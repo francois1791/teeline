@@ -1,2 +1,2 @@
-webkit:e2e/17-reglages.spec.mjs -g mon.sac --repeat-each=5
-webkit:e2e/10-corrections.spec.mjs -g réglages --repeat-each=4
+webkit:e2e/98-sonde.spec.mjs -g sonde.refus
+webkit:e2e/97-sonde.spec.mjs -g mon.sac
