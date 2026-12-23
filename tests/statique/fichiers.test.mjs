@@ -22,7 +22,7 @@ test('app principale : chaque fichier de la liste hors ligne (sw.js) existe, sin
 
 test('app principale : l\'app iPhone embarque les fichiers de la liste hors ligne ; ceux que l\'app charge doivent y être', () => {
   // outils/www.mjs copie dans l'app iPhone les fichiers de FILES (sw.js) : un fichier chargé mais absent de FILES manque dans l'app iPhone
-  const sw = lire('sw.js'), html = lire('index.html');
+  const sw = lire('sw.js'), html = lire('app.html');
   const files = new Set([...sw.match(/const FILES=\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
   const charges = new Set();
   for (const m of html.matchAll(/(?:src|href)="(?!https?:|data:|#|mailto:)([^"?#]+)"/g)) charges.add(m[1].replace(/^\.\//, ''));
@@ -39,7 +39,7 @@ test('bascule de la bêta : la future liste hors ligne (beta/bascule.py) contien
 
 test('liens internes des pages : aucun fichier manquant', () => {
   const manque = [];
-  for (const page of ['index.html', 'confidentialite.html', 'beta/index.html', 'beta/confidentialite.html']) {
+  for (const page of ['index.html', 'app.html', 'confidentialite.html', 'beta/index.html', 'beta/confidentialite.html']) {
     if (!existe(page)) { manque.push(page); continue; }
     const dir = path.dirname(page);
     for (const m of lire(page).matchAll(/(?:src|href)="(?!https?:|data:|#|mailto:|javascript:|\$\{)([^"?#]+)[^"]*"/g)) {

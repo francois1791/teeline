@@ -14,11 +14,11 @@ const boites = page => page.evaluate(async () => { const o = {}; for (const k of
 const attendreCache = (page, n) => expect.poll(async () => Object.values(await boites(page)).reduce((a, x) => a + x, 0), { timeout: 60_000, message: `au moins ${n} fichiers gardés` }).toBeGreaterThanOrEqual(n);
 
 test('app principale (celle que l\'app iPhone embarque) : après une 1re visite, tout marche sans réseau, même un parcours jamais ouvert', async ({ page, context, journal }) => {
-  await page.goto('/');
+  await page.goto('/app.html');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await attendreCache(page, 30);
   await context.setOffline(true);
-  await page.goto('/?golf=chiberta');
+  await page.goto('/app.html?golf=chiberta');
   await page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 30_000 });
   await page.locator('#start').click();
   await expect(page.locator('body')).toHaveClass(/\bgame\b/);
@@ -97,8 +97,8 @@ m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 print(json.dumps(m.CACHE + ['fonts/%s.woff2' % p for p in m.POLICES]))`], { encoding: 'utf8' })));
   const pret = () => page.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 60_000 });
   const absents = () => [...new Set(journal.requetes.map(u => new URL(u)).filter(u => u.hostname === '127.0.0.1').map(u => u.pathname))]
-    .map(p => p.replace(/^\/beta\//, '/').replace(/^\//, '')).map(p => p === '' ? './' : p)
-    .filter(p => !cache.has(p) && !cache.has(p.replace(/^index\.html$/, './')) && p !== 'sw.js' && !/^(beta\/)?(manifest\.webmanifest|icon-512\.png)$/.test(p));
+    .map(p => p.replace(/^\/beta\//, '/').replace(/^\//, '')).map(p => p === '' || p === 'index.html' ? 'app.html' : p)
+    .filter(p => !cache.has(p) && p !== 'sw.js' && !/^(beta\/)?(manifest\.webmanifest|icon-512\.png)$/.test(p));
   // 1. l'accueil, Le Phare et une partie : tout ce qui est chargé doit être gardé d'avance
   await page.goto('/beta/');
   await expect(page.locator('#pickList .hL').first()).toBeVisible();
@@ -185,7 +185,7 @@ test('bêta : un parcours déjà ouvert marche encore sans réseau après une mi
 });
 
 // Trouvé le 23/12 en vérifiant le lot 130 en ligne : le service worker s'installe pendant la toute première visite et ne gardait pas ce qui était passé avant lui.
-for (const [nom, chemin] of [['app principale', '/'], ['bêta', '/beta/']])
+for (const [nom, chemin] of [['app principale', '/app.html'], ['bêta', '/beta/']])
   test(`${nom} : le tout premier golf ouvert, sans attendre, se rouvre sans réseau avec sa carte`, async () => {
     const s = await siteModifiable({ ...rapide, serviceWorkers: 'allow' });
     try {

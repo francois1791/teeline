@@ -17,12 +17,12 @@ const portLibre = () => new Promise((ok, ko) => { const s = net.createServer().o
 function poser(source, dossier) {
   for (const f of fs.readdirSync(source)) {
     const de = path.join(source, f), vers = path.join(dossier, f);
-    if (f === 'beta') { fs.rmSync(vers, { recursive: true, force: true }); fs.cpSync(de, vers, { recursive: true }); }
+    if (f === 'beta' || f === 'vitrine') { fs.rmSync(vers, { recursive: true, force: true }); fs.cpSync(de, vers, { recursive: true }); }
     else if (/\.(html|js|png|webmanifest)$/.test(f)) fs.copyFileSync(de, vers);
     else if (/^(lidar|vendor|fonts|traces|langues|img|data.*\.json)$/.test(f)) { fs.rmSync(vers, { recursive: true, force: true }); fs.symlinkSync(fs.realpathSync(de), vers); }
   }
   // le vrai serveur des comptes n'est plus nulle part dans la copie : même un navigateur qui passerait par un autre chemin ne peut pas l'appeler
-  for (const d of [dossier, path.join(dossier, 'beta')]) for (const f of fs.readdirSync(d)) if (/\.(html|js)$/.test(f)) {
+  for (const d of [dossier, path.join(dossier, 'beta'), path.join(dossier, 'vitrine')]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (/\.(html|js)$/.test(f)) {
     const p = path.join(d, f), t = fs.readFileSync(p, 'utf8'), n = t.replace(/[a-z]{20}\.supabase\.co/g, 'banc.invalid'); if (n !== t) fs.writeFileSync(p, n); }
 }
 
