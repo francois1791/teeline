@@ -14,7 +14,11 @@ xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batte
 echo "127.0.0.1 pprrexxjizskuwvkaoar.supabase.co" | sudo tee -a /etc/hosts >/dev/null   # le vrai serveur n'est pas dérangé
 xcrun simctl install "$D" "$APP"; xcrun simctl privacy "$D" grant location $ID; xcrun simctl location "$D" set 43.49215,-1.5441
 xcrun simctl launch "$D" $ID >/dev/null; sleep 25; xcrun simctl terminate "$D" $ID; sleep 2
-F="$(xcrun simctl get_app_container "$D" $ID data)/Library/Application Support/memoire.json"; python3 "$ICI/memoire.py" "$F" "$ICI/copie.json"
+F="$(xcrun simctl get_app_container "$D" $ID data)/Library/Application Support/memoire.json"; python3 -c '
+import json,sys
+d=json.load(open(sys.argv[1]))
+if sys.argv[2]=="test2Stats": d["v"]={k:v for k,v in d["v"].items() if not k.startswith(("sb-","tee.membre","tee.profil"))}  # sans compte : « Voir un exemple »
+json.dump(d,open(sys.argv[3],"w"))' "$ICI/copie.json" "$QUOI" "$T/copie.json"; python3 "$ICI/memoire.py" "$F" "$T/copie.json"
 xcrun simctl io "$D" recordVideo --codec=h264 --force "$T/film.mp4" > "$T/rec.txt" 2>&1 & R=$!
 for i in $(seq 100); do grep -q "Recording started" "$T/rec.txt" && break; sleep .1; done; T0=$(python3 -c 'import time;print(int(time.time()*1000))')
 cd "$T/essai" && xcodebuild test-without-building -project Essai.xcodeproj -scheme Essai -destination "id=$D" -derivedDataPath "$T/ddui" -only-testing:"EssaiUI/EssaiUI/$QUOI" 2>&1 | grep -E "^ESSAI|error:|Test Case|\*\* " | cut -c1-900 | tee "$T/journal.txt"

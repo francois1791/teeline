@@ -19,15 +19,15 @@ final class EssaiUI: XCTestCase {
 
     func test1Menus() {
         ouvrir()
-        t("Réglages"); t("Affichage"); t("Langue", 1.2); point(0.2, 0.8, "à côté du menu"); t("Page Découvrir", 1); t("Page Découvrir", 1); t("Réglages"); t("Profil"); t("Mon sac"); t("Profil"); t("Réglages")
-        t("Signaler un problème"); t("Signaler un bug"); t("Devenir contributeur"); t("Signaler un problème"); t("Réglages"); t("Fermer", 2.2)
-        t("Découvrir", 2.6); t("Jouer"); t("Préparer", 2.2); t("Préparer"); t("Jouer"); t("Compte"); t("Accueil", 2.2)
-        t("Les parcours", 2.8); t("France"); t("France"); t("Accueil", 2.2)
+        t("Réglages"); t("Affichage"); t("Langue", 1.2); point(0.2, 0.8, "à côté du menu"); t("Page Découvrir", 1); t("Page Découvrir", 1); t("Retour · "); t("Profil"); t("Mon sac"); t("Retour · "); t("Retour · ")
+        t("Signaler un problème"); t("Signaler un bug"); t("Retour · "); t("Signaler un problème"); t("Fermer", 2.2)
+        t("Découvrir", 2.6); t("Jouer"); t("Préparer", 2.2); t("Préparer"); t("Jouer"); t("Compte"); t("Retour · Accueil", 2.2)
+        t("Les parcours", 2.8); t("France"); t("France"); t("Retour · Accueil", 2.2)
     }
     func test2Stats() {
         ouvrir(); t("Statistiques", 14)
         t("Voir un exemple", 2.5); t("Parties"); t("Parties"); t("Jeu"); t("Fairways"); t("Fairways"); t("Jeu"); t("Départs"); t("Départs"); t("Approches"); t("Approches"); t("Clubs"); t("Driver"); t("Clubs"); t("Trous"); t("Tous les trous"); t("Trous")
-        t("Tous les parcours", 1.2); point(0.5, 0.9, "à côté du menu"); t("Accueil", 2.2)
+        t("Tous les parcours", 1.2); point(0.5, 0.9, "à côté du menu"); t("Retour · Accueil", 2.2)
     }
     func test3Golf() {
         ouvrir(); t("Les parcours", 2.8); t("Le Phare", 14)

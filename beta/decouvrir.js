@@ -62,7 +62,9 @@ function style(){
 .home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/4,113px) - 28.6px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
 .hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;clip-path:inset(0 0 0 100%)}
-.hDec.clos .dOuv{clip-path:inset(0 0 0 0)}.hDec .dOuv .dS{border:0;background:none}
+.hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
+/* pendant que ça s'ouvre ou se ferme, les lignes du dessous sont pleines : sur iPhone elles vont un peu plus vite que la découpe, et on lisait deux textes l'un sur l'autre */
+.home .hDec.gl .dC,.home .hDec.gl .dU,.home .hDec.gl .dGar{background:var(--pp)!important}.hDec.gl .dOuv{z-index:1}.hDec .dOuv .dS{border:0;background:none}
 .hDec .dG{position:relative;padding:2px 0 22px}
 .hDec .dT{padding:5px 0 26px}
 .hDec .dScene+p{margin-top:19px!important}.hDec .dT p+.dScene{margin-top:26px}
@@ -120,8 +122,9 @@ function basculer(b){
   // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut
   const y=haut(b)+pk.scrollTop,but=cat?96:84,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
   pk.scrollTop=ouvrirB?(cat&&fond<innerHeight-24?0:y-but):Math.min(pk.scrollTop,Math.max(0,y-but));
-  const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
+  const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.remove('gl');d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
   if(net){range();return;}
+  d.classList.add('gl');
   const H=innerHeight,dyB=(avant.get(b)??mot(b))-mot(b),L=lignes().map(e=>[e,avant.get(e),mot(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
   for(const [e,de,t] of L)if(de!=null&&Math.abs(de-t)>.5&&(t>-60&&t<H||de>-60&&de<H))va(e,de-t);
   ferme.forEach(({z,y:de})=>va(z,de-haut(z),plein,vide));if(ouvrirB)va(zone(b),dyB,vide,plein);if(clos!==etait)vols.push(d.querySelector('.dOuv').animate([{clipPath:etait?'inset(0 0 0 0)':'inset(0 0 0 100%)'},{clipPath:clos?'inset(0 0 0 0)':'inset(0 0 0 100%)'}],{duration:DUREE,easing:DOUX,fill:'both'}));va(bi,b0-b1);

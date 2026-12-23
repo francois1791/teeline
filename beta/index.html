@@ -202,6 +202,8 @@ button.ghost{border-color:transparent}
 .home{position:fixed;inset:0;z-index:6;background:var(--pp);color:var(--mu);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"IBM Plex Mono",monospace;font-weight:500}
 .home[hidden]{display:none}
 .home.hCut{z-index:7;pointer-events:none;overflow:hidden}
+/* app iPhone : ce qui défile passait sous l'heure et la batterie ; une bande de papier les garde lisibles (hauteur nulle dans un navigateur) */
+#pick::before,#acc::before{content:"";position:fixed;z-index:3;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--pp) 82%,rgba(232,228,208,0));pointer-events:none}
 .hIn{position:relative;width:min(100%,440px);height:max(100%,600px);margin:0 auto}
 .hHd{position:absolute;z-index:1;left:24px;right:24px;top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;justify-content:space-between}
 .hVip{position:absolute;left:24px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 68px)}
