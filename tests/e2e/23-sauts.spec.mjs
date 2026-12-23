@@ -50,3 +50,14 @@ test('« Abandonner » touché vite dit de garder le doigt ; « Reprendre » res
   const f = await suivre(page, '#pickList .hL', `() => { const e = document.querySelector('#pickList .hL.on'); return e ? [getComputedStyle(e).backgroundColor, +getComputedStyle(document.getElementById('mTop')).zIndex < +getComputedStyle(document.getElementById('pick')).zIndex] : null; }`, 300);
   const vus = f.filter(Boolean); expect(vus.length).toBeGreaterThan(0); for (const v of vus) expect(v).toEqual(['rgba(0, 0, 0, 0)', true]);
 });
+
+// Vu dans le simulateur d'iPhone le 23/12 : la bulle « glissez pour marquer » restait pendant une mesure, et la croix s'appelait « Menu de la partie »
+test('En partie, la mesure cache la bulle du geste et sa croix ferme', async ({ page, journal }) => {
+  await ouvrir(page, 'phare'); await page.locator('#start').click(); await expect(page.locator('body')).toHaveClass(/\bgame\b/);
+  await page.evaluate(() => { document.getElementById('aideB').hidden = false; }); await expect(page.locator('#aideB')).toBeVisible();
+  await page.locator('#bOpt').click(); await page.locator('#gMenu [data-m="mes"]').click();
+  await expect(page.locator('body')).toHaveClass(/\bmesOn\b/); await expect(page.locator('#aideB')).toBeHidden();
+  await page.getByRole('button', { name: 'Fermer', exact: true }).locator('visible=true').click();
+  await expect(page.locator('body')).not.toHaveClass(/\bmesOn\b/); await expect(page.locator('#bOpt')).toHaveAttribute('aria-label', 'Menu de la partie');
+  sansErreur(journal);
+});
