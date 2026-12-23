@@ -19,7 +19,7 @@ test.describe('à 320 points de large', () => {
   test('menu de la partie : le dernier carré se touche, on peut quitter la partie', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
     await menuPartie(page, 'exit');
-    await expect(page.getByText('Retour à la partie')).toBeVisible();
+    await expect(page.locator('#sortie').getByRole('button', { name: 'Retour à la partie' })).toBeVisible();
     sansErreur(journal);
   });
   test('Repérage d\'un trou : la croix est entière dans l\'écran', async ({ page, journal }) => {

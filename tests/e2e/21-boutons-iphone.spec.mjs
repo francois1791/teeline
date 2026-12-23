@@ -45,6 +45,25 @@ test('réglages : l\'interrupteur change, puis revient', async ({ page, journal 
   sansErreur(journal);
 });
 
+test('repérage : la ligne des trous et la carte avancent ensemble, du premier au dernier trou', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare'); await page.locator('#explore').click();
+  await page.locator('#rpTab .rpCol').nth(13).click(); await expect(page.locator('#rpHole')).toBeVisible();
+  const au = page.locator('#rpStrip button.on'), li = page.locator('#rpStrip .li');
+  const centre = async n => { await expect(page.locator('#rpTag')).toContainText(new RegExp(`Trou ${n}(?!\\d)`, 'i')); await expect(au).toHaveText(String(n));
+    await expect.poll(async () => { const b = await au.boundingBox(), l = await li.boundingBox(); return Math.abs(b.x + b.width / 2 - l.x - l.width / 2); }, { message: `${n} au centre` }).toBeLessThan(2); };
+  await centre(14);
+  await page.locator('#rpStrip button[data-n="15"]').click(); await centre(15);
+  for (const n of [3, 18, 1]) { await li.evaluate((l, n) => { l.dispatchEvent(new Event('wheel')); l.scrollTo({ left: (n - 1) * 54, behavior: 'instant' }); }, n); await centre(n); }
+  // la carte glissée du doigt vers la gauche : trou suivant, la ligne suit
+  const c = await page.context().newCDPSession(page), t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 300 }] });
+  await t('touchStart', 300); for (const x of [260, 200, 140, 90]) await t('touchMove', x); await t('touchEnd'); await centre(2);
+  // la ligne poussée du doigt : elle s'arrête sur un trou, jamais entre deux
+  const l = await li.boundingBox(), u = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: l.y + 30 }] });
+  await u('touchStart', 300); for (let x = 290; x >= 130; x -= 10) await u('touchMove', x); await u('touchEnd');
+  await expect.poll(async () => +(await au.innerText()), { message: 'la ligne a avancé' }).toBeGreaterThan(2); await page.waitForTimeout(900); await centre(+(await au.innerText()));
+  sansErreur(journal);
+});
+
 for (const lg of ['es-ES', 'de-DE', 'it-IT']) test.describe(lg, () => {
   test.use({ locale: lg });
   test('320 points : les quatre couleurs de départ sont entières', async ({ page }) => {
