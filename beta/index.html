@@ -1075,6 +1075,7 @@ body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
+body.game:has(:is(#sortie,#penDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5} /* mais une feuille qui s'ouvre passe devant l'en-tête, tout de suite */
 @media (max-width:430px){.vBtns .vB{letter-spacing:.04em!important;padding-left:6px!important;padding-right:6px!important}} /* « Délivrer le statut » touchait les bords de son bouton */
 @media (max-width:389px){
 .home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
