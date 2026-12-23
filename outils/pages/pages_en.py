@@ -115,8 +115,8 @@ TEXTES={
    'Tee Line licence',
  '<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.':
    '<b>The code</b> of Tee Line is open source, under the MIT licence. © {0}.',
- "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
-   '<b>The course files</b> of Tee Line are shared under the {0}, the same licence as OpenStreetMap: you may reuse them as long as you credit the sources and share your own improvements under the same licence. They are freely available at the same address as the app, one file per course. To receive the list, write to us. The relief of Mauritius is not included.',
+ "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
+   '<b>The course files</b> of Tee Line are shared under the {0}, the same licence as OpenStreetMap: you may reuse them as long as you credit the sources and share your own improvements under the same licence. They are freely available on teeline.eu, one file per course. To receive the list, write to us. The relief of Mauritius is not included.',
  'Logiciels libres utilisés':
    'Open-source software used',
  '<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.':
