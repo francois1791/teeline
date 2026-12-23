@@ -401,8 +401,12 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Pièces communes** (index.html, « Lot 132 » à la fin des styles) : capsule `.iSegD > .iSeg` (`--n` choix, `--k` choix pris, la pastille glisse), interrupteur `.accSw` (`data-v` = ce que le toucher donnera), menu sur place `.accMn`, feuilles du bas qui se referment en glissant (`teeFermer`), question en feuille (`teeConfirme`, utilisable depuis l'accueil).
   - **Réglages** : blocs arrondis, interrupteurs, la langue s'ouvre en menu sous sa ligne (la page `lg` du lot 129 n'existe plus), sac en pastilles rondes, « Se déconnecter » en rouge.
   - **Écran de départ** : trois capsules. Si les quatre couleurs ne tiennent pas (espagnol à 320 points), la pastille passe au-dessus du mot (`hautUI`, classe `haut`).
-  - **Partie** : étiquette et boutons du haut ronds, menu « ··· » avec des mots, fiche d'un coup, pénalité, mesure, style de la carte et sources en feuilles. « Quitter la partie » prend la même feuille que « Nouvelle partie » : Menu principal, Abandonner (appui maintenu), Retour à la partie.
+  - **Partie** : étiquette et boutons du haut ronds, menu « ··· » avec des mots, fiche d'un coup, pénalité, mesure, style de la carte et sources en feuilles. « Quitter la partie » prend la même feuille que « Nouvelle partie » : Menu principal, Abandonner (appui maintenu), la croix pour revenir (lot 133).
   - **Statistiques** : une ligne du tableau des parties se glisse vers la gauche pour l'effacer (`glisser`, membre.js) ; les parties de l'exemple ne bougent pas.
   - **Contributeur et master** : mêmes boutons, feuilles et capsules.
   - **Découvrir** : `capsule`, `arrondi` et l'écriture `f:'sf'` dans decouvrir-toile.js ; scènes du départ, de la mesure, de la pénalité, étiquette et boutons de toutes les scènes. Les textes n'ont pas changé.
   - Cache v151. App principale pas encore basculée.
+- **Lot 133 · La ligne des trous du Repérage** (23 décembre 2026, commentaires de francois sur les planches : « top on garde », « plus minimaliste sans le texte ça sera mieux »).
+  - Repérage d'un trou : la grille des 18 numéros laisse la place à une ligne qui défile (`.rpStrip .li`), le trou choisi est toujours au centre dans un rond noir. On la pousse du doigt (petite vibration à chaque numéro ; la carte part quand la ligne s'arrête), on touche un numéro, ou on glisse la carte : les trois avancent ensemble (`rpCentre`, `rpStripUI`). La carte gagne 32 points de haut.
+  - « Quitter la partie » : plus de phrase, une croix ronde remplace « Retour à la partie ».
+  - Cache v152.

@@ -30,7 +30,6 @@ TeeL.dico('it', {
 'Mesurer une distance': 'Misura una distanza',
 'Édition du trou': 'Modifica la buca',
 'Quitter la partie': 'Esci dal giro',
-'À reprendre plus tard depuis l’accueil.': 'Potrai riprenderlo più tardi dalla schermata iniziale.',
 'Mesurer depuis': 'Misura da',
 'Moi': 'Io',
 'Libre': 'Libero',
