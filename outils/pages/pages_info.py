@@ -19,7 +19,7 @@ ICI=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
-MAJ={'credits.html':'22 décembre 2026','mentions-legales.html':'20 décembre 2026',
+MAJ={'credits.html':'23 décembre 2026','mentions-legales.html':'20 décembre 2026',
      'confidentialite.html':'22 décembre 2026','conditions.html':'22 décembre 2026'}
 MAIL='contact@teeline.eu'
 
@@ -36,14 +36,15 @@ QUI=SOCIETE['nom'] if SOCIETE else EDITEUR
 
 # ------------------------------------------------------------------ Les langues
 # Les langues des pages, en plus du français : un fichier pages_<code>.py chacune (TEXTES, MOIS, DATE, NOTES, VOIR, RETOUR).
-LANGUES=['en']
+LANGUES=['en','de','es','it']
 MODS={c:importlib.import_module('pages_'+c) for c in LANGUES}
 LG='fr'          # la langue en cours d'écriture
 VUS=[]           # les textes français rencontrés, dans l'ordre des pages
 MANQUES={}       # langue → textes sans traduction
 def T(fr,*v):
     """Un texte de page : le français tel quel, ou sa traduction dans la langue en cours (à défaut, le français).
-    {0}, {1}… marquent ce qui ne se traduit pas : un lien, une adresse, un nom."""
+    {0}, {1}… marquent ce qui ne se traduit pas : un lien, une adresse, un nom.
+    Un nom qu'une langue doit accorder dans la phrase passe lui-même par T : l'allemand écrit « der Hessischen Verwaltung »."""
     if fr not in VUS: VUS.append(fr)
     s=fr
     if LG!='fr':
@@ -56,7 +57,7 @@ def date(fichier):
     """« 21 décembre 2026 », écrit dans la langue en cours."""
     if LG=='fr': return MAJ[fichier]
     j,m,a=MAJ[fichier].split(' ')
-    return MODS[LG].DATE.format(j=j,m=MODS[LG].MOIS[m],a=a)
+    return MODS[LG].DATE.format(j=re.sub(r'\D','',j),m=MODS[LG].MOIS[m],a=a)      # « 1er » → « 1 »
 def tel(n):
     """Le numéro tel quel en français ; avec l'indicatif de la France pour un lecteur d'un autre pays."""
     return '+33 '+n[1:] if LG!='fr' and re.fullmatch(r'0\d( \d\d){4}',n) else n
@@ -228,7 +229,7 @@ def credits(langues=()):
      +d(T('Relief'),
        P(T('<b>France.</b> Le relief, les courbes de niveau, les arbres et les talus sont calculés à partir du LiDAR HD et du RGE ALTI de l\'{0}, publiés sous {1}. Source : IGN, données téléchargées en décembre 2026.',ext("https://geoservices.ign.fr/lidarhd","IGN"),ext("https://www.etalab.gouv.fr/licence-ouverte-open-licence/","Licence Ouverte 2.0")),
          T('<b>Île Maurice.</b> Le relief de Heritage, Mont Choisy et Anahita vient du relevé d\'altitude 2021 de la Land Drainage Authority de Maurice.'),
-         T('<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d\'observation du territoire du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.',ccby(),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
+         T('<b>Espagne.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent du PNOA, le plan national d\'orthophotographie aérienne du Sistema Cartográfico Nacional (scne.es), sous licence {0}. Œuvre dérivée de PNOA-LiDAR et de PNOA CC-BY 4.0 scne.es : Tee Line en tire les courbes de niveau et les talus. Une partie du relief est redistribuée par {1}.',ccby(),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Portugal.</b> Le relief et la photo aérienne qui sert à contrôler les tracés viennent de la {0}, sous licence {1} ; le relief est redistribué par {2}. Fonte: Direção-Geral do Território (DGT). Données transformées : Tee Line en tire les courbes de niveau et les talus.',ext("https://www.dgterritorio.gov.pt/","Direção-Geral do Território"),ccby(),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Angleterre.</b> Le relief vient des relevés laser de l\'{0}, sous {1}, redistribués par {2}. © Environment Agency copyright and/or database right 2022. Contains public sector information licensed under the Open Government Licence v3.0. Tee Line en tire les courbes de niveau et les talus.',ext("https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc","Environment Agency"),ext("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","Open Government Licence v3.0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Écosse.</b> Le relief vient des relevés laser {0} et de ceux du {1} de 2025 et 2026, sous {2}. Crown copyright Scottish Government, SEPA and Scottish Water (2012). Crown copyright Scottish Government © Crown copyright and database right (2025). Les premiers sont redistribués par {3}. Tee Line en tire les courbes de niveau et les talus.',ext("https://remotesensingdata.gov.scot/","LiDAR for Scotland"),ext("https://remotesensingdata.gov.scot/",T("gouvernement écossais")),ext("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","Open Government Licence v3.0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
@@ -249,8 +250,8 @@ def credits(langues=()):
          T('<b>Luxembourg.</b> Le relief vient du LiDAR 2019 de l\'{0}, domaine public CC0, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.',ext("https://data.public.lu/fr/datasets/lidar-2019-modele-numerique-de-terrain-mnt/","Administration du cadastre et de la topographie"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Estonie.</b> Le relief vient des données altimétriques 2021-2024 du {0}, sous {1}, redistribuées par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.',ext("https://geoportaal.maaruum.ee/","Republic of Estonia Land and Spatial Development Board"),ext("https://geoportaal.maaruum.ee/opendata-licence",T("licence de données ouvertes 2025")),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Chypre.</b> Le relief vient du modèle de terrain 2019 du {0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.',ext("https://www.data.gov.cy/el/dataset/ypsometria-inspire","Department of Lands and Surveys"),ccby(),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
-         T('<b>Hesse, Berlin et Hambourg.</b> Le relief vient des relevés laser de la {0} et de la {1}, données ouvertes publiées sous la licence {2}, et, à Hambourg, de {3} (Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung), sous licence {4}. Ces relevés sont redistribués par {5}. Tee Line en tire les courbes de niveau et les talus. La photo aérienne qui sert à contrôler les tracés à Berlin vient de GeoBasis-DE / LGB.',ext("https://opendata.hessen.de/","Hessische Verwaltung für Bodenmanagement und Geoinformation"),ext("https://gdi.berlin.de/","Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin"),ext("https://www.govdata.de/dl-de/zero-2-0","dl-de/zero-2-0"),ext("https://gdk.gdi-de.org/","LGV"),ext("https://www.govdata.de/dl-de/by-2-0","dl-de/by-2-0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
-         T('<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.',ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW"),ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0"),ext("https://www.geodaten.bayern.de","Bayerische Vermessungsverwaltung"),ccby(),ext("https://data.geobasis-bb.de/geobasis/daten/","GeoBasis-DE / LGB"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lgl-bw.de","LGL"),ext("https://www.geoportal-mv.de","GeoBasis-DE/M-V"),ccby(),ext("https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/","Landesamt für Vermessung und Geoinformation Schleswig-Holstein"),ext("https://opendata.lgln.niedersachsen.de","Landesamt für Geoinformation und Landesvermessung Niedersachsen"),ext("https://www.geodaten.sachsen.de","Landesamt für Geobasisinformation Sachsen"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lvermgeo.rlp.de","Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz"))))
+         T('<b>Hesse, Berlin et Hambourg.</b> Le relief vient des relevés laser de la {0} et de la {1}, données ouvertes publiées sous la licence {2}, et, à Hambourg, de {3} (Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung), sous licence {4}. Ces relevés sont redistribués par {5}. Tee Line en tire les courbes de niveau et les talus. La photo aérienne qui sert à contrôler les tracés à Berlin vient de GeoBasis-DE / LGB.',ext("https://opendata.hessen.de/",T("Hessische Verwaltung für Bodenmanagement und Geoinformation")),ext("https://gdi.berlin.de/","Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin"),ext("https://www.govdata.de/dl-de/zero-2-0","dl-de/zero-2-0"),ext("https://gdk.gdi-de.org/","LGV"),ext("https://www.govdata.de/dl-de/by-2-0","dl-de/by-2-0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
+         T('<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.',ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW"),ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0"),ext("https://www.geodaten.bayern.de",T("Bayerische Vermessungsverwaltung")),ccby(),ext("https://data.geobasis-bb.de/geobasis/daten/","GeoBasis-DE / LGB"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lgl-bw.de","LGL"),ext("https://www.geoportal-mv.de","GeoBasis-DE/M-V"),ccby(),ext("https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/","Landesamt für Vermessung und Geoinformation Schleswig-Holstein"),ext("https://opendata.lgln.niedersachsen.de","Landesamt für Geoinformation und Landesvermessung Niedersachsen"),ext("https://www.geodaten.sachsen.de","Landesamt für Geobasisinformation Sachsen"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lvermgeo.rlp.de","Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz"))))
      +d(T('Cartes de score'),
        P(T('Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.'),
          T('Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l\'app.',LIEN_MAIL)))
@@ -385,8 +386,18 @@ def cond(langues=()):
 
 # ------------------------------------------------------------------ Contrôle des traductions
 # Les règles d'écriture de chaque langue, les mêmes que pour l'app (outils/langues/controler.mjs).
+POINT=r'\d\.\d+ ?(m|km|yd|mi|%)(?![\w-])'      # un nombre à point suivi d'une unité ; « CC BY 4.0 » et « v3.0 » n'en sont pas
+ESPACE=(r'[ \u00a0\u202f][:;?!]','espace avant : ; ? ou !')
 REGLES={'en':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ “ ”'),(r'[«»]','guillemets français « », écrire “ ”'),
-              (r'[ \u00a0\u202f][:;?!%]','espace avant : ; ? ! ou %'),(r'\d,\d(?!\d{2}\b)','virgule décimale, écrire un point')]}
+              (r'[ \u00a0\u202f][:;?!%]','espace avant : ; ? ! ou %'),(r'\d,\d(?!\d{2}\b)','virgule décimale, écrire un point')],
+        'de':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ „ “'),(r'[«»”]','guillemets d\'une autre langue, écrire „ “'),
+              ESPACE,(POINT,'point décimal, écrire une virgule')],
+        'es':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ « »'),(r'[“”„]','guillemets d\'une autre langue, écrire « »'),
+              (r'« | »','espace à l\'intérieur des guillemets, écrire «mot»'),ESPACE,
+              (r'^(?![\s\S]*¿)[\s\S]*\?','question sans ¿ au début'),(r'^(?![\s\S]*¡)[\s\S]*!','exclamation sans ¡ au début'),
+              (POINT,'point décimal, écrire une virgule')],
+        'it':[(r'[\'"]','apostrophe ou guillemet droit, écrire ’ « »'),(r'[“”„]','guillemets d\'une autre langue, écrire « »'),
+              (r'« | »','espace à l\'intérieur des guillemets, écrire «parola»'),ESPACE,(POINT,'point décimal, écrire une virgule')]}
 def fautes_de(c,fr,t):
     """Ce qui cloche dans la traduction t du texte fr : cases {n} ou balises différentes, écriture de la langue."""
     f=[]
