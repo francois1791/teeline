@@ -9,8 +9,9 @@ Langues de l'app, en plus du français : l'anglais britannique (`en.js`), l'alle
 
 ## Comment l'app choisit sa langue
 
-1. **Le choix du joueur.** Dans les Réglages (le carré en haut à droite de l'accueil), la ligne « Langue » se déplie
-   et propose les langues de l'app, chacune écrite dans sa langue. Le choix est gardé dans le téléphone
+1. **Le choix du joueur.** Dans les Réglages (le carré en haut à droite de l'accueil), page « Affichage », la ligne
+   « Langue » dit la langue en cours et ouvre une page qui propose les langues de l'app, une par ligne, chacune écrite
+   dans sa langue. Le choix est gardé dans le téléphone
    (`localStorage`, clé `tee.langue`, le français aussi) et la page se recharge dans la langue choisie. Il passe
    avant tout. `?langue=en` ou `?langue=fr` dans l'adresse fait le même choix ; `?langue=auto` l'oublie.
 2. **Sinon, la langue du téléphone** : la première de ses langues qui est le français ou une langue traduite ;

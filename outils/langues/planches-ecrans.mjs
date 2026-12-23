@@ -189,6 +189,8 @@ export const ECRANS = [
     await S.accueil(); await S.compte();
     await S.photo('reglages', 'Réglages, sans compte');
     await S.$('#accAff').click(); await S.$('#accLoc').waitFor(); await S.attendre(700); await S.photo('reglages-affichage', 'Réglages : l’affichage');
+    await S.$('#accLg').click(); await S.$('#accBody [data-q="lg"]').first().waitFor(); await S.attendre(700); await S.photo('reglages-langue', 'Réglages : la langue');
+    await S.$('#accFil').click(); await S.$('#accLoc').waitFor(); await S.attendre(700);
     await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
     await S.photo('reglages-position', 'Réglages : la position');
     // la page Découvrir cachée : elle quitte l'accueil

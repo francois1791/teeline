@@ -267,7 +267,7 @@ body:not(.vipEd) #vipOv{display:none}
 .hVip .vBand{display:flex;align-items:center;gap:12px;height:44px;box-sizing:border-box;margin:0;padding:0 14px!important;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--ik)!important}
 .hVip .vBand svg,.hVip .vBand small{display:none!important}
 .hVip .vBand b{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase}
-.hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto}
+.hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto;flex:none}
 @media (prefers-reduced-motion:reduce){#vipSh .vProg{transition:none}}
 `;
 let stylee=false;function style(){if(stylee)return;stylee=true;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}

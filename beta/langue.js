@@ -131,7 +131,7 @@ window.TeeL={
     if(code===lg&&code===voulue)return;
     const u=new URL(location.href);u.searchParams.delete('langue');
     if(u.href!==location.href)location.replace(u.href);else location.reload();},
-  // Réglages, ligne « Langue » (compte.js) : le nom de chaque langue, et leurs fichiers mis en mémoire dès que la ligne se déplie (elles marcheront aussi sans réseau)
+  // Réglages, page « Langue » (compte.js) : le nom de chaque langue, et leurs fichiers mis en mémoire dès que la page s'ouvre (elles marcheront aussi sans réseau)
   nomLangue:c=>NOMS[c]||c,
   preparer(){for(const c in LANGUES)if(c!==lg)fetch('langues/'+c+'.js').catch(()=>{});},
 };
