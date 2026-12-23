@@ -67,6 +67,15 @@ export async function lire(url){
   Promise.all([copie.arrayBuffer(),versionSite()]).then(([d,v])=>garder({c,d,t:type(c,r),v,q:Date.now()})).catch(()=>{});
   return r;
 }
+/* ---------- un réseau très faible peut ne jamais répondre, sans erreur : l'écran de chargement restait là pour toujours, sans bouton ----------
+   travail(vivant) : la lecture d'un ou plusieurs fichiers, qui appelle vivant() à chaque morceau reçu. Rien depuis « silence » : on abandonne avec une erreur.
+   Un réseau lent mais vivant n'est jamais coupé. */
+export async function veiller(travail,silence=20000){let t,ko;const muet=new Promise((_,k)=>{ko=k;}),
+    vivant=()=>{clearTimeout(t);t=setTimeout(()=>ko(new Error('réseau muet')),silence);};
+  vivant();try{return await Promise.race([travail(vivant),muet]);}finally{clearTimeout(t);}}
+// le contenu d'une réponse, morceau par morceau ; recu(octets) : combien sont arrivés
+export async function morceaux(r,recu){const rd=r.body.getReader(),L=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)return new Blob(L);L.push(value);n+=value.length;recu(n);}}
 // Pour une image : l'adresse à donner à <img>. Dans l'app, l'image passe par lire(), puis est posée en mémoire
 // (adresse « blob: », à rendre avec URL.revokeObjectURL une fois l'image chargée).
 export async function adresse(url){

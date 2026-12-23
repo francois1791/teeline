@@ -375,3 +375,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - 320 points (iPhone SE avec l'affichage agrandi) : noms des golfs, repères de départ, carte de score, tableau et barre du Repérage, « Revoir un trou » et message du départ tiennent dans l'écran. 375 points : colonne du milieu de la liste plus étroite, longues régions sur deux lignes.
   - Français : `: ; ? ! »` ne passent plus seuls à la ligne (`colle()` dans langue.js, à l'affichage : les textes du code gardent leurs espaces simples).
   - Cache v147, racine v134.
+- **Lot 129 · Deuxième chasse aux bugs** (23 décembre 2026, demande de francois).
+  - Recherche : « saint andrews » trouve « St Andrews » (avant, seul l'inverse marchait) ; « kobenhavn », « farso », « baerum » trouvent les noms écrits avec ø ou æ (`plat`, `fiche` dans index.html).
+  - Réseau très faible qui ne répond plus, sans erreur : l'ouverture d'un parcours restait sur l'écran de chargement, sans bouton. Après 20 secondes sans rien recevoir, « Pas de réseau », Réessayer, Accueil ; si seule la carte LiDAR manque, le parcours s'ouvre avec la carte d'avant (`veiller`, `morceaux` dans fichiers.js). Un réseau lent mais vivant n'est jamais coupé.
+  - Statistiques : une partie sur un parcours que cette version de l'app ne connaît pas (jouée sur le site, relue dans une app pas à jour) comptait un par de 0 (+72) et faussait la moyenne. Elle montre son total, sans écart.
+  - Cache v148, racine v135.
