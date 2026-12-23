@@ -47,12 +47,14 @@ const manques=new Set();   // textes demandés que la langue n'a pas (pour les o
 const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // {0}, {1}… reçoivent les valeurs. Dans une traduction, {0^} met une majuscule à la valeur (« {0^} tee » → « White tee »).
 const val=(s,v)=>v.length?s.replace(/\{(\d+)(\^?)\}/g,(m,i,M)=>+i<v.length?(M?maj(String(v[i])):String(v[i])):m):s;
+// en français, « : ; ? ! » et les guillemets restent collés à leur mot : ils ne passent jamais seuls à la ligne
+const colle=s=>s.replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0');
 // la traduction du texte rangé sous la clé k, sinon « sinon »
-const mot=(k,sinon)=>{if(!D)return sinon;const t=D[k];if(typeof t==='string')return t;manques.add(k);return sinon;};
+const mot=(k,sinon)=>{if(!D)return colle(sinon);const t=D[k];if(typeof t==='string')return t;manques.add(k);return sinon;};
 // accord avec un nombre. En français : pluriel à partir de 2. Ailleurs la langue donne ses formes, [une, plusieurs] ou {one,few,many,other}
 const accord=(k,n,un,pl,v)=>{let s=n>1?pl:un;
   if(D){const t=D[k],f=!t?null:Array.isArray(t)?t[regle.select(n)==='one'?0:t.length-1]:t[regle.select(n)]||t.other;
-    if(typeof f==='string')s=f;else manques.add(k);}
+    if(typeof f==='string')s=f;else manques.add(k);}else s=colle(s);
   return val(s.split('{n}').join(String(n)),v);};
 
 window.tt=(s,...v)=>val(mot(s,s),v);

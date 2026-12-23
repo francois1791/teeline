@@ -1,6 +1,6 @@
 // Version beta de la refonte : le réseau d'abord, pour voir chaque nouveau lot dès qu'il est en ligne.
 // Sans réseau (sur le parcours), on se sert de la dernière copie gardée. Ce service worker ne gère que beta/.
-const C='tee-line-beta-v146';
+const C='tee-line-beta-v148';
 // Les parcours ouverts sont gardés à part, sans numéro de version : une mise à jour de l'app ne les efface pas du téléphone.
 const PARC='tee-parcours',parcours=/\/(data[^/]*\.json|lidar\/.+)$/;
 // Le code de l'app (beta/ et beta/langues/) est redemandé au site à chaque fois, et rendu « à revérifier ». Sans cela, le navigateur garde
