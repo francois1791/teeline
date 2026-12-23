@@ -54,6 +54,7 @@ TeeL.dico('en', {
 'Injouable': 'Unplayable',
 'Menu principal': 'Main menu',
 'Abandonner la partie : garder le doigt appuyé': 'Abandon the round: press and hold',
+'Garder le doigt appuyé': 'Press and hold',
 '© OpenStreetMap': '© OpenStreetMap',
 'Crédits et licences': 'Credits and licences',
 'Oui, nouvelle partie': 'Yes, new round',

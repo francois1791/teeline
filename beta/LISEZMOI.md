@@ -431,3 +431,13 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Réglages** : « Profil » remplace le nom du joueur (il reste dans la page, à « Pseudo »). Crédits, Mentions, Conditions et Confidentialité montent du bas de l'écran (`BAS` dans fil.js, `glisser` dans compte.js) au lieu de le traverser.
   - **Courbes** : la page dit à partir de quand elles apparaissent (deux parties de neuf trous ; quatre longs coups marqués dans une partie). « Voir un exemple » reste proposé tant qu'il n'y a pas de courbe, et « Mes parties » ramène aux vraies.
   - Cache v156, racine v142.
+- **Lot 137 · Ce qui saute, ce qui traîne** (23 décembre 2026, demande de francois : tous les boutons, les déchets graphiques et les menus qui sautent). Chaque changement d'écran a été mesuré et filmé image par image.
+  - **Découvrir** : « Jouer » sautait de 29 points quand une catégorie s'ouvrait ; c'est le mot qu'on suit, plus son cadre, dont la hauteur change (`mot` dans `basculer`).
+  - **Statistiques** : une mesure, un club ou une partie qui s'ouvre finissait par un saut de 12 points (`deplier`, `replier`, `.mbO` en `flow-root`).
+  - **Repérage** : le nom ne fait plus de pas de côté quand la touche « tout le parcours » arrive ou s'en va (`tagSwap`).
+  - **Feuilles** (style de la carte, sources, pénalité, questions, « Quitter la partie ») : la feuille glisse pleine et le gris est à part (`::before`) ; avant, on lisait deux écrans l'un sur l'autre. En quittant une partie, la feuille reste sous le voile au lieu de redescendre par-dessus.
+  - **Accueil** : « Reprendre » devenait un bloc noir pendant le chargement (`button.on`) ; la barre du parcours passait par-dessus « tee line » (`.tlTop` sous `#pick`).
+  - **Carte du Phare** : les bâtiments à cheval sur la limite du golf flottaient en blocs blancs à côté de la carte ; seuls ceux qui sont entiers dans le golf sont dessinés.
+  - **Choisir un coup** : la carte remonte si la feuille des clubs cachait la balle (`montrerChoisi`). « Touchez le nouvel endroit » arrive en douceur.
+  - **« Abandonner »** : un simple toucher ne faisait rien et ne disait rien ; il écrit « Garder le doigt appuyé ».
+  - `outils/langues/planches-ecrans.mjs` suit les sujets repliés des statistiques. Cache v157.
