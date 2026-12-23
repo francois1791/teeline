@@ -31,9 +31,8 @@ test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club ch
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 7)[2]));
-  const dis = async n => console.log('§ ' + n, await page.evaluate(() => JSON.stringify({ g: document.querySelector('#gTagG').className, v: document.querySelector('#remV').getAttribute('aria-label'), s: document.querySelector('#remS').textContent, n: document.querySelector('#remN').textContent, t: document.querySelector('#toast').hidden ? '' : document.querySelector('#toast').textContent, held: document.getElementById('ball')._held, cl: document.querySelector('#gBot').className, b: document.body.className })));
-  await dis('avant'); await coup(page); await dis('apres'); await page.waitForTimeout(3000); await dis('apres 3 s'); await coup(page); await dis('2e');
-  console.log('§PHOTO ' + (await page.screenshot({ type: 'jpeg', quality: 40 })).toString('base64'));
+  const dis = async n => console.log('§ ' + n, await page.evaluate(() => JSON.stringify({ pts: window.__pts, g: document.querySelector('#gTagG').className, v: document.querySelector('#remV').getAttribute('aria-label'), s: document.querySelector('#remS').textContent, n: document.querySelector('#remN').textContent, t: document.querySelector('#toast').hidden ? '' : document.querySelector('#toast').textContent, held: document.getElementById('ball')._held, cl: document.querySelector('#gBot').className, b: document.body.className })));
+  await dis('avant'); for (const k of [1,2,3]) { const l = versLatLon('phare', marche('phare', 1, 7)[2]); await gps(page, { ...l, latitude: l.latitude + k * 3e-6 }); await page.waitForTimeout(1200); await dis('point ' + k); } await coup(page); await dis('apres'); await page.waitForTimeout(3000); await dis('apres 3 s'); await coup(page); await dis('2e');
   expect((await etatPartie(page, 'phare')).shots[1], 'le coup est noté').toHaveLength(1);
   await ouvrirCoup(page, /^Coup 1/);
   await expect(page.locator('#shotClubs')).toBeVisible();
