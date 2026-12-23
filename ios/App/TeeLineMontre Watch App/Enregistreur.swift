@@ -93,7 +93,7 @@ final class Enregistreur: NSObject, ObservableObject {
             if let reprise { s = reprise } else {
                 let c = HKWorkoutConfiguration()
                 c.activityType = .golf
-                c.locationType = quoi == .putt ? .indoor : .outdoor
+                c.locationType = .outdoor   // au putt aussi : c'est le réglage dont on sait qu'il marche sur cette montre
                 s = try HKWorkoutSession(healthStore: sante, configuration: c)
             }
             let b = s.associatedWorkoutBuilder()
