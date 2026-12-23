@@ -47,9 +47,10 @@ export async function exemple(){
   const j=joueur(),nb=14+Math.floor(R()*8),demi=[1,2].map(()=>1+Math.floor(R()*(nb-2))),D=[],P=[]; // demi : une ou deux parties de neuf trous
   for(let k=0,j0=entre(1,6);k<nb;k++,j0+=entre(5,19)){const d=new Date(Date.now()-j0*864e5);d.setHours(8+Math.floor(R()*7),6*Math.floor(R()*10),0,0);D.unshift(+d);}
   for(const [k,t0] of D.entries()){
-    const [cid,g]=G[k===nb-2||R()>.68?G.length-1:0],n=j.n-j.gagne*k/(nb-1)+cloche()*1.6,H=Object.values(g.holes).sort((a,b)=>a.n-b.n),scores=H.map(()=>null),coups=[];
-    for(const h of demi.includes(k)?H.slice(0,9):H){const E=jouer(g,h,j,Math.max(2,n));scores[h.n-1]=E.filter(e=>e.genre!=='drop').length;
-      E.forEach((e,i)=>coups.push({trou:h.n,numero:i+1,genre:e.genre,club:e.club,metres:e.m==null?null:Math.round(e.m),lat:g.proj.lat0-e.p[1]/g.proj.my,lon:g.proj.lon0+e.p[0]/g.proj.mx}));}
-    const F=scores.filter(s=>s!=null),l={id:`00000000-0000-4000-8000-${String(k+1).padStart(12,'0')}`,parcours:cid,depart:j.depart,trou_debut:1,debut:new Date(t0).toISOString(),fin:new Date(t0+F.length*entre(12,14)*6e4).toISOString(),total:F.reduce((a,b)=>a+b,0),trous:F.length,scores};
+    const [cid,g]=G[k===nb-2||R()>.68?G.length-1:0],n=j.n-j.gagne*k/(nb-1)+cloche()*1.6,H=Object.values(g.holes).sort((a,b)=>a.n-b.n),scores=H.map(()=>null),coups=[],duree=entre(12,14)*6e4;
+    for(const [i0,h] of (demi.includes(k)?H.slice(0,9):H).entries()){const E=jouer(g,h,j,Math.max(2,n)*(.86+i0*.018)); // la fatigue : un peu moins précis à la fin
+      scores[h.n-1]=E.filter(e=>e.genre!=='drop').length;
+      E.forEach((e,i)=>coups.push({trou:h.n,numero:i+1,genre:e.genre,club:e.club,metres:e.m==null?null:Math.round(e.m),lat:g.proj.lat0-e.p[1]/g.proj.my,lon:g.proj.lon0+e.p[0]/g.proj.mx,joue_le:new Date(t0+duree*(i0+.14+.72*(i+1)/E.length)).toISOString()}));}
+    const F=scores.filter(s=>s!=null),l={id:`00000000-0000-4000-8000-${String(k+1).padStart(12,'0')}`,parcours:cid,depart:j.depart,trou_debut:1,debut:new Date(t0).toISOString(),fin:new Date(t0+F.length*duree).toISOString(),total:F.reduce((a,b)=>a+b,0),trous:F.length,scores};
     P.push({...await partie(l,coups,true),attente:false,exemple:true});}
   return P;}

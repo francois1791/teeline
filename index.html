@@ -55,12 +55,8 @@ body.game #view canvas{touch-action:none}
 .nav:disabled{opacity:.3}
 .opt{width:44px;padding:0;flex:none;display:grid;place-items:center}
 .sv{text-align:center;min-width:36px}.cnt{min-width:64px;padding:0 6px}.cnt b{font-size:34px!important}.sv b{display:block;font:600 26px/1 "IBM Plex Mono",monospace}.sv small{color:var(--mut);font-size:11px}
-#ball{width:78px;height:78px;min-height:78px;border-radius:50%;background:#163f32;border:2px solid var(--lime);display:grid;place-items:center;padding:4px 0 2px;flex:none;margin-top:-26px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-#ball svg{width:44px;height:44px}#ball span{font:600 12px "IBM Plex Sans Condensed",sans-serif;margin-top:-6px}
-#ball:active,#holed:active{transform:scale(.94)}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
-#ball.done{opacity:.4}
 .rem{flex:1;text-align:right;line-height:1.1}.rem b{display:block;font:600 34px/1 "IBM Plex Mono",monospace;color:var(--lime)}.rem small{color:var(--mut);font-size:11.5px}
 .pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(216px + env(safe-area-inset-bottom));z-index:2;padding:0 18px;background:var(--lime);color:var(--pan);border-radius:30px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #shotBar{bottom:calc(216px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 16px));padding:8px 8px 8px 16px}
@@ -77,12 +73,8 @@ body.game #view canvas{touch-action:none}
 body:not(.menu) #menu{display:none}
 .sv{text-align:center;min-width:54px}.sv b{display:block;font:600 30px/1 "IBM Plex Mono",monospace}.sv small{color:var(--mut);font-size:11.5px}
 #nextTee{width:100%;margin-bottom:8px;font-size:16px}
-#ball{width:96px;min-height:96px;border-radius:50%;background:#163f32;border:2px solid var(--lime);display:grid;place-items:center;padding:6px 0 4px;flex:none}
-#ball span{font:600 13px "IBM Plex Sans Condensed",sans-serif;margin-top:-4px}
-#ball:active,#holed:active{transform:scale(.94)}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
-#ball.done{opacity:.4}
 .rem{flex:1;text-align:right}.rem b{display:block;font:600 44px/1 "IBM Plex Mono",monospace;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
 #score{margin-top:6px;overflow-x:auto}
 #score table{border-collapse:collapse;width:100%;font-size:12.5px;text-align:center}
@@ -93,7 +85,7 @@ body:not(.menu) #menu{display:none}
 @media(max-width:700px){
  h1{font-size:23px}
  #menu{align-items:end}
- #ball{width:76px;min-height:76px} #ball svg{width:44px;height:44px}
+ 
  .rem b{font-size:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -118,8 +110,6 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #gBot{background:#0f0b1f;border-radius:3px;box-shadow:0 -1px 0 rgba(255,255,255,.08)}
 #gBot .sv small,#remS{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
 .cnt b{font-style:normal}
-#ball{background:var(--vio);border:3px solid #fff}
-#ball span{font-style:normal;text-transform:uppercase;font-weight:700}
 #holed{border-radius:6px;background:rgba(230,57,70,.22);border:2px solid #e63946}
 #holed.on{background:#e63946}
 .rem b{display:inline-block;background:var(--gold);color:var(--bink);font-style:normal;padding:2px 12px 0;transform:skewX(-10deg)}
@@ -143,8 +133,6 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #holed .ck{display:none}#holed.on{background:var(--gold);border-color:var(--gold)}#holed.on .fl{display:none}#holed.on .ck{display:block}
 #pen.on{background:var(--gold);border-color:var(--gold)}
 #pen:active{transform:scale(.94)}
-#ball.drop{background:var(--gold);border-color:#fff}#ball.drop span{color:var(--bink)}
-#ball.drop svg{display:none}#ball .dr{display:none;font:600 22px/1 "IBM Plex Mono",monospace;color:var(--bink);text-transform:uppercase}#ball.drop .dr{display:block}
 #nextTee{top:calc(74px + env(safe-area-inset-top));bottom:auto;width:min(560px,calc(100% - 16px));min-height:46px;padding:0 14px;font-size:17px;z-index:3;display:block}
 #nextTee[hidden]{display:none}
 body:not(.game) #nextTee{display:none}
@@ -191,13 +179,6 @@ button.ghost{border-color:transparent}
 #gBot{left:0!important;transform:none!important;width:100%!important;bottom:0!important;border-radius:0!important;background:var(--pp)!important;box-shadow:none!important;height:calc(92px + env(safe-area-inset-bottom))!important;padding:6px 14px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important;color:var(--ik)}
 #gBot .cnt{border-right:1px solid var(--ln);padding-right:8px!important;min-width:50px!important}
 #gBot .cnt b{font-size:28px!important;font-weight:600!important;color:var(--ik)}
-#ball{width:auto!important;height:50px!important;min-height:50px!important;margin:0!important;padding:0 16px!important;border-radius:0!important;border:1px solid var(--ik)!important;background:var(--ik)!important;color:var(--pp)!important;display:flex!important;align-items:center;gap:8px;box-shadow:none!important;flex:none}
-#ball svg.bi{width:22px!important;height:22px!important;display:block}
-#ball span{font:600 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;margin:0!important;color:var(--pp)!important}
-#ball.drop{background:var(--ac)!important;border-color:var(--ac)!important}
-#ball.drop span{display:none}#ball .dr{font:600 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.12em;color:#fff!important}
-#ball.drop svg.bi{display:none}
-#ball.done{opacity:.35}
 #holed,#pen{width:46px!important;height:50px!important;min-height:50px!important;border-radius:0!important;background:transparent!important;border:1px solid var(--ik)!important;color:var(--ik)}
 #holed.on{background:var(--ik)!important;color:var(--pp)!important}
 #pen.on{background:var(--ac)!important;border-color:var(--ac)!important}
@@ -349,10 +330,7 @@ body>.corde{z-index:70}
 #revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.game.review #gBot #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel{display:none!important}
 body.review #gBot{justify-content:space-between}
 body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(100% - 76px)!important}
-#ball em{display:none;font:600 14px "IBM Plex Mono",monospace;font-style:normal;background:var(--ac);color:#fff;padding:2px 6px;animation:cPop .4s cubic-bezier(.3,1.6,.5,1)}
-#ball.drop em{display:none!important}
 @keyframes cPop{from{transform:scale(0)}}
-@media (prefers-reduced-motion:reduce){#ball em{transition:none!important;animation:none!important}}
 body:has(#sheet:not([hidden])) #nextTee{display:none!important}
 body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:calc(100% - 162px)!important;min-height:50px!important;z-index:5!important;box-shadow:none!important}
 #gBot.done #sLab{color:var(--ac)!important}
@@ -405,11 +383,6 @@ body:has(#pick:not([hidden])) #load{display:none!important} /* sous l'accueil on
 /* barre du bas */
 #gBot{align-items:center!important}
 #gBot .cnt{border-right:0!important}
-#ball{height:50px!important;min-height:50px!important;padding:0 28px!important;border-radius:25px!important;border:0!important;gap:8px}
-#ball svg.bi{display:none!important}
-#ball span{font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.32em!important;margin-right:-.32em!important}
-#ball em{background:none!important;color:var(--ac)!important;padding:0!important;font:600 13px "IBM Plex Mono",monospace!important}
-#ball.drop{background:var(--ac)!important}#ball.drop .dr{font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.2em!important}
 #holed,#pen{width:46px!important;height:46px!important;min-height:46px!important;border-radius:50%!important;border:1px solid var(--hl)!important;background:transparent!important;color:var(--ik)!important;padding:0!important;display:grid!important;place-items:center}
 #holed svg,#pen svg{width:22px;height:22px}
 #pen svg path{fill:none!important;stroke:currentColor!important}
@@ -514,34 +487,17 @@ body:has(#sheet:not([hidden])) #explore{visibility:hidden!important}
 <style>
 /* Barre de jeu « Deux temps » : un seul bouton (toucher = coup, appui long = trou fini), +1, fin de trou en filet dans la barre */
 #gBot{justify-content:space-between!important}
-#gBot #ball{position:relative;width:70px!important;height:70px!important;min-height:70px!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--ik)!important;color:var(--pp)!important;display:grid!important;place-items:center;gap:0!important;flex:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .12s}
-#gBot #ball:active{transform:scale(.96)}
-#gBot #ball>*{grid-area:1/1}
-#gBot #ball span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#gBot #ball svg.bi,#gBot #ball svg.bf{display:block!important;width:26px!important;height:26px!important;transition:opacity .15s}
-#gBot #ball svg.bf{opacity:0;color:var(--ac)}
-#gBot #ball.hold svg.bi{opacity:0}#gBot #ball.hold svg.bf{opacity:1}
-#gBot #ball .rg{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);overflow:visible;pointer-events:none}
-#gBot #ball .rg circle{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,0));stroke-opacity:calc(var(--f,0)*50)}
-#gBot #ball em{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font:600 10px "IBM Plex Mono",monospace!important;letter-spacing:.02em;white-space:nowrap;color:var(--ac)!important}
-#gBot #ball.hold em{opacity:0}
-#gBot #ball.drop{background:var(--ac)!important}
-#gBot #ball.drop svg.bi{display:none!important}#gBot #ball.drop.hold svg.bf{color:#fff}
-#gBot #ball .dr{display:none;font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.12em!important;color:#fff!important;text-transform:uppercase}
-#gBot #ball.drop .dr{display:block}#gBot #ball.drop.hold .dr{opacity:0}
 #gBot #pen{width:44px!important;height:44px!important;min-height:44px!important;font:500 15px "IBM Plex Mono",monospace!important;letter-spacing:-.02em;color:var(--ik)!important;text-transform:none}
 #gBot #holed{display:none!important}
 #gBot.done #holed{display:grid!important;background:var(--ik)!important;border-color:var(--ik)!important;color:var(--pp)!important}
 #gBot #holed .fl{display:none}#gBot #holed .ck{display:block}
 #gBot .cnt,#gBot .rem{flex:1 1 0!important;min-width:0}#gBot .rem{text-align:right}
-#gBot:not(.done) #ball{margin-right:52px!important}
 #gBot.done{gap:12px!important;justify-content:flex-start!important}
 body.game #gBot #nextTee{position:static!important;inset:auto!important;transform:none!important;flex:1;width:auto!important;min-width:0;height:52px!important;min-height:52px!important;margin:0!important;padding:0 16px 0 18px!important;display:flex!important;align-items:center;justify-content:space-between;background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;z-index:auto!important;transition:background .2s,color .2s}
 body.game #gBot #nextTee[hidden]{display:none!important}
 body.game #gBot #nextTee:active{background:var(--ik)!important;color:var(--pp)!important}
 #nextTee span{white-space:nowrap}
 #nextTee .arr{display:block;width:28px;height:9px;flex:0 0 28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (prefers-reduced-motion:reduce){#gBot #ball,#gBot #ball svg{transition:none}}
 /* ===== Partie (lot 3a) : planche 2A, menu « ··· » (1C Cascade + 2C Croix), fin de trou 3A, carte de score 3B (lignes) ===== */
 /* en-tête posé sur la carte : l'étiquette TROU | PAR à gauche, « ··· » à droite */
 body.game #gTop{background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;left:0!important;right:0!important;width:auto!important;top:0!important;transform:none!important;
@@ -559,91 +515,24 @@ body.review #gTop #prevH{order:1}body.review #gTop #nextH{order:2}
 body.review #gTop #prevH svg,body.review #gTop #nextH svg{width:20px;height:20px}
 #bOpt .cross,#bOpt.open .dots{display:none}#bOpt.open .cross{display:block}
 /* le menu : quatre cases sous « ··· », en cascade de haut en bas ; un toucher sur la carte le referme */
-#gMenu{position:fixed;z-index:4;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 52px);width:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);display:flex;flex-direction:column}
 #gMenu[hidden]{display:none}
-#gMenu button{height:44px;min-height:44px!important;width:100%;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;display:grid;place-items:center}
-#gMenu button+button{border-top:1px solid var(--ln)!important}
-#gMenu button:active{background:rgba(43,42,38,.08)!important}
-#gMenu button:disabled{opacity:.3;pointer-events:none}
 @keyframes gmF{from{opacity:0}to{opacity:1}}
 @keyframes gmI{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#gMenu.in{animation:gmF 60ms linear both}
-#gMenu.in button{animation:gmI 100ms cubic-bezier(.2,.7,.2,1) both}
-#gMenu.in button:nth-child(2){animation-delay:40ms}#gMenu.in button:nth-child(3){animation-delay:80ms}#gMenu.in button:nth-child(4){animation-delay:120ms}
-#gMenu.out{opacity:0;transition:opacity .1s linear}
-@media (prefers-reduced-motion:reduce){#gMenu.in,#gMenu.in button{animation:none}#gMenu.out{transition:none}}
 /* ce qui passe dans le menu ou dans la feuille : plus de boutons sur la carte */
 body.game #toast{top:calc(max(16px,env(safe-area-inset-top)) + 52px)!important}
-/* panneau du bas (2A) : la distance en grand, AU DRAPEAU, et COUP */
-body.game #gBot{display:block!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;
-  height:calc(238px + max(20px,env(safe-area-inset-bottom) + 8px))!important;padding:24px 24px 0!important;box-sizing:border-box;background:var(--pp)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;color:var(--ik)}
-body.game #gBot .cnt,body.game #gBot #pen,body.game #gBot #holed{display:none!important}
-body.game #gBot .rem{display:block!important;text-align:left!important;flex:none;line-height:1}
-body.game #remV{display:flex!important;align-items:baseline;gap:8px;font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)!important;background:none!important;padding:0!important;transform:none!important;white-space:nowrap}
-body.game #remV .u{font-size:32px;letter-spacing:0;color:var(--mu)}
-body.game #remS{display:block;margin-top:14px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
-/* sans GPS fiable (mode démo) : la raison remplace « au drapeau », en clair plein, un carré vermillon devant (le panneau est sombre depuis le 20 déc. :
-   du rouge ne s'y lirait pas). Dans l'app iPhone, « réglages » est souligné : un toucher court sur la raison ouvre les réglages (voir reglagesGps). */
-body.game #gBot #remS.gpsKo{opacity:1!important}
-body.game #gBot #remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;background:var(--ac)}
-body.game #gBot #remS .regl{text-decoration:underline;text-underline-offset:3px}
-body.game #gBot #ball,body.game #gBot #nextTee{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))!important;width:auto!important;
-  height:64px!important;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;
-  display:flex!important;align-items:center;justify-content:center;gap:12px;box-shadow:none!important;overflow:hidden;transform:none!important;opacity:1}
-body.game #gBot #ball span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important}
-body.game #gBot:not(.done) #ball{margin:0!important}
-body.game #gBot #ball span,body.game #gBot #nextTee span{font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;margin-right:-.22em!important;color:var(--pp)!important;text-transform:uppercase}
-body.game #gBot #ball svg{display:none!important}
-body.game #gBot #ball em{font:500 13px "IBM Plex Mono",monospace!important;color:var(--ac)!important;background:none!important}
-body.game #gBot #ball.drop{background:var(--ac)!important}
-body.game #gBot #ball.done{opacity:.35}
-/* appui long sur COUP = balle dans le trou : un filet vermillon se remplit sous le mot */
-/* 4C : pendant l'appui long, le papier gagne COUP de gauche à droite ; plein = balle dans le trou */
-body.game #gBot #ball::after{content:"Coup";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--ik);font:500 13px "IBM Plex Mono",monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;clip-path:inset(0 calc(100% - var(--f,0) * 100%) 0 0)}
-/* 20 déc. : tout le panneau sombre est le bouton. Appui long = balle marquée (il se remplit), glisser à gauche = drapeau vert qui finit le trou. */
-body.game:not(.review) #gBot{overflow:hidden}
-body.game:not(.review) #gBot:not(.done){background:#3f6b3a!important} /* derrière le panneau qui glisse : le vert du drapeau, jamais le papier */
-body.game:not(.review) #gBot #ball{display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;min-height:0!important;z-index:1;transform:translateX(var(--sx,0px))!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
-body.game:not(.review) #gBot.gl #ball,body.game:not(.review) #gBot.gl .rem{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
-body.game:not(.review) #gBot #ball::after{content:"";border:0;background:var(--ac)}
-body.game:not(.review) #gBot #ball span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
-body.game:not(.review) #gBot #ball em,body.game:not(.review) #gBot #ball .dr{position:absolute;right:24px;top:30px;z-index:1;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--pp)!important;transform:none!important;left:auto!important;bottom:auto!important}
-body.game:not(.review) #gBot #ball em{color:var(--ac)!important}
-body.game:not(.review) #gBot #ball.drop{background:var(--ik)!important;border:0!important;color:var(--pp)!important}
-body.game:not(.review) #gBot:not(.done) .rem{position:relative;z-index:2;pointer-events:none;transform:translateX(var(--sx,0px));-webkit-user-select:none;user-select:none}
-body.game:not(.review) #gBot:not(.done) #remV{color:var(--pp)!important}
-body.game:not(.review) #gBot:not(.done) #remV .u,body.game:not(.review) #gBot:not(.done) #remS{color:var(--pp)!important;opacity:.62}
-#remN{display:none}
-body.game:not(.review) #gBot.note:not(.done) #remN{display:block;margin-bottom:12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pp)!important;opacity:1}
-body.game:not(.review) #gBot.note:not(.done) #remV{font-size:64px!important}
-body.game:not(.review) #gBot.note:not(.done) #remV .u{font-size:22px}
-body.game:not(.review) #gBot.note:not(.done) #remS{margin-top:10px}
-#finB,#undoB,#aideG{display:none}
-body.game:not(.review) #gBot:not(.done) #finB{display:grid;place-items:center;position:absolute;right:0;top:0;bottom:0;width:96px;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#3f6b3a!important;color:#f3efe4!important;z-index:0;-webkit-tap-highlight-color:transparent}
-body.game:not(.review) #gBot:not(.done) #finB svg{width:40px;height:40px}
-body.game:not(.review) #gBot:not(.done) #finB:active{background:#335a30!important}
-body.game:not(.review) #gBot.note:not(.done) #undoB{display:flex;align-items:center;position:absolute;left:24px;right:24px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));height:48px!important;min-height:48px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box;border:1px solid var(--pp)!important;border-radius:0!important;background:transparent!important;color:var(--pp)!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase;z-index:3;overflow:hidden}
-#undoB i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ac);transform-origin:left;animation:undoT 5s linear forwards}
-@keyframes undoT{to{transform:scaleX(0)}}
 /* bulle d'aide : posée au-dessus du panneau, hors du bouton, avec une flèche fine qui clignote vers lui */
 #aideB{display:none}
-body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;left:24px;right:24px;bottom:calc(238px + max(20px,env(safe-area-inset-bottom) + 8px) + 26px);z-index:4;box-sizing:border-box;padding:12px 14px;background:var(--pp);border:1px solid var(--ik);color:var(--ik);font:400 13px/1.45 "IBM Plex Mono",monospace;pointer-events:none}
+body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;left:24px;right:24px;bottom:calc(var(--pan-h) + 26px);z-index:4;box-sizing:border-box;padding:12px 14px;background:var(--pp);border:1px solid var(--ik);color:var(--ik);font:400 13px/1.45 "IBM Plex Mono",monospace;pointer-events:none}
 #aideB i{position:absolute;left:50%;bottom:-23px;width:14px;height:18px;margin-left:-7px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:aideC 1.5s ease-in-out infinite}
 #aideB.f i{display:none}
 @keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
-body.game:not(.review) #gBot.aF:not(.done):not(.fin):not(.note) #aideG{display:block;position:absolute;right:28px;top:50%;width:44px;height:14px;margin-top:-7px;z-index:2;pointer-events:none;background:var(--pp);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M44 7H1.5M7 1.5L1.5 7 7 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M44 7H1.5M7 1.5L1.5 7 7 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:aideGl 1.6s ease-in-out infinite}
-@keyframes aideGl{0%{opacity:0;transform:translateX(10px)}40%{opacity:1}100%{opacity:0;transform:translateX(-14px)}}
-body:has(#gBot.done) #aideB,body:has(#gBot.fin) #aideB,body:has(#gBot.note) #aideB,body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
-@media (prefers-reduced-motion:reduce){#aideB i,#aideG{animation:none!important}body.game #gBot.gl #ball,body.game #gBot.gl .rem{transition:none!important}}
+body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB,body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
+@media (prefers-reduced-motion:reduce){#aideB i{animation:none!important}}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
-body.game #gBot.done .cnt{display:block!important;border:0!important;padding:0!important;min-width:0!important;text-align:left!important}
-body.game #gBot.done .cnt b{display:block;font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)!important}
-body.game #gBot.done .cnt small{display:block;margin-top:14px;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 body.game #gBot #nextTee[hidden]{display:none!important}
 body.game #gBot #nextTee .arr{width:22px;height:9px;flex:0 0 22px}
 /* le coup choisi et la balle provisoire se posent au-dessus du panneau */
-body.game #shotBar{bottom:calc(238px + max(20px,env(safe-area-inset-bottom) + 8px))!important}
 /* carte de score (3B) : Pénalité, Mesurer, Repérage */
 body.game #score .sc9 .h{cursor:pointer}
 /* ===== Partie (lot 3b) : coup choisi 2C, pénalité 2D, carte de score 3B, fin de partie 3C =====
@@ -795,21 +684,6 @@ body.menu #menu .mc::before{display:none!important}
 #menu .mAct button.big[hidden]{display:none!important}
 #menu .mAct button.big::after,#menu .mAct button.big::before{display:none!important;content:none!important}
 #menu .mAct button.big:active{background:#3d3b35!important}
-.mRow{display:grid;grid-template-columns:104px minmax(0,1fr);height:44px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
-#mTab .mRow:nth-last-child(2){border-bottom-color:var(--ik)}
-.mRow>.l{display:flex;align-items:center;min-width:0;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-.mRow>.v{display:flex;min-width:0;border-left:1px solid var(--ln)}
-.mRow .t{display:flex;align-items:center;padding-left:10px;font:500 14px "IBM Plex Mono",monospace;color:var(--ik);white-space:nowrap;overflow:hidden}
-.mRow button.o,.mRow button.one,.mRow button.go{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:43px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
-  background:none!important;color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none;position:relative}
-.mRow button.o+button.o{border-left:1px solid var(--ln)!important}
-.mRow button.o.on{color:var(--ik)!important;box-shadow:inset 0 0 0 2px var(--ik)!important}
-.mRow button.one,.mRow button.go{justify-content:space-between}
-.mRow button.go .t{color:var(--ik)}
-.mRow .chev{flex:0 0 32px;align-self:stretch;display:grid;place-items:center;border-left:1px solid var(--ln);color:var(--mu)}
-.mRow .c{display:flex;align-items:center;padding-left:10px}
-.mRow .sw{display:block;width:16px;height:16px;box-sizing:border-box;border:1px solid var(--ik);background:var(--c);flex:none}
-.mRow button:active{background:rgba(43,42,38,.08)!important}
 /* ----- Repérage : en-tête, carte, tableau des trous, fiche du trou ----- */
 body.explore #chg.mBack,body.explore #explore.mRep{display:none!important}
 #rpSvg,#rpNums,#rpTab,#rpHole{display:none}
@@ -838,7 +712,7 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 .rpFr{position:absolute;top:5px;height:96px;left:calc(56px + (100% - 56px) / 9 * var(--i,0));width:calc((100% - 56px) / 9 + 1px);box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;display:none}
 .rpFr.on{display:block}
 /* 1A : la longueur en grand, LONGUEUR, et les trous comme une ligne de tableur */
-#rpHole{height:calc(238px + var(--bS))}
+#rpHole{height:calc(206px + var(--bS))}
 #rpBig{display:flex;align-items:baseline;gap:8px;height:85px;font:500 104px/.82 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:var(--ik);white-space:nowrap}
 #rpBig .rl{display:inline-flex}
 #rpBig .u{font-size:32px;letter-spacing:0;color:var(--mu)}
@@ -846,15 +720,12 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 #rpBig .dg i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
 #rpBig .dg .dv{display:block;height:.82em;line-height:.82}
 #rpHole .tlLab{margin-top:14px}
-.rpStrip{position:absolute;left:24px;right:24px;bottom:var(--bS);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid var(--ik)}
-.rpStrip button{height:44px;min-height:0!important;min-width:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;
-  color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;display:grid;place-items:center}
-.rpStrip button:nth-child(9n+1){border-left:0!important}
-.rpStrip.two button{height:44px}
-.rpStrip.two button:nth-child(n+10){border-top:1px solid var(--ln)!important}
-.rpStrip button.on{color:var(--ik)!important}
-.rpStrip button:active{background:rgba(43,42,38,.08)!important}
-.rpStrip .fr{position:absolute;left:0;top:0;width:0;height:0;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+/* la ligne des trous : on la pousse du doigt, le trou choisi est toujours au centre, dans le rond noir */
+.rpStrip{position:absolute;left:0;right:0;bottom:calc(var(--bS) - 6px);height:60px}
+.rpStrip .fr{position:absolute;left:50%;top:3px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--ik);pointer-events:none}
+.rpStrip .li{position:relative;display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 27px);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);touch-action:pan-x}.rpStrip .li::-webkit-scrollbar{display:none}
+html:root body .rpStrip button{flex:none;width:54px!important;height:60px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:center;font:500 20px var(--sf)!important;letter-spacing:0!important;color:var(--mu)!important;transition:color .12s}
+html:root body .rpStrip button.on{color:var(--cp)!important;font-weight:600!important}
 /* ----- Mesure 1B : les distances écrites sur la carte, MOI · DÉPART · LIBRE en bas ----- */
 body.mesOn #mesOv{display:block!important}
 #mesOv{z-index:3!important}
@@ -876,10 +747,10 @@ body.game.mesOn #bOpt .dots{display:none}body.game.mesOn #bOpt .cross{display:bl
 body.game.mesOn #toast,body.game.mesOn #shotBar{display:none!important}
 body.game.vipEd #bOpt .dots{display:none}body.game.vipEd #bOpt .cross{display:block}
 body.game.vipEd #toast,body.game.vipEd #shotBar,body.vipEd #vipToast{display:none!important}
-#gMenu .vipB{display:none}body.vipr #gMenu .vipB{display:grid}#gMenu.in button:nth-child(5){animation-delay:160ms}
+#gMenu .vipB{display:none}body.vipr #gMenu .vipB{display:flex}
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
-@media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip .fr,#mesSeg .fr{transition:none}}
+@media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip button,#mesSeg .fr{transition:none}}
 /* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
    on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
 #acc{position:fixed;inset:0;z-index:50;background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 "IBM Plex Mono",monospace}
@@ -894,7 +765,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc a{color:inherit}
 #acc button{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:none;-webkit-tap-highlight-color:transparent}
 #acc button:focus-visible,#acc a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#acc #accX{border:1px solid var(--ik);color:var(--mu)}#accX svg{grid-area:1/1}
+#accX svg{grid-area:1/1}
 #acc #accX:active{background:rgba(43,42,38,.08)}
 /* le ruban : la fenêtre où passent le titre et le contenu, sous l'en-tête ; pendant le glissement, la page laisse voir l'accueil */
 .accPg,#accFen,#accRub,#accBody{display:flex;flex-direction:column}#accFen,#accRub,#accBody{flex:1 0 auto}
@@ -902,28 +773,39 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc.glis #accFen{clip-path:inset(-14px -24px -100vh -52px)}
 #acc.bouge{pointer-events:none}
 .home.glis{overflow:hidden}.home.glis .hHd{visibility:hidden}
-/* un tableau : il part de la ligne, entre deux filets noirs */
-.accT{margin:0 0 34px -22px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
-.accT>*{border-bottom:1px solid rgba(43,42,38,.22)}.accT>:last-child{border-bottom:0!important}
-#acc .accL,.accC{display:flex;align-items:center;justify-content:space-between;gap:16px;width:calc(100% - 22px);min-height:46px;box-sizing:border-box;margin-left:22px!important}
-#acc .accL{border-bottom:1px solid rgba(43,42,38,.22)}
+/* un bloc arrondi : ce qu'on y touche porte l'écriture du téléphone (--sf) */
+.accT{position:relative;margin:0 0 22px;border-radius:24px;background:var(--cl)}
+#acc .accL,.accC{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;box-sizing:border-box;padding:0 16px;font:400 17px/1.25 var(--sf);letter-spacing:-.01em}
+.accT>*+*::before{content:"";position:absolute;left:16px;right:16px;top:0;height:.5px;background:rgba(43,42,38,.24)}
+#acc a.accL{color:inherit;text-decoration:none}#acc button.accL:first-child{border-radius:24px 24px 0 0!important}#acc button.accL:last-child{border-radius:0 0 24px 24px!important}#acc .accT>button.accL:first-child:last-child{border-radius:24px!important}
 #acc button.accL:active{background:rgba(43,42,38,.06)}
 .accL>span{flex:1 0 auto}
-.accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:13px;color:var(--mu)}
+.accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;color:var(--mu)}
 .accL.n em,.accM.n em{color:#b63b17}
-.accL.v::after,.accM::after{content:"";flex:none;width:6px;height:6px;margin:0 3px 0 -4px;box-sizing:border-box;border-top:1.3px solid var(--mu);border-right:1.3px solid var(--mu);transform:rotate(45deg)}
-.accT+.accSous{margin:-20px 0 34px!important}
-/* un choix : le mot pris est noir et souligné, l'autre reste gris */
-.accC>span:first-child{flex:1 1 auto}
-.accO{flex:none;display:grid;grid-template-columns:84px 60px}
-#acc .accO button{height:46px;font-size:13px;color:var(--mu)}
-.accO b{display:inline-block;padding:3px 0;font-weight:500;border-bottom:1.5px solid transparent}
-.accO [aria-checked="true"] b{color:var(--ik);font-weight:600;border-color:var(--ik)}
-.accO.sac{display:flex}#acc .accO.sac button{min-width:35px;text-align:center}#acc .accO.sac button:last-child{margin-right:-8px}
-/* la page des langues : une ligne par langue, avec les mêmes mots gris et le même mot noir souligné que les choix */
-#acc .accLg{justify-content:flex-start;font-size:13px;color:var(--mu)}
-.accLg b{display:inline-block;padding:3px 0;font-weight:500;border-bottom:1.5px solid transparent}
-.accLg[aria-checked="true"] b{color:var(--ik);font-weight:600;border-color:var(--ik)}
+#acc .accL.r{color:var(--rg)}
+.accL.v::after,.accM::after{content:"";flex:none;width:8px;height:8px;margin:0 2px 0 -2px;box-sizing:border-box;border-top:1.6px solid var(--mu);border-right:1.6px solid var(--mu);transform:rotate(45deg);opacity:.75}
+.accL.m>svg{flex:none;margin:0 -2px 0 -6px;color:var(--mu)} /* deux petits chevrons : la ligne ouvre un menu sur place */
+.accT+.accSous{margin:-12px 16px 22px!important}
+.accC>span:first-child{flex:1 1 auto}.accC:not(.s):not(:has(.accSw)){flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.accC .iSegD{margin-left:auto}@media (max-width:340px){#acc .accL,.accC{font-size:15.5px}}.accC>span:first-child{white-space:nowrap}.accC.s>span:first-child{white-space:normal}
+.accC .iSegD{flex:none;width:166px;height:36px;border-radius:18px}#acc .accC .iSeg button{height:30px;font-size:14px;border-radius:15px}.accC .iSeg::before{border-radius:15px}
+/* l'interrupteur */
+#acc .accSw{flex:none;position:relative;width:60px;height:28px;border-radius:14px!important;background:rgba(43,42,38,.17);transition:background .22s}
+.accSw::before{content:"";position:absolute;inset:-12px -16px}
+.accSw::after{content:"";position:absolute;left:2px;top:2px;width:36px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .26s cubic-bezier(.3,1.25,.5,1)}
+#acc .accSw[aria-checked="true"]{background:var(--ik)}.accSw[aria-checked="true"]::after{transform:translateX(20px)}
+/* le menu des langues, sous sa ligne */
+.accLgW{position:relative}
+.accMn{position:absolute;z-index:5;right:0;top:calc(100% - 4px);width:212px;max-width:100%;box-sizing:border-box;padding:10px 0;border-radius:28px;background:rgba(252,248,238,.97);box-shadow:var(--omM);transform-origin:85% 0;animation:iMn .2s cubic-bezier(.2,.9,.3,1)}
+.accMn.out{animation:iMnO .14s ease-in forwards}
+.accT>.accLgW:first-child::before,.accMn[hidden]{display:none}
+#acc .accMn button{position:relative;display:flex;align-items:center;width:100%;height:46px;padding:0 20px 0 46px;font:400 17px var(--sf)}
+#acc .accMn button:active{background:rgba(43,42,38,.06)}
+.accMn [aria-checked="true"]::before{content:"";position:absolute;left:23px;top:14px;width:6px;height:12px;border:solid var(--ik);border-width:0 2px 2px 0;transform:rotate(42deg)}
+/* mon sac : un rond par club, noir quand on l'a */
+.accSac{flex:none;display:flex;gap:4px}
+#acc .accSac button{position:relative;width:34px;height:34px;border-radius:50%!important;text-align:center;background:rgba(43,42,38,.08);color:var(--mu);font:600 13.5px var(--sf);transition:background .16s,color .16s}
+#acc .accSac button[aria-checked="true"]{background:var(--ik);color:var(--cp)}.accSac button::before{content:"";position:absolute;inset:-9px -2px}
+.accC.s{gap:6px;padding-right:12px}
 #accBody #accSacN{margin:0 0 4px}#accBody .accNote.accSacP{margin:0 0 20px}
 /* les mots posés sur la ligne */
 #accBody h2,#acc .accM{position:relative;display:flex;align-items:center;font:600 22px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0;text-transform:none;color:var(--ik)}
@@ -939,18 +821,18 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
 #acc .accLk:disabled{text-decoration:none}
 /* les pages : une phrase, un champ, un bouton */
-#acc input,#acc textarea{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 16px;border:1px solid var(--ik);border-radius:14px;background:none;box-shadow:none;color:var(--ik);font:500 16px/1.4 "IBM Plex Mono",monospace;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+#acc input,#acc textarea{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 16px;border:0;border-radius:18px;background:var(--cl);box-shadow:none;color:var(--ik);font:400 17px/1.4 var(--sf);-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 #acc textarea{height:auto;padding:14px 16px;resize:vertical}
 #acc input::placeholder,#acc textarea::placeholder{color:var(--mu);opacity:1}
 #acc input:focus,#acc textarea:focus{outline:0;box-shadow:inset 0 0 0 1px var(--ik)}
-#acc .accB{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin:12px 0 0;border:1px solid var(--ik);border-radius:14px!important;background:var(--ik);color:var(--pp);font:600 21px/1 "IBM Plex Sans Condensed",sans-serif}
-#acc .accB.g{background:none;color:var(--ik)}
-#acc .accB.t{height:46px;margin:5px 0 0;border:0;background:none;color:var(--mu);font-size:18px;font-weight:500}
-#acc .accB.d{border-color:var(--ac);background:var(--ac);color:#fff}
+#acc .accB{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin:12px 0 0;border:0;border-radius:26px!important;background:var(--ik);color:var(--cp);font:600 17px/1 var(--sf)}
+#acc .accB.g{background:var(--gr);color:var(--ik)}
+#acc .accB.t{height:46px;margin:5px 0 0;border:0;background:none;color:var(--mu);font-size:16px;font-weight:500}
+#acc .accB.d{background:var(--rg);color:#fff}
 #acc .accB:active{opacity:.82}
 /* « Continuer avec Apple » : son logo, son texte et ses couleurs sont ceux des règles d'Apple (noir et blanc purs, logo à la hauteur du bouton) */
-#acc .accB.pomme{border-color:#000;background:#000;color:#fff}
-.pomme svg{display:block;width:27px;height:50px;margin:-1px 3px -1px -10px}
+#acc .accB.pomme{background:#000;color:#fff}
+.pomme svg{display:block;width:28px;height:52px;margin:0 3px 0 -10px}
 #acc .accB:disabled{opacity:.4}
 #accOk[hidden]{display:none!important}
 #accBody .accMsg{font-size:13px;color:#b63b17}
@@ -958,8 +840,8 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #accBody .accNote{margin:14px 0 0;font-size:12px;color:var(--mu)}
 .accL+.accNote{padding:0 0 4px}
 .accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.accBoxes span{height:60px;border:1px solid var(--ik);border-radius:10px;display:grid;place-items:center;font-size:28px;font-weight:600}
-.accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac);border-color:var(--ac)}
+.accBoxes span{height:60px;border-radius:14px;background:var(--cl);display:grid;place-items:center;font-size:28px;font-weight:600}
+.accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac)}
 #acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
 .accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
 /* La bienvenue (22 déc.), au premier lancement : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
@@ -995,33 +877,14 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc .accDots button{width:28px;height:28px;display:grid;place-items:center}
 .accDots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ln)}
 #acc .accDots button.on{background:none!important}.accDots button.on::after{background:var(--ik)}
-.accCtbW{display:flex;align-items:center;gap:14px;border:1px solid var(--ln);padding:16px;margin:0 0 12px}
+.accCtbW{display:flex;align-items:center;gap:14px;border-radius:24px;background:var(--cl);padding:16px;margin:0 0 12px}
 .accCtbW>i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac)}
 .accCtbW b{display:block;font-weight:600}.accCtbW small{display:block;font-size:12.5px;color:var(--mu)}
 /* ===== Lot 6 · panneaux posés sur la carte de partie : le même papier à 99,6 % (sinon Chrome laisse le haut de la carte vide) ===== */
 body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!important}
 /* ===== Lot 7 (17 déc.) · partie A : carte de score, sortir (4F), menu (10B, 5A, 9A), pénalités (10C) ===== */
 /* menu « ··· » : les piquets en haut, la sortie à part sous la colonne, l'édition (VIP) en vermillon */
-#gMenu{overflow:visible}
 #gMenu [data-m="edit"]{color:var(--ac)!important}
-#gMenu .gmX{position:absolute!important;left:-1px;top:calc(100% + 8px);width:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--ac)!important}
-#gMenu.in button:nth-child(5){animation-delay:160ms}#gMenu.in button:nth-child(6){animation-delay:200ms}
-/* 4F · sortir : trois lignes au milieu de l'écran, chacune avec son icône */
-#sortie{background:color-mix(in srgb,var(--pp) 84%,transparent)!important;align-items:center!important;justify-items:center!important;z-index:7}
-#sortie[hidden]{display:none!important}
-#sortie .sxIn{width:min(345px,calc(100% - 48px));box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
-#sortie button{position:relative;display:grid!important;grid-template-columns:56px minmax(0,1fr);align-items:stretch;width:100%;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-align:left;overflow:hidden;box-shadow:none!important;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#sortie button+button{border-top:1px solid var(--ln)!important}
-#sortie button>i,#sortie .sxF>i{display:grid;place-items:center;border-right:1px solid var(--ln);font-style:normal}
-#sortie button>span,#sortie .sxF>span{display:flex;align-items:center;padding-left:16px}
-#sortie #sxAb{color:var(--ko)!important}
-#sortie #sxRet{color:var(--mu)!important}
-#sortie .sxF{position:absolute;inset:0;display:grid;grid-template-columns:56px minmax(0,1fr);background:var(--ko);color:var(--pp);font:inherit;clip-path:inset(0 100% 0 0);pointer-events:none}
-#sortie .sxF>i{border-right-color:rgba(236,228,210,.4)}
-#sortie #sxAb.hold .sxF{clip-path:inset(0 0 0 0);transition:clip-path 1.2s linear}
-#sortie #sxMenu:active,#sortie #sxRet:active{background:rgba(43,42,38,.08)!important}
 /* carte de score : plus de Pénalité, plus de Bulles d'aide, plus de boutons ; la croix sans cadre */
 #sheet .shf,#sheet .shMem{display:none!important}
 #sheet .shh button#closeSheet{position:relative;border:0!important;background:none!important;color:var(--mu)!important}
@@ -1110,7 +973,6 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 /* lot 21 · le même bouton sur l'écran de départ, à côté de Repérage */
 html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display:none!important}
-#gMenu.in button:nth-child(7){animation-delay:240ms}
 #stySh{position:fixed;inset:0;z-index:7;background:rgba(43,42,38,.3)!important;display:flex!important;align-items:flex-end!important;justify-content:center}
 #stySh[hidden]{display:none!important}
 #stySh .styIn{width:100%;max-width:560px;box-sizing:border-box;background:var(--pp);border-top:1px solid var(--ik);padding:18px 24px calc(24px + env(safe-area-inset-bottom))}
@@ -1171,27 +1033,19 @@ body.game .gTagG.mid b,body.game .gTagG.bad b{text-transform:none;letter-spacing
 #sheet .shh #shBack+h2{flex:1 1 auto;min-width:0}
 #sheet.end:not(.rv) .shh button#closeSheet::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;width:20px!important;height:20px!important;margin:-10px 0 0 -10px!important}
 #sheet .shh #shBack:active,#sheet .shh button#closeSheet:active{background:rgba(43,42,38,.08)!important}
-/* fin de trou : le mot du résultat en grand */
-body.game #gBot.done #sLab{margin-top:16px;font:500 20px/1.1 "IBM Plex Mono",monospace!important;letter-spacing:.1em!important;color:var(--ik)!important}
-body.game #gBot.done #sLab.u{color:var(--ok)!important}body.game #gBot.done #sLab.o{color:var(--ko)!important}
 /* mesure : MOI retiré quand il n'y a pas de position */
 #mesSeg button[hidden]{display:none!important}
 #mesSeg button[hidden]+button{border-left:0!important}
 /* écran du parcours : la couleur des repères écrite */
-.mRow .c{gap:10px}
-.mRow .tn{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ik)}
-.mRow button.o.tee{flex-direction:column;gap:5px}
-.mRow button.o.tee .tn{color:inherit}
 /* écran du parcours : le bord du dessin s'efface au lieu d'être coupé net */
 body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 /* écran large (ordinateur, tablette) : les panneaux restent dans une colonne de téléphone, au centre */
 @media(min-width:600px){
   body.menu #menu .mc{transform:none!important;padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   body.game #gBot{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
-  body.game #gBot #ball,body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
   body.menu #menu .mAct button.big{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
   .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
-  .rpStrip,#mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
+  #mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
 }
 /* ===== 20 déc. · crédits des sources =====
    Une légende sous la carte, en haut du panneau du bas : « © OpenStreetMap · IGN ». Elle reste sur l'écran de départ et en
@@ -1202,11 +1056,6 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
 .cred::after{content:"";position:absolute;inset:-12px -10px -3px}
 .cred:active,.shSrc a:active{color:var(--ik)!important}
 body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
-/* en partie, tout le panneau du bas est le bouton (appui long = balle marquée) : la légende ne prend aucun toucher,
-   et elle glisse avec le panneau quand on le pousse à gauche (elle ne reste pas posée sur le drapeau vert) */
-body.game:not(.review) #gBot .cred{pointer-events:none;transform:translateX(var(--sx,0px))}
-body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){body.game #gBot.gl .cred{transition:none!important}}
 @keyframes credOut{to{opacity:0;visibility:hidden}}
 #sheet .shSrc{display:flex;justify-content:flex-end;margin:10px 0 0}
 #sheet .shSrc a{display:block;padding:10px 0 10px 12px;opacity:.9}
@@ -1236,10 +1085,8 @@ body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe dev
 .home .hRow.hPc.in{margin-left:8px;width:calc(100% - 8px)}.home .hRow.hPc.in2{margin-left:16px;width:calc(100% - 16px);padding-left:10px}
 .hAll .hRow>.hC{padding-right:8px}.home .hRow>.hC,.home .hRow>.hV{padding-left:4px}.home .hRow>.hV,.home .hRow>.hTel{padding-left:0}
 .hAll .hRow:not(.hRg) .hN>b{font-size:13px;letter-spacing:-.01em;white-space:normal;line-height:1.3}.hAll .hRow .hN>s{letter-spacing:.06em}
-.mRow{grid-template-columns:84px minmax(0,1fr)}.mRow>.l{letter-spacing:.1em}
-.mRow button.o.tee .tn{font:500 9.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0}
 .accM>span{white-space:normal;line-height:1.15}#acc .accM.g{font-size:26px}
-body .hMb h2{font-size:24px;gap:8px}body .hMb h2 small{letter-spacing:0!important;font-size:10px}body .hMb .mbR.mbJ>span:first-child{letter-spacing:-.06em;font-size:11px;padding-right:0}
+body .hMb .mbR.mbJ>span:first-child{letter-spacing:-.06em;font-size:11px;padding-right:0}
 body .home .hDec .dGar button{margin-left:12px!important}body .hDec .dGar{font-size:10.5px;letter-spacing:-.03em}body .hDec .dGar span{flex:1 1 0;min-width:0}body .home .hDec .dGar button{flex:none}
 #rpTop{padding-left:12px;padding-right:12px}#rpTop .sq{width:40px!important;min-width:40px!important}#rpTop .tlTag{letter-spacing:0}#rpTop .tlTag span{padding:0 4px}
 #rpTab .rpCol [data-m]{font-size:10px;letter-spacing:-.05em}
@@ -1247,6 +1094,148 @@ body .home .hDec .dGar button{margin-left:12px!important}body .hDec .dGar{font-s
 body.review #gTop .gTag{letter-spacing:.04em}body.review #gTop .gTag span{padding:0 7px}
 #toast:has(button:not([hidden])){flex-wrap:wrap}#toast:has(button:not([hidden])) span{flex:1 1 100%}#toast button{flex:1}
 }
+/* ===== Lot 132 (23 déc.) · Les boutons de l'iPhone. La règle : ce qu'on touche est rond, avec l'écriture du téléphone (--sf), en minuscules ;
+   ce qu'on lit reste du papier. L'accueil, le gros chiffre, la carte de score, les messages et les bulles d'aide ne changent pas. ===== */
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif;
+  --cl:#f7f2e4;--cp:#fffdf6;--gr:rgba(43,42,38,.09);--rg:#b8301a; /* touche claire, case choisie, bouton gris, rouge qui efface */
+  --om:0 1px 8px rgba(43,42,38,.16);--omM:0 12px 40px rgba(43,42,38,.24);--omF:0 -6px 30px rgba(43,42,38,.14)}
+/* les ronds */
+html:root body #gTop #bOpt,html:root body #gTop #revBack,html:root body #gTop #prevH,html:root body #gTop #nextH,html:root body #shotX,html:root body #penDlg #penX,html:root body .tlTop .sq,html:root body #mTop .mCorner,html:root body #mTop #chg,
+html:root body .memB,html:root body #acc #accX,html:root body #stySh .styX,html:root body #srcSh .srcX,html:root body #mp #mpX,html:root body #mp #mpB,html:root body #vipM .vTop button,html:root body [id^="vip"] .vX{
+  border:0!important;border-radius:50%!important;background:var(--cl)!important;box-shadow:var(--om)!important;color:var(--ik)!important}
+/* l'étiquette du haut : Trou, Par, GPS */
+html:root body .gTag,html:root body .tlTag{border:0!important;border-radius:22px;background:var(--cl)!important;box-shadow:var(--om);padding:0 8px;font:500 14px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
+html:root body .gTag span,html:root body .tlTag>span{padding:0 8px!important}
+@media (max-width:359px){html:root body #rpTop .tlTag{padding:0 5px;font-size:13px!important}html:root body #rpTop .tlTag>span{padding:0 5px!important}}
+html:root body .gTag span+span,html:root body .tlTag>span+span{border-left:0!important;color:var(--mu)}
+/* les grands boutons */
+html:root body #menu .mAct button.big,html:root body.game #gBot #nextTee,html:root body #vipSh .vB,html:root body #vipM .vB,html:root body .vSheet .vB,html:root body #vipA .vB,html:root body #mp .mpDelB,html:root body .home .hMb .mbBt,html:root body.game #gBot #nextTee span{
+  border-radius:28px!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-indent:0!important;text-transform:none!important}
+html:root body #vipSh .vB,html:root body .vSheet .vB,html:root body #vipA .vB{height:52px!important}html:root body #vipM .vRow .vB{font-size:14px!important}
+html:root body #vipSh .vB.o,html:root body #vipM .vB.o,html:root body #vipA .vB.o,html:root body .vSheet .vB.o{border:0!important;background:var(--gr)!important}
+html:root body #vipSh .vProg{left:32px;right:32px;top:9px;height:3px;border-radius:2px}
+/* une capsule à choix : la case claire (--k) glisse sous la réponse prise ; plus large que l'écran, elle défile */
+.iSegD{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;height:44px;border-radius:22px;background:var(--gr)}.iSegD::-webkit-scrollbar{display:none}
+.iSeg{position:relative;box-sizing:border-box;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;min-width:100%;height:100%;padding:3px}
+.iSeg::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/var(--n));border-radius:19px;background:var(--cp);box-shadow:0 1px 5px rgba(43,42,38,.18);transform:translateX(calc(100%*var(--k)));transition:transform .28s cubic-bezier(.3,1.2,.5,1)}
+html:root body .iSeg button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;min-height:0!important;min-width:0;width:auto;margin:0!important;padding:0 10px!important;border:0!important;border-radius:19px!important;background:none!important;box-shadow:none!important;
+  color:var(--ik)!important;font:500 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;text-align:center;white-space:nowrap}
+.iSeg button i{flex:none;width:11px;height:11px;box-sizing:border-box;border:1px solid rgba(43,42,38,.55);border-radius:50%}
+html:root body .iSeg [data-tee]{gap:5px;padding:0 6px!important;font-size:14px!important}
+html:root body .iSeg [aria-checked="true"]{font-weight:600!important}
+/* des mots trop longs pour la largeur : la pastille de couleur passe au-dessus du mot, tous les choix restent visibles */
+.iSegD.haut{height:50px;border-radius:18px}.iSegD.haut .iSeg{width:100%;grid-auto-columns:minmax(0,1fr)}.iSegD.haut .iSeg::before{border-radius:15px}
+html:root body .iSegD.haut [data-tee]{flex-direction:column;gap:3px;height:44px;border-radius:15px!important;padding:0 1px!important;font-size:12px!important;letter-spacing:-.01em!important}
+html:root body #mesSeg,html:root body .vSegM,html:root body .vSeg2,html:root body #vipM .vTabs{border:0!important;border-radius:22px!important;background:#ded5c1!important;padding:3px!important;height:44px!important}
+html:root body #mesSeg button,html:root body #vipSh .vSegM button,html:root body #vipSh .vSeg2 button,html:root body #vipM .vTabs button{position:relative;height:38px!important;border:0!important;border-radius:19px!important;font:500 15px var(--sf)!important;letter-spacing:0!important;text-indent:0!important;text-transform:none!important;box-shadow:none!important}
+html:root body #vipSh .vSegM button.on,html:root body #vipSh .vSeg2 button.on,html:root body #vipSh .vSegM [aria-pressed="true"],html:root body #vipSh .vSeg2 [aria-pressed="true"],html:root body #vipM .vTabs button.on,html:root body #vipM .vTabs [aria-selected="true"]{background:var(--cp)!important;font-weight:600!important;box-shadow:0 1px 5px rgba(43,42,38,.18)!important}
+html:root body #mesSeg{box-shadow:0 1px 6px rgba(43,42,38,.16)!important}
+html:root body #mesCard{background:none!important;border:0!important}#mesCard::before{display:none}
+html:root body #mesSeg .fr{left:3px;top:3px;height:38px;width:calc((100% - 6px)/var(--n,3));border-radius:19px;background:var(--cp);box-shadow:0 1px 5px rgba(43,42,38,.18);transform:translateX(calc(100%*var(--i,0)))}
+html:root body #mesSeg button{z-index:1}html:root body #mesSeg button.sel{font-weight:600!important}html:root body .vSegM i{border-radius:50%!important}
+/* les feuilles : elles montent, et redescendent quand on les ferme */
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body #stySh .styIn,html:root body #srcSh .srcIn{animation:iFe .3s cubic-bezier(.2,.8,.2,1)}
+html:root body #cfm{z-index:45}
+html:root body #cfm,html:root body #sortie,html:root body #penDlg{background:rgba(43,42,38,.34)!important}
+#cfm:not([hidden]),#sortie:not([hidden]),#penDlg:not([hidden]),#stySh:not([hidden]),#srcSh:not([hidden]){animation:iVo .2s linear}
+.out#cfm,.out#sortie,.out#penDlg,.out#stySh,.out#srcSh{animation:iVoO .2s linear forwards!important;pointer-events:none}.out#cfm .sh,.out#sortie .sxIn,.out#penDlg .sh,.out#stySh .styIn,.out#srcSh .srcIn{animation:iFeO .2s ease-in forwards!important}
+@keyframes iFe{from{transform:translateY(100%)}}@keyframes iFeO{to{transform:translateY(100%)}}@keyframes iVo{from{opacity:0}}@keyframes iVoO{to{opacity:0}}
+@keyframes iMn{from{opacity:0;transform:scale(.7)}}@keyframes iMnO{to{opacity:0;transform:scale(.85)}}
+html:root body #penDlg .shh h2,html:root body #styT,html:root body #srcT{font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
+/* une question (Nouvelle partie, Supprimer) et « Quitter la partie » : la même feuille */
+html:root body #cfm .sh,html:root body #sortie .sxIn{width:100%;max-width:560px;box-sizing:border-box;padding:26px 24px max(24px,calc(env(safe-area-inset-bottom) + 10px))!important;background:var(--pp)!important}
+html:root body #cfm .shh{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+html:root body #cfm h2,html:root body #sortie h2{margin:0;font:600 20px/1.3 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
+html:root body #cfm p{margin:6px 0 18px;font:400 15px/1.4 var(--sf)!important;color:var(--mu)!important}
+html:root body #cfm button,html:root body #sortie button{position:relative;display:grid!important;place-items:center;width:100%;height:54px!important;min-height:54px!important;margin:0 0 10px!important;padding:0 16px!important;overflow:hidden;border:0!important;border-radius:27px!important;box-shadow:none!important;
+  font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html:root body #cfm #cfmOk{background:var(--rg)!important;color:#fff!important}html:root body #sortie #sxMenu{background:var(--ik)!important;color:var(--cp)!important}
+html:root body #sortie #sxAb{background:var(--gr)!important;color:var(--rg)!important}
+html:root body #sortie .sxH{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 18px}html:root body #sortie #sxRet{width:44px;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;background:var(--cl)!important;box-shadow:var(--om)!important;color:var(--ik)!important}html:root body #sortie #sxAb{margin:0!important}
+html:root body #cfm #cfmNo{margin:0!important;background:none!important;color:var(--ik)!important}
+#sortie #sxAb span{position:relative;z-index:1;transition:color .2s}#sortie .sxF{position:absolute;inset:0;background:var(--rg);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+#sortie #sxAb.hold .sxF{transform:none;transition:transform 1.2s linear}html:root body #sortie #sxAb.hold span{color:#fff;transition:color .3s .45s}
+/* le menu « ··· » : des mots à côté des dessins, la sortie en rouge */
+#gMenu{position:fixed;z-index:4;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 52px);width:min(248px,calc(100% - 48px));box-sizing:border-box;padding:10px 0;border-radius:30px;background:rgba(252,248,238,.97);box-shadow:var(--omM);display:flex;flex-direction:column;transform-origin:calc(100% - 22px) -20px}
+#gMenu[hidden]{display:none}#gMenu.in{animation:iMn .22s cubic-bezier(.2,.9,.3,1)}#gMenu.out{animation:iMnO .15s ease-in forwards}
+html:root body #gMenu button{display:flex;align-items:center;gap:14px;width:100%;height:46px;min-height:46px!important;margin:0!important;padding:0 20px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:400 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;text-align:left}
+html:root body #gMenu button::after{content:attr(aria-label);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body #gMenu button svg{flex:none;width:24px!important;height:24px!important}html:root body #gMenu button svg[viewBox="0 0 40 40"]{width:36px!important;height:36px!important;margin:0 -6px}
+html:root body #gMenu button:active{background:rgba(43,42,38,.07)!important}#gMenu button:disabled{opacity:.3;pointer-events:none}
+html:root body:not(.vipr) #gMenu .vipB{display:none}
+html:root body #gMenu .gmX{position:relative;height:55px;margin-top:8px!important;padding-top:9px!important;color:var(--rg)!important}#gMenu .gmX::before{content:"";position:absolute;left:20px;right:20px;top:0;height:.5px;background:rgba(43,42,38,.26)}
+/* un coup noté : de grandes touches pour les clubs */
+html:root body #shotClubs .g{border:0!important;gap:8px}html:root body #shotClubs .g button{border:0!important;border-radius:14px!important;background:var(--cl)!important;box-shadow:none!important;font:500 15px var(--sf)!important;letter-spacing:0!important;color:var(--ik)!important}
+html:root body #shotClubs .g button[aria-checked="true"]{background:var(--ik)!important;color:var(--cp)!important;font-weight:600!important}
+html:root body.game #shotMove,html:root body.game #shotDel,html:root body.game #shotBar #shotDel::after{font:500 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+html:root body.game #shotMove,html:root body.game #shotDel{border:0!important;border-radius:24px!important;background:var(--cl)!important;color:var(--ik)!important}html:root body.game #shotDel{color:var(--rg)!important;margin-left:10px!important}
+html:root body.game #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--cp)!important}
+html:root body #shotHint span{border:0!important;background:var(--gr)!important;font:500 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+/* pénalité : les piquets, sur deux grandes touches */
+html:root body #penDlg .pTiles{border:0!important;gap:10px}html:root body #penDlg .pTiles #penOB,html:root body #penDlg .pTiles #penHZ{border:0!important;border-radius:22px!important;background:var(--cl)!important}
+html:root body #penDlg .pTiles .pTile b{font:600 15px/1.2 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}html:root body #penDlg .pTiles .pTile span{font:400 13px/1.3 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+/* le style de la carte */
+html:root body #stySh .styI{border:0!important;border-radius:16px}html:root body #stySh .styC[aria-pressed="true"] .styI{box-shadow:0 0 0 2px var(--pp),0 0 0 4px var(--ik)}html:root body #stySh .styC .styI::before{display:none}
+/* l'écran de départ : trois capsules ; une partie en cours, deux lignes dans un bloc */
+#mTab{display:grid;gap:9px}#mTab.bloc{gap:0;border-radius:24px;background:var(--cl);overflow:hidden}
+html:root body .mRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:52px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:400 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+.mRow+.mRow::before{content:"";position:absolute;left:16px;right:16px;top:0;height:.5px;background:rgba(43,42,38,.24)}.mRow .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}.mRow .chev{display:grid;color:var(--mu)}html:root body button.mRow:active{background:rgba(43,42,38,.06)!important}
+/* la recherche d'un golf, et celle du master */
+html:root body .hFind,html:root body #vipM label:has(input){border:0!important;border-radius:24px!important;background:var(--gr)!important}html:root body .hFind input,html:root body #vipM label input{font-family:var(--sf)!important}
+/* contributeur et master */
+html:root body .vSheet .vIn{border:0!important;border-radius:18px!important;background:var(--cl)!important;font-family:var(--sf)!important}
+html:root body .vChips button{height:36px!important;padding:0 14px!important;border:0!important;border-radius:18px!important;background:var(--gr)!important;font:500 14px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}html:root body .vChips button.on{background:var(--ik)!important;color:var(--cp)!important}
+html:root body #vipM .vSw{width:52px;height:28px;border:0!important;border-radius:14px!important;background:rgba(43,42,38,.17)!important}html:root body #vipM .vSw::after{left:2px;top:2px;width:30px;height:24px;border-radius:12px!important;background:#fff!important;transition:left .22s}html:root body #vipM .vSw.on{background:var(--ik)!important}html:root body #vipM .vSw.on::after{left:20px}
+html:root body #vipSh .vLn,html:root body #vipSh .vLab,html:root body .vSheet .vLab{font:500 14px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+/* effacer une partie, dans son détail */
+html:root body #mp .mpDelB{border:0!important;background:var(--gr)!important}html:root body #mp .mpDelB.d{background:var(--rg)!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn{animation:none!important}}
+/* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
+   Le bouton rond part de la gauche : au bout, le coup est marqué là où est le joueur. Près du drapeau (.pres), il se met au milieu :
+   à droite un coup de plus, à gauche la balle est dans le trou. Lâché avant le bout, il revient et rien n'est noté.
+   Ce qui bouge est donné par poser() : --x le bouton, --a et --b les bords de la couleur qui le suit, --o la couleur, --t les mots. */
+:root{--pan-h:calc(182px + max(20px,env(safe-area-inset-bottom) + 8px));--pan-b:max(20px,calc(env(safe-area-inset-bottom) + 8px))}
+html:root body.game #gBot{display:block!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:var(--pan-h)!important;padding:0 24px!important;box-sizing:border-box;
+  background:var(--pp)!important;border:0!important;border-radius:34px 34px 0 0!important;box-shadow:var(--omF)!important;transform:none!important;color:var(--ik)}
+body.game #gBot #pen,body.game #gBot #holed,body.game #gBot:not(.done) .cnt,body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
+body.game #gBot .rem,body.game #gBot.done .cnt{display:flex!important;align-items:flex-end;justify-content:space-between;gap:16px;height:68px;margin:0!important;padding:0!important;border:0!important;text-align:left!important;line-height:1;position:relative;top:24px;pointer-events:none}
+html:root body.game #remV,html:root body.game #gBot.done .cnt b{display:flex!important;flex:none;align-items:baseline;gap:7px;width:auto;padding:0!important;background:none!important;color:var(--ik)!important;font:600 68px/.82 var(--sf)!important;font-variant-numeric:tabular-nums!important;letter-spacing:-.03em!important;white-space:nowrap;transform:none!important}
+html:root body.game #remV .u{font-size:21px;font-weight:500;letter-spacing:0;color:var(--mu)}
+html:root body.game #remS,html:root body.game #remN,html:root body.game #gBot.done #sLab{display:block;flex:0 1 auto;min-width:0;max-width:none;margin:0!important;overflow:visible;text-align:right;white-space:normal;font:500 14px/1.25 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important}
+html:root body.game #remN{display:none;color:var(--ik)!important;font-weight:600!important}
+html:root body.game #gBot.note:not(.done) #remN{display:block}html:root body.game #gBot.note:not(.done) #remS{display:none}
+html:root body.game #gBot.done #sLab{font-size:20px!important;font-weight:600!important;color:var(--ik)!important}html:root body.game #gBot.done #sLab.u{color:var(--ok)!important}html:root body.game #gBot.done #sLab.o{color:var(--ko)!important}
+/* sans GPS fiable : la raison remplace « au drapeau », un point orange devant ; dans l'app iPhone, « réglages » se touche (voir reglagesGps) */
+html:root body.game #remS.gpsKo{color:var(--ik)!important}#remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--ac)}
+#remS.gpsReg{pointer-events:auto}#remS .regl{text-decoration:underline;text-underline-offset:3px}
+#finB,#undoB{display:none}
+html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.note:not(.done) #undoB,html:root body.game #gBot.pres:not(.done) #finB{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:var(--pan-b)!important;box-sizing:border-box;
+  width:auto!important;height:68px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:34px!important;box-shadow:none!important;overflow:hidden;transform:none!important}
+html:root body.game #gBot #ball{display:block!important;background:var(--gr)!important;color:var(--mu)!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+html:root body.game.review #gBot #ball{display:none!important}
+#ball>*{position:absolute;pointer-events:none}
+#ball .mRe{inset:0;background:var(--ac);opacity:var(--o,0);clip-path:inset(0 var(--b,100%) 0 var(--a,0px) round 34px)}#ball.g .mRe{background:#3f6b3a}
+#ball .mTx{inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px 0 68px;font:500 16px/1.15 var(--sf);text-align:center;opacity:var(--t,1)}
+#ball .mTx b{font-weight:500;background:linear-gradient(100deg,var(--mu) 40%,#fffdf6 50%,var(--mu) 60%) 120% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mLu 3.6s linear infinite}
+@keyframes mLu{0%,30%{background-position:120% 0}100%{background-position:-60% 0}}
+#ball svg{display:block!important;width:26px;height:26px}#ball .mF{top:21px;transition:color .15s,opacity .2s;opacity:0}#ball .mFg{left:21px;color:#3f6b3a}#ball .mFd{right:21px}
+#gBot.pres #ball .mF{opacity:1}#gBot.pres #ball .mTx{display:none}#ball.t .mF{color:#fffdf6}
+#ball .mBo{left:5px;top:5px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--ik);color:var(--cp);box-shadow:0 2px 8px rgba(43,42,38,.3);transform:translateX(var(--x,0px))}
+#ball .mBo svg{grid-area:1/1}#ball .mB2,#gBot.pres #ball .mB1{opacity:0}#gBot.pres #ball .mB2{opacity:1}
+#ball.doux .mBo{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}#ball.doux .mRe{transition:clip-path .3s cubic-bezier(.3,.9,.5,1),opacity .3s}#ball.doux .mTx{transition:opacity .3s}
+#ball.non .mBo{animation:mNon .42s ease-out}@keyframes mNon{40%{transform:translateX(calc(var(--x,0px) + 16px))}}
+#gBot.note #ball{visibility:hidden}
+/* lecteurs d'écran : finir le trou est un bouton à part ; le doigt, lui, passe au travers */
+html:root body.game #gBot.pres:not(.done) #finB{display:block;right:auto!important;width:68px!important;background:none!important;pointer-events:none}
+html:root body.game #gBot.note:not(.done) #undoB{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gr)!important;color:var(--ik)!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+#undoB>*{position:relative}#undoB i{position:absolute;inset:0;background:var(--gr);transform-origin:0 50%;animation:undoT 5s linear forwards}@keyframes undoT{to{transform:scaleX(0)}}
+html:root body.game #gBot #nextTee{display:flex!important;align-items:center;justify-content:center;gap:12px;background:var(--ik)!important;color:var(--cp)!important;opacity:1}html:root body.game #gBot #nextTee[hidden]{display:none!important}
+html:root body.game #gBot #nextTee span{margin:0!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-indent:0!important;text-transform:none!important;color:var(--cp)!important}
+body.game #gBot .cred{top:4px}
+@media(min-width:600px){html:root body.game #gBot{padding:0 max(24px,calc(50% - 196px))!important}html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.note:not(.done) #undoB{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.pres:not(.done) #finB{left:max(24px,calc(50% - 196px))!important}}
+@media(max-width:350px){#ball .mTx{font-size:15px;padding-right:8px}html:root body.game #remS,html:root body.game #remN{font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){#ball .mTx b{animation:none;-webkit-text-fill-color:var(--mu)}#ball.doux>*{transition:none!important}#ball.non .mBo{animation:none}}
 </style>
 </head>
 <body class="menu">
@@ -1274,10 +1263,15 @@ body.review #gTop .gTag{letter-spacing:.04em}body.review #gTop .gTag span{paddin
 /* Vibrations : dans l'app iPhone (et Android), le moteur haptique du téléphone (module Capacitor « Haptics ») ; dans un navigateur Android, navigator.vibrate.
    Safari n'a rien pour les sites : sur iPhone, un interrupteur caché que l'app bascule en donne une petite (iOS 17.4 et plus ; selon les versions, iOS l'ignore).
    Depuis le 22 déc., chaque bouton touché vibre, partout, et un cran plus léger (teeTic, dans l'app) marque l'arrivée d'un point à sa place sur le trait.
-   « Marquer la balle » et « Abandonner » sont à part : ils vibrent au bout de l'appui long. */
+   « Marquer la balle » vibre au bout de la piste, « Abandonner » au bout de l'appui long. */
 {const module=()=>{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.Haptics;},SAFARI=/iP(hone|od)/.test(navigator.userAgent)&&!navigator.vibrate;
  const basculer=()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';l.innerHTML='<input type="checkbox" switch>';document.head.appendChild(l);l.click();l.remove();};
  window.teeVibre=ms=>{try{const H=module();if(H)Promise.resolve(H.impact({style:ms>=15?'MEDIUM':'LIGHT'})).catch(()=>{});else if(navigator.vibrate)navigator.vibrate(ms);else if(SAFARI)basculer();}catch(e){}};
+ // une feuille qu'on ferme redescend ; la question (#cfm) est la même partout : l'accueil la pose aussi, avant que la carte soit chargée
+ window.teeFermer=d=>{if(d.hidden||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){d.hidden=true;return;}
+  d.classList.add('out');setTimeout(()=>{d.hidden=true;d.classList.remove('out');},200);};
+ window.teeConfirme=(titre,texte,oui,fn)=>{const $=i=>document.getElementById(i),d=$('cfm');$('cfmH').textContent=titre;$('cfmT').textContent=texte;$('cfmOk').textContent=oui;d.classList.remove('out');d.hidden=false;
+  $('cfmOk').onclick=()=>{d.hidden=true;fn();};$('cfmNo').onclick=()=>teeFermer(d);d.onclick=e=>{if(e.target===d)teeFermer(d);};};
  window.teeTic=()=>{try{const H=module();if(H)H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}catch(e){}};
  /* la balle tombe dans le trou : elle touche le bord, tombe, se cale au fond (VibrationDuTrou.swift dans l'app iPhone ; le même dessin sur Android) */
  window.teeTrou=()=>{try{if(window.TeeTel)TeeTel.trou();else if(navigator.vibrate)navigator.vibrate([24,56,20,80,200,70,60,50,40,40,25]);else teeVibre(15);}catch(e){}};
@@ -1334,7 +1328,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <button id="bOpt" class="opt" aria-label="Menu de la partie" aria-expanded="false" aria-controls="gMenu"><svg class="dots" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><svg class="cross" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
- <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Sortir de la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
+ <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Quitter la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
 </div>
 <div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div></div>
 <div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div></div>
@@ -1356,12 +1350,11 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
  <button id="pen" aria-label="Pénalité">+1</button>
- <button id="ball" aria-label="Marquer la balle ici : appui long"><svg class="rg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="1"/></svg><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><svg class="bf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="currentColor"/></svg><b class="dr">Drop ici</b><span>Marquer la balle</span></button>
+ <button id="ball" aria-label="Marquer la balle ici"><i class="mRe"></i><span class="mTx"><b>Glisser pour marquer</b></span><svg class="mF mFg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3.5l10 4-10 4"/></svg><svg class="mF mFd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><i class="mBo"><svg class="mB1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="mB2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <div class="rem"><small id="remN"></small><b id="remV">— m</b><small id="remS">au drapeau</small></div>
- <button id="finB" aria-label="Balle dans le trou : finir le trou"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 35V5l15 6-15 6"/></svg></button>
+ <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small><small id="remN"></small></div>
+ <button id="finB" aria-label="Balle dans le trou : finir le trou"></button>
  <button id="undoB" type="button" data-tc="défaire">Annuler<i></i></button>
- <i id="aideG" aria-hidden="true"></i>
  <button id="nextTee" class="pill" hidden></button>
 </div>
 <div id="aideB" hidden><span id="aideT"></span><i aria-hidden="true"></i></div>
@@ -1382,7 +1375,9 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div class="shh"><h2>Pénalité</h2><button id="penX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
 </div></div>
-<div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-label="Sortir de la partie"><button id="sxMenu" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg></i><span>Menu principal</span></button><button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><i><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></i><span>Abandonner</span><b class="sxF" aria-hidden="true"><i><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></i><span>Abandonner</span></b></button><button id="sxRet" type="button"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7.5 5 12l4.5 4.5"/><path d="M5.5 12H15a4 4 0 0 1 0 8h-2"/></svg></i><span>Retour à la partie</span></button></div></div>
+<div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+ <button id="sxMenu" type="button"><span>Menu principal</span></button>
+ <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button></div></div>
 <div id="stySh" hidden><div class="styIn" role="dialog" aria-modal="true" aria-labelledby="styT"><div class="styH"><span id="styT">Style de la carte</span><button type="button" class="styX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="styG"></div></div></div>
 <div id="srcSh" hidden><div class="srcIn" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="srcH"><span id="srcT">Sources</span><button type="button" class="srcX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><ul id="srcL"></ul><p class="srcF"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><a href="credits.html" target="_blank">Crédits et licences</a></p></div></div>
 <div id="cfm" class="dlg" hidden><div class="sh">
@@ -2341,7 +2336,7 @@ document.title=`${CO.short||CO.name} · Tee Line`;
 {const txt=CO.cr||'© OpenStreetMap · IGN',sh=document.getElementById('srcSh');
  const ouvrir=e=>{if(e)e.preventDefault();document.getElementById('srcT').textContent=`${tt('Sources')} · ${CO.short}`;
    document.getElementById('srcL').innerHTML=[...CO.notes,tt("Vent : prévisions de MET Norway, l'institut météorologique norvégien (licence CC BY 4.0).")].map(t=>`<li>${t}</li>`).join('');sh.hidden=false;};
- sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.srcX'))sh.hidden=true;});
+ sh.addEventListener('click',e=>{if((e.target===sh||e.target.closest('.srcX'))&&!sh.classList.contains('out')){sh.classList.add('out');setTimeout(()=>{sh.hidden=true;sh.classList.remove('out');},matchMedia('(prefers-reduced-motion:reduce)').matches?0:200);}});
  addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true;});
  const lien=(cl)=>{const a=document.createElement('a');a.className=cl;a.href='credits.html';a.textContent=txt;a.setAttribute('aria-label',`${tt('Sources de la carte :')} ${txt}`);a.addEventListener('click',ouvrir);return a;};
  // les panneaux sont parfois réécrits en entier : la légende est reposée chaque fois qu'elle manque
@@ -2687,7 +2682,7 @@ let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquo
 function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
 let gpsFix=0; // heure du dernier bon point GPS (0 : aucun encore)
 /* app iPhone, GPS refusé ou coupé : un toucher court sur la raison (« GPS refusé · réglages ») ouvre les réglages de Tee Line.
-   Appelée par le panneau-bouton, qui reçoit tous les touchers (la raison est posée dessus, sans les prendre) : l'appui long et le glisser marchent partout. */
+   La raison ne prend les touchers que dans ce cas (#remS.gpsReg). */
 function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
   const el=document.getElementById('remS'),lien=el.querySelector('.regl');if(!lien)return false;
   const r=el.getBoundingClientRect(),d=lien.getBoundingClientRect().right,m=14;
@@ -2723,7 +2718,7 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 /* carte de partie : glisser (un doigt) ou deux doigts pour déplacer et zoomer ; un appui court reste un appui */
 const PT=new Map(),gPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);let gest=null,multi=false;
 function camNow(){camera.position.copy(GC.pos);camera.up.copy(GC.up);camera.lookAt(GC.tgt);camera.updateMatrixWorld();}
-function groundAt(x,y){const r=renderer.domElement.getBoundingClientRect(),hh=MAINH||r.height;ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/hh*2+1);ray.setFromCamera(ndc,camera);return ray.ray.intersectPlane(gPlane,new THREE.Vector3());}
+function groundAt(x,y){const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height;ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/hh*2+1);ray.setFromCamera(ndc,camera);return ray.ray.intersectPlane(gPlane,new THREE.Vector3());}
 function gInfo(){const p=[...PT.values()];return p.length>1?{x:(p[0][0]+p[1][0])/2,y:(p[0][1]+p[1][1])/2,d:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}:{x:p[0][0],y:p[0][1],d:0};}
 function gStart(x,y){const g=gInfo();camNow();gPlane.constant=-GC.tgt.y;gest={a:groundAt(x??g.x,y??g.y),d:g.d,z:GC.zm};}
 function gMove(){const g=gInfo();if(!gest||!gest.a)return;
@@ -2746,7 +2741,7 @@ const ptEnd=e=>{clearTimeout(longT);PT.delete(e.pointerId);if(VED)VED.g=null;if(
 renderer.domElement.addEventListener('pointercancel',e=>{ptEnd(e);if(!PT.size)multi=false;});
 renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(e);if(wasMulti){if(!PT.size)multi=false;return;}
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||mode==='menu')return;
-  const r=renderer.domElement.getBoundingClientRect();const hh=mode==='game'&&MAINH?MAINH:r.height;if(e.clientY-r.top>hh)return;ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/hh*2+1);
+  const r=renderer.domElement.getBoundingClientRect();const hh=mode==='game'&&MAINH?hautCarte():r.height;if(e.clientY-r.top>hh)return;ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/hh*2+1);
   ray.setFromCamera(ndc,camera);tapXY=[e.clientX,e.clientY];
   if(onMapTap())return;
   if(!demoOn){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
@@ -2760,6 +2755,8 @@ setAll();
 /* ---------- camera moves ---------- */
 const CT={on:false};/* CT : déplacement de caméra des vues de dessus (lot 4) */
 /* game camera: fixed top view that follows the player, pin towards the top of the screen */
+const BORD=90;/* la carte continue un peu sous le panneau du bas, dont les coins sont ronds */
+const hautCarte=()=>MAINH?(FULLH?MAINH:MAINH+BORD):0;/* hauteur de l'image de la carte, pour retrouver un point sous le doigt */
 let MAINH=0,PPM=2,GLIDE=false,TRACE=null,FULLH=false;/* FULLH : la carte de partie se dessine sur tout l'écran (mesure, passage en Repérage) */const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45,me:false,tw:null,serre:0};
 const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut rater
 function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;GC.me=false;}
@@ -2824,7 +2821,7 @@ function poseCam(y){const p=camera.position.clone(),d=camera.getWorldDirection(n
 function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre=0;
   if(!survolOn()||!veut||REV||shotsOf(h.n).length||(G.done&&G.done[h.n]))return false;
   const T=teeOf(h),Pn=pinOf(h),y0=H(Pn[0],Pn[1]),s0=poseCam(y0); // d'où part la caméra : la vue du menu au Départ, celle du trou d'avant ensuite
-  s0.R*=(FULLH?innerHeight:MAINH)/(VHvu||innerHeight); // la carte du menu prend tout l'écran, celle de la partie le haut seulement : on garde la même taille à l'écran
+  s0.R*=(FULLH?innerHeight:MAINH+BORD)/(VHvu||innerHeight); // la carte du menu prend tout l'écran, celle de la partie le haut seulement : on garde la même taille à l'écran
   GC.serre=1;gameCam(true);if(reduce)return true; // « moins d'animations » : directement le plan serré sur le départ
   const E=GC.gt,Y=p=>new THREE.Vector3(p[0],0,p[1]),loin=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])>50;
   const mid=apres(h).slice(0,-1).reverse().filter(p=>loin(p,Pn)&&loin(p,[E.x,E.z])); // le trajet suit le dessin du trou (coudes compris)
@@ -2917,10 +2914,7 @@ function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow(
   menuUI();fitView();camMenu();if(first||reduce){unfade(menuEl);unfade(mTop);}else{fade(menuEl,false,0);fade(mTop,false,0);fade(menuEl,true,160,260);fade(mTop,true,160,260);}}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
-function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textContent=title;document.getElementById('cfmT').textContent=text;document.getElementById('cfmOk').textContent=ok;
-  cfm.hidden=false;document.getElementById('cfmOk').onclick=()=>{cfm.hidden=true;fn();};}
-document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
-cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
+const fermerFeuille=teeFermer,confirmBox=teeConfirme;
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
 function newGame(){auDoigt=false;G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
 startB.onclick=()=>{const old=load();if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
@@ -3022,7 +3016,7 @@ function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;sel
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();else if(REV)boutonSuivant();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);penB.disabled=document.querySelector('#gMenu [data-m="pen"]').disabled=d;
-  ballB.setAttribute('aria-label',G.drop===n?tt('Drop ici : appui long'):tt('Marquer la balle ici : appui long'));}
+  const dp=!d&&G.drop===n;ballB.setAttribute('aria-label',dp?tt('Drop ici'):tt('Marquer la balle ici'));ballB.querySelector('.mTx b').textContent=dp?tt('Glisser pour dropper'):tt('Glisser pour marquer');}
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} ${tt('pén.')}`:ttn(k,'coup','coups');
   if(!sheet.hidden)renderScore();}
@@ -3039,66 +3033,67 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!force&&sh.length&&dd<5){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
   sh.push([...pos,'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
-/* 19 déc. : le doigt qui relâche l'appui long ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant).
-   LACHE : 1 = doigt encore posé après l'appui long, 2 = il vient de se lever. */
-let LACHE=0;['pointerup','pointercancel','touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{if(LACHE===1){LACHE=2;setTimeout(()=>{LACHE=0;},400);}},{capture:true,passive:true}));
+/* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant) */
+let LACHE=0,tLache=0;const lacher=()=>{LACHE=1;clearTimeout(tLache);tLache=setTimeout(()=>{LACHE=0;},400);};
 /* l'unité change dans Réglages : la distance, les longueurs et l'en-tête du trou se réécrivent */
 addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.innerHTML='';r.dataset.v='';if(mode==='game'&&G){updateDist();renderShots();}});
-/* 20 déc. : tout le panneau est le bouton. Appui long (0,7 s) = balle marquée, pour chaque coup : le panneau se remplit, lâcher avant annule.
-   Un simple toucher ne note rien. Glisser le panneau à gauche découvre le drapeau vert ; le toucher finit le trou, sinon le panneau revient seul. */
+/* 23 déc. : « Glisser pour marquer » (choix de francois, version Papier). Le bouton rond se tire jusqu'au bout de la piste ; lâché avant, il revient et
+   rien n'est noté. Près du drapeau il part du milieu : à droite un coup, à gauche la balle est dans le trou. Un simple toucher rappelle le geste. */
 function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
 function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideCoup',JSON.stringify(a));}catch(e){}}
-function aide(){const el=document.getElementById('aideB'),gb=document.getElementById('gBot');let k='';const force=(aide.force||0)>Date.now();
+function aide(){piste.maj();const el=document.getElementById('aideB');let k='';const force=(aide.force||0)>Date.now();
   if(mode==='game'&&G&&!REV){const n=curHole(),h=holeBy(n);
     if(h&&!(G.done&&G.done[n])){
-      if(force)k='m';
+      if(force)k=piste.pres?'f':'m';
       else if(!demoOn&&player.visible&&onHole()){ // en mode démo l'app dit déjà « touchez la carte » : une seule aide à la fois
         const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
-        if(d<=30&&ns&&a.f<2)k='f';else if(a.m<3&&dd>=(ns?5:10))k='m';}}}
-  if(k)document.getElementById('aideT').textContent=k==='f'?tt('Glisser pour finir le trou.'):tt('Maintenir pour marquer votre balle à cet endroit.');
-  el.className=k;el.hidden=!k;gb.classList.toggle('aF',k==='f');}
+        if(piste.pres){if(ns&&a.f<2)k='f';}else if(a.m<3&&dd>=(ns?5:10))k='m';}}}
+  if(k)document.getElementById('aideT').textContent=k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à votre balle, glissez pour marquer le coup.');
+  el.className=k;el.hidden=!k;}
 function noteOff(){if(noteOff.f)noteOff.f();}
-{const gb=document.getElementById('gBot'),finB=document.getElementById('finB'),undoB=document.getElementById('undoB'),remN=document.getElementById('remN'),W=96;
- let base=0,dir=0,ts=0,raf=0,x0=0,y0=0,dx=0,t0=0,down=false,drag=false,open=false,tClose=0,tNote=0,snap=null;
- const now=()=>performance.now();
- const cur=()=>Math.max(0,Math.min(1,base+dir*(now()-ts)/(dir<0?280:700)));
- const show=f=>{ballB.style.setProperty('--f',f.toFixed(3));ballB.classList.toggle('hold',f>.12);};
- noteOff.f=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
- const marque=()=>{const n=curHole();if(G.done&&G.done[n])return;
+const piste={pres:false,maj(){}};
+{const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),BOUT=.82;
+ let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,snap=null;
+ const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=()=>(x-centre())/((piste.pres?large()/2:large())||1);
+ // v : où est le bouton, en points depuis la gauche ; la couleur part de l'endroit où il attend
+ const poser=(v,doux)=>{x=v;const c=centre(),W=ballB.clientWidth,g=v<c-1,a=piste.pres?W/2:0,P=(k,q)=>ballB.style.setProperty(k,q);
+  ballB.classList.toggle('doux',!!doux);ballB.classList.toggle('g',g);ballB.classList.toggle('t',Math.abs(v-c)>30);
+  P('--x',v+'px');P('--a',(g?v:a)+'px');P('--b',(g?W-a:Math.max(0,W-v-68))+'px');P('--o',Math.abs(v-c)>2?1:0);P('--t',1-Math.min(1,Math.abs(part())*2.2));};
+ // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, pour pouvoir finir le trou
+ const proche=()=>{const n=curHole(),h=holeBy(n);if(REV||!h||G.done&&G.done[n]||G.drop===n||!player.visible)return false;
+  if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
+ piste.maj=()=>{if(act||occupe||mode!=='game'||!G||gb.classList.contains('note'))return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
+ noteOff.f=()=>{clearTimeout(tNote);clearTimeout(tGo);occupe=act=false;snap=null;gb.classList.remove('note');piste.maj();poser(centre(),false);};
+ const revient=()=>poser(centre(),true);
+ const marque=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
-  noteOff();toastEl.hidden=true;addShot(false); // un message d'avant ne reste pas à côté du coup noté
-  if(JSON.stringify(G.shots[n]||[])===av)return; // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
-  const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;
-  undoB.replaceChildren(ttc('défaire','Annuler'),document.createElement('i'));gb.classList.add('note');tNote=setTimeout(noteOff,5000);aidePlus('m');aide();};
+  occupe=true;lacher();poser(large(),true);toastEl.hidden=true;addShot(false); // un message d'avant ne reste pas à côté du coup noté
+  if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
+  teeVibre(18);const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;aidePlus('m');
+  undoB.innerHTML='<i></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg><span></span>';undoB.lastChild.textContent=ttc('défaire','Annuler');
+  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');aide();tNote=setTimeout(()=>{noteOff();aide();},5000);},220);};
+ const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;occupe=true;lacher();poser(0,true);
+  tGo=setTimeout(()=>{occupe=false;aidePlus('f');lacher();$('holed').click();noteOff();aide();},200);};
  undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
   G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
- const step=()=>{const f=cur();show(f);
-  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;LACHE=1;teeVibre(18);marque();setTimeout(()=>show(0),160);return;}
-  if(dir===-1&&f<=0){dir=0;base=0;return;}raf=requestAnimationFrame(step);};
- const go=d=>{base=cur();ts=now();dir=d;cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
- const stop=()=>{if(dir===1)go(-1);};
- const setX=(x,anim)=>{gb.classList.toggle('gl',!!anim);gb.style.setProperty('--sx',x+'px');};
- const ouvre=o=>{open=o;clearTimeout(tClose);setX(o?-W:0,true);gb.classList.toggle('fin',o);if(o)tClose=setTimeout(()=>ouvre(false),4000);};
- ballB.addEventListener('pointerdown',e=>{if(e.button>0||ballB.classList.contains('done')||REV)return;
-  if(open){ouvre(false);return;}
-  down=true;drag=false;dx=0;x0=e.clientX;y0=e.clientY;t0=now();ballB._held=false;try{ballB.setPointerCapture(e.pointerId);}catch(_){}
-  if(!gb.classList.contains('note'))go(1);});
- ballB.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;const dy=e.clientY-y0;
-  if(!drag&&!ballB._held&&dx<-12&&Math.abs(dx)>Math.abs(dy)){drag=true;stop();noteOff();}
-  if(drag){setX(Math.max(-W,Math.min(0,dx)),false);return;}
-  if(Math.hypot(dx,dy)>28)stop();});
- const fin=e=>{if(!down)return;down=false;
-  if(drag){drag=false;ouvre(dx<-W/2);return;}
-  const court=dir===1&&now()-t0<350;stop();
-  if(court&&e.type==='pointerup'&&!gb.classList.contains('note')&&!reglagesGps(e)){aide.force=Date.now()+4000;aide();setTimeout(aide,4100);}}; // un simple toucher : la bulle d'aide rappelle le geste (une seule bulle, plus de second message)
+ ballB.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary||occupe||REV||ballB.classList.contains('done'))return;
+  act=true;passe=0;x0=e.clientX;xd=x=centre();ballB.classList.remove('non');try{ballB.setPointerCapture(e.pointerId);}catch(_){}});
+ ballB.addEventListener('pointermove',e=>{if(!act)return;poser(Math.max(0,Math.min(large(),xd+e.clientX-x0)),false);
+  const k=part(),p=k>BOUT?1:k<-BOUT?-1:0;if(p&&p!==passe)teeTic();passe=p;}); // un cran sous le doigt : lâcher maintenant marque
+ const fin=e=>{if(!act)return;act=false;const k=part();
+  if(e.type==='pointercancel')revient();else if(k>BOUT)marque();else if(k<-BOUT)finit();
+  else if(Math.abs(e.clientX-x0)<6){poser(centre(),false);void ballB.offsetWidth;ballB.classList.add('non');aide.force=Date.now()+4000;aide();setTimeout(aide,4100);} // un simple toucher : le bouton montre le geste, la bulle le dit
+  else revient();if(!occupe)piste.maj();};
  ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,fin));
  ballB.addEventListener('contextmenu',e=>e.preventDefault());
- /* clavier et lecteurs d'écran : pas d'appui long possible, l'activation simple marque la balle */
- ballB.onclick=e=>{if(e.detail===0&&!ballB._held&&!REV)marque();};
- finB.onclick=()=>{if(!open&&!gb.classList.contains('fin'))return;LACHE=2;setTimeout(()=>{LACHE=0;},400);ouvre(false);gb.classList.remove('gl');aidePlus('f');noteOff();document.getElementById('holed').click();aide();};}
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(!act&&!occupe)poser(centre(),false);}).observe(ballB);
+ /* clavier et lecteurs d'écran : l'activation simple marque la balle, et le bouton du drapeau finit le trou */
+ ballB.onclick=e=>{if(e.detail===0&&!REV&&!occupe)marque();};
+ $('finB').onclick=e=>{if(e.detail===0&&!occupe)finit();};
+ $('remS').onclick=reglagesGps;}
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;noteOff();selectShot(-1);penDlg.hidden=false;};
-document.getElementById('penX').onclick=()=>{penDlg.hidden=true;};
+document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)penDlg.hidden=true;};
 function needPlayer(){if(player.visible&&onHole())return true;penDlg.hidden=true;toast(demoOn?tt("Touchez d'abord la carte pour placer votre balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);penDlg.hidden=true;
@@ -3108,7 +3103,7 @@ document.getElementById('penOB').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G
 document.getElementById('penHZ').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;penDlg.hidden=true;
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
   if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push([...pos,'',null,Date.now()]); // the shot that went into the hazard
-  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now()]);G.drop=n;afterShots();toast(tt('Allez au point de drop, puis maintenez le panneau pour dropper.'));};
+  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now()]);G.drop=n;afterShots();toast(tt('Allez au point de drop, puis glissez pour dropper.'));};
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   if(G.drop===n)G.drop=0;
@@ -3136,7 +3131,7 @@ function lenTag(d){const t=String(d),w=34+t.length*17,c=document.createElement('
   q.font='600 25px "IBM Plex Mono", monospace';q.textBaseline='middle';q.textAlign='center';q.fillStyle=K.ink;q.fillText(t,w/2,25);
   const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:x,depthTest:false,transparent:true}));
   sp.renderOrder=8;sp.material.sizeAttenuation=false;sp.scale.set(.029*w/48,.029,1);return sp;}
-function ecran(v){const r=renderer.domElement.getBoundingClientRect(),hh=MAINH||r.height;V2.copy(v).project(camera);return [r.left+(V2.x+1)/2*r.width,r.top+(1-V2.y)/2*hh];}
+function ecran(v){const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height;V2.copy(v).project(camera);return [r.left+(V2.x+1)/2*r.width,r.top+(1-V2.y)/2*hh];}
 function presTrait(x,y){let bd=1e9;for(const P3 of shotSegs){let a=ecran(P3[0]);for(let j=1;j<P3.length;j++){const b=ecran(P3[j]),dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l));
     bd=Math.min(bd,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy));a=b;}}return bd<=20;}
 function presPoint(x,y){for(const s of shotHits){V2.set(s.x,s.y,s.z);const e=ecran(V2.clone());if(Math.hypot(e[0]-x,e[1]-y)<=22)return true;}return false;}
@@ -3231,15 +3226,15 @@ document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shots
   const k=KIND(sh[i]);let a=i,b=i+1;
   if(k==='p'){if(KIND(sh[i-1]||[])==='x')a=i-1;if(KIND(sh[i+1]||[])==='d')b=i+2;else if(G.drop===n)G.drop=0;}
   else if(k==='x'){if(KIND(sh[i+1]||[])==='p')b=i+2;}
-  else if(k==='d'&&i===sh.length-1&&KIND(sh[i-1]||[])==='p')G.drop=n; // un drop effacé se redemande : sans cela, l'appui long suivant compterait un coup
-  sh.splice(a,b-a);selShot=-1;afterShots();if(k==='d'&&G.drop===n)toast(tt('Allez au point de drop, puis maintenez le panneau pour dropper.'));};
+  else if(k==='d'&&i===sh.length-1&&KIND(sh[i-1]||[])==='p')G.drop=n; // un drop effacé se redemande : sans cela, la marque suivante compterait un coup
+  sh.splice(a,b-a);selShot=-1;afterShots();if(k==='d'&&G.drop===n)toast(tt('Allez au point de drop, puis glissez pour dropper.'));};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
 function moveSel(x,z){if(!inCourse(x,z)){toast(tt('Hors du golf : touchez un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
 function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.map(s=>s.sp))[0];if(t)return t.object.userData.i; // a label was touched
-  const r=renderer.domElement.getBoundingClientRect(),hh=MAINH||r.height;let best=-1,bd=26;
+  const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height;let best=-1,bd=26;
   for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
   return best;}
 function onMapTap(){ // returns true when the tap was used by the shot tools
@@ -3275,7 +3270,7 @@ const gMenu=document.getElementById('gMenu'),bOpt=document.getElementById('bOpt'
 function menuPartie(open){open=open===undefined?gMenu.hidden:open;if(open===!gMenu.hidden&&!gMenu.classList.contains('out'))return;
   bOpt.classList.toggle('open',open);bOpt.setAttribute('aria-expanded',String(open));clearTimeout(gMenu._t);
   if(open){gMenu.hidden=false;gMenu.classList.remove('out','in');void gMenu.offsetWidth;gMenu.classList.add('in');}
-  else{gMenu.classList.remove('in');gMenu.classList.add('out');gMenu._t=setTimeout(()=>{gMenu.hidden=true;gMenu.classList.remove('out');},110);}}
+  else{gMenu.classList.remove('in');gMenu.classList.add('out');gMenu._t=setTimeout(()=>{gMenu.hidden=true;gMenu.classList.remove('out');},reduce?0:150);}}
 bOpt.onclick=()=>{if(VED&&VED.on){VIP.fermer();return;}if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
 gMenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;menuPartie(false);
   ({pen:()=>penB.click(),exit:ouvrirSortie,style:ouvrirStyles,carte:openSheet,mesure:()=>MES.on?mesClose():mesOpen(),rep:()=>repEnter(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
@@ -3296,14 +3291,14 @@ const stySh=document.getElementById('stySh');
 async function ouvrirStyles(){if(!CARTE)return;const {STYLES}=await import('./styles.js');const cur=CARTE.style;
   stySh.querySelector('.styG').innerHTML=STYLES.map(s=>`<button type="button" class="styC" data-s="${s.id}" aria-pressed="${s.id===cur}"><span class="styI"><img src="img/styles/${s.id}.jpg" alt="" width="164" height="118"></span><b>${s.nom}</b><small>${s.desc}</small></button>`).join('');
   stySh.hidden=false;}
-function fermerStyles(){stySh.hidden=true;}
+function fermerStyles(){fermerFeuille(stySh);}
 stySh.onclick=e=>{const c=e.target.closest('.styC');if(c){fermerStyles();import('./styles.js').then(m=>m.choisirStyle(c.dataset.s));return;}if(e.target===stySh||e.target.closest('.styX'))fermerStyles();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!stySh.hidden)fermerStyles();});
 addEventListener('tee:mode',fermerStyles);
 /* 4F · Sortir (case du menu « ··· ») : MENU PRINCIPAL, la partie reste en cours ; ABANDONNER, doigt appuyé 1,8 s ; RETOUR À LA PARTIE */
 const sortieEl=document.getElementById('sortie'),sxAb=document.getElementById('sxAb');
 function ouvrirSortie(){if(!G)return;selectShot(-1);sortieEl.hidden=false;}
-function fermerSortie(){sortieEl.hidden=true;clearTimeout(sxAb._t);sxAb.classList.remove('hold');}
+function fermerSortie(){fermerFeuille(sortieEl);clearTimeout(sxAb._t);sxAb.classList.remove('hold');}
 function abandonner(){fermerSortie();sheet.hidden=true;G=null;save();softMenu();}
 document.getElementById('sxMenu').onclick=()=>{fermerSortie();toPick();};
 document.getElementById('sxRet').onclick=fermerSortie;
@@ -3405,7 +3400,7 @@ function repGo(n){rpDive(n,sel?'glide':'dive');}
 fitView();
 function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);redessiner();
   const vis=mode==='explore';
-  if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,FULLH?innerHeight:Hc);camera.updateProjectionMatrix();gameCam(true);}
+  if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,FULLH?innerHeight:Hc+BORD);camera.updateProjectionMatrix();gameCam(true);}
   else if(vis||mode==='menu'){camera.clearViewOffset();rpRefit();}
   else camera.clearViewOffset();
   camera.updateProjectionMatrix();}
@@ -3543,14 +3538,19 @@ rpTabBuild();
 rpTab.onclick=e=>{const b=e.target.closest('.rpCol');if(b)rpDive(+b.dataset.n);};
 function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=TeeU.n(rpLen(holeBy(+s.dataset.m)));});rpTab.querySelectorAll('.rpU').forEach(s=>{s.textContent=TeeU.u;});
   const ci=D.holes.findIndex(h=>h.n===rpCur);rpTab.querySelectorAll('.rpBlk').forEach((blk,k)=>{const fr=blk.querySelector('.rpFr'),i=ci-k*9;fr.classList.toggle('on',!!rpCur&&i>=0&&i<9);fr.style.setProperty('--i',Math.max(0,i));});}
-rpStrip.classList.toggle('two',NH>9);
-rpStrip.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'<i class="fr" aria-hidden="true"></i>';
+rpStrip.innerHTML='<i class="fr" aria-hidden="true"></i><div class="li">'+D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'</div>';
+const rpLi=rpStrip.querySelector('.li'),RPC=54;let rpAu=-1,rpSeul=false,rpFin=0; // rpAu : le numéro au centre ; rpSeul : c'est l'app qui fait défiler, pas le doigt
 rpStrip.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!==sel)rpDive(+b.dataset.n,'glide');};
-function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel),bs=rpStrip.querySelectorAll('button'),fr=rpStrip.querySelector('.fr');
-  bs.forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  const b=bs[i];if(!b||!fr||!b.offsetWidth)return;if(!slide||reduce)fr.style.transition='none';
-  fr.style.width=b.offsetWidth+(b.offsetLeft?0:0)+'px';fr.style.height=b.offsetHeight+'px';fr.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
-  if(!slide||reduce){void fr.offsetWidth;fr.style.transition='';}}
+function rpCentre(i){if(i===rpAu)return;rpAu=i;rpLi.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+// pendant que la ligne passe, le numéro du centre s'allume, avec une petite vibration sous le doigt ; arrêtée, la carte glisse à ce trou
+rpLi.addEventListener('scroll',()=>{if(mode!=='explore'||!sel)return;const i=Math.max(0,Math.min(NH-1,Math.round(rpLi.scrollLeft/RPC)));
+  if(i!==rpAu){rpCentre(i);if(!rpSeul)teeVibre(8);}
+  clearTimeout(rpFin);rpFin=setTimeout(()=>{const n=D.holes[rpAu]?.n;if(!rpSeul&&!rpDoigt&&n&&n!==sel)rpDive(n,'glide');rpSeul=false;},130);},{passive:true});
+let rpDoigt=false;rpLi.addEventListener('touchstart',()=>{rpDoigt=true;rpSeul=false;},{passive:true});
+['touchend','touchcancel'].forEach(k=>rpLi.addEventListener(k,e=>{if(e.touches.length)return;rpDoigt=false;rpLi.dispatchEvent(new Event('scroll'));},{passive:true}));
+rpLi.addEventListener('wheel',()=>{rpSeul=false;},{passive:true});
+function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel);if(i<0)return;const x=i*RPC;if(Math.abs(rpLi.scrollLeft-x)<2){rpCentre(i);return;}
+  rpSeul=true;if(!slide||reduce)rpCentre(i);rpLi.scrollTo({left:x,behavior:slide&&!reduce?'smooth':'instant'});}
 function rpHoleUI(how){if(!sel)return;if(how!=='roll')rpBig.dataset.v='';rouleau(rpBig,TeeU.n(rpLen(holeBy(sel))));rpStripUI(how==='roll');}
 addEventListener('resize',()=>{if(mode==='explore'&&sel)rpStripUI(false);});
 
@@ -3619,22 +3619,25 @@ function repLeave(now){if(!REP)return;if(MES.on)mesCloseNow();
  l.prepend(c);r.append(y,x);$i('mName').textContent=CO.short||CO.name;}
 $i('explore').onclick=()=>{if(mode==='menu')rpOpen();};
 $i('chg').onclick=()=>{if(mode==='menu'){toPick();return;}if(mode==='explore'){$i('rpX').click();return;}toPick();};
-let mTeeOpen=false;
-const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const teeNom=c=>c==='orange'?tt('Orange'):ttc('repères','{0}s',TEEN[c]||''); // Blancs, Jaunes, Bleus, Rouges
-function mTabUI(){const g=mode==='menu'&&G&&!G.fin?G:null;let s='<div class="tlDbl"></div>';
-  const opts=(lab,key,list,cur)=>`<div class="mRow" role="radiogroup" aria-label="${lab}"><span class="l">${lab}</span><span class="v">${list.map(v=>`<button type="button" class="o${v===cur?' on':''}" data-${key}="${v}" role="radio" aria-checked="${v===cur}">${v}</button>`).join('')}</span></div>`;
-  if(g){const [h,n]=gameInfo(g);s+=`<div class="mRow"><span class="l">${tt('En cours')}</span><span class="v"><span class="t">${ttn(n,'Trou {0} · {n} coup','Trou {0} · {n} coups',h)}</span></span></div>`;
-    s+=`<div class="mRow"><span class="l">${tt('Partie')}</span><span class="v"><button type="button" class="go" id="mNew2"><span class="t">${tt('Nouvelle')}</span><span class="chev">${chev}</span></button></span></div>`;}
-  else{if(NH>9){s+=opts(tt('Trous'),'nb',[18,9],nbT);s+=opts(tt('1er trou'),'st',[1,10],startHole===10?10:1);}
-    if(!mTeeOpen)s+=`<div class="mRow"><span class="l">${tt('Repères')}</span><span class="v"><button type="button" class="one" id="mTeeB" aria-expanded="false" aria-label="${tt('Repères {0}s : changer',(TEEN[teeC]||'').toLowerCase())}"><span class="c"><i class="sw" style="--c:${TEEC[teeC]}"></i><span class="tn">${teeNom(teeC)}</span></span><span class="chev">${chev}</span></button></span></div>`;
-    else s+=`<div class="mRow" role="radiogroup" aria-label="${tt('Repères')}"><span class="l">${tt('Repères')}</span><span class="v">${TEES.map(c=>`<button type="button" class="o tee${c===teeC?' on':''}" data-tee="${c}" role="radio" aria-checked="${c===teeC}" aria-label="${TEEN[c]}"><i class="sw" style="--c:${TEEC[c]}"></i><span class="tn">${teeNom(c)}</span></button>`).join('')}</span></div>`;}
-  s+='<div class="tlDbl b"></div>';mTab.innerHTML=s;resumeB.hidden=!g;startB.hidden=!!g;}
+// une capsule : plusieurs réponses côte à côte, la case claire glisse sous celle qu'on touche (--k) ; trop de réponses pour l'écran : elle défile du doigt
+const capsule=(lab,cle,L,cur,txt,at=()=>'')=>`<div class="iSegD" role="radiogroup" aria-label="${lab}"><div class="iSeg" style="--n:${L.length};--k:${L.indexOf(cur)}">${L.map(v=>`<button type="button" data-${cle}="${v}" role="radio" aria-checked="${v===cur}"${at(v)}>${txt(v)}</button>`).join('')}</div></div>`;
+let mTabH='';
+const hautUI=()=>{const b=mTab.querySelector('[data-tee]'),d=b&&b.closest('.iSegD');if(!d||!d.clientWidth)return;d.classList.remove('haut');d.classList.toggle('haut',d.scrollWidth>d.clientWidth+1);};addEventListener('resize',hautUI);
+function mTabUI(){const g=mode==='menu'&&G&&!G.fin?G:null,C=[];let s='';
+  if(g){const [h,n]=gameInfo(g);s=`<div class="mRow"><span class="l">${tt('En cours')}</span><span class="t">${ttn(n,'Trou {0} · {n} coup','Trou {0} · {n} coups',h)}</span></div><button type="button" class="mRow" id="mNew2"><span class="l">${tt('Nouvelle partie')}</span><span class="chev">${chev}</span></button>`;}
+  else{if(NH>9)C.push([tt('Trous'),'nb',[18,9],nbT,v=>tt('{0} trous',v)],[tt('1er trou'),'st',[1,10],startHole===10?10:1,v=>tt('Trou {0}',v)]);
+    C.push([tt('Repères'),'tee',TEES,teeC,c=>`<i style="background:${TEEC[c]}"></i>${teeNom(c)}`,c=>` aria-label="${TEEN[c]}"`]);}
+  resumeB.hidden=!g;startB.hidden=!!g;
+  const cle=g?s:C.map(c=>c[1]+c[2]).join();
+  if(cle!==mTabH){mTabH=cle;mTab.classList.toggle('bloc',!!g);mTab.innerHTML=g?s:C.map(c=>capsule(...c)).join('');hautUI();}
+  else C.forEach(([,,L,cur],i)=>{const e=mTab.children[i].firstElementChild;e.style.setProperty('--k',L.indexOf(cur));[...e.children].forEach((b,k)=>b.setAttribute('aria-checked',L[k]===cur));}); // mêmes capsules : la case claire glisse
+  mTab.querySelectorAll('.iSegD').forEach(d=>{const b=d.querySelector('[aria-checked="true"]');if(b&&d.scrollWidth>d.clientWidth)d.scrollTo({left:b.offsetLeft-(d.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});});}
 mTab.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.nb){nbT=+b.dataset.nb;try{localStorage.setItem(CO.key+'.nb',nbT);}catch(_){}mTabUI();return;}
   if(b.dataset.st){startHole=+b.dataset.st;markStart();return;}
-  if(b.id==='mTeeB'){mTeeOpen=true;mTabUI();return;}
-  if(b.dataset.tee){teeC=b.dataset.tee;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(_){}mTeeOpen=false;menuUI();return;}
+  if(b.dataset.tee){teeC=b.dataset.tee;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(_){}menuUI();return;}
   if(b.id==='mNew2')nouvelle();};
 resumeB.textContent=tt('Reprendre');
 // partie à 9 trous : on part toujours du 1 ; à 18 trous, du 1 ou du 10
@@ -3747,17 +3750,17 @@ renderer.setAnimationLoop(()=>{
 });
 var VHvu=0; // hauteur de la dernière image de carte montrée (plein écran au menu, haut de l'écran en partie)
 function dessine(){ // le dessin seul, sans rien faire avancer
-  VHvu=mode==='game'?(FULLH?innerHeight:MAINH):innerHeight;
+  VHvu=mode==='game'?(FULLH?innerHeight:MAINH+BORD):innerHeight;
   if(CARTE)CARTE.frame(camera,mode==='game'?GC.tgt:controls.target);
   if(mode!=='game'){controls.update();renderer.render(scene,camera);rpFrame();menuFrame();}
   else{renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
-    const VH=FULLH?innerHeight:MAINH;renderer.setViewport(0,innerHeight-VH,innerWidth,VH);renderer.setScissor(0,innerHeight-VH,innerWidth,VH);renderer.render(scene,camera);
+    const VH=FULLH?innerHeight:MAINH+BORD;renderer.setViewport(0,innerHeight-VH,innerWidth,VH);renderer.setScissor(0,innerHeight-VH,innerWidth,VH);renderer.render(scene,camera);
     renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);}
 }
 /* 17 déc. (soir) : le rond qui bat suit le point « vous êtes ici » projeté à l'écran */
 const meR=document.getElementById('meRing'),meV=new THREE.Vector3();let meX=-1,meY=-1,meOn=false;
 function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avatar.visible,x=0,y=0;
-  if(on){meV.copy(player.position).project(camera);const VH=mode==='game'?(FULLH?innerHeight:MAINH||innerHeight):innerHeight;
+  if(on){meV.copy(player.position).project(camera);const VH=mode==='game'?(FULLH?innerHeight:MAINH?MAINH+BORD:innerHeight):innerHeight;
     x=(meV.x+1)/2*innerWidth;y=(1-meV.y)/2*VH;on=meV.z<1&&x>-40&&x<innerWidth+40&&y>-40&&y<VH+40;}
   if(on!==meOn){meOn=on;meR.classList.toggle('on',on);}
   if(on&&(Math.abs(x-meX)>.3||Math.abs(y-meY)>.3)){meX=x;meY=y;meR.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;}}

@@ -395,7 +395,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - 320 points en allemand, espagnol et italien (tous les écrans photographiés) : « Hacerse miembro » et « Informar de un problema » entiers dans Réglages, « Behalten / Ausblenden » de Découvrir dans l'écran, « Amarillas » dans sa case, titres et tableau de Statistiques qui ne se touchent plus. À 393 points, « Délivrer le statut » (master) ne touche plus les bords de son bouton. Restent coupés, sans gêne : la région à côté de la ville dans la liste, et des titres de l'espace master, que francois voit en français.
   - Cache v149, racine v140.
 - **Lot 131 · Le premier golf ouvert se rouvre sans réseau** (23 décembre 2026, trouvé en vérifiant le lot 130 en ligne) : à la toute première visite, un golf ouvert pendant que le service worker s'installait n'était gardé nulle part, et dans la bêta l'app elle-même non plus. Dès qu'il prend la main (`controllerchange`), la page lui redemande ce qu'elle avait déjà reçu.
-  - Racine v141 : la racine ne reçoit que cette correction, pas encore les lots 132 à 134. Numéro de la bêta à monter au moment de la fusion.
+  - Racine v142. Numéro de la bêta à monter au moment de la fusion.
 - **Lot 132 · Les boutons de l'iPhone** (23 décembre 2026, planches « Boutons iPhone » choisies par francois ; le lot 131 est la PR 113).
   - **La règle** : ce qu'on touche est rond, en minuscules, dans l'écriture du téléphone (`--sf`) ; ce qu'on lit reste du papier (filets, écriture machine, majuscules). Ne changent pas, à sa demande : carte de score, messages à trait orange, bulles d'aide, accueil, fil, gros chiffre, graphiques, cartes, et le panneau noir de la partie (cinq pistes dessinées, son choix attendu).
   - **Pièces communes** (index.html, « Lot 132 » à la fin des styles) : capsule `.iSegD > .iSeg` (`--n` choix, `--k` choix pris, la pastille glisse), interrupteur `.accSw` (`data-v` = ce que le toucher donnera), menu sur place `.accMn`, feuilles du bas qui se referment en glissant (`teeFermer`), question en feuille (`teeConfirme`, utilisable depuis l'accueil).
@@ -405,11 +405,11 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Statistiques** : une ligne du tableau des parties se glisse vers la gauche pour l'effacer (`glisser`, membre.js) ; les parties de l'exemple ne bougent pas.
   - **Contributeur et master** : mêmes boutons, feuilles et capsules.
   - **Découvrir** : `capsule`, `arrondi` et l'écriture `f:'sf'` dans decouvrir-toile.js ; scènes du départ, de la mesure, de la pénalité, étiquette et boutons de toutes les scènes. Les textes n'ont pas changé.
-  - Cache v151. App principale pas encore basculée.
+  - Cache v151. App principale : bascule du 23 décembre au soir, racine v141 (demande de francois : « push la beta sur le live »).
 - **Lot 133 · La ligne des trous du Repérage** (23 décembre 2026, commentaires de francois sur les planches : « top on garde », « plus minimaliste sans le texte ça sera mieux »).
   - Repérage d'un trou : la grille des 18 numéros laisse la place à une ligne qui défile (`.rpStrip .li`), le trou choisi est toujours au centre dans un rond noir. On la pousse du doigt (petite vibration à chaque numéro ; la carte part quand la ligne s'arrête), on touche un numéro, ou on glisse la carte : les trois avancent ensemble (`rpCentre`, `rpStripUI`). La carte gagne 32 points de haut.
   - « Quitter la partie » : plus de phrase, une croix ronde remplace « Retour à la partie ».
-  - Cache v152.
+  - Cache v152. App principale : bascule du 23 décembre au soir, racine v141.
 - **Lot 134 · Glisser pour marquer** (23 décembre 2026, planche « glisser », version Papier choisie par francois : « je pense qu'on final on partira sur ça » ; la balle sur le fil est abandonnée).
   - Le grand panneau noir laisse la place à un panneau de papier arrondi : la distance, et une piste ronde. Le bouton glissé jusqu'au bout note le coup ; lâché avant, il revient et rien n'est noté. Plus d'appui long.
   - À moins de 35 m du drapeau (45 m une fois passé), ou hors du golf, le bouton attend au milieu : à gauche la balle est dans le trou, à droite un coup de plus (`piste`, `proche`, `marque`, `finit`). Pendant un drop, un seul sens.
@@ -417,4 +417,10 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - « Annuler » prend la place de la piste 5 secondes ; le trou fini et « Trou suivant » gardent la même hauteur (`--pan-h`). La carte passe sous les coins ronds : `BORD` et `hautCarte()`, à utiliser pour tout calcul de point sur la carte en partie.
   - `lacher()` : un toucher juste après « trou fini » ne passe plus jamais au trou suivant (le délai repart au bon moment).
   - **Découvrir** : scènes de l'écran, du coup, de la fin du trou et des pénalités redessinées (`panneau`, `compteur`), textes et quatre langues à jour.
-  - Cache v154 (v153 est la PR 113). App principale pas encore basculée.
+  - Cache v154 (v153 est la PR 113). App principale : bascule du 23 décembre au soir, racine v141.
+- **Lot 135 · Statistiques sur le fil, courbe de précision, sujets d'un message** (23 décembre 2026, choix de francois : « 2 et on met la courbe la yes »).
+  - **Statistiques** : le score, puis six sujets sur le trait (Parties, Jeu, Départs, Approches, Clubs, Trous). Un sujet ouvert reste ouvert quand on en ouvre un autre ; fermé, il n'est pas dessiné ; sans rien à montrer, il est absent (`sujet`, `RIEN`, membre.js). Les trous se choisissent sur une ligne qui défile, « Tous les trous » garde la vue d'ensemble.
+  - **Une partie s'ouvre sur le fil**, avec la carte du trou et la courbe de précision (`courbe.js`) : le doigt sur l'heure avance ou recule dans la partie. Précision = écart à la ligne du trou (au drapeau pour une approche) divisé par la longueur du coup ; putts et petit jeu exclus. L'heure vient de `coups.joue_le`. Sans carte, sans heures ou avec moins de quatre coups mesurés : le score trou par trou, comme avant.
+  - **Signaler un problème** (demande de francois) : le sujet d'abord, « Demander l'ajout d'un parcours », « Signaler un bug » ou « Autre », puis le message. Le sujet est écrit en tête du message, donc dans l'objet de l'e-mail reçu et dans l'Espace master ; rien ne change sur le serveur. Sans compte, chaque sujet ouvre un e-mail avec son objet.
+  - **Découvrir** : scène de l'heure de la partie (`heures`), scène du message avec le choix du sujet, textes et quatre langues à jour.
+  - Cache v155. App principale : bascule du 23 décembre au soir, racine v141 (demande de francois : « push la beta sur le live »).

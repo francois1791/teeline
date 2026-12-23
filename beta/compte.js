@@ -17,7 +17,7 @@ export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?.();
 // « Continuer avec Apple » : dans l'app iPhone, par la feuille d'Apple (ConnexionApple.swift) ; sur le site, quand APPLE sera en service (config.js)
 const POM=APPLE||!!window.TeeTel?.apple;
-const CONTACT='mailto:contact@teeline.eu?subject=Tee%20Line';
+const CONTACT='mailto:contact@teeline.eu?subject=';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
 // la vue affichée : '' les réglages, aff (l'affichage), lg (la langue), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
 // direct : « Devenir membre » ouverte sans passer par les réglages ; bv : premier lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
@@ -113,7 +113,7 @@ const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-la
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
   d.querySelector('p').innerHTML=`<i>${demoI+1}/3</i><span>${DEMO[demoI]}</span>`;document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
-let sentAt=0,tick=0,bugTxt='',pkInfo=false,locInfo=false;
+let sentAt=0,tick=0,bugTxt='',bugS='',pkInfo=false,locInfo=false;
 // invité : on ajoute l'e-mail à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
 
@@ -145,9 +145,13 @@ const PAGES={
   ps:()=>[tt('Pseudo'),`<p>${tt('Le nom affiché aux autres joueurs. Ton e-mail n’est jamais montré.')}</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="${tt('Ton nom de joueur')}" value="${esc(moi()?.pseudo||'')}" aria-label="${tt('Pseudo')}">
     ${B('accPsOk',tt('Enregistrer'))}`],
-  bug:()=>[tt('Signaler un problème'),`<textarea id="accBugT" maxlength="2000" rows="6" placeholder="${tt('Ce qui ne va pas, ou une idée')}" aria-label="${tt('Ce qui ne va pas, ou une idée')}">${esc(bugTxt)}</textarea>
-    ${B('accBugOk',tt('Envoyer'))}
-    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accT" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`],
+  // le sujet d'abord, puis le message ; sans compte, chaque sujet ouvre un e-mail
+  bug:()=>{const S=SUJET();return [tt('Signaler un problème'),`<div class="accT" id="accBugS">${user&&!anon()?(bugS?`<button type="button" class="accL m" data-sj="" aria-expanded="false"><span>${S[bugS][0]}</span>${DEUX}</button>`
+      :Object.keys(S).map(k=>`<button type="button" class="accL v" data-sj="${k}"><span>${S[k][0]}</span></button>`).join(''))
+      :Object.values(S).map(([t])=>`<a class="accL v" href="${CONTACT}${encodeURIComponent('Tee Line · '+t)}"><span>${t}</span></a>`).join('')}</div>${user&&!anon()&&bugS?`
+    <textarea id="accBugT" maxlength="1950" rows="6" placeholder="${S[bugS][1]}" aria-label="${S[bugS][1]}">${esc(bugTxt)}</textarea>
+    ${B('accBugOk',tt('Envoyer'))}`:''}
+    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accT" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`];},
   ctb(){const st=cand?.statut;return [tt('Devenir contributeur'),`${demo()}
     <p>${tt('Tu places les départs et les drapeaux du jour.')}</p>
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>${tt('Demande envoyée')}</b><small>${tt('Notre réponse arrivera ici.')}</small></span></div>`
@@ -160,6 +164,15 @@ const PAGES={
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
     <button id="accDelOk" type="button" class="accB d" disabled>${tt('Supprimer')}</button>${B('accDelNo',tt('Annuler'),' g')}`];}};
+
+// les sujets de « Signaler un problème » : la ligne, ce que dit le champ vide, et le mot écrit en tête du message reçu (toujours en français)
+const SUJET=()=>({parcours:[tt('Demander l’ajout d’un parcours'),tt('Le nom du golf et sa ville'),'Ajout d’un parcours'],bug:[tt('Signaler un bug'),tt('Ce qui s’est passé, et où'),'Bug'],autre:[tt('Autre'),tt('Une idée, une question'),'Autre']});
+// un sujet touché reste seul, le champ s'ouvre dessous ; retouché, les trois reviennent, le message écrit est gardé
+function sujetBug(x){if(busy)return;const c=$('accBugS'),h=c.offsetHeight,choisi=x.dataset.sj,de=choisi||bugS,y=x.offsetTop;bugS=choisi;msg='';draw();
+  const n=$('accBugS');if(choisi)$('accBugT').focus({preventScroll:true});else n.querySelector(`[data-sj="${de}"]`).focus({preventScroll:true});if(calme())return;
+  const o={duration:320,easing:'cubic-bezier(.3,.7,.2,1)'},l=choisi?n.firstElementChild:n.querySelector(`[data-sj="${de}"]`),dy=y-l.offsetTop;
+  n.style.overflow='hidden';n.animate([{height:h+'px'},{height:n.offsetHeight+'px'}],o).onfinish=()=>{n.style.overflow='';};l.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],o);
+  const v=[...n.children].filter(e=>e!==l);for(let e=n.nextElementSibling;e;e=e.nextElementSibling)v.push(e);v.forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{...o,duration:420}));}
 
 /* ---------- les réglages : des mots posés sur la ligne, chacun ouvre sa page ---------- */
 // une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
@@ -185,7 +198,7 @@ function reglages(){
   return [tt('Réglages'),
     (!ON?'':m?motL(esc(m.pseudo||tt('Mon compte')),n||statut(m),n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
     +motL(tt('Affichage'),'','','id="accAff"')
-    +(user&&!anon()?motL(tt('Signaler un problème'),'','','id="accBug"'):motL(tt('Signaler un problème'),'','',`href="${CONTACT}"`))
+    +motL(tt('Signaler un problème'),'','','id="accBug"')
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
     +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 }
@@ -222,7 +235,7 @@ let finA=0,tD=0; // finA : l'heure où le mouvement en cours sera fini
 // « si » : redessiner seulement si quelque chose a changé (le serveur a répondu pendant qu'on lit ou qu'on écrit), et jamais pendant un mouvement
 function draw(si){
   if(si&&performance.now()<finA){clearTimeout(tD);tD=setTimeout(()=>{if(!$('acc').hidden&&!busy)draw(true);},finA-performance.now()+20);return;}
-  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|bug|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
+  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
   const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
@@ -370,7 +383,7 @@ function brancher(b){
     choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
   on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>menuLg(!lgOuv));on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
-  on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
+  on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
@@ -415,8 +428,8 @@ function brancher(b){
   const bt=$('accBugT');if(bt)bt.oninput=()=>{bugTxt=bt.value;};
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg=tt('Écris quelques mots.');return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),await version()].filter(Boolean).join(' · ');
-    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
-    bugTxt='';view='';msg=tt('Merci, c’est envoyé.');good=true;}));
+    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:`${SUJET()[bugS][2]} : ${t}`.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
+    bugTxt=bugS='';view='';msg=tt('Merci, c’est envoyé.');good=true;}));
   if($('accDemo')){$('accDemo').onclick=()=>{clearInterval(demoT);demoGo(demoI+1);};b.querySelectorAll('[data-dm]').forEach(x=>x.onclick=()=>{clearInterval(demoT);demoGo(+x.dataset.dm);});
     if(!calme())demoT=setInterval(()=>{if($('acc').hidden)return clearInterval(demoT);demoGo(demoI+1);},3200);}
   on('accCtbOk',()=>act(async()=>{const c=await client();const {data,error}=await c.rpc('demander_contributeur');if(error)throw error;
