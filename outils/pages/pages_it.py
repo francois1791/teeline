@@ -119,8 +119,8 @@ TEXTES={
    'Licenza di Tee Line',
  '<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.':
    '<b>Il codice</b> di Tee Line è libero, con licenza MIT. © {0}.',
- "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
-   '<b>I file dei campi</b> di Tee Line sono condivisi con la licenza {0}, quella di OpenStreetMap: può riutilizzarli citando le fonti e condividendo i Suoi miglioramenti con la stessa licenza. Sono liberamente accessibili allo stesso indirizzo dell’app, un file per campo. Per riceverne l’elenco, ci scriva. Il rilievo di Mauritius non è compreso in questa condivisione.',
+ "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
+   '<b>I file dei campi</b> di Tee Line sono condivisi con la licenza {0}, quella di OpenStreetMap: può riutilizzarli citando le fonti e condividendo i Suoi miglioramenti con la stessa licenza. Sono liberamente accessibili su teeline.eu, un file per campo. Per riceverne l’elenco, ci scriva. Il rilievo di Mauritius non è compreso in questa condivisione.',
  'Logiciels libres utilisés':
    'Software libero utilizzato',
  '<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.':

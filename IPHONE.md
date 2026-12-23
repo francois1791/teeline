@@ -45,7 +45,7 @@ L'écran de l'app est `TeeViewController.swift` : la page web de Capacitor, plus
 
 ## À savoir
 
-- `www/` n'est qu'une copie des fichiers de l'app, refaite à chaque `npm run ios`. La liste des fichiers vient de `sw.js` (`FILES`), seule liste à tenir à jour.
+- `www/` n'est qu'une copie des fichiers de l'app, refaite à chaque `npm run ios`. La liste des fichiers vient de `sw.js` (`FILES`), seule liste à tenir à jour. À la racine, `index.html` est la vitrine de teeline.eu : la page de l'app est `app.html`, que `outils/www.mjs` copie sous le nom `www/index.html`.
 - **Parcours emportés, parcours téléchargés :** l'app n'emporte que les parcours de la liste `FILES`. Les autres sont téléchargés sur le site (teeline.eu) la première fois qu'on les ouvre, environ 3 Mo par parcours, puis gardés dans le téléphone : ils se rejouent ensuite sans réseau (`beta/fichiers.js`). Un parcours jamais ouvert a besoin de réseau une fois. Le téléphone peut effacer ces copies s'il manque de place : le parcours est alors téléchargé de nouveau.
 - **App d'essai légère :** une app d'essai faite avec la bêta emporte tous les parcours (287 Mo pour 61 parcours). `node outils/www-leger.mjs`, lancé juste avant `npx cap sync`, n'y laisse que les parcours prévus dans `beta/bascule.py` (8 Mo). C'est aussi le moyen d'essayer le téléchargement sur l'iPhone.
 - **Règle pour le site :** ne jamais changer le format d'un fichier de parcours déjà en ligne (`data-*.json`, `lidar/`) sans garder l'ancien. Les apps déjà installées continuent de le lire.

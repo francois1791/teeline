@@ -3,7 +3,7 @@
 Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des pistes choisies sur le canvas de design.
 
 - Adresse de test : https://teeline.eu/beta/ (s'installe sur l'iPhone sous le nom « Tee Line β »).
-- **17 décembre 2026 · la bascule** : la refonte est devenue l'app principale, à la racine du site. Depuis, on change d'abord la bêta, on essaie avec Tee Line β, puis `python3 beta/bascule.py` (lancé depuis la racine du dépôt) copie la bêta à la racine : chemins `../` remplacés, nom « Tee Line », version du cache `golf-phare-vNN` montée de 1. On relit, on essaie, puis on fait le commit.
+- **17 décembre 2026 · la bascule** : la refonte est devenue l'app principale, à la racine du site. Depuis, on change d'abord la bêta, on essaie avec Tee Line β, puis `python3 beta/bascule.py` (lancé depuis la racine du dépôt) copie la bêta à la racine : chemins `../` remplacés, nom « Tee Line », version du cache `golf-phare-vNN` montée de 1. On relit, on essaie, puis on fait le commit. **Depuis le 23 décembre 2026, la page d'accueil de teeline.eu est la vitrine : `index.html` et `vitrine/` à la racine ne bougent plus.** La page de l'app s'écrit dans `app.html` (teeline.eu/app).
 - **Jeu à plusieurs mis de côté** (17 déc.) : plus de « Rejoindre une partie » à l'accueil, plus de « Jouer à plusieurs » sur l'écran du parcours, le lien `?j=1234` ne fait plus rien. Le module `multi.js` est remplacé par un module vide (constante `MJ` dans index.html) ; `multi.js`, `vendor/qrcode.js` et `vendor/jsqr.js` sont retirés. Tout est gardé dans la branche `multijoueur` (l'ancienne app à la racine, la bêta avec le jeu à plusieurs).
 - Les données des parcours, les tracés, les polices et les bibliothèques restent à la racine : la beta les lit avec `../` (constante `RACINE`).
 - **Audit du 17 décembre** (avant Capacitor) :
@@ -431,3 +431,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Réglages** : « Profil » remplace le nom du joueur (il reste dans la page, à « Pseudo »). Crédits, Mentions, Conditions et Confidentialité montent du bas de l'écran (`BAS` dans fil.js, `glisser` dans compte.js) au lieu de le traverser.
   - **Courbes** : la page dit à partir de quand elles apparaissent (deux parties de neuf trous ; quatre longs coups marqués dans une partie). « Voir un exemple » reste proposé tant qu'il n'y a pas de courbe, et « Mes parties » ramène aux vraies.
   - Cache v156, racine v142.
+- **Lot 138 · La vitrine de teeline.eu** (23 décembre 2026, choisie par François : « c'est notre landing page en ligne dorénavant sur teeline.eu, faut pas que ça bouge ») : l'adresse teeline.eu montre une page animée (Repérer, Jouer, Analyser) à la place de l'app. Mode d'emploi : `vitrine/LISEZMOI.md`.
+  - L'app principale reste à la racine, sous le nom `app.html` : teeline.eu/app. Ses autres fichiers, les parcours et les quatre pages d'information n'ont pas changé d'adresse. La bêta ne bouge pas.
+  - Qui a posé teeline.eu sur son écran d'accueil retrouve l'app et ses parties : `index.html` et `sw.js` l'y envoient, même sans réseau. Les anciens liens (`?golf=…`, connexion par e-mail) aussi.
+  - `beta/bascule.py` écrit `app.html` et ne touche plus à la vitrine ; `outils/www.mjs` en fait la page de l'app iPhone et Android. Le contrôle « Vitrine protégée » (GitHub) refuse une PR qui change la vitrine sans le dire.
+  - Crédits : les fichiers de parcours sont « en accès libre sur teeline.eu ».
+  - Racine v143.
