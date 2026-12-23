@@ -11,11 +11,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   simulateur:
-    runs-on: macos-15
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { quoi: [test1Menus, test2Stats, test3Golf] } }
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    strategy: { fail-fast: false, matrix: { mac: [macos-15, macos-26] } }
     steps:
       - uses: actions/checkout@v4
         with: # sans les cartes des autres golfs : elles viennent de teeline.eu, comme sur un vrai iPhone
@@ -29,7 +27,7 @@ jobs:
             /data-ilbarritz.json
             /data-chiberta.json
             !/cartes/
-      - run: ls -d /Applications/Xcode_26*; npm ci --no-audit --no-fund && node outils/www.mjs && cp .github/essai-iphone/guet.js www/ && python3 -c "p='www/index.html';s=open(p).read();open(p,'w').write(s.replace('</head>','<script src=\"guet.js\"></script></head>',1))" && grep -c guet.js www/index.html && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
+      - run: X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo $X; echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; npm ci --no-audit --no-fund && node outils/www.mjs && cp .github/essai-iphone/guet.js www/ && python3 -c "p='www/index.html';s=open(p).read();open(p,'w').write(s.replace('</head>','<script src=\"guet.js\"></script></head>',1))" && grep -c guet.js www/index.html && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
       - name: Construire l'app et le doigt
         run: |
           curl -sfL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/x.zip" && unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP" && cp -R .github/essai-iphone "$RUNNER_TEMP/essai"
@@ -38,4 +36,4 @@ jobs:
           grep -E "error:|warning: .*ios/App/App|/ios/App/App/.*warning|BUILD" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; [ $R = 0 ] || { tail -40 "$RUNNER_TEMP/construire.txt"; exit $R; }
           wait $D; R=$?; grep -E "error:|\*\* " "$RUNNER_TEMP/doigt.txt" | head -20; [ $R = 0 ] || { tail -30 "$RUNNER_TEMP/doigt.txt"; exit $R; }
       - name: Essayer
-        run: .github/essai-iphone/essai.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" ${{ matrix.quoi }}
+        run: for q in test3Golf test1Menus test2Stats; do rm -rf "$RUNNER_TEMP/ph"; .github/essai-iphone/essai.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" $q; done

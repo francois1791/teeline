@@ -29,3 +29,4 @@ P
 pip3 install -q --break-system-packages pillow imageio-ffmpeg 2>&1 | tail -1; python3 "$ICI/bandes.py" "$T/film.mp4" "$T/journal.txt" "$T0" "$T/ph/$QUOI"
 for f in "$T"/ph/*.jpg; do n=$(basename "$f" .jpg); echo "IMG $n"; base64 -i "$f" | tr -d '\n' | fold -w 4000 | sed "s/^/B64 $n /"; echo; done
 # relancé le 23/12 à 21 h 45
+# relancé à 22 h 03
