@@ -27,7 +27,8 @@ TeeL.dico('de', {
 'Carte de score': 'Scorekarte',
 'Mesurer une distance': 'Entfernung messen',
 'Édition du trou': 'Loch bearbeiten',
-'Sortir de la partie': 'Runde verlassen',
+'Quitter la partie': 'Runde verlassen',
+'À reprendre plus tard depuis l’accueil.': 'Später auf der Startseite fortsetzen.',
 'Mesurer depuis': 'Messen ab',
 'Moi': 'Ich',
 'Libre': 'Frei',
@@ -205,7 +206,6 @@ TeeL.dico('de', {
 '1er trou': '1. Loch',
 'Repères': 'Abschläge',
 '{0}s|repères': '{0}',
-'Repères {0}s : changer': 'Abschlag {0^}: ändern',
 'Reprendre': 'Fortsetzen',
 
 /* ---------- clubs.js · les clubs ---------- */
@@ -237,8 +237,6 @@ TeeL.dico('de', {
 /* ---------- compte.js · Réglages ---------- */
 'Réglages': 'Einstellungen',
 'Survol des trous': 'Loch-Überflug',
-'Oui|réglage': 'Ein',
-'Non|réglage': 'Aus',
 'Mon sac': 'Mein Bag',
 'Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.': 'Tippe auf die, die du nicht hast. In der Runde schlägt dir die App nur deine vor.',
 'Bois': 'Hölzer',

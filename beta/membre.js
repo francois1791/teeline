@@ -101,6 +101,7 @@ function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.mi
   return svg(h,R.map((v,i)=>{const x=pas*(i+.5),H=(b-22)*v/mx;return rec(x-lb/2,b-H,lb,H,INK)+tx(x,b-H-7,nf(v,1),'middle','g')+tx(x,h-4,N[i],'middle','m');}).join('')+hor(0,L,b,INK),{alt:N.map((n,i)=>`${n} ${nf(R[i],1)}`).join(', ')});}
 
 /* ---------- 2 · parties et records ---------- */
+const POUB='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 10.500v6M13.500 10.500v6"/></svg>';
 function parties(v){
   const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
   if(V.partie===undefined)V.partie=(G.find(p=>!p.enCours&&p.finis.length)||{}).id||null; // la dernière partie finie est ouverte d'office : elle montre qu'une ligne s'ouvre
@@ -108,7 +109,8 @@ function parties(v){
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
     const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
-    return `<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`+(o?ouverte(p):'');};
+    const l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
+    return (D.exemple?l:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
   return h2(tt('Parties'))+`<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
@@ -266,6 +268,9 @@ const ACTES={
   golf(v){V.golf=v||null;V.menu=null;V.partie=undefined;V.toutes=false;dessiner();},
   n(v){V.n=/^\d+$/.test(v)?+v:v;V.menu=null;dessiner();},
   partie(v,b){const o=V.partie===v;V.partie=o?null:v;dessiner(['pa'],b);if(!o)deplier($('mb-pa').querySelector('.mbO'));},
+  effacer(v){const p=D.parties.find(p=>p.id===v);if(!p)return;
+    const demander=t=>teeConfirme(tt('Supprimer cette partie'),t,tt('Supprimer'),async()=>{const {effacer}=await import('./mesparties.js');if(!await effacer(p))demander(tt('Suppression impossible (pas de réseau ?). Réessaie.'));});
+    demander(tt('La partie, ses coups et ses statistiques seront effacés.'));},
   toutes(v,b){V.toutes=!V.toutes;dessiner(['pa'],V.toutes?null:b);},
   coups(v){import('./mesparties.js').then(m=>m.ouvrir(v));},
   jeu(v,b){const o=V.jeu===v;V.jeu=o?null:v;dessiner(['je'],b);if(!o)deplier($('mb-je').querySelector('.mbO'));},
@@ -276,7 +281,21 @@ const ACTES={
   parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
   retour(){fermer();}};
 function choisirTrou(n){const {cid}=golfTrous();if(V.trou[cid]===n)return;V.trou[cid]=n;const e=$('mbTr');if(e)e.innerHTML=leTrou(cid);}
+// une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
+const TIRE=76;let ouverteG=null;
+const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';};
+function refermer(sauf){if(!ouverteG||ouverteG===sauf)return;placer(ouverteG,0,true);ouverteG.lastElementChild.tabIndex=-1;ouverteG=null;}
+function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
+  d.addEventListener('pointerdown',e=>{avale=false;w=e.button>0||e.target.closest('.mbEf')?null:e.target.closest('.mbGl');if(!e.target.closest('.mbEf')&&ouverteG&&w!==ouverteG){refermer();avale=true;w=null;}
+    if(w){x0=e.clientX;y0=e.clientY;pris=false;base=x=w===ouverteG?-TIRE:0;}});
+  d.addEventListener('pointermove',e=>{if(!w)return;const dx=e.clientX-x0;
+    if(!pris){if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(e.clientY-y0)*1.2)return;pris=true;refermer(w);try{w.setPointerCapture(e.pointerId);}catch(_){}}
+    x=base+dx;if(x>0)x*=.15;if(x<-TIRE)x=-TIRE+(x+TIRE)*.3;placer(w,x);});
+  const fin=()=>{if(!w)return;if(pris||w===ouverteG){avale=true;const o=pris&&x<-TIRE/2;placer(w,o?-TIRE:0,true);w.lastElementChild.tabIndex=o?0:-1;ouverteG=o?w:null;}w=null;};
+  d.addEventListener('pointerup',fin);d.addEventListener('pointercancel',fin);
+  d.addEventListener('click',e=>{if(!avale||e.target.closest('.mbEf'))return;avale=false;e.preventDefault();e.stopPropagation();},true);}
 function brancher(d){
+  glisser(d);
   d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACTES[b.dataset.a](b.dataset.v||'',b);});
   // les courbes et les barres suivent le doigt ; le défilement vertical reste au téléphone (touch-action)
   let s=null;const va=e=>{if(s.dataset.c)return suivre(s,e);const n=+s.dataset.n,r=s.getBoundingClientRect(),k=Math.max(1,Math.min(n,Math.ceil((e.clientX-r.left)/r.width*n)));
@@ -336,11 +355,13 @@ function style(){
 .mbT>span+span{overflow:hidden;text-overflow:ellipsis;padding:2px 0}.mbT [data-ct]{letter-spacing:.02em}.mbT [data-ct].on{color:var(--ik);text-transform:none;letter-spacing:0;font-size:12px}.mbT.tc>span:first-child{display:none}.mbT b{font-weight:600}
 .mbTr{display:block;width:18px;height:2.6px;margin-right:8px;background:var(--ik)}
 /* le filtre : parcours, puis nombre de parties */
-.mbF{display:flex;height:44px;box-sizing:border-box;margin:4px 0 0 -22px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-.home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px}
-.home .hMb .mbF>:first-child{flex:1;min-width:0;padding-left:22px}.home .hMb .mbF>:last-child{border-left:1px solid var(--ik)}
+.mbF{display:flex;gap:10px;height:44px;margin:4px 0 0}
+.home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:0 16px;border-radius:22px!important;background:var(--gr);font:500 15px/1 var(--sf);letter-spacing:0;text-transform:none}
+.home .hMb .mbF>:first-child{flex:1}
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hMb .mbM{margin-left:-22px;overflow:hidden}
+.hMb .mbM{margin:8px 0 0;overflow:hidden;border-radius:26px;background:rgba(252,248,238,.97);box-shadow:0 10px 30px rgba(43,42,38,.16)}
+.mbGl{position:relative;overflow:hidden}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
+.home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--rg);color:#fff}
 /* le grand chiffre */
 .mbN{display:flex;align-items:flex-end;gap:16px;margin:34px 0 0}
 .mbN b{flex:none;margin-left:-4px;font:600 108px/.74 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em}
@@ -371,8 +392,8 @@ function style(){
 .mbC{grid-template-columns:minmax(0,1fr) auto 64px}.mbC>span{border:0!important;padding:0!important}.home .hMb .mbR.mbC{min-height:48px}.mbCh{height:22px;border-top:1px solid var(--ik)}
 .mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:#b63b17}
 .mbI{grid-template-columns:55fr 34fr 42fr 45fr 47fr 47fr 47fr}.home .hMb .mbI[aria-pressed="true"]{background:rgba(43,42,38,.08);font-weight:600}
-.home .hMb .mbOp{grid-template-columns:minmax(0,1fr) auto;color:var(--mu)}.mbOp>span+span{border:0;padding-right:12px}.home .hMb .mbOp[aria-pressed="true"]{color:var(--ik)}
-.mbOp[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.home .hMb .mbOp{grid-template-columns:minmax(0,1fr) auto;min-height:46px;padding:0 8px 0 44px;border:0;font:400 17px var(--sf);letter-spacing:0;text-transform:none}.home .hMb .mbOp>span{color:var(--ik)}.home .hMb .mbOp>span+span{color:var(--mu);font-size:15px}.mbOp>span+span{border:0;padding-right:12px}.home .hMb .mbOp[aria-pressed="true"]{color:var(--ik)}
+.mbOp[aria-pressed="true"]::before{content:"";position:absolute;left:21px;top:14px;width:6px;height:12px;border:solid var(--ik);border-width:0 2px 2px 0;transform:rotate(42deg)}
 .mbO:not(.mbM){margin-left:22px;padding-bottom:14px}.mbTb>.mbO{border-bottom:1px solid rgba(43,42,38,.24);margin-left:0;padding-left:22px}
 .mbO .mbT{margin-top:12px}
 /* départs et approches */
@@ -391,5 +412,5 @@ function style(){
 .home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}.home .hMb .mbBt.g{border:1px solid var(--ik);background:none;color:var(--ik)}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
 @media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
-.mbN b{font-size:92px}.mbG b{font-size:22px}.mbF{font-size:10.5px;letter-spacing:0}.home .hMb .mbF>*{gap:6px;padding:0 9px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;
+.mbN b{font-size:92px}.mbG b{font-size:22px}.home .hMb .mbF>*{gap:6px;padding:0 12px;font-size:14px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;
   document.head.appendChild(s);}

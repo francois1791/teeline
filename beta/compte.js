@@ -23,8 +23,8 @@ let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=nu
 // direct : « Devenir membre » ouverte sans passer par les réglages ; bv : premier lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
 let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
-const PARENT={moi:'',aff:'',lg:'aff',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
-const MOT={moi:'accMoi',aff:'accAff',lg:'accLg',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
+const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
+const MOT={moi:'accMoi',aff:'accAff',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
 let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
 
 // la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
@@ -152,9 +152,9 @@ const PAGES={
     <p>${tt('Tu places les départs et les drapeaux du jour.')}</p>
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>${tt('Demande envoyée')}</b><small>${tt('Notre réponse arrivera ici.')}</small></span></div>`
      :`${st==='refusee'?`<div class="accCtbW"><span><b>${tt('Demande non retenue')}</b><small>${tt('Tu peux redemander plus tard.')}</small></span></div>`:''}${B('accCtbOk',st==='refusee'?tt('Redemander'):tt('Demander'))}`}`];},
-  // le sac : les clubs qu'on a, soulignés ; en partie, seuls ceux-là sont proposés
+  // le sac : les clubs qu'on a, en noir ; en partie, seuls ceux-là sont proposés
   sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
-    <div class="accT">${SAC.map(([t,K])=>`<div class="accC" role="group" aria-label="${t}"><span>${t}</span><span class="accO sac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}"><b>${/^[BHF]\d/.test(k)?k[1]:court(k)}</b></button>`).join('')}</span></div>`).join('')}</div>`],
+    <div class="accT">${SAC.map(([t,K])=>`<div class="accC s" role="group" aria-label="${t}"><span>${t}</span><span class="accSac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}">${/^[BHF]\d/.test(k)?k[1]:court(k)}</button>`).join('')}</span></div>`).join('')}</div>`],
   del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],[tt('Ta clé Face ID'),1],[tt('Les parties gardées dans ce téléphone'),0]];
     return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):tt('Gardé')}</b></div>`).join('')}</div>
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
@@ -164,11 +164,13 @@ const PAGES={
 /* ---------- les réglages : des mots posés sur la ligne, chacun ouvre sa page ---------- */
 // une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
 const ligne=(id,l,v='',cl='',at='')=>`<button id="${id}" type="button" class="accL${cl}"${at}><span>${l}</span>${v===''?'':`<em>${v}</em>`}</button>`;
-// un choix à deux réponses : elles sont côte à côte, celle qu'on a prise est en noir et soulignée. L : [valeur, texte, choisie]
-const choix=(q,l,L)=>`<div class="accC" role="radiogroup" aria-label="${l}"><span>${l}</span><span class="accO">${L.map(([v,t,on])=>`<button type="button" role="radio" data-q="${q}" data-v="${v}" aria-checked="${!!on}"><b>${t}</b></button>`).join('')}</span></div>`;
+// un choix à deux réponses : une capsule, la case claire glisse sous celle qu'on touche. L : [valeur, texte, choisie]
+const choix=(q,l,L)=>`<div class="accC"><span>${l}</span><div class="iSegD" role="radiogroup" aria-label="${l}"><div class="iSeg" style="--n:${L.length};--k:${L.findIndex(x=>x[2])}">${L.map(([v,t,on])=>`<button type="button" role="radio" data-q="${q}" data-v="${v}" aria-checked="${!!on}">${t}</button>`).join('')}</div></div></div>`;
 // le nom d'une langue, écrit dans cette langue : les lecteurs d'écran le disent avec son accent, et un traducteur de page n'y touche pas
 const nomLg=c=>`<span lang="${c}" translate="no">${TeeL.nomLangue(c)}</span>`;
-const ouiNon=(q,l,on)=>choix(q,l,[[1,ttc('réglage','Oui'),on],[0,ttc('réglage','Non'),!on]]);
+// oui ou non : un interrupteur ; data-v est ce que le toucher donnera
+const ouiNon=(q,l,on)=>`<div class="accC"><span>${l}</span><button type="button" class="accSw" role="switch" data-q="${q}" data-v="${on?0:1}" aria-checked="${!!on}" aria-label="${l}"></button></div>`;
+const DEUX='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5 12 5.500l4 4M8 14.500l4 4 4-4"/></svg>';
 // un grand mot sur la ligne, avec son petit rond : il ouvre une page
 const motL=(t,s,cl='',at='')=>`<${at.startsWith('href')?'a':'button type="button"'} class="accM${cl}" ${at}><i class="hPt"></i><span>${t}</span><em>${s}</em></${at.startsWith('href')?'a':'button'}>`;
 const lu0=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
@@ -187,23 +189,30 @@ function reglages(){
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
     +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 }
-// l'affichage : langue, distances, survol, page Découvrir, position
-PAGES.aff=()=>[tt('Affichage'),`<div class="accT">${ligne('accLg',tt('Langue'),nomLg(TeeL.langue),' v')}${
-      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]])}${
-      ouiNon('sv',tt('Survol des trous'),survolActif())}${ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir'))}${
-      window.TeeGeo?ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v'):''}</div>${
-      locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:''}`];
-// la langue : une ligne par langue, chacune écrite dans sa langue ; celle de l'app est en noir et soulignée, comme un choix pris.
-// Plus de deux réponses ne tiennent pas côte à côte : la ligne « Langue » de l'affichage dit la langue en cours et ouvre cette page.
-PAGES.lg=()=>[tt('Langue'),`<div class="accT" role="radiogroup" aria-label="${tt('Langue')}">${TeeL.langues.map(c=>`<button type="button" class="accL accLg" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}"><b>${nomLg(c)}</b></button>`).join('')}</div>`];
+// l'affichage : langue, distances, survol, page Découvrir, position ; la langue s'ouvre en menu sous sa ligne, chacune écrite dans sa langue
+const bloc=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
+PAGES.aff=()=>[tt('Affichage'),
+    bloc(`<div class="accLgW"><button id="accLg" type="button" class="accL m" aria-haspopup="true" aria-expanded="${lgOuv}"><span>${tt('Langue')}</span><em>${nomLg(TeeL.langue)}</em>${DEUX}</button>
+      <div class="accMn" role="radiogroup" aria-label="${tt('Langue')}"${lgOuv?'':' hidden'}>${TeeL.langues.map(c=>`<button type="button" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}">${nomLg(c)}</button>`).join('')}</div></div>`,
+      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]]))
+    +bloc(ouiNon('sv',tt('Survol des trous'),survolActif()),ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir')))
+    +(window.TeeGeo?bloc(ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v')):'')
+    +(locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:'')];
+let lgOuv=false; // le menu des langues est ouvert ; un toucher ailleurs le referme, sans rien faire d'autre
+function menuLg(o){if(o===lgOuv)return;lgOuv=o;const b=$('accLg'),m=b&&b.nextElementSibling;if(!m)return;b.setAttribute('aria-expanded',o);clearTimeout(m._t);
+  if(o){TeeL.preparer();m.classList.remove('out');m.hidden=false;}else if(calme())m.hidden=true;else{m.classList.add('out');m._t=setTimeout(()=>{m.hidden=true;m.classList.remove('out');},140);}}
+let lgAvale=false;
+addEventListener('pointerdown',e=>{lgAvale=lgOuv&&!e.target.closest('.accLgW');if(!lgAvale)return;menuLg(false);e.preventDefault();e.stopPropagation();},true);
+addEventListener('click',e=>{if(!lgAvale)return;lgAvale=false;e.preventDefault();e.stopPropagation();},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')menuLg(false);});
 // le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
-PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m),T=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
+PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
   return [esc(m.pseudo||tt('Mon compte')),
-    T(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
+    bloc(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
       `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
     +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
-    +T(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
-    +(user?T(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
+    +bloc(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
+    +(user?bloc(ligne('accOut',tt('Se déconnecter'),'',' r'),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
 
 // la page d'avant : null = l'écran d'où l'on est entré (l'accueil, Découvrir, la partie finie), undefined = on ne revient pas (la bienvenue, Face ID)
 const avant=v=>v===''||direct&&v==='mbr'?null:v==='login'&&bv?'bv':PARENT[v];
@@ -224,7 +233,7 @@ function draw(si){
   b.innerHTML=h;brancher(b);
 }
 // changer de page, ou revenir à celle d'avant
-function aller(v,anime=true){const de=view;view=v;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
+function aller(v,anime=true){const de=view;view=v;lgOuv=false;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
 function retour(){const v=avant(view);if(busy||v===undefined)return;if(v===null)fermer();else{if(view==='code')sentAt=0;aller(v);}}
 const titre=()=>$('accTl').querySelector('span'),point=()=>$('accTl').querySelector('.hPt'),lignes=()=>[...$('accBody').children];
 // ce qui rentre dans le trait sous le pouce : les lignes, et le titre s'il ne redescend pas jusqu'à son mot
@@ -347,18 +356,19 @@ const dire=()=>{if(!calme())sortir($('accBody').querySelectorAll('.accSous'));};
 function brancher(b){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   /* réglages */
-  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;if(x.getAttribute('aria-checked')==='true')return;
-    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages sur la page de la langue
+  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;const inter=x.classList.contains('accSw');if(!inter&&x.getAttribute('aria-checked')==='true'){if(q==='lg')menuLg(false);return;}
+    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre l'affichage
     if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
     else if(q==='sv')choisirSurvol(v==='1');
     else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){} // remise : Découvrir repose sa question à la fin
       dispatchEvent(new Event('tee:accueil'));}
-    x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));});
+    if(inter){x.setAttribute('aria-checked',v==='1');x.dataset.v=v==='1'?0:1;return;}
+    [...x.parentNode.children].forEach((y,k)=>{y.setAttribute('aria-checked',y===x);if(y===x)x.parentNode.style.setProperty('--k',k);});});
   on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();dire();return;}
     G.une(()=>{loc='granted';if(view==='aff')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view==='aff'){draw(true);dire();}},{timeout:20000,maximumAge:300000});});
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const S=monSac(),k=x.dataset.k,o=S.includes(k);if(o&&S.length===1)return; // au moins un club
     choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
-  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>{TeeL.preparer();aller('lg');});on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
+  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>menuLg(!lgOuv));on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé

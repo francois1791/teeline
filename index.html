@@ -1225,10 +1225,10 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
+@media (max-width:430px){.vBtns .vB{letter-spacing:.04em!important;padding-left:6px!important;padding-right:6px!important}} /* « Délivrer le statut » touchait les bords de son bouton */
 @media (max-width:389px){
 .home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
 .hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
-.vBtns .vB{letter-spacing:.04em!important}
 }
 @media (max-width:359px){
 .home .hRow{grid-template-columns:minmax(0,1fr) 44px 28px}
@@ -1237,7 +1237,10 @@ body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe dev
 .hAll .hRow>.hC{padding-right:8px}.home .hRow>.hC,.home .hRow>.hV{padding-left:4px}.home .hRow>.hV,.home .hRow>.hTel{padding-left:0}
 .hAll .hRow:not(.hRg) .hN>b{font-size:13px;letter-spacing:-.01em;white-space:normal;line-height:1.3}.hAll .hRow .hN>s{letter-spacing:.06em}
 .mRow{grid-template-columns:84px minmax(0,1fr)}.mRow>.l{letter-spacing:.1em}
-.mRow button.o.tee .tn{font-size:10px;letter-spacing:0}
+.mRow button.o.tee .tn{font:500 9.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0}
+.accM>span{white-space:normal;line-height:1.15}#acc .accM.g{font-size:26px}
+body .hMb h2{font-size:24px;gap:8px}body .hMb h2 small{letter-spacing:0!important;font-size:10px}body .hMb .mbR.mbJ>span:first-child{letter-spacing:-.06em;font-size:11px;padding-right:0}
+body .home .hDec .dGar button{margin-left:12px!important}body .hDec .dGar{font-size:10.5px;letter-spacing:-.03em}body .hDec .dGar span{flex:1 1 0;min-width:0}body .home .hDec .dGar button{flex:none}
 #rpTop{padding-left:12px;padding-right:12px}#rpTop .sq{width:40px!important;min-width:40px!important}#rpTop .tlTag{letter-spacing:0}#rpTop .tlTag span{padding:0 4px}
 #rpTab .rpCol [data-m]{font-size:10px;letter-spacing:-.05em}
 #sheet .shSt .shLab,#sheet .shWx .shLab{letter-spacing:0!important;padding-left:6px;font-size:10.5px!important}#sheet .shWx b .wxSrc{letter-spacing:0;font-size:7.5px}
@@ -1417,7 +1420,12 @@ import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhon
 import * as VIP from './vip.js';
 {
 const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
-try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+/* Toute première visite : le service worker (sw.js) s'installe pendant que le joueur ouvre déjà un golf, et ne garde rien de ce qui est passé avant lui :
+   ce golf ne se rouvrait pas sans réseau. Dès qu'il prend la main, tout ce que la page avait demandé avant repasse par lui (depuis la copie du navigateur, presque sans réseau). */
+try{if('serviceWorker' in navigator){const S=navigator.serviceWorker,O=location.origin+'/';
+  if(!S.controller)S.addEventListener('controllerchange',()=>{const t=performance.now(),garder=u=>{if(u.startsWith(O))fetch(u).catch(()=>{});};garder(O.slice(0,-1)+location.pathname);
+    try{new PerformanceObserver(l=>l.getEntries().forEach(r=>{if(r.startTime<t)garder(r.name);})).observe({type:'resource',buffered:true});}catch(e){}},{once:true});
+  S.register('sw.js').catch(()=>{});}}catch(e){}
 async function getJSON(url,total){
   return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
     return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
