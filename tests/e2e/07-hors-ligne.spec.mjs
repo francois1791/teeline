@@ -183,3 +183,21 @@ test('bêta : un parcours déjà ouvert marche encore sans réseau après une mi
     expect(await page.evaluate(() => document.documentElement.classList.contains('carteL')), 'la carte complète, pas la carte de secours').toBe(true);
   } finally { await site.fermer(); }
 });
+
+// Trouvé le 23/12 en vérifiant le lot 130 en ligne : le service worker s'installe pendant la toute première visite et ne gardait pas ce qui était passé avant lui.
+for (const [nom, chemin] of [['app principale', '/'], ['bêta', '/beta/']])
+  test(`${nom} : le tout premier golf ouvert, sans attendre, se rouvre sans réseau avec sa carte`, async () => {
+    const s = await siteModifiable({ ...rapide, serviceWorkers: 'allow' });
+    try {
+      const pret = p => p.waitForFunction(() => document.body?.classList.contains('menu') && !document.querySelector('#load:not([hidden])'), null, { timeout: 40_000 });
+      const p = await s.contexte.newPage();
+      await p.goto(`${s.adresse}${chemin}?golf=hossegor`);
+      await pret(p);
+      await expect.poll(() => p.evaluate(async () => (await (await caches.open('tee-parcours')).keys()).filter(k => /hossegor/.test(k.url)).length), { timeout: 40_000, message: 'les fichiers de Hossegor sont gardés' }).toBeGreaterThanOrEqual(8);
+      await s.contexte.setOffline(true);
+      const q = await s.contexte.newPage();
+      await q.goto(`${s.adresse}${chemin}?golf=hossegor`);
+      await pret(q);
+      expect(await q.evaluate(() => document.documentElement.classList.contains('carteL')), 'carte LiDAR').toBe(true);
+    } finally { await s.fermer(); }
+  });
