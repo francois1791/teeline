@@ -1,6 +1,6 @@
 // Tee Line : « Statistiques » (« Espace membre » jusqu'au lot 103), la page du joueur connecté. Une seule page de l'accueil, qu'on fait défiler :
-// score, parties, records, jeu, départs, approches, clubs, trous. À chaque fois un graphique et ses chiffres.
-// Une règle partout : toucher une ligne l'ouvre (une partie, une mesure, un club, un trou).
+// le score, puis six sujets posés sur le trait (parties, jeu, départs, approches, clubs, trous). Chacun s'ouvre sur place et reste ouvert.
+// Une règle partout : toucher une ligne l'ouvre (une partie, une mesure, un club, un trou). Une partie ouverte se revoit au fil des heures (courbe.js).
 // Elle s'ouvre comme la liste des parcours : le mot touché remonte le long du trait et devient le titre.
 // Les calculs sont dans statistiques.js, la carte de score d'une partie (« Voir les coups ») dans mesparties.js.
 // La rubrique Swing (montre) viendra quand on saura quelles mesures elle donne.
@@ -8,6 +8,7 @@ import {ON} from './compte.js';
 import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,garderExemple,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
+import {preparer,html as heures,poser} from './courbe.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
@@ -27,7 +28,7 @@ const U=()=>TeeU.yd?.9144:1; // mètres dans une unité affichée (mètre ou yar
 
 /* ---------- l'état de la page ---------- */
 let D=null,L=317,tour=0,sig='',tirage=0;   // les parties lues, la largeur utile, la dernière lecture demandée, le dernier exemple demandé
-const NEUF=()=>({golf:null,n:null,partie:undefined,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null}),V=NEUF();
+const NEUF=()=>({ouv:[],tous:false,golf:null,n:null,partie:null,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null}),V=NEUF();
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
 const page=()=>$('pickMb');
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
@@ -49,7 +50,6 @@ const rec=(x,y,w,h,c)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height=
 const car=(x,y,r,c,b)=>(b?rec(x-r-1.5,y-r-1.5,2*r+3,2*r+3,PAP):'')+rec(x-r,y-r,2*r,2*r,c);
 const creux=(x,y,r,c)=>`<rect x="${f1(x-r)}" y="${f1(y-r)}" width="${f1(2*r)}" height="${f1(2*r)}" fill="${PAP}" stroke="${c}"/>`;
 const drapeau=(x,y,s=1)=>`<path d="M${f1(x)} ${f1(y)}v${f1(-19*s)}" stroke="${INK}" stroke-width="1.4"/>${rec(x,y-19*s,12*s,8*s,INK)}`;
-const h2=(t,d='')=>`<h2><i class="hPt"></i><span>${t}</span>${d}</h2>`;
 const titre=(a,b='',id='')=>`<p class="mbT"><span>${a}</span><span${id?` data-ct="${id}"`:''}>${b}</span></p>`;
 const grand=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
 // des nombres entiers dont la somme fait cent : le reste des arrondis va aux plus grandes fractions
@@ -85,17 +85,17 @@ function filtres(v){
   const golfs=[...new Set(D.parties.map(p=>p.cid))],nb=id=>D.parties.filter(p=>p.cid===id).length;golfs.sort((a,b)=>nb(b)-nb(a));
   const g1=golfs.length>1,n1=v.choix.length>1,opt=(a,val,t,on,d='')=>`<button type="button" class="mbR mbOp" data-a="${a}" data-v="${val}" aria-pressed="${on}"><span>${t}</span><span>${d}</span></button>`;
   const b=(a,t,o)=>o?`<button type="button" data-a="menu" data-v="${a}" aria-expanded="${V.menu===a}"><span>${t}</span>${CHB}</button>`:`<span class="b"><span>${t}</span></span>`;
-  return `<div class="mbF">${b('golf',V.golf||!g1?esc(nomParcours(V.golf||golfs[0])):tt('Tous les parcours'),g1)}${b('n',nomN(v.n,v.F.length),n1)}</div>`
+  return `<div class="mbFm"><div class="mbF">${b('golf',V.golf||!g1?esc(nomParcours(V.golf||golfs[0])):tt('Tous les parcours'),g1)}${b('n',nomN(v.n,v.F.length),n1)}</div>`
     +(V.menu==='golf'&&g1?`<div class="mbO mbM">${opt('golf','',tt('Tous les parcours'),!V.golf,D.parties.length)}${golfs.map(id=>opt('golf',id,esc(nomParcours(id)),V.golf===id,nb(id))).join('')}</div>`:'')
-    +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'');}
+    +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'')+'</div>';}
 function score(v){
-  const P=v.W.filter(p=>p.e18!=null),nt=v.W.reduce((a,p)=>a+p.finis.length,0);
-  const m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0),k=v.W.length;
-  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}<span>${!P.length?ttn(nt,'{n} trou joué','{n} trous joués'):v.n==='an'?tt('Les douze derniers mois'):typeof v.n==='number'?ttn(k,'Dernière partie','{n} dernières parties'):ttn(k,'{n} partie','{n} parties')}</span></p></div>`;
+  const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0);
+  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}</p></div>`;
   const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
-  if(C.length>1)h+=titre(C.length>2?epais(5):'',tendance(C,5,nf),'sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
-  const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
-  return h+titre(tt('Répartition'),tt('sur 18 trous'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
+  if(C.length>1)h+=titre(C.length>2?epais(5):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  return h;}
+function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
+  return titre(tt('Répartition'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
 // barres verticales, une valeur par barre
 function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.min(38,pas-18),b=h-24;
   return svg(h,R.map((v,i)=>{const x=pas*(i+.5),H=(b-22)*v/mx;return rec(x-lb/2,b-H,lb,H,INK)+tx(x,b-H-7,nf(v,1),'middle','g')+tx(x,h-4,N[i],'middle','m');}).join('')+hor(0,L,b,INK),{alt:N.map((n,i)=>`${n} ${nf(R[i],1)}`).join(', ')});}
@@ -104,24 +104,26 @@ function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.mi
 const POUB='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 10.500v6M13.500 10.500v6"/></svg>';
 function parties(v){
   const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
-  if(V.partie===undefined)V.partie=(G.find(p=>!p.enCours&&p.finis.length)||{}).id||null; // la dernière partie finie est ouverte d'office : elle montre qu'une ligne s'ouvre
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
     const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
     const l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
-    return (D.exemple?l:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
+    return (D.exemple?`<div class="mbGl${o?' on':''}">${l}</div>`:`<div class="mbGl${o?' on':''}">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
-  return h2(tt('Parties'))+`<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
+  return `<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
     +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
-    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>';}
-// une partie ouverte : une barre par trou, vers le haut un coup perdu, vers le bas un birdie
-function ouverte(p){
+    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>'+lesRecords(v);}
+// une partie ouverte : la carte et la courbe de précision, au fil des heures ; sans coups datés, une barre par trou
+const HEURES=new WeakMap(),surHeures=p=>{if(!HEURES.has(p))HEURES.set(p,preparer(p));return HEURES.get(p);};
+const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
+// vers le haut un coup perdu, vers le bas un birdie
+function parTrous(p){
   const pas=L/p.n,lb=Math.min(12,pas-5),E=Object.fromEntries(p.finis.map(x=>[x.n,x.e])),hx=Math.max(2,...p.finis.map(x=>x.e)),bx=Math.max(1,...p.finis.map(x=>-x.e)),u=Math.min(19,70/hx),b=8+hx*u,h=b+bx*u+22;let c='';
   for(let y=1;y<=hx;y++)c+=hor(0,L,b-y*u);
   for(let n=1;n<=p.n;n++){const e=E[n],x=pas*(n-.5);if(e)c+=rec(x-lb/2,e>0?b-e*u:b,lb,Math.abs(e)*u,INK);c+=tx(x,h-4,n,'middle',e==null?'p s':'s');}
-  return `<div class="mbO mbTt">${titre(tt('Trou par trou'),`<button type="button" class="mbLk" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')} ›</button>`)}${p.finis.length?svg(h,c+hor(0,L,b,INK),{alt:p.finis.map(x=>`${x.n} : ${sg(x.e)}`).join(', ')}):''}</div>`;}
+  return p.finis.length?titre(tt('Trou par trou'))+svg(h,c+hor(0,L,b,INK),{alt:p.finis.map(x=>`${x.n} : ${sg(x.e)}`).join(', ')}):'';}
 const tableau=(t,R)=>`<div class="mbTb"><div class="mbH mbK"><span>${t}</span><span></span></div>${R.map(([a,b])=>`<div class="mbR mbK"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
 function lesRecords(v){
   const r=records(v.G),R=[];
@@ -141,10 +143,10 @@ function jeu(v){
     return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
       +(o?`<div class="mbO">${titre(P.length>2?epais(5):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
-  let h=h2(tt('Jeu'))+`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
-  if(!v.tw.length)return h;
+  let h=`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
+  if(!v.tw.length)return h+repartition(v);
   const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
-  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`;}
+  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
 function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i=>3+(w-8)*i/(vs.length-1),Y=v=>hi===lo?h/2:h-5-(h-10)*(v-lo)/(hi-lo);
   return svg(h,`<polyline points="${vs.map((v,i)=>`${f1(X(i))},${f1(Y(v))}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`+car(X(vs.length-1),Y(vs.at(-1)),3.2,VER),{w});}
 
@@ -152,7 +154,7 @@ function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i
 function departs(v){
   const s=stats(v.tw),A=s.drives;if(!A.length)return '';
   const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=cent([g,A.filter(t=>t.fw).length,dr,perdu]);
-  let h=h2(tt('Départs'),`<small>${ttn(A.length,'{n} drive','{n} drives')}</small>`)+`<div class="mbG">${grand(q[0],tt('Gauche'))}${grand(q[1],tt('Fairway'))}${grand(q[2],tt('Droite'))}${perdu?grand(q[3],tt('Perdues')):''}</div>`;
+  let h=`<div class="mbG">${grand(q[0],tt('Gauche'))}${grand(q[1],tt('Fairway'))}${grand(q[2],tt('Droite'))}${perdu?grand(q[3],tt('Perdues')):''}</div>`;
   if(!B.length)return h;
   // hauteur = distance ; largeur = le fairway ramené à une largeur commune, puis les mètres après son bord
   const H=236,y=B.map(b=>b.y).sort((a,b)=>a-b),k=y.length;let lo=Math.floor((y[Math.floor(k*.08)]-4)/25)*25,hi=Math.ceil((y[Math.ceil(k*.96)-1]+4)/25)*25;while(hi-lo<75)lo-=25;lo=Math.max(0,lo);const pas=hi-lo>150?50:25;if(pas===50){lo=Math.floor(lo/50)*50;hi=Math.ceil(hi/50)*50;}
@@ -170,19 +172,19 @@ function approches(v){
   for(const r of [10,20,30]){const x=cx+r*u*k*.7071,y=cy-r*u*k*.7071;c+=rec(x-4,y-9,38,14,PAP)+tx(x,y+2,`${r} ${TeeU.u}`);}
   for(const t of A){const r=Math.hypot(t.app.x,t.app.y),z=r>B?B/r:1,e=t.app.q==='green'?INK:VER,x=cx+t.app.x*z*k,y=cy-t.app.y*z*k;c+=z<1?creux(x,y,2.8,e):car(x,y,3,e);}
   c+=tx(cx,cy-ry-8,tt('long'),'middle')+tx(cx,cy+ry+16,tt('court'),'middle')+tx(0,cy+4,tt('gauche'))+tx(L,cy+4,tt('droite'),'end');
-  return h2(tt('Approches'),`<small>${ttcn('club',A.length,'{n} coup','{n} coups')}</small>`)+`<div class="mbG">${grand(q[0],tt('Green'))}${grand(q[1],tt('Court'))}${grand(q[2],tt('Côtés'))}${grand(q[3],tt('Long'))}</div>`
+  return `<div class="mbG">${grand(q[0],tt('Green'))}${grand(q[1],tt('Court'))}${grand(q[2],tt('Côtés'))}${grand(q[3],tt('Long'))}</div>`
     +svg(H,c,{alt:tt('Où finissent tes approches autour du drapeau')});}
 
 /* ---------- 5 · clubs ---------- */
 function clubs(v){
-  const R=parClub(v.ts);if(!R.length)return h2(tt('Clubs'))+`<p class="mbV">${tt('Choisis le club de chaque coup : sa distance s’affichera ici.')}</p>`;
+  const R=parClub(v.ts);if(!R.length)return `<p class="mbV">${tt('Choisis le club de chaque coup : sa distance s’affichera ici.')}</p>`;
   const u=U(),lw=Math.round((L+22)*(L<280?.3:.4)),mx=Math.max(...R.map(r=>r.mx))/u*1.03,X=m=>m/mx*lw,T=[100,200,300].filter(t=>t<mx),H=48,cid=V.club;
   // l'échelle : le chiffre sous son trait, l'unité une fois au bout ; trop serrés, on en saute
   const saut=Math.ceil(27/Math.max(1,X(100))),ax=T.map((t,i)=>(T.length-1-i)%saut?'':tx(X(t),12,t,'middle')).join('')+(T.length?tx(X(T.at(-1))+14,12,TeeU.u):'');
   const li=(r,i)=>{const nx=R[i+1],e=nx?(r.m-nx.m):0,o=cid===r.c&&r.L.length>1,y=H/2;
     const c=T.map(t=>`<path d="M${Math.round(X(t))+.5} 0V${H}" stroke="${FIL}"/>`).join('')+`<path d="M.5 0V${H}" stroke="rgba(43,42,38,.42)"/>`+rec(0,y-6,X(r.m/u),12,INK)+`<path d="M${f1(X(r.m/u))} ${y+.5}H${f1(X(r.mx/u))}m0 -4.5v9" fill="none" stroke="${INK}"/>`;
     return `<button type="button" class="mbR mbC" data-a="club" data-v="${r.c}" aria-expanded="${o}"${r.L.length>1?'':' disabled'}><span>${esc(CLUB[r.c]?.nom||r.c)}</span><span>${svg(H,c,{w:lw})}</span><span>${TeeU.f(r.m)}</span>${e>18&&!o?`<em>${tt('Écart {0}',TeeU.f(e))}</em>`:''}</button>`+(o?unClub(r):'');};
-  return h2(tt('Clubs'))+`<div class="mbTb mbCl"><div class="mbC mbCh"><span></span><span>${svg(22,ax,{w:lw})}</span><span></span></div>${R.map(li).join('')}</div>`
+  return `<div class="mbTb mbCl"><div class="mbC mbCh"><span></span><span>${svg(22,ax,{w:lw})}</span><span></span></div>${R.map(li).join('')}</div>`
     +`<p class="mbLg"><span><i class="b"></i>${tt('Moyenne')}</span><span><i class="l"></i>${tt('Plus long coup')}</span></p>`;}
 function unClub(r){const u=U(),P=r.L.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-30).map(s=>({v:s.m/u,d:s.date,t:`<b>${TeeU.f(s.m)}</b> · ${jour(s.date)}`}));
   return `<div class="mbO">${titre(P.length>2?epais(10):'',r.L.length>P.length?tt('{0} derniers coups',P.length):ttcn('club',P.length,'{n} coup','{n} coups'),'cl')}${courbe('cl',P,{m:10,min:5,g:36,alt:CLUB[r.c]?.nom||r.c})}</div>`;}
@@ -197,23 +199,26 @@ function parTrou(cid){const T=D.parties.filter(p=>p.cid===cid),par=PARCOURS[cid]
   return par.map((p,i)=>{const n=i+1,S=T.flatMap(x=>x.finis.filter(f=>f.n===n).map(f=>f.s)),J=T.flatMap(x=>x.trous.filter(t=>t.n===n)),s=stats(J),m=moy(S),D1=J.filter(t=>t.fw!=null);
     return {n,par:p,S,J,m,e:m==null?null:m-p,fw:D1.length?`${D1.filter(t=>t.fw).length}/${D1.length}`:'–',gir:J.length?`${J.filter(t=>t.gir).length}/${J.length}`:'–',putts:s.putts,drive:s.drive};});}
 function trous(){
-  const {G,cid}=golfTrous();if(!cid)return '';
-  const choix=G.length>1&&!V.golf,ou=V.menu==='gt'&&choix,nb=D.parties.filter(p=>p.cid===cid&&p.finis.length).length;
-  return h2(tt('Trous'),choix?`<button type="button" class="mbLk" data-a="menu" data-v="gt" aria-expanded="${ou}">${esc(nomParcours(cid))}${CHB}</button>`:`<small>${esc(nomParcours(cid))}</small>`)
-    +(ou?`<div class="mbO mbM">${G.map(g=>`<button type="button" class="mbR mbOp" data-a="gt" data-v="${g}" aria-pressed="${g===cid}"><span>${esc(nomParcours(g))}</span><span></span></button>`).join('')}</div>`:'')
-    +titre(tt('Coups perdus par trou'),ttn(nb,'{n} partie','{n} parties'))+`<div id="mbTr">${leTrou(cid)}</div>`;}
-function leTrou(cid){
-  const R=parTrou(cid),jou=R.filter(r=>r.e!=null);if(!jou.length)return '';
-  let n=V.trou[cid];if(!R[n-1]||R[n-1].e==null)n=jou.reduce((a,r)=>r.e>a.e?r:a).n; // d'office : le trou qui coûte le plus cher
-  const r=R[n-1],signe=x=>x.e!=null&&rond(x.e,1)>=1?' r':'';
-  return barres(R,n)+carteEtChiffres(cid,r)
+  const {G,cid}=golfTrous();if(!cid)return '';const R=parTrou(cid),jou=R.filter(r=>r.e!=null),n=leTrou(cid,R);if(!n)return '';
+  const choix=G.length>1&&!V.golf,ou=V.menu==='gt'&&choix,signe=x=>x.e!=null&&rond(x.e,1)>=1?' r':'';
+  return (choix?`<div class="mbFm"><button type="button" class="mbGf" data-a="menu" data-v="gt" aria-expanded="${ou}">${esc(nomParcours(cid))}${CHB}</button>${ou?`<div class="mbO mbM">${G.map(g=>`<button type="button" class="mbR mbOp" data-a="gt" data-v="${g}" aria-pressed="${g===cid}"><span>${esc(nomParcours(g))}</span><span></span></button>`).join('')}</div>`:''}</div>`:'')
+    +ligne(jou)+`<div id="mbTr">${carteEtChiffres(cid,R[n-1])}</div><button type="button" class="mbPl" data-a="tous" data-v="" aria-expanded="${V.tous}">${tt('Tous les trous')}${CHB}</button><div class="mbTa"${V.tous?' style="height:auto"':''}>`
     +`<div class="mbTb mbTs"><div class="mbH mbI"><span>${tt('Trou')}</span><span>${tt('Par')}</span><span>${tt('Moy.')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
-    +R.map(x=>`<button type="button" class="mbR mbI" data-a="trou" data-v="${x.n}" aria-pressed="${x.n===n}"${x.e==null?' disabled':''}><span>${x.n}</span><span>${x.par}</span><span>${nf(x.m,1)}</span><span class="${signe(x)}">${sg(x.e,1)}</span><span>${x.fw}</span><span>${x.gir}</span><span>${nf(x.putts,1)}</span></button>`).join('')+'</div>';}
-// une barre par trou : le doigt choisit le trou
-function barres(R,sel){const mx=Math.max(.5,...R.map(r=>r.e||0)),mn=Math.min(0,...R.map(r=>r.e||0)),pas=L/R.length,lb=Math.min(22,pas-6),u=84/(mx-mn),b=22+mx*u,bas=b-mn*u,h=bas+26;
-  return svg(h,R.map((r,i)=>{const x=pas*(i+.5),on=r.n===sel,H=r.e==null?0:Math.max(1.5,Math.abs(r.e)*u),nt=r.e<0&&r.e!=null;
-    return (r.e==null?'':rec(x-lb/2,nt?b:b-H,lb,H,on?INK:PALE))+(on?tx(Math.max(16,Math.min(L-16,x)),(nt?b:b-H)-6,sg(r.e,1),'middle','g')+rec(x-Math.min(9,pas/2),bas+6,Math.min(18,pas),18,INK):'')+tx(x,bas+19,r.n,'middle',on?'w':r.e==null?'p s':'s');}).join('')+hor(0,L,b,INK),
-    {cl:'mbBa',at:` data-n="${R.length}"`,alt:tt('Coups perdus par trou')});}
+    +R.map(x=>`<button type="button" class="mbR mbI" data-a="trou" data-v="${x.n}" aria-pressed="${x.n===n}"${x.e==null?' disabled':''}><span>${x.n}</span><span>${x.par}</span><span>${nf(x.m,1)}</span><span class="${signe(x)}">${sg(x.e,1)}</span><span>${x.fw}</span><span>${x.gir}</span><span>${nf(x.putts,1)}</span></button>`).join('')+'</div></div>';}
+// le trou montré : celui qu'on a choisi, d'office celui qui coûte le plus cher ; 0 si aucun trou n'est joué
+function leTrou(cid,R=parTrou(cid)){const jou=R.filter(r=>r.e!=null),n=V.trou[cid];return !jou.length?0:R[n-1]&&R[n-1].e!=null?n:jou.reduce((a,r)=>r.e>a.e?r:a).n;}
+// la ligne des trous joués : la barre (les coups perdus) et son numéro ne font qu'un, et la ligne défile sous le doigt
+const PAS=48;
+function ligne(jou){const mx=Math.max(1,...jou.map(r=>r.e)),mn=Math.min(0,...jou.map(r=>r.e)),u=66/(mx-mn),z0=20+mx*u;
+  return `<div class="mbLi" role="group" aria-label="${tt('Coups perdus par trou')}"><i class="rd"></i><i class="dz" style="top:${f1(z0)}px"></i><div class="bd">${jou.map(r=>{const h=Math.max(1.5,Math.abs(r.e)*u),y=r.e<0?z0:z0-h;
+    return `<button type="button" data-a="trouL" data-v="${r.n}" aria-label="${tt('Trou')} ${r.n} : ${sg(r.e,1)}"><s style="top:${f1((r.e<0?z0:z0-h)-17)}px">${sg(r.e,1)}</s><u style="top:${f1(y)}px;height:${f1(h)}px"></u><b>${r.n}</b></button>`;}).join('')}</div></div>`;}
+// le trou sous le rond : sa colonne passe au noir tout de suite, sa carte vient quand la ligne s'arrête
+function brancherLigne(){const b=page().querySelector('.mbLi .bd');if(!b)return;const {cid}=golfTrous(),B=[...b.children];let n=leTrou(cid),tm=0;
+  const marque=()=>{B.forEach(x=>{const on=+x.dataset.v===n;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});page().querySelectorAll('.mbTs button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===n));};
+  marque();b.scrollLeft=B.findIndex(x=>+x.dataset.v===n)*PAS;let vu=n;
+  b.onscroll=()=>{const e=$('mbTr'),k=+B[Math.max(0,Math.min(B.length-1,Math.round(b.scrollLeft/PAS)))].dataset.v;if(k!==n){n=k;marque();e.classList.add('x');window.teeTic?.();}
+    clearTimeout(tm);tm=setTimeout(()=>{if(!e.isConnected)return;if(n!==vu){vu=n;V.trou[cid]=n;e.innerHTML=carteEtChiffres(cid,parTrou(cid)[n-1]);}e.classList.remove('x');},130);};}
+function allerTrou(n){const b=page().querySelector('.mbLi .bd'),i=[...b.children].findIndex(x=>+x.dataset.v===n);if(i>=0)b.scrollTo({left:i*PAS,behavior:calme()?'auto':'smooth'});}
 function carteEtChiffres(cid,r){
   const J=r.J,d=J.length?J.at(-1).depart:'white',pl=plan(cid,r.n,d),u=U(),long=r.par>3,wm=Math.round((L+22)*.565),wd=L+22-wm-10,H=Math.max(388,Math.round(L*1.33));
   const C=[[tt('Par'),r.par],[tt('Moyenne'),nf(r.m,1)],[tt('Meilleur'),Math.min(...r.S)],...(long?[[tt('Fairway'),r.fw]]:[]),[tt('Green'),r.gir],[tt('Putts'),nf(r.putts,1)],...(long?[[tt('Drive'),r.drive==null?'–':TeeU.f(r.drive)]]:[])];
@@ -237,16 +242,32 @@ const COUL={water:'#c6d3cf',fairway:'#e0d6bd',tee:'#e0d6bd',bunker:'#f5efdf',gre
 const terrain=(pl,f)=>pl.zones.map(z=>`<path d="M${z.p.map(p=>f(p).map(f1).join(' ')).join('L')}Z" fill="${COUL[z.k]}" stroke="${INK}" stroke-linejoin="round"/>`).join('');
 
 /* ---------- la page ---------- */
-const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,re:lesRecords,je:jeu,de:departs,ap:approches,cl:clubs,tr:trous};
+const BLOCS={sc:v=>filtres(v)+score(v),pa:parties,je:jeu,de:departs,ap:approches,cl:clubs,tr:trous};
+const SUJETS=()=>[['pa',tt('Parties')],['je',tt('Jeu')],['de',tt('Départs')],['ap',tt('Approches')],['cl',tt('Clubs')],['tr',tt('Trous')]];
+const RIEN={de:v=>!stats(v.tw).drives.length,ap:v=>!stats(v.tw).approches.length,tr:()=>{const {cid}=golfTrous();return !cid||!leTrou(cid);}}; // un sujet qui n'a rien à montrer ne se montre pas
 // redessine un bloc (ou tous) ; la ligne touchée reste sous le doigt et garde le focus
-function dessiner(ids,garde){
+function dessiner(ids,garde,joue){
   const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
   const cle=garde&&garde.dataset.a?`[data-a="${garde.dataset.a}"][data-v="${garde.dataset.v||''}"]`:'',av=garde?garde.getBoundingClientRect().top:0;
   if(!D.parties.length){vide(d);return;}
-  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button></p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+Object.keys(BLOCS).map(k=>`<section id="mb-${k}"></section>`).join('');
-  const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;try{e.innerHTML=BLOCS[k](v);}catch(x){e.innerHTML='';console.error(x);}}
+  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button></p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+'<section id="mb-sc"></section>'
+    +SUJETS().map(([k,t])=>{const o=V.ouv.includes(k);return `<section class="mbSu"><button type="button" class="mbSt" data-a="sujet" data-v="${k}" aria-expanded="${o}" aria-controls="mb-${k}"><i></i><span>${t}</span>${CHB}</button><div class="mbCt${o?' o':''}"${o?' style="height:auto"':''}><div id="mb-${k}"></div></div></section>`;}).join('');
+  const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;if(k!=='sc')e.closest('.mbSu').hidden=!!RIEN[k]?.(v);
+    if(k!=='sc'&&!V.ouv.includes(k)){e.innerHTML='';continue;} // un sujet fermé se dessine quand on l'ouvre
+    try{e.innerHTML=BLOCS[k](v);if(k==='tr')brancherLigne();if(k==='pa')brancherHeures(joue);}catch(x){e.innerHTML='';console.error(x);}}
   if(cle){const b=d.querySelector(cle);if(b){const y=b.getBoundingClientRect().top-av;if(Math.abs(y)>1)pk.scrollTop+=y;b.focus({preventScroll:true});}}
 }
+function brancherHeures(joue){const e=page().querySelector('.mbHe'),p=e&&D.parties.find(p=>p.id===V.partie);if(p)poser(e,surHeures(p),L,joue);}
+/* Un sujet s'ouvre et se referme seul, les autres ne bougent pas. Ouvert en bas de l'écran, il monte juste assez pour se montrer. */
+const FINIR={};
+function sujet(k){FINIR[k]?.();const b=page().querySelector(`.mbSt[data-v="${k}"]`),C=b.nextElementSibling,pk=$('pick'),o=!V.ouv.includes(k),h0=C.offsetHeight;
+  V.ouv=o?[...V.ouv,k]:V.ouv.filter(x=>x!==k);b.setAttribute('aria-expanded',o);let h1=0;
+  if(o){C.classList.add('o');C.style.height='auto';dessiner([k]);h1=C.offsetHeight;}else{C.classList.remove('o');C.style.visibility='visible';}
+  const y=b.getBoundingClientRect().top-pk.getBoundingClientRect().top,y0=pk.scrollTop,m=o&&y>pk.clientHeight*.4?Math.min(y-90,Math.max(0,y+b.offsetHeight+h1-pk.clientHeight+24)):0;
+  let id=0;const fin=()=>{cancelAnimationFrame(id);delete FINIR[k];C.style.visibility='';C.style.height=o?'auto':'0px';if(!o)$('mb-'+k).innerHTML='';};
+  if(calme()){fin();if(m)pk.scrollTop=y0+m;return;}
+  C.style.height=h0+'px';FINIR[k]=fin;const t0=performance.now();
+  (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;C.style.height=h0+(h1-h0)*e+'px';if(m)pk.scrollTop=y0+m*e;if(x<1)id=requestAnimationFrame(im);else fin();})(t0);}
 function vide(d,ko){d.querySelector('.mbC0').innerHTML=D.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
   :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p>`;}
 const ATTENTE=()=>`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`;
@@ -264,10 +285,15 @@ const deplier=e=>{if(!e||calme())return;const h=e.offsetHeight;e.animate([{heigh
 
 // tout se touche ici : chaque bouton porte son action (data-a) et sa valeur (data-v)
 const ACTES={
-  menu(v,b){V.menu=V.menu===v?null:v;dessiner(v==='gt'?['tr']:['sc'],b);deplier(page().querySelector('.mbM'));},
-  golf(v){V.golf=v||null;V.menu=null;V.partie=undefined;V.toutes=false;dessiner();},
-  n(v){V.n=/^\d+$/.test(v)?+v:v;V.menu=null;dessiner();},
-  partie(v,b){const o=V.partie===v;V.partie=o?null:v;dessiner(['pa'],b);if(!o)deplier($('mb-pa').querySelector('.mbO'));},
+  menu(v,b){if(V.menu===v)return fermerMenu();V.menu=v;dessiner(v==='gt'?['tr']:['sc'],b);
+    const m=page().querySelector('.mbM');if(!m)return;if(v==='n')m.classList.add('d');if(!calme())m.animate([{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.9,.3,1)'});},
+  sujet(v){sujet(v);},
+  tous(v,b){const e=b.nextElementSibling;V.tous=!V.tous;b.setAttribute('aria-expanded',V.tous);const h=V.tous?e.firstElementChild.offsetHeight+30:0;if(calme()){e.style.height=V.tous?'auto':'0px';return;}
+    e.getAnimations().forEach(a=>a.cancel());const h0=e.offsetHeight;e.style.height=V.tous?'auto':'0px';e.animate([{height:h0+'px'},{height:h+'px'}],{duration:400,easing:DOUX});},
+  golf(v){fermerMenu(()=>{V.golf=v||null;V.partie=null;V.toutes=false;fondre();});},
+  n(v){fermerMenu(()=>{V.n=/^\d+$/.test(v)?+v:v;fondre();});},
+  partie(v,b){const o=V.partie===v,av=$('mb-pa').querySelector('.mbO'),suite=()=>{V.partie=o?null:v;dessiner(['pa'],b,true);if(!o){const e=$('mb-pa').querySelector('.mbO');monterVers(e?.previousElementSibling,e);deplier(e);}};
+    if(o&&av)replier(av,suite);else suite();},
   effacer(v){const p=D.parties.find(p=>p.id===v);if(!p)return;
     const demander=t=>teeConfirme(tt('Supprimer cette partie'),t,tt('Supprimer'),async()=>{const {effacer}=await import('./mesparties.js');if(!await effacer(p))demander(tt('Suppression impossible (pas de réseau ?). Réessaie.'));});
     demander(tt('La partie, ses coups et ses statistiques seront effacés.'));},
@@ -275,12 +301,21 @@ const ACTES={
   coups(v){import('./mesparties.js').then(m=>m.ouvrir(v));},
   jeu(v,b){const o=V.jeu===v;V.jeu=o?null:v;dessiner(['je'],b);if(!o)deplier($('mb-je').querySelector('.mbO'));},
   club(v,b){const o=V.club===v;V.club=o?null:v;dessiner(['cl'],b);if(!o)deplier($('mb-cl').querySelector('.mbO'));},
-  gt(v){V.gt=v;V.menu=null;dessiner(['tr']);},
-  trou(v){choisirTrou(+v);$('mb-tr').scrollIntoView({behavior:calme()?'auto':'smooth'});},
+  gt(v){fermerMenu(()=>{V.gt=v;dessiner(['tr']);});},
+  trou(v){allerTrou(+v);const pk=$('pick');pk.scrollTo({top:pk.scrollTop+page().querySelector('.mbLi').getBoundingClientRect().top-pk.getBoundingClientRect().top-110,behavior:calme()?'auto':'smooth'});},
+  trouL(v){allerTrou(+v);},
   exemple(){montrerExemple();},
   parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
   retour(){fermer();}};
-function choisirTrou(n){const {cid}=golfTrous();if(V.trou[cid]===n)return;V.trou[cid]=n;const e=$('mbTr');if(e)e.innerHTML=leTrou(cid);}
+// le menu se referme en s'effaçant, puis la suite se dessine
+function fermerMenu(suite){const m=page()?.querySelector('.mbM'),k=V.menu,fin=()=>{V.menu=null;if(suite)suite();else dessiner(k==='gt'?['tr']:['sc']);};if(!m||calme())return fin();
+  V.menu=null;m.style.pointerEvents='none';m.animate([{opacity:1},{opacity:0,transform:'scale(.92)'}],{duration:150,fill:'forwards'}).onfinish=fin;}
+function fondre(){dessiner();if(!calme())page().querySelector('.mbC0').animate([{opacity:0},{opacity:1}],{duration:280});}
+// la ligne touchée monte si ce qu'elle ouvre dépasse le bas de l'écran
+function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClientRect().top-pk.getBoundingClientRect().top,bas=y+l.offsetHeight+o.offsetHeight+24,m=Math.min(y-96,bas-pk.clientHeight),y0=pk.scrollTop;if(m<=0)return;
+  if(calme()){pk.scrollTop=y0+m;return;}const t0=performance.now();let stop=false;const arret=()=>{stop=true;};pk.addEventListener('pointerdown',arret,{once:true});
+  (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/460)),e=x<.5?4*x**3:1-(2-2*x)**3/2;if(stop)return;pk.scrollTop=y0+m*e;if(x<1)requestAnimationFrame(im);else pk.removeEventListener('pointerdown',arret);})(t0);}
+const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
 const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';};
@@ -296,23 +331,23 @@ function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
   d.addEventListener('click',e=>{if(!avale||e.target.closest('.mbEf'))return;avale=false;e.preventDefault();e.stopPropagation();},true);}
 function brancher(d){
   glisser(d);
-  d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACTES[b.dataset.a](b.dataset.v||'',b);});
-  // les courbes et les barres suivent le doigt ; le défilement vertical reste au téléphone (touch-action)
-  let s=null;const va=e=>{if(s.dataset.c)return suivre(s,e);const n=+s.dataset.n,r=s.getBoundingClientRect(),k=Math.max(1,Math.min(n,Math.ceil((e.clientX-r.left)/r.width*n)));
-    const {cid}=golfTrous();if(D.parties.some(p=>p.cid===cid&&p.finis.some(f=>f.n===k))){choisirTrou(k);s=d.querySelector('.mbBa')||s;}};
-  d.addEventListener('pointerdown',e=>{s=e.target.closest('.mbCo,.mbBa');if(s)va(e);});
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(V.menu&&!e.target.closest('.mbM')&&b?.dataset.a!=='menu')return fermerMenu(); // toucher à côté du menu le referme, rien d'autre
+    if(b&&!b.disabled)ACTES[b.dataset.a](b.dataset.v||'',b);});
+  // les courbes suivent le doigt ; le défilement vertical reste au téléphone (touch-action)
+  let s=null;const va=e=>suivre(s,e);
+  d.addEventListener('pointerdown',e=>{s=e.target.closest('.mbCo');if(s)va(e);});
   addEventListener('pointermove',e=>{if(s&&e.buttons)va(e);});
   for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{s=null;});}
 // l'app se recharge (revoir un trou, changer de langue) : au retour, nav.js rouvre la page et elle se retrouve comme on l'avait laissée
 addEventListener('pagehide',()=>{if(!page()||page().hidden||D?.exemple)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
-function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,m.V);return m.y||0;}}catch(e){}return 0;}
+function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,NEUF(),m.V);return m.y||0;}}catch(e){}return 0;}
 
 async function relire(y){
   const t=++tour,r=await charger();if(t!==tour||!r)return;if(D?.exemple){if(!r.parties.length)return;sansExemple();}
   const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
   const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
 let arrive=0; // l'heure où le titre sera en haut du trait : rien ne sort avant
-const entrer=c=>{const t=Math.max(0,arrive-performance.now());if(!calme())sortir([...c.children].slice(0,5),t,70);};
+const entrer=c=>{const t=Math.max(0,arrive-performance.now());if(!calme())sortir([...c.children].slice(0,7),t,60);};
 
 const motAccueil=()=>document.querySelector('#pickList [data-act="membre"] .hT');
 export function ouvrir(net){
@@ -330,7 +365,7 @@ export function fermer(net){
 
 addEventListener('tee:unite',()=>dessiner());
 addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});
-addEventListener('tee:efface',e=>{oublier(e.detail);if(V.partie===e.detail)V.partie=undefined;if(page()&&!page().hidden)relire();}); // partie supprimée (mesparties.js)
+addEventListener('tee:efface',e=>{oublier(e.detail);if(V.partie===e.detail)V.partie=null;if(page()&&!page().hidden)relire();}); // partie supprimée (mesparties.js)
 addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){sansExemple();D=null;sig='';Object.assign(V,NEUF());}
   if(!page()||page().hidden)return;if(!p)fermer(true);else dessiner();});
 {let l=innerWidth;addEventListener('resize',()=>{if(innerWidth!==l){l=innerWidth;dessiner();}});}
@@ -343,12 +378,10 @@ function style(){
 .hMb svg{display:block;overflow:visible}.hMb .mbCa{overflow:hidden}
 .hMb svg text{font:500 11px "IBM Plex Mono",monospace;fill:var(--mu)}
 .hMb svg text.g{font-size:13px;fill:var(--ik);paint-order:stroke;stroke:var(--pp);stroke-width:4px;stroke-linejoin:round}.hMb svg text.m{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
-.hMb svg text.s{font-size:10px}.hMb svg text.w{font-size:10px;fill:var(--pp)}.hMb svg text.p{opacity:.45}
-.mbCo,.mbBa{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
-.hMb h2{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:60px 0 0;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0}
-.hMb h2 small{white-space:nowrap}.hMb h2 small,.home .hMb .mbLk{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.hMb svg text.s{font-size:10px}.hMb svg text.p{opacity:.45}
+.mbCo{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.home .hMb .mbLk{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .home .hMb .mbLk{display:inline-flex;align-items:center;gap:6px;margin:-16px 0;padding:16px 0 16px 12px;white-space:nowrap}
-.hMb h2 .mbLk{align-self:center}
 .hMb .ch{flex:none;transition:transform .2s ease-out}.hMb [aria-expanded="true"] .ch{transform:rotate(180deg)}
 .mbT{display:flex;justify-content:space-between;align-items:center;gap:12px;height:16px;margin:22px 0 10px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
 .mbT>span:first-child{display:flex;align-items:center;color:var(--ik)}
@@ -359,13 +392,40 @@ function style(){
 .home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:0 16px;border-radius:22px!important;background:var(--gr);font:500 15px/1 var(--sf);letter-spacing:0;text-transform:none}
 .home .hMb .mbF>:first-child{flex:1}
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hMb .mbM{margin:8px 0 0;overflow:hidden;border-radius:26px;background:rgba(252,248,238,.97);box-shadow:0 10px 30px rgba(43,42,38,.16)}
+.mbFm{position:relative;z-index:4}.hMb .mbM{position:absolute;z-index:6;left:0;top:52px;min-width:min(270px,100%);max-width:100%;max-height:min(420px,60vh);overflow-y:auto;transform-origin:20% 0;margin:0;border-radius:26px;background:#fcf8ee;box-shadow:0 10px 30px rgba(43,42,38,.16)}
 .mbGl{position:relative;overflow:hidden}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
 .home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--rg);color:#fff}
+.hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
+/* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert */
+.mbSu{position:relative}#mb-sc+.mbSu{margin-top:30px}
+.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;font:600 24px/1.1 "IBM Plex Sans Condensed",sans-serif}
+.mbSt span{transition:opacity .2s}.mbSt:active span{opacity:.55}.hMb .mbSt .ch{width:18px;height:18px;stroke-width:2;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.mbSt i{position:absolute;left:-25.5px;top:50%;box-sizing:border-box;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pp);border:1px solid var(--ik);transition:background .25s,border-color .25s,transform .3s}
+.mbSt[aria-expanded="true"] i{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
+.mbCt{height:0;overflow:hidden;visibility:hidden;margin:0 -24px 0 -32px;padding:0 24px 0 32px}.mbCt.o{visibility:visible}.mbCt>div{padding:2px 0 26px;opacity:0;transition:opacity .28s}.mbCt.o>div{opacity:1}
+.mbCt .mbTb:first-child{margin-top:8px}.mbCt .mbG{margin-top:10px}
+/* la ligne des trous */
+.mbLi{position:relative;height:150px;margin:4px -24px 0 -21px}.mbLi .bd{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 24px);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.mbLi .bd::-webkit-scrollbar{display:none}
+.home .hMb .mbLi button[aria-pressed]{background:none!important}.home .hMb .mbLi button{position:relative;flex:none;width:48px;height:150px;scroll-snap-align:center}
+.mbLi b{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:500 18px/28px var(--sf);transition:color .2s}.mbLi .on b{color:var(--cp);font-weight:600}
+.mbLi u{position:absolute;left:14px;width:20px;background:#b9b09b;transition:background .2s}.mbLi .on u{background:var(--ik)}
+.mbLi s{position:absolute;left:0;right:0;text-align:center;text-decoration:none;font:600 13px/1 "IBM Plex Mono",monospace;opacity:0;transition:opacity .2s}.mbLi .on s{opacity:1}
+.mbLi .dz{position:absolute;left:0;right:0;height:1px;background:var(--ik)}.mbLi .rd{position:absolute;left:50%;bottom:2px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--ik)}
+#mbTr{transition:opacity .16s}#mbTr.x{opacity:0}#mbTr .mbD{border:0;box-shadow:none;padding-top:6px}
+.home .hMb .mbPl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:20px 0 0;border-radius:24px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.mbTa{height:0;overflow:hidden;margin-left:-22px;padding-left:22px}
+.home .hMb .mbGf{display:inline-flex;align-items:center;gap:8px;height:40px;margin:4px 0 0;padding:0 16px;border-radius:20px!important;background:var(--gr);font:500 15px var(--sf)}
+/* une partie ouverte, au fil des heures (courbe.js) */
+.mbHe{position:relative;-webkit-user-select:none;user-select:none}.mbHe canvas{display:block;margin:-6px 0 0 -21px}.mbHe .tr{display:block;margin:2px 0 26px;font:600 20px/1 "IBM Plex Sans Condensed",sans-serif}
+.hMb .mbHe .gr text{letter-spacing:.02em}.hMb .mbHe .gr text:not([text-anchor]){text-transform:uppercase;letter-spacing:.06em}
+.mbHe .pi{position:relative;height:52px;margin:22px 0 0;border-radius:26px;background:var(--gr);touch-action:none;cursor:grab;outline-offset:3px}
+.mbHe .pi b{position:absolute;top:4px;height:44px;border-radius:22px;background:var(--ik);color:var(--cp);font:600 16px/44px var(--sf);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
+.mbHe .pi.on{cursor:grabbing}.mbHe .pi.on b{transform:scale(1.1);box-shadow:0 6px 18px rgba(43,42,38,.3)}
+.mbBx{display:flex;gap:10px;padding:16px 0 4px}.home .hMb .mbBx button{height:46px;padding:0 20px;border-radius:23px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.home .hMb .mbBx .p{flex:1;background:var(--ik)!important;color:var(--cp)}.home .hMb .mbBx .s{color:var(--rg)}
+.mbGl.on::before{content:"";position:absolute;z-index:3;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}.hMb .mbGl.on{overflow:visible;clip-path:inset(0 0 0 -6px)}
 /* le grand chiffre */
 .mbN{display:flex;align-items:flex-end;gap:16px;margin:34px 0 0}
 .mbN b{flex:none;margin-left:-4px;font:600 108px/.74 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em}
-.mbN p{margin:0 0 6px;font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}.mbN p span{display:block;color:var(--mu)}
+.mbN p{margin:0 0 6px;font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}
 .mbN~.mbT{margin-top:34px}
 /* les tableaux : doubles filets, colonnes, une ligne = un bouton */
 .mbTb{position:relative;margin:20px 0 0 -22px;padding:2px 0;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
@@ -411,6 +471,6 @@ function style(){
 .mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbX{margin:14px 0 18px}.home .hMb .mbX .mbLk{letter-spacing:.08em;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
 .home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}.home .hMb .mbBt.g{border:1px solid var(--ik);background:none;color:var(--ik)}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
-@media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s,.hMb svg text.w{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
+@media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s{font-size:8.5px}.mbH{font-size:8.5px;letter-spacing:0}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
 .mbN b{font-size:92px}.mbG b{font-size:22px}.home .hMb .mbF>*{gap:6px;padding:0 12px;font-size:14px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;
   document.head.appendChild(s);}

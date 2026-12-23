@@ -45,7 +45,8 @@ export const trait=(a,b,k=1,{e=1.5,col=IK,tirets}={})=>{if(k<=0)return;c.beginPa
 // une ligne fine posée sur un point entier, qui se trace de gauche à droite
 export const filet=(x,y,w,k=1,col=IK,e=1)=>{c.fillStyle=col;c.fillRect(x,Math.round(y),w*k,e);};
 export const double=(x,y,w,k=1)=>{filet(x,y,w,k);filet(x,y+3,w,k);};
-const police=(s,w,f)=>`${f?600:w} ${s}px ${f?SERRE:MONO}`;
+// f : 1 = les titres (Barlow), 'sf' = ce qui se touche, l'écriture de l'iPhone
+const SYS='-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif',police=(s,w,f)=>f==='sf'?`${w} ${s}px ${SYS}`:`${f?600:w} ${s}px ${f?SERRE:MONO}`;
 export function mot(x,y,txt,{s=13,col=IK,w=500,f,k=0,r,m}={}){ // y : la ligne d'écriture ; r calé à droite, m centré, k interlettrage
   c.font=police(s,w,f);c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign='left';txt=String(txt);
   if(!k){const l=c.measureText(txt).width;c.fillText(txt,r?x-l:m?x-l/2:x,y);return l;}
@@ -56,9 +57,9 @@ export const large=(txt,{s=13,w=500,f,k=0}={})=>{c.font=police(s,w,f);txt=String
 export function roule(t,E,x,y,o={},d=.42){const s=o.s||13,h=s*1.5;let i=0;while(i+1<E.length&&t>=E[i+1][0])i++;const k=i?va(t,E[i][0],E[i][0]+d):1,g=o.ecrire||mot;
   cadre(o.r?x-W:o.m?x-W/2:x-2,y-s*1.12,W,h,()=>{if(k<1)g(x,y-h*k,E[i-1][1],{...o,...E[i-1][2]});g(x,y+h*(1-k),E[i][1],{...o,...E[i][2]});});}
 // un nombre dont chaque chiffre est une roue, comme un compteur : il s'arrête toujours droit sur un entier, et la retenue entraîne la roue d'à côté
-export function compteur(x,y,v,s=58,col=PP,w=500){v=Math.max(0,v);const l=s*.573,h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w);c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=col;
+export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=s*(f?.62:.573),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign=f?'center':'left';c.textBaseline='alphabetic';c.fillStyle=col;const o=f?l/2:0;
   cadre(x-2,y-s*.86,l*(N+.3)+4,s*1.02,()=>{for(let i=0;i<N;i++){const u=10**(N-1-i),d=Math.floor(n/u)%10,r=n%u===u-1?k:0,vide=u>1&&n<u; // un zéro devant ne s'écrit pas
-    if(r<1&&!vide)c.fillText(d,x+i*l,y-r*h);if(r>0)c.fillText((d+1)%10,x+i*l,y+(1-r)*h);}});return l*N;}
+    if(r<1&&!vide)c.fillText(d,x+o+i*l,y-r*h);if(r>0)c.fillText((d+1)%10,x+o+i*l,y+(1-r)*h);}});return l*N;}
 
 /* ---------- le parcours ---------- */
 const FA='#e0d6bd',BU='#f7f1e2',GR='#cbbf98',AR='#cdceb2',EA='#cfd8d3';
@@ -103,15 +104,28 @@ export function doigt(t,D,clair){for(const d of D){const h=d.h||.16,a=d.t,z=a+h;
     rond(x,y,(17-4*ec)*k,clair?'rgba(236,228,210,.38)':'rgba(43,42,38,.2)',clair?PP:'rgba(43,42,38,.6)',1.5);}}
 
 /* ---------- l'écran de jeu ---------- */
+// les boutons de l'iPhone : un rectangle arrondi, et la capsule de choix dont la pastille claire glisse (pos : 0 = premier choix)
+export const arrondi=(x,y,w,h,fond,trait,r=14,e=1)=>{c.beginPath();c.roundRect?c.roundRect(x+e/2,y+e/2,w-e,h-e,Math.max(0,Math.min(r,w/2,h/2))):c.rect(x+e/2,y+e/2,w-e,h-e);if(fond){c.fillStyle=fond;c.fill();}if(trait){c.strokeStyle=trait;c.lineWidth=e;c.stroke();}};
+export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arrondi(x,y,w,h,'rgba(43,42,38,.09)',null,r,0);c.save();c.shadowColor='rgba(43,42,38,.22)';c.shadowBlur=5;c.shadowOffsetY=1.5;arrondi(x+2+l*pos,y+2,l,h-4,'#fffdf6',null,r-2,0);c.restore();
+  N.forEach((n,i)=>{const X=x+2+l*(i+.5);dessin?dessin(X,i,n):mot(X,y+h/2+4.7,n,{s:13.5,w:600,f:'sf',m:1});});}
 // l'étiquette du haut, qui se déroule depuis la gauche
-export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map(q=>q.l||large(q.t.toUpperCase(),{s:10.5,k:.12})+20+(q.rond?15:0)),w=l.reduce((a,b)=>a+b,0);
-  cadre(x,y,w*k+(k<1?0:1),h,()=>{boite(x,y,w,h,PP);let X=x;L.forEach((q,i)=>{if(i)filet(X,y,1,1,IK,h);let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=15;}q.dessin?q.dessin(g,y+h/2+3.7):cap(g,y+h/2+3.7,q.t,{s:10.5,k:.12});X+=l[i];});});boite(x,y,w*k,h,null,IK);}
-export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;boite(x,y,34,34,PP,IK);for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
-// le panneau sombre : la distance, l'appui long qui le remplit (plein), et « coup noté » qui prend sa place par le dessous (note : 0 à 1) ; monte : la distance arrive par le bas
-export function panneau(y,h,val,unite,{plein=0,note=0,titre='',fin,reste=1,dx=0,monte=1,T}={}){c.save();c.translate(dx,0);cadre(0,y,W,h,()=>{boite(0,y,W,h,IK);if(plein>0){c.fillStyle=AC;c.fillRect(0,y,W*plein,h);}
-    const g=h*(1-monte)-h*note;if(note<1){const l=compteur(18,y+66+g,val);mot(18+l+9,y+66+g,unite,{s:18,col:plein>.3?PP:GRIS});cap(19,y+96+g,T.drapeau,{col:plein>.2?PP:GRIS});}
-    if(note>0){const Y=y+h*(1-note);cap(19,Y+26,titre,{col:PP});const l=compteur(18,Y+71,fin,38);mot(18+l+7,Y+71,unite,{s:14,col:GRIS});cap(W-18,Y+70,T.drapeau,{col:GRIS,r:1});boite(18,Y+h-50,W-36,34,null,PP);cap(30,Y+h-29,T.annuler,{col:PP});c.fillStyle=AC;c.fillRect(19,Y+h-19,(W-38)*reste,2);}});c.restore();}
-export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;boite(x+e,y+e,w-2*e,h-2*e,noir?IK:PP,IK);const col=noir?PP:IK,l=large(txt.toUpperCase(),{s:11,k:.18})+(fleche?34:0);cap(x+w/2-l/2,y+h/2+4,txt,{s:11,k:.18,col});
+export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
+  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
+export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
+// le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
+// il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup). note (0 à 1) : « Annuler » prend la place de la piste.
+// monte : le panneau arrive par le bas ; piste : à 0, la distance seule
+export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
+    c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
+    const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});mot(W-18,Y+57,note>.5?titre:T.drapeau,{s:12,f:'sf',r:1,col:note>.5?IK:MU,w:note>.5?600:500});
+    if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1),k=1-note;
+    if(note>0){c.globalAlpha=note;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.save();c.beginPath();c.rect(X,B,L*reste,H);c.clip();arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.restore();mot(X+L/2,B+R+5.3,T.annuler,{s:15,w:600,f:'sf',m:1});c.globalAlpha=1;}
+    if(k>0){c.globalAlpha=k;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
+      const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
+      if(pres<1){c.globalAlpha=k*(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:13.5,f:'sf',m:1,col:MU});}
+      if(pres>0){c.globalAlpha=k*pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
+      c.globalAlpha=k;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const o=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(o+s*p,B+R-5);c.lineTo(o+s*(p+4.5),B+R);c.lineTo(o+s*p,B+R+5);c.stroke();}c.globalAlpha=1;}});c.restore();}
+export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
   if(fleche){const X=x+w/2+l/2-24,Y=y+h/2;c.strokeStyle=col;c.lineWidth=1.1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+24,Y);c.moveTo(X+20,Y-4);c.lineTo(X+24,Y);c.lineTo(X+20,Y+4);c.stroke();}};
 export const etoile=(x,y,r,plein,col=AC)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();if(plein>0){c.save();c.clip();c.fillStyle=col;c.fillRect(x-r,y+r-2*r*plein,2*r,2*r);c.restore();}c.strokeStyle=col;c.lineWidth=1.3;c.lineJoin='round';c.stroke();};
 export const toile=()=>c;
