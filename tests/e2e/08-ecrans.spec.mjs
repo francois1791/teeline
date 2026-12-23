@@ -19,7 +19,7 @@ async function contexte(browser, viewport, dsf = 1, extra = {}) {
 const capture = async (page, nom) => {
   const f = path.join(CAPTURES, nom);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  await page.screenshot({ path: f });
+  await page.screenshot({ timeout: 60_000, path: f });
 };
 
 // Boutons visibles plus petits que 44 × 44 points (minimum conseillé par Apple pour le doigt)
