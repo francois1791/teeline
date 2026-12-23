@@ -16,7 +16,7 @@ let enLigne = null, raison = '';
 test.beforeAll(() => {
   try {
     const noms = execFileSync('git', ['-C', BANC, 'ls-tree', '--name-only', 'origin/main'], { encoding: 'utf8' }).split('\n')
-      .filter(f => /^(beta|vendor|fonts|traces)$|\.(html|js|png|webmanifest)$/.test(f));
+      .filter(f => /^(beta|vendor|fonts|traces|langues|img)$|\.(html|js|png|webmanifest)$/.test(f));
     enLigne = fs.mkdtempSync(path.join(os.tmpdir(), 'tee-en-ligne-'));
     const tar = path.join(enLigne, 'code.tar');
     execFileSync('git', ['-C', BANC, 'archive', '-o', tar, 'origin/main', ...noms]);
@@ -102,8 +102,10 @@ test('app principale : de la version en ligne aujourd\'hui à celle-ci, avec une
     await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
     await page.reload(); await expect(page.locator('body')).toHaveClass(/\b(menu|game)\b/, { timeout: 60_000 });
     expect(await page.evaluate(() => Object.keys(localStorage).filter(k => /partie/.test(k)))).toEqual(cle);
+    // la nouvelle version finit de s'installer (elle attend son tour, ou elle a déjà pris la main)
+    await expect.poll(() => page.evaluate(async n => { const r = await navigator.serviceWorker.getRegistration(); return !r.installing && (!!r.waiting || (await caches.keys()).includes(n)); }, nouvelle), { timeout: 60_000 }).toBe(true);
     // fermée puis rouverte : la nouvelle version sert
-    await page.close();
+    await page.close(); await new Promise(r => setTimeout(r, 2000)); // l'ancienne version ne laisse sa place qu'une fois la page vraiment fermée
     let neuve = await site.contexte.newPage(); neuve.on('pageerror', e => erreurs.push(e.message));
     await neuve.goto(`${site.adresse}/`);
     await expect.poll(() => versionGardee(neuve), { message: 'une seule version gardée', timeout: 60_000 }).toEqual([nouvelle]);

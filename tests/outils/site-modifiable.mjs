@@ -19,7 +19,7 @@ function poser(source, dossier) {
     const de = path.join(source, f), vers = path.join(dossier, f);
     if (f === 'beta') { fs.rmSync(vers, { recursive: true, force: true }); fs.cpSync(de, vers, { recursive: true }); }
     else if (/\.(html|js|png|webmanifest)$/.test(f)) fs.copyFileSync(de, vers);
-    else if (/^(lidar|vendor|fonts|traces|data.*\.json)$/.test(f)) { fs.rmSync(vers, { recursive: true, force: true }); fs.symlinkSync(fs.realpathSync(de), vers); }
+    else if (/^(lidar|vendor|fonts|traces|langues|img|data.*\.json)$/.test(f)) { fs.rmSync(vers, { recursive: true, force: true }); fs.symlinkSync(fs.realpathSync(de), vers); }
   }
   // le vrai serveur des comptes n'est plus nulle part dans la copie : même un navigateur qui passerait par un autre chemin ne peut pas l'appeler
   for (const d of [dossier, path.join(dossier, 'beta')]) for (const f of fs.readdirSync(d)) if (/\.(html|js)$/.test(f)) {
