@@ -98,7 +98,7 @@ test('iPhone : texte de demande de position présent, en français, et qui dit p
 });
 
 test('iPhone : l\'app annonce le français et l\'anglais (sinon les boutons d\'iOS sortent en anglais sur un iPhone français)', () => {
-  assert.deepEqual(liste('CFBundleLocalizations'), ['fr', 'en']);
+  assert.deepEqual(liste('CFBundleLocalizations'), ['fr', 'en', 'de', 'es', 'it']);
 });
 
 test('iPhone : heure et batterie en encre sur le papier, même en mode sombre', () => {

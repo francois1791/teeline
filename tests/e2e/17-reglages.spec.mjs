@@ -90,10 +90,12 @@ test('langue : l\'anglais se choisit dans les Réglages, reste après une réouv
   await page.goto(CHEMIN);
   await page.locator('#pick .acctBtn').first().click();
   await page.locator('#accAff').click();
+  await page.locator('#accLg').click(); // la page des cinq langues
+  await expect(page.locator('#accBody [data-q="lg"]')).toHaveCount(5);
   await page.locator('#acc [data-q="lg"][data-v="en"]').click();
   await expect(page.locator('#acc [data-q="lg"][data-v="en"]'), 'les réglages se rouvrent, en anglais').toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('#acc')).toContainText('Distances');
+  await expect(page.locator('#acc')).toContainText('Language');
   await page.locator('#accX').click();
   await expect(page.locator('#pickList')).toContainText(/Courses/i);
   await page.goto(`${CHEMIN}?golf=phare`);
