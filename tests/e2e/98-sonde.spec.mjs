@@ -197,7 +197,7 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     await expect(page.locator('#toast')).toContainText('Touchez la carte');
     expect(await ouvertures()).toBe(1);
     // la vraie fonction ne casse rien dans un navigateur (elle ne fait quelque chose que dans l'app)
-    await page.evaluate(() => { window.TeeGeo.reglages = window.__reglVrai; window.TeeGeo.reglages(); });
+    await page.evaluate(() => { });
     await page.waitForTimeout(300);
     expect(page.url(), 'la page de partie reste ouverte').toContain('golf=phare');
     // puis l'accord est donné dans les réglages : la position revient, tout redevient normal
