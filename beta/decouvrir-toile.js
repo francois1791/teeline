@@ -45,7 +45,8 @@ export const trait=(a,b,k=1,{e=1.5,col=IK,tirets}={})=>{if(k<=0)return;c.beginPa
 // une ligne fine posée sur un point entier, qui se trace de gauche à droite
 export const filet=(x,y,w,k=1,col=IK,e=1)=>{c.fillStyle=col;c.fillRect(x,Math.round(y),w*k,e);};
 export const double=(x,y,w,k=1)=>{filet(x,y,w,k);filet(x,y+3,w,k);};
-const police=(s,w,f)=>`${f?600:w} ${s}px ${f?SERRE:MONO}`;
+// f : 1 = les titres (Barlow), 'sf' = ce qui se touche, l'écriture de l'iPhone
+const SYS='-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif',police=(s,w,f)=>f==='sf'?`${w} ${s}px ${SYS}`:`${f?600:w} ${s}px ${f?SERRE:MONO}`;
 export function mot(x,y,txt,{s=13,col=IK,w=500,f,k=0,r,m}={}){ // y : la ligne d'écriture ; r calé à droite, m centré, k interlettrage
   c.font=police(s,w,f);c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign='left';txt=String(txt);
   if(!k){const l=c.measureText(txt).width;c.fillText(txt,r?x-l:m?x-l/2:x,y);return l;}
@@ -103,15 +104,19 @@ export function doigt(t,D,clair){for(const d of D){const h=d.h||.16,a=d.t,z=a+h;
     rond(x,y,(17-4*ec)*k,clair?'rgba(236,228,210,.38)':'rgba(43,42,38,.2)',clair?PP:'rgba(43,42,38,.6)',1.5);}}
 
 /* ---------- l'écran de jeu ---------- */
+// les boutons de l'iPhone : un rectangle arrondi, et la capsule de choix dont la pastille claire glisse (pos : 0 = premier choix)
+export const arrondi=(x,y,w,h,fond,trait,r=14,e=1)=>{c.beginPath();c.roundRect?c.roundRect(x+e/2,y+e/2,w-e,h-e,Math.max(0,Math.min(r,w/2,h/2))):c.rect(x+e/2,y+e/2,w-e,h-e);if(fond){c.fillStyle=fond;c.fill();}if(trait){c.strokeStyle=trait;c.lineWidth=e;c.stroke();}};
+export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arrondi(x,y,w,h,'rgba(43,42,38,.09)',null,r,0);c.save();c.shadowColor='rgba(43,42,38,.22)';c.shadowBlur=5;c.shadowOffsetY=1.5;arrondi(x+2+l*pos,y+2,l,h-4,'#fffdf6',null,r-2,0);c.restore();
+  N.forEach((n,i)=>{const X=x+2+l*(i+.5);dessin?dessin(X,i,n):mot(X,y+h/2+4.7,n,{s:13.5,w:600,f:'sf',m:1});});}
 // l'étiquette du haut, qui se déroule depuis la gauche
-export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map(q=>q.l||large(q.t.toUpperCase(),{s:10.5,k:.12})+20+(q.rond?15:0)),w=l.reduce((a,b)=>a+b,0);
-  cadre(x,y,w*k+(k<1?0:1),h,()=>{boite(x,y,w,h,PP);let X=x;L.forEach((q,i)=>{if(i)filet(X,y,1,1,IK,h);let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=15;}q.dessin?q.dessin(g,y+h/2+3.7):cap(g,y+h/2+3.7,q.t,{s:10.5,k:.12});X+=l[i];});});boite(x,y,w*k,h,null,IK);}
-export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;boite(x,y,34,34,PP,IK);for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
+export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
+  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
+export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau sombre : la distance, l'appui long qui le remplit (plein), et « coup noté » qui prend sa place par le dessous (note : 0 à 1) ; monte : la distance arrive par le bas
 export function panneau(y,h,val,unite,{plein=0,note=0,titre='',fin,reste=1,dx=0,monte=1,T}={}){c.save();c.translate(dx,0);cadre(0,y,W,h,()=>{boite(0,y,W,h,IK);if(plein>0){c.fillStyle=AC;c.fillRect(0,y,W*plein,h);}
     const g=h*(1-monte)-h*note;if(note<1){const l=compteur(18,y+66+g,val);mot(18+l+9,y+66+g,unite,{s:18,col:plein>.3?PP:GRIS});cap(19,y+96+g,T.drapeau,{col:plein>.2?PP:GRIS});}
     if(note>0){const Y=y+h*(1-note);cap(19,Y+26,titre,{col:PP});const l=compteur(18,Y+71,fin,38);mot(18+l+7,Y+71,unite,{s:14,col:GRIS});cap(W-18,Y+70,T.drapeau,{col:GRIS,r:1});boite(18,Y+h-50,W-36,34,null,PP);cap(30,Y+h-29,T.annuler,{col:PP});c.fillStyle=AC;c.fillRect(19,Y+h-19,(W-38)*reste,2);}});c.restore();}
-export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;boite(x+e,y+e,w-2*e,h-2*e,noir?IK:PP,IK);const col=noir?PP:IK,l=large(txt.toUpperCase(),{s:11,k:.18})+(fleche?34:0);cap(x+w/2-l/2,y+h/2+4,txt,{s:11,k:.18,col});
+export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
   if(fleche){const X=x+w/2+l/2-24,Y=y+h/2;c.strokeStyle=col;c.lineWidth=1.1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+24,Y);c.moveTo(X+20,Y-4);c.lineTo(X+24,Y);c.lineTo(X+20,Y+4);c.stroke();}};
 export const etoile=(x,y,r,plein,col=AC)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();if(plein>0){c.save();c.clip();c.fillStyle=col;c.fillRect(x-r,y+r-2*r*plein,2*r,2*r);c.restore();}c.strokeStyle=col;c.lineWidth=1.3;c.lineJoin='round';c.stroke();};
 export const toile=()=>c;

@@ -29,7 +29,8 @@ TeeL.dico('it', {
 'Carte de score': 'Scorecard',
 'Mesurer une distance': 'Misura una distanza',
 'Édition du trou': 'Modifica la buca',
-'Sortir de la partie': 'Esci dal giro',
+'Quitter la partie': 'Esci dal giro',
+'À reprendre plus tard depuis l’accueil.': 'Potrai riprenderlo più tardi dalla schermata iniziale.',
 'Mesurer depuis': 'Misura da',
 'Moi': 'Io',
 'Libre': 'Libero',
@@ -207,7 +208,6 @@ TeeL.dico('it', {
 '1er trou': 'Prima buca',
 'Repères': 'Tee',
 '{0}s|repères': '{0}',
-'Repères {0}s : changer': 'Tee {0}: cambia',
 'Reprendre': 'Riprendi',
 
 /* ---------- clubs.js · les clubs ---------- */
@@ -239,8 +239,6 @@ TeeL.dico('it', {
 /* ---------- compte.js · Réglages ---------- */
 'Réglages': 'Impostazioni',
 'Survol des trous': 'Sorvolo',
-'Oui|réglage': 'Sì',
-'Non|réglage': 'No',
 'Mon sac': 'La mia sacca',
 'Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.': 'Tocca quelli che non hai. Durante il giro, l’app ti proporrà solo i tuoi.',
 'Bois': 'Legni',
