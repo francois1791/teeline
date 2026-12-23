@@ -37,4 +37,9 @@ final class EssaiUI: XCTestCase {
         t("Menu de la partie", 1.4); t("Quitter la partie"); t("Abandonner", 2.6); t("Menu principal", 5); t("Reprendre", 8)
         t("Menu de la partie", 1.4); t("Quitter la partie"); t("Menu principal", 5); t("Abandonner", 2); t("Abandonner", 3)
     }
+    /// Le bout d'étiquette « Par 4 » qui restait au retour sur tout le parcours : une photo à chaque pas.
+    func test4Etiquette() {
+        ouvrir(); t("Les parcours", 4); t("Le Phare", 20); t("Repérage", 8); photo("a"); t("Trou 4", 10); photo("b"); t("Tout le parcours", 10); photo("c")
+    }
+    func photo(_ n: String) { try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.5)!.write(to: URL(fileURLWithPath: "/tmp/etiquette-\(n).jpg")) }
 }

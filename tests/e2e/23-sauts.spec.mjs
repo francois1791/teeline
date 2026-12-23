@@ -61,3 +61,11 @@ test('En partie, la mesure cache la bulle du geste et sa croix ferme', async ({ 
   await expect(page.locator('body')).not.toHaveClass(/\bmesOn\b/); await expect(page.locator('#bOpt')).toHaveAttribute('aria-label', 'Menu de la partie');
   sansErreur(journal);
 });
+
+// 23/12 : une correction avait mis le trou dessiné devant les mots pendant qu'une catégorie s'ouvrait
+test('Découvrir : les mots des catégories restent devant le dessin, même en mouvement', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(4); await page.waitForTimeout(2600);
+  const r = await page.evaluate(() => { document.querySelector('#pickDec .dC').click(); const d = document.getElementById('pickDec'), z = e => getComputedStyle(e); // image du milieu : rien ne monte le dessin, aucun fond de ligne ne coupe un mot
+    return { dessin: z(d.querySelector('.dOuv')).zIndex, fonds: [...d.querySelectorAll('.dC')].map(e => z(e).backgroundColor) }; });
+  expect(r.dessin).toBe('auto'); expect(new Set(r.fonds)).toEqual(new Set(['rgba(0, 0, 0, 0)']));
+});
