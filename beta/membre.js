@@ -282,7 +282,7 @@ async function montrerExemple(){
   garderExemple(P);D={parties:P,reseau:true,qui:D.qui,exemple:D.exemple||D};sig='';Object.assign(V,NEUF());
   c.innerHTML='';$('pick').scrollTop=0;dessiner();entrer(c);c.querySelector('[data-a="exemple"]')?.focus({preventScroll:true});}
 function sansExemple(){tirage++;if(!D?.exemple)return;D=D.exemple;sig='';Object.assign(V,NEUF());garderExemple([]);}
-const deplier=e=>{if(!e||calme())return;const h=e.offsetHeight;e.animate([{height:0,opacity:0,overflow:'hidden'},{height:h+'px',opacity:1,overflow:'hidden'}],{duration:280,easing:DOUX});};
+const deplier=e=>{if(!e||calme())return;const h=e.offsetHeight;e.animate([{height:0,paddingBottom:0,opacity:0,overflow:'hidden'},{height:h+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1,overflow:'hidden'}],{duration:280,easing:DOUX});};
 
 // tout se touche ici : chaque bouton porte son action (data-a) et sa valeur (data-v)
 const ACTES={
@@ -318,7 +318,7 @@ function fondre(){dessiner();if(!calme())page().querySelector('.mbC0').animate([
 function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClientRect().top-pk.getBoundingClientRect().top,bas=y+l.offsetHeight+o.offsetHeight+24,m=Math.min(y-96,bas-pk.clientHeight),y0=pk.scrollTop;if(m<=0)return;
   if(calme()){pk.scrollTop=y0+m;return;}const t0=performance.now();let stop=false;const arret=()=>{stop=true;};pk.addEventListener('pointerdown',arret,{once:true});
   (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/460)),e=x<.5?4*x**3:1-(2-2*x)**3/2;if(stop)return;pk.scrollTop=y0+m*e;if(x<1)requestAnimationFrame(im);else pk.removeEventListener('pointerdown',arret);})(t0);}
-const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
+const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1},{height:0,paddingBottom:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
 const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';};
@@ -462,7 +462,7 @@ function style(){
 .mbI{grid-template-columns:55fr 34fr 42fr 45fr 47fr 47fr 47fr}.home .hMb .mbI[aria-pressed="true"]{background:rgba(43,42,38,.08);font-weight:600}
 .home .hMb .mbOp{grid-template-columns:minmax(0,1fr) auto;min-height:46px;padding:0 8px 0 44px;border:0;font:400 17px var(--sf);letter-spacing:0;text-transform:none}.home .hMb .mbOp>span{color:var(--ik)}.home .hMb .mbOp>span+span{color:var(--mu);font-size:15px}.mbOp>span+span{border:0;padding-right:12px}.home .hMb .mbOp[aria-pressed="true"]{color:var(--ik)}
 .mbOp[aria-pressed="true"]::before{content:"";position:absolute;left:21px;top:14px;width:6px;height:12px;border:solid var(--ik);border-width:0 2px 2px 0;transform:rotate(42deg)}
-.mbO:not(.mbM){margin-left:22px;padding-bottom:14px}.mbTb>.mbO{border-bottom:1px solid rgba(43,42,38,.24);margin-left:0;padding-left:22px}
+.mbO:not(.mbM){display:flow-root;margin-left:22px;padding-bottom:14px}.mbTb>.mbO{border-bottom:1px solid rgba(43,42,38,.24);margin-left:0;padding-left:22px}
 .mbO .mbT{margin-top:12px}
 /* départs et approches */
 .mbG{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:20px 0 18px}
