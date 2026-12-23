@@ -25,7 +25,7 @@ const estMaster=p=>!!p&&p.type==='master';
 
 /* ---------- surcharges : emplacements validés, lus par tout le monde ---------- */
 const SK=g=>'tee.surch.'+g;
-const lireCache=g=>{try{return JSON.parse(localStorage.getItem(SK(g)))||[];}catch(e){return [];}};
+const lireCache=g=>{try{const r=JSON.parse(localStorage.getItem(SK(g)));return Array.isArray(r)?r:[];}catch(e){return [];}}; // une copie abîmée ne doit pas empêcher le golf de s'ouvrir
 async function lireServeur(g){
   if(window.__teeMock){const r=await window.__teeMock.from('surcharges').select('*').eq('parcours',g);if(r.error)throw r.error;return r.data||[];}
   if(!SUPABASE_URL||!SUPABASE_KEY)return null;
