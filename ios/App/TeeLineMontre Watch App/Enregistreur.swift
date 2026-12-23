@@ -4,7 +4,8 @@
 //   2. écrit chaque position GPS dans journal.csv ;
 //   3. écrit le niveau de batterie toutes les 5 minutes ;
 //   4. écoute les capteurs rapides (accéléromètre 800 fois par seconde, mouvement 200 fois par seconde)
-//      et ne garde dans capteurs.bin que des extraits : de 1,5 s avant le premier choc à 1,5 s après le dernier (Extraits.swift) ;
+//      et ne garde dans capteurs.bin que des extraits : de 2,5 s avant le premier choc à 1,5 s après le dernier,
+//      ou tout, sans attendre de choc, pour les gestes très doux (Extraits.swift, Fiche.swift) ;
 //   5. à l'arrêt, envoie les deux fichiers à l'iPhone.
 // Aucune donnée de santé n'est lue (ni cœur, ni calories).
 import CoreLocation
@@ -26,13 +27,14 @@ final class Enregistreur: NSObject, ObservableObject {
     @Published var capteurs = "—"
     @Published var message = ""
     @Published var aEnvoyer = 0
-    @Published var bloc = 0          // practice : numéro du bloc de la fiche en cours
+    @Published var seance = Seance.libre
+    @Published var bloc = 0          // numéro du bloc de la fiche en cours
 
     // Réglages du prototype.
     static let pasBatterie: TimeInterval = 300
 
     private let sante = HKHealthStore()
-    private var seance: HKWorkoutSession?
+    private var entrainement: HKWorkoutSession?
     private var constructeur: HKLiveWorkoutBuilder?
     private let gps = CLLocationManager()
     private let rapides = CMBatchedSensorManager()
@@ -69,49 +71,55 @@ final class Enregistreur: NSObject, ObservableObject {
 
     // MARK: Démarrer, arrêter, reprendre
 
-    func demarrer() {
+    func demarrer(_ quoi: Seance) {
         guard !enCours, !demarrage else { return }
         demarrage = true
+        seance = quoi
         dire("Autorisation…")
         gps.requestWhenInUseAuthorization()
         sante.requestAuthorization(toShare: [HKObjectType.workoutType()], read: nil) { [weak self] ok, err in
             guard let self else { return }
             guard ok else { self.demarrage = false; self.dire("Santé refusée : \(err?.localizedDescription ?? "?")"); return }
             let f = DateFormatter(); f.dateFormat = "yyyyMMdd-HHmmss"
-            let nom = "seance-" + f.string(from: Date())
+            let nom = "seance-" + f.string(from: Date()) + "-" + quoi.rawValue
             self.ouvrirFichiers(nom: nom)
-            self.lancerSeance(reprise: nil)
+            self.lancerSeance(quoi, bloc: quoi.fiche.isEmpty ? 0 : 1, reprise: nil)
         }
     }
 
-    private func lancerSeance(reprise: HKWorkoutSession?) {
+    private func lancerSeance(_ quoi: Seance, bloc numero: Int, reprise: HKWorkoutSession?) {
         do {
             let s: HKWorkoutSession
             if let reprise { s = reprise } else {
                 let c = HKWorkoutConfiguration()
                 c.activityType = .golf
-                c.locationType = .outdoor
+                c.locationType = quoi == .putt ? .indoor : .outdoor
                 s = try HKWorkoutSession(healthStore: sante, configuration: c)
             }
             let b = s.associatedWorkoutBuilder()
             s.delegate = self
-            seance = s; constructeur = b
+            entrainement = s; constructeur = b
             if reprise == nil {
                 let d = Date()
                 s.startActivity(with: d)
                 b.beginCollection(withStart: d) { _, _ in }
-                noter("info", "depart")
+                noter("info", "depart \(quoi.rawValue)")
             } else {
                 noter("info", "reprise apres arret")
             }
             let d0 = reprise?.startDate ?? Date()
             if reprise == nil { extraits.remettreAZero() }
+            extraits.toutGarder(quoi.toutGarder(numero))
+            if reprise == nil, numero > 0 { noter("bloc", "\(numero)") }
             DispatchQueue.main.async {
                 if reprise == nil { self.points = 0; self.candidats = 0; self.swings = 0 }
-                self.enCours = true; self.bloc = 0; self.demarrage = false; self.debut = d0; self.message = ""
-                self.gps.desiredAccuracy = kCLLocationAccuracyBest
-                self.gps.activityType = .fitness
-                self.gps.startUpdatingLocation()
+                self.seance = quoi; self.bloc = numero
+                self.enCours = true; self.demarrage = false; self.debut = d0; self.message = ""
+                if quoi != .putt {   // à la maison, la position ne sert à rien
+                    self.gps.desiredAccuracy = kCLLocationAccuracyBest
+                    self.gps.activityType = .fitness
+                    self.gps.startUpdatingLocation()
+                }
                 if !self.surveille { self.surveille = true; self.surveiller() }
             }
             if s.state == .running { DispatchQueue.main.async { self.ecouterCapteurs() } }   // sinon : au passage à « active » (délégué de la séance)
@@ -122,12 +130,20 @@ final class Enregistreur: NSObject, ObservableObject {
         }
     }
 
-    /// Practice : marque dans le journal le début du bloc suivant de la fiche.
-    func blocSuivant() {
-        guard enCours else { return }
-        bloc += 1
+    /// Marque dans le journal le début d'un bloc de la fiche. « nombre » vaut -1 pour revenir en arrière après un appui en trop.
+    func changerDeBloc(_ nombre: Int) {
+        guard enCours, bloc + nombre >= 1, bloc + nombre <= seance.fiche.count + 1 else { return }
+        bloc += nombre
+        extraits.toutGarder(seance.toutGarder(bloc))
         noter("bloc", "\(bloc)")
         WKInterfaceDevice.current().play(.click)
+    }
+
+    /// Le dernier bloc écrit dans le journal d'une séance reprise.
+    private func dernierBloc(_ nom: String) -> Int {
+        let u = racine.appendingPathComponent(nom).appendingPathComponent("journal.csv")
+        let lignes = ((try? String(contentsOf: u, encoding: .utf8)) ?? "").split(separator: "\n")
+        return lignes.last(where: { $0.contains(",bloc,") }).flatMap { Int($0.split(separator: ",").last ?? "") } ?? 0
     }
 
     func arreter() {
@@ -139,11 +155,11 @@ final class Enregistreur: NSObject, ObservableObject {
         DispatchQueue.main.async { self.alerteCapteurs = false }
         gps.stopUpdatingLocation()
         let fin = Date()
-        seance?.end()
+        entrainement?.end()
         constructeur?.endCollection(withEnd: fin) { [weak self] _, _ in
             self?.constructeur?.finishWorkout { _, _ in }
         }
-        seance = nil
+        entrainement = nil
         let d = dossier
         ecriture.async {
             try? self.journal?.close(); try? self.binaire?.close()
@@ -169,8 +185,10 @@ final class Enregistreur: NSObject, ObservableObject {
                 DispatchQueue.main.async { self.compterAEnvoyer() }
                 return
             }
+            let quoi = nom.split(separator: "-").last.flatMap { Seance(rawValue: String($0)) } ?? .libre
+            let bloc = self.dernierBloc(nom)
             self.ouvrirFichiers(nom: nom)
-            self.lancerSeance(reprise: s)
+            self.lancerSeance(quoi, bloc: bloc, reprise: s)
         }
     }
 
@@ -183,7 +201,7 @@ final class Enregistreur: NSObject, ObservableObject {
         let nouveau = !FileManager.default.fileExists(atPath: j.path)
         if nouveau {
             let app = WKInterfaceDevice.current()
-            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 2\n"
+            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 3 ; fiche 2\n"
                 + "heure,genre,a,b,c,d,e,f\n"
             FileManager.default.createFile(atPath: j.path, contents: tete.data(using: .utf8))
             FileManager.default.createFile(atPath: b.path, contents: nil)
@@ -271,7 +289,7 @@ final class Enregistreur: NSObject, ObservableObject {
             self.taches.forEach { $0.cancel() }; self.taches = []
             self.essais += 1
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                guard self.enCours, self.seance?.state == .running else { return }
+                guard self.enCours, self.entrainement?.state == .running else { return }
                 self.ecouterCapteurs()
             }
         }
@@ -324,13 +342,13 @@ final class Enregistreur: NSObject, ObservableObject {
         noterBatterie()
     }
 
-    /// Écrit dans capteurs.bin les extraits prêts, avec une ligne « cand » dans journal.csv :
+    /// Écrit dans capteurs.bin les extraits prêts, avec une ligne « cand » (un choc) ou « suite » (tout est gardé) dans journal.csv :
     /// numéro, force du plus grand choc (g), octets, secondes écoulées depuis ce choc, rotation la plus rapide (°/s), swings dedans.
     private func garderLesExtraits(tout: Bool = false) {
         for e in extraits.sortir(tout: tout) {
             ecriture.async { try? self.binaire?.write(contentsOf: e.donnees) }
-            noter("cand", "\(e.numero),\(String(format: "%.1f", e.pic)),\(e.donnees.count),\(String(format: "%.1f", e.retard)),\(Int(e.rotation * 57.2958)),\(e.swings)")
-            DispatchQueue.main.async { self.candidats = max(self.candidats, e.numero); self.swings += e.swings }
+            noter(e.continu ? "suite" : "cand", "\(e.numero),\(String(format: "%.1f", e.pic)),\(e.donnees.count),\(String(format: "%.1f", e.retard)),\(Int(e.rotation * 57.2958)),\(e.swings)")
+            DispatchQueue.main.async { self.candidats += e.continu ? 0 : 1; self.swings += e.swings }
         }
     }
 
