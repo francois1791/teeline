@@ -1,11 +1,2 @@
-webkit:e2e/05-compte.spec.mjs
-webkit:e2e/15-releves-revoir.spec.mjs
-webkit:e2e/16-chiffres.spec.mjs
-webkit:e2e/17-reglages.spec.mjs
-webkit:e2e/14-penalites.spec.mjs
-webkit:e2e/13-reperage-gps.spec.mjs
-webkit:e2e/10-corrections.spec.mjs
-webkit:e2e/02-parcours.spec.mjs
-webkit:e2e/12-app-legere.spec.mjs
-e2e/07-hors-ligne.spec.mjs
-e2e/18-mise-a-jour.spec.mjs
+webkit:e2e/17-reglages.spec.mjs -g mon.sac --repeat-each=5
+webkit:e2e/10-corrections.spec.mjs -g réglages --repeat-each=4
