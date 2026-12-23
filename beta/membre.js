@@ -9,7 +9,7 @@ import {profilLocal,CLUB} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {charger,oublier,garderExemple,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 import {preparer,html as heures,poser} from './courbe.js';
-import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
+import {DOUX,calme,attends,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,6 +93,7 @@ function score(v){
   let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}</p></div>`;
   const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
   if(C.length>1)h+=titre(C.length>2?epais(5):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  else if(!D.exemple)h+=`<p class="mbV">${tt('La courbe apparaît à partir de deux parties de neuf trous ou plus.')}</p><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`;
   return h;}
 function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
   return titre(tt('Répartition'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
@@ -108,8 +109,8 @@ function parties(v){
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
     const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
-    const l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
-    return (D.exemple?`<div class="mbGl${o?' on':''}">${l}</div>`:`<div class="mbGl${o?' on':''}">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
+    const po=o?'<i class="mbPo"></i>':'',l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
+    return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
   return `<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
@@ -117,7 +118,7 @@ function parties(v){
     +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>'+lesRecords(v);}
 // une partie ouverte : la carte et la courbe de précision, au fil des heures ; sans coups datés, une barre par trou
 const HEURES=new WeakMap(),surHeures=p=>{if(!HEURES.has(p))HEURES.set(p,preparer(p));return HEURES.get(p);};
-const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
+const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)+(p.coups.filter(c=>c.genre==='coup').length<4?`<p class="mbV">${tt('La courbe de précision apparaît à partir de quatre longs coups marqués.')}</p>`:'')}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
 // vers le haut un coup perdu, vers le bas un birdie
 function parTrous(p){
   const pas=L/p.n,lb=Math.min(12,pas-5),E=Object.fromEntries(p.finis.map(x=>[x.n,x.e])),hx=Math.max(2,...p.finis.map(x=>x.e)),bx=Math.max(1,...p.finis.map(x=>-x.e)),u=Math.min(19,70/hx),b=8+hx*u,h=b+bx*u+22;let c='';
@@ -250,7 +251,7 @@ function dessiner(ids,garde,joue){
   const d=page();if(!d||d.hidden||!D)return;const pk=$('pick');L=Math.max(230,Math.round(d.clientWidth-76));
   const cle=garde&&garde.dataset.a?`[data-a="${garde.dataset.a}"][data-v="${garde.dataset.v||''}"]`:'',av=garde?garde.getBoundingClientRect().top:0;
   if(!D.parties.length){vide(d);return;}
-  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button></p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+'<section id="mb-sc"></section>'
+  if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${D.exemple.parties.length?tt('Exemple'):tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button>${D.exemple.parties.length?`<button type="button" class="mbLk" data-a="reel">${tt('Mes parties')}</button>`:''}</p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+'<section id="mb-sc"></section>'
     +SUJETS().map(([k,t])=>{const o=V.ouv.includes(k);return `<section class="mbSu"><button type="button" class="mbSt" data-a="sujet" data-v="${k}" aria-expanded="${o}" aria-controls="mb-${k}"><i></i><span>${t}</span>${CHB}</button><div class="mbCt${o?' o':''}"${o?' style="height:auto"':''}><div id="mb-${k}"></div></div></section>`;}).join('');
   const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;if(k!=='sc')e.closest('.mbSu').hidden=!!RIEN[k]?.(v);
     if(k!=='sc'&&!V.ouv.includes(k)){e.innerHTML='';continue;} // un sujet fermé se dessine quand on l'ouvre
@@ -268,16 +269,16 @@ function sujet(k){FINIR[k]?.();const b=page().querySelector(`.mbSt[data-v="${k}"
   if(calme()){fin();if(m)pk.scrollTop=y0+m;return;}
   C.style.height=h0+'px';FINIR[k]=fin;const t0=performance.now();
   (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;C.style.height=h0+(h1-h0)*e+'px';if(m)pk.scrollTop=y0+m*e;if(x<1)id=requestAnimationFrame(im);else fin();})(t0);}
-function vide(d,ko){d.querySelector('.mbC0').innerHTML=D.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
-  :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p>`;}
+function vide(d,ko){d.querySelector('.mbC0').innerHTML=D?.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
+  :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p><button type="button" class="mbBt" data-a="relire">${tt('Réessayer')}</button>`;}
 const ATTENTE=()=>`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`;
-/* Aucune partie encore : « Voir un exemple » remplit la page de parties tirées au hasard (exemple.js). D.exemple garde la vraie lecture, vide.
+/* Aucune partie encore, ou pas assez pour une courbe : « Voir un exemple » remplit la page de parties tirées au hasard (exemple.js). D.exemple garde la vraie lecture, « Mes parties » y ramène.
    L'exemple ne dure que le temps de la visite : la page refermée, ou une vraie partie arrivée, il n'en reste rien. */
 async function montrerExemple(){
-  const c=page().querySelector('.mbC0'),t=++tirage;if(!D.exemple)c.innerHTML=ATTENTE();
+  const c=page().querySelector('.mbC0'),t=++tirage,vraies=()=>(D.exemple||D).parties.length,nb=vraies();if(!D.exemple)c.innerHTML=ATTENTE();
   let P=null;try{P=await (await import('./exemple.js')).exemple();}catch(e){console.warn('exemple',e);}
-  if(t!==tirage||D.parties.length&&!D.exemple)return;
-  if(!P){if(!D.exemple)vide(page(),1);return;}
+  if(t!==tirage||vraies()!==nb)return;
+  if(!P){if(!D.exemple){if(nb){c.innerHTML='';dessiner();}else vide(page(),1);}return;}
   garderExemple(P);D={parties:P,reseau:true,qui:D.qui,exemple:D.exemple||D};sig='';Object.assign(V,NEUF());
   c.innerHTML='';$('pick').scrollTop=0;dessiner();entrer(c);c.querySelector('[data-a="exemple"]')?.focus({preventScroll:true});}
 function sansExemple(){tirage++;if(!D?.exemple)return;D=D.exemple;sig='';Object.assign(V,NEUF());garderExemple([]);}
@@ -305,6 +306,8 @@ const ACTES={
   trou(v){allerTrou(+v);const pk=$('pick');pk.scrollTo({top:pk.scrollTop+page().querySelector('.mbLi').getBoundingClientRect().top-pk.getBoundingClientRect().top-110,behavior:calme()?'auto':'smooth'});},
   trouL(v){allerTrou(+v);},
   exemple(){montrerExemple();},
+  reel(){sansExemple();const c=page().querySelector('.mbC0');c.innerHTML='';$('pick').scrollTop=0;dessiner();entrer(c);},
+  relire(){page().querySelector('.mbC0').innerHTML=ATTENTE();relire();},
   parcours(){fermer(true);document.querySelector('#pickList [data-act="all"]')?.click();},
   retour(){fermer();}};
 // le menu se referme en s'effaçant, puis la suite se dessine
@@ -342,8 +345,12 @@ function brancher(d){
 addEventListener('pagehide',()=>{if(!page()||page().hidden||D?.exemple)return;try{sessionStorage.setItem('tee.mb',JSON.stringify({V:{...V,menu:null},y:$('pick').scrollTop}));}catch(e){}});
 function retrouver(){try{const m=JSON.parse(sessionStorage.getItem('tee.mb'));sessionStorage.removeItem('tee.mb');if(m){Object.assign(V,NEUF(),m.V);return m.y||0;}}catch(e){}return 0;}
 
+// un serveur qui ne répond pas (réseau muet, connexion du compte bloquée) : après douze secondes, la page le dit et propose de réessayer ; s'il répond enfin, les parties arrivent
+const PATIENCE=12000;
 async function relire(y){
-  const t=++tour,r=await charger();if(t!==tour||!r)return;if(D?.exemple){if(!r.parties.length)return;sansExemple();}
+  const t=++tour,p=charger();let r=await Promise.race([p,attends(PATIENCE)]);if(t!==tour)return;
+  if(r===undefined){if(!D&&page()&&!page().hidden)vide(page());r=await p;if(t!==tour)return;}
+  if(!r)return;if(D?.exemple){if(r.parties.length===D.exemple.parties.length)return;sansExemple();}
   const s=JSON.stringify([r.reseau,r.parties.map(p=>[p.id,p.attente,p.enCours,p.s,p.trous.length])]),neuf=s!==sig||!$('mb-sc'),premier=!D;D={...r,qui:moi()?.id};sig=s;if(!neuf)return;
   const c=page()?.querySelector('.mbC0');if(!c||page().hidden)return;c.innerHTML='';dessiner();if(y)$('pick').scrollTop=y;else if(premier)entrer(c);}
 let arrive=0; // l'heure où le titre sera en haut du trait : rien ne sort avant
@@ -367,7 +374,7 @@ addEventListener('tee:unite',()=>dessiner());
 addEventListener('tee:envoi',()=>{if(page()&&!page().hidden)relire();});
 addEventListener('tee:efface',e=>{oublier(e.detail);if(V.partie===e.detail)V.partie=null;if(page()&&!page().hidden)relire();}); // partie supprimée (mesparties.js)
 addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){sansExemple();D=null;sig='';Object.assign(V,NEUF());}
-  if(!page()||page().hidden)return;if(!p)fermer(true);else dessiner();});
+  if(!page()||page().hidden)return;if(!p)fermer(true);else if(D)dessiner();else{page().querySelector('.mbC0').innerHTML=ATTENTE();relire();}});
 {let l=innerWidth;addEventListener('resize',()=>{if(innerWidth!==l){l=innerWidth;dessiner();}});}
 
 function style(){
@@ -393,7 +400,7 @@ function style(){
 .home .hMb .mbF>:first-child{flex:1}
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbFm{position:relative;z-index:4}.hMb .mbM{position:absolute;z-index:6;left:0;top:52px;min-width:min(270px,100%);max-width:100%;max-height:min(420px,60vh);overflow-y:auto;transform-origin:20% 0;margin:0;border-radius:26px;background:#fcf8ee;box-shadow:0 10px 30px rgba(43,42,38,.16)}
-.mbGl{position:relative;overflow:hidden}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
+.mbGl{position:relative;overflow:hidden;clip-path:inset(0 0 0 1px)}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
 .home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--rg);color:#fff}
 .hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
 /* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert */
@@ -421,7 +428,8 @@ function style(){
 .mbHe .pi b{position:absolute;top:4px;height:44px;border-radius:22px;background:var(--ik);color:var(--cp);font:600 16px/44px var(--sf);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
 .mbHe .pi.on{cursor:grabbing}.mbHe .pi.on b{transform:scale(1.1);box-shadow:0 6px 18px rgba(43,42,38,.3)}
 .mbBx{display:flex;gap:10px;padding:16px 0 4px}.home .hMb .mbBx button{height:46px;padding:0 20px;border-radius:23px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.home .hMb .mbBx .p{flex:1;background:var(--ik)!important;color:var(--cp)}.home .hMb .mbBx .s{color:var(--rg)}
-.mbGl.on::before{content:"";position:absolute;z-index:3;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}.hMb .mbGl.on{overflow:visible;clip-path:inset(0 0 0 -6px)}
+/* le point de la partie ouverte est posé sur le trait, à côté de la ligne : elle se glisse sans l'emporter, et le trait reste entier */
+.mbPo{position:relative;z-index:3;display:block;height:0}.mbPo::before{content:"";position:absolute;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 /* le grand chiffre */
 .mbN{display:flex;align-items:flex-end;gap:16px;margin:34px 0 0}
 .mbN b{flex:none;margin-left:-4px;font:600 108px/.74 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em}

@@ -12,12 +12,13 @@ export const attends=ms=>new Promise(ok=>setTimeout(ok,ms));
 const LA={},DANS={opacity:0,transform:'translateX(-10px)'}; // LA : comme la page l'a écrite (un bouton éteint reste pâle)
 const TAB=['inset(0 100% 0 0)','inset(0 0 0 0)'].map(c=>({clipPath:c})); // un tableau se tire hors du trait, avec ses filets
 const tableau=e=>e.classList.contains('accT');
+const BAS={opacity:0,transform:'translateY(36px)'}; // une ligne posée tout en bas (Crédits, Mentions…) vient du bas de l'écran, et y repart
 
 const ROND=[{transform:'translateX(10px) scale(0)'},{transform:'none'}]; // le petit rond d'un mot, lui, ne quitte pas le trait : il y grossit, ou s'y efface
 
 // les lignes sortent du trait l'une après l'autre, ou y rentrent (pas : l'écart entre deux lignes)
 function bouger(E,sens,o,pas){return [...E].flatMap((e,k)=>{const t={...o,delay:o.delay+Math.min(k,16)*pas},p=e.querySelector('.hPt'),va=(x,K)=>x.animate(sens?K:[...K].reverse(),t);
-  return [va(e,tableau(e)?TAB:[DANS,LA]),...(p?[va(p,ROND)]:[])];});}
+  return [va(e,tableau(e)?TAB:[e.classList.contains('bas')?BAS:DANS,LA]),...(p?[va(p,ROND)]:[])];});}
 export const sortir=(E,delai=0,pas=40,ms=420)=>bouger(E,1,{duration:ms,delay:delai,easing:'ease-out',fill:'backwards'},pas);
 export const rentrer=(E,pas=0,ms=170,delai=0)=>bouger(E,0,{duration:premier(ms),delay:premier(delai),easing:'ease-in',fill:'forwards'},premier(pas));
 

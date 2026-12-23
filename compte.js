@@ -1,5 +1,5 @@
 // Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
-// Une fois connecté, le nom du joueur ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
+// Une fois connecté, « Profil » ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
 // On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 // La bienvenue du premier lancement (bienvenue) est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
 // On passe d'une page à l'autre sans quitter ce trait (changer) ; les gestes sont dans fil.js.
@@ -196,7 +196,7 @@ const LOC={granted:()=>tt('Autorisée'),denied:()=>tt('Refusée'),prompt:()=>tt(
 function reglages(){
   const m=moi(),n=m?nouveau(m):0,wait=m?Object.keys(enAttenteMoi()).length:0;
   return [tt('Réglages'),
-    (!ON?'':m?motL(esc(m.pseudo||tt('Mon compte')),n||statut(m),n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
+    (!ON?'':m?motL(tt('Profil'),n||statut(m),n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
     +motL(tt('Affichage'),'','','id="accAff"')
     +motL(tt('Signaler un problème'),'','','id="accBug"')
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
@@ -220,7 +220,7 @@ addEventListener('click',e=>{if(!lgAvale)return;lgAvale=false;e.preventDefault()
 addEventListener('keydown',e=>{if(e.key==='Escape')menuLg(false);});
 // le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
 PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
-  return [esc(m.pseudo||tt('Mon compte')),
+  return [tt('Profil'),
     bloc(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
       `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
     +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
@@ -292,7 +292,7 @@ async function changer(de){
   const T=titre(),lg=T.querySelectorAll('i');sortir(lg.length?lg:[T],va,70);
   if(vers&&$('accMoi')){arriver(260);sortir(lignes().filter(e=>e.id!=='accMoi'),90);dit(2000);}else sortir(lignes(),va+(lg.length?150:80));
 }
-/* On vient de se connecter : un point descend le trait depuis le titre, puis le nom du joueur sort du point (le geste de « Reprendre » sur l'accueil) */
+/* On vient de se connecter : un point descend le trait depuis le titre, puis « Profil » sort du point (le geste de « Reprendre » sur l'accueil) */
 function arriver(delai){const x=$('accMoi'),p=x.querySelector('.hPt'),d=point().getBoundingClientRect().top-p.getBoundingClientRect().top;
   p.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:760,delay:delai,easing:DOUX,fill:'backwards'});tic(delai+760);
   sortir(x.querySelectorAll(':scope>span,em'),delai+720,60,520);
@@ -351,15 +351,18 @@ function glisser(entre,fin){
   ruban.push(part.animate(T,{...o,duration:260}),vient.animate([{transform:'rotate(-90deg) scale(0)'},{transform:'none'}],{...o,duration:420,delay:260}));
   // les réglages étaient descendus : l'en-tête et le bout du trait reviennent en haut pendant le glissement
   if(seul){va(H,0,y-Y);ruban.push(a.querySelector('.hLn').animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y-Y)}px 0 0 0)`}],O));}
+  // Crédits, Mentions… restent en bas de l'écran pendant que le ruban passe : ils montent du bord, l'un après l'autre, et y redescendent les premiers
+  const pied=f.querySelector('.accPied.bas');if(pied){ruban.push(pied.animate([{transform:de(D)},{transform:de(0)}],entre?O:{...O,direction:'reverse',easing:'cubic-bezier(.8,0,.5,1)'}));
+    const B=[{opacity:0,transform:de(48)},{opacity:1,transform:'none'}];if(entre||!enMain())[...pied.children].forEach((e,k)=>ruban.push(entre?e.animate(B,{duration:560,delay:520+k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}):e.animate([...B].reverse(),{duration:240,delay:k*25,easing:'ease-in',fill:'forwards'})));}
   if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
-// connecté : le nom arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
+// connecté : « Profil » arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){garde=null;msg=tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
 function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;garde=null;arrive=false;clearInterval(tick);clearInterval(demoT);
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
   if(net===true||calme()){fin();return;}
-  if(!$('pick').hidden){if(!moi())dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // déconnecté : « Statistiques » n'est déjà plus sur l'accueil qui revient ; connecté, elle y arrivera ensuite
+  if(!$('pick').hidden){dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // l'accueil qui revient est déjà le bon : connecté, « Statistiques » y est, à sa place ; déconnecté, elle n'y est plus
   const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild)];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},premier(170));} // par-dessus une partie finie
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
 async function lirePos(){let v='';try{const G=window.TeeGeo;if(!G)return;if(G.natif)v=await G.permise()?'granted':'prompt';else if(navigator.permissions)v=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
