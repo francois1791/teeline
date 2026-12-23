@@ -238,3 +238,13 @@ test('un parcours choisi dans la liste : la flèche ramène à la liste, telle q
   await expect(mot(page, 'Les parcours')).toBeVisible();
   sansErreur(journal);
 });
+
+// Lot 129 : « Saint » et « St » se valent dans les deux sens ; ø et æ se tapent o et ae
+test('recherche : Saint / St, et les lettres nordiques tapées sur un clavier français', async ({ page, journal }) => {
+  await ouvrirAccueil(page); await page.locator('#pickList [data-act="all"]').click();
+  const champ = page.locator('#pickAll input');
+  for (const [mots, id] of [['saint andrews', 'standrewsold'], ['st andrews', 'standrewsold'], ['saint leon', 'stleonrot'], ['st nom', 'saintnombleu'], ['kobenhavn', 'kobenhavn'], ['farso', 'himmerland'], ['baerum', 'baerum'], ['Bærum', 'baerum']]) {
+    await champ.fill(mots); await expect(page.locator(`#pickAll [data-g="${id}"]`), mots).toBeVisible(); }
+  await champ.fill('andrews zzz'); await expect(page.locator('#pickAll .hNone')).toBeVisible();
+  sansErreur(journal);
+});

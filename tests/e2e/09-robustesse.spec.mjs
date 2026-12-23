@@ -49,3 +49,18 @@ test('300 gestes au hasard (touchers, appuis longs, glissés) en partie et dans 
     }
   }
 });
+
+// Lot 129 : un réseau très faible peut ne jamais répondre, sans erreur. Avant, l'écran de chargement restait là, sans bouton.
+test('réseau muet pendant l\'ouverture d\'un parcours : « Pas de réseau » et Réessayer', async ({ page }) => {
+  await page.route(/data-hossegor\.json/, () => {}); // jamais de réponse
+  await page.goto(`${CHEMIN}?golf=hossegor`);
+  await expect(page.locator('#lRetry')).toBeVisible({ timeout: 40_000 }); await expect(page.locator('#lHome')).toBeVisible();
+  await page.unroute(/data-hossegor\.json/); await page.locator('#lRetry').click();
+  await expect(page.locator('#start')).toBeVisible({ timeout: 60_000 }); await expect(page.locator('#load')).toHaveCount(0, { timeout: 60_000 });
+});
+test('réseau muet pendant le chargement de la carte LiDAR : le parcours s\'ouvre avec la carte d\'avant', async ({ page }) => {
+  await page.route(/lidar\/hossegor\/contours\.json/, () => {});
+  await page.goto(`${CHEMIN}?golf=hossegor`);
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 60_000 }); await expect(page.locator('#start')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.classList.contains('carteL'))).toBe(false);
+});

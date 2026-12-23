@@ -55,3 +55,14 @@ test('Édition : la bulle d\'aide du panneau ne couvre pas le drapeau à placer'
   await expect(page.locator('#aideB')).toBeHidden();
   sansErreur(journal);
 });
+
+test('mètres ou yards changés pendant une partie : la distance suit tout de suite, la partie reste', async ({ page, journal }) => {
+  const id = 'phare', p = marche(id, 1, 4)[1];
+  await ouvrirParcours(page, id); await gps(page, versLatLon(id, p)); await demarrerPartie(page); await coup(page);
+  const lire = async mot => { await expect(page.locator('#remV')).toHaveAttribute('aria-label', new RegExp(`\\d+ ${mot}`)); return +(await page.locator('#remV').getAttribute('aria-label')).match(/\d+/)[0]; };
+  const m = await lire('mètres'); await page.evaluate(() => window.TeeU.set('yd')); const yd = await lire('yards');
+  expect(Math.abs(yd - m / .9144)).toBeLessThanOrEqual(1);
+  await page.evaluate(() => window.TeeU.set('m')); expect(await lire('mètres')).toBe(m);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.endsWith('.partie.v1')).length)).toBe(1);
+  sansErreur(journal);
+});

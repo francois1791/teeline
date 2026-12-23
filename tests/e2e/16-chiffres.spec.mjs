@@ -86,3 +86,15 @@ test('fairways, greens, putts, drive, pénalités et clubs : les mêmes que ceux
   }
   sansErreur(journal);
 });
+
+test('une partie sur un parcours inconnu de cette version de l\'app : son total, sans écart, et la moyenne n\'en tient pas compte', async ({ page, journal }) => {
+  const faux = await fauxSupabase(), { id: moi, user } = await faux.compte('inconnu@test.invalid', { pseudo: 'Inconnu' });
+  for (const [parcours, sc] of [[ID, D.holes.map(h => h.par)], ['parcoursdedemain', Array(18).fill(4)]])
+    await faux.sql(`insert into public.parties (id, joueur, parcours, depart, trou_debut, debut, fin, total, trous, scores) values ($1, $2, $3, 'white', 1, now() - interval '3 hours', now(), $4, 18, $5)`, [randomUUID(), moi, parcours, sc.reduce((x, y) => x + y, 0), sc]);
+  await faux.brancher(page); await connecter(page, user); await page.goto(CHEMIN);
+  await page.locator('#pickList').getByRole('button', { name: 'Statistiques' }).click();
+  const l = page.locator('#pickMb .mbP[data-a="partie"]').filter({ hasText: 'parcoursdedemain' });
+  await expect(l.locator('> span').nth(1)).toHaveText('72'); await expect(l.locator('> span').nth(2)).toHaveText('–');
+  await expect(page.locator('#pickMb')).not.toContainText('+72'); await expect(page.locator('#pickMb')).not.toContainText('+36');
+  sansErreur(journal);
+});
