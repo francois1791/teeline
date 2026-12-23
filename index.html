@@ -1408,16 +1408,15 @@ import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './par
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
 import './pouce.js'; // le retour du pouce : tirer le trait
-import {lire,echelle} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
+import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
 const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 async function getJSON(url,total){
-  const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;setLoad(.9*n/(total||1.5e6));}
-  return JSON.parse(await new Blob(parts).text());
+  return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
+    return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
@@ -2136,7 +2135,7 @@ function pickCourse(){return new Promise(res=>{
       else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir());});}
   /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
   const all=document.getElementById('pickAll');
-  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase(); // autant de lettres qu'avant : la recherche surligne à la même place
+  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase().replace(/[øłđ]/g,c=>({ø:'o',ł:'l',đ:'d'})[c]); // autant de lettres qu'avant : la recherche surligne à la même place
   let q='';
   /* un parcours choisi dans la liste : au retour, nav.js la rouvre comme on l'avait laissée (recherche, régions ouvertes, hauteur) */
   const noter=()=>{if(all.hidden)return;try{sessionStorage.setItem('tee.liste',JSON.stringify({q,o:[...ouvertes],y:pk.scrollTop}));}catch(_){}};
@@ -2208,7 +2207,8 @@ function pickCourse(){return new Promise(res=>{
   all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel');if(!c)return;
     e.stopPropagation();e.preventDefault();location.href='tel:'+c.dataset.tel.replace(/ /g,'');},true);
   /* ce qu'on cherche : les noms du parcours et du golf, la ville, le département, la région, le pays (dans les deux langues) ; chaque mot tapé doit s'y trouver, dans n'importe quel ordre */
-  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));return t.includes('saint')?t+' st ste':t;};
+  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
+    return t+(t.includes('saint')?' st ste':'')+(/\bst\b/.test(t)?' saint':'')+(/[æœß]/.test(t)?' '+t.replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ß/g,'ss'):'');}; // « saint andrews » et « st andrews », « baerum » et « Bærum »
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q).trim().replace(/ +/g,' '),mots=f.split(' '),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
