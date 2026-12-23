@@ -1225,10 +1225,10 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
+@media (max-width:430px){.vBtns .vB{letter-spacing:.04em!important;padding-left:6px!important;padding-right:6px!important}} /* « Délivrer le statut » touchait les bords de son bouton */
 @media (max-width:389px){
 .home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
 .hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
-.vBtns .vB{letter-spacing:.04em!important}
 }
 @media (max-width:359px){
 .home .hRow{grid-template-columns:minmax(0,1fr) 44px 28px}
@@ -1237,7 +1237,10 @@ body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe dev
 .hAll .hRow>.hC{padding-right:8px}.home .hRow>.hC,.home .hRow>.hV{padding-left:4px}.home .hRow>.hV,.home .hRow>.hTel{padding-left:0}
 .hAll .hRow:not(.hRg) .hN>b{font-size:13px;letter-spacing:-.01em;white-space:normal;line-height:1.3}.hAll .hRow .hN>s{letter-spacing:.06em}
 .mRow{grid-template-columns:84px minmax(0,1fr)}.mRow>.l{letter-spacing:.1em}
-.mRow button.o.tee .tn{font-size:10px;letter-spacing:0}
+.mRow button.o.tee .tn{font:500 9.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0}
+.accM>span{white-space:normal;line-height:1.15}#acc .accM.g{font-size:26px}
+body .hMb h2{font-size:24px;gap:8px}body .hMb h2 small{letter-spacing:0!important;font-size:10px}body .hMb .mbR.mbJ>span:first-child{letter-spacing:-.06em;font-size:11px;padding-right:0}
+body .home .hDec .dGar button{margin-left:12px!important}body .hDec .dGar{font-size:10.5px;letter-spacing:-.03em}body .hDec .dGar span{flex:1 1 0;min-width:0}body .home .hDec .dGar button{flex:none}
 #rpTop{padding-left:12px;padding-right:12px}#rpTop .sq{width:40px!important;min-width:40px!important}#rpTop .tlTag{letter-spacing:0}#rpTop .tlTag span{padding:0 4px}
 #rpTab .rpCol [data-m]{font-size:10px;letter-spacing:-.05em}
 #sheet .shSt .shLab,#sheet .shWx .shLab{letter-spacing:0!important;padding-left:6px;font-size:10.5px!important}#sheet .shWx b .wxSrc{letter-spacing:0;font-size:7.5px}
@@ -1412,16 +1415,15 @@ import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './par
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
 import './pouce.js'; // le retour du pouce : tirer le trait
-import {lire,echelle} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
+import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
 const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 async function getJSON(url,total){
-  const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;setLoad(.9*n/(total||1.5e6));}
-  return JSON.parse(await new Blob(parts).text());
+  return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
+    return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
@@ -2140,7 +2142,7 @@ function pickCourse(){return new Promise(res=>{
       else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir());});}
   /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
   const all=document.getElementById('pickAll');
-  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase(); // autant de lettres qu'avant : la recherche surligne à la même place
+  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase().replace(/[øłđ]/g,c=>({ø:'o',ł:'l',đ:'d'})[c]); // autant de lettres qu'avant : la recherche surligne à la même place
   let q='';
   /* un parcours choisi dans la liste : au retour, nav.js la rouvre comme on l'avait laissée (recherche, régions ouvertes, hauteur) */
   const noter=()=>{if(all.hidden)return;try{sessionStorage.setItem('tee.liste',JSON.stringify({q,o:[...ouvertes],y:pk.scrollTop}));}catch(_){}};
@@ -2212,7 +2214,8 @@ function pickCourse(){return new Promise(res=>{
   all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel');if(!c)return;
     e.stopPropagation();e.preventDefault();location.href='tel:'+c.dataset.tel.replace(/ /g,'');},true);
   /* ce qu'on cherche : les noms du parcours et du golf, la ville, le département, la région, le pays (dans les deux langues) ; chaque mot tapé doit s'y trouver, dans n'importe quel ordre */
-  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),villeFr(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));return t.includes('saint')?t+' st ste':t;};
+  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),villeFr(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
+    return t+(t.includes('saint')?' st ste':'')+(/\bst\b/.test(t)?' saint':'')+(/[æœß]/.test(t)?' '+t.replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ß/g,'ss'):'');}; // « saint andrews » et « st andrews », « baerum » et « Bærum »
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q).trim().replace(/ +/g,' '),mots=f.split(' '),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';

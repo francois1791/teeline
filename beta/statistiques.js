@@ -110,7 +110,8 @@ async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lo
   return R;}
 // une partie : son score vient de la carte (scores), ses statistiques des trous dont les coups sont enregistrés
 export async function partie(p,coups,attente){
-  const par=PARCOURS[p.parcours]?.par||[],n=par.length||18,sc=p.scores||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
+  // un parcours que cette version de l'app ne connaît pas encore (jouée sur le site, relue dans une app pas à jour) : son total seulement, sans écart au par
+  const par=PARCOURS[p.parcours]?.par||[],n=par.length||18,sc=(par.length&&p.scores)||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
   const finis=ordre.filter(k=>sc[k-1]!=null).map(k=>({n:k,s:sc[k-1],par:par[k-1]||0,e:sc[k-1]-(par[k-1]||0)}));
   let trous=attente?null:STOCK.trous[p.id];
   if(!trous){trous=[];let g=null;if(FICHIER[p.parcours])try{g=await geo(p.parcours);}catch(e){}
