@@ -1,4 +1,6 @@
-webkit:e2e/01-accueil.spec.mjs
 webkit:e2e/04-partie.spec.mjs
-webkit:e2e/19-fil.spec.mjs
+webkit:e2e/05-compte.spec.mjs
+webkit:e2e/15-releves-revoir.spec.mjs
+webkit:e2e/16-chiffres.spec.mjs
 webkit:e2e/21-boutons-iphone.spec.mjs
+webkit:e2e/19-fil.spec.mjs

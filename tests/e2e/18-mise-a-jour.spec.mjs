@@ -12,7 +12,7 @@ test.skip(({ browserName }) => browserName !== 'chromium', 'service worker et mo
 test.use({ ...rapide, serviceWorkers: 'allow' });
 
 const numero = t => (t.match(/const C='([^']+)'/) || [])[1];
-let enLigne = null, raison = '';
+let enLigne = null; const raison = { 'beta/sw.js': '', 'sw.js': '' }; // chaque app a son numéro : la bêta peut être déjà en ligne sans que la principale le soit
 test.beforeAll(() => {
   try {
     const noms = execFileSync('git', ['-C', BANC, 'ls-tree', '--name-only', 'origin/main'], { encoding: 'utf8' }).split('\n')
@@ -22,9 +22,11 @@ test.beforeAll(() => {
     execFileSync('git', ['-C', BANC, 'archive', '-o', tar, 'origin/main', ...noms]);
     execFileSync('tar', ['-xf', tar, '-C', enLigne]); fs.rmSync(tar);
     for (const f of fs.readdirSync(DEPOT)) if (/^(lidar|data.*\.json)$/.test(f)) fs.symlinkSync(fs.realpathSync(path.join(DEPOT, f)), path.join(enLigne, f));
-    const [a, b] = [enLigne, DEPOT].map(d => numero(fs.readFileSync(path.join(d, 'beta/sw.js'), 'utf8')));
-    if (a === b) raison = `la version testée est déjà en ligne (${a})`; else console.log(`  mise à jour essayée : ${a} → ${b}`);
-  } catch (e) { raison = `version en ligne introuvable : ${String(e.message).split('\n')[0]}`; }
+    for (const f in raison) {
+      const [a, b] = [enLigne, DEPOT].map(d => numero(fs.readFileSync(path.join(d, f), 'utf8')));
+      if (a === b) raison[f] = `la version testée est déjà en ligne (${a})`; else console.log(`  mise à jour essayée : ${a} → ${b}`);
+    }
+  } catch (e) { for (const f in raison) raison[f] = `version en ligne introuvable : ${String(e.message).split('\n')[0]}`; }
 });
 test.afterAll(() => { if (enLigne) fs.rmSync(enLigne, { recursive: true, force: true }); });
 
@@ -32,7 +34,7 @@ const pret = page => page.waitForFunction(() => document.body?.classList.contain
 const versionGardee = page => page.evaluate(async () => (await caches.keys()).filter(k => k !== 'tee-parcours').sort());
 
 test('bêta : de la version en ligne aujourd\'hui à celle-ci, tout de suite après une ouverture : l\'app s\'ouvre, la partie en cours et les parcours gardés sont là', async () => {
-  test.skip(!!raison, raison);
+  test.skip(!!raison['beta/sw.js'], raison['beta/sw.js']);
   const site = await siteModifiable(test.info().project.use, { base: enLigne });
   try {
     await site.contexte.grantPermissions(['geolocation']);
@@ -84,7 +86,7 @@ test('bêta : de la version en ligne aujourd\'hui à celle-ci, tout de suite apr
 });
 
 test('app principale : de la version en ligne aujourd\'hui à celle-ci, avec une partie en cours', async () => {
-  test.skip(!!raison, raison);
+  test.skip(!!raison['sw.js'], raison['sw.js']);
   const site = await siteModifiable(test.info().project.use, { base: enLigne });
   try {
     await site.contexte.grantPermissions(['geolocation']);

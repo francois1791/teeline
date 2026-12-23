@@ -28,6 +28,7 @@ test('statistiques : une partie se glisse, « Annuler » la garde, « Supprimer 
   const reste = async () => (await faux.sql('select count(*)::int n from public.parties'))[0].n;
   await faux.brancher(page); await connecter(page, user); await page.goto(CHEMIN);
   await page.locator('#pickList').getByRole('button', { name: 'Statistiques' }).click();
+  await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   const l = page.locator('#pickMb .mbGl').first(); await l.scrollIntoViewIfNeeded();
   const glisser = async () => { const r = await l.boundingBox(), y = r.y + r.height / 2; await page.mouse.move(r.x + r.width - 60, y); await page.mouse.down(); await page.mouse.move(r.x + r.width - 170, y, { steps: 6 }); await page.mouse.up(); };
   await glisser(); await l.locator('.mbEf').click(); await page.locator('#cfmNo').click(); await expect(page.locator('#cfm')).toBeHidden();

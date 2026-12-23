@@ -177,6 +177,7 @@ test('revoir une partie sur la carte : les bons coups, trou par trou, sans rien 
   const [p] = await faux.sql('select id from public.parties');
   await page.goto(CHEMIN);
   await mot(page, 'Statistiques').click();
+  await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   const ligne = page.locator(`#pickMb .mbP[data-a="partie"][data-v="${p.id}"]`);
   await expect(ligne).toBeVisible();
   if (await ligne.getAttribute('aria-expanded') !== 'true') await ligne.click();

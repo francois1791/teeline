@@ -67,6 +67,8 @@ test('fairways, greens, putts, drive, pénalités et clubs : les mêmes que ceux
   await connecter(page, user);
   await page.goto(CHEMIN);
   await page.locator('#pickList').getByRole('button', { name: 'Statistiques' }).click();
+  for (const k of ['pa', 'je', 'de', 'ap', 'cl']) await page.locator(`#pickMb .mbSt[data-v="${k}"]`).click(); // chaque sujet reste ouvert
+  await expect(page.locator('#pickMb .mbCt.o')).toHaveCount(5);
   await expect(page.locator('#pickMb [data-a="jeu"]').first()).toBeVisible();
   const moy = l => l.reduce((x, y) => x + y, 0) / l.length, rond = v => String(Math.round(v)), page0 = page.locator('#pickMb');
   // la ligne de la partie : score, écart, fairways, greens, putts
@@ -93,6 +95,7 @@ test('une partie sur un parcours inconnu de cette version de l\'app : son total,
     await faux.sql(`insert into public.parties (id, joueur, parcours, depart, trou_debut, debut, fin, total, trous, scores) values ($1, $2, $3, 'white', 1, now() - interval '3 hours', now(), $4, 18, $5)`, [randomUUID(), moi, parcours, sc.reduce((x, y) => x + y, 0), sc]);
   await faux.brancher(page); await connecter(page, user); await page.goto(CHEMIN);
   await page.locator('#pickList').getByRole('button', { name: 'Statistiques' }).click();
+  await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   const l = page.locator('#pickMb .mbP[data-a="partie"]').filter({ hasText: 'parcoursdedemain' });
   await expect(l.locator('> span').nth(1)).toHaveText('72'); await expect(l.locator('> span').nth(2)).toHaveText('–');
   await expect(page.locator('#pickMb')).not.toContainText('+72'); await expect(page.locator('#pickMb')).not.toContainText('+36');

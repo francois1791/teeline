@@ -31,6 +31,7 @@ async function seConnecter(page, adresse, code = '123456') {
 // « Statistiques », puis la partie, puis « Voir les coups »
 async function ouvrirPartie(page, id) {
   await mot(page, 'Statistiques').click();
+  await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   const ligne = page.locator(`#pickMb .mbP[data-a="partie"][data-v="${id}"]`);
   await expect(ligne).toBeVisible();
   if (await ligne.getAttribute('aria-expanded') !== 'true') await ligne.click();
@@ -79,10 +80,13 @@ test('« Signaler un problème » : le message arrive dans la base avec le parco
   await ouvrirReglages(page);
   await page.evaluate(() => caches.open('tee-line-beta-v999').then(() => {})); // sur le site, le nom du cache dit la version (les essais n'en ont pas)
   await page.locator('#accBug').click();
+  await expect(page.locator('#accBugT'), 'le sujet d\'abord').toHaveCount(0);
+  await page.locator('[data-sj="parcours"]').click(); await page.locator('[data-sj=""]').click(); await page.locator('[data-sj="bug"]').click(); // on peut changer de sujet
+  await expect(page.locator('#accBugS button')).toHaveCount(1);
   await page.locator('#accBugT').fill('Test : le drapeau du 7 est mal placé');
   await page.locator('#accBugOk').click();
   await expect(page.locator('.accMsg')).toHaveText('Merci, c’est envoyé.');
-  expect(await faux.sql('select auteur, texte, contexte from public.retours')).toEqual([{ auteur: moi, texte: 'Test : le drapeau du 7 est mal placé', contexte: expect.stringMatching(/^iPhone OS [\d.]+ · tee-line-beta-v999$/) }]);
+  expect(await faux.sql('select auteur, texte, contexte from public.retours')).toEqual([{ auteur: moi, texte: 'Bug : Test : le drapeau du 7 est mal placé', contexte: expect.stringMatching(/^iPhone OS [\d.]+ · tee-line-beta-v999$/) }]);
   sansErreur(journal);
 });
 
@@ -340,6 +344,7 @@ test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'e
   const [p] = await parties(faux, moi), ligne = page.locator(`#pickMb .mbP[data-v="${p.id}"]`);
   await page.goto(CHEMIN);
   await mot(page, 'Statistiques').click();
+  await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   await expect(ligne, 'la partie se joue encore sur ce téléphone').toContainText('Trou 2');
   await page.locator('#pickMb .hAllX').click();
   const abandon = page.locator('#pickList .hAb');
