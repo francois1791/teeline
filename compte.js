@@ -17,14 +17,14 @@ export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?.();
 // « Continuer avec Apple » : dans l'app iPhone, par la feuille d'Apple (ConnexionApple.swift) ; sur le site, quand APPLE sera en service (config.js)
 const POM=APPLE||!!window.TeeTel?.apple;
-const CONTACT='mailto:contact@teeline.eu?subject=Tee%20Line';
+const CONTACT='mailto:contact@teeline.eu?subject=';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
 // la vue affichée : '' les réglages, aff (l'affichage), lg (la langue), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
 // direct : « Devenir membre » ouverte sans passer par les réglages ; bv : premier lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
 let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
-const PARENT={moi:'',aff:'',lg:'aff',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
-const MOT={moi:'accMoi',aff:'accAff',lg:'accLg',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
+const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
+const MOT={moi:'accMoi',aff:'accAff',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
 let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
 
 // la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
@@ -113,7 +113,7 @@ const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-la
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
   d.querySelector('p').innerHTML=`<i>${demoI+1}/3</i><span>${DEMO[demoI]}</span>`;document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
-let sentAt=0,tick=0,bugTxt='',pkInfo=false,locInfo=false;
+let sentAt=0,tick=0,bugTxt='',bugS='',pkInfo=false,locInfo=false;
 // invité : on ajoute l'e-mail à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
 
@@ -145,30 +145,45 @@ const PAGES={
   ps:()=>[tt('Pseudo'),`<p>${tt('Le nom affiché aux autres joueurs. Ton e-mail n’est jamais montré.')}</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="${tt('Ton nom de joueur')}" value="${esc(moi()?.pseudo||'')}" aria-label="${tt('Pseudo')}">
     ${B('accPsOk',tt('Enregistrer'))}`],
-  bug:()=>[tt('Signaler un problème'),`<textarea id="accBugT" maxlength="2000" rows="6" placeholder="${tt('Ce qui ne va pas, ou une idée')}" aria-label="${tt('Ce qui ne va pas, ou une idée')}">${esc(bugTxt)}</textarea>
-    ${B('accBugOk',tt('Envoyer'))}
-    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accT" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`],
+  // le sujet d'abord, puis le message ; sans compte, chaque sujet ouvre un e-mail
+  bug:()=>{const S=SUJET();return [tt('Signaler un problème'),`<div class="accT" id="accBugS">${user&&!anon()?(bugS?`<button type="button" class="accL m" data-sj="" aria-expanded="false"><span>${S[bugS][0]}</span>${DEUX}</button>`
+      :Object.keys(S).map(k=>`<button type="button" class="accL v" data-sj="${k}"><span>${S[k][0]}</span></button>`).join(''))
+      :Object.values(S).map(([t])=>`<a class="accL v" href="${CONTACT}${encodeURIComponent('Tee Line · '+t)}"><span>${t}</span></a>`).join('')}</div>${user&&!anon()&&bugS?`
+    <textarea id="accBugT" maxlength="1950" rows="6" placeholder="${S[bugS][1]}" aria-label="${S[bugS][1]}">${esc(bugTxt)}</textarea>
+    ${B('accBugOk',tt('Envoyer'))}`:''}
+    ${prof&&!prof.contributeur&&prof.type_compte!=='master'?`<div class="accT" style="margin-top:34px">${ligne('accCtb',tt('Devenir contributeur'),'',' v')}</div>`:''}`];},
   ctb(){const st=cand?.statut;return [tt('Devenir contributeur'),`${demo()}
     <p>${tt('Tu places les départs et les drapeaux du jour.')}</p>
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>${tt('Demande envoyée')}</b><small>${tt('Notre réponse arrivera ici.')}</small></span></div>`
      :`${st==='refusee'?`<div class="accCtbW"><span><b>${tt('Demande non retenue')}</b><small>${tt('Tu peux redemander plus tard.')}</small></span></div>`:''}${B('accCtbOk',st==='refusee'?tt('Redemander'):tt('Demander'))}`}`];},
-  // le sac : les clubs qu'on a, soulignés ; en partie, seuls ceux-là sont proposés
+  // le sac : les clubs qu'on a, en noir ; en partie, seuls ceux-là sont proposés
   sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
-    <div class="accT">${SAC.map(([t,K])=>`<div class="accC" role="group" aria-label="${t}"><span>${t}</span><span class="accO sac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}"><b>${/^[BHF]\d/.test(k)?k[1]:court(k)}</b></button>`).join('')}</span></div>`).join('')}</div>`],
+    <div class="accT">${SAC.map(([t,K])=>`<div class="accC s" role="group" aria-label="${t}"><span>${t}</span><span class="accSac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}">${/^[BHF]\d/.test(k)?k[1]:court(k)}</button>`).join('')}</span></div>`).join('')}</div>`],
   del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],[tt('Ta clé Face ID'),1],[tt('Les parties gardées dans ce téléphone'),0]];
     return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):tt('Gardé')}</b></div>`).join('')}</div>
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
     <button id="accDelOk" type="button" class="accB d" disabled>${tt('Supprimer')}</button>${B('accDelNo',tt('Annuler'),' g')}`];}};
 
+// les sujets de « Signaler un problème » : la ligne, ce que dit le champ vide, et le mot écrit en tête du message reçu (toujours en français)
+const SUJET=()=>({parcours:[tt('Demander l’ajout d’un parcours'),tt('Le nom du golf et sa ville'),'Ajout d’un parcours'],bug:[tt('Signaler un bug'),tt('Ce qui s’est passé, et où'),'Bug'],autre:[tt('Autre'),tt('Une idée, une question'),'Autre']});
+// un sujet touché reste seul, le champ s'ouvre dessous ; retouché, les trois reviennent, le message écrit est gardé
+function sujetBug(x){if(busy)return;const c=$('accBugS'),h=c.offsetHeight,choisi=x.dataset.sj,de=choisi||bugS,y=x.offsetTop;bugS=choisi;msg='';draw();
+  const n=$('accBugS');if(choisi)$('accBugT').focus({preventScroll:true});else n.querySelector(`[data-sj="${de}"]`).focus({preventScroll:true});if(calme())return;
+  const o={duration:320,easing:'cubic-bezier(.3,.7,.2,1)'},l=choisi?n.firstElementChild:n.querySelector(`[data-sj="${de}"]`),dy=y-l.offsetTop;
+  n.style.overflow='hidden';n.animate([{height:h+'px'},{height:n.offsetHeight+'px'}],o).onfinish=()=>{n.style.overflow='';};l.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],o);
+  const v=[...n.children].filter(e=>e!==l);for(let e=n.nextElementSibling;e;e=e.nextElementSibling)v.push(e);v.forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{...o,duration:420}));}
+
 /* ---------- les réglages : des mots posés sur la ligne, chacun ouvre sa page ---------- */
 // une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
 const ligne=(id,l,v='',cl='',at='')=>`<button id="${id}" type="button" class="accL${cl}"${at}><span>${l}</span>${v===''?'':`<em>${v}</em>`}</button>`;
-// un choix à deux réponses : elles sont côte à côte, celle qu'on a prise est en noir et soulignée. L : [valeur, texte, choisie]
-const choix=(q,l,L)=>`<div class="accC" role="radiogroup" aria-label="${l}"><span>${l}</span><span class="accO">${L.map(([v,t,on])=>`<button type="button" role="radio" data-q="${q}" data-v="${v}" aria-checked="${!!on}"><b>${t}</b></button>`).join('')}</span></div>`;
+// un choix à deux réponses : une capsule, la case claire glisse sous celle qu'on touche. L : [valeur, texte, choisie]
+const choix=(q,l,L)=>`<div class="accC"><span>${l}</span><div class="iSegD" role="radiogroup" aria-label="${l}"><div class="iSeg" style="--n:${L.length};--k:${L.findIndex(x=>x[2])}">${L.map(([v,t,on])=>`<button type="button" role="radio" data-q="${q}" data-v="${v}" aria-checked="${!!on}">${t}</button>`).join('')}</div></div></div>`;
 // le nom d'une langue, écrit dans cette langue : les lecteurs d'écran le disent avec son accent, et un traducteur de page n'y touche pas
 const nomLg=c=>`<span lang="${c}" translate="no">${TeeL.nomLangue(c)}</span>`;
-const ouiNon=(q,l,on)=>choix(q,l,[[1,ttc('réglage','Oui'),on],[0,ttc('réglage','Non'),!on]]);
+// oui ou non : un interrupteur ; data-v est ce que le toucher donnera
+const ouiNon=(q,l,on)=>`<div class="accC"><span>${l}</span><button type="button" class="accSw" role="switch" data-q="${q}" data-v="${on?0:1}" aria-checked="${!!on}" aria-label="${l}"></button></div>`;
+const DEUX='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5 12 5.500l4 4M8 14.500l4 4 4-4"/></svg>';
 // un grand mot sur la ligne, avec son petit rond : il ouvre une page
 const motL=(t,s,cl='',at='')=>`<${at.startsWith('href')?'a':'button type="button"'} class="accM${cl}" ${at}><i class="hPt"></i><span>${t}</span><em>${s}</em></${at.startsWith('href')?'a':'button'}>`;
 const lu0=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
@@ -183,27 +198,34 @@ function reglages(){
   return [tt('Réglages'),
     (!ON?'':m?motL(esc(m.pseudo||tt('Mon compte')),n||statut(m),n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
     +motL(tt('Affichage'),'','','id="accAff"')
-    +(user&&!anon()?motL(tt('Signaler un problème'),'','','id="accBug"'):motL(tt('Signaler un problème'),'','',`href="${CONTACT}"`))
+    +motL(tt('Signaler un problème'),'','','id="accBug"')
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
     +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 }
-// l'affichage : langue, distances, survol, page Découvrir, position
-PAGES.aff=()=>[tt('Affichage'),`<div class="accT">${ligne('accLg',tt('Langue'),nomLg(TeeL.langue),' v')}${
-      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]])}${
-      ouiNon('sv',tt('Survol des trous'),survolActif())}${ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir'))}${
-      window.TeeGeo?ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v'):''}</div>${
-      locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:''}`];
-// la langue : une ligne par langue, chacune écrite dans sa langue ; celle de l'app est en noir et soulignée, comme un choix pris.
-// Plus de deux réponses ne tiennent pas côte à côte : la ligne « Langue » de l'affichage dit la langue en cours et ouvre cette page.
-PAGES.lg=()=>[tt('Langue'),`<div class="accT" role="radiogroup" aria-label="${tt('Langue')}">${TeeL.langues.map(c=>`<button type="button" class="accL accLg" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}"><b>${nomLg(c)}</b></button>`).join('')}</div>`];
+// l'affichage : langue, distances, survol, page Découvrir, position ; la langue s'ouvre en menu sous sa ligne, chacune écrite dans sa langue
+const bloc=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
+PAGES.aff=()=>[tt('Affichage'),
+    bloc(`<div class="accLgW"><button id="accLg" type="button" class="accL m" aria-haspopup="true" aria-expanded="${lgOuv}"><span>${tt('Langue')}</span><em>${nomLg(TeeL.langue)}</em>${DEUX}</button>
+      <div class="accMn" role="radiogroup" aria-label="${tt('Langue')}"${lgOuv?'':' hidden'}>${TeeL.langues.map(c=>`<button type="button" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}">${nomLg(c)}</button>`).join('')}</div></div>`,
+      choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]]))
+    +bloc(ouiNon('sv',tt('Survol des trous'),survolActif()),ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir')))
+    +(window.TeeGeo?bloc(ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v')):'')
+    +(locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:'')];
+let lgOuv=false; // le menu des langues est ouvert ; un toucher ailleurs le referme, sans rien faire d'autre
+function menuLg(o){if(o===lgOuv)return;lgOuv=o;const b=$('accLg'),m=b&&b.nextElementSibling;if(!m)return;b.setAttribute('aria-expanded',o);clearTimeout(m._t);
+  if(o){TeeL.preparer();m.classList.remove('out');m.hidden=false;}else if(calme())m.hidden=true;else{m.classList.add('out');m._t=setTimeout(()=>{m.hidden=true;m.classList.remove('out');},140);}}
+let lgAvale=false;
+addEventListener('pointerdown',e=>{lgAvale=lgOuv&&!e.target.closest('.accLgW');if(!lgAvale)return;menuLg(false);e.preventDefault();e.stopPropagation();},true);
+addEventListener('click',e=>{if(!lgAvale)return;lgAvale=false;e.preventDefault();e.stopPropagation();},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')menuLg(false);});
 // le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
-PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m),T=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
+PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
   return [esc(m.pseudo||tt('Mon compte')),
-    T(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
+    bloc(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
       `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
     +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
-    +T(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
-    +(user?T(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
+    +bloc(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
+    +(user?bloc(ligne('accOut',tt('Se déconnecter'),'',' r'),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
 
 // la page d'avant : null = l'écran d'où l'on est entré (l'accueil, Découvrir, la partie finie), undefined = on ne revient pas (la bienvenue, Face ID)
 const avant=v=>v===''||direct&&v==='mbr'?null:v==='login'&&bv?'bv':PARENT[v];
@@ -213,7 +235,7 @@ let finA=0,tD=0; // finA : l'heure où le mouvement en cours sera fini
 // « si » : redessiner seulement si quelque chose a changé (le serveur a répondu pendant qu'on lit ou qu'on écrit), et jamais pendant un mouvement
 function draw(si){
   if(si&&performance.now()<finA){clearTimeout(tD);tD=setTimeout(()=>{if(!$('acc').hidden&&!busy)draw(true);},finA-performance.now()+20);return;}
-  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|bug|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
+  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
   const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
@@ -224,7 +246,7 @@ function draw(si){
   b.innerHTML=h;brancher(b);
 }
 // changer de page, ou revenir à celle d'avant
-function aller(v,anime=true){const de=view;view=v;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
+function aller(v,anime=true){const de=view;view=v;lgOuv=false;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
 function retour(){const v=avant(view);if(busy||v===undefined)return;if(v===null)fermer();else{if(view==='code')sentAt=0;aller(v);}}
 const titre=()=>$('accTl').querySelector('span'),point=()=>$('accTl').querySelector('.hPt'),lignes=()=>[...$('accBody').children];
 // ce qui rentre dans le trait sous le pouce : les lignes, et le titre s'il ne redescend pas jusqu'à son mot
@@ -347,20 +369,21 @@ const dire=()=>{if(!calme())sortir($('accBody').querySelectorAll('.accSous'));};
 function brancher(b){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   /* réglages */
-  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;if(x.getAttribute('aria-checked')==='true')return;
-    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages sur la page de la langue
+  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;const inter=x.classList.contains('accSw');if(!inter&&x.getAttribute('aria-checked')==='true'){if(q==='lg')menuLg(false);return;}
+    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre l'affichage
     if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
     else if(q==='sv')choisirSurvol(v==='1');
     else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){} // remise : Découvrir repose sa question à la fin
       dispatchEvent(new Event('tee:accueil'));}
-    x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));});
+    if(inter){x.setAttribute('aria-checked',v==='1');x.dataset.v=v==='1'?0:1;return;}
+    [...x.parentNode.children].forEach((y,k)=>{y.setAttribute('aria-checked',y===x);if(y===x)x.parentNode.style.setProperty('--k',k);});});
   on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();dire();return;}
     G.une(()=>{loc='granted';if(view==='aff')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view==='aff'){draw(true);dire();}},{timeout:20000,maximumAge:300000});});
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const S=monSac(),k=x.dataset.k,o=S.includes(k);if(o&&S.length===1)return; // au moins un club
     choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
-  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>{TeeL.preparer();aller('lg');});on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
+  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>menuLg(!lgOuv));on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
-  on('accPs',()=>aller('ps'));on('accBug',()=>aller('bug'));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
+  on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
@@ -405,8 +428,8 @@ function brancher(b){
   const bt=$('accBugT');if(bt)bt.oninput=()=>{bugTxt=bt.value;};
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg=tt('Écris quelques mots.');return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),await version()].filter(Boolean).join(' · ');
-    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
-    bugTxt='';view='';msg=tt('Merci, c’est envoyé.');good=true;}));
+    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:`${SUJET()[bugS][2]} : ${t}`.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
+    bugTxt=bugS='';view='';msg=tt('Merci, c’est envoyé.');good=true;}));
   if($('accDemo')){$('accDemo').onclick=()=>{clearInterval(demoT);demoGo(demoI+1);};b.querySelectorAll('[data-dm]').forEach(x=>x.onclick=()=>{clearInterval(demoT);demoGo(+x.dataset.dm);});
     if(!calme())demoT=setInterval(()=>{if($('acc').hidden)return clearInterval(demoT);demoGo(demoI+1);},3200);}
   on('accCtbOk',()=>act(async()=>{const c=await client();const {data,error}=await c.rpc('demander_contributeur');if(error)throw error;

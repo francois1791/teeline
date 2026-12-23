@@ -42,16 +42,17 @@ export async function geo(cid){
   if(GEO[cid])return GEO[cid];
   const r=await lire(RACINE+FICHIER[cid]);const d=await r.json();
   {const [ex,ez]=echelle(d.proj),v=([x,z])=>[x*ex,z*ez]; // la carte entière en vrais mètres : les coups y sont mesurés comme pendant la partie
-   for(const a of d.areas)if(LIES.includes(a.k)){a.p=a.p.map(v);}
+   for(const a of d.areas)if(LIES.includes(a.k)||BOIS.includes(a.k)){a.p=a.p.map(v);}
    for(const t of d.tees)t.p=v(t.p);for(const h of d.holes)h.p=h.p.map(v);d.proj={...d.proj,mx:d.proj.mx*ex,my:d.proj.my*ez};}
   const poly={};for(const a of d.areas)if(LIES.includes(a.k))(poly[a.k]=poly[a.k]||[]).push({p:a.p,b:bb(a.p),h:a.h});
   const tees={};for(const t of d.tees){let n=t.h;if(!n){let bd=60;for(const h of d.holes){const e=dist(h.p[0],t.p);if(e<bd){bd=e;n=h.n;}}}if(n)(tees[n]=tees[n]||{})[t.c]=t.p;}
   const holes={};for(const h of d.holes)holes[h.n]={n:h.n,par:h.par,p:h.p,pin:h.p[h.p.length-1],tees:tees[h.n]||{}};
   // un contour de fairway peut servir à plusieurs trous (au Phare, ils se touchent) : on note les trous dont la ligne de jeu le traverse
   for(const a of poly.fairway||[]){a.trous=[];for(const n in holes){const L=holes[n].p,l=longueur(L);for(let s=40;s<l;s+=8)if(dans(avance(L,s),a)){a.trous.push(+n);break;}}}
-  return GEO[cid]={proj:d.proj,poly,holes};
+  const G=GEO[cid]={proj:d.proj,poly,holes,bois:d.areas.filter(a=>BOIS.includes(a.k)).map(a=>({p:a.p,b:bb(a.p)}))};G.local=(lat,lon)=>local(G,lat,lon);return G;
 }
-const LIES=['green','bunker','water','fairway','tee'];
+export const geoLue=cid=>GEO[cid]||null; // la carte d'un golf déjà lue
+const LIES=['green','bunker','water','fairway','tee'],BOIS=['wood','grove','scrub'];
 export function lie(g,pt){for(const k of LIES)for(const a of g.poly[k]||[])if(dans(pt,a))return k;return 'rough';}
 const local=(g,lat,lon)=>[(lon-g.proj.lon0)*g.proj.mx,-(lat-g.proj.lat0)*g.proj.my];
 // ce point est-il sur le fairway de CE trou ? Dans un contour partagé, il appartient au trou dont la ligne de jeu est la plus proche.
@@ -101,7 +102,7 @@ const enAttente=()=>{try{return Object.values(JSON.parse(localStorage.getItem('t
 // la partie se joue-t-elle encore ? Oui tant que ce téléphone la garde ; abandonnée, elle reste sur le serveur sans heure de fin
 const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===id);}catch(e){return false;}};
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
-const COLS='trou,numero,genre,lat,lon,club,metres';
+const COLS='trou,numero,genre,lat,lon,club,metres,joue_le';
 // les coups d'une liste de parties, par paquets de huit (un paquet tient dans une réponse du serveur, mille lignes)
 async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lots=[];for(let i=0;i<ids.length;i+=8)lots.push(ids.slice(i,i+8));
   const un=async lot=>{for(let a=0;;a+=1000){const q=await c.from('coups').select('partie,'+COLS).in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);
