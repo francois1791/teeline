@@ -46,7 +46,8 @@ test('réglages : l\'interrupteur change, puis revient', async ({ page, journal 
   sansErreur(journal);
 });
 
-test('repérage : la ligne des trous et la carte avancent ensemble, du premier au dernier trou', async ({ page, journal }) => {
+test('repérage : la ligne des trous et la carte avancent ensemble, du premier au dernier trou', async ({ page, journal, browserName }) => {
+  test.skip(browserName !== 'chromium', 'les doigts simulés n\'existent que dans Chromium');
   await ouvrirParcours(page, 'phare'); await page.locator('#explore').click();
   await page.locator('#rpTab .rpCol').nth(13).click(); await expect(page.locator('#rpHole')).toBeVisible();
   const au = page.locator('#rpStrip button.on'), li = page.locator('#rpStrip .li');
