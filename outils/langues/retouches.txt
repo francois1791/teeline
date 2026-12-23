@@ -73,23 +73,11 @@ tt('{0} SUR {1}',r.length,NB)
 # Un nom de lieu ou un sous-titre se traduit donc là où il s'affiche : TeeL.nom (« Île Maurice » → « Mauritius »), TeeL.sous
 # (« 18 trous » → « 18 holes »). Un nouvel endroit qui affiche c.zone, region(i), pays(i) ou c.sub : une retouche de plus ici.
 
-# écran de départ : « Anglet · 18 trous · par 70 »
-== index.html
-document.getElementById('mS').textContent=CO.sub;
-=>
-document.getElementById('mS').textContent=TeeL.sous(CO.sub);
-
 # sous une ligne de parcours : « 18 trous · par 72 »
 == index.html
 const trous=i=>COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · ');
 =>
 const trous=i=>TeeL.sous(COURSES[i].sub.split(' · ').filter(t=>/^\d+ trous$|^par \d+$/.test(t)).join(' · '));
-
-# la recherche trouve aussi le nom du lieu dans la langue du joueur (« Mauritius », « Brittany »)
-== index.html
-+' '+region(i)+' '+pays(i)).includes(f)
-=>
-+' '+region(i)+' '+pays(i)+TeeL.noms(COURSES[i].zone,region(i),pays(i))).includes(f)
 
 # bandeau d'un pays, ligne d'une région : le nom du lieu, et « 1 parcours » qui s'accorde dans les autres langues (1 course, 2 courses).
 # Le mot passé par le code (« parcours ») reste tel quel s'il change un jour : le français est le même, il faudra alors une retouche.
@@ -127,21 +115,10 @@ ttn(G.strokes[curHole()],'{n} coup','{n} coups')
 ??e G.strokes[curHole()] := n ; n=0,1,2,7
 
 == index.html
-=`drapeau ${h.n}${
-=>
-=`${tt('drapeau')} ${h.n}${
-
-== index.html
 d.toFixed(1).replace('.',',')
 =>
 TeeL.dec(d.toFixed(1))
 ??e d=0.4,3.2
-
-== index.html
-`· ${n} coup${n>1?'s':''}`
-=>
-`· ${ttn(n,'{n} coup','{n} coups')}`
-??e n=0,1,2,7
 
 == index.html ×2
 Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ?
@@ -156,22 +133,10 @@ ${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouv
 ??g h=3 ; n=0,1,2,7
 
 == index.html
-aria-label="Départ ${({white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange'})[m.userData.c]||''}"
-=>
-aria-label="${tt('Départ {0}',({white:tt('blanc'),yellow:tt('jaune'),blue:tt('bleu'),red:tt('rouge'),orange:tt('orange')})[m.userData.c]||'')}"
-??g m.userData.c := c ; c="white","orange","noir"
-
-== index.html
 (k>1?'coups':'coup')
 =>
 ttn(k,'coup','coups')
 ??e k=0,1,2,7
-
-== index.html
-`${tot} coups sur ${played.length} trou${played.length>1?'s':''}`
-=>
-ttn(played.length,'{0} coups sur {n} trou','{0} coups sur {n} trous',tot)
-??e played.length := n ; n=1,2,18 ; tot=5,71
 
 == index.html
 `${k}${k===1?'er':'e'} coup noté`
@@ -180,12 +145,6 @@ tt('{0}{1} coup noté',k,k===1?'er':'e')
 ??e k=1,2,3
 
 # ---------------------------------------------------------------- index.html : carte de score, bilan, vent
-
-== index.html ×2
-` · ${pen} pénalité${pen>1?'s':''}`
-=>
-` · ${ttn(pen,'{n} pénalité','{n} pénalités')}`
-??e pen=1,2,3
 
 == index.html
 `Trou ${cur} · ${pl.length} joué${pl.length>1?'s':''} sur ${o.length}`
@@ -211,12 +170,6 @@ Math.round(shWx.s)<2?'calme':side
 Math.round(shWx.s)<2?tt('calme'):side
 
 # ---------------------------------------------------------------- index.html : Repérage, réglages de la partie
-
-== index.html
-${D.holes.length} trous, par ${par}, ${tot.toLocaleString('fr-FR')} m des départs ${TEEN[CO.main].toLowerCase()}s. Choisissez un trou pour le survoler.
-=>
-${tt('{0} trous, par {1}, {2} m des départs {3}s. Choisissez un trou pour le survoler.',D.holes.length,par,tot.toLocaleString(TeeL.loc),TEEN[CO.main].toLowerCase())}
-??g D.holes.length := nh ; TEEN[CO.main] := coul ; nh=9,18 ; par=72 ; tot=5371 ; coul="Blanc","Jaune"
 
 == index.html
 Trou ${h} · ${n} coup${n>1?'s':''}</span>
@@ -286,11 +239,6 @@ if(m<2880)return 'hier';
 if(m<2880)return tt('hier');
 
 == vip.js
-return 'Posé '+quand(r.le);
-=>
-return tt('Posé {0}',quand(r.le));
-
-== vip.js
 const nom=M.genre==='drapeau'?'drapeau':'départ',tp=$('gTagP');
 =>
 const tp=$('gTagP');
@@ -324,7 +272,7 @@ ${top.genre==='drapeau'?tt('propose le drapeau du trou {0}',top.trou):tt('propos
 == vip.js
 ${esc(quoi(t).toLowerCase())} du trou ${t.trou} · ${quand(t.cree_le)}</small>
 =>
-${tt('{0} du trou {1}',esc(quoi(t).toLowerCase()),t.trou)} · ${quand(t.cree_le)}</small>
+${tt('{0} du trou {1}',esc(TeeL.bas(quoi(t))),t.trou)} · ${quand(t.cree_le)}</small>
 
 == vip.js
 [v?`${v} relevé${v>1?'s':''} validé${v>1?'s':''}`:'',rf?`${rf} refusé${rf>1?'s':''}`:''].filter(Boolean).join(', ')

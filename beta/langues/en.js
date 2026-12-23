@@ -183,6 +183,7 @@ TeeL.dico('en', {
 'Plus long': 'Slowest',
 'depuis': 'since',
 'Score': 'Score',
+'Score|colonne': 'Score',
 'Fin vers': 'Finish',
 'dans {0}': 'in {0}',
 '{0} h {1}': '{0}h {1}m',
@@ -382,6 +383,7 @@ TeeL.dico('en', {
 'Tous les parcours': 'All courses',
 'Toutes': 'All',
 'Saison': 'Season',
+'Saison|colonne': 'Season',
 'Les douze derniers mois': 'The last twelve months',
 '{n} partie|{n} dernières parties': ['{n} round', 'Last {n} rounds'],
 'Dernière partie|{n} dernières parties': ['Last round', 'Last {n} rounds'],
@@ -847,6 +849,7 @@ mots: {
   et: 'and', à: 'to', blanc: 'white', jaune: 'yellow', bleu: 'blue', rouge: 'red', orange: 'orange', noir: 'black',
   or: 'gold', vert: 'green', violet: 'purple', argent: 'silver', départs: 'tees', "obstacles d'eau": 'water hazards',
   'lignes de jeu': 'lines of play', "plans d'eau": 'water features',
+  bunkers: 'bunkers', fairways: 'fairways', par: 'par', distances: 'distances',   // les mêmes mots dans les deux langues : le contrôle sait qu'ils ont été vus
   'repères de départ par couleur': 'tee markers by colour', trous: 'holes', trou: 'hole', janvier: 'January',
   février: 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', août: 'August',
   septembre: 'September', octobre: 'October', novembre: 'November', décembre: 'December', '1er': '1',
@@ -868,6 +871,10 @@ lieux: {
   'Bulgarie': 'Bulgaria', 'Dobritch': 'Dobrich', 'Corse-du-Sud': 'South Corsica', "Yorkshire de l'Ouest": 'West Yorkshire', "Nord-Est de l'Angleterre": 'North East England', 'Édimbourg': 'Edinburgh',
   'Norvège': 'Norway', 'Finlande': 'Finland', 'Tchéquie': 'Czechia', 'Pologne': 'Poland', 'Slovaquie': 'Slovakia', 'Slovénie': 'Slovenia', 'Estonie': 'Estonia', 'Chypre': 'Cyprus', 'Varsovie': 'Warsaw', 'Moravie-Silésie': 'Moravia-Silesia', 'Petite-Pologne': 'Lesser Poland', 'Poméranie': 'Pomerania', 'Poméranie-Occidentale': 'West Pomerania', 'Haute-Carniole': 'Upper Carniola',
   'Irlande': 'Ireland', 'Nouvelle-Écosse': 'Nova Scotia', 'Colombie-Britannique': 'British Columbia',
+  'Scanie': 'Scania', 'Région de Stockholm': 'Stockholm region', 'Région de Göteborg': 'Gothenburg region', 'Hollande-Méridionale': 'South Holland', 'Hollande-Septentrionale': 'North Holland',
+  'Brabant-Septentrional': 'North Brabant', 'Gueldre': 'Gelderland', 'Brabant flamand': 'Flemish Brabant', 'Anvers': 'Antwerp', "Province d'Anvers": 'Province of Antwerp',
+  'Flandre-Occidentale': 'West Flanders', 'Bruxelles': 'Brussels', 'Brabant wallon': 'Walloon Brabant', 'Province de Liège': 'Province of Liège', 'Hambourg': 'Hamburg',
+  Londres: 'London',   // les villes de la liste des parcours qui ont un nom dans la langue
 },
 // écarts voulus avec le français, déjà regardés : le contrôle ne les signale plus
 vus: ['{0}{1} coup noté', 'Fair.', '{0} dern.', 'Moy.', '21 déc.', '18 déc.', '11 déc.', '4 déc.', '27 nov.'],

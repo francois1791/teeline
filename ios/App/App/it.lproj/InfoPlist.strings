@@ -1,0 +1,2 @@
+/* Frase mostrata da iOS quando l’app chiede la posizione (italiano). */
+"NSLocationWhenInUseUsageDescription" = "Tee Line usa la tua posizione durante il giro per misurare le distanze e segnare i tuoi colpi.";

@@ -267,7 +267,7 @@ body:not(.vipEd) #vipOv{display:none}
 .hVip .vBand{display:flex;align-items:center;gap:12px;height:44px;box-sizing:border-box;margin:0;padding:0 14px!important;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--ik)!important}
 .hVip .vBand svg,.hVip .vBand small{display:none!important}
 .hVip .vBand b{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase}
-.hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto}
+.hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto;flex:none}
 @media (prefers-reduced-motion:reduce){#vipSh .vProg{transition:none}}
 `;
 let stylee=false;function style(){if(stylee)return;stylee=true;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
@@ -403,7 +403,7 @@ function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n
 /* ---------- accueil : bandeau master (à valider) ou contributeur (réponses) ---------- */
 export async function bandeau(box){if(!box)return;style();const p=profilLocal();box.innerHTML='';if(!ON||!p)return;
   try{if(estMaster(p)){const l=await compterAttente();if(!l||!l.length)return;const t=l[0];
-      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(quoi(t).toLowerCase()),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
+      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(TeeL.bas(quoi(t))),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
       box.firstChild.onclick=()=>ouvrirMaster();}
     else if(p.vip){const c=await client();const {data}=await c.from('releves').select('id,trou,genre,couleur,statut,vu_le').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(50);
       const n=(data||[]).filter(r=>r.statut!=='attente'&&!r.vu_le);if(!n.length)return;const v=n.filter(r=>r.statut==='valide').length,rf=n.length-v;
