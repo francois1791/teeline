@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Bascule : la bêta (dossier beta/) devient l'app principale (racine du site).
+"""Bascule : la bêta (dossier beta/) devient l'app principale (teeline.eu/app, à la racine du dépôt).
 
 On travaille dans beta/, on essaie avec Tee Line β, puis on lance ce script depuis la racine du dépôt :
     python3 beta/bascule.py
 Il copie les fichiers de l'app à la racine en remplaçant les chemins « ../ » de la bêta, donne à l'app
 principale son nom (Tee Line, sans β) et monte la version du cache (golf-phare-vNN dans sw.js) pour que
 les iPhone où l'app est installée reçoivent la mise à jour. beta/ reste tel quel : c'est le canal d'essai.
+L'index.html de la racine et le dossier vitrine/ sont LA VITRINE de teeline.eu, choisie par François le 23 décembre 2026 :
+ce script n'y touche jamais. L'index.html de la bêta s'écrit sous le nom app.html.
 Rien n'est envoyé sur GitHub : on relit, on essaie, puis on fait le commit.
 """
 import os, re, shutil, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
+
+# la page de l'app change de nom à la racine : index.html y est la vitrine
+NOMS = {'index.html': 'app.html'}
+
+
+def vers(f):
+    return os.path.join(RACINE, NOMS.get(f, f))
 
 # fichiers de l'app copiés tels quels, puis corrigés ci-dessous
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
@@ -27,7 +36,8 @@ CHEMINS = {
                    ("// Version beta : les données, les tracés, les polices et les bibliothèques restent à la racine du site (../). À retirer à la bascule.\n",
                     "// Les données, les tracés, les polices et les bibliothèques sont à la racine du site.\n"),
                    ("const RACINE='../';", "const RACINE='./';"),
-                   ('<title>Tee Line β</title>', '<title>Tee Line</title>'),
+                   # l'adresse de l'app est discrète : la vitrine seule se trouve dans les moteurs de recherche
+                   ('<title>Tee Line β</title>', '<title>Tee Line</title>\n<meta name="robots" content="noindex">'),
                    ('<meta name="apple-mobile-web-app-title" content="Tee Line β">', '<meta name="apple-mobile-web-app-title" content="Tee Line">')],
     'compte.js': [("import('../vendor/supabase.js')", "import('./vendor/supabase.js')")],
     'vip.js': [("// Version beta : les données restent à la racine du site. À retirer à la bascule.\n", "// Les données sont à la racine du site.\n"),
@@ -42,7 +52,7 @@ CHEMINS = {
 
 # ce que le service worker de l'app principale garde pour jouer sans réseau sur le parcours
 POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700']
-CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'clubs.js', 'parties.js', 'membre.js', 'courbe.js', 'mesparties.js', 'exemple.js', 'statistiques.js', 'vip.js',
+CACHE = ['app.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'clubs.js', 'parties.js', 'membre.js', 'courbe.js', 'mesparties.js', 'exemple.js', 'statistiques.js', 'vip.js',
          'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
@@ -55,10 +65,10 @@ CACHE = ['./', 'index.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de
 
 def main():
     for f in APP:
-        os.makedirs(os.path.dirname(os.path.join(RACINE, f)), exist_ok=True)
-        shutil.copyfile(os.path.join(ICI, f), os.path.join(RACINE, f))
+        os.makedirs(os.path.dirname(vers(f)), exist_ok=True)
+        shutil.copyfile(os.path.join(ICI, f), vers(f))
     for f, regles in CHEMINS.items():
-        p = os.path.join(RACINE, f); s = open(p, encoding='utf-8').read()
+        p = vers(f); s = open(p, encoding='utf-8').read()
         for avant, apres in regles:
             if avant not in s:
                 sys.exit(f'Arrêt : « {avant[:60]} » introuvable dans {f}. La bêta a changé : mettre ce script à jour.')
@@ -66,18 +76,22 @@ def main():
         open(p, 'w', encoding='utf-8').write(s)
     for f in APP:
         # « ../version.txt » reste : compte.js ne le lit que depuis la bêta (dans l'app iPhone d'essai)
-        if f.endswith(('.html', '.js')) and '../' in open(os.path.join(RACINE, f), encoding='utf-8').read().replace("'../version.txt'", ''):
+        if f.endswith(('.html', '.js')) and '../' in open(vers(f), encoding='utf-8').read().replace("'../version.txt'", ''):
             sys.exit(f'Arrêt : il reste un chemin « ../ » dans {f}.')
     # le manifeste : celui de la bêta, avec le nom de l'app principale
     m = open(os.path.join(ICI, 'manifest.webmanifest'), encoding='utf-8').read().replace('Tee Line β', 'Tee Line')
+    # « id » garde l'identité des apps déjà installées, qui s'ouvraient à la racine
+    m = m.replace('"start_url":"./"', '"id":"/","start_url":"app.html"')
+    if '"start_url":"app.html"' not in m:
+        sys.exit('Arrêt : le manifeste de la bêta a changé, l\'app installée ouvrirait la vitrine. Mettre ce script à jour.')
     open(os.path.join(RACINE, 'manifest.webmanifest'), 'w', encoding='utf-8').write(m)
     # le service worker : version du cache + 1, liste des fichiers à garder hors ligne
-    manque = [f for f in CACHE if f != './' and not os.path.exists(os.path.join(RACINE, f))]
+    manque = [f for f in CACHE if not os.path.exists(os.path.join(RACINE, f))]
     if manque:
         sys.exit('Arrêt : fichiers absents de la racine : ' + ', '.join(manque))
     p = os.path.join(RACINE, 'sw.js'); s = open(p, encoding='utf-8').read()
     v = int(re.search(r"const C='golf-phare-v(\d+)'", s).group(1)) + 1
-    debut = s.index("const C='golf-phare-v"); fin = s.index("self.addEventListener('install'")
+    debut = s.index("const C='golf-phare-v"); fin = s.index('\n', s.index('const PARC=')) + 1  # tout le reste (la vitrine, l'app) est gardé tel quel
     items = []
     for f in CACHE:
         if f.startswith('fonts/') and f.endswith('.woff2'):

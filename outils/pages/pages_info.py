@@ -262,7 +262,7 @@ def credits(langues=()):
      +d(T('Licence de Tee Line'),
        P(T('<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.',DROITS))
        +f'<pre>{esc(MIT)}</pre>'
-       +'<p style="margin-top:12px">'+T('<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre à la même adresse que l\'app, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.',ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)"))+'</p>')
+       +'<p style="margin-top:12px">'+T('<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.',ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)"))+'</p>')
      +d(T('Logiciels libres utilisés'),
        UL(T('<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.'),
           T('<b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.'),
