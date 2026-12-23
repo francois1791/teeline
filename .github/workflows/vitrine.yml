@@ -1,0 +1,25 @@
+# La page d'accueil de teeline.eu (index.html et le dossier vitrine/) a été choisie par François le 23 décembre 2026 et ne doit plus bouger.
+# Ce contrôle refuse une PR qui la change sans le dire. Si François a demandé le changement : écrire [vitrine] dans le message d'un commit.
+name: Vitrine protégée
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: La vitrine n'a pas bougé
+        run: |
+          base=$(git merge-base "origin/$GITHUB_BASE_REF" HEAD)
+          # l'app ne doit jamais revenir à la place de la vitrine, quoi que dise le commit
+          if ! grep -q 'vitrine/film.js' index.html; then echo "::error file=index.html::index.html n'est plus la vitrine de teeline.eu (l'app est app.html)."; exit 1; fi
+          touches=$(git diff --name-only "$base" HEAD -- index.html vitrine/)
+          if [ -z "$touches" ]; then echo "La vitrine n'a pas bougé."; exit 0; fi
+          if git log --format=%B "$base..HEAD" | grep -qF '[vitrine]'; then echo "Changement voulu :"; echo "$touches"; exit 0; fi
+          echo "Fichiers de la vitrine modifiés :"; echo "$touches"
+          echo "::error::La vitrine de teeline.eu ne change qu'à la demande de François (voir vitrine/LISEZMOI.md)."
+          exit 1

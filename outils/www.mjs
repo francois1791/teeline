@@ -1,6 +1,7 @@
 // Prépare le dossier www/ que Capacitor met dans l'app iPhone : exactement les fichiers que l'app web garde
 // pour jouer sans réseau (la liste FILES de sw.js, qui reste la seule liste à tenir à jour). Le service worker
 // lui-même n'y va pas : dans l'app iPhone, les fichiers sont déjà dans le téléphone.
+// À la racine, index.html est la vitrine de teeline.eu : la page de l'app est app.html, et devient www/index.html (la page que Capacitor ouvre).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -12,11 +13,13 @@ const liste = nom => {
   return m[1].split(',').map(s => s.trim()).filter(Boolean);
 };
 const polices = liste('FONTS').map(s => `fonts/${s.replace(/'/g, '')}.woff2`);
-const fichiers = liste('FILES').flatMap(s => s === '...FONTS' ? polices : [s.replace(/'/g, '')]).filter(f => f !== './');
+const fichiers = liste('FILES').flatMap(s => s === '...FONTS' ? polices : [s.replace(/'/g, '')]);
+if (!fichiers.includes('app.html') || fichiers.some(f => f === './' || f === 'index.html' || f.startsWith('vitrine/')))
+  throw new Error('sw.js : la liste FILES doit contenir app.html, jamais la vitrine (index.html, vitrine/).');
 const www = path.join(racine, 'www');
 fs.rmSync(www, { recursive: true, force: true });
 for (const f of [...fichiers, 'icon-512.png']) {
-  const de = path.join(racine, f), vers = path.join(www, f);
+  const de = path.join(racine, f), vers = path.join(www, f === 'app.html' ? 'index.html' : f);
   if (!fs.existsSync(de)) throw new Error(`fichier absent : ${f}`);
   fs.mkdirSync(path.dirname(vers), { recursive: true });
   fs.copyFileSync(de, vers);
