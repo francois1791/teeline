@@ -1,15 +1,11 @@
-e2e/11 -g (Airial|Cannes.Old.Course|Falsterbo|Hills|Lausanne|Nairn|Royal.St.George.s|Tournette.Américain).:.le
-e2e/11 -g (Andermatt|Capilano|Gleneagles.King.s|HimmerLand|Le.Robinie|National.Brussels|Royal.Troon|Tournette.Anglais).:.le
-e2e/11 -g (Aphrodite.Hills|Castle.Stuart|Gloria.Old|Hirsala|Linköping|Naxhelet|Royal.Wimbledon|Vuosaari).:.le
-e2e/11 -g (Bad.Münstereifel|Chantilly.Vineuil|Golf.Venezia|Hrubá.Borša|Linna|Niitvälja|Rungsted|WINSTONopen).:.le
-e2e/11 -g (Bad.Saarow.Faldo|Cleydael|Gouverneur.Le.Breuil|Innsbruck.Rinn|Ljunghusen|Nippenburg|Schmittenhöhe|Walton.Heath.Old).:.le
-e2e/11 -g (Barsebäck.Ocean|Coombe.Hill|Green.Eagle.Nord|Joyenval.Retz|Llavaneras|Parco.de..Medici|Sollentuna|Waterville).:.le
-e2e/11 -g (Berlin-Wannsee|Courson.Lilas|Greywolf|Kraków.Valley|Losby|Pennard|St..George.s.Toronto|Wilkendorf.Sandy.Lyle).:.le
-e2e/11 -g (Bernardus|Courson.Orange|Gutenhof.West|Kytäjä.South.East|Lourdes|Pinsolle|The.Brabazon|Woodhall.Spa).:.le
-e2e/11 -g (Bordeaux.Jalle|De.Pan|Haagsche|Köln.Refrath|Lykia.Links|Real.Sevilla|The.Dutch|Čeladná.New).:.le
-e2e/11 -g (Bro.Hof.Stadium|Druids.Glen|Hamburg.Falkenstein|L.Impératrice|Lübker|Royal.Bled|The.Manor.House|Čeladná.Old).:.le
-e2e/11 -g (Budersand|Emirates.Majlis|Hampton.Court.Palace|La.Boulie.Vallée|Marco.Simone|Royal.Dublin|Tokary).:.le
-e2e/11 -g (Béthemont|European.Club|Heritage|La.Wantzenau|Miklagard|Royal.Porthcawl|Torekov).:.le
-e2e/03-gps.spec.mjs
-e2e/14-penalites.spec.mjs
-e2e/19-fil.spec.mjs
+webkit:e2e/05-compte.spec.mjs
+webkit:e2e/15-releves-revoir.spec.mjs
+webkit:e2e/16-chiffres.spec.mjs
+webkit:e2e/17-reglages.spec.mjs
+webkit:e2e/14-penalites.spec.mjs
+webkit:e2e/13-reperage-gps.spec.mjs
+webkit:e2e/10-corrections.spec.mjs
+webkit:e2e/02-parcours.spec.mjs
+webkit:e2e/12-app-legere.spec.mjs
+e2e/07-hors-ligne.spec.mjs
+e2e/18-mise-a-jour.spec.mjs
