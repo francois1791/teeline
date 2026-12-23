@@ -26,7 +26,6 @@ TeeL.dico('en', {
 'Mesurer une distance': 'Measure a distance',
 'Édition du trou': 'Edit hole',
 'Quitter la partie': 'Leave the round',
-'À reprendre plus tard depuis l’accueil.': 'You can pick it up later from the home screen.',
 'Mesurer depuis': 'Measure from',
 'Moi': 'Me',
 'Libre': 'Anywhere',

@@ -28,7 +28,6 @@ TeeL.dico('de', {
 'Mesurer une distance': 'Entfernung messen',
 'Édition du trou': 'Loch bearbeiten',
 'Quitter la partie': 'Runde verlassen',
-'À reprendre plus tard depuis l’accueil.': 'Später auf der Startseite fortsetzen.',
 'Mesurer depuis': 'Messen ab',
 'Moi': 'Ich',
 'Libre': 'Frei',

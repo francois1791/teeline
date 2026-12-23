@@ -813,7 +813,7 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 .rpFr{position:absolute;top:5px;height:96px;left:calc(56px + (100% - 56px) / 9 * var(--i,0));width:calc((100% - 56px) / 9 + 1px);box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;display:none}
 .rpFr.on{display:block}
 /* 1A : la longueur en grand, LONGUEUR, et les trous comme une ligne de tableur */
-#rpHole{height:calc(238px + var(--bS))}
+#rpHole{height:calc(206px + var(--bS))}
 #rpBig{display:flex;align-items:baseline;gap:8px;height:85px;font:500 104px/.82 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:var(--ik);white-space:nowrap}
 #rpBig .rl{display:inline-flex}
 #rpBig .u{font-size:32px;letter-spacing:0;color:var(--mu)}
@@ -821,15 +821,12 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 #rpBig .dg i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
 #rpBig .dg .dv{display:block;height:.82em;line-height:.82}
 #rpHole .tlLab{margin-top:14px}
-.rpStrip{position:absolute;left:24px;right:24px;bottom:var(--bS);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid var(--ik)}
-.rpStrip button{height:44px;min-height:0!important;min-width:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;
-  color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;display:grid;place-items:center}
-.rpStrip button:nth-child(9n+1){border-left:0!important}
-.rpStrip.two button{height:44px}
-.rpStrip.two button:nth-child(n+10){border-top:1px solid var(--ln)!important}
-.rpStrip button.on{color:var(--ik)!important}
-.rpStrip button:active{background:rgba(43,42,38,.08)!important}
-.rpStrip .fr{position:absolute;left:0;top:0;width:0;height:0;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+/* la ligne des trous : on la pousse du doigt, le trou choisi est toujours au centre, dans le rond noir */
+.rpStrip{position:absolute;left:0;right:0;bottom:calc(var(--bS) - 6px);height:60px}
+.rpStrip .fr{position:absolute;left:50%;top:3px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--ik);pointer-events:none}
+.rpStrip .li{position:relative;display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 27px);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);touch-action:pan-x}.rpStrip .li::-webkit-scrollbar{display:none}
+html:root body .rpStrip button{flex:none;width:54px!important;height:60px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:center;font:500 20px var(--sf)!important;letter-spacing:0!important;color:var(--mu)!important;transition:color .12s}
+html:root body .rpStrip button.on{color:var(--cp)!important;font-weight:600!important}
 /* ----- Mesure 1B : les distances écrites sur la carte, MOI · DÉPART · LIBRE en bas ----- */
 body.mesOn #mesOv{display:block!important}
 #mesOv{z-index:3!important}
@@ -854,7 +851,7 @@ body.game.vipEd #toast,body.game.vipEd #shotBar,body.vipEd #vipToast{display:non
 #gMenu .vipB{display:none}body.vipr #gMenu .vipB{display:flex}
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
-@media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip .fr,#mesSeg .fr{transition:none}}
+@media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip button,#mesSeg .fr{transition:none}}
 /* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
    on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
 #acc{position:fixed;inset:0;z-index:50;background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 "IBM Plex Mono",monospace}
@@ -1153,7 +1150,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
   body.game #gBot #ball,body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
   body.menu #menu .mAct button.big{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
   .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
-  .rpStrip,#mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
+  #mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
 }
 /* ===== 20 déc. · crédits des sources =====
    Une légende sous la carte, en haut du panneau du bas : « © OpenStreetMap · IGN ». Elle reste sur l'écran de départ et en
@@ -1260,12 +1257,13 @@ html:root body #penDlg .shh h2,html:root body #styT,html:root body #srcT{font:60
 html:root body #cfm .sh,html:root body #sortie .sxIn{width:100%;max-width:560px;box-sizing:border-box;padding:26px 24px max(24px,calc(env(safe-area-inset-bottom) + 10px))!important;background:var(--pp)!important}
 html:root body #cfm .shh{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
 html:root body #cfm h2,html:root body #sortie h2{margin:0;font:600 20px/1.3 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
-html:root body #cfm p,html:root body #sortie p{margin:6px 0 18px;font:400 15px/1.4 var(--sf)!important;color:var(--mu)!important}
+html:root body #cfm p{margin:6px 0 18px;font:400 15px/1.4 var(--sf)!important;color:var(--mu)!important}
 html:root body #cfm button,html:root body #sortie button{position:relative;display:grid!important;place-items:center;width:100%;height:54px!important;min-height:54px!important;margin:0 0 10px!important;padding:0 16px!important;overflow:hidden;border:0!important;border-radius:27px!important;box-shadow:none!important;
   font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 html:root body #cfm #cfmOk{background:var(--rg)!important;color:#fff!important}html:root body #sortie #sxMenu{background:var(--ik)!important;color:var(--cp)!important}
 html:root body #sortie #sxAb{background:var(--gr)!important;color:var(--rg)!important}
-html:root body #cfm #cfmNo,html:root body #sortie #sxRet{margin:0!important;background:none!important;color:var(--ik)!important}
+html:root body #sortie .sxH{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 18px}html:root body #sortie #sxRet{width:44px;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;background:var(--cl)!important;box-shadow:var(--om)!important;color:var(--ik)!important}html:root body #sortie #sxAb{margin:0!important}
+html:root body #cfm #cfmNo{margin:0!important;background:none!important;color:var(--ik)!important}
 #sortie #sxAb span{position:relative;z-index:1;transition:color .2s}#sortie .sxF{position:absolute;inset:0;background:var(--rg);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 #sortie #sxAb.hold .sxF{transform:none;transition:transform 1.2s linear}html:root body #sortie #sxAb.hold span{color:#fff;transition:color .3s .45s}
 /* le menu « ··· » : des mots à côté des dessins, la sortie en rouge */
@@ -1443,10 +1441,9 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div class="shh"><h2>Pénalité</h2><button id="penX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
 </div></div>
-<div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><h2 id="sxT">Quitter la partie</h2><p>À reprendre plus tard depuis l’accueil.</p>
+<div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <button id="sxMenu" type="button"><span>Menu principal</span></button>
- <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button>
- <button id="sxRet" type="button"><span>Retour à la partie</span></button></div></div>
+ <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button></div></div>
 <div id="stySh" hidden><div class="styIn" role="dialog" aria-modal="true" aria-labelledby="styT"><div class="styH"><span id="styT">Style de la carte</span><button type="button" class="styX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="styG"></div></div></div>
 <div id="srcSh" hidden><div class="srcIn" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="srcH"><span id="srcT">Sources</span><button type="button" class="srcX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><ul id="srcL"></ul><p class="srcF"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><a href="credits.html" target="_blank">Crédits et licences</a></p></div></div>
 <div id="cfm" class="dlg" hidden><div class="sh">
@@ -3604,14 +3601,19 @@ rpTabBuild();
 rpTab.onclick=e=>{const b=e.target.closest('.rpCol');if(b)rpDive(+b.dataset.n);};
 function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=TeeU.n(rpLen(holeBy(+s.dataset.m)));});rpTab.querySelectorAll('.rpU').forEach(s=>{s.textContent=TeeU.u;});
   const ci=D.holes.findIndex(h=>h.n===rpCur);rpTab.querySelectorAll('.rpBlk').forEach((blk,k)=>{const fr=blk.querySelector('.rpFr'),i=ci-k*9;fr.classList.toggle('on',!!rpCur&&i>=0&&i<9);fr.style.setProperty('--i',Math.max(0,i));});}
-rpStrip.classList.toggle('two',NH>9);
-rpStrip.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'<i class="fr" aria-hidden="true"></i>';
+rpStrip.innerHTML='<i class="fr" aria-hidden="true"></i><div class="li">'+D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'</div>';
+const rpLi=rpStrip.querySelector('.li'),RPC=54;let rpAu=-1,rpSeul=false,rpFin=0; // rpAu : le numéro au centre ; rpSeul : c'est l'app qui fait défiler, pas le doigt
 rpStrip.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!==sel)rpDive(+b.dataset.n,'glide');};
-function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel),bs=rpStrip.querySelectorAll('button'),fr=rpStrip.querySelector('.fr');
-  bs.forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  const b=bs[i];if(!b||!fr||!b.offsetWidth)return;if(!slide||reduce)fr.style.transition='none';
-  fr.style.width=b.offsetWidth+(b.offsetLeft?0:0)+'px';fr.style.height=b.offsetHeight+'px';fr.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
-  if(!slide||reduce){void fr.offsetWidth;fr.style.transition='';}}
+function rpCentre(i){if(i===rpAu)return;rpAu=i;rpLi.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+// pendant que la ligne passe, le numéro du centre s'allume, avec une petite vibration sous le doigt ; arrêtée, la carte glisse à ce trou
+rpLi.addEventListener('scroll',()=>{if(mode!=='explore'||!sel)return;const i=Math.max(0,Math.min(NH-1,Math.round(rpLi.scrollLeft/RPC)));
+  if(i!==rpAu){rpCentre(i);if(!rpSeul)teeVibre(8);}
+  clearTimeout(rpFin);rpFin=setTimeout(()=>{const n=D.holes[rpAu]?.n;if(!rpSeul&&!rpDoigt&&n&&n!==sel)rpDive(n,'glide');rpSeul=false;},130);},{passive:true});
+let rpDoigt=false;rpLi.addEventListener('touchstart',()=>{rpDoigt=true;rpSeul=false;},{passive:true});
+['touchend','touchcancel'].forEach(k=>rpLi.addEventListener(k,e=>{if(e.touches.length)return;rpDoigt=false;rpLi.dispatchEvent(new Event('scroll'));},{passive:true}));
+rpLi.addEventListener('wheel',()=>{rpSeul=false;},{passive:true});
+function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel);if(i<0)return;const x=i*RPC;if(Math.abs(rpLi.scrollLeft-x)<2){rpCentre(i);return;}
+  rpSeul=true;if(!slide||reduce)rpCentre(i);rpLi.scrollTo({left:x,behavior:slide&&!reduce?'smooth':'instant'});}
 function rpHoleUI(how){if(!sel)return;if(how!=='roll')rpBig.dataset.v='';rouleau(rpBig,TeeU.n(rpLen(holeBy(sel))));rpStripUI(how==='roll');}
 addEventListener('resize',()=>{if(mode==='explore'&&sel)rpStripUI(false);});
 
