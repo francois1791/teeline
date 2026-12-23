@@ -55,7 +55,7 @@ test('« Abandonner » touché vite dit de garder le doigt ; « Reprendre » res
 test('En partie, la mesure cache la bulle du geste et sa croix ferme', async ({ page, journal }) => {
   await ouvrir(page, 'phare'); await page.locator('#start').click(); await expect(page.locator('body')).toHaveClass(/\bgame\b/);
   await page.evaluate(() => { document.getElementById('aideB').hidden = false; }); await expect(page.locator('#aideB')).toBeVisible();
-  await page.locator('#bOpt').click(); await page.locator('#gMenu [data-m="mes"]').click();
+  await page.locator('#bOpt').click(); await page.locator('#gMenu [data-m="mesure"]').click();
   await expect(page.locator('body')).toHaveClass(/\bmesOn\b/); await expect(page.locator('#aideB')).toBeHidden();
   await page.getByRole('button', { name: 'Fermer', exact: true }).locator('visible=true').click();
   await expect(page.locator('body')).not.toHaveClass(/\bmesOn\b/); await expect(page.locator('#bOpt')).toHaveAttribute('aria-label', 'Menu de la partie');
