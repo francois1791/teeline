@@ -29,7 +29,6 @@ TeeL.dico('es', {
 'Mesurer une distance': 'Medir una distancia',
 'Édition du trou': 'Editar el hoyo',
 'Quitter la partie': 'Salir de la vuelta',
-'À reprendre plus tard depuis l’accueil.': 'Podrás retomarla más tarde desde el inicio.',
 'Mesurer depuis': 'Medir desde',
 'Moi': 'Yo',
 'Libre': 'Libre',
