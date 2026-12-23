@@ -3,19 +3,21 @@
 // Dans le projet Xcode : une app pour iPhone seulement. Ajouter l'iPad plus tard restera possible ; le retirer après la
 // première mise en vente ne l'est pas (note QA1623 d'Apple). Un iPad peut quand même l'installer : elle s'y ouvre à la taille d'un iPhone.
 //
-// La phrase de la demande de position existe en deux langues : ios/App/App/fr.lproj et en.lproj/InfoPlist.strings (la changer là aussi).
+// La phrase de la demande de position existe dans chaque langue de l'app : ios/App/App/<code>.lproj/InfoPlist.strings (la changer là aussi).
+// Le français et l'anglais sont inscrits dans le projet Xcode ; les langues suivantes y sont inscrites ici, à la construction (fin du fichier).
 // La déclaration de confidentialité pour Apple : ios/App/App/PrivacyInfo.xcprivacy.
 //
 // Les langues. L'app traduit elle-même ses écrans (beta/langue.js), d'après les langues du téléphone que son navigateur
-// reçoit d'iOS. iOS, lui, doit savoir que l'app parle français et anglais (CFBundleLocalizations, note QA1828 d'Apple) :
+// reçoit d'iOS. iOS, lui, doit savoir quelles langues l'app parle (CFBundleLocalizations, note QA1828 d'Apple) :
 // sans cela il la tient pour une app en anglais seul, et ce qu'il affiche lui-même dans l'app (les boutons de la demande
 // de position, le menu Copier / Coller) reste en anglais sur un iPhone français. La ligne « Langue » de Réglages › Tee Line
 // vient aussi de là. Non essayé sur un iPhone avant la fusion : à regarder à la première reconstruction.
-// Une langue de plus dans l'app : l'ajouter à LANGUES, comme dans beta/langue.js.
+// Une langue de plus dans l'app : l'ajouter à LANGUES, comme dans beta/langue.js, et écrire sa phrase de position dans
+// ios/App/App/<code>.lproj/InfoPlist.strings.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const LANGUES = ['fr', 'en'];   // le français d'abord ; un téléphone ni français ni anglais reçoit l'anglais (CFBundleDevelopmentRegion)
+const LANGUES = ['fr', 'en', 'de', 'es', 'it'];   // le français d'abord ; un téléphone d'une autre langue reçoit l'anglais (CFBundleDevelopmentRegion)
 
 const racine = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const plist = path.join(racine, 'ios', 'App', 'App', 'Info.plist');
@@ -54,3 +56,46 @@ const projet = path.join(racine, 'ios', 'App', 'App.xcodeproj', 'project.pbxproj
 const p = fs.readFileSync(projet, 'utf8'), q = p.replace(/TARGETED_DEVICE_FAMILY = "1,2";/g, 'TARGETED_DEVICE_FAMILY = 1;');
 if (q !== p) { fs.writeFileSync(projet, q); console.log('Projet Xcode : app pour iPhone seulement.'); }
 
+// La phrase de la demande de position dans les langues venues après l'anglais. Chaque fichier <code>.lproj/InfoPlist.strings
+// est inscrit dans le projet Xcode sur le modèle exact de la langue d'avant : une référence de fichier, une ligne dans le
+// groupe InfoPlist.strings, la région connue. Sans cela, un iPhone allemand lit la phrase en français.
+// Rien n'est écrit pour une langue si le modèle n'est pas trouvé tel quel ou si son identifiant est déjà pris : le projet
+// reste alors comme il était, et la console le dit.
+{
+  const REF = c => `{isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ${c}; path = ${c}.lproj/InfoPlist.strings; sourceTree = "<group>"; };`;
+  const compte = (t, m) => t.split(m).length - 1;
+  let x = fs.readFileSync(projet, 'utf8'), modele = 'en';   // la langue d'avant : l'anglais, puis chaque langue inscrite
+  const faites = [], refus = [];
+  for (const [i, c] of LANGUES.entries()) {
+    if (c === 'fr' || c === 'en') continue;
+    if (x.includes(`path = ${c}.lproj/InfoPlist.strings;`)) { modele = c; continue; }   // déjà inscrite
+    if (!fs.existsSync(path.join(racine, 'ios', 'App', 'App', `${c}.lproj`, 'InfoPlist.strings'))) { refus.push(`${c} : pas de fichier ${c}.lproj/InfoPlist.strings`); continue; }
+    const id = `7E11A1${String(i).padStart(2, '0')}2F00000100000001`;
+    if (x.includes(id)) { refus.push(`${c} : identifiant ${id} déjà pris`); continue; }
+    const L = x.split('\n');
+    const de = (a, b) => s => s.split(a).join(b);
+    // 1. la référence du fichier, sous celle de la langue d'avant
+    const iRef = L.findIndex(l => l.endsWith(` /* ${modele} */ = ${REF(modele)}`));
+    const idModele = iRef < 0 ? '' : L[iRef].trim().slice(0, 24);
+    if (!/^[0-9A-F]{24}$/.test(idModele)) { refus.push(`${c} : la référence de « ${modele} » n'est pas dans le projet`); continue; }
+    L.splice(iRef + 1, 0, [de(idModele, id), de(`/* ${modele} */`, `/* ${c} */`), de(`name = ${modele};`, `name = ${c};`), de(`path = ${modele}.lproj/`, `path = ${c}.lproj/`)].reduce((s, f) => f(s), L[iRef]));
+    // 2. la ligne dans le groupe InfoPlist.strings, sous celle de la langue d'avant
+    const iFils = L.findIndex(l => l.trim() === `${idModele} /* ${modele} */,`);
+    if (iFils < 0) { refus.push(`${c} : « ${modele} » n'est pas dans le groupe InfoPlist.strings`); continue; }
+    L.splice(iFils + 1, 0, de(`/* ${modele} */`, `/* ${c} */`)(de(idModele, id)(L[iFils])));
+    // 3. la région connue du projet, avant « Base »
+    const iReg = L.findIndex(l => l.trim() === 'knownRegions = (');
+    const iFin = iReg < 0 ? -1 : L.findIndex((l, k) => k > iReg && l.trim() === ');');
+    if (iFin < 0) { refus.push(`${c} : la liste des régions connues n'est pas dans le projet`); continue; }
+    if (!L.slice(iReg + 1, iFin).some(l => l.trim() === `${c},`)) {
+      const iBase = L.findIndex((l, k) => k > iReg && k < iFin && l.trim() === 'Base,');
+      const ou = iBase < 0 ? iFin : iBase, retrait = (L[iReg + 1].match(/^\s*/) || [''])[0];
+      L.splice(ou, 0, `${retrait}${c},`);
+    }
+    const y = L.join('\n');
+    if (compte(y, id) !== 2 || compte(y, '{') !== compte(y, '}') || compte(y, '(') !== compte(y, ')')) { refus.push(`${c} : le projet ne se laisse pas modifier proprement`); continue; }
+    x = y; modele = c; faites.push(c);
+  }
+  if (faites.length) { fs.writeFileSync(projet, x); console.log(`Projet Xcode : phrase de la demande de position inscrite pour ${faites.join(', ')}.`); }
+  if (refus.length) console.log(`Projet Xcode : phrase de la demande de position NON inscrite (${refus.join(' ; ')}). Ces iPhone la liront en français.`);
+}

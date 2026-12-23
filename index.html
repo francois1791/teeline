@@ -711,11 +711,11 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 #sheet .shSt b.acc,#sheet .shWx b.acc{color:var(--ac)!important}
 #sheet .shWx b svg{width:14px;height:14px}
 #sheet .shWx small{font:inherit;letter-spacing:inherit}#sheet .shWx small:not(:empty)::before{content:" · "}
-#sheet .sc9{margin:28px 0 0!important;grid-template-columns:56px repeat(9,minmax(0,1fr)) 40px!important;border-top:1px solid var(--ik)!important;border-bottom:1px solid var(--ik)!important;box-shadow:0 -3px 0 var(--pp),0 -4px 0 var(--ik),0 3px 0 var(--pp),0 4px 0 var(--ik);background:var(--pp)}
+#sheet .sc9{margin:28px 0 0!important;grid-template-columns:minmax(56px,max-content) repeat(9,minmax(0,1fr)) 40px!important;border-top:1px solid var(--ik)!important;border-bottom:1px solid var(--ik)!important;box-shadow:0 -3px 0 var(--pp),0 -4px 0 var(--ik),0 3px 0 var(--pp),0 4px 0 var(--ik);background:var(--pp)}
 #sheet .sc9+.sc9{margin-top:20px!important}
 #sheet .sc9>*{padding:0!important;height:36px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--ln)!important;box-shadow:inset 1px 0 0 var(--ln)}
 #sheet .sc9>*:nth-last-child(-n+11){border-bottom:0!important}
-#sheet .sc9 .l{justify-content:flex-start;box-shadow:none;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;color:var(--mu)!important}
+#sheet .sc9 .l{justify-content:flex-start;padding-right:6px!important;box-shadow:none;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;color:var(--mu)!important}
 #sheet .sc9 .cur{background:none!important;box-shadow:inset 0 0 0 2px var(--ik)!important}
 #sheet .shf{display:grid!important;grid-template-columns:1fr 1fr;gap:16px!important;margin-top:28px!important}
 #sheet .shf button{min-height:56px!important;height:56px;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important}
@@ -920,6 +920,10 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accO b{display:inline-block;padding:3px 0;font-weight:500;border-bottom:1.5px solid transparent}
 .accO [aria-checked="true"] b{color:var(--ik);font-weight:600;border-color:var(--ik)}
 .accO.sac{display:flex}#acc .accO.sac button{min-width:35px;text-align:center}#acc .accO.sac button:last-child{margin-right:-8px}
+/* la page des langues : une ligne par langue, avec les mêmes mots gris et le même mot noir souligné que les choix */
+#acc .accLg{justify-content:flex-start;font-size:13px;color:var(--mu)}
+.accLg b{display:inline-block;padding:3px 0;font-weight:500;border-bottom:1.5px solid transparent}
+.accLg[aria-checked="true"] b{color:var(--ik);font-weight:600;border-color:var(--ik)}
 #accBody #accSacN{margin:0 0 4px}#accBody .accNote.accSacP{margin:0 0 20px}
 /* les mots posés sur la ligne */
 #accBody h2,#acc .accM{position:relative;display:flex;align-items:center;font:600 22px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:0;text-transform:none;color:var(--ik)}
@@ -1026,8 +1030,8 @@ body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!impor
 #penDlg .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
 #penDlg #penX{width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;color:var(--mu)!important}
 #penDlg .pTiles{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--ik)}
-#penDlg .pTiles .pTile,#penDlg .pTiles #penOB,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:150px!important;min-height:150px!important;
-  margin:0!important;padding:14px 0 0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;text-align:center}
+#penDlg .pTiles .pTile,#penDlg .pTiles #penOB,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:auto!important;min-height:150px!important;
+  margin:0!important;padding:14px 0 12px!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;text-align:center}
 #penDlg .pTiles #penHZ{border-left:1px solid var(--ik)!important}
 #penDlg .pTile .pq{width:172px;max-width:100%;height:74px;flex:none}
 #penDlg .pTiles .pTile b{margin-top:8px;font-size:13px!important;font-weight:500!important;line-height:1.2;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--ik)!important}
@@ -2154,7 +2158,7 @@ function pickCourse(){return new Promise(res=>{
     fermerPage(all,net===true,lignesListe(),motListe,()=>{pk.classList.remove('all');all.hidden=true;all.innerHTML='';pk.scrollTop=0;});}
   window.TEE_LISTE={ouvrir:ouvrirListe,fermer:fermerListe}; // précédent / suivant (nav.js)
   /* 2 · Près de toi, puis régions (20 déc.) : les trois plus proches (à moins de 300 km), tes parcours joués, puis les régions fermées ; la recherche cherche partout */
-  const LOIN=300,ville=i=>COURSES[i].sub.split(' · ')[0];
+  const LOIN=300,villeFr=i=>COURSES[i].sub.split(' · ')[0],ville=i=>TeeL.nom(villeFr(i)); // la ville dans la langue de l'app quand elle y a un nom (Londres, London, Londra)
   const ouvertes=new Set();
   /* étiquettes de rangement : le golf vient de « full », la région et le pays de la zone (département) ; un parcours peut les forcer avec pays: et region: */
   const REGIONS={'Nouvelle-Aquitaine':['Pays basque','Béarn','Landes','Gironde','Dordogne','Lot-et-Garonne','Pyrénées-Atlantiques','Corrèze','Creuse','Haute-Vienne','Charente','Charente-Maritime','Deux-Sèvres','Vienne'],
@@ -2207,7 +2211,7 @@ function pickCourse(){return new Promise(res=>{
   all.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.hTel');if(!c)return;
     e.stopPropagation();e.preventDefault();location.href='tel:'+c.dataset.tel.replace(/ /g,'');},true);
   /* ce qu'on cherche : les noms du parcours et du golf, la ville, le département, la région, le pays (dans les deux langues) ; chaque mot tapé doit s'y trouver, dans n'importe quel ordre */
-  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
+  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),villeFr(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
     return t+(t.includes('saint')?' st ste':'')+(/\bst\b/.test(t)?' saint':'')+(/[æœß]/.test(t)?' '+t.replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ß/g,'ss'):'');}; // « saint andrews » et « st andrews », « baerum » et « Bærum »
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q).trim().replace(/ +/g,' '),mots=f.split(' '),gps=parDistance().length>0;

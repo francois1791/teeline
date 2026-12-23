@@ -34,7 +34,7 @@ SCENES.parcours=()=>{const ici=[2.1,.9],km=q=>[(q[1]-ICI[1])*111.32*COS,-(q[0]-I
     filet(0,h,W);
     // en bas : le compte des parcours, puis les trois plus proches montent en tête
     const mo=va(t,5,5.8)*(1-va(t,13,13.9));cadre(0,h+1,W,H,()=>{const y=h-mo*H,n=NB*va(t,.4,2.7,droit)*(1-va(t,14.8,15.7)),de=(String(NB).length-String(Math.floor(n+.5)).length)*33.2;compteur(18+de,y+92,n,58,IK);mot(18+String(NB).length*33.2+11,y+92,tt('parcours'),{s:19,f:1});
-      pr.forEach((g,i)=>{const Y=h+1+i*L+(1-va(t,5.1+i*.14,5.9+i*.14,sort)*(1-va(t,12.9+(2-i)*.08,13.5+(2-i)*.08)))*170,ap=i?0:va(t,8.5,8.85)*(1-va(t,12.7,13)),kv=TeeU.k(g.d),li=(fd,a,b)=>{boite(0,Y,W,L,fd);rond(24,Y+L/2,3.8,AC);mot(40,Y+L/2+6,g.n,{s:19,f:1,col:a});mot(W-18,Y+L/2+5,`${kv.toFixed(1).replace('.',TeeL.langue==='fr'?',':'.')} ${TeeU.uk}`,{s:13,r:1,col:b});};
+      pr.forEach((g,i)=>{const Y=h+1+i*L+(1-va(t,5.1+i*.14,5.9+i*.14,sort)*(1-va(t,12.9+(2-i)*.08,13.5+(2-i)*.08)))*170,ap=i?0:va(t,8.5,8.85)*(1-va(t,12.7,13)),kv=TeeU.k(g.d),li=(fd,a,b)=>{boite(0,Y,W,L,fd);rond(24,Y+L/2,3.8,AC);mot(40,Y+L/2+6,g.n,{s:19,f:1,col:a});mot(W-18,Y+L/2+5,`${TeeL.dec(kv.toFixed(1))} ${TeeU.uk}`,{s:13,r:1,col:b});};
         li(PP,IK,MU);if(i<2)filet(18,Y+L-1,W-36,1,LN);if(ap>0)cadre(0,Y,W*ap,L,()=>li(IK,PP,PP));});});
     doigt(t,[{t:8.5,x:150,y:h+27}]);}};};
 
@@ -52,7 +52,7 @@ SCENES.preparer=()=>{const h=226,C=[['white','#fff',tt('Blancs')],['yellow','#f2
     const et=va(t,5.7,6.2,sort)*(1-va(t,9.7,10.1));etiquette(12,12,[{t:tt('Trou {0}',1)},{l:78,dessin:(x,y)=>{const V=mix(lo[0],lo[1],va(t,7.2,8.2)),l=compteur(x,y+1,V,13,IK);mot(x+l+4,y+1,TeeU.u,{s:10,col:MU});}}],et);
     filet(0,h,W);double(18,y0,W-36);const R=(y,n)=>{cap(18,y+25,n);};R(y0,tt('Trous'));R(y0+38,tt('1er trou'));R(y0+82,tt('Repères'));
     mot(157,y0+26,'18',{m:1});mot(252,y0+26,'9',{m:1});mot(157,y0+64,'1',{m:1});mot(252,y0+64,'10',{m:1});filet(18,y0+38,W-36,1,LN);filet(18,y0+76,W-36,1,LN);
-    C.forEach(([,col,n],i)=>{const x=118+q*(i+.5);rond(x,y0+94,6,col,IK,1);cap(x,y0+113,n,{s:7.5,k:.04,m:1});});double(18,y0+124,W-36);
+    C.forEach(([,col,n],i)=>{const x=118+q*(i+.5);rond(x,y0+94,6,col,IK,1);cap(x,y0+113,n,{s:n.length>8?6.5:7.5,k:.04,m:1});});double(18,y0+124,W-36);
     // le cadre du choix glisse d'une case à l'autre
     const z=1-va(t,11.3,11.9),c1=ressort(t,2.7,.7)*z,c2=ressort(t,7.1,.7)*z;boite(110+95*c1,y0+4,95,34,null,IK,2);boite(110,y0+42,95,34,null,IK,2);boite(118+q*c2,y0+79,q,44,null,IK,2);
     bouton(18,y0+138,W-36,44,ttc('lancer','Départ'),{appui:va(t,9.2,9.3)*(1-va(t,9.4,9.6))});

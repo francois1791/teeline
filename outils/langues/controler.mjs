@@ -17,6 +17,8 @@ const argv = process.argv.slice(2), opt = n => { const i = argv.indexOf(n); retu
 const APP = path.resolve(opt('--app') || path.join(RACINE, 'beta'));
 
 // règles d'écriture par langue (typographie)
+// un nombre à point suivi d'une unité (« 0.5 m ») ; « CC BY 4.0 » et « v3.0 » n'en sont pas
+const POINT = /\d\.\d+ ?(m|km|yd|mi|%)(?![\w-])/;
 const REGLES = {
   en: [
     [/['"]/, `apostrophe ou guillemet droit : écrire ’ “ ”`],
@@ -24,13 +26,57 @@ const REGLES = {
     [/[ \u00a0\u202f][:;?!%]/, `espace avant : ; ? ! ou % (habitude française)`],
     [/\d,\d(?!\d{2}\b)/, `virgule décimale : écrire un point (0.5)`],
   ],
+  de: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ „ “`],
+    [/[«»”]/, `guillemets d'une autre langue : écrire „ “`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
+  es: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ « »`],
+    [/[“”„]/, `guillemets d'une autre langue : écrire « »`],
+    [/« | »/, `espace à l'intérieur des guillemets : écrire «mot»`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [/^(?![^]*¿)[^]*\?/, `question sans ¿ au début`],
+    [/^(?![^]*¡)[^]*!/, `exclamation sans ¡ au début`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
+  it: [
+    [/['"]/, `apostrophe ou guillemet droit : écrire ’ « »`],
+    [/[“”„]/, `guillemets d'une autre langue : écrire « »`],
+    [/« | »/, `espace à l'intérieur des guillemets : écrire «parola»`],
+    [/[ \u00a0\u202f][:;?!]/, `espace avant : ; ? ou ! (habitude française)`],
+    [POINT, `point décimal : écrire une virgule (0,5 m)`],
+  ],
 };
+// l'allemand met une majuscule à tous les noms : « coup » → « Schlag » n'est pas un écart
+const NOMS_EN_MAJUSCULE = new Set(['de']);
 const sansBalises = s => s.replace(/<[^>]*>/g, '');
 const balises = s => (s.match(/<[^>]*>/g) || []).sort().join('');
 const cases = s => [...new Set((s.match(/\{(\d+)\^?\}/g) || []).map(x => +x.replace(/\D/g, '')))].sort((x, y) => x - y);
 const lettres = s => sansBalises(s).replace(/\{[^}]*\}/g, '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœ]/g, '');
 const premier = s => { const c = sansBalises(s).trim()[0] || ''; return /[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(c) ? c : ''; };
 const fin = s => { const m = /(\.\.\.|[.…?!:])$/.exec(sansBalises(s).trim()); return m ? (m[1] === '...' ? '…' : m[1]) : ''; };
+
+// Les notes des parcours passées par un motif : les mêmes coupes que beta/langue.js (phrases, motifs, morceaux). Un mot en minuscules
+// qu'un motif a pris et que « mots » ne connaît pas sort tel quel dans la traduction : presque toujours du français resté là.
+const phrasesNote = s => { const p = s.split(/\. (?=[A-ZÀ-Ý])/); return p.map((x, i) => i < p.length - 1 ? x + '.' : x); };
+function motsRestes(phrase, T, N) {
+  if (typeof T[phrase] === 'string') return [];
+  const echap = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), m = N.mots || {};
+  const su = x => typeof m[x] === 'string' || (x && x[0] !== x[0].toLowerCase() && typeof m[x[0].toLowerCase() + x.slice(1)] === 'string');
+  for (const [fr] of N.motifs || []) {
+    const g = new RegExp('^' + fr.split(/\{\d+\}/).map(echap).join('(.+?)') + '$').exec(phrase);
+    if (!g) continue;
+    const r = [];
+    for (const gr of g.slice(1)) for (const x of gr.split(/, | et /)) {
+      if (su(x) || /^(\d{1,2}|1er) (\S+) (\d{4})$/.test(x)) continue;
+      for (const y of x.split(' ')) if (!su(y) && /^[a-zà-öø-ÿœ’']{2,}$/.test(y)) r.push(y);
+    }
+    return [...new Set(r)];
+  }
+  return [];
+}
 
 function controler(code, R) {
   const E = [], A = [], I = [];   // erreurs, avertissements, informations
@@ -44,6 +90,7 @@ function controler(code, R) {
   const ecrit = (cle, fr, s, pluriel) => {
     if (typeof s !== 'string') { E.push(`« ${cle} » : la traduction doit être un texte`); return; }
     if (s !== s.trim() || !s) E.push(`« ${cle} » : traduction vide, ou avec un espace au début ou à la fin`);
+    if (s.includes('|') && !fr.includes('|')) E.push(`« ${cle} » : une barre « | » dans « ${s} » (le sens écrit après la barre de la clé ne se recopie pas dans la traduction)`);
     const cf = cases(fr), cs = cases(s);
     for (const k of cs) if (!cf.includes(k)) E.push(`« ${cle} » : la traduction utilise {${k}}, que le texte français n'a pas`);
     for (const k of cf) if (!cs.includes(k)) av(cle, `la valeur {${k}} n'apparaît pas dans « ${s} »`);
@@ -54,7 +101,7 @@ function controler(code, R) {
     const lf = lettres(fr), ls = lettres(s), d1 = premier(fr), d2 = premier(s);
     if (lf.length > 1 && ls.length > 1 && lf === lf.toUpperCase() && ls !== ls.toUpperCase()) E.push(`« ${cle} » : le français est en capitales, pas « ${s} »`);
     // majuscule au début : comparée seulement quand les deux textes commencent par une lettre
-    else if (d1 && d2 && (d1 === d1.toUpperCase()) !== (d2 === d2.toUpperCase())) av(cle, `majuscule au début d'un côté seulement (« ${s} »)`);
+    else if (d1 && d2 && (d1 === d1.toUpperCase()) !== (d2 === d2.toUpperCase()) && !(NOMS_EN_MAJUSCULE.has(code) && d2 === d2.toUpperCase())) av(cle, `majuscule au début d'un côté seulement (« ${s} »)`);
     if (fin(fr) !== fin(s)) av(cle, `la ponctuation finale change (« ${s} »)`);
     const nf = sansBalises(fr).length, ns = sansBalises(s).length;
     if (ns > nf * 1.3 && ns - nf > 6) I.push([ns - nf, `${String(nf).padStart(3)} → ${String(ns).padStart(3)}  ${fr}  →  ${s}`]);
@@ -90,11 +137,16 @@ function controler(code, R) {
   }
   for (const [k, s] of Object.entries(N.mots || {})) for (const [re, quoi] of regles) if (re.test(s)) E.push(`mot « ${k} » : ${quoi} dans « ${s} »`);
   // les notes de chaque parcours, traduites par le vrai code
-  const notes = [];
+  const notes = [], restes = new Set();
   for (const [id, c] of Object.entries(R.parcours)) for (const n of c.notes || []) {
     const avant = new Set(L.TeeL.manques), s = L.TeeL.note(n), manque = [...L.TeeL.manques].filter(x => !avant.has(x));
     for (const m of manque) E.push({ note: m, id });
     for (const [re, quoi] of regles) if (!manque.length && re.test(s)) E.push(`note de ${id} : ${quoi} dans « ${s} »`);
+    // un motif qui a pris plus qu'une liste de mots connus : le français passe tel quel (« les bleus argentés »)
+    if (typeof T[n] !== 'string') for (const ph of phrasesNote(n)) for (const mot of motsRestes(ph, T, N)) {
+      const k = mot + '|' + ph; if (restes.has(k)) continue; restes.add(k);
+      E.push(`note de ${id} : « ${mot} » reste en français dans « ${L.TeeL.note(ph)} ». Écrire la phrase entière dans le fichier de langue (« ${ph} »), ou ajouter le mot à « mots ».`);
+    }
     notes.push([id, n, s]);
   }
   return { E, A, I, notes, n: R.textes.filter(t => t.genre !== 'note' && t.genre !== 'nom').length, T };
