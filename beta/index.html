@@ -979,7 +979,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accDemo{position:relative;height:250px;margin:4px 0 0;overflow:hidden;background:#24371f;cursor:pointer}
 .accDemo svg{position:absolute;inset:0;width:100%;height:100%}
 .accDemo p{position:absolute;left:16px;right:16px;bottom:12px;margin:0!important;display:flex;gap:8px;align-items:baseline;font:500 14px/1.35 "IBM Plex Sans Condensed",sans-serif;color:#ece4d2}
-.accDemo p i{font:600 12px "IBM Plex Mono",monospace;font-style:normal;color:#e4572e}
+.accDemo p i{flex:none;font:600 12px "IBM Plex Mono",monospace;font-style:normal;color:#e4572e}
 .accDemo .dOld,.accDemo .dArr,.accDemo .dRing,.accDemo .dNew,.accDemo .dTx{transition:opacity .5s,transform .6s;transform-box:fill-box;transform-origin:center}
 .accDemo .dArr,.accDemo .dNew,.accDemo .dTx{opacity:0}.accDemo .dOld{opacity:.8}
 .accDemo.s1 .dRing{animation:accPulse 1.4s ease-in-out infinite}
@@ -1218,6 +1218,28 @@ body.game:not(.review) #gBot.gl .cred{transition:transform .22s cubic-bezier(.2,
 #srcSh li{padding:11px 0;border-bottom:1px solid var(--ln);font:500 14.5px/1.4 "IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--ik)}
 #srcSh .srcF{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0}
 #srcSh .srcF a{font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ik);text-underline-offset:4px;padding:8px 0}
+/* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
+body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
+body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
+@media (max-width:389px){
+.home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
+.hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
+.vBtns .vB{letter-spacing:.04em!important}
+}
+@media (max-width:359px){
+.home .hRow{grid-template-columns:minmax(0,1fr) 44px 28px}
+.home .hRow.in{padding-left:8px}.home .hRow.in2{padding-left:16px}
+.home .hRow.hPc.in{margin-left:8px;width:calc(100% - 8px)}.home .hRow.hPc.in2{margin-left:16px;width:calc(100% - 16px);padding-left:10px}
+.hAll .hRow>.hC{padding-right:8px}.home .hRow>.hC,.home .hRow>.hV{padding-left:4px}.home .hRow>.hV,.home .hRow>.hTel{padding-left:0}
+.hAll .hRow:not(.hRg) .hN>b{font-size:13px;letter-spacing:-.01em}.hAll .hRow .hN>s{letter-spacing:.06em}
+.mRow{grid-template-columns:84px minmax(0,1fr)}.mRow>.l{letter-spacing:.1em}
+.mRow button.o.tee .tn{font-size:10px;letter-spacing:0}
+#rpTop{padding-left:12px;padding-right:12px}#rpTop .sq{width:40px!important;min-width:40px!important}#rpTop .tlTag{letter-spacing:0}#rpTop .tlTag span{padding:0 4px}
+#rpTab .rpCol [data-m]{font-size:10px;letter-spacing:-.05em}
+#sheet .shSt .shLab,#sheet .shWx .shLab{letter-spacing:0!important;padding-left:6px;font-size:10.5px!important}#sheet .shWx b .wxSrc{letter-spacing:0;font-size:7.5px}
+body.review #gTop .gTag{letter-spacing:.04em}body.review #gTop .gTag span{padding:0 7px}
+#toast:has(button:not([hidden])){flex-wrap:wrap}#toast:has(button:not([hidden])) span{flex:1 1 100%}#toast button{flex:1}
+}
 </style>
 </head>
 <body class="menu">
@@ -3503,11 +3525,11 @@ function rpTag(how,n){const h=n?holeBy(n):sel?holeBy(sel):null;
 // 3B : l'étiquette passe de REPÉRAGE à TROU | PAR (et retour) dans un court fondu
 function tagSwap(dl){if(reduce){rpTag();return;}fade(rpTagEl,false,80,dl);setTimeout(()=>{rpTag();fade(rpTagEl,true,120);},dl+80);}
 function rpTabBuild(){const bl=[];for(let i=0;i<NH;i+=9)bl.push(D.holes.slice(i,i+9));
-  rpTab.innerHTML=bl.map(hs=>`<div class="rpBlk"><div class="tlDbl"></div><div class="rpGT"><div class="rpLabs"><span>${tt('Trou')}</span><span>${tt('Par')}</span><span>M</span></div>${hs.map(h=>
+  rpTab.innerHTML=bl.map(hs=>`<div class="rpBlk"><div class="tlDbl"></div><div class="rpGT"><div class="rpLabs"><span>${tt('Trou')}</span><span>${tt('Par')}</span><span class="rpU"></span></div>${hs.map(h=>
     `<button type="button" class="rpCol" data-n="${h.n}" aria-label="${tt('Trou {0}, par',h.n)} ${h.par}"><span>${h.n}</span><span>${h.par}</span><span data-m="${h.n}"></span></button>`).join('')}</div><div class="tlDbl b"></div><i class="rpFr" aria-hidden="true"></i></div>`).join('');}
 rpTabBuild();
 rpTab.onclick=e=>{const b=e.target.closest('.rpCol');if(b)rpDive(+b.dataset.n);};
-function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=rpLen(holeBy(+s.dataset.m));});
+function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=TeeU.n(rpLen(holeBy(+s.dataset.m)));});rpTab.querySelectorAll('.rpU').forEach(s=>{s.textContent=TeeU.u;});
   const ci=D.holes.findIndex(h=>h.n===rpCur);rpTab.querySelectorAll('.rpBlk').forEach((blk,k)=>{const fr=blk.querySelector('.rpFr'),i=ci-k*9;fr.classList.toggle('on',!!rpCur&&i>=0&&i<9);fr.style.setProperty('--i',Math.max(0,i));});}
 rpStrip.classList.toggle('two',NH>9);
 rpStrip.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'<i class="fr" aria-hidden="true"></i>';
@@ -3517,7 +3539,7 @@ function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel),bs=rpStrip.que
   const b=bs[i];if(!b||!fr||!b.offsetWidth)return;if(!slide||reduce)fr.style.transition='none';
   fr.style.width=b.offsetWidth+(b.offsetLeft?0:0)+'px';fr.style.height=b.offsetHeight+'px';fr.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
   if(!slide||reduce){void fr.offsetWidth;fr.style.transition='';}}
-function rpHoleUI(how){if(!sel)return;if(how!=='roll')rpBig.dataset.v='';rouleau(rpBig,rpLen(holeBy(sel)));rpStripUI(how==='roll');}
+function rpHoleUI(how){if(!sel)return;if(how!=='roll')rpBig.dataset.v='';rouleau(rpBig,TeeU.n(rpLen(holeBy(sel))));rpStripUI(how==='roll');}
 addEventListener('resize',()=>{if(mode==='explore'&&sel)rpStripUI(false);});
 
 /* ---------- 1B · arriver sur tout le parcours ; 3B · plonger sur un trou ; 3C · glisser au suivant ---------- */
