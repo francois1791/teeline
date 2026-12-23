@@ -10,11 +10,11 @@ for (const [id, g] of Object.entries(GOLFS)) {
     // 1er trou : le 1 ou le 10 sur un 18 trous, toujours le 1 sur un 9 trous
     const premier = page.locator('#mTab').getByRole('radiogroup', { name: '1er trou' });
     if (g.trous === 9) await expect(premier).toHaveCount(0);
-    else await expect(premier.getByRole('radio')).toHaveText(['1', '10']);
+    else await expect(premier.getByRole('radio')).toHaveText(['Trou 1', 'Trou 10']);
     // choix 18 / 9 trous : seulement sur les parcours de 18 trous
     const choixTrous = page.locator('#mTab').getByRole('radiogroup', { name: 'Trous' });
     if (g.trous === 9) await expect(choixTrous).toHaveCount(0);
-    else await expect(choixTrous.getByRole('radio')).toHaveText(['18', '9']);
+    else await expect(choixTrous.getByRole('radio')).toHaveText(['18 trous', '9 trous']);
     await page.screenshot({ path: enregistrerCapture(`parcours-${id}-depart.png`) });
 
     await page.locator('#explore').click();

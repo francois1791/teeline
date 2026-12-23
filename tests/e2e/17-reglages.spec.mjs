@@ -90,7 +90,7 @@ test('langue : l\'anglais se choisit dans les Réglages, reste après une réouv
   await page.goto(CHEMIN);
   await page.locator('#pick .acctBtn').first().click();
   await page.locator('#accAff').click();
-  await page.locator('#accLg').click(); // la page des cinq langues
+  await page.locator('#accLg').click(); // le menu des cinq langues, sous sa ligne
   await expect(page.locator('#accBody [data-q="lg"]')).toHaveCount(5);
   await page.locator('#acc [data-q="lg"][data-v="en"]').click();
   await expect(page.locator('#acc [data-q="lg"][data-v="en"]'), 'les réglages se rouvrent, en anglais').toHaveAttribute('aria-checked', 'true');

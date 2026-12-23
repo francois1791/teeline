@@ -111,8 +111,8 @@ export async function ouvrirParcours(page, id, chemin = CHEMIN) {
 // Lance une partie depuis l'écran de départ : 1er trou 1 ou 10 (parcours de 18 trous), 18 ou 9 trous
 export async function demarrerPartie(page, { trou: n = 1, trous = null } = {}) {
   const reglages = page.locator('#mTab');
-  if (trous) await reglages.getByRole('radiogroup', { name: 'Trous' }).getByRole('radio', { name: String(trous), exact: true }).click();
-  if (n !== 1) await reglages.getByRole('radiogroup', { name: '1er trou' }).getByRole('radio', { name: String(n), exact: true }).click();
+  if (trous) await reglages.locator(`[data-nb="${trous}"]`).click();
+  if (n !== 1) await reglages.locator(`[data-st="${n}"]`).click();
   await page.locator('#start').click();
   await page.waitForFunction(() => document.body?.classList.contains('game'), null, { timeout: 30_000 });
   await expect(page.locator('#ball')).toBeVisible();
