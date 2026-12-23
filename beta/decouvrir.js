@@ -62,7 +62,9 @@ function style(){
 .home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/4,113px) - 28.6px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
 .hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;clip-path:inset(0 0 0 100%)}
-.hDec.clos .dOuv{clip-path:inset(0 0 0 0)}.hDec .dOuv .dS{border:0;background:none}
+.hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
+/* pendant qu'un sujet s'ouvre ou se ferme (pas une catégorie : ses mots se rapprochent, l'un couperait l'autre), les lignes du dessous sont pleines : sur iPhone elles vont un peu plus vite que la découpe, et on lisait deux textes l'un sur l'autre */
+.home .hDec.gl .dC,.home .hDec.gl .dU,.home .hDec.gl .dGar{background:var(--pp)!important}.hDec .dOuv .dS{border:0;background:none}
 .hDec .dG{position:relative;padding:2px 0 22px}
 .hDec .dT{padding:5px 0 26px}
 .hDec .dScene+p{margin-top:19px!important}.hDec .dT p+.dScene{margin-top:26px}
@@ -110,7 +112,7 @@ const place=d=>{const b=[...d.querySelectorAll('.dU[aria-expanded="true"]')].fin
 function basculer(b){
   if(finir)finir();
   const pk=$('pick'),d=$('pickDec'),bi=d.querySelector('.dBi'),cat=b.classList.contains('dC'),etait=d.classList.contains('clos'),ouvrirB=b.getAttribute('aria-expanded')!=='true',net=calme();
-  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.filM,.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,avant=new Map(lignes().map(e=>[e,haut(e)])),b0=place(d);
+  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.filM,.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,mot=e=>haut(e.classList.contains('dC')?e.firstElementChild:e),avant=new Map(lignes().map(e=>[e,mot(e)])),b0=place(d); // une catégorie est plus haute quand tout est fermé : c'est son mot qui glisse, pas son cadre
   // ce qui se ferme : la catégorie ouverte avec tout ce qu'elle contient, ou le sujet ouvert
   const ferme=[...d.querySelectorAll(cat?'.dC[aria-expanded="true"]':'.dU[aria-expanded="true"]')].map(v=>{const z=zone(v),q=z.getBoundingClientRect();return {v,z,y:q.top,h:q.height};}),vieilles=scenes;scenes=[];
   vieilles.forEach(({s,oeil})=>{if(oeil)oeil.disconnect();s.arreter();});const jeter=()=>vieilles.forEach(({s})=>s.enlever());if(net)jeter();
@@ -120,9 +122,10 @@ function basculer(b){
   // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut
   const y=haut(b)+pk.scrollTop,but=cat?96:84,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
   pk.scrollTop=ouvrirB?(cat&&fond<innerHeight-24?0:y-but):Math.min(pk.scrollTop,Math.max(0,y-but));
-  const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
+  const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.remove('gl');d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
   if(net){range();return;}
-  const H=innerHeight,dyB=(avant.get(b)??haut(b))-haut(b),L=lignes().map(e=>[e,avant.get(e),haut(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
+  d.classList.toggle('gl',!cat);
+  const H=innerHeight,dyB=(avant.get(b)??mot(b))-mot(b),L=lignes().map(e=>[e,avant.get(e),mot(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
   for(const [e,de,t] of L)if(de!=null&&Math.abs(de-t)>.5&&(t>-60&&t<H||de>-60&&de<H))va(e,de-t);
   ferme.forEach(({z,y:de})=>va(z,de-haut(z),plein,vide));if(ouvrirB)va(zone(b),dyB,vide,plein);if(clos!==etait)vols.push(d.querySelector('.dOuv').animate([{clipPath:etait?'inset(0 0 0 0)':'inset(0 0 0 100%)'},{clipPath:clos?'inset(0 0 0 0)':'inset(0 0 0 100%)'}],{duration:DUREE,easing:DOUX,fill:'both'}));va(bi,b0-b1);
   const mes=vols,tm=setTimeout(()=>finir&&finir(),DUREE+30);finir=()=>{finir=null;clearTimeout(tm);mes.forEach(a=>a.cancel());vols=[];if(d.isConnected&&!d.hidden)range();};}

@@ -58,6 +58,7 @@ TeeL.dico('it', {
 'Injouable': 'Ingiocabile',
 'Menu principal': 'Menu principale',
 'Abandonner la partie : garder le doigt appuyé': 'Abbandona il giro: tieni premuto',
+'Garder le doigt appuyé': 'Tieni premuto',
 '© OpenStreetMap': '© OpenStreetMap',
 'Crédits et licences': 'Crediti e licenze',
 'Oui, nouvelle partie': 'Sì, nuovo giro',

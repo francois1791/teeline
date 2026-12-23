@@ -255,16 +255,17 @@ export const ECRANS = [
     await S.$('#accMoi').click(); await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
     await S.photo('supprimer-compte', 'Supprimer le compte');
     await S.$('#accDelNo').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' });
-    await membre(S, '#mbTr .mbBa');
-    await S.photos('membre', 'Statistiques d’un membre', '#pick');
-    await S.defiler('#pick', 'haut');
+    await membre(S, '#pickMb .mbSt');
+    await S.photo('membre', 'Statistiques d’un membre');
+    await sujets(S, 'membre', 'Statistiques d’un membre');
     // une partie glissée vers la gauche : la corbeille
     const ligne = S.$('#mb-pa .mbGl').first(); await ligne.scrollIntoViewIfNeeded(); await S.attendre(300); const r = await ligne.boundingBox();
     await S.page.mouse.move(r.x + r.width - 60, r.y + r.height / 2); await S.page.mouse.down(); await S.page.mouse.move(r.x + r.width - 160, r.y + r.height / 2, { steps: 6 }); await S.page.mouse.up(); await S.attendre(400);
     await S.photo('membre-glisser', 'Statistiques : une partie glissée pour l’effacer');
     await ligne.locator('.mbEf').click(); await S.$('#cfm').waitFor(); await S.attendre(300);
     await S.photo('membre-effacer', 'Effacer une partie : la question');
-    await S.$('#cfmNo').click(); await S.$('#cfm').waitFor({ state: 'hidden' }); await S.$('#mb-pa h2').click(); await S.attendre(300);
+    await S.$('#cfmNo').click(); await S.$('#cfm').waitFor({ state: 'hidden' }); await S.$('#mb-pa [data-a="partie"]').nth(1).click(); await S.attendre(600); // la ligne glissée se referme
+    await S.$('#mb-pa [data-a="partie"]').nth(1).click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(700);
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail', 'Une partie, trou par trou', '#mp');
     await S.$('#mpDelA').click(); await S.$('#mpDelNo').waitFor();
@@ -279,18 +280,20 @@ export const ECRANS = [
 
   { id: 'abonne', titre: 'Statistiques', gps: false, compte: 'alex', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
-    await membre(S, '#mbTr .mbBa');
-    await S.photos('membre-abonne', 'Statistiques d’un abonné', '#pick');
-    await S.defiler('#pick', 'haut');
+    await membre(S, '#pickMb .mbSt');
+    await S.photo('membre-abonne', 'Statistiques d’un abonné');
     await S.$('#mb-sc [data-a="menu"][data-v="golf"]').click(); await S.attendre(500);
     await S.photo('membre-parcours', 'Statistiques : choisir un parcours');
     await S.$('#mb-sc [data-a="menu"][data-v="n"]').click(); await S.attendre(500);
     await S.photo('membre-periode', 'Statistiques : choisir les parties');
-    await S.$('#mb-sc [data-a="menu"][data-v="n"]').click();
+    await S.$('#mb-sc [data-a="menu"][data-v="n"]').click(); await S.attendre(300);
+    await sujets(S, 'membre-abonne', 'Statistiques d’un abonné');
     await S.$('#mb-je [data-a="jeu"]').first().click(); await S.attendre(500);
     await S.photo('membre-mesure', 'Statistiques : une mesure ouverte');
     await S.$('#mb-cl [data-a="club"]:not([disabled])').first().click(); await S.attendre(500);
     await S.photo('membre-club', 'Statistiques : un club ouvert');
+    await S.$('#mb-pa [data-a="partie"]').first().click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(700);
+    await S.photo('membre-partie', 'Statistiques : une partie ouverte');
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail-clubs', 'Une partie, club par club', '#mp');
     await S.defiler('#mp', 'haut'); await S.$('#mp .mpRow').first().click();
@@ -395,3 +398,7 @@ async function dernierePartie(S) {
 
 // les statistiques s'ouvre en animation, puis se remplit quand les parties sont lues
 async function membre(S, pret) { await S.$('#pickList [data-act="membre"]').click(); await S.$(pret).first().waitFor({ timeout: 30000 }); await S.attendre(1300); }
+// les sujets repliés des statistiques (Parties, Jeu, Départs…) : ouverts l'un après l'autre, une photo de chacun ; les premiers restent ouverts
+async function sujets(S, id, titre) { const L = await S.$('#pickMb .mbSt').evaluateAll(B => B.map(b => b.dataset.v));
+  for (const v of L) { const b = S.$(`#pickMb .mbSt[data-v="${v}"]`); if (await b.getAttribute('aria-expanded') !== 'true') await b.click(); await S.attendre(1100); await S.photo(`${id}-${v}`, `${titre} : ${(await b.textContent()).trim()}`); }
+  await S.defiler('#pick', 'haut'); }
