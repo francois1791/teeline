@@ -195,20 +195,23 @@ SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
 // le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres
 const valider=(x,y,w,h,s,appui=0)=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,IK,null,h/2,0);mot(x+w/2,y+h/2+5.5,s,{s:16,w:600,f:'sf',col:PP,m:1});};
 
-// exactement la page de l'app : un message écrit, envoyé
-// deux messages l'un après l'autre : un problème, puis une suggestion ; le même geste de D secondes
-SCENES.message=()=>{const D=8.4,MS=[tt('Trou 4 : ce bunker n’existe plus.'),tt('Pouvez-vous ajouter le golf de Lacanau ?')],T=2*D;
-  return {h:PETIT,T,fixe:3.9,alt:tt('Un bunker disparu est signalé, puis un parcours est demandé : deux messages écrits au même endroit, puis envoyés.'),
-  dessin(t0){const t=t0%D,M=MS[Math.floor(t0/D)%2],n0=t>7.4?0:Math.max(0,Math.min(M.length,Math.floor((t-.9)/.075))),pa=va(t,5.1,5.9,k=>k*k*k),re=va(t,7.4,8.1,sort),b=[18,72,W-36,142];
-    mot(18,46,tt('Signaler un problème'),{s:22,f:1});
-    // le message part vers le haut à droite, une page neuve reste
-    arrondi(...b,null,IK);const g=toile();if(t<5.95||t>7.4){g.save();if(pa>0&&t<7.4){g.translate(b[0]+b[2]/2+pa*210,b[1]+b[3]/2-pa*260);g.rotate(pa*.35);g.scale(1-pa*.55,1-pa*.55);g.translate(-b[0]-b[2]/2,-b[1]-b[3]/2);arrondi(...b,PP,IK);}
-      if(n0){const mots=M.slice(0,n0).split(' ');let X=b[0]+14,Y=b[1]+30,l=large(' ',{s:14}),L=M.split(' ');mots.forEach((m,i)=>{const w=large(L[i],{s:14});if(X+w>b[0]+b[2]-12){X=b[0]+14;Y+=23;}mot(X,Y,m,{s:14});X+=(i===mots.length-1?large(m,{s:14}):w)+(i===mots.length-1?0:l);});if(t%1<.55&&t<4.9)filet(X+1,Y-14,1.4,1,AC,19);}
-      else mot(b[0]+14,b[1]+30,tt('Ce qui ne va pas, ou une idée'),{s:12.5,col:GRIS});g.restore();}
-    if(t>=5.95&&t<=7.4)mot(b[0]+14,b[1]+30,tt('Ce qui ne va pas, ou une idée'),{s:12.5,col:GRIS});
-    valider(18,228,W-36,48,tt('Envoyer'),va(t,4.8,4.9)*(1-va(t,5.05,5.2)));
-    const o=va(t,5.9,6.4,sort)*(1-re);if(o>0)cadre(0,282,W,30,()=>{rond(24,297+(1-o)*30,3.4,'#3a6e2c');mot(36,301+(1-o)*30,tt('Merci, c’est envoyé.'),{s:12.5});});
-    doigt(t,[{t:4.8,x:158,y:252}]);}};};
+const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
+// exactement la page de l'app : le sujet touché reste seul, le message s'écrit dessous, puis part
+// deux messages l'un après l'autre : un bug, puis un parcours demandé ; le même geste de D secondes
+SCENES.message=()=>{const D=10.6,S=[[tt('Demander l’ajout d’un parcours'),tt('Le nom du golf et sa ville')],[tt('Signaler un bug'),tt('Ce qui s’est passé, et où')],[tt('Autre')]],MS=[[1,tt('Trou 4 : ce bunker n’existe plus.')],[0,tt('Pouvez-vous ajouter le golf de Lacanau ?')]],T=2*D,L=46,y0=66;
+  return {h:PETIT,T,fixe:6,alt:tt('Un bunker disparu est signalé, puis un parcours est demandé : le sujet d’abord, puis quelques mots, envoyés.'),
+  dessin(t0){const t=t0%D,[q,M]=MS[Math.floor(t0/D)%2],o=va(t,1.45,1.85,sort)*(1-va(t,9.6,10.1,sort)),n0=Math.max(0,Math.min(M.length,Math.floor((t-2.5)/.075))),pa=va(t,6.9,7.7,k=>k*k*k),H=mix(3*L,L,o),b=[18,y0+L+12,W-36,104],yB=b[1]+b[3]+12,op=(v,f)=>{const g=toile();g.save();g.globalAlpha*=v;f();g.restore();};
+    mot(18,46,tt('Signaler un problème'),{s:22,f:1});arrondi(18,y0,W-36,H,CL,null,22,0);
+    cadre(18,y0,W-36,H,()=>S.forEach(([l],i)=>{const y=y0+mix(i,i===q?0:i,o)*L;op(i===q?1:1-o,()=>{if(i===q&&t>1.1&&t<1.5)filet(18,y,W-36,1,'rgba(43,42,38,.07)',L);if(i)op(1-o,()=>filet(32,y,W-64,1,LN));mot(32,y+28.5,l,{s:15,f:'sf'});
+      const x=W-37,c=y+L/2;op(1-o,()=>{trait([x-3,c-4],[x+1,c],1,{e:1.5,col:MU});trait([x+1,c],[x-3,c+4],1,{e:1.5,col:MU});});if(i===q)op(o,()=>[-1,1].forEach(k=>{trait([x-5,c+k*2.6],[x-1,c+k*6.4],1,{e:1.6,col:MU});trait([x-1,c+k*6.4],[x+3,c+k*2.6],1,{e:1.6,col:MU});}));});}));
+    // le message part vers le haut à droite
+    if(o>0)op(o,()=>{const g=toile(),vide=()=>mot(b[0]+16,b[1]+28,S[q][1],{s:14,f:'sf',col:MU});arrondi(...b,CL,null,18,0);
+      if(t<7.75){g.save();if(pa>0){g.translate(b[0]+b[2]/2+pa*210,b[1]+b[3]/2-pa*260);g.rotate(pa*.35);g.scale(1-pa*.55,1-pa*.55);g.translate(-b[0]-b[2]/2,-b[1]-b[3]/2);arrondi(...b,CL,LN,18,1);}
+        if(n0){const mots=M.slice(0,n0).split(' ');let X=b[0]+16,Y=b[1]+28,l=large(' ',{s:14,f:'sf'}),L=M.split(' ');mots.forEach((m,i)=>{const w=large(L[i],{s:14,f:'sf'});if(X+w>b[0]+b[2]-12){X=b[0]+16;Y+=21;}mot(X,Y,m,{s:14,f:'sf'});X+=(i===mots.length-1?large(m,{s:14,f:'sf'}):w)+(i===mots.length-1?0:l);});if(t%1<.55&&t<6.6)filet(X+1,Y-13,1.4,1,AC,17);}
+        else vide();g.restore();}else vide();
+      valider(18,yB,W-36,44,tt('Envoyer'),va(t,6.6,6.7)*(1-va(t,6.85,7)));});
+    const m=va(t,7.7,8.2,sort)*(1-va(t,9.4,9.7,sort));if(m>0)cadre(0,yB+48,W,28,()=>{rond(24,yB+62+(1-m)*28,3.4,'#3a6e2c');mot(36,yB+66+(1-m)*28,tt('Merci, c’est envoyé.'),{s:12.5});});
+    doigt(t,[{t:1.15,x:150,y:y0+(q+.5)*L},{t:6.6,x:158,y:yB+22}]);}};};
 
 SCENES.drapeau=()=>{const h=PETIT-58,V=vue(m15(-2,386),8,W/2,h/2+12),N=[-6.6,392],T=13.4,FX=Array.from({length:26},(_,i)=>({t:3+i*.14,p:[N[0]+(des(i)-.5)*4.4,N[1]+(des(i+50)-.5)*4.4]}));
   return {h:PETIT,T,fixe:9.6,alt:tt('Le contributeur va au drapeau du jour. Le téléphone relève sa place en vingt secondes, puis le drapeau se déplace sur la carte.'),
@@ -246,6 +249,33 @@ SCENES.impacts=()=>{const h=HAUT-44,A=vue(m15(0,0),.86,182,h-14),B=vue(m15(-2,38
     const b=va(t,5.9,6.7)*(1-va(t,12.4,13.2)),reD=1-va(t,13.9,14.9),reA=1-va(t,11.5,12.3);
     const ligne=(y,carre,noms,N)=>noms.forEach((m,i)=>{const x=i?168:24,c=i?AC:IK;if(carre)boite(x-5,y-9,10,10,c,PP);else rond(x,y-4,6,c,PP,1.6);const l=cap(x+12,y,m,{s:9.5,k:.1});compteur(x+22+l,y+.6,N[i],14,IK,600);});
     cadre(0,h+1,W,43,()=>{if(b<1)ligne(h+27-b*44,0,[tt('Fairway'),tt('à côté')],[n(DEP15,tD,dD,t,1)*reD,n(DEP15,tD,dD,t,0)*reD]);if(b>0)ligne(h+27+(1-b)*44,1,[tt('Green'),tt('à côté')],[n(APP15,tA,dA,t,1)*reA,n(APP15,tA,dA,t,0)*reA]);});}};};
+
+// une partie revue au fil des heures : le doigt tient l'heure, la carte suit de trou en trou, et la courbe dit quand les coups s'écartent de la ligne
+SCENES.heures=()=>{const h=226,y0=h+48,GH=78,yP=HAUT-54,T=13,x0=60,x1=W-60,X=q=>x0+q/18*(x1-x0),
+    au=(P,s)=>{const L=P.slice(1).map((p,j)=>dist(p,P[j]));let r=s*L.reduce((a,b)=>a+b,0);for(let j=0;j<L.length;j++){if(r<=L[j]||j===L.length-1){const k=Math.min(1,r/L[j]),n=[-(P[j+1][1]-P[j][1])/L[j],(P[j+1][0]-P[j][0])/L[j]];return {p:mix(P[j],P[j+1],k),n};}r-=L[j];}},
+    // chaque trou : ses coups mesurés (part du trou, écart en mètres), inventés ; l'écart grandit vers la fin
+    H=Array.from({length:18},(_,i)=>{const {par,long,p}=TROU(i+1),S=par===3?[.95]:par===4?[.58,.95]:[.45,.76,.96],fa=1+Math.max(0,i-10)*.5;return {p,coups:S.map((s,j)=>{const o=(des(i*7+j)-.5)*24*fa*(j?.62:1),a=au(p,s);return {q:(i+.12+.66*s),a:a.p,p:[a.p[0]+a.n[0]*o,a.p[1]+a.n[1]*o],o,e:Math.min(1,Math.abs(o)/(long*(S[j]-(S[j-1]||0)))/.2)};}),v:vue(mix(p[0],p.at(-1),.5),Math.min(1.05,(h-84)/dist(p[0],p.at(-1))),W/2,h/2+14,-Math.PI/2-angle(p[0],p.at(-1)))};}),
+    C=H.flatMap(x=>x.coups),lis=q=>{let a=0,b=0;for(const c of C){const w=Math.exp(-(((c.q-q)/1.35)**2)/2);a+=w*c.e;b+=w;}return a/b;},Y=e=>y0+6+e*(GH-10),
+    ou=t=>suite(t,[[1.5,11.3],[6.2,15.86],[7.6,15.86],[11.4,11.3]]);
+  return {h:HAUT,T,fixe:6.9,alt:tt('Le doigt tient l’heure : la partie avance et recule sur la carte, et la courbe montre quand les coups s’écartent de la ligne.'),
+  dessin(t){const q=ou(t),i=Math.floor(q),f=q-i,G=H[i],N=H[i+1],k=entre1(borne((f-.8)/.2));let z=G.v;
+    if(k>0){let r=N.v.r;while(r-z.r>Math.PI)r-=2*Math.PI;while(r-z.r<-Math.PI)r+=2*Math.PI;z=vues(k,[[0,z],[1,{...N.v,r}]]);}
+    // là où marche le joueur : de balle en balle, puis du drapeau au départ suivant
+    const pas=[[i+.12,G.p[0]],...G.coups.map(c=>[c.q,c.p]),[i+.8,G.p.at(-1)],[i+1.1,N?N.p[0]:G.p.at(-1)]],moi=q<i+.12?mix(H[i-1].p.at(-1),G.p[0],borne((q-i+.2)/.32)):suite(q,pas,droit),e=p=>ecran(z,p),der=G.coups.filter(c=>c.q<=q);
+    cadre(0,0,W,h,()=>{carte(z,{autour:1,relief:0});for(let j=1;j<G.p.length;j++)trait(e(G.p[j-1]),e(G.p[j]),1,{e:1,tirets:[2,5]});
+      let a=G.p[0];for(const c of der){trait(e(a),e(c.p),1,{e:1.8});a=c.p;}
+      const c=der.at(-1);if(c)trait(e(c.a),e(c.p),1,{e:3,col:AC});for(const d of der)rond(...e(d.p),d===c?5.2:4,d===c?AC:IK,PP,1.6);
+      drapeau(e(G.p.at(-1)),t);if(c&&Math.abs(c.o)>=1&&f<.8){const p=e(c.p),b=e(c.a),g=p[0]<b[0],m=`${rd(Math.abs(c.o))} ${u()}`,l=large(m,{s:13,w:600,f:'sf'})+12,x=g?p[0]-12-l:p[0]+12;arrondi(x,p[1]-11,l,22,PP,null,11,0);mot(x+6,p[1]+4.5,m,{s:13,w:600,f:'sf'});}
+      joueur(e(moi),t);});
+    filet(0,h,W);roule(q,H.map((_,j)=>[j,tt('Trou {0}',j+1)]).slice(1),18,h+27,{s:17,f:1},.12);
+    filet(18,y0,W-36);filet(18,y0+GH,W-36,1,LN);cap(18,y0-5,tt('Sur la ligne'),{s:8.5,k:.1});cap(18,y0+GH-5,tt('À côté'),{s:8.5,k:.1});
+    for(const c of C)rond(X(c.q),Y(c.e),c===der.at(-1)?3.6:2.2,c===der.at(-1)?AC:c.q<=q?MU:'#b3a98f');
+    const g=toile(),ligne=(a,b,col,l)=>{g.beginPath();for(let v=a;v<=b;v+=.12)v===a?g.moveTo(X(v),Y(lis(v))):g.lineTo(X(v),Y(lis(v)));g.strokeStyle=col;g.lineWidth=l;g.lineJoin='round';g.stroke();};ligne(.1,17.9,'#a79d85',1.8);ligne(.1,q,IK,2.4);
+    const x=X(q),y=Y(lis(q));filet(x,y,1,1,IK,y0+GH-y);rond(x,y,5.4,AC,PP,2.2);
+    // l'heure : la touche grossit un peu sous le doigt
+    const ap=va(t,1.1,1.4)*(1-va(t,11.6,11.9)),m=Math.round(552+q/18*262),hh=TeeL.loc.startsWith('fr')?`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`:new Intl.DateTimeFormat(TeeL.loc,{hour:'numeric',minute:'2-digit'}).format(new Date(2026,0,1,Math.floor(m/60),m%60)),w=78*(1+.08*ap),hb=36*(1+.08*ap);
+    arrondi(18,yP,W-36,42,'rgba(43,42,38,.09)',null,21,0);arrondi(x-w/2,yP+21-hb/2,w,hb,IK,null,hb/2,0);mot(x,yP+26.5,hh,{s:14,w:600,f:'sf',col:PP,m:1});
+    doigt(t,[{t:1.3,h:10.3,par:[[1.5,[X(11.3)+8,yP+30]],[6.2,[X(15.86)+8,yP+30]],[7.6,[X(15.86)+8,yP+30]],[11.4,[X(11.3)+8,yP+30]]]}],1);}};};
 
 // les clubs : chaque coup file sur la ligne de son club, puis la barre l'absorbe ; la moyenne et le plus long coup suivent
 SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybride 4'),165,186],[tt('Fer 5'),155,171],[tt('Fer 7'),139,152],[tt('Fer 9'),119,130],['Pitching wedge',98,109],['Sand wedge',62,78]],N=C.length,R=30.5,y0=56,x0=122,k=.46,T=12.4,

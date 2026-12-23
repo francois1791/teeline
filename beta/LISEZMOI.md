@@ -416,3 +416,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `lacher()` : un toucher juste après « trou fini » ne passe plus jamais au trou suivant (le délai repart au bon moment).
   - **Découvrir** : scènes de l'écran, du coup, de la fin du trou et des pénalités redessinées (`panneau`, `compteur`), textes et quatre langues à jour.
   - Cache v154 (v153 est la PR 113). App principale pas encore basculée.
+- **Lot 135 · Statistiques sur le fil, courbe de précision, sujets d'un message** (23 décembre 2026, choix de francois : « 2 et on met la courbe la yes »).
+  - **Statistiques** : le score, puis six sujets sur le trait (Parties, Jeu, Départs, Approches, Clubs, Trous). Un sujet ouvert reste ouvert quand on en ouvre un autre ; fermé, il n'est pas dessiné ; sans rien à montrer, il est absent (`sujet`, `RIEN`, membre.js). Les trous se choisissent sur une ligne qui défile, « Tous les trous » garde la vue d'ensemble.
+  - **Une partie s'ouvre sur le fil**, avec la carte du trou et la courbe de précision (`courbe.js`) : le doigt sur l'heure avance ou recule dans la partie. Précision = écart à la ligne du trou (au drapeau pour une approche) divisé par la longueur du coup ; putts et petit jeu exclus. L'heure vient de `coups.joue_le`. Sans carte, sans heures ou avec moins de quatre coups mesurés : le score trou par trou, comme avant.
+  - **Signaler un problème** (demande de francois) : le sujet d'abord, « Demander l'ajout d'un parcours », « Signaler un bug » ou « Autre », puis le message. Le sujet est écrit en tête du message, donc dans l'objet de l'e-mail reçu et dans l'Espace master ; rien ne change sur le serveur. Sans compte, chaque sujet ouvre un e-mail avec son objet.
+  - **Découvrir** : scène de l'heure de la partie (`heures`), scène du message avec le choix du sujet, textes et quatre langues à jour.
+  - Cache v155. App principale pas encore basculée.

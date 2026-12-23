@@ -235,8 +235,10 @@ export const ECRANS = [
     await S.photo('reglages-pseudo', 'Pseudo');
     await S.$('#accPseudo').fill(''); await S.$('#accPsOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('reglages-pseudo-vide', 'Pseudo : champ vide');
-    await S.$('#accFil').click(); await S.$('#accFil').click(); await S.$('#accBug').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
-    await S.photo('signaler', 'Signaler un problème');
+    await S.$('#accFil').click(); await S.$('#accFil').click(); await S.$('#accBug').click(); await S.$('#accBugS').waitFor(); await S.attendre(500);
+    await S.photo('signaler', 'Signaler un problème : les sujets');
+    await S.$('[data-sj="bug"]').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
+    await S.photo('signaler-bug', 'Signaler un problème : le message');
     await S.$('#accBugOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('signaler-vide', 'Signaler un problème : rien d’écrit');
     await S.$('#accCtb').click(); await S.$('#accDemo').waitFor(); await S.attendre(500);
