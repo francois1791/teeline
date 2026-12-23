@@ -36,15 +36,18 @@ function dessiner(){
   el.querySelectorAll('button.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));}
-// supprimer une partie : ses coups partent avec (et donc ses statistiques) ; l'espace membre se met à jour (tee:efface)
-async function supprimer(p){
-  supp=2;erreur='';dessiner();
+// effacer une partie : ses coups partent avec (et donc ses statistiques) ; l'espace membre se met à jour (tee:efface). Rend faux si le serveur n'a pas pu.
+export async function effacer(p){
   try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};if(o[p.id]){delete o[p.id];localStorage.setItem('tee.envoi.v1',JSON.stringify(o));}}catch(e){}
   try{const c=await client();const {error}=await c.from('parties').delete().eq('id',p.id);if(error)throw error;}
-  catch(e){if(!p.attente){supp=0;erreur=tt('Suppression impossible (pas de réseau ?). Réessaie.');if(cur===p){dessiner();$('mpBody').scrollTop=0;}return;}effacerPlusTard(p.id);}
+  catch(e){if(!p.attente)return false;effacerPlusTard(p.id);}
   // la partie se jouait encore : sans cela « Reprendre » la ramènerait
   try{for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===p.id){localStorage.removeItem(k);dispatchEvent(new Event('tee:accueil'));}}catch(e){}
-  supp=0;dispatchEvent(new CustomEvent('tee:efface',{detail:p.id}));if(cur===p)fermer();
+  dispatchEvent(new CustomEvent('tee:efface',{detail:p.id}));return true;
+}
+async function supprimer(p){
+  supp=2;erreur='';dessiner();const ok=await effacer(p);supp=0;if(cur!==p)return;
+  if(ok)fermer();else{erreur=tt('Suppression impossible (pas de réseau ?). Réessaie.');dessiner();$('mpBody').scrollTop=0;}
 }
 function revoir(p,trou){
   const g=p.ligne;

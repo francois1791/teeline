@@ -84,7 +84,7 @@ export const ECRANS = [
   { id: 'depart', titre: 'Avant la partie', gps: false, async jouer(S) {
     await S.parcours('phare');
     await S.photo('depart', 'Écran de départ');
-    await S.$('#mTeeB').click();
+    await S.$('#mTab [data-tee]').nth(1).click(); await S.attendre(500);
     await S.photo('depart-reperes', 'Choix des repères');
     await S.$('#mTab [data-tee]').first().click();
     if (await S.$('#mSty').count()) { await S.$('#mSty').click(); await S.$('#stySh .styC').first().waitFor(); await S.attendre(500);
@@ -190,7 +190,7 @@ export const ECRANS = [
     await S.photo('reglages', 'Réglages, sans compte');
     await S.$('#accAff').click(); await S.$('#accLoc').waitFor(); await S.attendre(700); await S.photo('reglages-affichage', 'Réglages : l’affichage');
     await S.$('#accLg').click(); await S.$('#accBody [data-q="lg"]').first().waitFor(); await S.attendre(700); await S.photo('reglages-langue', 'Réglages : la langue');
-    await S.$('#accFil').click(); await S.$('#accLoc').waitFor(); await S.attendre(700);
+    await S.$('#accTl').click(); await S.$('#accBody .accMn').waitFor({ state: 'hidden' }); // un toucher ailleurs referme le menu
     await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
     await S.photo('reglages-position', 'Réglages : la position');
     // la page Découvrir cachée : elle quitte l'accueil
@@ -256,6 +256,13 @@ export const ECRANS = [
     await membre(S, '#mbTr .mbBa');
     await S.photos('membre', 'Statistiques d’un membre', '#pick');
     await S.defiler('#pick', 'haut');
+    // une partie glissée vers la gauche : la corbeille
+    const ligne = S.$('#mb-pa .mbGl').first(); await ligne.scrollIntoViewIfNeeded(); await S.attendre(300); const r = await ligne.boundingBox();
+    await S.page.mouse.move(r.x + r.width - 60, r.y + r.height / 2); await S.page.mouse.down(); await S.page.mouse.move(r.x + r.width - 160, r.y + r.height / 2, { steps: 6 }); await S.page.mouse.up(); await S.attendre(400);
+    await S.photo('membre-glisser', 'Statistiques : une partie glissée pour l’effacer');
+    await ligne.locator('.mbEf').click(); await S.$('#cfm').waitFor(); await S.attendre(300);
+    await S.photo('membre-effacer', 'Effacer une partie : la question');
+    await S.$('#cfmNo').click(); await S.$('#cfm').waitFor({ state: 'hidden' }); await S.$('#mb-pa h2').click(); await S.attendre(300);
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail', 'Une partie, trou par trou', '#mp');
     await S.$('#mpDelA').click(); await S.$('#mpDelNo').waitFor();
