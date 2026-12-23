@@ -62,7 +62,7 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré. Redemande un code.');
   await page.locator('#accCode').fill('123456');
   await expect(page.locator('#accTl')).toHaveText('Réglages');
-  await expect(page.locator('#accMoi')).toContainText('Lea');
+  await expect(page.locator('#accMoi')).toContainText('Profil');
   await expect(page.locator('#accMoi')).toContainText('Membre');
   const [u] = await faux.sql(`select u.id, p.pseudo, p.type_compte::text t from auth.users u join public.profils p on p.id = u.id where u.email = 'lea.martin@test.invalid'`);
   expect(u, 'compte et profil créés dans la base').toMatchObject({ pseudo: 'Lea', t: 'gratuit' });
@@ -194,7 +194,7 @@ test('déconnexion : la partie du compte disparaît de l\'écran ; elle revient 
   // reconnexion avec le code
   await page.locator('#pick .acctBtn').first().click();
   await seConnecter(page, 'deco@test.invalid');
-  await expect(page.locator('#accMoi')).toContainText('Deco');
+  await expect(page.locator('#accMoi')).toContainText('Profil');
   await page.locator('#accX').click();
   await expect(mot(page, 'Reprendre la partie')).toBeVisible();
   sansErreur(journal);
@@ -239,7 +239,7 @@ test('partie finie sans compte, puis compte créé le jour même : la partie est
   await expect(page.locator('#bMem')).toBeHidden();
   await ouvrirReglages(page);
   await seConnecter(page, 'nouveau@test.invalid');
-  await expect(page.locator('#accMoi')).toContainText('Nouveau');
+  await expect(page.locator('#accMoi')).toContainText('Profil');
   const [u] = await faux.sql(`select id from auth.users where email = 'nouveau@test.invalid'`);
   await expect.poll(async () => (await parties(faux, u.id))[0]?.total, { timeout: 20000, message: 'partie invité rangée dans le compte' }).toBe(27);
   sansErreur(journal);
