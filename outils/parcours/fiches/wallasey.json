@@ -1,0 +1,39 @@
+{
+ "id": "wallasey",
+ "nom": "Wallasey Golf Club",
+ "club_court": "Wallasey",
+ "court": "Wallasey",
+ "ville": "Wallasey",
+ "zone": "Merseyside",
+ "pays": "Angleterre",
+ "region": "Nord-Ouest de l'Angleterre",
+ "cle": "golfWallasey",
+ "osm": {
+  "fichier": "wallasey-golf-club-w105929019.osm",
+  "way": "105929019"
+ },
+ "trous": {
+  "1": "1336822483",
+  "2": "1336822485",
+  "3": "1336822487",
+  "4": "1336822488",
+  "5": "1336832263",
+  "6": "1336832265",
+  "7": "1336839999",
+  "8": "1336840000",
+  "9": "1336840001",
+  "10": "1336840003",
+  "11": "1336840004",
+  "12": "1336840005",
+  "13": "1336840006",
+  "14": "1336840007",
+  "15": "1336840008",
+  "16": "1336840009",
+  "17": "1336840010",
+  "18": "1336840011"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441516911024"
+}

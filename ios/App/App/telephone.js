@@ -21,6 +21,7 @@ window.TeeTel = {
   }),
   pret: () => requestAnimationFrame(() => requestAnimationFrame(() => dire({ pret: true }))), // le premier écran est dessiné : celui de lancement peut partir
   trou: () => dire({ trou: true }), // la balle tombe dans le trou
+  apple: () => webkit.messageHandlers.teeApple.postMessage({}), // la feuille « Continuer avec Apple » : rend { jeton, grain }, ou rien si le joueur la referme (ConnexionApple.swift)
 };
 
 /* La mémoire de la page (localStorage : partie en cours, favoris, sac, réglages, connexion) reste la référence. Le téléphone la reçoit

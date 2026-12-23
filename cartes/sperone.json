@@ -1,0 +1,40 @@
+{
+ "parcours": "sperone",
+ "nom": "Golf de Spérone",
+ "lieu": "Bonifacio (Corse-du-Sud), France",
+ "site": "https://www.golfdesperone.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24265-sperone-golf-club",
+  "releve_le": "2026-12-22",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 383, "yellow": 322, "blue": 296, "red": 283},
+  {"n": 2, "par": 3, "hcp": 13, "white": 132, "yellow": 115, "blue": 100, "red": 85},
+  {"n": 3, "par": 5, "hcp": 3, "white": 482, "yellow": 447, "blue": 425, "red": 370},
+  {"n": 4, "par": 4, "hcp": 11, "white": 355, "yellow": 303, "blue": 270, "red": 245},
+  {"n": 5, "par": 4, "hcp": 15, "white": 336, "yellow": 266, "blue": 245, "red": 202},
+  {"n": 6, "par": 4, "hcp": 5, "white": 368, "yellow": 330, "blue": 266, "red": 244},
+  {"n": 7, "par": 3, "hcp": 17, "white": 116, "yellow": 94, "blue": 85, "red": 73},
+  {"n": 8, "par": 4, "hcp": 1, "white": 378, "yellow": 362, "blue": 350, "red": 251},
+  {"n": 9, "par": 5, "hcp": 7, "white": 454, "yellow": 424, "blue": 409, "red": 368},
+  {"n": 10, "par": 4, "hcp": 12, "white": 304, "yellow": 285, "blue": 272, "red": 167},
+  {"n": 11, "par": 4, "hcp": 6, "white": 345, "yellow": 307, "blue": 289, "red": 261},
+  {"n": 12, "par": 3, "hcp": 14, "white": 130, "yellow": 130, "blue": 101, "red": 94},
+  {"n": 13, "par": 4, "hcp": 16, "white": 274, "yellow": 258, "blue": 233, "red": 212},
+  {"n": 14, "par": 4, "hcp": 10, "white": 393, "yellow": 373, "blue": 352, "red": 326},
+  {"n": 15, "par": 4, "hcp": 18, "white": 308, "yellow": 289, "blue": 266, "red": 240},
+  {"n": 16, "par": 5, "hcp": 2, "white": 430, "yellow": 360, "blue": 334, "red": 309},
+  {"n": 17, "par": 3, "hcp": 8, "white": 183, "yellow": 146, "blue": 133, "red": 107},
+  {"n": 18, "par": 5, "hcp": 4, "white": 518, "yellow": 454, "blue": 424, "red": 405}
+ ]
+}

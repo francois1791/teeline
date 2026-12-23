@@ -1,0 +1,40 @@
+{
+ "id": "thraciancliffs",
+ "nom": "Thracian Cliffs Golf & Beach Resort",
+ "club_court": "Thracian Cliffs",
+ "court": "Thracian Cliffs",
+ "ville": "Kavarna",
+ "zone": "Dobritch",
+ "pays": "Bulgarie",
+ "region": "Dobritch",
+ "cle": "golfThraciancliffs",
+ "osm": {
+  "fichier": "thracian-cliffs-golf-and-beach-resort-w153711317.osm",
+  "way": "153711317"
+ },
+ "trous": {
+  "1": "1564059699",
+  "2": "1564064753",
+  "3": "1564081857",
+  "4": "848194699",
+  "5": "1564090866",
+  "6": "1564102287",
+  "7": "848194702",
+  "8": "848194703",
+  "9": "848194695",
+  "10": "848194704",
+  "11": "848194705",
+  "12": "848194706",
+  "13": "848194694",
+  "14": "848194693",
+  "15": "848194692",
+  "16": "848194691",
+  "17": "848194690",
+  "18": "848194689"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35957092200",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont dorés, les bleus argentés et les rouges verts."
+}

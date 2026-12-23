@@ -201,8 +201,10 @@ TEXTES={
    'The data controller is {0}, {1}, {2}, France, the publisher of Tee Line. For any question or request: {3}.',
  'Ce que le compte enregistre':
    'What the account stores',
- "<b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
-   '<b>Your email address</b>, only to send you the sign-in code and to reply to your “Report a problem” messages. It is neither shown to other players nor used for advertising.',
+ "<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.":
+   '<b>Your email address</b>, only to sign you in to your account and to reply to your “Report a problem” messages. It is neither shown to other players nor used for advertising.',
+ "<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.":
+   '<b>A technical identifier provided by Apple</b>, if you choose “Continue with Apple” in the iPhone app. It is only used to recognise you. Apple sends it to us with your email address, or with a relay address if you hide yours. We do not ask for your name, and we never receive your Apple password.',
  '<b>Votre pseudo</b>, si vous en choisissez un.':
    '<b>Your display name</b>, if you choose one.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':
@@ -249,16 +251,18 @@ TEXTES={
    '<b>Other players</b> see nothing about you.',
  "Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.":
    'The wind is requested from MET Norway by Tee Line’s server, for the location of the course: your phone does not call this service and no data about you is sent to it.',
- "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires.":
-   'Your data is not sold, rented or passed on to any company other than these three providers.',
+ 'Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.':
+   'If you choose “Continue with Apple”, Apple knows that you use Tee Line. If you hide your address, Apple also forwards the emails we send you. Apple then applies its own privacy policy. Your rounds and your location are not sent to it.',
+ "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.":
+   'Your data is not sold, rented or passed on to any company other than these three providers and, in the case above, Apple.',
  "Hors de l'Union européenne":
    'Outside the European Union',
  "Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l'Union européenne, par exemple pour l'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.":
    'Accounts are stored in Paris. However, Supabase (Singapore, United States) and GitHub (United States) may process data outside the European Union, for example for technical support or backups. These transfers are covered by safeguards: the European Commission’s standard contractual clauses for Supabase, and the EU-U.S. Data Privacy Framework and standard contractual clauses for GitHub.',
  'Combien de temps':
    'For how long',
- "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement.":
-   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. <b>Deleting your account</b>, in the app, erases them immediately and permanently.',
+ "<b>Compte, parties, messages, relevés</b> : tant que le compte existe. <b>Supprimer le compte</b>, dans l'app, les efface immédiatement et définitivement. Si vous vous connectiez avec Apple, retirez aussi Tee Line dans les réglages de votre iPhone : votre nom, puis « Se connecter avec Apple ».":
+   '<b>Account, rounds, messages, readings</b>: for as long as the account exists. <b>Deleting your account</b>, in the app, erases them immediately and permanently. If you signed in with Apple, also remove Tee Line in your iPhone settings: your name, then “Sign in with Apple”.',
  "<b>Messages « Signaler un problème »</b> : une copie arrive par email dans la boîte de contact, avec votre pseudo et votre adresse pour pouvoir vous répondre. Elle y reste un an au plus, même si le compte est supprimé. Pour l'effacer plus tôt, écrivez à {0}.":
    '<b>“Report a problem” messages</b>: a copy is emailed to the contact mailbox, with your display name and address so that we can reply. It stays there for one year at most, even if the account is deleted. To have it erased sooner, write to {0}.',
  "<b>Copies de sauvegarde</b> : 30 jours au plus, puis elles s'effacent.":
@@ -282,8 +286,8 @@ TEXTES={
    'Tee Line shows maps of golf courses and the distance to the pin using your phone’s GPS, and keeps your rounds. The app is published by {0}. It is free and can be used without an account.',
  'Le compte':
    'The account',
- "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre. Un compte est personnel.":
-   'The account is optional. It is used to keep your rounds and statistics across your devices. It is created with an email address that is your own. An account is personal.',
+ "Le compte est facultatif. Il sert à garder vos parties et vos statistiques d'un appareil à l'autre. Il se crée avec une adresse email qui est la vôtre ou, dans l'app iPhone, avec « Continuer avec Apple ». Un compte est personnel.":
+   'The account is optional. It is used to keep your rounds and statistics across your devices. It is created with an email address that is your own or, in the iPhone app, with “Continue with Apple”. An account is personal.',
  "Si vous avez moins de 16 ans, demandez l'accord d'un parent avant de créer un compte.":
    'If you are under 16, ask a parent for permission before creating an account.',
  "Vous pouvez supprimer votre compte à tout moment, dans l'app. L'éditeur peut fermer un compte utilisé pour nuire au service ou aux autres joueurs.":
