@@ -3,11 +3,12 @@
 // Puis les situations qui cassent les apps : fermeture brutale, appuis répétés, changements de trou rapides,
 // partie de 5 heures, changement de fuseau horaire, perte du réseau.
 import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
-  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisserPanneau, sansBulleAuto, rappelDuGeste } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisser, drapeau, sansBulleAuto, rappelDuGeste } from '../outils/aide.mjs';
 
 test.use(rapide);
 
 test('partie complète de 9 trous à L\'Impératrice : score, carte de score et fin de partie justes', async ({ page, journal }) => {
+  test.setTimeout(420_000); // 5 secondes d'« Annuler » après chaque coup, 18 coups
   const id = 'imperatrice', D = donnees(id);
   await ouvrirParcours(page, id);
   await demarrerPartie(page);
@@ -64,7 +65,7 @@ test('fermeture brutale en pleine partie : tout est retrouvé à la réouverture
   sansErreur(journal);
 });
 
-test('touchers courts répétés sur le panneau : rien n\'est noté ; un appui long = un seul coup', async ({ page, journal }) => {
+test('touchers courts répétés sur le panneau : rien n\'est noté ; un glissé = un seul coup', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await sansBulleAuto(page);
@@ -81,10 +82,11 @@ test('touchers courts répétés sur le panneau : rien n\'est noté ; un appui l
   await coup(page);
   await expect(page.locator('#remN')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);
-  // tant que « 1er coup noté » est affiché (5 secondes), un nouvel appui long ne compte pas un 2e coup
-  await appuiPanneau(page, 950);
-  await page.waitForTimeout(300);
-  expect(await notes(), 'pas de 2e coup pendant que « coup noté » est affiché').toBe(1);
+  // lâché avant le bout, le bouton revient et rien n'est noté
+  await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 8000 }); await page.waitForTimeout(450);
+  await glisser(page, 150); await page.waitForTimeout(500);
+  expect(await page.locator('#ball').evaluate(b => b.style.getPropertyValue('--x')), 'le bouton est revenu').toBe('0px');
+  expect(await notes(), 'lâché trop tôt : rien de plus').toBe(1);
   // plus tard, au même endroit : l'app demande confirmation au lieu de compter un coup de plus
   await coup(page);
   await expect(page.locator('#toast')).toContainText(/déjà enregistrée ici/);
@@ -114,42 +116,33 @@ test('« Annuler » juste après un coup noté : le coup est retiré, puis on pe
   sansErreur(journal);
 });
 
-test('panneau glissé sans toucher le drapeau vert : il revient seul et le trou n\'est pas fini', async ({ page, journal }) => {
-  await ouvrirParcours(page, 'phare');
-  await demarrerPartie(page);
+const auDrapeau = async page => { await gps(page, versLatLon('phare', drapeau('phare', 1))); await expect(page.locator('#gBot')).toHaveClass(/\bpres\b/, { timeout: 8000 }); await page.waitForTimeout(500); };
+
+test('près du drapeau : le bouton attend au milieu ; lâché avant le bout, rien ; à droite un coup, à gauche le trou est fini', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
-  await coup(page);
-  await glisserPanneau(page);
-  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
-  await expect(page.locator('#finB')).toBeVisible();
-  await expect(page.locator('#gBot')).not.toHaveClass(/\bfin\b/, { timeout: 8000 }); // 4 secondes sans rien toucher
+  await coup(page); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 8000 });
+  await expect(page.locator('#gBot'), 'loin du drapeau : un seul sens').not.toHaveClass(/\bpres\b/);
+  await auDrapeau(page);
+  await glisser(page, -70); await page.waitForTimeout(500);
+  expect((await etatPartie(page, 'phare')).done?.[1], 'lâché trop tôt : trou pas fini').toBeFalsy();
+  await glisser(page, 340); await expect(page.locator('#remN')).toHaveText('2e coup noté'); await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/);
+  await dansLeTrou(page);
   const G = await etatPartie(page, 'phare');
-  expect(G.done?.[1], 'trou 1 pas fini').toBeFalsy();
-  expect(G.shots[1].length, 'le coup noté est gardé').toBe(1);
-  await expect(page.locator('#nextTee')).toBeHidden();
+  expect(G.done?.[1]).toBeTruthy(); expect(G.strokes[1]).toBe(3);
   sansErreur(journal);
 });
 
-test('double toucher sur le drapeau vert : le trou est fini une fois, le trou suivant n\'est pas passé', async ({ page, journal }) => {
-  await ouvrirParcours(page, 'phare');
-  await demarrerPartie(page);
-  await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
-  await coup(page);
-  await glisserPanneau(page);
-  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
-  // le point touché : en bas du drapeau vert, là où « Trou 2 » apparaît dès que le trou est fini
-  const b = await page.locator('#finB').boundingBox(), x = Math.round(b.x + 36), y = Math.round(b.y + b.height - 52);
-  await page.mouse.click(x, y);
-  await page.mouse.click(x, y); // 2e toucher au même endroit, tout de suite
-  await expect(page.locator('#nextTee')).toBeVisible();
-  const s = await page.locator('#nextTee').boundingBox();
-  expect(x > s.x && x < s.x + s.width && y > s.y && y < s.y + s.height, 'le 2e toucher tombe bien sur « Trou 2 » (sinon : déplacer le point de ce test)').toBe(true);
+test('trou fini puis toucher aussitôt au même endroit : le trou suivant n\'est pas passé', async ({ page, journal }) => {
+  await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
+  await auDrapeau(page);
+  await page.evaluate(() => { // le 2e toucher part dès que « Trou 2 » apparaît, sans dépendre de la vitesse de la machine
+    const b = document.getElementById('nextTee'); new MutationObserver((_, o) => { if (!b.hidden) { o.disconnect(); setTimeout(() => { window.__touche = 1; b.click(); }, 250); } }).observe(b, { attributes: true });
+  });
+  await glisser(page, -340); await page.waitForFunction(() => window.__touche);
   await page.waitForTimeout(700);
   await expect(page.locator('#gTagT')).toHaveText(/Trou 1$/i);
-  const G = await etatPartie(page, 'phare');
-  expect(G.i, 'toujours sur le 1er trou').toBe(0);
-  expect(G.done?.[1], 'trou 1 fini').toBeTruthy();
-  expect(G.strokes[1], '1 coup noté + la balle dans le trou').toBe(2);
+  const G = await etatPartie(page, 'phare'); expect(G.i).toBe(0); expect(G.done?.[1]).toBeTruthy(); expect(G.strokes[1], 'trou en un').toBe(1);
   sansErreur(journal);
 });
 

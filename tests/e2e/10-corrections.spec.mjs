@@ -5,7 +5,7 @@
 // remplace le module Geolocation d'iOS, pour vérifier que la page ne touche plus au GPS du navigateur.
 import fs from 'node:fs';
 import path from 'node:path';
-import { test, expect, sansErreur, couperServices, ouvrirParcours, ouvrirAccueil, demarrerPartie, versLatLon, marche, gps, distanceAffichee, etatPartie, rapide, CHEMIN, DEPOT, enregistrerCapture, appuiPanneau, rappelDuGeste } from '../outils/aide.mjs';
+import { test, expect, sansErreur, couperServices, ouvrirParcours, ouvrirAccueil, demarrerPartie, versLatLon, marche, gps, distanceAffichee, etatPartie, rapide, CHEMIN, DEPOT, enregistrerCapture, appuiPanneau, coup, rappelDuGeste } from '../outils/aide.mjs';
 
 // Ces essais visent l'app corrigée (PR 37). Une copie de l'app sans ces corrections n'a pas « window.TeeGeo » dans sa page :
 // les essais sont alors sautés, avec cette raison, au lieu d'échouer. Pour tester la branche de correction avant sa fusion :
@@ -50,7 +50,7 @@ test.describe('navigateur (P-05)', () => {
     sansErreur(journal);
   });
 
-  test('GPS normal : l\'appui long sur le panneau marque toujours la balle, un toucher court ne note rien', async ({ page, journal }) => {
+  test('GPS normal : le bouton glissé marque la balle, un toucher court ne note rien', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
     await gps(page, surLeTrou());
@@ -59,7 +59,7 @@ test.describe('navigateur (P-05)', () => {
     await appuiPanneau(page, 60);
     await rappelDuGeste(page);
     expect((await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0, 'un toucher court ne note rien').toBe(0);
-    await appuiPanneau(page, 950);
+    await coup(page);
     await expect(page.locator('#remN')).toHaveText('1er coup noté');
     await expect.poll(async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0).toBe(1);
     sansErreur(journal);
@@ -145,14 +145,14 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     const b = await lien.boundingBox(), p = await page.locator('#gBot').boundingBox();
     const toucher = async (x, y, ms) => { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
     // toucher court ailleurs sur le panneau : le rappel habituel, pas les réglages
-    await toucher(p.x + p.width - 40, p.y + p.height - 40, 60);
+    await toucher(p.x + p.width - 60, p.y + p.height - 50, 60);
     await rappelDuGeste(page);
     expect(await ouvertures()).toBe(0);
     // toucher court sur la raison : les réglages
     await toucher(b.x + b.width / 2, b.y + b.height / 2, 60);
     await expect.poll(ouvertures).toBe(1);
-    // appui long sur la raison : c'est le geste « marquer la balle » (ici refusé : pas de balle posée), pas les réglages
-    await toucher(b.x + b.width / 2, b.y + b.height / 2, 1000);
+    // le geste marche toujours (ici refusé : pas de balle posée), sans ouvrir les réglages
+    await coup(page);
     await expect(page.locator('#toast')).toContainText('Touchez la carte');
     expect(await ouvertures()).toBe(1);
     // la vraie fonction ne casse rien dans un navigateur (elle ne fait quelque chose que dans l'app)

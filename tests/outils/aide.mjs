@@ -174,16 +174,23 @@ export async function espionGps(page) {
 // - appui long (0,7 s) = la balle est marquée là où se trouve le joueur ; « 1er coup noté » reste 5 secondes, avec « Annuler » ;
 // - glisser le panneau vers la gauche découvre le drapeau vert ; le toucher = balle dans le trou ;
 // - un toucher court ne note rien (l'app rappelle le geste).
-// Le point d'appui : le haut du panneau, sur la distance. Pas le bas : « Annuler » s'y affiche 5 secondes après chaque coup noté.
+// Le point d'appui : le bouton rond de la piste (bêta v153 : on le glisse jusqu'au bout pour marquer).
 export async function pointPanneau(page) {
-  const b = await page.locator('#gBot').boundingBox();
-  return [Math.round(b.x + b.width / 2), Math.round(b.y + 60)];
+  const b = await page.locator('#ball .mBo').boundingBox();
+  return [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)];
 }
 export async function appuiPanneau(page, ms) {
   const [x, y] = await pointPanneau(page);
   await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
 }
-// La bulle d'aide du panneau (« Maintenir pour marquer votre balle à cet endroit. ») se montre seule les premières fois.
+// tirer le bouton de dx points ; lâche: false pour regarder le geste en cours
+export async function glisser(page, dx, lache = true) {
+  const [x, y] = await pointPanneau(page);
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 8 });
+  if (lache) await page.mouse.up();
+}
+const attendrePiste = page => page.waitForFunction(() => !document.getElementById('gBot').classList.contains('note'), null, { timeout: 8000 }).then(() => page.waitForTimeout(450));
+// La bulle d'aide du panneau (« Arrivé à votre balle, glissez pour marquer le coup. ») se montre seule les premières fois.
 // sansBulleAuto() la fait taire : un test peut alors prouver que c'est bien un simple toucher qui la rappelle.
 // À appeler avant de placer le joueur sur le trou.
 export async function sansBulleAuto(page) {
@@ -193,30 +200,18 @@ export async function sansBulleAuto(page) {
 // et rien d'autre (avant : un second message en bas de l'écran, « Maintenez le panneau… »).
 export async function rappelDuGeste(page) {
   await expect(page.locator('#aideB')).toBeVisible();
-  await expect(page.locator('#aideT')).toHaveText('Maintenir pour marquer votre balle à cet endroit.');
+  await expect(page.locator('#aideT')).toHaveText('Arrivé à votre balle, glissez pour marquer le coup.');
   await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
 }
-// Marquer la balle. Tant que « coup noté » est affiché (5 s), un nouvel appui long ne marque rien :
-// on attend qu'il parte, comme un joueur qui marche jusqu'à sa balle. On tient jusqu'à ce que le panneau soit plein (0,7 s, parfois plus
-// quand la machine des essais est chargée : lâcher trop tôt ne note rien). Après l'appui long, l'app ignore tout lâcher pendant 0,4 s.
+// Marquer la balle : le bouton est glissé jusqu'à droite. Tant que « coup noté » est affiché (5 s), « Annuler » prend la place de la piste :
+// on attend qu'elle revienne, comme un joueur qui marche jusqu'à sa balle.
 export async function coup(page) {
-  await page.waitForFunction(() => !document.getElementById('gBot').classList.contains('note'), null, { timeout: 8000 });
-  const [x, y] = await pointPanneau(page);
-  await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(950);
-  await page.waitForFunction(() => document.getElementById('ball')._held, null, { timeout: 5000 }).catch(() => {});
-  await page.mouse.up();
-  await page.waitForTimeout(450);
+  await attendrePiste(page); await glisser(page, 340); await page.waitForTimeout(450);
 }
-// Glisser le panneau vers la gauche : le drapeau vert apparaît à droite (il repart seul au bout de 4 secondes)
-export async function glisserPanneau(page) {
-  const [x, y] = await pointPanneau(page);
-  await page.mouse.move(x + 70, y); await page.mouse.down(); await page.mouse.move(x - 90, y, { steps: 8 }); await page.mouse.up();
-}
-// Balle dans le trou : glisser le panneau à gauche, puis toucher le drapeau vert
+// Balle dans le trou : près du drapeau, le bouton est glissé à gauche. Loin du drapeau, ce geste n'existe pas : le trou est fini directement.
 export async function dansLeTrou(page) {
-  await glisserPanneau(page);
-  await expect(page.locator('#gBot')).toHaveClass(/\bfin\b/);
-  await page.locator('#finB').click();
+  await attendrePiste(page);
+  if (await page.locator('#gBot.pres').count()) await glisser(page, -340); else await page.evaluate(() => document.getElementById('holed').click());
   await expect(page.locator('#nextTee')).toBeVisible();
   await page.waitForTimeout(450); // l'app ignore tout toucher pendant 0,4 s : le doigt qui vient de finir le trou ne passe pas au suivant
 }
@@ -239,5 +234,7 @@ export async function jouerTrou(page, id, n) {
   await coup(page);
   await gps(page, versLatLon(id, p2));
   await coup(page);
+  await gps(page, versLatLon(id, drapeau(id, n))); // au drapeau
+  await expect(page.locator('#gBot')).toHaveClass(/\bpres\b/, { timeout: 8000 });
   await dansLeTrou(page);
 }
