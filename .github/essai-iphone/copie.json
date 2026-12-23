@@ -1,0 +1,16 @@
+{
+ "n": 1000,
+ "v": {
+  "golfPhare.partie.v1": "{\"start\": 1, \"i\": 0, \"strokes\": {\"1\": 2}, \"shots\": {\"1\": [[456.4, -143.7, \"\", null, 1797971532059], [426.4, -83.69999999999999, \"\", null, 1797971592059]]}, \"tee\": \"white\", \"id\": \"e52f8ebd-7d9e-436b-92b1-b309a75d3ad2\", \"t0\": 1797971528144, \"owner\": \"00000000-0000-4000-8000-000000000001\", \"vu\": 1797971532059, \"fin\": null, \"col\": \"#ff4d6d\"}",
+  "tee.bienvenue": "2",
+  "tee.joues": "[\"phare\"]",
+  "tee.aideCoup": "{\"m\":1,\"f\":0}",
+  "golfPhare.aide": "1",
+  "golf.parcours": "phare",
+  "tee.surch.phare": "[]",
+  "tee.favoris": "[\"phare\"]",
+  "tee.membre": "1",
+  "tee.profil": "{\"id\": \"00000000-0000-4000-8000-000000000001\", \"type\": \"gratuit\", \"pseudo\": \"Essai\", \"vip\": false, \"anon\": false}",
+  "sb-pprrexxjizskuwvkaoar-auth-token": "{\"access_token\": \"eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwgImV4cCI6IDQxMDI0NDQ4MDAsICJyb2xlIjogImF1dGhlbnRpY2F0ZWQifQ.essai\", \"token_type\": \"bearer\", \"expires_in\": 3600, \"expires_at\": 4102444800, \"refresh_token\": \"essai\", \"user\": {\"id\": \"00000000-0000-4000-8000-000000000001\", \"aud\": \"authenticated\", \"role\": \"authenticated\", \"email\": \"essai@example.com\", \"app_metadata\": {}, \"user_metadata\": {}, \"created_at\": \"2026-12-01T00:00:00Z\"}}"
+ }
+}

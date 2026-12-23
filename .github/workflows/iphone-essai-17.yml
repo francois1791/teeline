@@ -1,0 +1,41 @@
+# PROVISOIRE (22 décembre 2026) : construit l'app iPhone et la fait toucher par un doigt de simulateur, sur la branche du fil TEST AUDIT. À retirer avant la fusion.
+name: iPhone, essai 17
+on:
+  push:
+    branches: [test/complet]
+    paths: ['.github/essai-iphone/**']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-essai-17-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulateur:
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { quoi: [test1Menus, test2Stats, test3Golf] } }
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with: # sans les cartes des autres golfs : elles viennent de teeline.eu, comme sur un vrai iPhone
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/lidar/
+            /lidar/phare/
+            !/data-*.json
+            /data-imperatrice.json
+            /data-ilbarritz.json
+            /data-chiberta.json
+            !/cartes/
+      - run: ls -d /Applications/Xcode_26*; npm ci --no-audit --no-fund && node outils/www.mjs && cp .github/essai-iphone/guet.js www/ && python3 -c "p='www/index.html';s=open(p).read();open(p,'w').write(s.replace('</head>','<script src=\"guet.js\"></script></head>',1))" && grep -c guet.js www/index.html && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
+      - name: Construire l'app et le doigt
+        run: |
+          curl -sfL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/x.zip" && unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP" && cp -R .github/essai-iphone "$RUNNER_TEMP/essai"
+          ( cd "$RUNNER_TEMP/essai" && "$RUNNER_TEMP/xcodegen/bin/xcodegen" -q && xcodebuild build-for-testing -project Essai.xcodeproj -scheme Essai -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/ddui" ARCHS=$(uname -m) > "$RUNNER_TEMP/doigt.txt" 2>&1 ) & D=$!
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- ARCHS=$(uname -m) build > "$RUNNER_TEMP/construire.txt" 2>&1; R=$?
+          grep -E "error:|warning: .*ios/App/App|/ios/App/App/.*warning|BUILD" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; [ $R = 0 ] || { tail -40 "$RUNNER_TEMP/construire.txt"; exit $R; }
+          wait $D; R=$?; grep -E "error:|\*\* " "$RUNNER_TEMP/doigt.txt" | head -20; [ $R = 0 ] || { tail -30 "$RUNNER_TEMP/doigt.txt"; exit $R; }
+      - name: Essayer
+        run: .github/essai-iphone/essai.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" ${{ matrix.quoi }}
