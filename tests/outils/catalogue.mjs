@@ -15,7 +15,7 @@ const CHEMIN = process.env.TEE_CHEMIN || '/beta/';
 let cat = null;
 export function catalogue() {
   if (cat) return cat;
-  const html = fs.readFileSync(path.join(DEPOT, CHEMIN, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(DEPOT, CHEMIN, /\.html$/.test(CHEMIN) ? '' : 'index.html'), 'utf8');
   const a = html.indexOf('const COURSES={'), b = html.indexOf('\n};', a);
   if (a < 0 || b < 0) throw new Error('Catalogue des parcours introuvable dans index.html (« const COURSES={ … }; ») : adapter outils/catalogue.mjs');
   return (cat = vm.runInNewContext(`(${html.slice(a + 'const COURSES='.length, b + 2)})`));

@@ -10,7 +10,7 @@ import { test, expect, sansErreur, couperServices, ouvrirParcours, ouvrirAccueil
 // Ces essais visent l'app corrigée (PR 37). Une copie de l'app sans ces corrections n'a pas « window.TeeGeo » dans sa page :
 // les essais sont alors sautés, avec cette raison, au lieu d'échouer. Pour tester la branche de correction avant sa fusion :
 // TEE_APP=/chemin/vers/cette/copie npx playwright test e2e/10-corrections.spec.mjs --project=chromium
-const CORRIGEE = /window\.TeeGeo\s*=/.test(fs.readFileSync(path.join(DEPOT, CHEMIN, 'index.html'), 'utf8'));
+const CORRIGEE = /window\.TeeGeo\s*=/.test(fs.readFileSync(path.join(DEPOT, CHEMIN, /\.html$/.test(CHEMIN) ? '' : 'index.html'), 'utf8'));
 test.skip(!CORRIGEE, 'corrections du GPS absentes de cette copie de l\'app (PR 37 pas encore fusionnée ici)');
 test.use(rapide);
 
