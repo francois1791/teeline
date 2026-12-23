@@ -1420,7 +1420,12 @@ import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhon
 import * as VIP from './vip.js';
 {
 const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
-try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+/* Toute première visite : le service worker (sw.js) s'installe pendant que le joueur ouvre déjà un golf, et ne garde rien de ce qui est passé avant lui :
+   ce golf ne se rouvrait pas sans réseau. Dès qu'il prend la main, tout ce que la page avait demandé avant repasse par lui (depuis la copie du navigateur, presque sans réseau). */
+try{if('serviceWorker' in navigator){const S=navigator.serviceWorker,O=location.origin+'/';
+  if(!S.controller)S.addEventListener('controllerchange',()=>{const t=performance.now(),garder=u=>{if(u.startsWith(O))fetch(u).catch(()=>{});};garder(O.slice(0,-1)+location.pathname);
+    try{new PerformanceObserver(l=>l.getEntries().forEach(r=>{if(r.startTime<t)garder(r.name);})).observe({type:'resource',buffered:true});}catch(e){}},{once:true});
+  S.register('sw.js').catch(()=>{});}}catch(e){}
 async function getJSON(url,total){
   return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
     return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
