@@ -25,6 +25,7 @@
 		7E11B0042F00000100000001 /* telephone.js in Resources */ = {isa = PBXBuildFile; fileRef = 7E11B0142F00000100000001 /* telephone.js */; };
 		7E11C0012F00000100000001 /* PontMontre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0112F00000100000001 /* PontMontre.swift */; };
 		7E11C0022F00000100000001 /* Enregistreur.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0122F00000100000001 /* Enregistreur.swift */; };
+		7E11C0062F00000100000001 /* Extraits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0192F00000100000001 /* Extraits.swift */; };
 		7E11C0032F00000100000001 /* TeeLineMontreApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0132F00000100000001 /* TeeLineMontreApp.swift */; };
 		7E11C0042F00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7E11C0142F00000100000001 /* Assets.xcassets */; };
 		7E11C0052F00000100000001 /* TeeLineMontre Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7E11C0102F00000100000001 /* TeeLineMontre Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -78,6 +79,7 @@
 		7E11C0102F00000100000001 /* TeeLineMontre Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TeeLineMontre Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7E11C0112F00000100000001 /* PontMontre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PontMontre.swift; sourceTree = "<group>"; };
 		7E11C0122F00000100000001 /* Enregistreur.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enregistreur.swift; sourceTree = "<group>"; };
+		7E11C0192F00000100000001 /* Extraits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extraits.swift; sourceTree = "<group>"; };
 		7E11C0132F00000100000001 /* TeeLineMontreApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeeLineMontreApp.swift; sourceTree = "<group>"; };
 		7E11C0142F00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7E11C0152F00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -153,6 +155,7 @@
 			children = (
 				7E11C0132F00000100000001 /* TeeLineMontreApp.swift */,
 				7E11C0122F00000100000001 /* Enregistreur.swift */,
+				7E11C0192F00000100000001 /* Extraits.swift */,
 				7E11C0142F00000100000001 /* Assets.xcassets */,
 			);
 			path = "TeeLineMontre Watch App";
@@ -300,6 +303,7 @@
 			files = (
 				7E11C0032F00000100000001 /* TeeLineMontreApp.swift in Sources */,
 				7E11C0022F00000100000001 /* Enregistreur.swift in Sources */,
+				7E11C0062F00000100000001 /* Extraits.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -12,7 +12,11 @@ final class PontMontre: NSObject, WCSessionDelegate {
         WCSession.default.activate()
     }
 
-    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
+    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        noter("ouverture" + (error.map { " : \($0.localizedDescription)" } ?? ""))
+    }
+    func sessionWatchStateDidChange(_ session: WCSession) { noter("app de la montre") }
+    func sessionReachabilityDidChange(_ session: WCSession) { noter("montre joignable ou non") }
     func sessionDidBecomeInactive(_ session: WCSession) {}
     func sessionDidDeactivate(_ session: WCSession) { session.activate() }
 
@@ -34,7 +38,22 @@ final class PontMontre: NSObject, WCSessionDelegate {
         } catch {
             texte = "Fichier reçu mais pas rangé : \(error.localizedDescription)"
         }
+        noter(texte.replacingOccurrences(of: "\n", with: " "))
         DispatchQueue.main.async { self.dire(texte) }
+    }
+
+    /// Ce que l'iPhone sait de la montre, dans Montre/pont.txt : de quoi comprendre un envoi qui n'arrive pas.
+    private func noter(_ quoi: String) {
+        let s = WCSession.default, fm = FileManager.default
+        let ligne = "\(ISO8601DateFormatter().string(from: Date())),\(quoi),active=\(s.activationState.rawValue),jumelee=\(s.isPaired),appMontre=\(s.isWatchAppInstalled),joignable=\(s.isReachable)\n"
+        let dossier = fm.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Montre")
+        try? fm.createDirectory(at: dossier, withIntermediateDirectories: true)
+        let u = dossier.appendingPathComponent("pont.txt")
+        if !fm.fileExists(atPath: u.path) { fm.createFile(atPath: u.path, contents: nil) }
+        guard let f = try? FileHandle(forWritingTo: u) else { return }
+        _ = try? f.seekToEnd()
+        try? f.write(contentsOf: Data(ligne.utf8))
+        try? f.close()
     }
 
     /// Une fenêtre, si l'app est à l'écran. Sinon le fichier est rangé quand même, sans rien dire.

@@ -34,7 +34,8 @@ struct EcranEnregistreur: View {
                         .foregroundStyle(.white).padding(6).frame(maxWidth: .infinity).background(Color.red)
                 }
                 ligne("CAPTEURS", enr.capteurs)
-                ligne("SWINGS ?", "\(enr.candidats)")
+                ligne("SWINGS", "\(enr.swings)")
+                ligne("CHOCS", "\(enr.candidats)")
                 ligne("À ENVOYER", "\(enr.aEnvoyer)")
                 if !enr.message.isEmpty {
                     Text(enr.message).font(.footnote).foregroundStyle(.secondary)

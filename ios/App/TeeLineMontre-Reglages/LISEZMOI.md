@@ -12,7 +12,12 @@ L'Enregistreur est l'outil de mesure de la montre (séance de golf, GPS, capteur
 
 Ce qui change par rapport à la branche `watch/s2-enregistreur` :
 - le rythme des capteurs s'affiche au bout de 5 secondes (environ 800 / 200 Hz), et non plus au bout de 5 minutes ;
-- des capteurs qui se taisent, avec ou sans erreur, sont relancés.
+- des capteurs qui se taisent, avec ou sans erreur, sont relancés ;
+- plus aucun temps mort après un choc (`Extraits.swift`) : avant, prendre la montre pouvait cacher le vrai coup pendant 3 secondes. Le mouvement est gardé jusqu'au bout de l'extrait ;
+- deux compteurs à l'écran : CHOCS (tout ce qui dépasse 3 g, c'est ce qui est gardé) et SWINGS (dedans, le poignet reste au-dessus de 600 °/s pendant 0,2 s) ;
+- un fichier que l'iPhone n'a pas reçu repart tout seul à l'ouverture suivante. `Documents/envoi.txt` (montre) et `Montre/pont.txt` (iPhone) disent ce que chacun voit de l'autre.
+
+Essai de la capture, sur un Mac, sans la montre (séances inventées et vrais fichiers) : la commande est en tête de `essai/main.swift`.
 
 Construire (Xcode, une fois les profils présents sur le Mac) :
 
