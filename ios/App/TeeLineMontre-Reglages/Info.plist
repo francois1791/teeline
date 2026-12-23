@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WKBackgroundModes</key>
+	<array>
+		<string>workout-processing</string>
+	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Tee Line ne lit aucune donnée de santé.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Tee Line ouvre une séance de golf pour rester active pendant la partie.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Tee Line utilise votre position pendant la partie pour mesurer les distances et noter vos coups.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Tee Line utilise les capteurs de mouvement de la montre pour repérer vos swings.</string>
+</dict>
+</plist>
