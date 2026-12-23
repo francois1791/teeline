@@ -395,7 +395,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - 320 points en allemand, espagnol et italien (tous les écrans photographiés) : « Hacerse miembro » et « Informar de un problema » entiers dans Réglages, « Behalten / Ausblenden » de Découvrir dans l'écran, « Amarillas » dans sa case, titres et tableau de Statistiques qui ne se touchent plus. À 393 points, « Délivrer le statut » (master) ne touche plus les bords de son bouton. Restent coupés, sans gêne : la région à côté de la ville dans la liste, et des titres de l'espace master, que francois voit en français.
   - Cache v149, racine v140.
 - **Lot 131 · Le premier golf ouvert se rouvre sans réseau** (23 décembre 2026, trouvé en vérifiant le lot 130 en ligne) : à la toute première visite, un golf ouvert pendant que le service worker s'installait n'était gardé nulle part, et dans la bêta l'app elle-même non plus. Dès qu'il prend la main (`controllerchange`), la page lui redemande ce qu'elle avait déjà reçu.
-  - Cache v153, racine v141 : la racine ne reçoit que cette correction, pas encore les lots 132 et 133.
+  - Racine v141 : la racine ne reçoit que cette correction, pas encore les lots 132 à 134. Numéro de la bêta à monter au moment de la fusion.
 - **Lot 132 · Les boutons de l'iPhone** (23 décembre 2026, planches « Boutons iPhone » choisies par francois ; le lot 131 est la PR 113).
   - **La règle** : ce qu'on touche est rond, en minuscules, dans l'écriture du téléphone (`--sf`) ; ce qu'on lit reste du papier (filets, écriture machine, majuscules). Ne changent pas, à sa demande : carte de score, messages à trait orange, bulles d'aide, accueil, fil, gros chiffre, graphiques, cartes, et le panneau noir de la partie (cinq pistes dessinées, son choix attendu).
   - **Pièces communes** (index.html, « Lot 132 » à la fin des styles) : capsule `.iSegD > .iSeg` (`--n` choix, `--k` choix pris, la pastille glisse), interrupteur `.accSw` (`data-v` = ce que le toucher donnera), menu sur place `.accMn`, feuilles du bas qui se referment en glissant (`teeFermer`), question en feuille (`teeConfirme`, utilisable depuis l'accueil).
@@ -410,3 +410,11 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Repérage d'un trou : la grille des 18 numéros laisse la place à une ligne qui défile (`.rpStrip .li`), le trou choisi est toujours au centre dans un rond noir. On la pousse du doigt (petite vibration à chaque numéro ; la carte part quand la ligne s'arrête), on touche un numéro, ou on glisse la carte : les trois avancent ensemble (`rpCentre`, `rpStripUI`). La carte gagne 32 points de haut.
   - « Quitter la partie » : plus de phrase, une croix ronde remplace « Retour à la partie ».
   - Cache v152.
+- **Lot 134 · Glisser pour marquer** (23 décembre 2026, planche « glisser », version Papier choisie par francois : « je pense qu'on final on partira sur ça » ; la balle sur le fil est abandonnée).
+  - Le grand panneau noir laisse la place à un panneau de papier arrondi : la distance, et une piste ronde. Le bouton glissé jusqu'au bout note le coup ; lâché avant, il revient et rien n'est noté. Plus d'appui long.
+  - À moins de 35 m du drapeau (45 m une fois passé), ou hors du golf, le bouton attend au milieu : à gauche la balle est dans le trou, à droite un coup de plus (`piste`, `proche`, `marque`, `finit`). Pendant un drop, un seul sens.
+  - Un simple toucher montre le geste et rappelle la bulle d'aide. Clavier et lecteur d'écran : l'activation de `#ball` marque, celle de `#finB` finit le trou.
+  - « Annuler » prend la place de la piste 5 secondes ; le trou fini et « Trou suivant » gardent la même hauteur (`--pan-h`). La carte passe sous les coins ronds : `BORD` et `hautCarte()`, à utiliser pour tout calcul de point sur la carte en partie.
+  - `lacher()` : un toucher juste après « trou fini » ne passe plus jamais au trou suivant (le délai repart au bon moment).
+  - **Découvrir** : scènes de l'écran, du coup, de la fin du trou et des pénalités redessinées (`panneau`, `compteur`), textes et quatre langues à jour.
+  - Cache v154 (v153 est la PR 113). App principale pas encore basculée.
