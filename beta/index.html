@@ -1415,7 +1415,12 @@ import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhon
 import * as VIP from './vip.js';
 {
 const setLoad=f=>{if(window.teeAttente)window.teeAttente.prog(f);}; // 4A : le filet vermillon de la ligne touchée
-try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+/* Toute première visite : le service worker (sw.js) s'installe pendant que le joueur ouvre déjà un golf, et ne garde rien de ce qui est passé avant lui :
+   ce golf ne se rouvrait pas sans réseau. Dès qu'il prend la main, tout ce que la page avait demandé avant repasse par lui (depuis la copie du navigateur, presque sans réseau). */
+try{if('serviceWorker' in navigator){const S=navigator.serviceWorker,O=location.origin+'/';
+  if(!S.controller)S.addEventListener('controllerchange',()=>{const t=performance.now(),garder=u=>{if(u.startsWith(O))fetch(u).catch(()=>{});};garder(O.slice(0,-1)+location.pathname);
+    try{new PerformanceObserver(l=>l.getEntries().forEach(r=>{if(r.startTime<t)garder(r.name);})).observe({type:'resource',buffered:true});}catch(e){}},{once:true});
+  S.register('sw.js').catch(()=>{});}}catch(e){}
 async function getJSON(url,total){
   return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
     return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
@@ -2129,12 +2134,17 @@ function pickCourse(){return new Promise(res=>{
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;noter();
       AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
+  /* le fichier d'une page qui n'arrive pas (réseau coupé au mauvais moment, app ouverte pendant une mise en ligne) : le mot restait sans effet, et Safari n'essaie
+     plus ce fichier avant un rechargement. L'app se recharge donc une fois et ouvre la page ; si le fichier manque encore, elle le dit. */
+  let rouvre=null;try{rouvre=sessionStorage.getItem('tee.rouvre');sessionStorage.removeItem('tee.rouvre');}catch(_){}
+  function ouvrirMot(a,p){p.then(m=>m.ouvrir(),e=>{console.warn('page',a,e);const encore=()=>{try{sessionStorage.setItem('tee.rouvre',a);}catch(_){}location.reload();};
+    if(rouvre||navigator.onLine===false)teeConfirme(tt('Pas de réseau'),tt('Ça n’a pas marché. Vérifie la connexion internet et réessaie.'),tt('Réessayer'),encore);else encore();});}
   function brancher(root){
     root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
     root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(premiere())localStorage.setItem('tee.bienvenue','2'); // la page ouverte, l'accueil reprend son ordre dessous
       if(a==='all')ouvrirListe();
-      else if(a==='membre')import('./membre.js').then(m=>m.ouvrir());
-      else if(a==='decouvrir')import('./decouvrir.js').then(m=>m.ouvrir());});}
+      else if(a==='membre')ouvrirMot(a,import('./membre.js'));
+      else if(a==='decouvrir')ouvrirMot(a,import('./decouvrir.js'));});}
   /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
   const all=document.getElementById('pickAll');
   const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’.]/g,' ').toLowerCase().replace(/[øłđ]/g,c=>({ø:'o',ł:'l',đ:'d'})[c]); // autant de lettres qu'avant : la recherche surligne à la même place
@@ -2254,7 +2264,7 @@ function pickCourse(){return new Promise(res=>{
   function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
   /* un mot arrive sur la ligne : « Reprendre » en haut pendant une partie (le point vermillon descend le trait), « Statistiques » après la connexion (son point descend depuis celui du mot d'au-dessus) ; le mot sort du point, les autres s'écartent */
   function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
-    x.style.display='none';if(rp)el.classList.remove('trois');const av=hauts(L);x.style.display='';if(rp)el.classList.add('trois');glisser(av,200,1300,L);
+    x.style.setProperty('display','none','important');if(rp)el.classList.remove('trois');const av=hauts(L);x.style.display='';if(rp)el.classList.add('trois');glisser(av,200,1300,L);
     const pt=x.querySelector('.hPt'),i=L.findIndex(b=>b.compareDocumentPosition(x)&2)<0?L.length-1:L.findIndex(b=>b.compareDocumentPosition(x)&2)-1; // i : le mot d'au-dessus, s'il y en a un
     const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top:av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
     pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
@@ -2314,6 +2324,7 @@ function pickCourse(){return new Promise(res=>{
   if(venu&&window.teeVeilBas)window.teeVeilBas();
   const e0=history.state&&history.state.d,entree=()=>{
     if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
+    else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`))el.querySelector(`[data-act="${rouvre}"]`).click();
     else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
     else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
     else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}

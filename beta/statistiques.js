@@ -130,7 +130,8 @@ export async function partie(p,coups,attente){
 export async function charger(){
   const qui=moi();if(STOCK.qui!==qui)STOCK={qui,lignes:{},coups:{},trous:{}};
   let reseau=true;
-  try{const c=await client();
+  try{if(navigator.onLine===false)throw new Error('hors ligne'); // sans attendre les nouveaux essais de la bibliothèque du serveur
+    const c=await client();
     const r=await c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores').order('debut',{ascending:false}).limit(400);
     if(r.error)throw r.error;
     const L=r.data||[],neuves=L.filter(p=>JSON.stringify(p)!==JSON.stringify(STOCK.lignes[p.id])).map(p=>p.id),R=neuves.length?await lireCoups(c,neuves):{};
