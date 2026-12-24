@@ -182,29 +182,27 @@ textarea.vIn{min-height:84px}
 #vipSh .vProg{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s linear}
 #vipSh .vProg[hidden]{display:none}
 #vipSh .vPr{display:flex;justify-content:space-between;align-items:flex-end}
-#vipSh .vPr b{display:block;font:500 28px/1 "IBM Plex Mono",monospace;color:var(--ik)}
-#vipSh .vPr b small{font-size:13px;margin-left:4px;color:var(--mu)}
-#vipSh .vPr .vLab{margin-top:10px}
-#vipSh .vTm{text-align:right}#vipSh .vTm b{font-size:13px;letter-spacing:.16em}
-#vipSh .vBars{display:flex;gap:3px;justify-content:flex-end;margin-top:10px}
-#vipSh .vBars i{display:block;width:14px;height:6px;box-sizing:border-box;border:1px solid var(--ik)}#vipSh .vBars i.on{background:var(--ik)}
-#vipSh .vNoteR{display:flex;align-items:center;gap:14px;height:44px;border-bottom:1px solid var(--ln)}
-#vipSh .vNoteR span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
-#vipSh .vNoteR input{flex:1;min-width:0;height:42px;border:0;background:none;color:var(--ik);font:500 16px "IBM Plex Mono",monospace;outline:none;padding:0;border-radius:0}
-#vipSh .vNoteR input::placeholder{color:var(--mu);opacity:.6}
-#vipSh .vOk{margin:0;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ik)}
+/* la précision en grand, comme la distance en partie */
+#vipSh .vPr b{display:block;font:600 52px/.9 var(--sf);letter-spacing:-.03em;color:var(--ik)}
+#vipSh .vPr b small{margin-left:7px;font:500 19px var(--sf);letter-spacing:0;color:var(--mu)}
+#vipSh .vTm{text-align:right}#vipSh .vTm b{font:500 14px var(--sf);letter-spacing:0;color:var(--mu)}
+#vipSh .vBars{display:flex;gap:4px;justify-content:flex-end;margin-top:10px}
+#vipSh .vBars i{display:block;width:8px;height:8px;border-radius:50%;background:var(--gr)}#vipSh .vBars i.on{background:var(--ok)}
+#vipSh #vNoteIn{display:block;width:100%;height:50px;box-sizing:border-box;padding:0 18px;border:0;border-radius:18px;background:var(--cl);color:var(--ik);font:400 17px var(--sf);outline:none}
+#vipSh #vNoteIn::placeholder{color:var(--mu);opacity:.6}
+#vipSh .vOk{margin:0;font:600 22px/1.2 var(--sf);color:var(--ik)}#vipSh .vOk::before{content:"";display:inline-block;width:10px;height:10px;margin:0 9px 2px 0;border-radius:50%;background:var(--ok)}
 #vipSh .vNote{margin:12px 0 0;font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
 #vipSh .vMsg{margin:14px 0 0;font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--ac)}
 #vipOv{position:fixed;inset:0;z-index:3;pointer-events:none}
 body:not(.vipEd) #vipOv{display:none}
 #vipOv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#vipOv .vT{position:absolute;transform:translateY(-50%);height:26px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--ik);padding:0 8px;display:flex;align-items:center;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;white-space:nowrap}
+#vipOv .vT{position:absolute;transform:translateY(-50%);height:26px;box-sizing:border-box;border-radius:13px;background:var(--cl);color:var(--ik);padding:0 11px;box-shadow:var(--om);display:flex;align-items:center;font:600 13px var(--sf);white-space:nowrap}
 #vipOv .vT.l{transform:translate(-100%,-50%)}
-#vipOv .vT.a{background:var(--ac);border-color:var(--ac);color:var(--pp)}
+#vipOv .vT.a{background:var(--ac);color:#fff}
 #gMenu .vipB{position:relative}
 #gMenu .vipB[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:3px;top:3px;font:500 9px/1 "IBM Plex Mono",monospace;color:var(--ac)}
-#vipToast{left:24px!important;right:24px!important;top:calc(var(--tS) + 56px)!important;z-index:9;background:var(--pp)!important;color:var(--ik)!important;border:1px solid var(--ik)!important;box-shadow:none!important;padding:0 14px!important;min-height:44px;gap:12px!important;font:500 12px/1.3 "IBM Plex Mono",monospace!important;letter-spacing:.06em}
-#vipToast svg{display:none}#vipToast small{color:var(--mu);opacity:1!important;font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+#vipToast{top:calc(var(--tS) + 56px)!important}
+#vipToast svg{display:none}#vipToast small{margin-top:2px;font-size:13px;color:var(--mu);opacity:1}
 /* Espace master, Mes relevés */
 #vipM{padding:0 0 calc(36px + env(safe-area-inset-bottom))!important;color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important}
 #vipM .vTop{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;min-height:0;padding:var(--tS) 24px 0;background:var(--pp);color:var(--mu);border:0!important}
@@ -360,12 +358,12 @@ function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLoc
     h=`<p class="vOk">${master?tt('Appliqué'):tt('Envoyé')}</p>${master?'':`<p class="vNote">${tt('Réponse dans Mes relevés.')}</p>`}
       <button class="vB" id="vFin" type="button">${tt('Retour à la partie')}</button>`;
   }else if(M.etat==='fin'&&M.res){const bad=M.res.prec>MAXP;
-    h=`${bad?'':`<label class="vNoteR"><span>${tt('Note')}</span><input id="vNoteIn" maxlength="200" placeholder="${tt('facultatif')}" value="${esc(M.note||'')}"></label>`}
+    h=`${bad?'':`<input id="vNoteIn" maxlength="200" placeholder="${tt('Une note, si tu veux')}" aria-label="${tt('Note')}" value="${esc(M.note||'')}">`}
       ${msg}<div class="vBtns"><button class="vB o" id="vRe" type="button">${tt('Refaire')}</button>${bad?'':`<button class="vB" id="vSend" type="button">${master?tt('Appliquer'):tt('Envoyer')}</button>`}</div>`;
   }else if(M.etat==='mesure'||M.etat==='main'){const gps=M.mode==='gps';
     h=`<i class="vProg" id="vProg"${gps?'':' hidden'}></i>
       ${master?`<div class="vSeg2" role="group" aria-label="${tt('Mesure')}">${[['gps','GPS'],['main',tt('À la main')]].map(([k,l])=>`<button type="button" data-m="${k}" class="${M.mode===k?'on':''}" aria-pressed="${M.mode===k}">${l}</button>`).join('')}</div>`:''}
-      ${gps?`<div class="vPr"><div><b id="vPrec">–</b><span class="vLab">${tt('Précision')}</span></div><div class="vTm"><b id="vSec">${Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))} s</b><span class="vBars" id="vBars">${barres(M.fixes.length>=2?moyenne(M.fixes).prec:null)}</span></div></div>`:''}
+      ${gps?`<div class="vPr"><div><b id="vPrec" aria-label="${tt('Précision')}">–</b></div><div class="vTm"><b id="vSec">${Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))} s</b><span class="vBars" id="vBars">${barres(M.fixes.length>=2?moyenne(M.fixes).prec:null)}</span></div></div>`:''}
       ${msg}<button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>${tt('Poser ici')}</button>
       ${M.demo&&gps?`<p class="vNote">${tt('Démo : positions simulées.')}</p>`:''}`;
   }else{

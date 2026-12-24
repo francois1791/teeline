@@ -25,7 +25,7 @@ const DOC=()=>[
   {id:'finir',mot:tt('Finir le trou'),texte:[tt('Près du drapeau, le bouton se place au milieu. Vers la droite, un coup de plus. Vers la gauche, la balle est dans le trou.')]},
   {id:'penalites',mot:tt('Pénalités'),texte:[tt('« ··· », puis « Pénalité ». Le coup joué compte, et un coup s’ajoute.')],defs:[[tt('Zone à pénalité, injouable'),tt('Touche le bouton là où est la balle, va au point de drop, puis glisse pour dropper.')],[tt('Hors limites, balle perdue'),tt('Retourne à l’endroit du coup précédent et rejoue.')]]}]},
  {mot:tt('En jeu'),sujets:[
-  {id:'carte',mot:tt('La carte de score'),texte:[tt('Le score, les coups, l’heure de fin prévue, le vent, et le temps qu’il reste avant la nuit.'),tt('Dans le tableau, touche un numéro pour aller à ce trou.')]},
+  {id:'carte',mot:tt('La carte de score'),texte:[tt('Le score, les coups, l’heure de fin prévue, le vent, et le temps qu’il reste avant la nuit.'),tt('Dans le tableau, touche un numéro pour aller à ce trou.'),tt('À la fin, chaque trou est dessiné avec tes coups.')]},
   {id:'mesurer',mot:tt('Mesurer'),texte:[tt('Déplace le point au doigt : la distance jusqu’à lui, puis de lui au drapeau.'),tt('Tu peux aussi mesurer depuis le départ, ou entre deux points de ton choix.')]},
   {id:'reperage',mot:tt('Le Repérage'),texte:[tt('Le parcours vu de dessus. Touche un numéro pour descendre sur le trou, avant la partie, pendant, ou depuis chez toi.')]},
   {id:'style',mot:tt('Le style de la carte'),texte:[tt('Quatre dessins du même terrain. Le choix se change à tout moment.')]}]},

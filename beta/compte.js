@@ -231,7 +231,7 @@ PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
     +(user?bloc(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' r v')):'')];};
 
 // la page d'avant : null = l'écran d'où l'on est entré (l'accueil, Découvrir, la partie finie), undefined = on ne revient pas (la bienvenue, Face ID)
-const avant=v=>v===''||direct&&v==='mbr'?null:v==='login'&&bv?'bv':PARENT[v];
+const avant=v=>v===''||direct&&(v==='mbr'||v==='bug')?null:v==='login'&&bv?'bv':PARENT[v];
 const dessous=()=>{const t=document.querySelector('#pick .hAll:not([hidden]) .hTi span');return $('pick').hidden?tt('Retour'):t?t.textContent:tt('Accueil');};
 const nomPage=v=>v===null?dessous():v==='bv'?tt('Retour'):v?PAGES[v]()[0]:tt('Réglages');
 let finA=0,tD=0; // finA : l'heure où le mouvement en cours sera fini
@@ -450,6 +450,9 @@ function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
 // ouvre directement « Devenir membre » : à la fin d'une partie sans compte (info = la partie, rangée dans le compte ensuite), ou depuis Découvrir
 export function devenirMembre(info){garde=info||null;open('mbr',true);}
+// ouvre « Demander l'ajout d'un parcours », le nom cherché déjà écrit ; sans compte, un e-mail
+export function demanderParcours(nom){if(!moi()){const a=document.createElement('a');a.href=CONTACT+encodeURIComponent('Tee Line · '+SUJET().parcours[0])+'&body='+encodeURIComponent(nom);a.click();return;}
+  bugS='parcours';bugTxt=nom;open('bug',true);}
 // la page s'affiche tout de suite avec ce que le téléphone sait ; le compte est relu à chaque ouverture et la page n'est redessinée que s'il a changé
 function open(v='',d=false){const a=$('acc');gl++;pas++;a.classList.remove('part','glis','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());
   direct=d;view=v;msg='';pkInfo=locInfo=false;draw();a.hidden=false;a.scrollTop=0;lirePos();

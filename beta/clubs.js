@@ -29,6 +29,3 @@ export const ENVOI='tee.envoi.v1';
 export function enAttente(){try{return JSON.parse(localStorage.getItem(ENVOI))||{};}catch(e){return {};}}
 export function setEnAttente(o){try{localStorage.setItem(ENVOI,JSON.stringify(o));}catch(e){}}
 
-// la couleur de la famille du club : carbone, vert anglais, bleu acier, chrome, bronze, orange Tee Line (adoucis)
-const MATIERE={driver:'#5b5850',bois:'#8fae94',hybride:'#9cb3cc',fer:'#c9cdd1',wedge:'#d8b48c',putter:'#f0a083'};
-export const matiere=code=>MATIERE[CLUB[code]?.leg||'fer'];
