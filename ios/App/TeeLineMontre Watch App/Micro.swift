@@ -67,7 +67,6 @@ final class Micro {
             // « measurement » : le son brut, sans ce que le système corrige d'habitude pour la voix.
             do { try session.setCategory(.playAndRecord, mode: .measurement, options: [.mixWithOthers]) }
             catch { try session.setCategory(.record, mode: .measurement) }
-            try? session.setPreferredSampleRate(48_000)
             try? session.setAllowHapticsAndSystemSoundsDuringRecording(true)
             try session.setActive(true)
             surveiller()
