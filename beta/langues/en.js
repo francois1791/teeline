@@ -59,7 +59,7 @@ TeeL.dico('en', {
 'Crédits et licences': 'Credits and licences',
 'Oui, nouvelle partie': 'Yes, new round',
 'mètres': 'metres',
-'Les parcours': 'Courses',
+'Parcours': 'Courses',
 'Découvrir': 'Discover',
 'Abandonner ?': 'Abandon round?',
 'Reprendre la partie, {0}, trou': 'Resume the round, {0}, hole',

@@ -2117,8 +2117,8 @@ function pickCourse(){return new Promise(res=>{
     else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
     GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
       if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
-  /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Les parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
-     Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Les parcours (22/12). */
+  /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
+     Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
@@ -2134,7 +2134,7 @@ function pickCourse(){return new Promise(res=>{
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
      +(d1?motDec():'')
-     +mot({act:'all',b:tt('Les parcours'),aria:tt('Les parcours')},n++)
+     +mot({act:'all',b:tt('Parcours'),aria:tt('Parcours')},n++)
      +(membre()?mot({act:'membre',b:tt('Statistiques'),aria:tt('Statistiques')},n++):'')
      +(dec&&!d1?motDec():'');
     if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
@@ -2165,7 +2165,7 @@ function pickCourse(){return new Promise(res=>{
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
   function ouvrirListe(net){if(pk.classList.contains('all'))return;net=net===true; // net : tout de suite, sans faire monter le mot (nav.js)
     ouvrirPage(motListe(),net,()=>{const g=laissee(),r=net&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;draw();
-      all.innerHTML=`${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Les parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Les parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
+      all.innerHTML=`${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
       all.querySelectorAll('.hAllX,.filF,.filM').forEach(b=>b.onclick=fermerListe);
       const inp=all.querySelector('input');inp.value=q;inp.oninput=()=>{q=inp.value;liste();};
       liste();if(r)pk.scrollTop=g.y;return all;},ms=>sortir(lignesListe(),ms));}

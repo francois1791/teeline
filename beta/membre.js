@@ -269,7 +269,7 @@ function sujet(k){FINIR[k]?.();const b=page().querySelector(`.mbSt[data-v="${k}"
   if(calme()){fin();if(m)pk.scrollTop=y0+m;return;}
   C.style.height=h0+'px';FINIR[k]=fin;const t0=performance.now();
   (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;C.style.height=h0+(h1-h0)*e+'px';if(m)pk.scrollTop=y0+m*e;if(x<1)id=requestAnimationFrame(im);else fin();})(t0);}
-function vide(d,ko){d.querySelector('.mbC0').innerHTML=D?.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
+function vide(d,ko){d.querySelector('.mbC0').innerHTML=D?.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Choisir un parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
   :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p><button type="button" class="mbBt" data-a="relire">${tt('Réessayer')}</button>`;}
 const ATTENTE=()=>`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`;
 /* Aucune partie encore, ou pas assez pour une courbe : « Voir un exemple » remplit la page de parties tirées au hasard (exemple.js). D.exemple garde la vraie lecture, « Mes parties » y ramène.
