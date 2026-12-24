@@ -120,15 +120,20 @@ final class Micro {
     private func recevoir(_ tampon: AVAudioPCMBuffer, _ quand: AVAudioTime) {
         let n = Int(tampon.frameLength), pas = tampon.stride
         guard n > 0, quand.isHostTimeValid else { return }
-        var valeurs = [Int16](repeating: 0, count: n)
+        var valeurs = [Int16](repeating: 0, count: n), vivant = false   // que des zéros : le micro est ouvert, mais il ne donne rien
         if let voies = tampon.floatChannelData {
-            for i in 0..<n { valeurs[i] = Int16(max(-1, min(1, voies[0][i * pas])) * 32_767) }
+            for i in 0..<n {
+                let v = voies[0][i * pas]
+                if v != 0 { vivant = true }
+                valeurs[i] = Int16(max(-1, min(1, v)) * 32_767)
+            }
         } else if let voies = tampon.int16ChannelData {
             for i in 0..<n { valeurs[i] = voies[0][i * pas] }
+            vivant = valeurs.contains { $0 != 0 }
         } else { return }
         // Même horloge que les capteurs de mouvement : les secondes depuis l'allumage de la montre.
         let m = Sons.Morceau(debut: AVAudioTime.seconds(forHostTime: quand.hostTime), cadence: tampon.format.sampleRate, valeurs: valeurs)
         sons.ajouter(m)
-        verrou.lock(); recu = Date(); instant = m.fin; verrou.unlock()
+        verrou.lock(); if vivant { recu = Date() }; instant = m.fin; verrou.unlock()
     }
 }
