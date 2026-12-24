@@ -97,22 +97,25 @@ async function act(fn){if(busy)return;const de=view;busy=true;msg='';good=false;
 
 const FACE='<svg class="accFace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1M15 9v1M12 9v4h-1M9 16c1.8 1.3 4.2 1.3 6 0"/></svg>';
 // démonstration « Devenir contributeur » : trois temps qui défilent (toucher la scène ou les points pour avancer)
-const DEMO=[tt('Au drapeau, touche le rond orange.'),tt('Le téléphone relève sa place en vingt secondes.'),tt('Nous validons : le drapeau bouge pour tout le monde.')];
+const DEMO=[tt('Au drapeau, ouvre « ··· », puis « Édition du trou ».'),tt('Le téléphone relève sa place en vingt secondes.'),tt('Nous validons : le drapeau bouge pour tout le monde.')];
 let demoI=0,demoT=0;
 const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-label="${tt("Démonstration du relevé d'un drapeau")}"><svg viewBox="0 0 393 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  ${[40,80,125,175,230].map(r=>`<ellipse cx="200" cy="130" rx="${r*1.3}" ry="${r*.8}" transform="rotate(-18 200 130)" fill="none" stroke="rgba(236,228,210,.10)"/>`).join('')}
-  <path d="M60 300 C 120 220, 170 190, 200 140 S 300 50, 330 20" stroke="#3b5a32" stroke-width="70" fill="none" stroke-linecap="round"/>
-  <ellipse cx="225" cy="110" rx="70" ry="48" fill="#4f7a40" transform="rotate(-20 225 110)"/>
-  <g class="dOld"><line x1="190" y1="125" x2="190" y2="85" stroke="#ece4d2" stroke-width="2"/><path d="M190 85 l16 6 -16 6z" fill="#ece4d2"/><circle cx="190" cy="125" r="3" fill="#ece4d2"/></g>
-  <path class="dArr" d="M196 120 Q 225 102 248 102" stroke="#e4572e" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
-  <circle class="dRing" cx="254" cy="104" r="26" fill="rgba(228,87,46,.15)" stroke="#e4572e" stroke-width="1.5"/>
-  <g class="dNew"><line x1="254" y1="104" x2="254" y2="64" stroke="#ece4d2" stroke-width="2.4"/><path d="M254 64 l18 7 -18 7z" fill="#e4572e"/></g>
-  <circle cx="254" cy="104" r="5" fill="#ece4d2" stroke="#e4572e" stroke-width="2"/>
-  <text class="dTx" x="254" y="150" text-anchor="middle" fill="#ece4d2" font-family="IBM Plex Mono,monospace" font-size="12">${tt('relevé · 20 s')}</text>
-  </svg><p><i>${demoI+1}/3</i><span>${DEMO[demoI]}</span></p></div>
+  <path d="M-10 292C70 250 118 206 150 158S250 66 352 34L352 -10H-10z" fill="#ccd2b4" opacity=".55"/><path d="M300 290C330 240 352 210 404 190V290z" fill="#ccd2b4" opacity=".55"/>
+  ${[62,92,126,166,212].map(r=>`<ellipse cx="226" cy="112" rx="${r*1.35}" ry="${r*.86}" transform="rotate(-18 226 112)" fill="none" stroke="rgba(43,42,38,.16)"/>`).join('')}
+  <path d="M30 330C96 262 150 232 178 176L262 172C258 226 190 282 142 330z" fill="#ddd1b2" stroke="#2b2a26" stroke-width="1.1"/>
+  <ellipse cx="225" cy="112" rx="78" ry="52" fill="#c9bd93" stroke="#2b2a26" stroke-width="1.1" transform="rotate(-18 225 112)"/>
+  <path d="M318 150c12-8 30-4 32 8s-12 20-24 17-20-17-8-25z" fill="#f7f2e4" stroke="#2b2a26" stroke-width="1"/>
+  <g class="dOld"><line x1="190" y1="125" x2="190" y2="85" stroke="#2b2a26" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M190 85h18v11h-18z" fill="#ece4d2" stroke="#2b2a26" stroke-width="1" stroke-dasharray="2 2"/><circle cx="190" cy="125" r="2.6" fill="#2b2a26"/></g>
+  <path class="dArr" d="M196 120 Q 225 102 246 103" stroke="#e4572e" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+  <circle class="dRing" cx="254" cy="104" r="26" fill="rgba(43,100,176,.12)" stroke="#2b64b0" stroke-width="1.2"/>
+  <g class="dNew"><line x1="254" y1="104" x2="254" y2="62" stroke="#2b2a26" stroke-width="1.8"/><path d="M254 62h20v13h-20z" fill="#e4572e" stroke="#2b2a26" stroke-width=".9"/></g>
+  <circle class="dMoi" cx="254" cy="104" r="6" fill="#2b64b0" stroke="#fffdf6" stroke-width="2"/>
+  <text class="dTx" x="226" y="46" text-anchor="middle" fill="#2b2a26" font-family="IBM Plex Mono,monospace" font-size="13">${tt('relevé · 20 s')}</text>
+  </svg></div><p class="accDmP" id="accDmP">${DEMO[demoI]}</p>
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
-  d.querySelector('p').innerHTML=`<i>${demoI+1}/3</i><span>${DEMO[demoI]}</span>`;document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
+  $('accDmP').textContent=DEMO[demoI];document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
+let psT=null; // le pseudo tel qu'on vient de l'écrire : un message ne remet pas l'ancien dans le champ
 let sentAt=0,tick=0,bugTxt='',bugS='',pkInfo=false,locInfo=false;
 // invité : on ajoute l'e-mail à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
@@ -143,7 +146,7 @@ const PAGES={
   face:()=>['Face ID',`${FACE}<p>${tt('La prochaine fois, entre d’un regard, sans e-mail ni code. Ton visage ne quitte jamais le téléphone.')}</p>
     ${B('accAddPk',tt('Activer'))}${B('accLater',tt('Plus tard'),' g')}`],
   ps:()=>[tt('Pseudo'),`<p>${tt('Le nom affiché aux autres joueurs. Ton e-mail n’est jamais montré.')}</p>
-    <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="${tt('Ton nom de joueur')}" value="${esc(moi()?.pseudo||'')}" aria-label="${tt('Pseudo')}">
+    <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="${tt('Ton nom de joueur')}" value="${esc(psT??moi()?.pseudo??'')}" aria-label="${tt('Pseudo')}"><p class="accMsg accPsM" role="status">${esc(msg)}</p>
     ${B('accPsOk',tt('Enregistrer'))}`],
   // le sujet d'abord, puis le message ; sans compte, chaque sujet ouvre un e-mail
   bug:()=>{const S=SUJET();return [tt('Signaler un problème'),`<div class="accT" id="accBugS">${user&&!anon()?(bugS?`<button type="button" class="accL m" data-sj="" aria-expanded="false"><span>${S[bugS][0]}</span>${DEUX}</button>`
@@ -225,7 +228,7 @@ PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
       `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
     +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
     +bloc(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
-    +(user?bloc(ligne('accOut',tt('Se déconnecter'),'',' r'),ligne('accDel',tt('Supprimer le compte'),'',' v')):'')];};
+    +(user?bloc(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' r v')):'')];};
 
 // la page d'avant : null = l'écran d'où l'on est entré (l'accueil, Découvrir, la partie finie), undefined = on ne revient pas (la bienvenue, Face ID)
 const avant=v=>v===''||direct&&v==='mbr'?null:v==='login'&&bv?'bv':PARENT[v];
@@ -236,7 +239,7 @@ let finA=0,tD=0; // finA : l'heure où le mouvement en cours sera fini
 function draw(si){
   if(si&&performance.now()<finA){clearTimeout(tD);tD=setTimeout(()=>{if(!$('acc').hidden&&!busy)draw(true);},finA-performance.now()+20);return;}
   if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
-  const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
+  const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg&&view!=='ps'?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
   const av=avant(view),f=$('accFil'),m=$('accFm');f.hidden=m.hidden=av===undefined;
@@ -246,7 +249,7 @@ function draw(si){
   b.innerHTML=h;brancher(b);
 }
 // changer de page, ou revenir à celle d'avant
-function aller(v,anime=true){const de=view;view=v;lgOuv=false;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
+function aller(v,anime=true){const de=view;view=v;psT=null;lgOuv=false;msg='';pkInfo=locInfo=false;if(anime)changer(de);else{pas++;draw();$('acc').scrollTop=0;}}
 function retour(){const v=avant(view);if(busy||v===undefined)return;if(v===null)fermer();else{if(view==='code')sentAt=0;aller(v);}}
 const titre=()=>$('accTl').querySelector('span'),point=()=>$('accTl').querySelector('.hPt'),lignes=()=>[...$('accBody').children];
 // ce qui rentre dans le trait sous le pouce : les lignes, et le titre s'il ne redescend pas jusqu'à son mot
@@ -426,8 +429,8 @@ function brancher(b){
     if(view==='face')entre();else{msg=tt('Face ID est activé sur ce téléphone.');good=true;}}));
   on('accLater',plusTard);
   /* pseudo, retours, contributeur, suppression */
-  on('accPsOk',()=>act(async()=>{const p=$('accPseudo').value.trim();if(!p){msg=tt('Choisis un pseudo.');return;}
-    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='moi';}));
+  on('accPsOk',()=>act(async()=>{const p=psT=$('accPseudo').value.trim();if(!p){msg=tt('Choisis un pseudo.');return;}
+    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='moi';psT=null;}));
   const bt=$('accBugT');if(bt)bt.oninput=()=>{bugTxt=bt.value;};
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg=tt('Écris quelques mots.');return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),await version()].filter(Boolean).join(' · ');

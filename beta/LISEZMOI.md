@@ -457,3 +457,12 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Racine v146.
 - **Lot 141 · « Parcours »** (24 décembre 2026, demande de francois) : le mot « Les parcours » devient « Parcours » sur l'accueil, en titre de la liste et dans Découvrir. Quand les statistiques sont vides, le bouton dit « Choisir un parcours ».
   - Cache v160. App principale pas encore basculée.
+- **Lot 143 · Le tour de design** (24 décembre 2026, demande de francois : « Fixe tout ça ») : les 25 points du rapport.
+  - Textes : l'app dit « tu » partout en français ; « François » n'apparaît plus dans les réponses aux relevés. La phrase de permission du GPS d'iOS (`Info.plist`) dit encore « votre » : elle part avec une version iPhone.
+  - Boutons : une seule croix et une seule flèche, rondes ; un seul rouge pour ce qui efface (Abandonner, Supprimer) ; Se déconnecter en noir ; carnet de Repérage arrondi.
+  - Relevés et espace master : cartes de papier arrondies, état en point et mot, initiales sur papier, réponse complète, noms plus coupés ; bandeau de l'accueil en pastille.
+  - Devenir contributeur : dessin sur papier, texte dessous. Annonce VIP au même style.
+  - Parcours : la France en premier puis l'ordre alphabétique sans GPS, noms des golfs en noir, ville seule dessous, régions entières.
+  - Partie : altitudes des courbes toujours à l'endroit sur le trou joué, clubs courts (Dr, Pt), score au-dessus du par en noir, bouton des messages sous le texte.
+  - Statistiques : titres en double retirés, « Moyenne sur » avec le vrai nombre, distances lisibles sur les points. Découvrir : l'écran de jeu montre la glissière.
+  - Cache v162. App principale pas encore basculée.
