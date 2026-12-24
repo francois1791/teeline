@@ -9,7 +9,7 @@ const partie = page => page.evaluate(k => localStorage.getItem(k), `${GOLFS.phar
 
 test('quitter la partie : un toucher ne l\'abandonne pas, un appui maintenu oui, « Menu principal » la garde', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
-  const ab = page.locator('#sxAb'), tenir = async ms => { const b = await ab.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
+  const ab = page.locator('#sxAb'), tenir = async ms => { await page.waitForTimeout(600); const b = await ab.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
   await menuPartie(page, 'exit'); await expect(ab).toBeVisible();
   await tenir(200); await page.waitForTimeout(1500);
   await expect(ab).toBeVisible(); expect(await partie(page), 'la partie est encore là').not.toBeNull();

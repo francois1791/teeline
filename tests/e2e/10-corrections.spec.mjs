@@ -153,7 +153,7 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     await expect.poll(ouvertures).toBe(1);
     // le geste marche toujours (ici refusé : pas de balle posée), sans ouvrir les réglages
     await coup(page);
-    await expect(page.locator('#toast')).toContainText('Touchez la carte');
+    await expect(page.locator('#toast')).toContainText('Touche la carte');
     expect(await ouvertures()).toBe(1);
     // la vraie fonction ne casse rien dans un navigateur (elle ne fait quelque chose que dans l'app)
     await page.evaluate(() => { window.TeeGeo.reglages = window.__reglVrai; window.TeeGeo.reglages(); });

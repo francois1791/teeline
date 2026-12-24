@@ -28,7 +28,7 @@ test('hors limites ou balle perdue : deux coups de plus, on rejoue du même endr
   await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
   await aller(page, 2); await coup(page);
   await penalite(page, '#penOB');
-  await expect(page.locator('#toastT')).toContainText('retournez');
+  await expect(page.locator('#toastT')).toContainText('retourne');
   expect(await genres(page)).toBe('coup x p');
   expect(await score(page), 'le coup, la balle perdue, la pénalité').toBe(3);
   const [a, x, p] = await coups(page);

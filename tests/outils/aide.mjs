@@ -190,7 +190,7 @@ export async function glisser(page, dx, lache = true) {
   if (lache) await page.mouse.up();
 }
 const attendrePiste = page => page.waitForFunction(() => !document.getElementById('gBot').classList.contains('note'), null, { timeout: 8000 }).then(() => page.waitForTimeout(450));
-// La bulle d'aide du panneau (« Arrivé à votre balle, glissez pour marquer le coup. ») se montre seule les premières fois.
+// La bulle d'aide du panneau (« Arrivé à ta balle, glisse pour marquer le coup. ») se montre seule les premières fois.
 // sansBulleAuto() la fait taire : un test peut alors prouver que c'est bien un simple toucher qui la rappelle.
 // À appeler avant de placer le joueur sur le trou.
 export async function sansBulleAuto(page) {
@@ -200,7 +200,7 @@ export async function sansBulleAuto(page) {
 // et rien d'autre (avant : un second message en bas de l'écran, « Maintenez le panneau… »).
 export async function rappelDuGeste(page) {
   await expect(page.locator('#aideB')).toBeVisible();
-  await expect(page.locator('#aideT')).toHaveText('Arrivé à votre balle, glissez pour marquer le coup.');
+  await expect(page.locator('#aideT')).toHaveText('Arrivé à ta balle, glisse pour marquer le coup.');
   await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
 }
 // Marquer la balle : le bouton est glissé jusqu'à droite. Tant que « coup noté » est affiché (5 s), « Annuler » prend la place de la piste :
