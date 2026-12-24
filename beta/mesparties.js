@@ -1,7 +1,7 @@
 // Tee Line : une partie, trou par trou : les coups et leurs clubs. S'ouvre depuis l'espace membre (membre.js, « Voir les coups »).
 // Toucher un trou le rejoue sur la carte ; la partie se supprime ici. Les parties sont lues dans statistiques.js.
 import {ON,client} from './compte.js';
-import {court,matiere} from './clubs.js';
+import {court} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {chargerUne} from './statistiques.js';
 import {effacerPlusTard} from './parties.js';
@@ -18,7 +18,7 @@ function pastille(c){
   if(c.genre==='penalite')return `<span class="mpC"><span class="mpP pen">+1</span><small>${tt('pén.')}</small></span>`;
   if(c.genre==='drop')return `<span class="mpC"><span class="mpP drop">D</span><small>${tt('drop')}</small></span>`;
   if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||tt('perdue')}</small></span>`;
-  if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b><u style="background:${matiere(c.club)}"></u></span><small>${m}</small></span>`;
+  if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b></span><small>${m}</small></span>`;
   return `<span class="mpC nu"><small>${m||'·'}</small></span>`;}
 function detail(p){
   const par=PARCOURS[p.cid]?.par||[],n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);

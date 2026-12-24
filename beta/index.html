@@ -320,13 +320,12 @@ body>.corde{z-index:70}
 .mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ok),0 0 0 3.5px var(--pp),0 0 0 5px var(--ok);color:var(--ok)}
 .mpS.o{border:1px solid var(--ik)}.mpS.d{border:1px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
 .mpChain{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
-.mpC{display:inline-grid;justify-items:center}.mpC small{font:500 12px "IBM Plex Mono",monospace;color:var(--mu);min-height:14px}
-.mpP{display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ik);background:#ece4d2;color:#2b2a26}
-.mpP svg{width:20px;height:20px}.mpP b{font:600 13px/1 "IBM Plex Mono",monospace}
-.mpP u{display:block;width:12px;height:2px;border-radius:1px;margin-top:4px;text-decoration:none}
+.mpC{display:inline-grid;justify-items:center}.mpC small{font:500 12px var(--sf);color:var(--mu);min-height:14px}
+.mpP{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cl);color:var(--ik);font:600 13px/1 var(--sf)}
+.mpP b{font:inherit}
 .mpC.nu{min-width:34px}.mpC.nu small{font-size:14px;color:var(--ik)}
-.mpP.pen{border-color:var(--ac);color:var(--ik);font:600 12px "IBM Plex Mono",monospace;border-style:dashed}
-.mpP.drop,.mpP.lost{font:600 12px "IBM Plex Mono",monospace}
+.mpP.pen{background:none;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.mpP.drop,.mpP.lost{background:var(--gr)}
 .mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace;padding:16px 0}.mpErr{color:var(--rg)}
 /* revoir une partie : lecture seule */
 #revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.game.review #gBot #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel{display:none!important}
@@ -524,12 +523,9 @@ body.review #gTop #prevH svg,body.review #gTop #nextH svg{width:18px;height:18px
 body.game #toast{top:calc(max(16px,env(safe-area-inset-top)) + 52px)!important}
 /* bulle d'aide : posée au-dessus du panneau, hors du bouton, avec une flèche fine qui clignote vers lui */
 #aideB{display:none}
-body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;left:24px;right:24px;bottom:calc(var(--pan-h) + 26px);z-index:4;box-sizing:border-box;padding:12px 14px;background:var(--pp);border:1px solid var(--ik);color:var(--ik);font:400 13px/1.45 "IBM Plex Mono",monospace;pointer-events:none}
-#aideB i{position:absolute;left:50%;bottom:-23px;width:14px;height:18px;margin-left:-7px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0v16.5M1.5 11l5.5 5.5 5.5-5.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:aideC 1.5s ease-in-out infinite}
-#aideB.f i{display:none}
+body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + 52px);z-index:4;pointer-events:none}
 @keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
 body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB,body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
-@media (prefers-reduced-motion:reduce){#aideB i{animation:none!important}}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot #nextTee[hidden]{display:none!important}
@@ -626,10 +622,14 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 #shChr>.shLab{display:block;margin-top:16px;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 #sheet.end .shWx{display:none!important}
 #sheet.end .shf,#sheet.end .shMem{display:none!important} /* 3C validée : pas de boutons, la croix ramène à l'accueil */
-#sheet.end .shSt{grid-template-columns:1fr 1fr}
-#sheet.end .shSt>div:nth-child(2n+1){border-left:0!important}
-#sheet.end .shSt>div:nth-child(2n+1)>*{padding-left:0}
-#sheet.end .shSt>div:nth-child(n+3) .shLab{border-top:1px solid var(--ln)}
+#sheet.end .shSt{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* la partie dessinée : chaque trou debout au-dessus de sa colonne du tableau ; les mots cachés donnent à la première colonne la même largeur que dessous */
+.trG{display:grid;grid-template-columns:minmax(56px,max-content) repeat(9,minmax(0,1fr)) 40px;margin:30px 0 10px}
+.sc9+.trG{margin-top:36px}.trG+.sc9{margin-top:0!important}
+.trG>i{display:grid;height:0;padding-right:6px;overflow:hidden;visibility:hidden;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.trG svg{display:block;justify-self:center;overflow:visible}
+.trG path{fill:none;stroke:var(--ik);stroke-width:1.4;stroke-linejoin:round}.trG .ax{stroke-width:1;stroke-opacity:.28;stroke-dasharray:1.5 4}.trG .mt{stroke-width:1.2}.trG .dr{fill:var(--ac);stroke:none}
+.trG circle{fill:var(--ik)}.trG .dp{fill:var(--pp);stroke:var(--ik);stroke-width:1.2}
 /* ===== Partie (lot 3c) : 1B Tracé, 2B Rouleau, 3C La carte d'abord, 4C Le tracé du trou ===== */
 /* 2B · Rouleau : chaque chiffre de la distance est une colonne 0 à 9 qui glisse */
 #remV .rl{display:inline-flex}
@@ -972,7 +972,7 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .home .hRow>.hTel{justify-content:center;padding:0;color:var(--mu);transition:background .18s ease-out,color .18s ease-out}
 .home .hRow>.hTel:active{background:var(--ik);color:var(--pp);transition:none}
 @media (prefers-reduced-motion:reduce){.home .hRow>.hTel{transition:none}}
-.hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
+.hNone{padding:22px 0 18px;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
 /* ===== 19 déc. · style de la carte (menu « ··· » de la partie, écran de départ, repérage) ===== */
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 /* lot 21 · le même bouton sur l'écran de départ, à côté de Repérage */
@@ -1207,8 +1207,18 @@ html:root body #mp .mpDelA{border:0;font:500 17px var(--sf);letter-spacing:0;tex
 html:root body .home .hMb .mbBt.g{border:0!important;background:var(--gr)!important}
 html:root body #toast button{height:40px;padding:0 16px!important;border:0!important;border-radius:20px!important;font:600 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 html:root body .hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
-html:root body #toast:has(button:not([hidden])){flex-wrap:wrap}#toast:has(button:not([hidden])) span{flex:1 1 100%}html:root body #toast button{flex:1}
-#accBody .accPsM{min-height:20px;margin:8px 0 4px}
+/* 24 déc. · un seul style de message en partie (info, bulle d'aide, réponse à un relevé) : arrondi, un point orange, toujours en haut sous l'étiquette du trou */
+html:root body #toast,html:root body #aideB,html:root body #vipToast{left:24px!important;right:24px!important;width:auto!important;transform:none!important;box-sizing:border-box;min-height:0;padding:13px 18px 13px 34px!important;border:0!important;border-radius:22px!important;background:var(--cl)!important;box-shadow:var(--om)!important;color:var(--ik)!important;font:500 15px/1.35 var(--sf)!important;letter-spacing:0!important}
+#toast::before,#aideB::before,#vipToast::before{content:"";position:absolute;left:16px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+html:root body #toast:has(button:not([hidden])){flex-wrap:wrap;padding:13px 14px 14px 34px!important}#toast:has(button:not([hidden])) span{flex:1 1 100%}html:root body #toast button{flex:1;margin-left:-20px}
+#accBody .accPsM{min-height:20px;margin:8px 0 4px}#acc.v-code #accBody .accPsM{min-height:40px;margin:10px 0 0}#acc.v-code #accBody .accPied{margin-top:4px}
+html:root body .home .hAsk{display:block;width:100%;height:52px;border:0;border-radius:26px!important;background:var(--gr);color:var(--ik);font:600 17px/1 var(--sf)}
+html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 100px)}
+/* le plus petit iPhone (320 points), et les mots longs */
+@media(max-width:350px){html:root body .home .hAb{bottom:-6px}html:root body .home .hRp .hL.hW s{max-width:100%}
+ .accC.s{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.accC.s .accSac{margin-left:auto;gap:3px}#acc .accC.s .accSac button{width:32px;height:32px}
+ #acc .accPied.bas{gap:0 18px;justify-content:flex-start}#acc .accPied.bas a{margin:0;padding:10px 0}
+ .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
 @media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before{animation:none!important}}
 /* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
    Le bouton rond part de la gauche : au bout, le coup est marqué là où est le joueur. Près du drapeau (.pres), il se met au milieu :
@@ -1376,7 +1386,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="undoB" type="button" data-tc="défaire">Annuler<i></i></button>
  <button id="nextTee" class="pill" hidden></button>
 </div>
-<div id="aideB" hidden><span id="aideT"></span><i aria-hidden="true"></i></div>
+<div id="aideB" hidden><span id="aideT"></span></div>
 <div id="sheet" hidden>
  <div class="sh">
  <div class="shh"><button id="shBack" type="button" aria-label="Retour à la partie, pour corriger un trou" hidden></button><h2 id="sheetH">Carte de score</h2><button id="closeSheet">Fermer</button></div>
@@ -2251,7 +2261,7 @@ function pickCourse(){return new Promise(res=>{
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
     if(f){const r=tri(ids.filter(i=>{const t=fiche(i);return mots.every(m=>t.includes(m));}));
-      h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div>`);pied=[tt('{0} SUR {1}',r.length,NB),''];}
+      h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div><button type="button" class="hAsk">${tt('Demander ce parcours')}</button>`);if(r.length)pied=[tt('{0} SUR {1}',r.length,NB),''];}
     else{
       const p=tri(ids.filter(pres)).slice(0,3),j=favoris();
       if(j.length)h+=sec(tt('FAVORIS'))+plate(j,2);
@@ -2272,6 +2282,7 @@ function pickCourse(){return new Promise(res=>{
       pied=[`${NB} ${tt('PARCOURS')}`,`${uniq(ids.map(golf)).length} ${tt('GOLFS')}`];}
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
     T.innerHTML=h;brancher(T);armFav(T);
+    const dm=T.querySelector('.hAsk');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.demanderParcours(q.trim()));
     T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const n=b.dataset.rg;ouvertes.has(n)?ouvertes.delete(n):ouvertes.add(n);liste();});}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{let t=0;x.onclick=()=>{
@@ -2727,7 +2738,7 @@ function startGps(){
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
     if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
-    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk);gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
+    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
     gpsFix=Date.now();demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
   };
   const ko=err=>{
@@ -3359,7 +3370,7 @@ function renderScore(){const o=order(),cur=curHole(),end=allDone();
   const nums=o.slice().sort((a,b)=>a-b),rowsOf=l=>{let p=0,t=0;for(const n of l){p+=holeBy(n).par;t+=G.strokes[n]||0;}
     return `<span class="l">${tt('Trou')}</span>${l.map(n=>`<span class="h">${n}</span>`).join('')}<span class="h"></span><span class="l">${tt('Par')}</span>${l.map(n=>`<span>${holeBy(n).par}</span>`).join('')}<span class="t">${p}</span><span class="l">${tt('Coups')}</span>${l.map(cell).join('')}<span class="t">${t||'·'}</span>`;};
   const parts=nums.length>9?[nums.slice(0,9),nums.slice(9)]:[nums];
-  scoreEl.innerHTML=parts.map(l=>`<div class="sc9">${rowsOf(l)}</div>`).join('');
+  scoreEl.innerHTML=parts.map(l=>`${end?traces(l):''}<div class="sc9">${rowsOf(l)}</div>`).join('');
   {const fin=end&&!REV;sheet.classList.toggle('rv',!!REV);document.getElementById('shBack').hidden=!fin;document.getElementById('closeSheet').setAttribute('aria-label',fin?tt('Accueil'):tt('Fermer'));}
   document.getElementById('bNew').innerHTML=end?tt('Nouvelle'):`${SH_FLAG}${tt('Abandonner')}`;shInfo();placeCarte();}
 /* Réglages en partie (Feuille douce) : chrono, chiffres de la partie, vent, nuit, bande de position en haut */
@@ -3372,14 +3383,19 @@ function shDusk(d){const r=Math.PI/180,lat=proj.lat0,lon=proj.lon0,y=d.getFullYe
   const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
   const ha=Math.acos(Math.cos(96*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
   return new Date(Date.UTC(y,m,dd)+(720-4*(lon-ha)-eq)*6e4);}
-/* fin de partie (3C) : plus long drive (1er coup des par 4 et 5), distance jouée, birdies, pars, trou le plus rapide et le plus long */
-function finStats(o){let drive=0,dist=0,birdies=0,pars=0,prevT=G.t0||0;const dur=[];
-  for(const n of o){const h=holeBy(n),sh=shotsOf(n),k=G.strokes[n]||0;if(k){const x=k-h.par;if(x===-1)birdies++;else if(x===0)pars++;}
-    let pv=teeOf(h),first=true;
+/* fin de partie (3C) : plus long drive (1er coup des par 4 et 5), distance jouée */
+function finStats(o){let drive=0,dist=0;
+  for(const n of o){const h=holeBy(n),sh=shotsOf(n);let pv=teeOf(h),first=true;
     for(const e of sh){const t=KIND(e);if(t==='p'||t==='x')continue;const d=metres(e,pv);
-      if(t!=='d'){dist+=d;if(first&&h.par>=4&&sh.length>1)drive=Math.max(drive,Math.round(d));first=false;}pv=e;}
-    const last=sh.length?+sh.at(-1)[4]||0:0;if(last&&prevT)dur.push([n,Math.max(1,Math.round((last-prevT)/6e4))]);if(last)prevT=last;}
-  dur.sort((a,b)=>a[1]-b[1]);return {drive,dist:Math.round(dist),birdies,pars,vite:dur[0],lent:dur.length>1?dur.at(-1):null};}
+      if(t!=='d'){dist+=d;if(first&&h.par>=4&&sh.length>1)drive=Math.max(drive,Math.round(d));first=false;}pv=e;}}
+  return {drive,dist:Math.round(dist)};}
+/* la partie dessinée : les coups de chaque trou, du départ (en bas) au drapeau, à l'échelle de la partie ; l'écart de côté est un peu grossi, et borné à la colonne */
+function traces(l){const L=n=>{const p=holeBy(n).p;let d=0;for(let i=1;i<p.length;i++)d+=metres(p[i-1],p[i]);return d;},o=order(),mx=Math.max(...o.map(L)),H=o.length>9?210:270,f=v=>v.toFixed(1);
+  return `<div class="trG" aria-hidden="true"><i><span>${tt('Trou')}</span><span>${tt('Par')}</span><span>${tt('Coups')}</span></i>${l.map(n=>{
+    const T=teeOf(holeBy(n)),D=pinOf(holeBy(n)),dx=D[0]-T[0],dy=D[1]-T[1],l2=dx*dx+dy*dy||1,h=(H-26)*L(n)/mx;
+    const pt=e=>{const x=e[0]-T[0],y=e[1]-T[1];return [12+Math.max(-12,Math.min(12,(y*dx-x*dy)/l2*h*1.6)),Math.min(H-3,H-8-(x*dx+y*dy)/l2*h)];};
+    const P=[T,...shotsOf(n).filter(e=>KIND(e)!=='p'&&KIND(e)!=='x')].map(pt),y=f(H-8-h);
+    return `<svg width="24" height="${H}"><path class="ax" d="M12 ${H-8}V${y}"/>${P.length>1?`<path d="M${P.map(p=>p.map(f).join(' ')).join('L')}L12 ${y}"/>`:''}<path class="dr" d="M12 ${y}v-15h8.500l-2 3 2 3H12"/><path class="mt" d="M12 ${y}v-15"/>${P.map((p,i)=>`<circle${i?'':' class="dp"'} cx="${f(p[0])}" cy="${f(p[1])}" r="2.7"/>`).join('')}</svg>`;}).join('')}</div>`;}
 function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
   const pl=o.filter(n=>G.strokes[n]&&G.done&&G.done[n]),ts=o.reduce((a,n)=>a+(G.strokes[n]||0),0),tp=pl.reduce((a,n)=>a+holeBy(n).par,0),d=pl.reduce((a,n)=>a+G.strokes[n],0)-tp,dc=!pl.length||!d?'':d<0?'u':'o';
   const ds=pl.length?(d===0?tt('Par'):(d>0?'+':'−')+Math.abs(d)):'—';
@@ -3388,12 +3404,10 @@ function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
   const cur=curHole();
   document.getElementById('sheetH').textContent=end?tt('Partie terminée'):ttn(pl.length,'Trou {0} · {n} joué sur {1}','Trou {0} · {n} joués sur {1}',cur,o.length);
   const chr=document.getElementById('shChr'),sst=document.getElementById('shSt');
-  if(end){let best=0;for(const n of pl)if(!best||G.strokes[n]-holeBy(n).par<G.strokes[best]-holeBy(best).par)best=n;
-    const pen=o.reduce((a,n)=>a+penCount(n),0);
+  if(end){const pen=o.reduce((a,n)=>a+penCount(n),0);
     chr.innerHTML=`<span class="shBig"><b>${ts}</b><b class="acc ${dc}">${ds}</b></span><span class="shLab">${tt('Par')} ${tp}${pen?` · ${ttn(pen,'{n} pénalité','{n} pénalités')}`:''}</span>`;
-    const F=finStats(o),mn=v=>v?tt('Trou {0} · {1} min',v[0],v[1]):'—';
-    sst.innerHTML=st(tt('Temps'),shDur(el/1000))+st(tt('Meilleur'),best?`${tt('Trou')} ${best}`:'—')+st(tt('Plus long drive'),F.drive?TeeU.f(F.drive):'—')+st(tt('Distance'),F.dist?`${TeeL.dec(TeeU.k(F.dist/1000).toFixed(1))} ${TeeU.uk}`:'—')
-      +st(tt('Birdies'),F.birdies)+st(tt('Pars'),F.pars)+st(tt('Plus rapide'),mn(F.vite))+st(tt('Plus long'),mn(F.lent));}
+    const F=finStats(o);
+    sst.innerHTML=st(tt('Temps'),shDur(el/1000))+st(tt('Distance'),F.dist?`${TeeL.dec(TeeU.k(F.dist/1000).toFixed(1))} ${TeeU.uk}`:'—')+st(tt('Drive'),F.drive?TeeU.f(F.drive):'—');}
   else{chr.innerHTML=`<b>${shDur(el/1000)}</b><span class="shLab"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${tt('depuis')} ${shHM(new Date(G.t0||now))}</span>`;
     sst.innerHTML=st(tt('Score'),ds,dc)+st(tt('Coups'),ts||'—')+st(tt('Temps'),shDur(el/1000))+st(tt('Fin vers'),pl.length?shHM(eta):'—');}
   /* nuit */
@@ -3733,7 +3747,7 @@ function veMove(){const g=gInfo();
 function mesFree(){const B=MES.B,O=MES.A,d=mesD(O,B);if(d<140||reduce)return;const to=mesLerp(B,O,100/d);MES.Aa={from:O.slice(),to,t0:performance.now()};MES.A=to;}
 function mesPin(){return pinOf(holeBy(MES.n));}
 const mesTag=(a,b,txt,cls)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;let nx=-dy/l,ny=dx/l;if(nx<0){nx=-nx;ny=-ny;}
-  return `<div class="mT ${cls}" style="left:${((a[0]+b[0])/2+nx*14).toFixed(1)}px;top:${((a[1]+b[1])/2+ny*14).toFixed(1)}px">${txt}</div>`;};
+  return `<div class="mT ${cls}" style="left:${((a[0]+b[0])/2+nx*14).toFixed(1)}px;top:${Math.max(118,(a[1]+b[1])/2+ny*14).toFixed(1)}px">${txt}</div>`;}; // jamais sous les boutons du haut
 function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.visible=false;
   const now=performance.now(),f=v=>v.toFixed(1),free=MES.o==='free',t=mesTgt(),pin=mesPin();
   let o=mesOrg();if(free&&MES.Aa){const k=EZP(Math.min(1,(now-MES.Aa.t0)/420));o=mesLerp(MES.Aa.from,MES.Aa.to,k);if(k>=1)MES.Aa=null;}
