@@ -235,7 +235,7 @@ final class Enregistreur: NSObject, ObservableObject {
     /// Ce que demande un bloc : tout garder ou attendre un choc, et à partir de quel petit choc garder le son.
     private func regler(_ quoi: Seance, _ numero: Int) {
         extraits.toutGarder(quoi.toutGarder(numero))
-        chocsNets.regler(doux: quoi.toutGarder(numero))
+        chocsNets.regler(quoi.bloc(numero)?.calage == true ? .mains : quoi.toutGarder(numero) ? .doux : .frappe)
     }
 
     /// Marque dans le journal le début d'un bloc de la fiche. « nombre » vaut -1 pour revenir en arrière après un appui en trop.

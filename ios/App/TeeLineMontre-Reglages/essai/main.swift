@@ -195,7 +195,7 @@ func decalageMax(_ m: Sons.Morceau, depart: Double) -> Int {
 /// Rejoue micro et capteurs ensemble, seconde par seconde.
 func ecouter(_ son: [Sons.Morceau], chocs: [Double], duree: Int, depart: Double, doux: Bool = false) -> [Sons.Morceau] {
     let sons = Sons(), nets = ChocsNets()
-    nets.regler(doux: doux)
+    nets.regler(doux ? .doux : .frappe)
     var gardes: [Sons.Morceau] = [], i = 0
     for s in 0..<duree {
         while i < son.count, son[i].fin <= depart + Double(s + 1) { sons.ajouter(son[i]); i += 1 }
@@ -222,18 +222,22 @@ verifier("son : 45 s d'agitation, coupées en morceaux de 10 s", ecoutes.count =
 ecoutes = ecouter(inventer(duree: 30, depart: sec), chocs: [6, 14], duree: 30, depart: sec, doux: true)
 verifier("son : petits chocs du putter", ecoutes.count == 2 && zip(ecoutes, [5.7, 13.7]).allSatisfy { abs($0.debut - sec - $1) < 0.002 })
 
-// Trois claquements de mains : le bruit arrive 4 ms après le choc
-func claquer(retard: Double) -> Double? {
+// Trois claquements de mains, forts ou mous : le bruit arrive 4 ms après le choc
+func claquer(retard: Double, force: Float = 8) -> [Double] {
     let valeurs = (0..<480_000).map { i -> Int16 in
         let t = Double(i) / cadence, d = [5.0, 6, 7.1].map { t - ($0 + retard) }.filter { $0 >= 0 }.min() ?? -1
         return Int16.random(in: -30...30, using: &hasard) + (d >= 0 && d < 0.02 ? Int16(9000 * exp(-d * 300) * sin(d * 2 * .pi * 2000)) : 0)
     }
     let sons = Sons(), nets = ChocsNets()
+    nets.regler(.mains)
     sons.ajouter(.init(debut: sec, cadence: cadence, valeurs: valeurs))
-    sons.garder(nets.chercher((0..<8000).map { (sec + Double($0) / 800, 0, 0, [3600, 4000, 4800, 5680].contains($0) ? 9 : 1) }))   // le premier choc, à 4,5 s, ne fait pas de bruit
-    return sons.sortir(maintenant: sec + 10, tout: true).first?.ecart
+    let bouge = Set([3280, 4000, 4800, 5680])                       // le premier choc, à 4,1 s, ne fait pas de bruit
+    sons.garder(nets.chercher((0..<8000).map { (sec + Double($0) / 800, 0, 0, (bouge.contains($0) ? 1 + force : 1) + Float.random(in: -0.01...0.01, using: &hasard)) }))
+    return sons.sortir(maintenant: sec + 10, tout: true).compactMap(\.ecart)
 }
-verifier("son : l'écart d'un claquement de mains", abs((claquer(retard: 0.004) ?? 9) - 0.004) < 0.0005 && abs((claquer(retard: -0.02) ?? 9) + 0.02) < 0.0005 && claquer(retard: 0.5) == nil)
+func trois(_ e: [Double], _ attendu: Double) -> Bool { e.count == 3 && e.allSatisfy { abs($0 - attendu) < 0.0005 } }
+verifier("son : l'écart de trois claquements de mains", trois(claquer(retard: 0.004), 0.004) && trois(claquer(retard: -0.02), -0.02) && claquer(retard: 0.5).isEmpty)
+verifier("son : trois claquements mous (0,9 g, comme le 25 décembre)", trois(claquer(retard: 0.004, force: 0.88), 0.004))
 
 let wav = FileManager.default.temporaryDirectory.appendingPathComponent("essai-sons.wav")
 try? FileManager.default.removeItem(at: wav)

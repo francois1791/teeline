@@ -19,10 +19,16 @@ final class ChocsNets {
     private var derniere: Extraits.Accel?
     private var bruit: Float = 0.004
 
-    /// Gestes doux (putt, petites approches) : des chocs trente fois plus petits, et moins de son autour, car il y en a davantage.
-    func regler(doux: Bool) {
+    enum Attente { case frappe, mains, doux }
+    /// Une frappe fait sauter l'accéléromètre de 4 g et plus. Des mains qui claquent, de 0,9 à 2 g (essai du 25 décembre).
+    /// Un geste doux, putt ou petite approche, trente fois moins qu'une frappe. Là, et pour les mains, moins de son autour : ils se suivent de plus près.
+    func regler(_ quoi: Attente) {
         verrou.lock(); defer { verrou.unlock() }
-        (seuil, fois, avant, apres) = doux ? (0.05, 12, 0.3, 0.4) : (1.5, 8, 1.0, 0.6)
+        switch quoi {
+        case .frappe: (seuil, fois, avant, apres) = (1.5, 8, 1.0, 0.6)
+        case .mains: (seuil, fois, avant, apres) = (0.3, 12, 0.3, 0.4)
+        case .doux: (seuil, fois, avant, apres) = (0.05, 12, 0.3, 0.4)
+        }
     }
 
     /// Les moments à écouter dans ce lot.
