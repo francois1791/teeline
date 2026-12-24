@@ -81,6 +81,8 @@ function keepAreas(q,cx,cz,kinds){q.save();q.globalCompositeOperation='destinati
 const isHalf=z=>Math.abs(z*2-Math.round(z*2))<.001;
 /* ---------- courbes de niveau : 5 m, 1 m, et 10 cm sur les greens (de près) ; coupées sous les bunkers et l'eau ---------- */
 // trait(q, L) prépare le trait d'une courbe, ou renvoie false pour la sauter
+// en partie, la carte tourne pour que le trou monte : une altitude qui serait lue la tête en bas est retournée
+let angle=0;const droit=a=>Math.cos(a+angle)<-1e-6?a+Math.PI:a;
 function courbes(g,cx,cz,sx,CW,CH,near,trait,colLab,aLab){const [c,q]=layer(CW,CH);
   for(const L of G.contours){if(trait(q,L)===false)continue;polyl(q,L.lines,cx,cz);q.stroke();}
   cutAreas(q,cx,cz,['bunker','water']);
@@ -88,7 +90,7 @@ function courbes(g,cx,cz,sx,CW,CH,near,trait,colLab,aLab){const [c,q]=layer(CW,C
   q.save();q.globalCompositeOperation='destination-out';q.strokeStyle='#000';q.globalAlpha=1;q.lineCap='butt';
   for(const L of labs){const [[a1,b1],[a2,b2]]=L.gap;q.lineWidth=((L.h||3)*1.12)*sx;q.beginPath();q.moveTo(cx(a1),cz(b1));q.lineTo(cx(a2),cz(b2));q.stroke();}q.restore();
   g.drawImage(c,0,0);
-  for(const L of labs){g.save();g.translate(cx(L.x),cz(L.z));if(L.a)g.rotate(L.a);g.font=`500 ${Math.max(6,(L.h||(L.k==='major'?3.2:2.2))*sx)}px "IBM Plex Mono", monospace`;
+  for(const L of labs){g.save();g.translate(cx(L.x),cz(L.z));g.rotate(droit(L.a||0));g.font=`500 ${Math.max(6,(L.h||(L.k==='major'?3.2:2.2))*sx)}px "IBM Plex Mono", monospace`;
     g.textAlign='center';g.textBaseline='middle';g.globalAlpha=aLab;g.fillStyle=colLab;g.fillText(L.t,0,0);g.restore();}}
 /* ---------- la fin commune : le grain du papier, puis on ne garde que le parcours, cerné d'un trait ---------- */
 function finir(g,cx,cz,sx,CW,CH,grain,trait){
@@ -185,5 +187,7 @@ let SCENE=null;
 function terrain(t){const m=t.material;t.material=new THREE.MeshBasicMaterial({map:m.map,alphaTest:.5,side:THREE.DoubleSide});m.dispose();}
 function lights(scene){SCENE=scene;scene.fog=new THREE.Fog(PAPER,1e5,2e5);}
 function frame(cam,target){if(!SCENE||!SCENE.fog)return;const d=cam.position.distanceTo(target);SCENE.fog.near=d*.95;SCENE.fog.far=d*3.0;}
-return {paint,terrain,lights,frame,setStyle,get style(){return STYLE;}};
+/* le sens du trou, du départ au drapeau ; sans rien, le nord en haut */
+function haut(a,b){angle=a?-Math.PI/2-Math.atan2(b[1]-a[1],b[0]-a[0]):0;}
+return {paint,haut,terrain,lights,frame,setStyle,get style(){return STYLE;}};
 }

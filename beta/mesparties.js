@@ -19,7 +19,7 @@ function pastille(c){
   if(c.genre==='drop')return `<span class="mpC"><span class="mpP drop">D</span><small>${tt('drop')}</small></span>`;
   if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||tt('perdue')}</small></span>`;
   if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b><u style="background:${matiere(c.club)}"></u></span><small>${m}</small></span>`;
-  return `<span class="mpC"><span class="mpP nu"><i></i></span><small>${m}</small></span>`;}
+  return `<span class="mpC nu"><small>${m||'·'}</small></span>`;}
 function detail(p){
   const par=PARCOURS[p.cid]?.par||[],n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
   const rows=p.ordre.filter(k=>parTrou[k]).map(k=>{const l=parTrou[k].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;

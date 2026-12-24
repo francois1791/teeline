@@ -455,3 +455,23 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `LICENSE`, `README.md`, `DONNEES.md`, `package.json` ; Crédits, Mentions légales et Conditions dans les cinq langues.
   - Crédits : le texte de la licence MIT reste affiché, avec les logiciels tiers qui l'exigent (three.js, supabase-js, Capacitor).
   - Racine v146.
+- **Lot 141 · « Parcours »** (24 décembre 2026, demande de francois) : le mot « Les parcours » devient « Parcours » sur l'accueil, en titre de la liste et dans Découvrir. Quand les statistiques sont vides, le bouton dit « Choisir un parcours ».
+  - Cache v160. App principale pas encore basculée.
+- **Lot 142 · Pages Crédits et Confidentialité** (24 décembre 2026) : trois phrases corrigées dans les cinq langues. Rien ne change dans le jeu.
+  - Confidentialité : le pseudo de départ est le début de l'adresse email.
+  - Crédits : deux logiciels de l'app iPhone sont ajoutés, ion-ios-geolocation (MIT) et Apache Cordova (Apache 2.0), ici et dans `LICENCES-TIERS.md`. Pour les cartes de score, la page dit seulement que la carte du club fait foi.
+  - `DONNEES.md` : une ligne pour le relief et les photos hors de France.
+  - Cache v161. Mêmes pages dans l'app principale, racine v147.
+- **Lot 143 · Le tour de design** (24 décembre 2026, demande de francois : « Fixe tout ça ») : les 25 points du rapport.
+  - Textes : l'app dit « tu » partout en français ; « François » n'apparaît plus dans les réponses aux relevés. La phrase de permission du GPS d'iOS (`Info.plist`) dit encore « votre » : elle part avec une version iPhone.
+  - Boutons : une seule croix et une seule flèche, rondes ; un seul rouge pour ce qui efface (Abandonner, Supprimer) ; Se déconnecter en noir ; carnet de Repérage arrondi.
+  - Relevés et espace master : cartes de papier arrondies, état en point et mot, initiales sur papier, réponse complète, noms plus coupés ; bandeau de l'accueil en pastille.
+  - Devenir contributeur : dessin sur papier, texte dessous. Annonce VIP au même style.
+  - Parcours : la France en premier puis l'ordre alphabétique sans GPS, noms des golfs en noir, ville seule dessous, régions entières.
+  - Partie : altitudes des courbes toujours à l'endroit sur le trou joué, clubs courts (Dr, Pt), score au-dessus du par en noir, bouton des messages sous le texte.
+  - Statistiques : titres en double retirés, « Moyenne sur » avec le vrai nombre, distances lisibles sur les points. Découvrir : l'écran de jeu montre la glissière.
+  - Cache v162. App principale pas encore basculée.
+- **Lot 144 · Le plus petit iPhone** (24 décembre 2026, suite du tour de design) : écrans relus à 320 points, en allemand.
+  - Corrigé : « Abandonner » passait sur le nom du golf, les fers débordaient de Mon sac, boutons et colonnes coupés dans l'espace master, liens légaux trop écartés, clubs renvoyés à la ligne dans « Voir les coups ».
+  - Connexion : le message (adresse ou code refusé) s'écrit sous le champ, la page ne descend plus. Mesurer : la distance du haut ne passe plus sous les boutons.
+  - Cache v163. App principale pas encore basculée.

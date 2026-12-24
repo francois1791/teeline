@@ -92,7 +92,7 @@ function score(v){
   const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0);
   let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}</p></div>`;
   const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
-  if(C.length>1)h+=titre(C.length>2?epais(5):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  if(C.length>1)h+=titre(C.length>2?epais(Math.min(5,C.length)):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
   else if(!D.exemple)h+=`<p class="mbV">${tt('La courbe apparaît à partir de deux parties de neuf trous ou plus.')}</p><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`;
   return h;}
 function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
@@ -112,7 +112,7 @@ function parties(v){
     const po=o?'<i class="mbPo"></i>':'',l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
     return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
-  return `<div class="mbTb"><div class="mbH mbP"><span>${tt('Partie')}</span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
+  return `<div class="mbTb"><div class="mbH mbP"><span></span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
     +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
     +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>'+lesRecords(v);}
@@ -142,9 +142,9 @@ function jeu(v){
   const sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
   const li=([k,n,f,min],i)=>{const P=C.filter(x=>val(k,x.s)!=null).map(x=>({v:val(k,x.s),d:x.p.date,t:`<b>${f(val(k,x.s))}</b> · ${esc(nomParcours(x.p.cid))} · ${jour(x.p.date)}`})),o=V.jeu===k&&P.length>1;
     return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
-      +(o?`<div class="mbO">${titre(P.length>2?epais(5):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
+      +(o?`<div class="mbO">${titre(P.length>2?epais(Math.min(5,P.length)):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
-  let h=`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span>${tt('Jeu')}</span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
+  let h=`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span></span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
   if(!v.tw.length)return h+repartition(v);
   const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
   return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
@@ -170,8 +170,8 @@ function approches(v){
   const u=U(),B=34*u,ry=Math.min(L/2-46,130),H=Math.round(2*ry+44),cx=L/2,cy=H/2,k=ry/B;let c=''; // trente mètres autour du drapeau ; plus loin, un carré creux au bord
   for(const r of [10,20,30])c+=`<circle cx="${cx}" cy="${cy}" r="${f1(r*u*k)}" fill="none" stroke="${FIL}"/>`;
   c+=`<path d="M${cx} ${f1(cy-30*u*k)}V${f1(cy+30*u*k)}M${f1(cx-30*u*k)} ${cy}H${f1(cx+30*u*k)}" stroke="${FIL}"/>`;
-  for(const r of [10,20,30]){const x=cx+r*u*k*.7071,y=cy-r*u*k*.7071;c+=rec(x-4,y-9,38,14,PAP)+tx(x,y+2,`${r} ${TeeU.u}`);}
   for(const t of A){const r=Math.hypot(t.app.x,t.app.y),z=r>B?B/r:1,e=t.app.q==='green'?INK:VER,x=cx+t.app.x*z*k,y=cy-t.app.y*z*k;c+=z<1?creux(x,y,2.8,e):car(x,y,3,e);}
+  for(const r of [10,20,30]){const x=cx+r*u*k*.7071,y=cy-r*u*k*.7071,t=`${r} ${TeeU.u}`;c+=rec(x-4,y-9,t.length*6.7+8,14,PAP)+tx(x,y+2,t);} // les distances se posent par-dessus les points
   c+=tx(cx,cy-ry-8,tt('long'),'middle')+tx(cx,cy+ry+16,tt('court'),'middle')+tx(0,cy+4,tt('gauche'))+tx(L,cy+4,tt('droite'),'end');
   return `<div class="mbG">${grand(q[0],tt('Green'))}${grand(q[1],tt('Court'))}${grand(q[2],tt('Côtés'))}${grand(q[3],tt('Long'))}</div>`
     +svg(H,c,{alt:tt('Où finissent tes approches autour du drapeau')});}
@@ -188,7 +188,7 @@ function clubs(v){
   return `<div class="mbTb mbCl"><div class="mbC mbCh"><span></span><span>${svg(22,ax,{w:lw})}</span><span></span></div>${R.map(li).join('')}</div>`
     +`<p class="mbLg"><span><i class="b"></i>${tt('Moyenne')}</span><span><i class="l"></i>${tt('Plus long coup')}</span></p>`;}
 function unClub(r){const u=U(),P=r.L.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-30).map(s=>({v:s.m/u,d:s.date,t:`<b>${TeeU.f(s.m)}</b> · ${jour(s.date)}`}));
-  return `<div class="mbO">${titre(P.length>2?epais(10):'',r.L.length>P.length?tt('{0} derniers coups',P.length):ttcn('club',P.length,'{n} coup','{n} coups'),'cl')}${courbe('cl',P,{m:10,min:5,g:36,alt:CLUB[r.c]?.nom||r.c})}</div>`;}
+  return `<div class="mbO">${titre(P.length>2?epais(Math.min(10,P.length)):'',r.L.length>P.length?tt('{0} derniers coups',P.length):ttcn('club',P.length,'{n} coup','{n} coups'),'cl')}${courbe('cl',P,{m:10,min:5,g:36,alt:CLUB[r.c]?.nom||r.c})}</div>`;}
 
 /* ---------- 6 · trous et impacts ---------- */
 const PLANS={};
@@ -269,7 +269,7 @@ function sujet(k){FINIR[k]?.();const b=page().querySelector(`.mbSt[data-v="${k}"
   if(calme()){fin();if(m)pk.scrollTop=y0+m;return;}
   C.style.height=h0+'px';FINIR[k]=fin;const t0=performance.now();
   (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;C.style.height=h0+(h1-h0)*e+'px';if(m)pk.scrollTop=y0+m*e;if(x<1)id=requestAnimationFrame(im);else fin();})(t0);}
-function vide(d,ko){d.querySelector('.mbC0').innerHTML=D?.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Les parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
+function vide(d,ko){d.querySelector('.mbC0').innerHTML=D?.reseau?`<p class="mbV">${ko?tt('Pas de réseau'):tt('Ta première partie s’affichera ici.')}</p><button type="button" class="mbBt" data-a="parcours">${tt('Choisir un parcours')}</button><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`
   :`<p class="mbV">${tt('Pas de réseau. Tes parties reviendront avec la connexion.')}</p><button type="button" class="mbBt" data-a="relire">${tt('Réessayer')}</button>`;}
 const ATTENTE=()=>`<p class="mbAt" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p>`;
 /* Aucune partie encore, ou pas assez pour une courbe : « Voir un exemple » remplit la page de parties tirées au hasard (exemple.js). D.exemple garde la vraie lecture, « Mes parties » y ramène.
@@ -444,7 +444,7 @@ function style(){
 .mbR>span,.mbH>span{display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:0 5px;white-space:nowrap}
 .mbR>span:first-child,.mbH>span:first-child{justify-content:flex-start;padding-left:0}
 .mbR>span+span,.mbH>span+span{border-left:1px solid rgba(43,42,38,.24)}
-.mbR .m,.mbH .m{color:var(--mu)}.mbR .r{color:#b63b17;font-weight:600}
+.mbR .m,.mbH .m{color:var(--mu)}.mbR .r{color:var(--rg);font-weight:600}
 .home .hMb button.mbR:active{background:rgba(43,42,38,.06)}
 .home .hMb button.mbR[aria-expanded="true"]:not(.mbTo){border-bottom-color:transparent}
 .mbP{grid-template-columns:83fr 46fr 44fr 48fr 48fr 48fr}
@@ -458,7 +458,7 @@ function style(){
 .mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}
 .mbQ{grid-template-columns:124fr 146fr 44fr}.mbQ>span:nth-child(2){justify-content:flex-start;padding-left:8px}.home .hMb .mbR.mbQ{min-height:40px}
 .mbC{grid-template-columns:minmax(0,1fr) auto 64px}.mbC>span{border:0!important;padding:0!important}.home .hMb .mbR.mbC{min-height:48px}.mbCh{height:22px;border-top:1px solid var(--ik)}
-.mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:#b63b17}
+.mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ik)}
 .mbI{grid-template-columns:55fr 34fr 42fr 45fr 47fr 47fr 47fr}.home .hMb .mbI[aria-pressed="true"]{background:rgba(43,42,38,.08);font-weight:600}
 .home .hMb .mbOp{grid-template-columns:minmax(0,1fr) auto;min-height:46px;padding:0 8px 0 44px;border:0;font:400 17px var(--sf);letter-spacing:0;text-transform:none}.home .hMb .mbOp>span{color:var(--ik)}.home .hMb .mbOp>span+span{color:var(--mu);font-size:15px}.mbOp>span+span{border:0;padding-right:12px}.home .hMb .mbOp[aria-pressed="true"]{color:var(--ik)}
 .mbOp[aria-pressed="true"]::before{content:"";position:absolute;left:21px;top:14px;width:6px;height:12px;border:solid var(--ik);border-width:0 2px 2px 0;transform:rotate(42deg)}
@@ -466,14 +466,14 @@ function style(){
 .mbO .mbT{margin-top:12px}
 /* départs et approches */
 .mbG{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:20px 0 18px}
-.mbG>div{text-align:center}.mbG>div:first-child{text-align:left}.mbG>div:last-child{text-align:right}
+.mbG>div{text-align:center}.mbG>div:first-child{text-align:left}.mbG>div:last-child{text-align:right}.mbG:has(>:nth-child(4))>div{text-align:left}
 .mbG b{display:block;font:600 26px/1 "IBM Plex Sans Condensed",sans-serif}.mbG span{display:block;margin-top:6px;font-size:var(--p);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 /* le trou : la carte à gauche, ses chiffres et le gros plan du green à droite */
 .mbD{display:flex;justify-content:space-between;margin:14px 0 0 -22px;padding-top:14px;border-top:1px solid var(--ik);box-shadow:inset 0 2px 0 var(--pp),inset 0 3px 0 var(--ik)}
 .mbD h3{margin:6px 0 14px;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif}
 .mbD .mbTb{margin:0 0 14px}.mbD .mbTb::before{content:"";display:block;border-top:1px solid var(--ik)}.home .hMb .mbD .mbR{min-height:35px;padding-left:0}.mbD .mbK>span+span{min-width:0;border:0;padding-right:0}
 .mbLg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:#b63b17}.mbLg .v i{background:var(--ac)}
+.mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:var(--ik)}.mbLg .v i{background:var(--ac)}
 .hMb .mbTs{margin-top:26px}.home .hMb .mbTs .mbR{min-height:38px}
 /* messages, retour */
 .mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbX{margin:14px 0 18px}.home .hMb .mbX .mbLk{letter-spacing:.08em;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}

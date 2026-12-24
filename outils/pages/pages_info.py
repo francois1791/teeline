@@ -20,7 +20,7 @@ ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
 MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'24 décembre 2026',
-     'confidentialite.html':'22 décembre 2026','conditions.html':'24 décembre 2026'}
+     'confidentialite.html':'24 décembre 2026','conditions.html':'24 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -77,6 +77,7 @@ DROITS=re.search(r'Copyright \(c\) (\d{4} .+)',lic).group(1)          # « 2026 
 tiers=open(ROOT+'LICENCES-TIERS.md',encoding='utf-8').read()          # la licence MIT des logiciels tiers, plus celle de Tee Line
 MIT=couler(re.search(r'## Licence MIT\n.*?```\n(.+?)\n```',tiers,re.S).group(1))
 OFL=couler(open(ROOT+'fonts/OFL.txt',encoding='utf-8').read())
+APACHE=couler(re.search(r'## Licence Apache 2\.0.*?```\n(.+?)\n```',tiers,re.S).group(1))
 BSD=couler('''Copyright (c) Microsoft Corporation.
 
 Permission to use, copy, modify, and/or distribute this software for any
@@ -254,7 +255,7 @@ def credits(langues=()):
          T('<b>Hesse, Berlin et Hambourg.</b> Le relief vient des relevés laser de la {0} et de la {1}, données ouvertes publiées sous la licence {2}, et, à Hambourg, de {3} (Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung), sous licence {4}. Ces relevés sont redistribués par {5}. Tee Line en tire les courbes de niveau et les talus. La photo aérienne qui sert à contrôler les tracés à Berlin vient de GeoBasis-DE / LGB.',ext("https://opendata.hessen.de/",T("Hessische Verwaltung für Bodenmanagement und Geoinformation")),ext("https://gdi.berlin.de/","Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin"),ext("https://www.govdata.de/dl-de/zero-2-0","dl-de/zero-2-0"),ext("https://gdk.gdi-de.org/","LGV"),ext("https://www.govdata.de/dl-de/by-2-0","dl-de/by-2-0"),ext("https://mapterhorn.com/attribution/","Mapterhorn")),
          T('<b>Allemagne.</b> En Rhénanie-du-Nord-Westphalie, le relief, les arbres et la photo aérienne qui sert à contrôler les tracés viennent de {0}, données ouvertes publiées sous la licence {1}. En Bavière, ils viennent de la {2} (www.geodaten.bayern.de), sous licence {3} ; Tee Line en tire les courbes de niveau, les talus et la hauteur des arbres. Dans le Brandebourg, ils viennent de {4} (Landesvermessung und Geobasisinformation Brandenburg), sous licence {5}. Dans le Bade-Wurtemberg, ils viennent du {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), sous la même licence. Dans le Mecklembourg-Poméranie-Occidentale, ils viennent de {7} (© GeoBasis-DE/M-V 2026), sous licence {8}. Dans le Schleswig-Holstein, ils viennent du {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), sous la même licence. En Basse-Saxe, ils viennent du {10} (LGLN (2026), CC BY 4.0), sous la même licence. En Saxe, ils viennent du {11} (GeoSN), sous licence {12}. En Rhénanie-Palatinat, ils viennent du {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, données transformées), sous la même licence. Ils sont transformés de la même façon.',ext("https://www.opengeodata.nrw.de/produkte/geobasis/","Geobasis NRW"),ext("https://www.govdata.de/dl-de/zero-2-0","Datenlizenz Deutschland Zero 2.0"),ext("https://www.geodaten.bayern.de",T("Bayerische Vermessungsverwaltung")),ccby(),ext("https://data.geobasis-bb.de/geobasis/daten/","GeoBasis-DE / LGB"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lgl-bw.de","LGL"),ext("https://www.geoportal-mv.de","GeoBasis-DE/M-V"),ccby(),ext("https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/","Landesamt für Vermessung und Geoinformation Schleswig-Holstein"),ext("https://opendata.lgln.niedersachsen.de","Landesamt für Geoinformation und Landesvermessung Niedersachsen"),ext("https://www.geodaten.sachsen.de","Landesamt für Geobasisinformation Sachsen"),ext("https://www.govdata.de/dl-de/by-2-0","Datenlizenz Deutschland Namensnennung 2.0"),ext("https://www.lvermgeo.rlp.de","Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz"))))
      +d(T('Cartes de score'),
-       P(T('Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.'),
+       P(T('Le par, les handicaps et les longueurs des trous viennent des cartes de score. En cas de différence, la carte du club fait foi.'),
          T('Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l\'app.',LIEN_MAIL)))
      +d(T('Vent'),
        P(T('Prévisions de {0}, l\'Institut météorologique norvégien, sous licence {1}. Tee Line convertit la vitesse en km/h ou en mph et rapporte la direction à l\'axe du trou.',ext("https://api.met.no/","MET Norway"),ccby())))
@@ -266,11 +267,15 @@ def credits(langues=()):
      +d(T('Logiciels libres utilisés'),
        UL(T('<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.'),
           T('<b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.'),
-          T('<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.'))
+          T('<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.'),
+          T('<b>ion-ios-geolocation</b> (position dans l\'app iPhone). © 2025 Ionic. Licence MIT.'),
+          T('<b>Apache Cordova</b> (une partie, reprise par Capacitor dans l\'app iPhone). © The Apache Software Foundation. Licence Apache 2.0.'))
        +P(T('Licence MIT :'))
        +f'<pre>{esc(MIT)}</pre>'
        +'<p style="margin-top:12px">'+T('Licence 0BSD :')+'</p>'
-       +f'<pre>{esc(BSD)}</pre>')
+       +f'<pre>{esc(BSD)}</pre>'
+       +'<p style="margin-top:12px">'+T('Licence Apache 2.0 :')+'</p>'
+       +f'<pre>{esc(APACHE)}</pre>')
      +d(T('Polices'),
        P(T('IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.',ext("https://openfontlicense.org/","SIL Open Font License 1.1")))
        +f'<pre>{esc(OFL)}</pre>'))
@@ -321,7 +326,7 @@ def conf(langues=()):
      +d(T('Ce que le compte enregistre'),UL(
        T('<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
        T('<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l\'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.'),
-       T('<b>Votre pseudo</b>, si vous en choisissez un.'),
+       T('<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.'),
        T('<b>Le type de compte</b> (membre ou contributeur VIP).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
        T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.'),

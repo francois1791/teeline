@@ -35,6 +35,7 @@ Le relief de `lidar/heritage/`, `lidar/montchoisy/` et `lidar/anahita/` vient du
 | IGN, photos aériennes (BD ORTHO) | Tracés faits à la main là où OpenStreetMap était incomplet (Chantaco, Pinsolle, Souraïde, quelques greens et bunkers) | Licence Ouverte 2.0 (Etalab). « Source : IGN, BD ORTHO » |
 | Land Drainage Authority, Maurice | Relief de Heritage, Mont Choisy et Anahita | Pas de licence publiée (voir l'exception plus haut) |
 | Esri World Imagery | Photo satellite regardée pour tracer à la main à Maurice (Mont Choisy, Anahita, ordre des trous à Heritage). Aucune image n'est copiée dans le dépôt. | Conditions d'utilisation d'Esri |
+| Autres pays : relevés d'altitude et photos aériennes des services publics | Relief, courbes de niveau, arbres et contrôle des tracés hors de France | Chaque producteur a sa licence et sa mention exacte : `outils/lidar/sources.py` et la page « Crédits » |
 | Clubs de golf | Par, handicaps et longueurs des trous | Voir `cartes/LISEZMOI.md` : la source de chaque carte de score y est notée |
 | MET Norway | Vent (lu par l'app dans la base, pas dans ce dépôt) | CC BY 4.0. « Données : MET Norway » |
 
