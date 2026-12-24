@@ -471,3 +471,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Partie : altitudes des courbes toujours à l'endroit sur le trou joué, clubs courts (Dr, Pt), score au-dessus du par en noir, bouton des messages sous le texte.
   - Statistiques : titres en double retirés, « Moyenne sur » avec le vrai nombre, distances lisibles sur les points. Découvrir : l'écran de jeu montre la glissière.
   - Cache v162. App principale pas encore basculée.
+- **Lot 144 · Le plus petit iPhone** (24 décembre 2026, suite du tour de design) : écrans relus à 320 points, en allemand.
+  - Corrigé : « Abandonner » passait sur le nom du golf, les fers débordaient de Mon sac, boutons et colonnes coupés dans l'espace master, liens légaux trop écartés, clubs renvoyés à la ligne dans « Voir les coups ».
+  - Connexion : le message (adresse ou code refusé) s'écrit sous le champ, la page ne descend plus. Mesurer : la distance du haut ne passe plus sous les boutons.
+  - Cache v163. App principale pas encore basculée.

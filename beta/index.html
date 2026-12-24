@@ -1208,7 +1208,13 @@ html:root body .home .hMb .mbBt.g{border:0!important;background:var(--gr)!import
 html:root body #toast button{height:40px;padding:0 16px!important;border:0!important;border-radius:20px!important;font:600 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 html:root body .hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
 html:root body #toast:has(button:not([hidden])){flex-wrap:wrap}#toast:has(button:not([hidden])) span{flex:1 1 100%}html:root body #toast button{flex:1}
-#accBody .accPsM{min-height:20px;margin:8px 0 4px}
+#accBody .accPsM{min-height:20px;margin:8px 0 4px}#acc.v-code #accBody .accPsM{min-height:40px;margin:10px 0 0}#acc.v-code #accBody .accPied{margin-top:4px}
+html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 100px)}
+/* le plus petit iPhone (320 points), et les mots longs */
+@media(max-width:350px){html:root body .home .hAb{bottom:-6px}html:root body .home .hRp .hL.hW s{max-width:100%}
+ .accC.s{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.accC.s .accSac{margin-left:auto;gap:3px}#acc .accC.s .accSac button{width:32px;height:32px}
+ #acc .accPied.bas{gap:0 18px;justify-content:flex-start}#acc .accPied.bas a{margin:0;padding:10px 0}
+ .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
 @media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before{animation:none!important}}
 /* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
    Le bouton rond part de la gauche : au bout, le coup est marqué là où est le joueur. Près du drapeau (.pres), il se met au milieu :
@@ -2727,7 +2733,7 @@ function startGps(){
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
     if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
-    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk);gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
+    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
     gpsFix=Date.now();demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
   };
   const ko=err=>{
@@ -3733,7 +3739,7 @@ function veMove(){const g=gInfo();
 function mesFree(){const B=MES.B,O=MES.A,d=mesD(O,B);if(d<140||reduce)return;const to=mesLerp(B,O,100/d);MES.Aa={from:O.slice(),to,t0:performance.now()};MES.A=to;}
 function mesPin(){return pinOf(holeBy(MES.n));}
 const mesTag=(a,b,txt,cls)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;let nx=-dy/l,ny=dx/l;if(nx<0){nx=-nx;ny=-ny;}
-  return `<div class="mT ${cls}" style="left:${((a[0]+b[0])/2+nx*14).toFixed(1)}px;top:${((a[1]+b[1])/2+ny*14).toFixed(1)}px">${txt}</div>`;};
+  return `<div class="mT ${cls}" style="left:${((a[0]+b[0])/2+nx*14).toFixed(1)}px;top:${Math.max(118,(a[1]+b[1])/2+ny*14).toFixed(1)}px">${txt}</div>`;}; // jamais sous les boutons du haut
 function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.visible=false;
   const now=performance.now(),f=v=>v.toFixed(1),free=MES.o==='free',t=mesTgt(),pin=mesPin();
   let o=mesOrg();if(free&&MES.Aa){const k=EZP(Math.min(1,(now-MES.Aa.t0)/420));o=mesLerp(MES.Aa.from,MES.Aa.to,k);if(k>=1)MES.Aa=null;}

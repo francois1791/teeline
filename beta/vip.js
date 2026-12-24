@@ -263,6 +263,8 @@ body:not(.vipEd) #vipOv{display:none}
 #vipA .vB{display:flex;width:100%;max-width:none!important;height:48px;min-height:0!important;margin-top:24px!important;border:1px solid var(--ik)!important;background:var(--ik)!important;color:var(--pp)!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.16em}
 #vipA .vLater{display:block;width:100%;height:44px;min-height:0!important;margin-top:6px!important;border:0!important;background:none!important;color:var(--mu)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase}
 #vipM .vRow small{letter-spacing:.02em;line-height:1.45}#vipM .vRow canvas+span b{letter-spacing:-.035em}#vipM .vRow b u{text-decoration:none;white-space:nowrap}
+@media(max-width:350px){#vipM .vCand{flex-wrap:wrap}#vipM .vCand .vCdB{flex:1 0 100%;padding-left:44px;box-sizing:border-box}#vipM .vNums .vLab{letter-spacing:.02em}}
+
 #vipM .vTop .vLab{border:0;padding:0;margin:0!important}
 #vipM .vRow>svg:first-child{display:none}
 .vSheet .vShT{display:block;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
@@ -543,6 +545,6 @@ export async function ouvrirMesReleves(){style();const m=el('vipM');m.hidden=fal
   const neuf=l.filter(r=>r.statut!=='attente'&&!r.vu_le);
   let h=neuf.map(r=>r.statut==='valide'?`<div class="vRep ok"><span><b>${tt('{0} du trou {1} validé',esc(quoi(r)),r.trou)}</b><small>${tt('En ligne pour tous les joueurs {0}. Merci !',r.decide_le?tt('depuis {0}',quand(r.decide_le)):'')}</small></span></div>`
     :`<div class="vRep"><span><b>${tt('{0} du trou {1} refusé',esc(quoi(r)),r.trou)}</b>${r.commentaire?`<small>${tt('« {0} »',esc(r.commentaire))}</small>`:''}<small>${tt('Refais-le sur le parcours')}</small></span></div>`).join('');
-  h+=`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · ${tt('Trou')} ${r.trou}</b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
+  h+=`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · <u>${tt('Trou')} ${r.trou}</u></b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
      ${etat(r)}</div>`).join('')||`<p class="vEmpty">${tt('Aucun relevé')}</p>`)}`;
   m.querySelector('.vPad').innerHTML=h;}
