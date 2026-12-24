@@ -1,2 +1,12 @@
-# lot 139
-webkit:e2e/24-memoire.spec.mjs
+e2e/23-sauts.spec.mjs
+e2e/18-mise-a-jour.spec.mjs
+e2e/07-hors-ligne.spec.mjs
+e2e/09-robustesse.spec.mjs
+e2e/20-petit-ecran.spec.mjs
+webkit:e2e/01-accueil.spec.mjs
+webkit:e2e/05-compte.spec.mjs
+webkit:e2e/14-penalites.spec.mjs
+webkit:e2e/15-releves-revoir.spec.mjs
+webkit:e2e/21-boutons-iphone.spec.mjs
+webkit:e2e/22-retouches-stats.spec.mjs
+webkit:e2e/26-propositions.spec.mjs
