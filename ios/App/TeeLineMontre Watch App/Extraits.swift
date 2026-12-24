@@ -16,8 +16,12 @@ final class Extraits {
     static let rotationSwing: Float = 10.5   // rad/s (600 °/s). Un swing y reste plus de 0,35 s, prendre la montre ou secouer la main moins de 0,15 s
     static let dureeSwing = 40               // mesures de mouvement au-dessus, à 200 par seconde : 0,2 s
 
+    static let sautBalle: Float = 2.9        // g entre deux mesures qui se suivent : au-dessus, bras en bas et poignet encore rapide, le club a touché quelque chose
+
     struct Garde {
         let numero: Int, pic: Float, retard: Double, rotation: Float, swings: Int, continu: Bool, donnees: Data
+        let balles: [(t: Double, saut: Float)]   // les frappes dedans (un tapis bien touché compte aussi)
+        let decalage: Double                     // heure Unix = instant de la mesure + decalage
     }
     private struct Ouvert { var debut: Double, fin: Double, picT: Double, picG: Float, dernierT: Double, dernierG: Float, continu = false }
 
@@ -29,11 +33,12 @@ final class Extraits {
     private var continu = false
     private var numero = 0
     private var decalage = 0.0               // heure Unix = instant de la mesure + decalage
+    private var derniereBalle = -Double.infinity   // une frappe peut être dans deux extraits qui se chevauchent : elle compte une fois
 
     /// Séance neuve.
     func remettreAZero() {
         verrou.lock(); defer { verrou.unlock() }
-        accel = []; mouv = []; ouvert = nil; finis = []; numero = 0; continu = false
+        accel = []; mouv = []; ouvert = nil; finis = []; numero = 0; continu = false; derniereBalle = -.infinity
     }
 
     /// Enregistrer sans attendre un choc, ou revenir aux extraits autour des chocs.
@@ -144,6 +149,31 @@ final class Extraits {
             vite += 1; dernier = s.t
             if vite == Extraits.dureeSwing { swings += 1 }
         }
-        return Garde(numero: numero, pic: e.picG, retard: Date().timeIntervalSince1970 - heure, rotation: rotation, swings: swings, continu: e.continu, donnees: d)
+        return Garde(numero: numero, pic: e.picG, retard: Date().timeIntervalSince1970 - heure, rotation: rotation, swings: swings, continu: e.continu,
+                     donnees: d, balles: frappes(a, m), decalage: decalage)
+    }
+
+    /// Les frappes d'un extrait. Règle trouvée sur la séance du 24 décembre : 124 balles sur 125, et 2 swings à vide sur 16 (le tapis, sans doute).
+    /// Deux mesures qui se suivent s'écartent de plus de 2,9 g, le bras pend (gravité x > 0,7) et le poignet a dépassé 250 °/s depuis moins de 0,4 s.
+    private func frappes(_ a: [Accel], _ m: [Mouv]) -> [(t: Double, saut: Float)] {
+        guard a.count > 1, !m.isEmpty else { return [] }
+        var trouvees: [(t: Double, saut: Float)] = [], k = 0, rapide = -Double.infinity
+        for (p, s) in zip(a, a.dropFirst()) {
+            while k < m.count, m[k].t <= s.t {
+                let v = m[k].v
+                if (v[3] * v[3] + v[4] * v[4] + v[5] * v[5]).squareRoot() > 4.363 { rapide = m[k].t }
+                k += 1
+            }
+            let x = s.x - p.x, y = s.y - p.y, z = s.z - p.z, saut = (x * x + y * y + z * z).squareRoot()
+            guard saut >= Extraits.sautBalle, s.t - p.t < 0.05, s.t - rapide < 0.4, m[max(0, k - 1)].v[6] > 0.7 else { continue }
+            if let d = trouvees.last, s.t - d.t < 1.5 {
+                if saut > d.saut { trouvees[trouvees.count - 1] = (d.t, saut) }   // même frappe : l'instant du premier contact, la force du plus grand saut
+            } else {
+                trouvees.append((s.t, saut))
+            }
+        }
+        trouvees.removeAll { $0.t - derniereBalle < 1.5 }
+        derniereBalle = trouvees.last?.t ?? derniereBalle
+        return trouvees
     }
 }

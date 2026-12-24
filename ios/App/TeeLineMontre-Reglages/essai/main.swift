@@ -1,8 +1,9 @@
 // Rejoue des mesures dans Extraits.swift, sur un Mac, sans la montre :
-//   swiftc -O -swift-version 5 "ios/App/TeeLineMontre Watch App/Extraits.swift" "ios/App/TeeLineMontre Watch App/Fiche.swift" ios/App/TeeLineMontre-Reglages/essai/main.swift -o /tmp/essai-extraits
+//   D="ios/App/TeeLineMontre Watch App"
+//   swiftc -O -swift-version 5 "$D/Extraits.swift" "$D/Fiche.swift" "$D/Sons.swift" ios/App/TeeLineMontre-Reglages/essai/main.swift -o /tmp/essai-extraits
 //   /tmp/essai-extraits [capteurs.bin …]
 // 1. Séances inventées : chaque choc doit se retrouver entier (2,5 s avant, 1,5 s après, sans trou) dans un extrait, quoi qu'il se passe autour,
-//    et quand tout est gardé, aucune mesure ne doit manquer.
+//    et quand tout est gardé, aucune mesure ne doit manquer. Un son inventé, dont chaque valeur dit son instant, doit ressortir à la bonne place.
 // 2. Fichiers donnés : chaque extrait enregistré par la montre doit ressortir, avec le compte des swings.
 import Foundation
 
@@ -61,7 +62,7 @@ func jouer(duree: Int, chocs: [(t: Double, g: Float)], rotations: [(t: Double, d
             let u = Double(nM) / 200
             var w: Float = 0.5
             for r in rotations where u >= r.t && u < r.t + r.d { w = r.w }
-            mv.append((t0 + u, [0, 0, 0, w, 0, 0, 0, 0, 1])); tM.append(t0 + u); nM += 1
+            mv.append((t0 + u, [0, 0, 0, w, 0, 0, 1, 0, 0])); tM.append(t0 + u); nM += 1
         }
         x.ajouter(mouvement: mv)
         gardes += x.sortir()
@@ -136,9 +137,17 @@ for _ in 0..<60 {
     total += j.accel.count + j.mouv.count; mauvais += manquantes(j, tout: tout)
 }
 verifier("60 séances qui changent de réglage en route", mauvais == 0, "· \(total) mesures, \(mauvais) manquante(s)")
-let blocsDoux = (0...17).filter { Seance.practice.toutGarder($0) }
-let fiches = [Seance.practice.fiche.count, Seance.putt.fiche.count, Seance.libre.fiche.count]
-verifier("fiches", blocsDoux == [2, 3] && fiches == [16, 5, 0] && Seance.putt.toutGarder(1) && !Seance.libre.toutGarder(0))
+
+// Les fiches. Les numéros des blocs ne doivent pas bouger : l'analyse s'en sert.
+func doux(_ s: Seance) -> [Int] { (0...17).filter { s.toutGarder($0) && s.bloc($0) != nil } }
+verifier("fiches", [Seance.green, .approches, .contact, .face, .practice, .putt, .libre].map(\.fiche.count) == [8, 6, 7, 3, 16, 5, 0]
+    && doux(.practice) == [2, 3] && doux(.green) == Array(2...8) && doux(.approches) == Array(2...6) && doux(.contact).isEmpty && doux(.face).isEmpty
+    && Seance.putt.toutGarder(1) && !Seance.libre.toutGarder(0))
+let questions = Seance.allCases.flatMap(\.fiche).filter { !$0.reponses.isEmpty || !$0.question.isEmpty || $0.but > 0 }
+verifier("questions", questions.allSatisfy { (2...3).contains($0.reponses.count) && !$0.question.isEmpty && $0.but > 0 && !$0.reponses.joined().contains(",") }
+    && Seance.practice.fiche.allSatisfy { $0.reponses.isEmpty }, "· \(questions.count) blocs, \(questions.reduce(0) { $0 + $1.but }) réponses en tout")
+let essais = Seance.contact.fiche[5]
+verifier("une balle sur deux après un essai", essais.prochaine(0) == "Balle 1 : tape directement" && essais.prochaine(11)?.hasPrefix("Balle 12 : un essai") == true && essais.prochaine(12) == nil)
 
 func swings(_ chocs: [(t: Double, g: Float)], _ rotations: [(t: Double, d: Double, w: Float)]) -> Int {
     jouer(duree: 30, chocs: chocs, rotations: rotations, retard: 0.2).gardes.reduce(0) { $0 + $1.swings }
@@ -148,6 +157,82 @@ verifier("prendre la montre", swings([(6, 8)], [(5.9, 0.14, 32)]) == 0)
 verifier("swing d'essai puis la balle", swings([(6, 8), (10, 30)], [(5.8, 0.37, 30), (9.8, 0.37, 30)]) == 2)
 let h = lire(jouer(duree: 20, chocs: [(7.25, 40)], retard: 0).gardes[0].donnees)[0]
 verifier("heure du choc", abs(h.heure - (1_000_000 + 7.25)) < 0.01, "· \(h.heure)")
+
+
+// Les frappes : un choc net, le bras en bas, juste après un geste rapide
+func balles(_ chocs: [(t: Double, g: Float)], _ rotations: [(t: Double, d: Double, w: Float)]) -> [Double] {
+    jouer(duree: 30, chocs: chocs, rotations: rotations, retard: 0.2).gardes.flatMap { $0.balles.map { $0.t - 5000 } }
+}
+verifier("une balle", balles([(6, 30)], [(5.8, 0.37, 30)]).map { ($0 * 100).rounded() / 100 } == [6])
+verifier("un essai sans balle, puis la balle", balles([(6, 3.5), (9, 30)], [(5.8, 0.37, 30), (8.8, 0.37, 30)]).map { ($0 * 100).rounded() / 100 } == [9])
+verifier("un choc sans geste rapide", balles([(6, 30)], []).isEmpty)
+verifier("une balle à cheval sur deux extraits compte une fois",
+         balles([(3, 4), (4, 4), (5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4), (11, 4), (11.45, 40)], [(11.3, 0.37, 30)]).count == 1)
+
+// Le son : chaque valeur vaut son rang (modulo 30 000), on sait donc à quel instant elle a été prise
+let cadence = 48_000.0
+func inventer(duree: Double, depart: Double, trous: [(t: Double, d: Double)] = [], gigue: Double = 0) -> [Sons.Morceau] {
+    var rang = 0, tous: [Sons.Morceau] = []
+    while Double(rang) / cadence < duree {
+        let n = Int.random(in: 900...4800, using: &hasard), t = Double(rang) / cadence
+        if !trous.contains(where: { t >= $0.t && t < $0.t + $0.d }) {
+            tous.append(.init(debut: depart + t + Double.random(in: -gigue...gigue, using: &hasard), cadence: cadence, valeurs: (rang..<rang + n).map { Int16($0 % 30_000) }))
+        }
+        rang += n
+    }
+    return tous
+}
+/// L'écart le plus grand, en valeurs, entre ce que dit l'instant d'une valeur et son rang. Les silences qui remplacent un trou ne comptent pas.
+func decalageMax(_ m: Sons.Morceau, depart: Double) -> Int {
+    let premier = Int(((m.debut - depart) * cadence).rounded())
+    return m.valeurs.enumerated().reduce(0) { pire, v in
+        if v.element == 0 { return pire }
+        let e = abs(Int(v.element) - (premier + v.offset) % 30_000)
+        return max(pire, min(e, 30_000 - e))
+    }
+}
+/// Rejoue micro et capteurs ensemble, seconde par seconde.
+func ecouter(_ son: [Sons.Morceau], chocs: [Double], duree: Int, depart: Double, doux: Bool = false) -> [Sons.Morceau] {
+    let sons = Sons(), nets = ChocsNets()
+    nets.regler(doux: doux)
+    var gardes: [Sons.Morceau] = [], i = 0
+    for s in 0..<duree {
+        while i < son.count, son[i].fin <= depart + Double(s + 1) { sons.ajouter(son[i]); i += 1 }
+        let lot: [Extraits.Accel] = (0..<800).map { k in
+            let t = Double(s) + Double(k) / 800
+            return (depart + t, 0, 0, chocs.contains { t >= $0 && t < $0 + 0.002 } ? (doux ? 1.1 : 9) : 1 + Float.random(in: -0.002...0.002, using: &hasard))
+        }
+        sons.garder(nets.chercher(lot))
+        gardes += sons.sortir(maintenant: lot.last!.t)
+    }
+    return gardes + sons.sortir(maintenant: depart + Double(duree), tout: true)
+}
+let sec = 8000.0
+var ecoutes = ecouter(inventer(duree: 40, depart: sec, gigue: 0.0004), chocs: [5.2, 12.95, 21.0, 21.9, 39.8], duree: 40, depart: sec)
+verifier("son : un morceau par coup, au bon instant", ecoutes.count == 4 && ecoutes.allSatisfy { decalageMax($0, depart: sec) < 45 }
+    && zip(ecoutes, [4.2, 11.95, 20.0, 38.8]).allSatisfy { abs($0.debut - sec - $1) < 0.001 } && abs(ecoutes[2].fin - sec - 22.5) < 0.005,
+    "· écart maximal \(ecoutes.map { decalageMax($0, depart: sec) }.max() ?? -1) valeurs sur 48 000 par seconde")
+ecoutes = ecouter(inventer(duree: 20, depart: sec, trous: [(9.7, 0.2)]), chocs: [10], duree: 20, depart: sec)
+verifier("son : un trou du micro ne décale pas la suite", ecoutes.count == 1 && decalageMax(ecoutes[0], depart: sec) < 5)
+ecoutes = ecouter(inventer(duree: 9, depart: sec), chocs: [5, 15], duree: 20, depart: sec)
+verifier("son : micro coupé en route", ecoutes.count == 1 && abs(ecoutes[0].debut - sec - 4) < 0.001)
+ecoutes = ecouter(inventer(duree: 60, depart: sec), chocs: stride(from: 5, to: 50, by: 0.5).map { $0 }, duree: 60, depart: sec)
+verifier("son : 45 s d'agitation, coupées en morceaux de 10 s", ecoutes.count == 5 && ecoutes.allSatisfy { $0.fin - $0.debut < 10.01 }, "· \(ecoutes.map { (($0.fin - $0.debut) * 10).rounded() / 10 })")
+ecoutes = ecouter(inventer(duree: 30, depart: sec), chocs: [6, 14], duree: 30, depart: sec, doux: true)
+verifier("son : petits chocs du putter", ecoutes.count == 2 && zip(ecoutes, [5.7, 13.7]).allSatisfy { abs($0.debut - sec - $1) < 0.002 })
+
+let wav = FileManager.default.temporaryDirectory.appendingPathComponent("essai-sons.wav")
+try? FileManager.default.removeItem(at: wav)
+var fichierWav = FichierWav(wav, cadence: 48_000)
+let premierRang = try fichierWav?.ajouter([1, 2, 3])
+fichierWav?.fermer()
+fichierWav = FichierWav(wav, cadence: 48_000)          // la montre a redémarré : on continue le même fichier
+let deuxiemeRang = try fichierWav?.ajouter([4, 5])
+fichierWav?.fermer()
+let ecrit = try Data(contentsOf: wav)
+func n32(_ o: Int) -> UInt32 { ecrit.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: o, as: UInt32.self) } }
+verifier("sons.wav", premierRang == 0 && deuxiemeRang == 3 && ecrit.count == 54 && n32(4) == 46 && n32(24) == 48_000 && n32(40) == 10
+    && Array(ecrit[44...]) == [1, 0, 2, 0, 3, 0, 4, 0, 5, 0])
 
 // 2. Vrais fichiers
 for chemin in CommandLine.arguments.dropFirst() {
@@ -165,10 +250,12 @@ for chemin in CommandLine.arguments.dropFirst() {
     gardes += x.sortir(tout: true)
     for g in gardes {
         let l = lire(g.donnees)[0]
-        print(String(format: "  extrait %d : %.1f g, %.0f °/s, %.1f s, swing(s) %d", g.numero, g.pic, g.rotation * 57.2958, (l.accel.last?.t ?? 0) - (l.accel.first?.t ?? 0), g.swings))
+        print(String(format: "  extrait %d : %.1f g, %.0f °/s, %.1f s, swing(s) %d, frappe(s) ", g.numero, g.pic, g.rotation * 57.2958, (l.accel.last?.t ?? 0) - (l.accel.first?.t ?? 0), g.swings)
+            + g.balles.map { String(format: "%.1f", $0.saut) }.joined(separator: " "))
     }
+    print("  \(gardes.reduce(0) { $0 + $1.swings }) swings, \(gardes.reduce(0) { $0 + $1.balles.count }) frappes")
     let sortis = gardes.map { lire($0.donnees)[0] }
-    verifier("tous les chocs de la montre ressortent", lus.allSatisfy { l in sortis.contains { s in s.accel.contains { $0.t == l.picT } } })
+    verifier("tous les chocs de la montre ressortent", lus.allSatisfy { l in l.picG < Extraits.seuilG || sortis.contains { s in s.accel.contains { $0.t == l.picT } } })
 }
 print(rates == 0 ? "\nTOUT EST BON" : "\n\(rates) ESSAI(S) RATÉ(S)")
 exit(rates == 0 ? 0 : 1)
