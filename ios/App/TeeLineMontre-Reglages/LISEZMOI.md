@@ -20,6 +20,26 @@ Ce qui change par rapport à la branche `watch/s2-enregistreur` :
 - deux compteurs à l'écran : CHOCS (tout ce qui dépasse 3 g, c'est ce qui est gardé) et SWINGS (dedans, le poignet reste au-dessus de 600 °/s pendant 0,2 s) ;
 - un fichier que l'iPhone n'a pas reçu repart tout seul à l'ouverture suivante. `Documents/envoi.txt` (montre) et `Montre/pont.txt` (iPhone) disent ce que chacun voit de l'autre.
 
+Les tests au golf (24 décembre, fiche 3) :
+- quatre programmes de plus (`Fiche.swift`) : Putt au golf, Approches, Balle ou tapis, Centre de la face. Après chaque balle, la montre pose une question, un toucher répond ;
+- le son de chaque coup (`Micro.swift`, `Sons.swift`), dans ces programmes et au putt à la maison. Seul le son autour d'un choc net est gardé, le reste s'efface au bout de 20 secondes.
+  Le micro ne passe jamais avant les capteurs : refusé, coupé ou en panne, le reste continue. S'il a fait tomber l'app en démarrant, il ne redémarre pas tout seul ;
+- chaque programme commence par trois claquements de mains : la montre compare l'heure du choc et celle du bruit, et dit tout de suite si le son est bien calé ;
+- « Je putte », pendant une séance sans fiche : tout est gardé pendant 4 minutes, putts compris ;
+- la montre reconnaît chaque frappe (`Extraits.swift`, 124 balles sur 125 le 24 décembre au matin) : un choc net, le bras en bas, juste après un geste rapide.
+
+Le journal (`journal.csv` : heure, genre, valeurs), ce qui est nouveau :
+
+| Genre | Valeurs |
+|---|---|
+| `note` | bloc, numéro de la balle, rang de la réponse (1 à 3 ; 0 : la dernière réponse est effacée), la réponse, 1 si la fiche demandait un essai avant |
+| `frappe` | numéro de l'extrait, instant, saut entre deux mesures (g) |
+| `son` | rang de la première valeur dans `sons.wav`, nombre de valeurs, instant de la première, valeurs par seconde, la plus forte (32 767 : saturé), instant du premier choc |
+| `horloge` | la montre, la dernière mesure des capteurs, la dernière valeur du micro : la même horloge, qui s'arrête quand la montre dort |
+
+Tous les instants sont en secondes, à l'horloge des capteurs. Dans un simulateur, `Faux.swift` invente des coups et leur bruit : `SIMCTL_CHILD_ESSAI=contact:6:5` ouvre
+la fiche « contact » au bloc 6 avec 5 réponses déjà données, `SIMCTL_CHILD_ARRET=45` arrête la séance au bout de 45 secondes.
+
 Essai de la capture, sur un Mac, sans la montre (séances inventées et vrais fichiers) : la commande est en tête de `essai/main.swift`.
 
 Construire (Xcode, une fois les profils présents sur le Mac) :

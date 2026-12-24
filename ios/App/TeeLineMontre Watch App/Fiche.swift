@@ -23,7 +23,7 @@ enum Seance: String, CaseIterable {
     case green, approches, contact, face      // les tests au golf, avec le son
     case practice, putt, libre                // les trois d'avant
 
-    static let auGolf: [Seance] = [.green, .approches, .contact, .face]
+    static let auGolf: [Seance] = [.approches, .contact, .face, .green]   // on s'échauffe avec les approches, on finit par le putt
 
     var titre: String {
         switch self {
