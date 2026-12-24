@@ -10,6 +10,7 @@ struct Bloc {
     var reponses: [String] = []       // …et les réponses, trois au plus, une par bouton
     var but = 0                       // combien de réponses attendues : c'est le nombre de balles
     var essaiUneSurDeux = false       // une balle sur deux est jouée après un swing d'essai
+    var calage = false                // des claquements de mains : la montre vérifie que le son et les capteurs sont à la même heure
 
     /// Ce qu'il faut faire pour la prochaine balle, quand ce n'est pas la même chose à chaque fois.
     func prochaine(_ faites: Int) -> String? {
@@ -54,8 +55,8 @@ enum Seance: String, CaseIterable {
     var gps: Bool { self == .practice || self == .libre }
 
     var fiche: [Bloc] {
-        // Un claquement de mains fait un choc et un bruit au même instant : il montre si le son et les capteurs sont bien à la même heure.
-        let mains = Bloc(club: "Tes mains", quoi: "Tape 3 fois dans tes mains, lentement", combien: "3 fois")
+        // Un claquement de mains fait un choc et un bruit au même instant.
+        let mains = Bloc(club: "Tes mains", quoi: "Tape 3 fois dans tes mains, lentement", combien: "3 fois", calage: true)
         switch self {
         case .green:
             let direction = ("Elle passe où ?", ["Dedans", "Gauche", "Droite"])

@@ -113,6 +113,7 @@ struct EcranEnregistreur: View {
         }
         if b.reponses.isEmpty {
             Text(b.combien).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.tee)
+            if b.calage { calage }
             Button("Bloc suivant") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .tee))
         } else {
             HStack {
@@ -136,6 +137,24 @@ struct EcranEnregistreur: View {
                 if !fini { Button("Bloc suivant") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: Color(white: 0.13), hauteur: 32)) }
             }
         }
+    }
+
+    /// Après les claquements de mains : le son et les capteurs sont-ils à la même heure ?
+    @ViewBuilder private var calage: some View {
+        Group {
+            switch enr.son {
+            case .ecoute:
+                switch enr.calage {
+                case .attend: Text("J'écoute…")
+                case .rien: Text("Je n'ai rien entendu, recommence")
+                case .ecart(let ms): Text(abs(ms) < 50 ? "Son bien calé, continue" : "Son décalé de \(ms) ms, continue quand même")
+                }
+            case .refuse: Text("Micro refusé : la suite marche sans le son")
+            case .coupe: Text("Micro coupé : relance-le plus bas")
+            case .sans: EmptyView()
+            }
+        }
+        .font(.system(size: 14)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
     }
 
     /// Sans fiche : sur le parcours, un bouton pour garder aussi les putts.

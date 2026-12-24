@@ -38,10 +38,12 @@ final class Enregistreur: NSObject, ObservableObject {
     @Published var dernierChoix = -1          // le bouton qui vient d'être touché
     @Published var son = EtatDuSon.sans
     @Published var sonsGardes = 0
+    @Published var calage = Calage.attend     // le son et les capteurs sont-ils à la même heure ? Trois claquements de mains le disent
     @Published var greenJusqua: Date?         // Sans fiche : on garde tout jusqu'à cette heure
     @Published var finies: [String: Date] = UserDefaults.standard.dictionary(forKey: "fiches-finies") as? [String: Date] ?? [:]
 
     enum EtatDuSon { case sans, refuse, ecoute, coupe }
+    enum Calage { case attend, rien, ecart(Int) }   // l'écart, en millisecondes, entre un claquement et son bruit
 
     // Réglages du prototype.
     static let pasBatterie: TimeInterval = 300
@@ -202,7 +204,7 @@ final class Enregistreur: NSObject, ObservableObject {
             if reprise == nil, numero > 0 { noter("bloc", "\(numero)") }
             DispatchQueue.main.async {
                 if reprise == nil { self.points = 0; self.candidats = 0; self.swings = 0; self.sonsGardes = 0; self.notes = [:]; self.vues = [:] }
-                self.seance = quoi; self.bloc = numero; self.debutBloc = Date(); self.dernierChoix = -1; self.greenJusqua = nil
+                self.seance = quoi; self.bloc = numero; self.debutBloc = Date(); self.dernierChoix = -1; self.greenJusqua = nil; self.calage = .attend
                 self.changements.append((Date().timeIntervalSince1970, numero))
                 self.enCours = true; self.demarrage = false; self.debut = d0; self.message = ""
                 if quoi.gps {
@@ -235,7 +237,7 @@ final class Enregistreur: NSObject, ObservableObject {
     /// Marque dans le journal le début d'un bloc de la fiche. « nombre » vaut -1 pour revenir en arrière après un appui en trop.
     func changerDeBloc(_ nombre: Int) {
         guard enCours, bloc + nombre >= 1, bloc + nombre <= seance.fiche.count + 1 else { return }
-        bloc += nombre; debutBloc = Date(); dernierChoix = -1
+        bloc += nombre; debutBloc = Date(); dernierChoix = -1; calage = .attend
         regler(seance, bloc)
         noter("bloc", "\(bloc)")
         changements.append((Date().timeIntervalSince1970, bloc))
@@ -559,7 +561,7 @@ final class Enregistreur: NSObject, ObservableObject {
     }
 
     /// Écrit dans sons.wav les morceaux prêts, avec une ligne « son » : rang de la première valeur dans le fichier, nombre de valeurs,
-    /// instant de la première (secondes, horloge des capteurs), valeurs par seconde, la plus forte (32 767 : le micro sature).
+    /// instant de la première (secondes, horloge des capteurs), valeurs par seconde, la plus forte (32 767 : le micro sature), instant du premier choc.
     private func garderLesSons(tout: Bool = false) {
         guard let d = dossier else { return }
         verrou.lock(); let maintenant = dernierInstant; verrou.unlock()
@@ -567,9 +569,23 @@ final class Enregistreur: NSObject, ObservableObject {
             ecriture.async {
                 if self.wav == nil { self.wav = FichierWav(d.appendingPathComponent("sons.wav"), cadence: Int(m.cadence)) }
                 guard let w = self.wav, w.nombre * 2 < Enregistreur.limiteDuSon, let rang = try? w.ajouter(m.valeurs) else { return }
-                self.ecrire("son", "\(rang),\(m.valeurs.count),\(String(format: "%.6f", m.debut)),\(Int(m.cadence)),\(m.plusFort)")
-                DispatchQueue.main.async { self.sonsGardes += 1 }
+                self.ecrire("son", "\(rang),\(m.valeurs.count),\(String(format: "%.6f", m.debut)),\(Int(m.cadence)),\(m.plusFort),\(String(format: "%.5f", m.chocs.first ?? 0))")
+                DispatchQueue.main.async { self.sonsGardes += 1; self.caler(m) }
             }
+        }
+    }
+
+    /// Pendant les claquements de mains : le bruit et le choc tombent-ils ensemble ? On le sait sur place, avant la première balle.
+    private func caler(_ m: Sons.Morceau) {
+        guard seance.bloc(bloc)?.calage == true else { return }
+        if let e = m.ecart {
+            let ms = Int((e * 1000).rounded())
+            calage = .ecart(ms)
+            noter("info", "son : ecart \(ms) ms")
+            WKInterfaceDevice.current().play(.success)
+        } else {
+            if case .attend = calage { calage = .rien }
+            noter("info", "son : choc sans bruit")
         }
     }
 

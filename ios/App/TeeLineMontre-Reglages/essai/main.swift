@@ -221,6 +221,19 @@ verifier("son : 45 s d'agitation, coupées en morceaux de 10 s", ecoutes.count =
 ecoutes = ecouter(inventer(duree: 30, depart: sec), chocs: [6, 14], duree: 30, depart: sec, doux: true)
 verifier("son : petits chocs du putter", ecoutes.count == 2 && zip(ecoutes, [5.7, 13.7]).allSatisfy { abs($0.debut - sec - $1) < 0.002 })
 
+// Trois claquements de mains : le bruit arrive 4 ms après le choc
+func claquer(retard: Double) -> Double? {
+    let valeurs = (0..<480_000).map { i -> Int16 in
+        let t = Double(i) / cadence, d = [5.0, 6, 7.1].map { t - ($0 + retard) }.filter { $0 >= 0 }.min() ?? -1
+        return Int16.random(in: -30...30, using: &hasard) + (d >= 0 && d < 0.02 ? Int16(9000 * exp(-d * 300) * sin(d * 2 * .pi * 2000)) : 0)
+    }
+    let sons = Sons(), nets = ChocsNets()
+    sons.ajouter(.init(debut: sec, cadence: cadence, valeurs: valeurs))
+    sons.garder(nets.chercher((0..<8000).map { (sec + Double($0) / 800, 0, 0, [3600, 4000, 4800, 5680].contains($0) ? 9 : 1) }))   // le premier choc, à 4,5 s, ne fait pas de bruit
+    return sons.sortir(maintenant: sec + 10, tout: true).first?.ecart
+}
+verifier("son : l'écart d'un claquement de mains", abs((claquer(retard: 0.004) ?? 9) - 0.004) < 0.0005 && abs((claquer(retard: -0.02) ?? 9) + 0.02) < 0.0005 && claquer(retard: 0.5) == nil)
+
 let wav = FileManager.default.temporaryDirectory.appendingPathComponent("essai-sons.wav")
 try? FileManager.default.removeItem(at: wav)
 var fichierWav = FichierWav(wav, cadence: 48_000)

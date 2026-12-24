@@ -3,6 +3,9 @@
 // Rien de la montre n'est utilisé ici : le même fichier se rejoue sur un Mac ou sous Linux (TeeLineMontre-Reglages/essai).
 import Foundation
 
+/// Un moment à garder : le ou les chocs, et le son autour, en secondes, à l'horloge des capteurs.
+struct Moment { var chocs: [Double], debut: Double, fin: Double }
+
 /// Cherche les chocs nets dans l'accéléromètre : deux mesures qui se suivent (1,25 ms) et qui n'ont plus rien à voir.
 /// Une balle, un tapis, des mains qui claquent. Un geste rapide, lui, monte en douceur.
 /// Au repos, deux mesures qui se suivent diffèrent de 0,004 g (séance du 24 décembre) : un petit choc de putter se voit donc aussi.
@@ -22,16 +25,16 @@ final class ChocsNets {
         (seuil, fois, avant, apres) = doux ? (0.05, 12, 0.3, 0.4) : (1.5, 8, 1.0, 0.6)
     }
 
-    /// Les instants à écouter dans ce lot, chacun avec le début et la fin du son à garder.
-    func chercher(_ lot: [Extraits.Accel]) -> [(debut: Double, fin: Double)] {
+    /// Les moments à écouter dans ce lot.
+    func chercher(_ lot: [Extraits.Accel]) -> [Moment] {
         verrou.lock(); defer { verrou.unlock() }
-        var trouves: [(debut: Double, fin: Double)] = []
+        var trouves: [Moment] = []
         for a in lot {
             defer { derniere = a }
             guard let p = derniere, a.t > p.t, a.t - p.t < 0.05 else { continue }
             let x = a.x - p.x, y = a.y - p.y, z = a.z - p.z
             let saut = (x * x + y * y + z * z).squareRoot()
-            if saut >= seuil, saut >= fois * bruit { trouves.append((a.t - avant, a.t + apres)) }
+            if saut >= seuil, saut >= fois * bruit { trouves.append(Moment(chocs: [a.t], debut: a.t - avant, fin: a.t + apres)) }
             bruit = max(0.002, bruit + (min(saut, 4 * bruit) - bruit) / 200)   // un quart de seconde de mémoire
         }
         return trouves
@@ -44,8 +47,24 @@ final class Sons {
         let debut: Double          // instant de la première valeur, en secondes, même horloge que les capteurs
         let cadence: Double        // valeurs par seconde
         let valeurs: [Int16]
+        var chocs: [Double] = []   // les chocs que les capteurs ont vus dans un morceau gardé
         var fin: Double { debut + Double(valeurs.count) / cadence }
         var plusFort: Int { valeurs.reduce(0) { max($0, abs(Int($1))) } }
+
+        /// Secondes entre un choc et son bruit (la valeur du milieu s'il y en a plusieurs) : presque rien quand le micro et les capteurs sont à la même heure.
+        var ecart: Double? {
+            let tous = chocs.compactMap(ecart).sorted()
+            return tous.isEmpty ? nil : tous[tous.count / 2]
+        }
+
+        /// Le bruit est cherché à moins d'un quart de seconde du choc.
+        private func ecart(de choc: Double) -> Double? {
+            let milieu = Int((choc - debut) * cadence), quart = Int(cadence / 4), i = max(1, milieu - quart), j = min(valeurs.count, milieu + quart)
+            guard j - i > 1000 else { return nil }
+            let sauts = (i..<j).map { abs(Int(valeurs[$0]) - Int(valeurs[$0 - 1])) }, fort = sauts.max()!
+            guard fort > 20 * (sauts.reduce(0, +) / sauts.count + 1) || fort > 10_000, let k = sauts.firstIndex(where: { $0 > fort / 3 }) else { return nil }
+            return debut + Double(i + k) / cadence - choc
+        }
     }
 
     static let memoire = 20.0      // secondes
@@ -54,7 +73,7 @@ final class Sons {
 
     private let verrou = NSLock()
     private var recents: [Morceau] = []
-    private var voulus: [(debut: Double, fin: Double)] = []
+    private var voulus: [Moment] = []
 
     func remettreAZero() {
         verrou.lock(); defer { verrou.unlock() }
@@ -70,16 +89,17 @@ final class Sons {
         while let p = recents.first, p.fin < limite || p.fin < m.fin - 2 * Sons.memoire { recents.removeFirst() }
     }
 
-    /// Demande de garder le son d'un moment à un autre. Deux moments qui se touchent n'en font qu'un.
-    func garder(_ moments: [(debut: Double, fin: Double)]) {
+    /// Demande de garder le son de ces moments. Deux moments qui se touchent n'en font qu'un.
+    func garder(_ moments: [Moment]) {
         verrou.lock(); defer { verrou.unlock() }
         for m in moments {
             guard var d = voulus.last, m.debut <= d.fin else { voulus.append(m); continue }
             d.fin = max(d.fin, m.fin)
+            if let c = m.chocs.first, c - (d.chocs.last ?? -.infinity) > 0.3 { d.chocs.append(c) }
             if d.fin - d.debut > Sons.dureeMax {
                 let coupe = d.debut + Sons.dureeMax
-                voulus[voulus.count - 1] = (d.debut, coupe)
-                voulus.append((coupe, d.fin))
+                voulus[voulus.count - 1].fin = coupe
+                voulus.append(Moment(chocs: m.chocs, debut: coupe, fin: d.fin))
             } else {
                 voulus[voulus.count - 1] = d
             }
@@ -93,7 +113,7 @@ final class Sons {
         var prets: [Morceau] = []
         while let v = voulus.first, tout || maintenant > v.fin + 4 || (maintenant > v.fin + 1 && (recents.last?.fin ?? 0) >= v.fin) {
             voulus.removeFirst()
-            if let m = couper(v.debut, v.fin) { prets.append(m) }
+            if var m = couper(v.debut, v.fin) { m.chocs = v.chocs; prets.append(m) }
         }
         return prets
     }
