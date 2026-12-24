@@ -183,7 +183,7 @@ test('captures des autres écrans : accueil, liste des parcours, compte, carte d
   await page.goto(CHEMIN);
   await expect(page.locator('#pickList .hL').first()).toBeVisible();
   await capture(page, 'ecrans/1-accueil.png');
-  await page.getByRole('button', { name: /^Les parcours/ }).first().click();
+  await page.getByRole('button', { name: /^Parcours/ }).first().click();
   await page.waitForTimeout(600);
   await capture(page, 'ecrans/2-liste-des-parcours.png');
   await page.goto(CHEMIN);

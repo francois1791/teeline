@@ -14,5 +14,5 @@ test('accueil laissé ouvert 26 heures : « Reprendre » part avec la partie san
   await page.clock.install(); await ouvrirParcours(page, 'phare'); await demarrerPartie(page); await gps(page, versLatLon('phare', pts[1])); await coup(page);
   await page.goto('about:blank'); await page.goto(CHEMIN); const un = page.locator('#pickList .hL').first();
   await expect(un).toHaveAttribute('aria-label', /Reprendre la partie/); await page.waitForTimeout(800);
-  await dormir(page, J); await expect(un).toHaveText('Les parcours'); await un.click(); await expect(page.locator('#pickAll')).toBeVisible(); sansErreur(journal);
+  await dormir(page, J); await expect(un).toHaveText('Parcours'); await un.click(); await expect(page.locator('#pickAll')).toBeVisible(); sansErreur(journal);
 });

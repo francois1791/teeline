@@ -62,7 +62,7 @@ test('sans compte : la fiche d\'un coup ne propose pas de club', async ({ page, 
 
 test('favoris : on glisse une ligne, l\'étoile la range en tête de liste ; elle y reste, et on peut l\'enlever', async ({ page, journal }) => {
   await page.goto(CHEMIN);
-  await mot(page, 'Les parcours').click();
+  await mot(page, 'Parcours').click();
   const ligne = page.locator('#pickAll .hRow[data-g]').filter({ visible: true }).first();
   await expect(ligne).toBeVisible();
   const id = await ligne.getAttribute('data-g');

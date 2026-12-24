@@ -66,9 +66,9 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await expect(page.locator('#accMoi')).toContainText('Membre');
   const [u] = await faux.sql(`select u.id, p.pseudo, p.type_compte::text t from auth.users u join public.profils p on p.id = u.id where u.email = 'lea.martin@test.invalid'`);
   expect(u, 'compte et profil créés dans la base').toMatchObject({ pseudo: 'Lea', t: 'gratuit' });
-  // l'accueil a maintenant « Statistiques », sous « Les parcours »
+  // l'accueil a maintenant « Statistiques », sous « Parcours »
   await page.locator('#accX').click();
-  await expect.poll(() => page.locator('#pickList .hL').evaluateAll(n => n.map(e => e.getAttribute('aria-label')))).toEqual(['Les parcours', 'Statistiques', 'Découvrir']);
+  await expect.poll(() => page.locator('#pickList .hL').evaluateAll(n => n.map(e => e.getAttribute('aria-label')))).toEqual(['Parcours', 'Statistiques', 'Découvrir']);
   sansErreur(journal);
 });
 
@@ -188,7 +188,7 @@ test('déconnexion : la partie du compte disparaît de l\'écran ; elle revient 
   await page.locator('#accOut').click();
   await expect(page.locator('#accIn')).toBeVisible();
   await page.locator('#accX').click();
-  await expect(mot(page, 'Les parcours')).toBeVisible();
+  await expect(mot(page, 'Parcours')).toBeVisible();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
   await expect(mot(page, 'Statistiques')).toHaveCount(0);
   // reconnexion avec le code
@@ -278,7 +278,7 @@ test('serveur en panne, app laissée ouverte : nouvel essai après 1, puis 5, pu
   faux.panne = true;
   await page.clock.install();
   await page.goto(CHEMIN);
-  await expect(mot(page, 'Les parcours')).toBeVisible();
+  await expect(mot(page, 'Parcours')).toBeVisible();
   const envois = () => faux.journal.appels.filter(a => a === 'rpc enregistrer_partie').length;
   // avance l'horloge de la page et laisse les réponses arriver
   const avancer = async s => { await page.clock.runFor(s * 1000); await page.waitForTimeout(400); };

@@ -23,7 +23,7 @@ test.describe('avec les mouvements', () => {
     // la place des mots au premier instant où les réglages ont disparu
     await page.evaluate(() => { new MutationObserver((_, o) => { if (document.getElementById('acc').hidden) { o.disconnect(); requestAnimationFrame(() => { window.__la = [...document.querySelectorAll('#pickList .hL .hT')].map(e => [e.textContent, Math.round(e.getBoundingClientRect().top), getComputedStyle(e).opacity]); }); } }).observe(document.getElementById('acc'), { attributes: true }); });
     await page.locator('#accX').click(); await page.waitForFunction(() => window.__la);
-    const la = await page.evaluate(() => window.__la); expect(la.map(x => x[0])).toEqual(['Les parcours', 'Statistiques', 'Découvrir']); expect(la.map(x => x[2])).toEqual(['1', '1', '1']);
+    const la = await page.evaluate(() => window.__la); expect(la.map(x => x[0])).toEqual(['Parcours', 'Statistiques', 'Découvrir']); expect(la.map(x => x[2])).toEqual(['1', '1', '1']);
     await page.waitForTimeout(900); expect(await mots(page)).toEqual(la.map(x => x.slice(0, 2)));
     sansErreur(journal);
   });

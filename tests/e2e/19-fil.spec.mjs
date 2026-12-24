@@ -21,11 +21,11 @@ test.describe('premier lancement', () => {
     await expect(page.locator('#acc.bv')).toBeVisible();
     await page.getByRole('button', { name: 'Jouer sans compte' }).click();
     await expect(page.locator('#acc')).toBeHidden();
-    await expect.poll(() => mots(page)).toEqual(['Découvrir', 'Les parcours']);
+    await expect.poll(() => mots(page)).toEqual(['Découvrir', 'Parcours']);
     await page.reload();
     await expect(page.locator('#pickList .hL').first()).toBeVisible();
     await expect(page.locator('#acc')).toBeHidden();
-    await mot(page, 'Les parcours').click();
+    await mot(page, 'Parcours').click();
     await expect(page.locator('#pickAll .hTi')).toBeVisible();
     await page.goto('about:blank'); await page.goto(CHEMIN);
     await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('tee.bienvenue')))).toBe(2);
@@ -40,7 +40,7 @@ test.describe('premier lancement', () => {
     await page.locator('#accSend').click();
     await page.locator('#accCode').fill('123456');
     await expect(page.locator('#acc')).toBeHidden();
-    await expect.poll(() => mots(page)).toEqual(['Découvrir', 'Les parcours', 'Statistiques']);
+    await expect.poll(() => mots(page)).toEqual(['Découvrir', 'Parcours', 'Statistiques']);
     const [p] = await faux.sql('select p.pseudo from public.profils p join auth.users u on u.id = p.id where u.email = $1', ['nina@test.invalid']);
     expect(p.pseudo).toBe('Nina');
     sansErreur(journal);
@@ -64,7 +64,7 @@ test.describe('le retour du pouce', () => {
   for (const calme of [true, false]) test(`${calme ? 'moins d\'animations' : 'animé'} : de la liste à l'accueil, et des réglages page par page ; un petit geste ne fait rien`, async ({ page, journal }) => {
     await page.emulateMedia({ reducedMotion: calme ? 'reduce' : 'no-preference' });
     await ouvrirAccueil(page); await page.waitForTimeout(1000);
-    await mot(page, 'Les parcours').click();
+    await mot(page, 'Parcours').click();
     await expect(page.locator('#pickAll')).toBeVisible(); await page.waitForTimeout(1300);
     await tirer(page, 40); await page.waitForTimeout(500);
     await expect(page.locator('#pickAll'), 'lâché avant le cran : la page reste').toBeVisible();

@@ -17,14 +17,14 @@ const affiches = async page => (await page.locator('#pickAll .hRow[data-g]').eva
 const mot = (page, nom) => page.locator('#pickList').getByRole('button', { name: nom, exact: true });
 async function ouvrirListe(page) {
   await ouvrirAccueil(page);
-  await mot(page, 'Les parcours').click();
+  await mot(page, 'Parcours').click();
   await expect(page.getByRole('searchbox', { name: 'Chercher un parcours' })).toBeVisible();
 }
 
 test('l\'accueil s\'ouvre sans erreur, en texte, sans charger de carte', async ({ page, journal }) => {
   await ouvrirAccueil(page);
   const lignes = page.locator('#pickList .hL');
-  expect(await lignes.evaluateAll(n => n.map(e => e.getAttribute('aria-label'))), 'deux mots sur la ligne, sans compte et sans partie').toEqual(['Les parcours', 'Découvrir']);
+  expect(await lignes.evaluateAll(n => n.map(e => e.getAttribute('aria-label'))), 'deux mots sur la ligne, sans compte et sans partie').toEqual(['Parcours', 'Découvrir']);
   await page.waitForTimeout(1500);
   const cartes = journal.requetes.filter(u => /data(-\w+)?\.json|lidar\//.test(u));
   expect(cartes, 'aucune donnée de parcours avant le choix').toEqual([]);
@@ -201,7 +201,7 @@ test('premier lancement : « Découvrir » explique l\'app, sujet par sujet (à 
 
 test('« Précédent » du téléphone ferme la liste ou Découvrir et ramène à l\'accueil ; « Suivant » les rouvre (P-11)', async ({ page, journal }) => {
   await ouvrirAccueil(page);
-  for (const [nom, id] of [['Les parcours', '#pickAll'], ['Découvrir', '#pickDec']]) {
+  for (const [nom, id] of [['Parcours', '#pickAll'], ['Découvrir', '#pickDec']]) {
     await mot(page, nom).click();
     await expect(page.locator(id)).toBeVisible();
     await page.goBack();
@@ -235,7 +235,7 @@ test('un parcours choisi dans la liste : la flèche ramène à la liste, telle q
   await page.waitForTimeout(700);
   await page.goBack();
   await expect(page.locator('#pickAll')).toBeHidden({ timeout: 5000 });
-  await expect(mot(page, 'Les parcours')).toBeVisible();
+  await expect(mot(page, 'Parcours')).toBeVisible();
   sansErreur(journal);
 });
 
