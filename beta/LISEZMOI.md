@@ -457,3 +457,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Racine v146.
 - **Lot 141 · « Parcours »** (24 décembre 2026, demande de francois) : le mot « Les parcours » devient « Parcours » sur l'accueil, en titre de la liste et dans Découvrir. Quand les statistiques sont vides, le bouton dit « Choisir un parcours ».
   - Cache v160. App principale pas encore basculée.
+- **Lot 142 · Pages Crédits et Confidentialité** (24 décembre 2026) : trois phrases corrigées dans les cinq langues. Rien ne change dans le jeu.
+  - Confidentialité : le pseudo de départ est le début de l'adresse email.
+  - Crédits : deux logiciels de l'app iPhone sont ajoutés, ion-ios-geolocation (MIT) et Apache Cordova (Apache 2.0), ici et dans `LICENCES-TIERS.md`. Pour les cartes de score, la page dit seulement que la carte du club fait foi.
+  - `DONNEES.md` : une ligne pour le relief et les photos hors de France.
+  - Cache v161. Mêmes pages dans l'app principale, racine v147.
