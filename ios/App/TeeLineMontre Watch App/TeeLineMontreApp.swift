@@ -14,13 +14,17 @@ struct TeeLineMontreApp: App {
     }
 }
 
-extension Color { static let tee = Color(red: 0.886, green: 0.314, blue: 0.165) }
+extension Color {
+    static let tee = Color(red: 0.886, green: 0.314, blue: 0.165)
+    static let gris = Color(white: 0.2), discret = Color(white: 0.13), stop = Color(red: 0.42, green: 0.08, blue: 0.08)
+}
 
 /// Écran de l'outil de mesure. Ce ne sont pas les écrans de l'app : ceux-là seront choisis sur planches.
 /// Une seule règle : ce qu'il faut faire et les boutons de réponse tiennent sans faire défiler. Le reste (capteurs, batterie) est plus bas.
 struct EcranEnregistreur: View {
     @EnvironmentObject var enr: Enregistreur
     @State private var confirmer = false
+    private let marge: CGFloat = 4      // l'écran est arrondi : rien ne touche le bord
 
     var body: some View {
         ScrollViewReader { defile in
@@ -28,6 +32,7 @@ struct EcranEnregistreur: View {
                 VStack(alignment: .leading, spacing: 5) {
                     if enr.enCours { enMarche.id("haut") } else { accueil }
                 }
+                .padding(.horizontal, marge)
             }
             .onChange(of: enr.bloc) { withAnimation { defile.scrollTo("haut", anchor: .top) } }
         }
@@ -51,7 +56,7 @@ struct EcranEnregistreur: View {
         depart(.libre)
         titre("CHEZ TOI, AVEC LE SON")
         depart(.putt)
-        Button("Renvoyer les fichiers") { enr.renvoyerTout() }.padding(.top, 8)
+        Button("Renvoyer les fichiers") { enr.renvoyerTout() }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)).padding(.top, 8)
         ligne("À ENVOYER", "\(enr.aEnvoyer)")
     }
 
@@ -63,7 +68,9 @@ struct EcranEnregistreur: View {
                 if enr.dejaFaite(s) { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.tee) }
                 else if s.minutes > 0 { Text("\(s.minutes) min").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) }
             }
+            .padding(.horizontal, 8)
         }
+        .buttonStyle(Plein(fond: .gris))
     }
 
     private func titre(_ t: String) -> some View {
@@ -102,8 +109,8 @@ struct EcranEnregistreur: View {
         }
 
         etat
-        if enr.bloc > 1 { Button("Revenir au bloc \(enr.bloc - 1)") { enr.changerDeBloc(-1) } }
-        Button("Arrêter") { confirmer = true }.tint(.red)
+        if enr.bloc > 1 { Button("Revenir au bloc \(enr.bloc - 1)") { enr.changerDeBloc(-1) }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)) }
+        Button("Arrêter") { confirmer = true }.buttonStyle(Plein(fond: .stop))
     }
 
     /// Ce qu'il faut faire, puis la question. Quand toutes les balles ont leur réponse, le bouton du bloc suivant prend la place des réponses.
@@ -115,8 +122,7 @@ struct EcranEnregistreur: View {
             if let p = b.prochaine(faites) { Text(p).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.tee).lineLimit(1).minimumScaleFactor(0.8) }
         }
         if b.reponses.isEmpty {
-            Text(b.combien).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.tee)
-            if b.calage { calage }
+            if b.calage { calage } else { Text(b.combien).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.tee) }
             Button("Bloc suivant") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .tee))
         } else {
             Text(fini ? "C'est tout pour ce bloc" : b.question).font(.system(size: 13)).foregroundStyle(.secondary)
@@ -126,20 +132,20 @@ struct EcranEnregistreur: View {
                 HStack(spacing: 4) {
                     ForEach(b.reponses.indices, id: \.self) { i in
                         Button(b.reponses[i]) { enr.repondre(i) }
-                            .buttonStyle(Plein(fond: enr.dernierChoix == i ? .tee : Color(white: 0.2), taille: taille(b.reponses)))
+                            .buttonStyle(Plein(fond: enr.dernierChoix == i ? .tee : .gris, taille: taille(b.reponses)))
                     }
                 }
             }
             HStack(spacing: 4) {
-                if faites > 0 { Button("Effacer") { enr.effacerLaReponse() }.buttonStyle(Plein(fond: Color(white: 0.13), hauteur: 32, taille: 13)) }
-                if !fini { Button("Bloc suivant") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: Color(white: 0.13), hauteur: 32, taille: 13)) }
+                if faites > 0 { Button("Effacer") { enr.effacerLaReponse() }.buttonStyle(Plein(fond: .discret, hauteur: 32, taille: 13)) }
+                if !fini { Button("Bloc suivant") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .discret, hauteur: 32, taille: 13)) }
             }
         }
     }
 
     /// La même taille pour toutes les réponses d'une ligne : celle que permet la plus longue.
     private func taille(_ reponses: [String]) -> CGFloat {
-        let place = (WKInterfaceDevice.current().screenBounds.width - 17) / CGFloat(reponses.count) - 8
+        let n = CGFloat(reponses.count), place = (WKInterfaceDevice.current().screenBounds.width - 2 * marge - 4 * (n - 1)) / n - 8
         return min(17, place / (0.6 * CGFloat(max(2, reponses.map(\.count).max() ?? 2))))
     }
 
@@ -195,7 +201,7 @@ struct EcranEnregistreur: View {
         case .refuse: ligne("SON", "refusé")
         case .coupe:
             ligne("SON", "coupé")
-            Button("Relancer le son") { enr.relancerLeSon() }.tint(.orange)
+            Button("Relancer le son") { enr.relancerLeSon() }.buttonStyle(Plein(fond: .gris, hauteur: 36, taille: 14))
         }
         ligne("CAPTEURS", enr.capteurs)
         if enr.seance.gps { ligne("GPS", enr.points == 0 ? "—" : "\(enr.points) pts · ±\(Int(enr.precision)) m") }

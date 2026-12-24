@@ -55,7 +55,7 @@ enum Seance: String, CaseIterable {
     var gps: Bool { self == .practice || self == .libre }
 
     var fiche: [Bloc] {
-        // Un claquement de mains fait un choc et un bruit au même instant.
+        // Un claquement de mains fait un choc et un bruit au même instant. La consigne dit déjà combien : l'écran montre à la place si le son est calé.
         let mains = Bloc(club: "Tes mains", quoi: "Tape 3 fois dans tes mains, lentement", combien: "3 fois", calage: true)
         switch self {
         case .green:

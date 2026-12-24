@@ -38,7 +38,8 @@ Le journal (`journal.csv` : heure, genre, valeurs), ce qui est nouveau :
 | `horloge` | la montre, la dernière mesure des capteurs, la dernière valeur du micro : la même horloge, qui s'arrête quand la montre dort |
 
 Tous les instants sont en secondes, à l'horloge des capteurs. Dans un simulateur, `Faux.swift` invente des coups et leur bruit : `SIMCTL_CHILD_ESSAI=contact:6:5` ouvre
-la fiche « contact » au bloc 6 avec 5 réponses déjà données, `SIMCTL_CHILD_ARRET=45` arrête la séance au bout de 45 secondes.
+la fiche « contact » au bloc 6 avec 5 réponses déjà données, `SIMCTL_CHILD_ARRET=45` arrête la séance au bout de 45 secondes. `essai/ecrans.sh` s'en sert pour
+photographier tous les écrans, sur la petite et la grande montre, et jouer deux séances entières.
 
 Essai de la capture, sur un Mac, sans la montre (séances inventées et vrais fichiers) : la commande est en tête de `essai/main.swift`.
 
