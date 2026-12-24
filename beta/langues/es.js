@@ -62,7 +62,7 @@ TeeL.dico('es', {
 'Crédits et licences': 'Créditos y licencias',
 'Oui, nouvelle partie': 'Sí, nueva vuelta',
 'mètres': 'metros',
-'Les parcours': 'Campos',
+'Parcours': 'Campos',
 'Découvrir': 'Descubrir',
 'Abandonner ?': '¿Abandonar?',
 'Reprendre la partie, {0}, trou': 'Reanudar la vuelta, {0}, hoyo',

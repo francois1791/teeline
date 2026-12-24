@@ -61,7 +61,7 @@ TeeL.dico('de', {
 'Crédits et licences': 'Credits und Lizenzen',
 'Oui, nouvelle partie': 'Ja, neue Runde',
 'mètres': 'Meter',
-'Les parcours': 'Golfplätze',
+'Parcours': 'Golfplätze',
 'Découvrir': 'Entdecken',
 'Abandonner ?': 'Runde abbrechen?',
 'Reprendre la partie, {0}, trou': 'Runde fortsetzen, {0}, Loch',

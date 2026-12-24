@@ -455,3 +455,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `LICENSE`, `README.md`, `DONNEES.md`, `package.json` ; Crédits, Mentions légales et Conditions dans les cinq langues.
   - Crédits : le texte de la licence MIT reste affiché, avec les logiciels tiers qui l'exigent (three.js, supabase-js, Capacitor).
   - Racine v146.
+- **Lot 141 · « Parcours »** (24 décembre 2026, demande de francois) : le mot « Les parcours » devient « Parcours » sur l'accueil, en titre de la liste et dans Découvrir. Quand les statistiques sont vides, le bouton dit « Choisir un parcours ».
+  - Cache v160. App principale pas encore basculée.
