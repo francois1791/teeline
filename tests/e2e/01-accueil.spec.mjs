@@ -135,7 +135,7 @@ test('liste des parcours : recherche par nom, ville ou région, accents et majus
   await champ.fill('zzz');
   await expect(page.locator('#pickAll .hRow[data-g]')).toHaveCount(0);
   await expect(page.locator('#pickAll')).toContainText('Aucun parcours');
-  await expect(page.locator('#pickAll .hFoot')).toContainText(`0 SUR ${NB}`);
+  await expect(page.locator('#pickAll .hAsk')).toHaveText('Demander ce parcours');
   // texte effacé : la liste complète revient ; puis on choisit un parcours trouvé par la recherche
   await champ.fill('');
   await expect(page.locator('#pickAll .hRow.hPy')).toHaveCount(PAYS.length);
