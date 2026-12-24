@@ -451,3 +451,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `suivre()` : la fenêtre qui a joué en dernier a raison, l'autre reprend sa partie dès qu'elle change ou qu'on y revient. Une partie quittée dans une fenêtre se ferme dans l'autre.
   - `vip.js` : une copie abîmée des drapeaux relevés n'empêche plus un golf de s'ouvrir.
   - Racine v145.
+- **Lot 140 · Licence du code** (24 décembre 2026) : le code passe de la licence MIT à « tous droits réservés », au nom de FLS. Les versions déjà publiées restent sous MIT ; les fichiers de parcours et les cartes de score restent sous ODbL.
+  - `LICENSE`, `README.md`, `DONNEES.md`, `package.json` ; Crédits, Mentions légales et Conditions dans les cinq langues.
+  - Crédits : le texte de la licence MIT reste affiché, avec les logiciels tiers qui l'exigent (three.js, supabase-js, Capacitor).
+  - Racine v146.

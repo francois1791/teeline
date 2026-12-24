@@ -117,8 +117,8 @@ TEXTES={
    'Tee Line es una aplicación independiente. No está vinculada a ninguno de los clubes mostrados, y ninguno la patrocina. Los nombres de los clubes y de los campos solo sirven para designar los lugares.',
  'Licence de Tee Line':
    'Licencia de Tee Line',
- '<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.':
-   '<b>El código</b> de Tee Line es libre, bajo licencia MIT. © {0}.',
+ "<b>Le code</b> de Tee Line est protégé par le droit d'auteur. © {0}, tous droits réservés. Il ne peut pas être copié, modifié ou redistribué sans accord écrit.":
+   '<b>El código</b> de Tee Line está protegido por derechos de autor. © {0}, todos los derechos reservados. No se puede copiar, modificar ni redistribuir sin autorización escrita.',
  "<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l'île Maurice n'est pas compris dans ce partage.":
    '<b>Los archivos de los campos</b> de Tee Line se comparten bajo la licencia {0}, la de OpenStreetMap: puede reutilizarlos citando las fuentes y compartiendo sus propias mejoras bajo la misma licencia. Son de libre acceso en teeline.eu, un archivo por campo. Para recibir la lista, escríbanos. El relieve de Mauricio no está incluido.',
  'Logiciels libres utilisés':
@@ -129,8 +129,10 @@ TEXTES={
    '<b>supabase-js</b> (conexión con el servidor de cuentas). © 2020 Supabase. Licencia MIT. Contiene <b>tslib</b>, © Microsoft Corporation, licencia 0BSD.',
  '<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.':
    '<b>Capacitor</b> (app para iPhone). © 2017-present Drifty Co. Licencia MIT.',
- 'Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :':
-   'El texto de la licencia MIT es el mismo que el que se muestra en «Licencia de Tee Line». Licencia 0BSD:',
+ 'Licence MIT :':
+   'Licencia MIT:',
+ 'Licence 0BSD :':
+   'Licencia 0BSD:',
  'Polices':
    'Tipografías',
  'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
@@ -177,8 +179,8 @@ TEXTES={
    '<b>Las cuentas y las vueltas</b> las aloja Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513, en servidores situados en París. {0}.',
  'Propriété intellectuelle':
    'Propiedad intelectual',
- 'Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.':
-   'El código de Tee Line es libre (licencia MIT) y los archivos de los campos se comparten bajo licencia ODbL. El detalle de las fuentes y de las licencias está en los <a href="credits.html">Créditos</a>.',
+ 'Le code de Tee Line est protégé par le droit d\'auteur, tous droits réservés. Les fichiers de parcours, eux, sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.':
+   'El código de Tee Line está protegido por derechos de autor, todos los derechos reservados. Los archivos de los campos, en cambio, se comparten bajo licencia ODbL. El detalle de las fuentes y de las licencias está en los <a href="credits.html">Créditos</a>.',
  'Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.':
    'El nombre «Tee Line» y su logotipo designan esta aplicación: le rogamos que no los utilice para otra app sin autorización.',
  'Exactitude des cartes':
@@ -315,8 +317,8 @@ TEXTES={
    'Lo que no está permitido',
  "Chercher à accéder aux données d'autres joueurs, perturber le service, ou envoyer de faux relevés.":
    'Intentar acceder a los datos de otros jugadores, perturbar el servicio o enviar mediciones falsas.',
- 'Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.':
-   'El código y los archivos de los campos, en cambio, son libres: sus licencias están en los <a href="credits.html">Créditos</a>.',
+ 'Copier ou redistribuer le code de l\'app sans accord écrit. Les fichiers de parcours, eux, sont libres : leur licence est dans les <a href="credits.html">Crédits</a>.':
+   'Copiar o redistribuir el código de la app sin autorización escrita. Los archivos de los campos, en cambio, son libres: su licencia está en los <a href="credits.html">Créditos</a>.',
  'Disponibilité et responsabilité':
    'Disponibilidad y responsabilidad',
  "Tee Line est fournie telle quelle. L'éditeur fait de son mieux pour qu'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s'interrompre, changer ou s'arrêter.":

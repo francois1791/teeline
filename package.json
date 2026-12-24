@@ -2,6 +2,7 @@
   "name": "tee-line",
   "private": true,
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "description": "Tee Line : l'app web (sans étape de build) et son emballage iPhone avec Capacitor.",
   "type": "module",
   "scripts": {

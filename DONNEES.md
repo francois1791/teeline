@@ -1,6 +1,6 @@
 # Données de Tee Line : sources et licences
 
-Le code de Tee Line est sous licence MIT (fichier `LICENSE`). Ce fichier-ci parle des **données** : les parcours, le relief, les cartes de score.
+Le code de Tee Line est © FLS, tous droits réservés (fichier `LICENSE`). Ce fichier-ci parle des **données** : les parcours, le relief, les cartes de score.
 
 ## Ce qui est partagé, et sous quelle licence
 
