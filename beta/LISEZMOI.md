@@ -447,3 +447,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `beta/bascule.py` écrit `app.html` et ne touche plus à la vitrine ; `outils/www.mjs` en fait la page de l'app iPhone et Android. Le contrôle « Vitrine protégée » (GitHub) refuse une PR qui change la vitrine sans le dire.
   - Crédits : les fichiers de parcours sont « en accès libre sur teeline.eu ».
   - Racine v143.
+- **Lot 139 · Tee Line ouvert deux fois** (24 décembre 2026, chasse aux bugs de 0 h 47) : quand la même partie était ouverte dans deux fenêtres du même téléphone (l'app installée et un onglet, ou deux onglets), la première écrivait son ancienne partie par-dessus la plus récente et des coups étaient perdus.
+  - `suivre()` : la fenêtre qui a joué en dernier a raison, l'autre reprend sa partie dès qu'elle change ou qu'on y revient. Une partie quittée dans une fenêtre se ferme dans l'autre.
+  - `vip.js` : une copie abîmée des drapeaux relevés n'empêche plus un golf de s'ouvrir.
+  - Racine v145.

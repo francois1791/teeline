@@ -2902,10 +2902,16 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 24 h) */
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
-function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
+/* Tee Line ouvert deux fois sur le même téléphone (l'app installée et un onglet, deux onglets) : les deux fenêtres partagent la partie gardée.
+   Celle qui a joué en dernier a raison ; l'autre reprend sa partie, au lieu d'écrire l'ancienne par-dessus et de perdre des coups. */
+function suivre(){if(REV||!G)return;const g=load();if(!g||!(g.vu>(G.vu||0)))return;
+  G=g;G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(mode==='game'){if(MES.on)mesCloseNow();showHole();}}
+function majReprendre(){if(REV)return;suivre();if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
   if(mode==='menu'){G=load();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(mode==='menu')majReprendre();else suivre();});
+addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
+  else if(e.newValue===null){if(mode==='game'&&G){G=null;showMenu();}}else suivre();}); // null : la partie a été quittée dans l'autre fenêtre
 // message quand une partie en cours va être remplacée
 const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
 const GL=()=>(G&&G.nb)||NH; // trous à jouer
