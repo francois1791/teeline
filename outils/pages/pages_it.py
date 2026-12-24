@@ -103,8 +103,8 @@ TEXTES={
    '<b>Germania.</b> Nella Renania Settentrionale-Vestfalia, il rilievo, gli alberi e la foto aerea usata per controllare i tracciati provengono da {0}, dati aperti pubblicati con licenza {1}. In Baviera, provengono dalla {2} (www.geodaten.bayern.de), con licenza {3}; Tee Line ne ricava le curve di livello, le scarpate e l’altezza degli alberi. Nel Brandeburgo, provengono da {4} (Landesvermessung und Geobasisinformation Brandenburg), con licenza {5}. Nel Baden-Württemberg, provengono dal {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), con la stessa licenza. Nel Meclemburgo-Pomerania Anteriore, provengono da {7} (© GeoBasis-DE/M-V 2026), con licenza {8}. Nello Schleswig-Holstein, provengono dal {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), con la stessa licenza. In Bassa Sassonia, provengono dal {10} (LGLN (2026), CC BY 4.0), con la stessa licenza. In Sassonia, provengono dal {11} (GeoSN), con licenza {12}. Nella Renania-Palatinato, provengono dal {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, dati trasformati), con la stessa licenza. Sono trasformati allo stesso modo.',
  'Cartes de score':
    'Scorecard',
- 'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
-   'Il par, gli handicap e le lunghezze delle buche provengono dagli scorecard pubblicati dai circoli. Per alcuni campi sono stati presi da annuari di golf, in attesa dello scorecard del circolo. La fonte di ogni scorecard è indicata nelle fonti del campo.',
+ 'Le par, les handicaps et les longueurs des trous viennent des cartes de score. En cas de différence, la carte du club fait foi.':
+   'Il par, gli handicap e le lunghezze delle buche provengono dagli scorecard. In caso di differenze, fa fede lo scorecard del circolo.',
  "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'app.":
    'Un errore su un campo? Scriva a {0}, oppure usi «Segnala un problema» nell’app.',
  'Vent':
@@ -129,10 +129,16 @@ TEXTES={
    '<b>supabase-js</b> (collegamento con il server degli account). © 2020 Supabase. Licenza MIT. Contiene <b>tslib</b>, © Microsoft Corporation, licenza 0BSD.',
  '<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.':
    '<b>Capacitor</b> (app per iPhone). © 2017-present Drifty Co. Licenza MIT.',
+ "<b>ion-ios-geolocation</b> (position dans l'app iPhone). © 2025 Ionic. Licence MIT.":
+   '<b>ion-ios-geolocation</b> (posizione nell’app per iPhone). © 2025 Ionic. Licenza MIT.',
+ "<b>Apache Cordova</b> (une partie, reprise par Capacitor dans l'app iPhone). © The Apache Software Foundation. Licence Apache 2.0.":
+   '<b>Apache Cordova</b> (una parte, inclusa da Capacitor nell’app per iPhone). © The Apache Software Foundation. Licenza Apache 2.0.',
  'Licence MIT :':
    'Licenza MIT:',
  'Licence 0BSD :':
    'Licenza 0BSD:',
+ 'Licence Apache 2.0 :':
+   'Licenza Apache 2.0:',
  'Polices':
    'Font',
  'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
@@ -216,8 +222,8 @@ TEXTES={
    '<b>Un identificativo tecnico fornito da Apple</b>, se sceglie «Continua con Apple» nell’app per iPhone. Serve soltanto a riconoscerLa. Apple ce lo trasmette insieme al Suo indirizzo e-mail, oppure con un indirizzo di inoltro se nasconde il Suo. Non Le chiediamo il nome e non riceviamo mai la Sua password Apple.',
  'Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.':
    'Se sceglie «Continua con Apple», Apple sa che Lei utilizza Tee Line. Se nasconde il Suo indirizzo, Apple inoltra anche le e-mail che Le inviamo. Apple applica allora la propria informativa sulla privacy. I Suoi giri e la Sua posizione non vengono inviati ad Apple.',
- '<b>Votre pseudo</b>, si vous en choisissez un.':
-   '<b>Il Suo nickname</b>, se ne sceglie uno.',
+ '<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.':
+   '<b>Il Suo nickname</b>: all’inizio, la prima parte del Suo indirizzo e-mail, o «Giocatore» se Apple nasconde il Suo indirizzo. Può cambiarlo quando vuole.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':
    '<b>Il tipo di account</b> (membro o contributore VIP).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":

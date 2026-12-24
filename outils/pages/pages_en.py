@@ -99,8 +99,8 @@ TEXTES={
    '<b>Germany.</b> In North Rhine-Westphalia, the relief, the trees and the aerial photographs used to check the layouts come from {0}, open data published under the {1} licence. In Bavaria, they come from the {2} (www.geodaten.bayern.de), under the {3} licence; Tee Line derives the contour lines, banks and tree heights from them. In Brandenburg, they come from {4} (Landesvermessung und Geobasisinformation Brandenburg), under the {5} licence. In Baden-Württemberg, they come from the {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), under the same licence. In Mecklenburg-Vorpommern, they come from {7} (© GeoBasis-DE/M-V 2026), under the {8} licence. In Schleswig-Holstein, they come from the {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), under the same licence. In Lower Saxony, they come from the {10} (LGLN (2026), CC BY 4.0), under the same licence. In Saxony, they come from the {11} (GeoSN), under the {12} licence. In Rhineland-Palatinate, they come from the {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, data modified), under the same licence. They are processed in the same way.',
  'Cartes de score':
    'Scorecards',
- 'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
-   'Par, stroke indexes and hole lengths come from the scorecards published by the clubs. For a few courses, they were taken from golf directories until the club’s own card is available. The source of each scorecard is given in the course’s sources.',
+ 'Le par, les handicaps et les longueurs des trous viennent des cartes de score. En cas de différence, la carte du club fait foi.':
+   'Par, stroke indexes and hole lengths come from scorecards. If anything differs, the club’s own scorecard prevails.',
  "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'app.":
    'Spotted a mistake on a course? Write to {0}, or use “Report a problem” in the app.',
  'Vent':
@@ -125,10 +125,16 @@ TEXTES={
    '<b>supabase-js</b> (connection to the account server). © 2020 Supabase. MIT licence. It includes <b>tslib</b>, © Microsoft Corporation, 0BSD licence.',
  '<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.':
    '<b>Capacitor</b> (iPhone app). © 2017-present Drifty Co. MIT licence.',
+ "<b>ion-ios-geolocation</b> (position dans l'app iPhone). © 2025 Ionic. Licence MIT.":
+   '<b>ion-ios-geolocation</b> (location in the iPhone app). © 2025 Ionic. MIT licence.',
+ "<b>Apache Cordova</b> (une partie, reprise par Capacitor dans l'app iPhone). © The Apache Software Foundation. Licence Apache 2.0.":
+   '<b>Apache Cordova</b> (a part of it, included by Capacitor in the iPhone app). © The Apache Software Foundation. Apache 2.0 licence.',
  'Licence MIT :':
    'MIT licence:',
  'Licence 0BSD :':
    '0BSD licence:',
+ 'Licence Apache 2.0 :':
+   'Apache 2.0 licence:',
  'Polices':
    'Fonts',
  'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
@@ -210,8 +216,8 @@ TEXTES={
    '<b>Your email address</b>, only to sign you in to your account and to reply to your “Report a problem” messages. It is neither shown to other players nor used for advertising.',
  "<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.":
    '<b>A technical identifier provided by Apple</b>, if you choose “Continue with Apple” in the iPhone app. It is only used to recognise you. Apple sends it to us with your email address, or with a relay address if you hide yours. We do not ask for your name, and we never receive your Apple password.',
- '<b>Votre pseudo</b>, si vous en choisissez un.':
-   '<b>Your display name</b>, if you choose one.',
+ '<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.':
+   '<b>Your display name</b>: at first, the beginning of your email address, or “Player” if Apple hides your address. You can change it at any time.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':
    '<b>The account type</b> (member or VIP contributor).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
