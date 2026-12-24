@@ -1,21 +1,20 @@
-MIT License
-
 Copyright (c) 2026 FLS
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Tous droits réservés.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Le code de Tee Line (l'app web, les apps iPhone, Apple Watch et Android, le serveur et les outils) est protégé par
+le droit d'auteur. Sans accord écrit de FLS, il est interdit de le copier, de le modifier, de le redistribuer ou de
+s'en servir pour un autre produit. Utiliser l'app normalement, sur teeline.eu ou depuis une boutique d'applications,
+reste permis. Demandes : contact@teeline.eu
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Ce qui n'est pas concerné :
+- les versions publiées sous licence MIT avant ce changement restent sous licence MIT ;
+- les fichiers de parcours et les cartes de score restent partagés sous licence ODbL 1.0 (voir DONNEES.md) ;
+- les logiciels et polices tiers gardent leur propre licence (voir LICENCES-TIERS.md).
+
+---
+
+All rights reserved. The code of Tee Line may not be copied, modified, redistributed or used in another product
+without written permission from FLS. Versions published under the MIT licence before this change remain under the MIT
+licence. The course files and scorecards remain under the ODbL 1.0 (see DONNEES.md). Third-party software and fonts
+keep their own licences (see LICENCES-TIERS.md).

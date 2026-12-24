@@ -6,7 +6,7 @@
 
 Les pages sortent à la racine et dans beta/ (seul le chemin des polices change). Ne pas les corriger à la main :
 changer le texte ici, relancer, puis monter la version du cache (sw.js et beta/sw.js).
-Les textes de licence sont lus dans LICENSE et fonts/OFL.txt.
+Les textes de licence sont lus dans LICENSE (le nom du titulaire), LICENCES-TIERS.md (MIT) et fonts/OFL.txt.
 
 Les langues. Le français s'écrit ici, dans T('…') : c'est la référence. L'anglais est dans pages_en.py, rangé par
 texte français, comme beta/langues/en.js pour l'app. Une page porte toutes ses langues et montre celle de l'app :
@@ -19,8 +19,8 @@ ICI=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
-MAJ={'credits.html':'23 décembre 2026','mentions-legales.html':'20 décembre 2026',
-     'confidentialite.html':'22 décembre 2026','conditions.html':'22 décembre 2026'}
+MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'24 décembre 2026',
+     'confidentialite.html':'22 décembre 2026','conditions.html':'24 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -74,7 +74,8 @@ def couler(t):
     return '\n\n'.join(out)
 lic=open(ROOT+'LICENSE',encoding='utf-8').read().strip()
 DROITS=re.search(r'Copyright \(c\) (\d{4} .+)',lic).group(1)          # « 2026 FLS »
-MIT=couler(lic[lic.index('Permission is hereby granted'):])
+tiers=open(ROOT+'LICENCES-TIERS.md',encoding='utf-8').read()          # la licence MIT des logiciels tiers, plus celle de Tee Line
+MIT=couler(re.search(r'## Licence MIT\n.*?```\n(.+?)\n```',tiers,re.S).group(1))
 OFL=couler(open(ROOT+'fonts/OFL.txt',encoding='utf-8').read())
 BSD=couler('''Copyright (c) Microsoft Corporation.
 
@@ -260,14 +261,15 @@ def credits(langues=()):
      +d(T('Clubs de golf'),
        P(T('Tee Line est une application indépendante. Elle n\'est liée à aucun des clubs affichés, et aucun ne la parraine. Les noms des clubs et des parcours servent seulement à désigner les lieux.')))
      +d(T('Licence de Tee Line'),
-       P(T('<b>Le code</b> de Tee Line est libre, sous licence MIT. © {0}.',DROITS))
-       +f'<pre>{esc(MIT)}</pre>'
-       +'<p style="margin-top:12px">'+T('<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.',ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)"))+'</p>')
+       P(T('<b>Le code</b> de Tee Line est protégé par le droit d\'auteur. © {0}, tous droits réservés. Il ne peut pas être copié, modifié ou redistribué sans accord écrit.',DROITS))
+       +'<p>'+T('<b>Les fichiers de parcours</b> de Tee Line sont partagés sous la licence {0}, celle d\'OpenStreetMap : vous pouvez les réutiliser en citant les sources et en partageant vos propres améliorations sous la même licence. Ils sont en accès libre sur teeline.eu, un fichier par parcours. Pour en recevoir la liste, écrivez-nous. Le relief de l\'île Maurice n\'est pas compris dans ce partage.',ext("https://opendatacommons.org/licenses/odbl/1-0/","Open Database License 1.0 (ODbL)"))+'</p>')
      +d(T('Logiciels libres utilisés'),
        UL(T('<b>three.js</b> (affichage de la carte en 3D), avec ses modules OrbitControls et BufferGeometryUtils. © 2010-2024 three.js authors. Licence MIT.'),
           T('<b>supabase-js</b> (lien avec le serveur des comptes). © 2020 Supabase. Licence MIT. Il contient <b>tslib</b>, © Microsoft Corporation, licence 0BSD.'),
           T('<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.'))
-       +P(T('Le texte de la licence MIT est le même que celui affiché dans « Licence de Tee Line ». Licence 0BSD :'))
+       +P(T('Licence MIT :'))
+       +f'<pre>{esc(MIT)}</pre>'
+       +'<p style="margin-top:12px">'+T('Licence 0BSD :')+'</p>'
        +f'<pre>{esc(BSD)}</pre>')
      +d(T('Polices'),
        P(T('IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.',ext("https://openfontlicense.org/","SIL Open Font License 1.1")))
@@ -300,7 +302,7 @@ def mentions(langues=()):
        P(T('<b>Le site et l\'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. {0}.',ext("https://support.github.com","support.github.com")),
          T('<b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. {0}.',ext("https://supabase.com","supabase.com"))),True)
      +d(T('Propriété intellectuelle'),
-       P(T('Le code de Tee Line est libre (licence MIT) et les fichiers de parcours sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.'),
+       P(T('Le code de Tee Line est protégé par le droit d\'auteur, tous droits réservés. Les fichiers de parcours, eux, sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.'),
          T('Le nom « Tee Line » et son logo désignent cette application : merci de ne pas les reprendre pour une autre app sans accord.')))
      +d(T('Exactitude des cartes'),
        P(T('Les cartes, les distances et le relief sont donnés à titre indicatif. Ils dépendent des données disponibles et de la précision du GPS du téléphone. Sur le parcours, les repères du club et vos yeux priment.')))
@@ -374,7 +376,7 @@ def cond(langues=()):
        P(T('Quand vous signalez une erreur ou envoyez un relevé de départ ou de drapeau, vous acceptez qu\'il serve à corriger les cartes et qu\'il soit publié avec elles sous la licence ouverte ODbL (voir les <a href="credits.html">Crédits</a>). Envoyez seulement des relevés que vous avez faits vous-même.')))
      +d(T('Ce qui n\'est pas permis'),
        P(T('Chercher à accéder aux données d\'autres joueurs, perturber le service, ou envoyer de faux relevés.'),
-         T('Le code et les fichiers de parcours, eux, sont libres : leurs licences sont dans les <a href="credits.html">Crédits</a>.')))
+         T('Copier ou redistribuer le code de l\'app sans accord écrit. Les fichiers de parcours, eux, sont libres : leur licence est dans les <a href="credits.html">Crédits</a>.')))
      +d(T('Disponibilité et responsabilité'),
        P(T('Tee Line est fournie telle quelle. L\'éditeur fait de son mieux pour qu\'elle soit juste et disponible, sans pouvoir le garantir : une carte peut contenir une erreur, le service peut s\'interrompre, changer ou s\'arrêter.'),
          T('L\'éditeur ne peut pas être tenu responsable d\'un score, d\'une balle perdue ou d\'un dommage lié à une distance ou une carte inexacte. Cette limite ne joue pas en cas de faute lourde ou intentionnelle de l\'éditeur, ni pour un dommage corporel dû à sa faute, ni dans les cas où la loi interdit de limiter la responsabilité. Rien dans ces conditions ne retire les droits que la loi vous donne.')))

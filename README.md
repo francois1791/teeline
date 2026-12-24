@@ -15,7 +15,7 @@ Mise en route : voir [supabase/LISEZMOI.md](supabase/LISEZMOI.md).
 
 ## Licences et sources
 
-- **Code** : libre, sous licence MIT ([LICENSE](LICENSE)). Les bibliothèques et les polices embarquées gardent leur licence : [LICENCES-TIERS.md](LICENCES-TIERS.md).
+- **Code** : © FLS, tous droits réservés ([LICENSE](LICENSE)). Les versions publiées avant ce changement restent sous licence MIT. Les bibliothèques et les polices embarquées gardent leur licence : [LICENCES-TIERS.md](LICENCES-TIERS.md).
 - **Fichiers de parcours** (`data*.json`, `lidar/`, `cartes/`, et les quatre dessins de `traces/` que lit encore l'app principale) : partagés sous licence ODbL 1.0, comme OpenStreetMap dont ils viennent. Sources, mention à reprendre et exceptions : [DONNEES.md](DONNEES.md).
 - **Cartes de score** : une base ouverte, un fichier par parcours, avec la source de chaque carte : [cartes/](cartes/LISEZMOI.md).
 - **Pages d'information de l'app** : `credits.html`, `mentions-legales.html`, `confidentialite.html`, `conditions.html`. Elles sont écrites par `python3 outils/pages/pages_info.py` (changer le texte dans ce script, pas dans les pages).
