@@ -2,6 +2,8 @@
 import { test, expect, sansErreur, ouvrirAccueil, ouvrirParcours, demarrerPartie, versLatLon, marche, gps, coup, etatPartie, reprendre, rapide, CHEMIN } from '../outils/aide.mjs';
 test.use(rapide);
 const pts = marche('phare', 1, 5);
+// Moteur de Safari d'essai : après l'accueil, un point GPS inventé met jusqu'à 7 secondes à arriver (vérifié sur les points bruts). On attend donc qu'il soit là.
+const surLeTrou = page => expect(async () => { const p = versLatLon('phare', pts[1]); await gps(page, { ...p, latitude: p.latitude + Math.random() * 2e-7 }); await expect(page.locator('#remS')).toHaveText('au drapeau', { timeout: 1500 }); }).toPass({ timeout: 30_000 });
 
 // Deux fenêtres partagent la même mémoire : avant le lot 139, la première écrivait son ancienne partie par-dessus la plus récente.
 const deux = async (page, context) => {
@@ -32,13 +34,13 @@ test('partie abandonnée dans une fenêtre : l\'autre revient à l\'écran de d�
 test('mémoire refusée (« Bloquer tous les cookies ») : on ouvre un golf et on joue, sans erreur', async ({ page, journal }) => {
   await page.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('refusé', 'SecurityError'); } }); });
   await ouvrirAccueil(page); await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
-  await gps(page, versLatLon('phare', pts[1])); await coup(page); await expect(page.locator('#sVal')).toHaveText('1');
+  await surLeTrou(page); await coup(page); await expect(page.locator('#sVal')).toHaveText('1');
   sansErreur(journal);
 });
 test('mémoire abîmée : le golf s\'ouvre et la partie se joue quand même', async ({ page, journal }) => {
   await page.addInitScript(() => { if (sessionStorage.getItem('fait')) return; sessionStorage.setItem('fait', '1');
     for (const k of ['tee.profil', 'tee.sac', 'tee.envoi.v1', 'tee.effacees', 'tee.invite.finies', 'tee.carte', 'tee.unite', 'tee.favoris', 'tee.joues', 'tee.aideCoup', 'tee.surch.phare', 'golf.parcours', 'golfPhare.partie.v1', 'golfPhare.nb', 'golfPhare.tee']) localStorage.setItem(k, '{}'); });
   await ouvrirAccueil(page); await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
-  await gps(page, versLatLon('phare', pts[1])); await coup(page); expect((await etatPartie(page, 'phare')).shots[1].length).toBe(1);
+  await surLeTrou(page); await coup(page); expect((await etatPartie(page, 'phare')).shots[1].length).toBe(1);
   sansErreur(journal);
 });
