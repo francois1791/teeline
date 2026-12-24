@@ -57,7 +57,7 @@ tour() { # montre, prefixe
   photo $1 $2-16-fini contact:8
   photo $1 $2-17-practice practice:2
 }
-tour $P petite & tour $G grande & wait
+rm -f "$T/ph/"*; tour $P petite; tour $G grande   # l'une après l'autre : ensemble, elles se ralentissent
 for f in "$T/ph/"*.png; do n=$(basename $f .png); base64 -i $f | tr -d '\n' | fold -w 4000 | sed "s/^/B64 $n.png /"; echo; done
 
 echo "== une seance entiere, de faux coups"

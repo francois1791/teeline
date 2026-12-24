@@ -112,14 +112,15 @@ final class Enregistreur: NSObject, ObservableObject {
     private func essayerToutSeul() {
         let mots = (ProcessInfo.processInfo.environment["ESSAI"] ?? "").split(separator: ":").map(String.init)
         guard let quoi = mots.first.flatMap(Seance.init) else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.demarrer(quoi) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+        func suite() {
+            guard enCours else { return DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: suite) }
             for _ in 1..<max(1, mots.count > 1 ? Int(mots[1]) ?? 1 : 1) { self.changerDeBloc(1) }
             for i in 0..<(mots.count > 2 ? Int(mots[2]) ?? 0 : 0) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 * Double(i)) { self.repondre(i % 3) }
             }
             if mots.last == "green" { self.putter() }
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.demarrer(quoi); suite() }
         if let s = ProcessInfo.processInfo.environment["ARRET"].flatMap(Double.init) { DispatchQueue.main.asyncAfter(deadline: .now() + s) { self.arreter() } }
     }
     #endif

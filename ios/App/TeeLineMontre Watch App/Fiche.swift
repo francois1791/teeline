@@ -4,7 +4,7 @@
 import Foundation
 
 struct Bloc {
-    let club: String, quoi: String, combien: String
+    let club: String, quoi: String, combien: String   // avec des réponses à toucher, « quoi » tient en 45 lettres : deux lignes sur la petite montre
     var toutGarder = false            // gestes trop doux pour dépasser 3 g : on enregistre sans attendre un choc
     var question = ""                 // ce qu'on demande après chaque balle…
     var reponses: [String] = []       // …et les réponses, trois au plus, une par bouton
@@ -15,7 +15,7 @@ struct Bloc {
     /// Ce qu'il faut faire pour la prochaine balle, quand ce n'est pas la même chose à chaque fois.
     func prochaine(_ faites: Int) -> String? {
         guard essaiUneSurDeux, faites < but else { return nil }
-        return faites % 2 == 0 ? "Balle \(faites + 1) : tape directement" : "Balle \(faites + 1) : un essai SANS balle avant"
+        return "Balle \(faites + 1) : \(faites % 2 == 0 ? "sans essai" : "un essai avant")"
     }
 }
 
@@ -68,16 +68,16 @@ enum Seance: String, CaseIterable {
                 mains,
                 Bloc(club: "Putter", quoi: "SANS balle, comme un putt de 2 m", combien: "5 fois", toutGarder: true),
                 putt("Putt de 1 m", "À un grand pas du trou, sur du plat", 10, direction),
-                putt("Putt de 2 m", "À deux grands pas, sur du plat", 10, direction),
-                putt("Putt de 4 m", "À quatre grands pas. Bon : à moins d'un putter du trou", 10, longueur),
-                putt("Putt de 8 m", "À huit grands pas. Bon : à moins d'un putter du trou", 10, longueur),
+                putt("Putt de 2 m", "À 2 grands pas, sur du plat", 10, direction),
+                putt("Putt de 4 m", "À 4 grands pas. Bon : à moins d'un putter", 10, longueur),
+                putt("Putt de 8 m", "À 8 grands pas. Bon : à moins d'un putter", 10, longueur),
                 putt("Putt de 4 m", "Un essai SANS balle, puis le putt", 5, longueur),
-                Bloc(club: "9 trous", quoi: "De 3 à 10 m, finis chaque trou comme en partie", combien: "9 trous", toutGarder: true,
-                     question: "Fini en combien ?", reponses: ["1 putt", "2 putts", "3 et +"], but: 9)
+                Bloc(club: "9 trous", quoi: "De 3 à 10 m, finis le trou comme en partie", combien: "9 trous", toutGarder: true,
+                     question: "Combien de putts ?", reponses: ["1", "2", "3+"], but: 9)
             ]
         case .approches:
             func cible(_ m: Int) -> Bloc {
-                Bloc(club: "Wedge, \(m) m", quoi: "Vise à \(m) grands pas. Bonne : à moins de 3 pas du but", combien: "8 balles", toutGarder: true,
+                Bloc(club: "Wedge, \(m) m", quoi: "À \(m) grands pas. Bonne : à moins de 3 pas", combien: "8 balles", toutGarder: true,
                      question: "Elle s'arrête où ?", reponses: ["Courte", "Bonne", "Longue"], but: 8)
             }
             return [
@@ -85,16 +85,16 @@ enum Seance: String, CaseIterable {
                 Bloc(club: "Wedge", quoi: "SANS balle, brosse l'herbe", combien: "5 fois", toutGarder: true),
                 cible(10), cible(20), cible(30),
                 Bloc(club: "Wedge, 20 m", quoi: "Cette fois, seul le contact compte", combien: "10 balles", toutGarder: true,
-                     question: "Le contact ?", reponses: ["Grattée", "Nette", "Topée"], but: 10)
+                     question: "Le contact ?", reponses: ["Gratte", "Nette", "Top"], but: 10)
             ]
         case .contact: return [
             mains,
             Bloc(club: "Fer 7", quoi: "SANS balle, brosse le tapis sans forcer", combien: "6 fois"),
             Bloc(club: "Fer 7 sur tee", quoi: "Sans toucher le tapis", combien: "8 balles",
                  question: "Elle part où ?", reponses: ["Gauche", "Droit", "Droite"], but: 8),
-            Bloc(club: "Fer 7", quoi: "Touche le tapis AVANT la balle, exprès, sans forcer", combien: "6 balles",
+            Bloc(club: "Fer 7", quoi: "Touche le tapis AVANT la balle, sans forcer", combien: "6 balles",
                  question: "Le tapis d'abord ?", reponses: ["Oui", "Non", "?"], but: 6),
-            Bloc(club: "Fer 7", quoi: "Balle reculée vers ton pied droit, pour toucher la balle d'abord", combien: "8 balles",
+            Bloc(club: "Fer 7", quoi: "Balle vers ton pied droit, touche-la d'abord", combien: "8 balles",
                  question: "Touché en premier ?", reponses: ["Balle", "Tapis", "?"], but: 8),
             Bloc(club: "Fer 7", quoi: "Swing normal", combien: "12 balles",
                  question: "Touché en premier ?", reponses: ["Balle", "Tapis", "?"], but: 12, essaiUneSurDeux: true),
@@ -102,7 +102,7 @@ enum Seance: String, CaseIterable {
         ]
         case .face: return [
             mains,
-            Bloc(club: "Fer 7", quoi: "Colorie la face au feutre, tape, regarde où l'encre est partie", combien: "15 balles",
+            Bloc(club: "Fer 7", quoi: "Colorie la face, tape, regarde la marque", combien: "15 balles",
                  question: "Où est la marque ?", reponses: ["Pointe", "Centre", "Talon"], but: 15),
             Bloc(club: "Driver", quoi: "Swing normal", combien: "10 balles",
                  question: "Elle part où ?", reponses: ["Gauche", "Droit", "Droite"], but: 10)

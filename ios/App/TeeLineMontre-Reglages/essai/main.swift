@@ -145,9 +145,10 @@ verifier("fiches", [Seance.green, .approches, .contact, .face, .practice, .putt,
     && Seance.putt.toutGarder(1) && !Seance.libre.toutGarder(0))
 let questions = Seance.allCases.flatMap(\.fiche).filter { !$0.reponses.isEmpty || !$0.question.isEmpty || $0.but > 0 }
 verifier("questions", questions.allSatisfy { (2...3).contains($0.reponses.count) && !$0.question.isEmpty && $0.but > 0 && !$0.reponses.joined().contains(",") }
+    && questions.allSatisfy { $0.quoi.count <= 45 && $0.reponses.allSatisfy { $0.count <= 6 } }   // sinon les boutons sortent de l'écran de la petite montre
     && Seance.practice.fiche.allSatisfy { $0.reponses.isEmpty }, "· \(questions.count) blocs, \(questions.reduce(0) { $0 + $1.but }) réponses en tout")
 let essais = Seance.contact.fiche[5]
-verifier("une balle sur deux après un essai", essais.prochaine(0) == "Balle 1 : tape directement" && essais.prochaine(11)?.hasPrefix("Balle 12 : un essai") == true && essais.prochaine(12) == nil)
+verifier("une balle sur deux après un essai", essais.prochaine(0) == "Balle 1 : sans essai" && essais.prochaine(11) == "Balle 12 : un essai avant" && essais.prochaine(12) == nil)
 
 func swings(_ chocs: [(t: Double, g: Float)], _ rotations: [(t: Double, d: Double, w: Float)]) -> Int {
     jouer(duree: 30, chocs: chocs, rotations: rotations, retard: 0.2).gardes.reduce(0) { $0 + $1.swings }
