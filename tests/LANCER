@@ -1,7 +1,2 @@
-e2e/24-memoire.spec.mjs
-webkit:e2e/24-memoire.spec.mjs
+webkit:e2e/25-provisoire.spec.mjs
 e2e/07-hors-ligne.spec.mjs
-e2e/18-mise-a-jour.spec.mjs
-e2e/05-compte.spec.mjs
-e2e/13-reperage-gps.spec.mjs
-e2e/04-partie.spec.mjs
