@@ -22,7 +22,7 @@ SCENES.parcours=()=>{const ici=[2.1,.9],km=q=>[(q[1]-ICI[1])*111.32*COS,-(q[0]-I
     // un seul point par endroit ; les trois plus proches ont leur ligne
     pr=G.filter((g,i)=>!G.slice(0,i).some(o=>dist(o.p,g.p)<1)).slice(0,3),H=153,h=HAUT-H,L=H/3,CY=h/2,NB=G.length,T=16,
     loin=vue([330,-520],.108,W/2,CY,0),pres=vue([.4,1.4],15,W/2,CY+4,0),plan=vue([0,.006],244,W/2,CY,0);
-  return {h:HAUT,T,fixe:7.6,alt:tt('Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à vous : les trois plus proches viennent en tête de liste.'),
+  return {h:HAUT,T,fixe:7.6,alt:tt('Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.'),
   dessin(t){const v=vues(t,[[3,loin],[5.6,pres],[8.9,pres],[10.9,plan],[12.6,plan],[15.6,loin]]),me=ecran(v,ici),out=va(t,12.6,14.2),g0=toile();
     cadre(0,0,W,h,()=>{cotes(v,'rgba(43,42,38,.55)',1);
       if(t>8.9&&v.z>16)carte({...v,p:[v.p[0]*1000,v.p[1]*1000],z:v.z/1000},{autour:1,relief:0});
@@ -58,17 +58,17 @@ SCENES.preparer=()=>{const h=226,C=[['white','#fff',tt('Blancs')],['yellow','#f2
     doigt(t,[{t:2.6,x:W-88,y:y0+20},{t:7,x:20+q*1.5,y:y0+110}]);doigt(t,[{t:9.2,x:158,y:y0+160}],1);}};};
 
 // l'écran se compose pièce par pièce, puis il vit : le joueur marche et la distance descend
-SCENES.ecran=()=>{const h=HAUT-124,Z=[-13,300],f=m15(...PIN),V0=vue(m15(-4,312),1.3,W/2,h/2+24),V1=vue(m15(-4,340),1.62,W/2,h/2+24),T=16;
-  return {h:HAUT,T,fixe:7.6,alt:tt('L’écran de jeu se compose : la carte, le trou et son par, le drapeau, vous, la distance. Puis vous marchez et la distance descend.'),
+SCENES.ecran=()=>{const h=HAUT-144,Z=[-13,300],f=m15(...PIN),V0=vue(m15(-4,312),1.02,W/2,h/2+28),V1=vue(m15(-4,340),1.3,W/2,h/2+28),T=16;
+  return {h:HAUT,T,fixe:7.6,alt:tt('L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi, la distance. Puis tu marches et la distance descend.'),
   dessin(t){const v=vues(t,[[8,V0],[11.6,V1],[13.3,V1],[15.2,V0]]),ma=va(t,8,11.6)*(1-va(t,14.1,15.2)),a=ecran(v,m15(...mix(D1,Z,ma))),b=ecran(v,f),en=.12+.88*va(t,.1,2.1,entre1)*(1-va(t,14.4,15.9)),co=va(t,1.3,2.7)*(1-va(t,13.7,14.9)),val=mix(rd(dist(D1,PIN)),rd(dist(Z,PIN)),ma);
     cadre(0,0,W,h,()=>{ // le trait d'abord, puis la couleur gagne depuis le départ
       carte(v,{arbres:0,relief:0,plein:0,encre:en});if(co>0){const g=toile();g.save();g.beginPath();const o=ecran(v,m15(-10,120));g.arc(...o,co*520,0,7);g.clip();boite(0,0,W,h,PP);carte(v,{encre:en});g.restore();}
       const l1=la(t,3.1,7.6),l2=la(t,4.1,7.6);
-      if(l1>0){trait([b[0]-10,b[1]-20],[96,b[1]-20],l1,{e:1});cadre(18,b[1]-34,78*l1,24,()=>mot(18,b[1]-15,tt('Drapeau'),{s:15,f:1}));}
-      if(l2>0){trait([a[0]+16,a[1]],[W-70,a[1]],l2,{e:1});cadre(W-64,a[1]-14,64*l2,24,()=>mot(W-62,a[1]+5,tt('Vous'),{s:15,f:1}));}
+      if(l1>0){trait([b[0]-10,b[1]],[96,b[1]],l1,{e:1});cadre(18,b[1]-14,78*l1,24,()=>mot(18,b[1]+5,tt('Drapeau'),{s:15,f:1}));}
+      if(l2>0){trait([a[0]+16,a[1]],[W-70,a[1]],l2,{e:1});cadre(W-64,a[1]-14,64*l2,24,()=>mot(W-62,a[1]+5,tt('Toi'),{s:15,f:1}));}
       drapeau(b,t,ressort(t,2.7,.6)*(1-va(t,13.9,14.2)));joueur(a,t,ressort(t,3.7,.6)*(1-va(t,13.9,14.3)));});
     etiquette(12,10,TI(15,4,GP),va(t,5.2,6)*(1-va(t,13.1,13.7)));plus(10,va(t,6,6.6,sort)*(1-va(t,13.1,13.6)));
-    panneau(h,124,val,u(),{monte:va(t,4.3,5.1,sort)*(1-va(t,13.4,14)),T:PT(),piste:h<HAUT-140});}};};
+    panneau(h,144,val,u(),{monte:va(t,4.3,5.1,sort)*(1-va(t,13.4,14)),T:PT()});}};};
 
 // les positions tombent une à une ; elles se resserrent, le cercle avec elles, et la distance se pose
 SCENES.gps=()=>{const h=PETIT-74,V=vue(m15(-14,262),2.05,W/2,h/2),N=64,FX=Array.from({length:N},(_,i)=>{const t=1.1+i*.13,k=Math.min(1,i/48),s=mix(17,1.6,sort(k)),a=des(i)*6.283,r=Math.sqrt(-2*Math.log(1-des(i+99)*.92))*s*.62;return {t,p:[D1[0]+4+r*Math.cos(a),D1[1]+26+r*Math.sin(a)]};}),
@@ -234,7 +234,7 @@ const pluie=(a,d,N,e)=>Array.from({length:N},(_,i)=>a+d*(i/N)**e);
 // chaque balle part, vole et laisse sa marque ; la vue suit le fairway jusqu'au green, où tombent les approches
 SCENES.impacts=()=>{const h=HAUT-44,A=vue(m15(0,0),.86,182,h-14),B=vue(m15(-2,384),4.8,W/2,196),T=15.6,L=[[0,0],[-23.7,242.4],PIN],
     dD=1,dA=.95,tD=pluie(.4,3.6,DEP15.length,.82),tA=pluie(6.6,2.9,APP15.length,.85),n=(P,t0,d,t,bon)=>P.reduce((a,q,i)=>a+(q[2]===bon?va(t,t0[i]+d,t0[i]+d+.22):0),0);
-  return {h:HAUT,T,fixe:11.4,alt:tt('Tous vos départs tombent un à un sur le trou, puis la vue descend sur le green où tombent vos approches.'),
+  return {h:HAUT,T,fixe:11.4,alt:tt('Tous tes départs tombent un à un sur le trou, puis la vue descend sur le green où tombent tes approches.'),
   dessin(t){const v=vues(t,[[5.3,A],[7.3,B],[11.9,B],[13.9,A]]),e=q=>ecran(v,m15(q[0],q[1])),O=e(L[0]);
     // la marque : elle s'écrase, un cercle s'en va ; à la fin elle se retire, la première arrivée d'abord
     const marques=(P,t0,d,fin,pas,carre)=>P.forEach((q,i)=>{const a=t0[i]+d,s=ressort(t,a,.5)*(1-va(t,fin+i*pas,fin+i*pas+.34));if(s<=0)return;const [x,y]=e(q),c=q[2]?IK:AC,o=va(t,a,a+.6,sort);
@@ -309,7 +309,7 @@ SCENES.verrou=()=>{const T=11,k=t=>va(t,1,8.2,entre1)*(1-va(t,9.2,10.6));
 SCENES.ouverture=(h=600)=>{const k=Math.min(1.45,(h-52)/400),o=[W-3-21.2*k,h-12-15*k],V=vue(m15(0,0),k,...o),P=ecran(V,m15(0,386)),N=DEP15.length,e=q=>ecran(V,m15(q[0],q[1])),J=[[.9,1.5],[5.6,1.2]],T=17,
     // quand chaque coup se pose : ceux des deux parties jouées d'abord, puis les autres
     td=DEP15.map((_,i)=>{const j=J.findIndex((q,n)=>n*3===i);return j<0?9.8+3.6*(i/N)**.75:J[j][0]+J[j][1];}),ta=APP15.map((_,i)=>{const j=J.findIndex((q,n)=>3+n*2===i);return j<0?9.95+3.6*(i/N)**.75:J[j][0]+J[j][1]*1.8+.55;});
-  return {h,T,fixe:14.6,alt:tt('Un trou se joue, puis les coups de toutes vos parties s’y posent.'),
+  return {h,T,fixe:14.6,alt:tt('Un trou se joue, puis les coups de toutes tes parties s’y posent.'),
   dessin(t){carte(V,{arbres:0,relief:0});const O=ecran(V,m15(0,0));
     J.forEach(([a,d],i)=>{const D=e(DEP15[i*3]),A=e(APP15[3+i*2]),t2=a+d+.55,t3=t2+d*.8,fin=1-va(t,t3+1,t3+1.7);trait(O,D,va(t,a+d,a+d+.5)*fin,{e:1.3});trait(D,A,va(t,t3,t3+.4)*fin,{e:1.3});});
     const pt=(q,i,t0,carre)=>{const s=ressort(t,t0,.5)*(1-va(t,T-1.3+i*.035,T-.95+i*.035));if(s<=0)return;const [x,y]=e(q),Y=y-(1-Math.min(1,s))*24,c=q[2]?IK:AC;if(carre){const r=3.6*s;boite(x-r,Y-r,2*r,2*r,c,PP,.9);}else rond(x,Y,5.6*s,c,PP,1.5);};

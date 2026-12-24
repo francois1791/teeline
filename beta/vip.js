@@ -60,10 +60,14 @@ export async function rafraichirSurcharges(D,g,quandChange){
     if(old!==neu){appliquer(D,rows);quandChange&&quandChange();}}catch(e){console.warn(e);}}
 function cacheUn(g,r){const rows=lireCache(g).filter(s=>!(s.trou===r.trou&&s.genre===r.genre&&s.couleur===r.couleur));rows.push({trou:r.trou,genre:r.genre,couleur:r.couleur,lat:r.lat,lon:r.lon,maj:new Date().toISOString()});try{localStorage.setItem(SK(g),JSON.stringify(rows));}catch(e){}}
 
+// où en est un relevé : un point et un mot
+const etat=r=>`<span class="vEt ${r.statut==='valide'?'ok':r.statut==='refuse'?'no':''}">${r.statut==='valide'?tt('Validé'):r.statut==='refuse'?tt('Refusé'):tt('En attente')}</span>`;
+
 /* ---------- petits dessins ---------- */
 export const geo=(s=22,c='currentColor',w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.6" fill="${c}"/></svg>`;
 const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',ok:'<path d="M20 6 9 17l-5-5"/>',chev:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>'};
 const ic=(n,s=18,w=2.4)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const DRP='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 20.5V4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4h9v6.5H8z" fill="#e4572e" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>';
 const PALC={course:'#e4dac2',fairway:'#ddd1b2',green:'#d4c6a3',tee:'#d4c6a3',bunker:'#f1eadb',water:'#c8d2cf',grove:'#dacfb5',wood:'#dacfb5',scrub:'#ded3ba'};
 const ORDRE=['course','grove','wood','scrub','fairway','water','tee','green','bunker'];
 const datas={};
@@ -122,7 +126,7 @@ const css=`
 .vNums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
 .vNums div{padding:9px 0 9px 10px;border-left:1px solid rgba(43,42,38,.2)}.vNums div:first-child{padding-left:0;border-left:0}.vNums b{font:600 21px "IBM Plex Mono",monospace;display:block;white-space:nowrap}.vNums b.a{color:var(--ac)}
 .vIn{width:100%;border:1px solid var(--ik);background:transparent;color:var(--ik);min-height:46px;padding:10px 12px;font:16px "IBM Plex Sans Condensed",sans-serif;margin-top:12px;border-radius:0}
-textarea.vIn{min-height:84px;resize:vertical}
+textarea.vIn{min-height:84px}
 .vBtns{display:flex;gap:10px;margin-top:12px}.vBtns button{min-height:52px}
 .vB{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:var(--ik);color:var(--pp);border:1px solid var(--ik);font:600 14px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;flex:1;white-space:nowrap}
 .vB.o{background:transparent;color:var(--ik);flex:none}.vB{border-radius:0!important}.vB:hover{background:var(--ik)}.vB.o:hover{background:transparent}.vB.a:hover{background:var(--ac)}.vB.ok:hover{background:#3f7d3a}.vRow:hover,.vHd button:hover,.vTop button:hover,.vTabs button:hover,.vSeg button:not(.on):hover,.vChips button:not(.on):hover{background:none}.vSw:hover{background:#c9c1ae}.vSw.on:hover{background:var(--ac)}.vB.a{background:var(--ac);border-color:var(--ac);color:#fff}.vB.ok{background:#3f7d3a;border-color:#3f7d3a;color:#fff}.vB:disabled{opacity:.4}
@@ -258,7 +262,7 @@ body:not(.vipEd) #vipOv{display:none}
 #vipA p{margin:18px 0 0!important;max-width:none!important;font:400 15px/1.45 "IBM Plex Sans Condensed",sans-serif!important;color:var(--mu)!important}
 #vipA .vB{display:flex;width:100%;max-width:none!important;height:48px;min-height:0!important;margin-top:24px!important;border:1px solid var(--ik)!important;background:var(--ik)!important;color:var(--pp)!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.16em}
 #vipA .vLater{display:block;width:100%;height:44px;min-height:0!important;margin-top:6px!important;border:0!important;background:none!important;color:var(--mu)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase}
-#vipM .vRow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+#vipM .vRow small{letter-spacing:.02em;line-height:1.45}#vipM .vRow canvas+span b{letter-spacing:-.035em}#vipM .vRow b u{text-decoration:none;white-space:nowrap}
 #vipM .vTop .vLab{border:0;padding:0;margin:0!important}
 #vipM .vRow>svg:first-child{display:none}
 .vSheet .vShT{display:block;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
@@ -268,17 +272,34 @@ body:not(.vipEd) #vipOv{display:none}
 .hVip .vBand svg,.hVip .vBand small{display:none!important}
 .hVip .vBand b{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase}
 .hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto;flex:none}
+/* 24 déc. · ces pages prennent le style du reste de l'app : blocs arrondis, un point et un mot pour l'état, initiales sur papier */
+html:root body .hVip .vBand{width:auto;height:44px;padding:0 14px 0 18px!important;border:0!important;border-radius:22px!important;background:var(--cl)!important;box-shadow:var(--om)!important;-webkit-tap-highlight-color:transparent}
+html:root body .hVip .vBand b{font:500 15px var(--sf)!important;letter-spacing:0;text-transform:none}html:root body .hVip .vBand svg{display:block!important;color:var(--mu)}
+#vipA h2{margin:10px 0 0!important;font:600 clamp(34px,10vw,40px)/1.05 "IBM Plex Sans Condensed",sans-serif!important}#vipA p{margin:14px 0 0!important;font:400 16px/1.45 var(--sf)!important}
+#vipA .vLater{font:500 17px var(--sf)!important;letter-spacing:0;text-transform:none;color:var(--ik)!important}
+#vipM .vTop.det b{font:600 17px/1.2 var(--sf);letter-spacing:0;text-transform:none;color:var(--ik)}#vipM .vTop.det small{font:500 13px var(--sf);letter-spacing:0;text-transform:none}
+.vRep{margin:0 0 10px;padding:14px 18px;border-radius:22px;background:var(--cl);color:var(--ik)}.vRep b{display:block;font:600 16px/1.3 var(--sf)}.vRep small{display:block;margin-top:4px;font:400 15px/1.4 var(--sf);color:var(--mu)}
+.vRep b::before,.vEt::before{content:"";display:inline-block;flex:none;width:8px;height:8px;box-sizing:border-box;margin-right:8px;border-radius:50%;background:var(--ac)}.vRep.ok b::before,.vEt.ok::before{background:var(--ok)}
+.vEt{display:inline-flex;align-items:center;flex:none;font:500 14px var(--sf);color:var(--ik)}.vEt::before{background:none;border:1px solid var(--mu)}.vEt.ok::before,.vEt.no::before{border:0}.vEt.no::before{background:var(--ac)}
+#vipM .vTags{gap:12px;font:500 13px var(--sf);color:var(--mu)}#vipM .vTags .a{color:var(--ac)}#vipM .vTags .vEt{font-size:13px}
+#vipM .vRow canvas{border:0;border-radius:14px}#vipM .vDet{margin:18px 24px 6px}#vipM .vDet canvas{margin:0;border:0;border-radius:24px}
+#vipM .vAv{background:var(--cl);color:var(--ik);font:600 14px var(--sf)!important}#vipM .vNm{font:600 17px var(--sf);color:var(--ik)}
+#vipM .vNums div:first-child{padding-left:0;border-left:0}#vipM .vSq{border-radius:50%}
+.vQ{margin:0;font:600 20px/1.3 var(--sf);color:var(--ik)}#vipM .vSheet .vNote{font:400 15px/1.4 var(--sf)}.vSheet .vShT{font:600 20px/1.3 var(--sf);letter-spacing:0;text-transform:none;color:var(--ik)}
+#vipM .vSheet .vLab{margin-top:18px!important;padding:0;border:0}html:root body #vipM .vSheet .vB.a{background:var(--rg)!important;border-color:var(--rg)!important}
+#vipM .vEmpty{font:400 15px var(--sf);letter-spacing:0;text-transform:none}
+html:root body #vipSh .vSegM button{display:grid!important;color:var(--ik)!important}
 @media (prefers-reduced-motion:reduce){#vipSh .vProg{transition:none}}
 `;
 let stylee=false;function style(){if(stylee)return;stylee=true;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
 function el(id,tag='div',parent=document.body){let e=$(id);if(!e){e=document.createElement(tag);e.id=id;parent.appendChild(e);}return e;}
 const errFr=e=>{const m=((e&&(e.code||''))+' '+(e&&e.message||'')).toLowerCase();
-  if(/réservé aux vip|42501/.test(m))return tt("Votre compte n'est pas (ou plus) VIP contributeur.");
-  if(/précision/.test(m))return tt('Précision trop faible : refaites la mesure à découvert.');
-  if(/trop de relevés|53400/.test(m))return tt('Vous avez déjà 30 relevés en attente de réponse.');
+  if(/réservé aux vip|42501/.test(m))return tt("Ton compte n'est pas (ou plus) VIP contributeur.");
+  if(/précision/.test(m))return tt('Précision trop faible : refais la mesure à découvert.');
+  if(/trop de relevés|53400/.test(m))return tt('Tu as déjà 30 relevés en attente de réponse.');
   if(/déjà traité|p0002/.test(m))return tt('Cette demande a déjà été traitée.');
   if(/réservé au master/.test(m))return tt('Réservé au master.');
-  return tt("Ça n'a pas marché. Vérifiez la connexion internet et réessayez.");};
+  return tt("Ça n'a pas marché. Vérifie la connexion internet et réessaie.");};
 
 /* ---------- B · Sur la carte (lot 5) : 1 l'édition, 2 la mire (GPS ou à la main), 3 le résultat ---------- */
 /* H, réglé par la carte : golf, D, tees, curHole(), pos(), applique(), ouvrir(), fermer(), vue(q,m), proj(q), sol(X,Y), centre() */
@@ -322,8 +343,8 @@ function lancer(){M.fixes=[];M.etat='mesure';M.t0=Date.now();M.msg='';M.res=null
 // À la main (master) : la mire reste au centre, la carte glisse dessous
 function main(){stopGps();M.mode='main';M.etat='main';M.msg='';dessin();cadrer();}
 function poserIci(){if(M.mode==='main'){const c=H.centre(),p=H.sol(c[0],c[1]);if(!p)return;M.res={p,prec:0.5,nb:0,main:true};M.etat='fin';M.t0=M.t0||Date.now();dessin();cadrer();return;}finir();}
-function finir(){stopGps();if(M.fixes.length<3){M.etat='pret';M.msg=M.gpsKo?tt('GPS indisponible : autorisez la localisation pour Tee Line, puis réessayez.'):tt('Pas assez de positions GPS. Mettez-vous à découvert et réessayez.');dessin();cadrer();return;}
-  M.res=moyenne(M.fixes);M.etat='fin';if(M.res.prec>MAXP)M.msg=tt('Précision trop faible (±{0} m) : il faut ±{1} m au plus. Refaites la mesure à découvert, téléphone immobile.',fr(M.res.prec),MAXP);dessin();cadrer();}
+function finir(){stopGps();if(M.fixes.length<3){M.etat='pret';M.msg=M.gpsKo?tt('GPS indisponible : autorise la localisation pour Tee Line, puis réessaie.'):tt('Pas assez de positions GPS. Mets-toi à découvert et réessaie.');dessin();cadrer();return;}
+  M.res=moyenne(M.fixes);M.etat='fin';if(M.res.prec>MAXP)M.msg=tt('Précision trop faible (±{0} m) : il faut ±{1} m au plus. Refais la mesure à découvert, téléphone immobile.',fr(M.res.prec),MAXP);dessin();cadrer();}
 const barres=p=>{const n=p==null?0:p<=2?4:p<=3.5?3:p<=5?2:p<=8?1:0;return [1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');};
 function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');if(pr)pr.style.transform=`scaleX(${t.toFixed(3)})`;
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
@@ -346,7 +367,7 @@ function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLoc
       ${msg}<button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>${tt('Poser ici')}</button>
       ${M.demo&&gps?`<p class="vNote">${tt('Démo : positions simulées.')}</p>`:''}`;
   }else{
-    h=`<div class="vSegM" role="group" aria-label="${tt('Repère')}">${[['drapeau','']].concat(H.tees.map(c=>['depart',c])).map(([g,c])=>`<button type="button" data-g="${g}" data-c="${c}" class="${M.genre===g&&(g==='drapeau'||M.c===c)?'on':''}" aria-label="${g==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[c])}">${g==='drapeau'?'P':`<i style="background:${TEEC[c]}"></i>`}</button>`).join('')}</div>
+    h=`<div class="vSegM" role="group" aria-label="${tt('Repère')}">${[['drapeau','']].concat(H.tees.map(c=>['depart',c])).map(([g,c])=>`<button type="button" data-g="${g}" data-c="${c}" class="${M.genre===g&&(g==='drapeau'||M.c===c)?'on':''}" aria-label="${g==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[c])}">${g==='drapeau'?DRP:`<i style="background:${TEEC[c]}"></i>`}</button>`).join('')}</div>
       <div class="vLn"><span>${M.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[M.c])}</span><span>${posé()}</span></div>
       ${msg}<button class="vB vGo" id="vGo" type="button">${M.genre==='drapeau'?tt('Placer le drapeau'):tt('Placer le départ')}</button>`;}
   sh.innerHTML=h;
@@ -395,19 +416,19 @@ async function compterAttente(){if(!ON||!estMaster(profilLocal()))return null;tr
 async function surveiller(){const l=await compterAttente();if(!l)return;nbAtt=l.length;badge();
   const top=l[0];const id=top?+top.id:0;
   if(top&&vuMax&&id>vuMax&&document.body.classList.contains('game')){const t=el('vipToast','button');t.hidden=false;
-    t.innerHTML=`${geo(22,'var(--ac)')}<span><b>${esc(top.profils?.pseudo||tt('Un contributeur'))}</b> ${top.genre==='drapeau'?tt('propose le drapeau du trou {0}',top.trou):tt('propose le départ {0} du trou {1}',TEEN[top.couleur],top.trou)}<small>${tt('±{0} m · touchez pour valider',fr(top.precision_m))}</small></span>`;
+    t.innerHTML=`${geo(22,'var(--ac)')}<span><b>${esc(top.profils?.pseudo||tt('Un contributeur'))}</b> ${top.genre==='drapeau'?tt('propose le drapeau du trou {0}',top.trou):tt('propose le départ {0} du trou {1}',TEEN[top.couleur],top.trou)}<small>${tt('±{0} m · touche pour valider',fr(top.precision_m))}</small></span>`;
     t.onclick=()=>{t.hidden=true;ouvrirMaster();};setTimeout(()=>{t.hidden=true;},9000);}
   vuMax=Math.max(vuMax,id)||-1;}
 function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n=nbAtt&&estMaster(profilLocal())?nbAtt:'';}
 
 /* ---------- accueil : bandeau master (à valider) ou contributeur (réponses) ---------- */
 export async function bandeau(box){if(!box)return;style();const p=profilLocal();box.innerHTML='';if(!ON||!p)return;
-  try{if(estMaster(p)){const l=await compterAttente();if(!l||!l.length)return;const t=l[0];
-      box.innerHTML=`<button class="vBand">${ic('inbox',24,2)}<span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b><small>${esc(t.profils?.pseudo||'')} · ${tt('{0} du trou {1}',esc(TeeL.bas(quoi(t))),t.trou)} · ${quand(t.cree_le)}</small></span><em>${tt('Voir')}</em></button>`;
+  try{if(estMaster(p)){const l=await compterAttente();if(!l||!l.length)return;
+      box.innerHTML=`<button class="vBand"><span><b>${ttn(l.length,'{n} relevé à valider','{n} relevés à valider')}</b></span>${ic('chev',16,2)}</button>`;
       box.firstChild.onclick=()=>ouvrirMaster();}
     else if(p.vip){const c=await client();const {data}=await c.from('releves').select('id,trou,genre,couleur,statut,vu_le').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(50);
       const n=(data||[]).filter(r=>r.statut!=='attente'&&!r.vu_le);if(!n.length)return;const v=n.filter(r=>r.statut==='valide').length,rf=n.length-v;
-      box.innerHTML=`<button class="vBand d">${geo(24,'#e4572e')}<span><b>${[v?ttn(v,'{n} relevé validé','{n} relevés validés'):'',rf?ttn(rf,'{n} refusé','{n} refusés'):''].filter(Boolean).join(', ')}</b><small>${tt('Réponse de François à vos relevés')}</small></span><em>${tt('Voir')}</em></button>`;
+      box.innerHTML=`<button class="vBand"><span><b>${[v?ttn(v,'{n} relevé validé','{n} relevés validés'):'',rf?ttn(rf,'{n} refusé','{n} refusés'):''].filter(Boolean).join(', ')}</b></span>${ic('chev',16,2)}</button>`;
       box.firstChild.onclick=()=>ouvrirMesReleves();}}catch(e){}}
 
 /* ---------- annonce au joueur nommé VIP (une seule fois) ---------- */
@@ -415,7 +436,7 @@ export function annonce(){const p=profilLocal();if(!p||!p.vip||document.body.cla
   let vu=null;try{vu=localStorage.getItem('tee.vip.annonce');}catch(e){}if(vu===p.id)return;style();
   const a=el('vipA');a.hidden=false;
   a.innerHTML=`<svg class="bg" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[30,70,115,165,220,280,345,415].map(r=>`<ellipse cx="196" cy="300" rx="${r*1.2}" ry="${r*.85}" transform="rotate(-14 196 300)" fill="none" stroke="rgba(43,42,38,.14)" stroke-width="1"/>`).join('')}<path d="M196 276 214 308H178z" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="196" cy="298" r="3.4" fill="#e4572e"/></svg>
-   <div class="vAIn"><span class="vLab">${tt('Nouveau statut')}</span><h2>${tt('VIP contributeur')}</h2><div class="vDbl"></div>
+   <div class="vAIn"><span class="vLab">${tt('Nouveau statut')}</span><h2>${tt('VIP contributeur')}</h2>
    <p>${tt('Drapeaux et départs du jour : menu « ··· », Édition.')}</p>
    <button class="vB" id="vACarte" type="button">${tt('Réglages')}</button><button class="vLater" id="vALater" type="button">${tt('Plus tard')}</button></div>`;
   const fin=()=>{try{localStorage.setItem('tee.vip.annonce',p.id);}catch(e){}a.hidden=true;};
@@ -426,8 +447,7 @@ addEventListener('tee:mode',e=>{if(e.detail!=='game')setTimeout(annonce,300);});
 
 /* ---------- espace master : demandes, contributeurs, comptes ---------- */
 let MS={tab:'dem',vue:'att',list:[],det:null,ref:null,comptes:[],retours:[],nbRet:0,cand:[],nbCand:0,q:'',msg:'',busy:false,conf:null};
-const AVC=['#3d7fc4','#8a5cc2','#d9a521','#2f8f6b','#e0456b','#c96b2b','#5b6b7a'];
-const av=(nom,s=36,seed='')=>{const k=[...(seed||nom||'?')].reduce((a,c)=>a+c.charCodeAt(0),0);return `<span class="vAv" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${AVC[k%AVC.length]}">${esc((nom||'?')[0].toUpperCase())}</span>`;};
+const av=(nom,s=36)=>`<span class="vAv" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;">${esc((nom||'?')[0].toUpperCase())}</span>`;
 export async function ouvrirMaster(o={}){style();const m=el('vipM');m.hidden=false;if(o.retours)MS.tab='ret';if(o.joueurs){MS.tab='cpt';MS.q='';}if(o.nbRet!=null)MS.nbRet=o.nbRet;if(o.nbCand!=null)MS.nbCand=o.nbCand;MS.det=null;MS.ref=null;MS.msg='';MS.conf=null;await charger();}
 async function charger(){MS.busy=true;dm();const c=await client();
   try{if(MS.tab==='dem'){const {data,error}=await c.from('releves').select('*,profils(pseudo)').order('cree_le',{ascending:false}).limit(200);if(error)throw error;MS.list=data||[];nbAtt=MS.list.filter(r=>r.statut==='attente').length;badge();}
@@ -442,9 +462,9 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
   <div class="vTabs">${[['dem',tt('Demandes'),att.length],['ret',tt('Retours'),MS.nbRet],['cpt',tt('Joueurs'),MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
   if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
-    const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · ${tt('Trou')} ${r.trou}</b>
+    const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · <u>${tt('Trou')} ${r.trou}</u></b>
       <small>${esc(r.profils?.pseudo||'?')} · ${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)}</small>
-      <span class="vTags"><span class="vTag">${r.ancien_lat!=null?Math.round(dist(r))+' m':tt('nouveau')}</span><span class="vTag ${r.precision_m>ALERTE?'a':'m'}">±${fr(r.precision_m)} m</span>${r.statut==='valide'?`<span class="vTag ok">${tt('Validé')}</span>`:r.statut==='refuse'?`<span class="vTag m">${tt('Refusé')}</span>`:''}</span></span>${ic('chev',18)}</button>`;
+      <span class="vTags"><span>${r.ancien_lat!=null?Math.round(dist(r))+' m':tt('nouveau')}</span><span class="${r.precision_m>ALERTE?'a':''}">±${fr(r.precision_m)} m</span>${r.statut==='attente'?'':etat(r)}</span></span>${ic('chev',18)}</button>`;
     h+=att.length?att.map(rowR).join(''):`<p class="vEmpty">${MS.busy?tt('Chargement…'):tt('Aucune demande en attente.')}</p>`;
     if(tr.length)h+=`<p class="vLab" style="margin-top:18px">${tt('Traitées')}</p>${tr.map(rowR).join('')}`;
 }
@@ -453,18 +473,18 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
     // candidatures « Devenir contributeur » : en tête (et pas répétées plus bas), accepter = statut VIP
     const cd=MS.q?[]:MS.cand,enC=new Set(cd.map(x=>x.auteur));
     const vip=MS.comptes.filter(x=>x.contributeur),aut=MS.comptes.filter(x=>!x.contributeur&&!enC.has(x.id));
-    if(cd.length)h+=`<p class="vLab" style="margin-top:14px">${tt('Candidatures')}</p>${cd.map(x=>{const k=MS.comptes.find(y=>y.id===x.auteur),dp=x.profils?.cree_le?new Date(x.profils.cree_le).toLocaleDateString(TeeL.loc,{month:'short',year:'numeric'}):'';
-      return `<div class="vRow vCand">${av(x.profils?.pseudo,36,x.auteur)}<span style="flex:1;min-width:0"><b>${esc(x.profils?.pseudo||tt('Sans pseudo'))}</b><small>${[dp?`${tt('Membre depuis')} ${esc(dp)}`:'',k?ttn(k.parties,'{n} partie','{n} parties'):'',quand(x.cree_le)].filter(Boolean).join(' · ')}</small></span>
+    if(cd.length)h+=`<p class="vLab" style="margin-top:14px">${tt('Candidatures')}</p>${cd.map(x=>{const k=MS.comptes.find(y=>y.id===x.auteur);
+      return `<div class="vRow vCand">${av(x.profils?.pseudo)}<span style="flex:1;min-width:0"><b>${esc(x.profils?.pseudo||tt('Sans pseudo'))}</b><small>${[k?ttn(k.parties,'{n} partie','{n} parties'):'',quand(x.cree_le)].filter(Boolean).join(' · ')}</small></span>
       <span class="vCdB"><button class="vB o" data-cno="${esc(x.auteur)}">${tt('Refuser')}</button><button class="vB" data-cok="${esc(x.auteur)}">${tt('Accepter')}</button></span></div>`;}).join('')}`;
-    const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||tt('Sans pseudo'))}</b><small>${x.contributeur?'VIP · '+ttn(x.valides,'{n} validé','{n} validés')+(x.refuses?' · '+ttn(x.refuses,'{n} refusé','{n} refusés'):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+' m':''):(({gratuit:tt('Gratuit'),abonne:tt('Abonné'),pro:tt('Pro'),master:'Master'})[x.type_compte]||x.type_compte)+' · '+ttn(x.parties,'{n} partie','{n} parties')}</small></span>
+    const row=x=>`<div class="vRow">${av(x.pseudo)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||tt('Sans pseudo'))}</b><small>${x.contributeur?ttn(x.valides,'{n} validé','{n} validés')+(x.refuses?' · '+ttn(x.refuses,'{n} refusé','{n} refusés'):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+'\u00a0m':''):(({gratuit:tt('Gratuit'),abonne:tt('Abonné'),pro:tt('Pro'),master:'Master'})[x.type_compte]||x.type_compte)+' · '+ttn(x.parties,'{n} partie','{n} parties')}</small></span>
       ${x.type_compte==='master'?'':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="${tt('VIP contributeur :')} ${esc(x.pseudo||'')}"></button>`}</div>`;
     h+=(vip.length?`<p class="vLab" style="margin-top:14px">${tt('VIP contributeurs')}</p>${vip.map(row).join('')}`:'')+`<p class="vLab" style="margin-top:14px">${MS.q?tt('Résultats'):tt('Tous les comptes')}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?tt('Chargement…'):tt('Aucun compte trouvé.')}</p>`);}
   h+='</div>';
   if(MS.conf){const x=MS.comptes.find(y=>y.id===MS.conf.id);const on=MS.conf.on;
     h+=`<div style="position:fixed;inset:0;background:rgba(43,42,38,.35);z-index:4" id="vCfV"></div><div class="vSheet" style="z-index:5"><div class="vGrab"></div>
-      <div style="text-align:center;padding:8px 4px 0">${geo(40,'var(--ac)')}<p style="font:600 20px 'IBM Plex Mono',monospace;margin-top:8px">${on?tt('Nommer'):tt('Retirer')} ${tt('VIP contributeur')}</p>
-      <p class="vNote" style="margin-top:6px">${on?`<b>${esc(x?.pseudo||'')}</b> ${tt('pourra proposer des départs et des drapeaux du jour. Rien ne change sur la carte tant que vous n’avez pas validé.')}`:`<b>${esc(x?.pseudo||'')}</b> ${tt('ne pourra plus proposer de relevés. Ses relevés déjà validés restent sur la carte.')}`}</p></div>
-      <div class="vBtns"><button class="vB o" id="vCfNo">${tt('Annuler')}</button><button class="vB a" id="vCfOk">${on?tt('Délivrer le statut'):tt('Retirer le statut')}</button></div></div>`;}
+      <div><p class="vQ">${on?tt('Nommer'):tt('Retirer')} ${tt('VIP contributeur')}</p>
+      <p class="vNote" style="margin-top:6px">${on?`<b>${esc(x?.pseudo||'')}</b> ${tt('pourra proposer des départs et des drapeaux du jour. Rien ne change sur la carte tant que tu n’as pas validé.')}`:`<b>${esc(x?.pseudo||'')}</b> ${tt('ne pourra plus proposer de relevés. Ses relevés déjà validés restent sur la carte.')}`}</p></div>
+      <div class="vBtns"><button class="vB o" id="vCfNo">${tt('Annuler')}</button><button class="vB${on?'':' a'}" id="vCfOk">${on?tt('Délivrer le statut'):tt('Retirer le statut')}</button></div></div>`;}
   m.innerHTML=h;m.scrollTop=MS.keep||0;MS.keep=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('vMX',()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));});
@@ -487,21 +507,21 @@ async function vignette(cv,r,o){if(!r)return;let D=null;try{D=await donnees(r.pa
   carte(cv,D,r.trou,[anc&&{t:'ancien',p:anc,genre:r.genre,c:r.couleur,lab:o.lab?tt('actuel'):''},{t:'nouveau',p:neu,genre:r.genre,c:r.couleur,lab:o.lab?(r.statut==='attente'?tt('proposé'):tt('relevé')):''}].filter(Boolean),o);}
 function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='attente'),i=att.indexOf(r);
   const st=MS.list.filter(x=>x.auteur===r.auteur),v=st.filter(x=>x.statut==='valide').length,rf=st.filter(x=>x.statut==='refuse').length;
-  let h=`<div class="vTop p"><button id="vDB" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${esc(r.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[r.couleur]))} · ${tt('Trou')} ${r.trou}</b><small class="vLab">${r.statut==='attente'?tt('{0} sur {1}',i+1,att.length):esc(nomParcours(r.parcours))}</small></div>
+  let h=`<div class="vTop p det"><button id="vDB" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${esc(r.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[r.couleur]))} · ${tt('Trou')} ${r.trou}</b><small class="vLab">${r.statut==='attente'?tt('{0} sur {1}',i+1,att.length):esc(nomParcours(r.parcours))}</small></div>
   <div class="vDet"><canvas id="vDC"></canvas></div><div class="vPad">
-  <div style="display:flex;gap:10px;align-items:center">${av(r.profils?.pseudo,36,r.auteur)}<span style="flex:1"><b style="font:600 17px 'IBM Plex Sans Condensed'">${esc(r.profils?.pseudo||'?')}</b> <span class="vTag a">VIP</span><br><small class="vNote">${ttn(v,'{n} relevé validé','{n} relevés validés')} · ${rf?ttn(rf,'{n} refusé','{n} refusés'):tt('aucun refus')} · ${quand(r.cree_le)}</small></span></div>
+  <div style="display:flex;gap:10px;align-items:center">${av(r.profils?.pseudo)}<span style="flex:1"><b class="vNm">${esc(r.profils?.pseudo||'?')}</b><br><small class="vNote">${ttn(v,'{n} relevé validé','{n} relevés validés')} · ${rf?ttn(rf,'{n} refusé','{n} refusés'):tt('aucun refus')} · ${quand(r.cree_le)}</small></span></div>
   <div class="vNums"><div><span class="vLab">${tt('Écart')}</span><b class="a">${r.ancien_lat!=null?Math.round(dist(r))+' m':'–'}</b></div><div><span class="vLab">${tt('Précision')}</span><b class="${r.precision_m>ALERTE?'a':''}">±${fr(r.precision_m)} m</b></div><div><span class="vLab">${tt('Mesure')}</span><b>${r.duree_s??'–'} s</b></div></div>
   ${r.note?`<p style="margin-top:10px;font-size:15px">${tt('« {0} »',esc(r.note))}</p>`:''}${r.precision_m>ALERTE?`<p class="vMsg">${tt('Précision faible : au-delà de ±{0} m, le point peut être décalé.',ALERTE)}</p>`:''}
   ${MS.msg?`<p class="vMsg">${esc(MS.msg)}</p>`:''}`;
   if(r.statut==='attente')h+=`<div class="vBtns"><button class="vB o" style="flex:1" id="vRef">${ic('x',16)} ${tt('Refuser')}</button><button class="vB ok" style="flex:1.4" id="vVal">${ic('ok',16)} ${ttc('relevé','Valider')}</button></div>`;
-  else h+=`<p style="margin-top:14px"><span class="vTag ${r.statut==='valide'?'ok':'m'}">${r.statut==='valide'?tt('Validé'):tt('Refusé')}</span> <span class="vNote">${r.decide_le?quand(r.decide_le):''}</span></p>${r.commentaire?`<p class="vNote" style="margin-top:6px;color:var(--ik)">${tt('Votre mot : « {0} »',esc(r.commentaire))}</p>`:''}`;
+  else h+=`<p style="margin-top:14px">${etat(r)} <span class="vNote">${r.decide_le?quand(r.decide_le):''}</span></p>${r.commentaire?`<p class="vNote" style="margin-top:6px;color:var(--ik)">${tt('Ton mot : « {0} »',esc(r.commentaire))}</p>`:''}`;
   h+='</div>';
   if(MS.ref){const R=[tt('Précision trop faible'),tt('Mauvais trou'),tt('Déjà corrigé'),r.genre==='drapeau'?tt('Hors du green'):tt('Hors de l’aire de départ')];
     h+=`<div style="position:fixed;inset:0;background:rgba(43,42,38,.35);z-index:4" id="vRfV"></div><div class="vSheet" style="z-index:5"><div class="vGrab"></div>
      <b class="vShT">${tt('Refuser')}</b>
      <p class="vLab" style="margin-top:14px">${tt('Raison rapide')}</p><div class="vChips">${R.map(t=>`<button data-rs="${esc(t)}" class="${MS.ref.r===t?'on':''}">${esc(t)}</button>`).join('')}</div>
      <p class="vLab" style="margin-top:14px">${tt('Commentaire')}</p><textarea id="vRfT" class="vIn" style="margin-top:6px" maxlength="300" placeholder="${tt('Un mot pour {0} (facultatif)',esc(r.profils?.pseudo||tt('le contributeur')))}">${esc(MS.ref.t||'')}</textarea>
-     <div class="vBtns"><button class="vB o" id="vRfNo">${tt('Retour')}</button><button class="vB a" id="vRfOk">${tt('Envoyer')}</button></div></div>`;}
+     <div class="vBtns"><button class="vB o" id="vRfNo">${tt('Retour')}</button><button class="vB" id="vRfOk">${tt('Envoyer')}</button></div></div>`;}
   m.innerHTML=h;m.scrollTop=0;vignette($('vDC'),r,{lab:true,min:46,marge:34});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('vDB',()=>{MS.det=null;MS.ref=null;MS.msg='';dm();});
@@ -521,8 +541,8 @@ export async function ouvrirMesReleves(){style();const m=el('vipM');m.hidden=fal
   const p=profilLocal();let l=[];try{const c=await client();const {data,error}=await c.from('releves').select('*').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(60);if(error)throw error;l=data||[];
     c.rpc('releves_vus').then(()=>{},()=>{});}catch(e){m.querySelector('.vPad').innerHTML=`<p class="vMsg">${esc(errFr(e))}</p>`;return;}
   const neuf=l.filter(r=>r.statut!=='attente'&&!r.vu_le);
-  let h=neuf.map(r=>r.statut==='valide'?`<div class="vBand d" style="align-items:flex-start">${ic('ok',20)}<span><b>${tt('{0} du trou {1} validé',esc(quoi(r)),r.trou)}</b><small>${tt('En ligne pour tous les joueurs {0}. Merci !',r.decide_le?tt('depuis {0}',quand(r.decide_le)):'')}</small></span></div>`
-    :`<div class="vBand" style="align-items:flex-start;background:none">${ic('x',20)}<span><b>${tt('{0} du trou {1} refusé',esc(quoi(r)),r.trou)}</b>${r.commentaire?`<small style="display:block;color:var(--ik);border-left:3px solid var(--ac);padding-left:8px;margin-top:4px">${tt('François : « {0} »',esc(r.commentaire))}</small>`:''}<small style="display:block;margin-top:6px;color:var(--ac);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em">${tt('REFAITES LE RELEVÉ SUR LE PARCOURS')}</small></span></div>`).join('');
+  let h=neuf.map(r=>r.statut==='valide'?`<div class="vRep ok"><span><b>${tt('{0} du trou {1} validé',esc(quoi(r)),r.trou)}</b><small>${tt('En ligne pour tous les joueurs {0}. Merci !',r.decide_le?tt('depuis {0}',quand(r.decide_le)):'')}</small></span></div>`
+    :`<div class="vRep"><span><b>${tt('{0} du trou {1} refusé',esc(quoi(r)),r.trou)}</b>${r.commentaire?`<small>${tt('« {0} »',esc(r.commentaire))}</small>`:''}<small>${tt('Refais-le sur le parcours')}</small></span></div>`).join('');
   h+=`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · ${tt('Trou')} ${r.trou}</b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
-     <span class="vTag ${r.statut==='valide'?'ok':r.statut==='refuse'?'a':'m'}">${r.statut==='valide'?tt('Validé'):r.statut==='refuse'?tt('Refusé'):tt('En attente')}</span></div>`).join('')||`<p class="vEmpty">${tt('Aucun relevé')}</p>`)}`;
+     ${etat(r)}</div>`).join('')||`<p class="vEmpty">${tt('Aucun relevé')}</p>`)}`;
   m.querySelector('.vPad').innerHTML=h;}

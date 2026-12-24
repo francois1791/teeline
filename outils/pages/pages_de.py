@@ -104,8 +104,8 @@ TEXTES={
    '<b>Deutschland.</b> In Nordrhein-Westfalen stammen das Relief, die Bäume und das Luftbild, mit dem die Zeichnungen geprüft werden, von {0}, offene Daten unter der Lizenz {1}. In Bayern stammen sie von der {2} (www.geodaten.bayern.de), unter der Lizenz {3}; Tee Line leitet daraus die Höhenlinien, die Böschungen und die Höhe der Bäume ab. In Brandenburg stammen sie von {4} (Landesvermessung und Geobasisinformation Brandenburg), unter der Lizenz {5}. In Baden-Württemberg stammen sie vom {6} (Landesamt für Geoinformation und Landentwicklung, www.lgl-bw.de), unter derselben Lizenz. In Mecklenburg-Vorpommern stammen sie von {7} (© GeoBasis-DE/M-V 2026), unter der Lizenz {8}. In Schleswig-Holstein stammen sie vom {9} (© GeoBasis-DE/LVermGeo SH/CC BY 4.0), unter derselben Lizenz. In Niedersachsen stammen sie vom {10} (LGLN (2026), CC BY 4.0), unter derselben Lizenz. In Sachsen stammen sie vom {11} (GeoSN), unter der Lizenz {12}. In Rheinland-Pfalz stammen sie vom {13} (©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, Daten bearbeitet), unter derselben Lizenz. Sie werden auf dieselbe Weise verarbeitet.',
  'Cartes de score':
    'Scorekarten',
- 'Le par, les handicaps et les longueurs des trous viennent des cartes de score publiées par les clubs. Pour quelques parcours, ils ont été relevés dans des annuaires de golf en attendant la carte du club. La source de chaque carte est indiquée dans les sources du parcours.':
-   'Par, Vorgaben und Lochlängen stammen aus den Scorekarten, die die Clubs veröffentlichen. Bei einigen Plätzen wurden sie Golfverzeichnissen entnommen, bis die Karte des Clubs vorliegt. Die Quelle jeder Scorekarte steht in den Quellen des Platzes.',
+ 'Le par, les handicaps et les longueurs des trous viennent des cartes de score. En cas de différence, la carte du club fait foi.':
+   'Par, Vorgaben und Lochlängen stammen aus Scorekarten. Bei Abweichungen gilt die Scorekarte des Clubs.',
  "Une erreur sur un parcours ? Écrivez à {0}, ou utilisez « Signaler un problème » dans l'app.":
    'Ein Fehler auf einem Platz? Schreiben Sie an {0} oder nutzen Sie „Problem melden“ in der App.',
  'Vent':
@@ -130,10 +130,16 @@ TEXTES={
    '<b>supabase-js</b> (Verbindung zum Kontoserver). © 2020 Supabase. MIT-Lizenz. Enthält <b>tslib</b>, © Microsoft Corporation, 0BSD-Lizenz.',
  '<b>Capacitor</b> (app iPhone). © 2017-present Drifty Co. Licence MIT.':
    '<b>Capacitor</b> (iPhone-App). © 2017-present Drifty Co. MIT-Lizenz.',
+ "<b>ion-ios-geolocation</b> (position dans l'app iPhone). © 2025 Ionic. Licence MIT.":
+   '<b>ion-ios-geolocation</b> (Standort in der iPhone-App). © 2025 Ionic. MIT-Lizenz.',
+ "<b>Apache Cordova</b> (une partie, reprise par Capacitor dans l'app iPhone). © The Apache Software Foundation. Licence Apache 2.0.":
+   '<b>Apache Cordova</b> (ein Teil davon, von Capacitor in die iPhone-App übernommen). © The Apache Software Foundation. Apache-2.0-Lizenz.',
  'Licence MIT :':
    'MIT-Lizenz:',
  'Licence 0BSD :':
    '0BSD-Lizenz:',
+ 'Licence Apache 2.0 :':
+   'Apache-2.0-Lizenz:',
  'Polices':
    'Schriftarten',
  'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
@@ -217,8 +223,8 @@ TEXTES={
    '<b>Eine technische Kennung von Apple</b>, wenn Sie in der iPhone-App „Mit Apple fortfahren“ wählen. Sie dient nur dazu, Sie wiederzuerkennen. Apple übermittelt sie uns zusammen mit Ihrer E-Mail-Adresse oder mit einer Weiterleitungsadresse, wenn Sie Ihre Adresse verbergen. Wir fragen nicht nach Ihrem Namen, und wir erhalten niemals Ihr Apple-Passwort.',
  'Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.':
    'Wenn Sie „Mit Apple fortfahren“ wählen, weiß Apple, dass Sie Tee Line verwenden. Wenn Sie Ihre Adresse verbergen, leitet Apple außerdem die E-Mails weiter, die wir Ihnen schicken. Apple wendet dann seine eigene Datenschutzrichtlinie an. Ihre Runden und Ihr Standort werden nicht an Apple gesendet.',
- '<b>Votre pseudo</b>, si vous en choisissez un.':
-   '<b>Ihr Spielername</b>, wenn Sie einen wählen.',
+ '<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.':
+   '<b>Ihr Spielername</b>: zunächst der Anfang Ihrer E-Mail-Adresse oder „Spieler“, wenn Apple Ihre Adresse verbirgt. Sie können ihn jederzeit ändern.',
  '<b>Le type de compte</b> (membre ou contributeur VIP).':
    '<b>Die Art des Kontos</b> (Mitglied oder VIP-Mitwirkender).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
