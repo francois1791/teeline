@@ -10,19 +10,10 @@ concurrency:
   group: montre-essai
   cancel-in-progress: true
 jobs:
-  ecrans:
+  montre:
     runs-on: ${{ matrix.mac }}
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15, macos-14] } }   # la première machine libre suffit
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "ios\n.github" }
-      - run: X=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|candidate" | sort -V | tail -1); echo $X; echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV
-      - run: .github/montre-essai/ecrans.sh
-  tout:
-    runs-on: ${{ matrix.mac }}
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15] } }
-    timeout-minutes: 40
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15] } }   # la première machine libre suffit
     steps:
       - uses: actions/checkout@v4
         with: # sans les cartes des autres golfs : elles ne changent rien à la construction
@@ -36,10 +27,19 @@ jobs:
             /data-ilbarritz.json
             /data-chiberta.json
             !/cartes/
-      - run: X=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|candidate" | sort -V | tail -1); echo $X; echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; npm ci --no-audit --no-fund && node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs; git status --short | head
+      - name: Le code de la montre
+        run: |
+          set +e
+          X=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|candidate" | sort -V | tail -1); echo $X; echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; export DEVELOPER_DIR=$X/Contents/Developer
+          .github/montre-essai/compile.sh
+      - run: npm ci --no-audit --no-fund && node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs; git status --short | head
       - name: L'iPhone et la montre ensemble, sans signature
         run: |
+          set +e
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=146.1 build > "$RUNNER_TEMP/c.txt" 2>&1; R=$?
           grep -E "error:|warning: .*TeeLineMontre|TeeLineMontre.*warning:|BUILD" "$RUNNER_TEMP/c.txt" | sort -u | head -40; [ $R = 0 ] || { tail -40 "$RUNNER_TEMP/c.txt"; exit $R; }
           A="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/App.app"; ls "$A/Watch"; W=$(ls -d "$A/Watch/"*.app)
           for p in "$A" "$W"; do plutil -p "$p/Info.plist" | grep -E "CFBundleIdentifier|CFBundleVersion|ShortVersion|BackgroundModes|audio|workout|Microphone|MinimumOS|CompanionApp"; done
+      - name: Les écrans
+        if: ${{ !cancelled() && hashFiles('.github/montre-essai/ecrans.sh') != '' }}
+        run: .github/montre-essai/ecrans.sh

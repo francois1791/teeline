@@ -2,10 +2,6 @@
 # PROVISOIRE : l'Enregistreur dans deux simulateurs de montre, avec de faux capteurs et un faux micro (Faux.swift). Photos et fichiers sortent dans le journal, en base 64.
 set -o pipefail
 T="$RUNNER_TEMP"; D="ios/App/TeeLineMontre Watch App"; B=fr.fls.teeline.watchkitapp
-echo "== le code de la vraie montre"
-xcrun -sdk watchos swiftc -typecheck -parse-as-library -swift-version 5 -target arm64_32-apple-watchos11.0 "$D"/*.swift 2>&1 | grep -E "error|warning" | sort -u | head -40
-xcrun -sdk watchos swiftc -typecheck -parse-as-library -swift-version 5 -target arm64_32-apple-watchos11.0 "$D"/*.swift >/dev/null 2>&1 && echo "MONTRE : compile" || echo "MONTRE : NE COMPILE PAS"
-
 echo "== le simulateur"
 mkdir -p "$T/src" "$T/Enr.app" "$T/ph"; cp "$D"/*.swift "$T/src/"
 python3 -I - "$T" <<'P'
