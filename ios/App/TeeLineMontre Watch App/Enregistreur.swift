@@ -42,6 +42,9 @@ final class Enregistreur: NSObject, ObservableObject {
     @Published var greenJusqua: Date?         // Sans fiche : on garde tout jusqu'à cette heure
     @Published var finies: [String: Date] = UserDefaults.standard.dictionary(forKey: "fiches-finies") as? [String: Date] ?? [:]
 
+    /// La fiche a été finie il y a moins de 12 heures.
+    func dejaFaite(_ s: Seance) -> Bool { finies[s.rawValue].map { Date().timeIntervalSince($0) < 43_200 } ?? false }
+
     enum EtatDuSon { case sans, refuse, ecoute, coupe }
     enum Calage { case attend, rien, ecart(Int) }   // l'écart, en millisecondes, entre un claquement et son bruit
 
@@ -337,7 +340,9 @@ final class Enregistreur: NSObject, ObservableObject {
         DispatchQueue.main.async { self.enCours = false; self.message = (n > 0 ? "\(n) balles notées. " : "") + "Envoi vers l'iPhone…" }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
             self.compterAEnvoyer()
-            if !self.enCours, self.aEnvoyer > 0 { self.message = "Séance gardée sur la montre. L'envoi se fera plus tard." }
+            guard !self.enCours, self.aEnvoyer > 0 else { return }
+            let enRoute = WCSession.default.outstandingFileTransfers.contains { $0.isTransferring }   // les longues séances mettent quelques minutes
+            self.message = enRoute ? "L'envoi continue. Garde l'iPhone à côté." : "Séance gardée sur la montre. L'envoi se fera plus tard."
         }
     }
 

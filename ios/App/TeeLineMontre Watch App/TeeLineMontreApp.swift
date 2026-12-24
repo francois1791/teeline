@@ -59,7 +59,7 @@ struct EcranEnregistreur: View {
             HStack(spacing: 4) {
                 Text(s.titre).font(.system(size: 16, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 2)
-                if enr.finies[s.rawValue] != nil { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.tee) }
+                if enr.dejaFaite(s) { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.tee) }
                 if s.minutes > 0 { Text("\(s.minutes) min").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) }
             }
         }
