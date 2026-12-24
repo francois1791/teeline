@@ -62,13 +62,13 @@ struct EcranEnregistreur: View {
 
     private func depart(_ s: Seance) -> some View {
         Button { enr.demarrer(s) } label: {
-            HStack(spacing: 4) {
-                Text(s.titre).font(.system(size: 16, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            HStack(spacing: 2) {      // tous les titres à la même taille : « Centre de la face » tient juste sur la petite montre
+                Text(s.titre).font(.system(size: 15, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 2)
                 if enr.dejaFaite(s) { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.tee) }
-                else if s.minutes > 0 { Text("\(s.minutes) min").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) }
+                else if s.minutes > 0 { Text("\(s.minutes) min").font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary) }
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, 6)
         }
         .buttonStyle(Plein(fond: .gris))
     }
