@@ -490,3 +490,14 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **« Réduire les animations »** : l'étiquette « Trou 4 · Par 4 » du Repérage revient ; elle n'apparaissait plus depuis le lot 137 (`tagSwap`).
   - **App iPhone** : iOS 16.4 au minimum, phrase de position complète et en « tu », cinq langues inscrites dans le projet (IPHONE.md).
   - Cache v165. App principale pas encore basculée ; son numéro passe à v148 sans rien changer d'autre (le contrôle GitHub en veut un neuf à chaque PR).
+- **Lot 147 · Chasse aux bugs de la nuit** (25 décembre 2026) : ce que la routine et les deux contrôles de la nuit ont trouvé.
+  - « Abandonner » tenu plus de deux secondes : le doigt, en se levant, appuyait sur « Départ » et une nouvelle partie commençait. Ce toucher est ignoré.
+  - « Abandonner » à l'accueil pose la même question que partout (`teeConfirme`) : deux appuis au même endroit effaçaient la partie.
+  - GPS perdu : la distance pâlit et « GPS perdu » s'écrit dessous. Sans point depuis 30 secondes, l'app en demande un au téléphone avant de le dire (`perdreGps()`).
+  - GPS refusé, partie reprise : « Touche la carte pour placer ta balle. » reste affiché jusqu'à ce que la balle soit posée.
+  - Recherche : les parcours qui ont le mot entier passent en premier (« anglet » donnait d'abord l'Angleterre).
+  - Fin de partie : l'écart de côté des dessins suit la largeur de la colonne, deux trous voisins ne se touchent plus. Trait noir retiré à gauche de « Supprimer » sur une pénalité.
+  - Sur l'accueil, VoiceOver et la touche Tab trouvaient les boutons du parcours caché dessous (Retour, Repérage, Départ), sans effet. Ils ne sont plus atteints.
+  - Carte de score, Pénalité, les questions de confirmation et les réglages se déclarent comme des fenêtres (`role="dialog"`, `aria-modal`) : la voix ne lit plus l'écran d'en dessous. Une nouvelle feuille qui couvre l'écran doit faire pareil.
+  - Une question se ferme avec la touche Échap, sans rien valider.
+  - Cache v166. App principale pas encore basculée.
