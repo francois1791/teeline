@@ -235,8 +235,8 @@ test('partie finie sans compte, puis compte créé le jour même : la partie est
   await demarrerPartie(page);
   for (let n = 1; n <= 9; n++) { await jouerTrou(page, 'imperatrice', n); await page.locator('#nextTee').click(); }
   await expect(page.locator('#sheetH')).toHaveText('Partie terminée');
-  // Rapport P-19 : le bouton « Deviens membre Tee Line » de fin de partie existe mais il est masqué (règle « 3C » de la feuille de style)
-  await expect(page.locator('#bMem')).toBeHidden();
+  // lot 148 : une ligne dit que la partie s'efface, « La garder » mène au compte (e2e/29)
+  await expect(page.locator('#bMem')).toBeVisible();
   await ouvrirReglages(page);
   await seConnecter(page, 'nouveau@test.invalid');
   await expect(page.locator('#accMoi')).toContainText('Profil');

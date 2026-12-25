@@ -74,6 +74,7 @@ test('une balle déplacée emmène la pénalité notée au même endroit', async
   await aller(page, 3); await coup(page);
   await penalite(page, '#penHZ');
   expect(await genres(page)).toBe('coup p');
+  await expect(page.locator('#toast'), 'choisir() touche toute la carte : il ne doit pas tomber sur « Annuler »').toBeHidden();
   await aller(page, 1);
   await choisir(page, /^Coup 1/);
   await page.locator('#shotMove').click();

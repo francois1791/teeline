@@ -20,7 +20,7 @@ export const CHEMIN = process.env.TEE_CHEMIN || '/beta/';
 export const CAPTURES = path.join(BANC, 'docs', 'tests', 'captures');
 
 export const GOLFS = {
-  phare: { fichier: 'data.json', nom: 'Le Phare', cle: 'golfPhare', trous: 18, par: 69, depart: 'white' },
+  phare: { fichier: 'data.json', nom: 'Le Phare', cle: 'golfPhare', trous: 18, par: 69, depart: 'yellow' },
   ilbarritz: { fichier: 'data-ilbarritz.json', nom: 'Ilbarritz', cle: 'golfIlbarritz', trous: 9, par: 32, depart: 'yellow' },
   chiberta: { fichier: 'data-chiberta.json', nom: 'Chiberta', cle: 'golfChiberta', trous: 18, par: 70, depart: 'yellow' },
   imperatrice: { fichier: 'data-imperatrice.json', nom: "L'Impératrice", cle: 'golfImperatrice', trous: 9, par: 29, depart: 'yellow' },

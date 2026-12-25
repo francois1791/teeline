@@ -74,12 +74,12 @@ test('fairways, greens, putts, drive, pénalités et clubs : les mêmes que ceux
   // la ligne de la partie : score, écart, fairways, greens, putts
   await expect(page0.locator('.mbP[data-a="partie"] > span')).toHaveText([/Le Phare/, String(total), '+2', '60 %', '67 %', '15']);
   // le tableau « Jeu »
-  for (const [k, v] of Object.entries({ fw: '60 %', gir: '67 %', putts: '1,7', sauves: '33 %', drive: rond(moy(drives)), pen: '4,0' }))
+  for (const [k, v] of Object.entries({ fw: '60 %', gir: '67 %', putts: '1,7', sauves: '33 %', drive: `${rond(moy(drives))} m`, pen: '2,0' }))
     await expect(page0.locator(`[data-a="jeu"][data-v="${k}"] > span`).last(), k).toHaveText(v);
-  // où tombent les départs et les approches ; répartition des scores ; où passent les coups (sur 18 trous, la somme fait le score)
+  // où tombent les départs et les approches ; répartition des scores ; où passent les coups (une partie de neuf trous se compte sur 9 trous, lot 148 ; la somme fait le score)
   const texte = (await page0.innerText()).replace(/\s+/g, ' ');
-  for (const v of ['0 % GAUCHE 60 % FAIRWAY 20 % DROITE 20 % PERDUES', '89 % GREEN 11 % COURT 0 % CÔTÉS 0 % LONG', '2,0 Birdie 10,0 Par 4,0 Bogey 2,0 Double 0,0 Triple +',
-    `SUR 18 TROUS ${2 * total} Putts 30 Approches 22 Départs 12 Petit jeu 2 Pénalités 4`, `Plus long drive ${rond(Math.max(...drives))} m`, 'Plus long putt rentré 4 m', 'Birdies ou mieux 1', 'Pars d’affilée 3'])
+  for (const v of ['0 % GAUCHE 60 % FAIRWAY 20 % DROITE 20 % PERDUES', '89 % GREEN 11 % COURT 0 % CÔTÉS 0 % LONG', '1,0 Birdie 5,0 Par 2,0 Bogey 1,0 Double 0,0 Triple +',
+    `SUR 9 TROUS ${total} Putts 15 Approches 11 Départs 6 Petit jeu 1 Pénalités 2`, `Plus long drive ${rond(Math.max(...drives))} m`, 'Plus long putt rentré 4 m', 'Birdies ou mieux 1', 'Pars d’affilée 3'])
     expect(texte.toUpperCase(), v).toContain(v.toUpperCase());
   // la distance moyenne de chaque club, à un mètre près
   for (const [k, l] of Object.entries(clubs)) {

@@ -163,7 +163,7 @@ const PAGES={
   sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
     <div class="accT">${SAC.map(([t,K])=>`<div class="accC s" role="group" aria-label="${t}"><span>${t}</span><span class="accSac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}">${/^[BHF]\d/.test(k)?k[1]:court(k)}</button>`).join('')}</span></div>`).join('')}</div>`],
   // la clé Face ID n'existe pas dans l'app iPhone ; la copie des messages est dans la boîte de contact, un an au plus (page Confidentialité)
-  del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],...(PASSKEY?[[tt('Ta clé Face ID'),1]]:[]),[tt('Les messages que tu nous as envoyés'),0,tt('Gardés un an au plus')],[tt('Les parties gardées dans ce téléphone'),0]];
+  del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],...(PASSKEY?[[tt('Ta clé Face ID'),1]]:[]),[tt('Les messages que tu nous as envoyés'),0,tt('Gardés un an au plus')],[tt('Les parties gardées dans ce téléphone'),0,tt('Gardées 24 heures')]];
     return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d,g])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):g||tt('Gardé')}</b></div>`).join('')}</div>
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
@@ -443,16 +443,28 @@ function brancher(b){
     if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const dt=$('accDelTx'),ok=()=>(dt.value||'').trim().toUpperCase()===tt('SUPPRIMER');if(dt)dt.oninput=()=>{$('accDelOk').disabled=!ok();};
   on('accDelOk',()=>act(async()=>{if(!ok())return;const c=await client(),pomme=user?.app_metadata?.providers?.includes('apple');const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
-    await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh();good=true;
+    const id=user?.id;await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh();rendreParties(id);good=true;
     // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
     msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }
+// compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte (24 heures), au lieu d'y rester sans que personne puisse l'ouvrir ; ce qui attendait d'être envoyé s'en va
+function rendreParties(id){if(!id)return;try{
+  for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')){const g=JSON.parse(localStorage.getItem(k));if(g&&g.owner===id){g.owner=null;g.vu=Date.now();if(g.fin)g.fin=g.vu;localStorage.setItem(k,JSON.stringify(g));}}
+  for(const k of ['tee.envoi.v1','tee.effacees']){const o=JSON.parse(localStorage.getItem(k)||'{}');for(const p in o)if((o[p]?.owner||o[p])===id)delete o[p];localStorage.setItem(k,JSON.stringify(o));}
+ }catch(e){console.warn('parties du téléphone',e);}
+ dispatchEvent(new CustomEvent('tee:compte'));}
+// un e-mail à écrire : si rien ne s'est ouvert (pas d'application e-mail), on donne l'adresse au lieu de laisser le bouton sans effet
+function parEmail(url){const a=document.createElement('a');a.href=url;let parti=false;const oui=()=>{parti=true;},fin=()=>{removeEventListener('blur',oui);removeEventListener('pagehide',oui);document.removeEventListener('visibilitychange',oui);};
+  addEventListener('blur',oui);addEventListener('pagehide',oui);document.addEventListener('visibilitychange',oui);a.click();
+  setTimeout(()=>{fin();if(parti||document.hidden)return;const m=CONTACT.slice(7).split('?')[0];
+    teeConfirme(tt('Écris-nous'),tt('Aucune application e-mail ne s’est ouverte. Notre adresse : {0}',m),tt('Copier l’adresse'),()=>navigator.clipboard?.writeText(m).catch(()=>{}),true);},1600);}
+$('acc').addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a)return;e.preventDefault();parEmail(a.href);});
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{},id=profilLocal()?.id;return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===id));}catch(e){return {};}}
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
 // ouvre directement « Devenir membre » : à la fin d'une partie sans compte (info = la partie, rangée dans le compte ensuite), ou depuis Découvrir
 export function devenirMembre(info){garde=info||null;open('mbr',true);}
 // ouvre « Demander l'ajout d'un parcours », le nom cherché déjà écrit ; sans compte, un e-mail
-export function demanderParcours(nom){if(!moi()){const a=document.createElement('a');a.href=CONTACT+encodeURIComponent('Tee Line · '+SUJET().parcours[0])+'&body='+encodeURIComponent(nom);a.click();return;}
+export function demanderParcours(nom){if(!moi()){parEmail(CONTACT+encodeURIComponent('Tee Line · '+SUJET().parcours[0])+'&body='+encodeURIComponent(nom));return;}
   bugS='parcours';bugTxt=nom;open('bug',true);}
 // la page s'affiche tout de suite avec ce que le téléphone sait ; le compte est relu à chaque ouverture et la page n'est redessinée que s'il a changé
 function open(v='',d=false){const a=$('acc');gl++;pas++;a.classList.remove('part','glis','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());

@@ -31,12 +31,15 @@ let D=null,L=317,tour=0,sig='',tirage=0;   // les parties lues, la largeur utile
 const NEUF=()=>({ouv:[],tous:false,golf:null,n:null,partie:null,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null}),V=NEUF();
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
 const page=()=>$('pickMb');
+// l'écart, les pénalités et les coups par tour se comptent sur 9 trous si on n'a que des parties de neuf trous, sur 18 sinon ; la page dit toujours lequel
+let BASE=18;const surN=()=>tt('sur {0} trous',BASE),e18=p=>p.e18*BASE/18;
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
 function vue(){
   const G=D.parties.filter(p=>!V.golf||p.cid===V.golf),N=G.filter(p=>p.e18!=null),F=N.length?N:G.filter(p=>p.finis.length),an=Date.now()-365*864e5;
   const S=F.filter(p=>+new Date(p.date)>=an),choix=[5,10,20].filter(n=>n<F.length);if(S.length&&S.length<F.length)choix.push('an');choix.push('tout');
   let n=V.n??5;if(!choix.includes(n))n='tout';
   const W=n==='tout'?F:n==='an'?S:F.slice(-n),T=P=>P.flatMap(p=>p.trous);
+  BASE=F.length&&F.every(p=>p.finis.length<=9)?9:18;
   return {G,F,S:n==='tout'?F:S.length?S:F,W,n,choix,tw:T(W),ts:T(n==='tout'?F:S.length?S:F),tf:T(F)};
 }
 const nomN=(n,k)=>n==='tout'?(k<=5?ttn(k,'{n} partie','{n} parties'):tt('Toutes')):n==='an'?tt('Saison'):ttn(n,'{n} partie','{n} parties');
@@ -89,14 +92,14 @@ function filtres(v){
     +(V.menu==='golf'&&g1?`<div class="mbO mbM">${opt('golf','',tt('Tous les parcours'),!V.golf,D.parties.length)}${golfs.map(id=>opt('golf',id,esc(nomParcours(id)),V.golf===id,nb(id))).join('')}</div>`:'')
     +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'')+'</div>';}
 function score(v){
-  const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0);
-  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}</p></div>`;
-  const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
-  if(C.length>1)h+=titre(C.length>2?epais(Math.min(5,C.length)):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(e18)):v.W.reduce((a,p)=>a+p.e,0);
+  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}${P.length?`<br>${surN()}`:''}</p></div>`;
+  const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:e18(p),d:p.date,t:`<b>${sg(e18(p))}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
+  if(C.length>1)h+=titre(C.length>2?epais(Math.min(5,C.length)):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à {0} trous',BASE)});
   else if(!D.exemple)h+=`<p class="mbV">${tt('La courbe apparaît à partir de deux parties de neuf trous ou plus.')}</p><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`;
   return h;}
-function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
-  return titre(tt('Répartition'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
+function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*BASE:0);
+  return titre(tt('Répartition'),surN())+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
 // barres verticales, une valeur par barre
 function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.min(38,pas-18),b=h-24;
   return svg(h,R.map((v,i)=>{const x=pas*(i+.5),H=(b-22)*v/mx;return rec(x-lb/2,b-H,lb,H,INK)+tx(x,b-H-7,nf(v,1),'middle','g')+tx(x,h-4,N[i],'middle','m');}).join('')+hor(0,L,b,INK),{alt:N.map((n,i)=>`${n} ${nf(R[i],1)}`).join(', ')});}
@@ -115,7 +118,7 @@ function parties(v){
   return `<div class="mbTb"><div class="mbH mbP"><span></span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
     +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
-    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>'+lesRecords(v);}
+    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${surN()}</i></span><span>${sg(moy(W.map(e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*BASE)}</span></div>`:'')+'</div>'+lesRecords(v);}
 // une partie ouverte : la carte et la courbe de précision, au fil des heures ; sans coups datés, une barre par trou
 const HEURES=new WeakMap(),surHeures=p=>{if(!HEURES.has(p))HEURES.set(p,preparer(p));return HEURES.get(p);};
 const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)+(p.coups.filter(c=>c.genre==='coup').length<4?`<p class="mbV">${tt('La courbe de précision apparaît à partir de quatre longs coups marqués.')}</p>`:'')}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
@@ -136,18 +139,18 @@ function lesRecords(v){
   return tableau(tt('Records'),R);}
 
 /* ---------- 3 · jeu ---------- */
-const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v),1],['pen',tt('Pénalités'),v=>nf(v,1),.1]];
-const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():s[k];
+const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v)+(v==null?'':' '+TeeU.u),1],['pen',`${tt('Pénalités')} <small>${surN()}</small>`,v=>nf(v,1),.1]];
+const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():k==='pen'?s[k]*BASE/18:s[k];
 function jeu(v){
   const sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
   const li=([k,n,f,min],i)=>{const P=C.filter(x=>val(k,x.s)!=null).map(x=>({v:val(k,x.s),d:x.p.date,t:`<b>${f(val(k,x.s))}</b> · ${esc(nomParcours(x.p.cid))} · ${jour(x.p.date)}`})),o=V.jeu===k&&P.length>1;
     return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
-      +(o?`<div class="mbO">${titre(P.length>2?epais(Math.min(5,P.length)):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
+      +(o?`<div class="mbO">${titre(P.length>2?epais(Math.min(5,P.length)):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n.replace(/<[^>]+>/g,'')})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
   let h=`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span></span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
   if(!v.tw.length)return h+repartition(v);
-  const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
-  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
+  const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]].map(([a,b])=>[a,b*BASE/18]),mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
+  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${surN()}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
 function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i=>3+(w-8)*i/(vs.length-1),Y=v=>hi===lo?h/2:h-5-(h-10)*(v-lo)/(hi-lo);
   return svg(h,`<polyline points="${vs.map((v,i)=>`${f1(X(i))},${f1(Y(v))}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`+car(X(vs.length-1),Y(vs.at(-1)),3.2,VER),{w});}
 
@@ -455,7 +458,7 @@ function style(){
 .home .hMb .mbS{font-weight:600}.mbS .n{grid-column:1/3}.mbS .n b{font-weight:600}
 .mbTo{grid-template-columns:minmax(0,1fr) 48fr;grid-template-columns:minmax(0,1fr) 48px}
 .mbK{grid-template-columns:minmax(0,1fr) auto}.mbK>span+span{min-width:74px;box-sizing:border-box}.home .hMb .mbR.mbK{min-height:36px}
-.mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}
+.mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}.mbJ>span:first-child{flex-wrap:wrap}.mbJ small{flex-basis:100%;font-size:11px;line-height:1.3;color:var(--mu)}
 .mbQ{grid-template-columns:124fr 146fr 44fr}.mbQ>span:nth-child(2){justify-content:flex-start;padding-left:8px}.home .hMb .mbR.mbQ{min-height:40px}
 .mbC{grid-template-columns:minmax(0,1fr) auto 64px}.mbC>span{border:0!important;padding:0!important}.home .hMb .mbR.mbC{min-height:48px}.mbCh{height:22px;border-top:1px solid var(--ik)}
 .mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ik)}

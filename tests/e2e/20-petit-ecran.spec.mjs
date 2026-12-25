@@ -33,7 +33,7 @@ test.describe('à 320 points de large', () => {
 test('yards : le tableau et la longueur du Repérage sont convertis (1 yard = 0,9144 m)', async ({ page, journal }) => {
   await page.addInitScript(() => localStorage.setItem('tee.unite', 'yd'));
   await ouvrirParcours(page, 'phare');
-  const c = await page.evaluate(() => document.querySelector('#mTab').textContent.includes('Blancs') ? 'white' : 'yellow');
+  const c = 'yellow'; // lot 148 : les jaunes sont proposés la première fois dès que le parcours en a
   await page.locator('#explore').click();
   const vrai = Math.round(donnees('phare').holes.find(h => h.n === 4).dist[c] / .9144), col = page.locator('#rpTab .rpCol').nth(3);
   await expect(col.locator('[data-m]')).toHaveText(String(vrai));
