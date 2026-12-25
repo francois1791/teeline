@@ -584,7 +584,8 @@ TeeL.dico('it', {
 'depuis {0}': '({0})',
 '{0} du trou {1} refusé': '{0}, buca {1}: rifiutata',
 'Refais-le sur le parcours': 'Rifallo sul campo',
-'Aucun relevé': 'Nessun rilievo',
+'Ton premier relevé s’affichera ici.': 'Il tuo primo rilievo apparirà qui.',
+'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Rilievo: IGN RGE ALTI (suolo nudo, maglia ≈ 2 m), esagerato ×2 per la leggibilità.',
@@ -687,7 +688,7 @@ TeeL.dico('it', {
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Tutti i campi dell’app appaiono sulla mappa d’Europa, poi la vista scende fino a te: i tre più vicini vanno in cima alla lista.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Si scelgono nove buche, poi i tee gialli, e «Inizia» avvia il giro.',
 'Pas de position': 'Nessuna posizione',
-'Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.': 'Il cerchio del GPS passa dal vuoto al rosso, all’arancione, poi al verde, mentre la posizione si fa più precisa sulla mappa.',
+'Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.': 'Il cerchio del GPS passa dal grigio a un anello arancione, a un punto arancione, poi al verde, mentre la posizione si fa più precisa sulla mappa.',
 'La balle rentre. Le bouton glisse vers la gauche, jusqu’au drapeau vert, et le résultat du trou s’affiche.': 'La palla entra. Il pulsante scorre verso sinistra, fino alla bandiera verde, e appare il risultato della buca.',
 'La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.': 'La palla è ingiocabile: si tocca il pulsante «Area di penalità», il giocatore avanza fino al punto di drop e fa scorrere il pulsante.',
 'La carte de score se remplit trou après trou, et le score, les coups et l’heure de fin se mettent à jour.': 'Lo scorecard si riempie buca dopo buca, e il punteggio, i colpi e l’ora di fine si aggiornano.',

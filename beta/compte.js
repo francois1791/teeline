@@ -397,8 +397,8 @@ function brancher(b){
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
   on('accOut',()=>act(async()=>{const c=await client(),{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});view='';await refresh();}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
-  on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
-  on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves();fermer(true);}));
+  on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({retour:auProfil,joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
+  on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves(auProfil);fermer(true);}));
   /* connexion */
   on('accSend',()=>act(async()=>{
     mail=($('accMail').value||'').trim();
@@ -480,6 +480,8 @@ function open(v='',d=false){const a=$('acc');gl++;pas++;a.classList.remove('part
     else{finA=performance.now()+1000;a.querySelector('.hLn').animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:520,easing:DOUX,fill:'backwards'});sortir([titre()],260);sortir(lignes(),340);pousser(a.firstElementChild,480);}} // par-dessus une partie finie
   if(ON&&(user||!lu&&profilLocal()))refresh().then(()=>{if(!$('acc').hidden&&!busy)draw(true);},e=>console.warn(e));
 }
+// de retour de « Mes relevés » ou de l'espace master : le Profil est déjà là, ses lignes ressortent du trait
+function auProfil(){const a=$('acc');gl++;pas++;a.classList.remove('part','glis','bouge');direct=false;view='moi';msg='';draw();a.hidden=false;a.scrollTop=0;if(!calme()&&view==='moi'){finA=performance.now()+700;sortir([titre(),...lignes()]);}}
 function plusTard(){const de=view;entre();if(!$('acc').classList.contains('part'))changer(de);} // Face ID : pas maintenant
 $('accX').onclick=()=>view==='face'?plusTard():fermer();
 $('accFil').onclick=$('accFm').onclick=$('accTl').onclick=retour;

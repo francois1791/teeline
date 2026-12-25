@@ -583,7 +583,8 @@ TeeL.dico('es', {
 'depuis {0}': 'desde {0}',
 '{0} du trou {1} refusé': '{0}, hoyo {1}: rechazada',
 'Refais-le sur le parcours': 'Repítela en el campo',
-'Aucun relevé': 'Sin mediciones',
+'Ton premier relevé s’affichera ici.': 'Tu primera medición aparecerá aquí.',
+'En partie : menu « ··· », puis Édition.': 'Durante la vuelta: menú «···» y luego Edición.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relieve: IGN RGE ALTI (suelo desnudo, malla ≈ 2 m), exagerado ×2 para que se lea mejor.',
@@ -686,7 +687,7 @@ TeeL.dico('es', {
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Todos los campos de la app aparecen en el mapa de Europa y luego la vista baja hasta ti: los tres más cercanos encabezan la lista.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Se eligen nueve hoyos, luego las barras amarillas, y «Empezar» inicia la vuelta.',
 'Pas de position': 'Sin posición',
-'Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.': 'El círculo del GPS pasa de vacío a rojo, a naranja y luego a verde, mientras la posición se ajusta en el mapa.',
+'Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.': 'El círculo del GPS pasa del gris a un anillo naranja, a un punto naranja y luego al verde, mientras la posición se ajusta en el mapa.',
 'La balle rentre. Le bouton glisse vers la gauche, jusqu’au drapeau vert, et le résultat du trou s’affiche.': 'La bola entra. El botón se desliza hacia la izquierda, hasta la bandera verde, y aparece el resultado del hoyo.',
 'La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.': 'La bola es injugable: se toca el botón «Área de penalización», el jugador avanza hasta el punto de dropaje y desliza el botón.',
 'La carte de score se remplit trou après trou, et le score, les coups et l’heure de fin se mettent à jour.': 'La tarjeta se rellena hoyo tras hoyo, y el resultado, los golpes y la hora de fin se actualizan.',
