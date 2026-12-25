@@ -1216,8 +1216,8 @@ html:root body .hAll .hRow.hRe .hN>b{white-space:normal;line-height:1.3}
 /* 24 déc. · un seul style de message en partie (info, bulle d'aide, réponse à un relevé) : arrondi, un point orange, toujours en haut sous l'étiquette du trou */
 html:root body #toast,html:root body #aideB,html:root body #vipToast{left:var(--gS)!important;right:var(--dS)!important;width:auto!important;transform:none!important;box-sizing:border-box;min-height:0;padding:13px 18px 13px 34px!important;border:0!important;border-radius:22px!important;background:var(--cl)!important;box-shadow:var(--om)!important;color:var(--ik)!important;font:500 15px/1.35 var(--sf)!important;letter-spacing:0!important}
 #toast::before,#aideB::before,#vipToast::before{content:"";position:absolute;left:16px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
-html:root body #toast:has(button:not([hidden])){flex-wrap:wrap;padding:13px 14px 14px 34px!important}#toast:has(button:not([hidden])) span{flex:1 1 100%}html:root body #toast button{flex:1;margin-left:-20px}
-html:root body #toast.ligne{flex-wrap:nowrap;padding:8px 8px 8px 34px!important}#toast.ligne span{flex:1 1 0!important}#toast.ligne::before{top:50%;margin-top:-4px}html:root body #toast.ligne button{flex:none;margin:0;height:44px;border-radius:22px!important;background:rgba(43,42,38,.1)!important;color:var(--ik)!important}
+html:root body #toast:has(button:not([hidden])){flex-wrap:wrap;padding:13px 8px 8px 34px!important}#toast:has(button:not([hidden])) span{padding-right:10px}#toast:has(button:not([hidden])) span{flex:1 1 100%}html:root body #toast button{flex:none;margin:0 0 0 auto;height:44px;border-radius:22px!important;background:rgba(43,42,38,.1)!important;color:var(--ik)!important}
+html:root body #toast.ligne{flex-wrap:nowrap;padding:8px 8px 8px 34px!important}#toast.ligne span{flex:1 1 0!important}#toast.ligne::before{top:50%;margin-top:-4px}
 #accBody .accPsM{min-height:20px;margin:8px 0 4px}#acc.v-code #accBody .accPsM{min-height:40px;margin:10px 0 0}#acc.v-code #accBody .accPied{margin-top:4px}
 html:root body .home .hAsk{display:block;width:100%;height:52px;border:0;border-radius:26px!important;background:var(--gr);color:var(--ik);font:600 17px/1 var(--sf)}
 html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 100px)}
@@ -3344,7 +3344,7 @@ document.getElementById('prevH').onclick=()=>{if(G.i>0){G.i--;save();showHole();
 document.getElementById('nextH').onclick=()=>{if(G.i<GL()-1){G.i++;save();showHole();}else if(!REV)openSheet();};
 nextTee.onclick=()=>{if(LACHE)return;const k=suivant();if(k>=0){G.i=k;save();GLIDE=true;showHole();}else if(REV)revBack();else openSheet();};
 const allDone=()=>G&&order().every(n=>G.done&&G.done[n]);
-function openSheet(){selectShot(-1);sheet.hidden=false;renderStrokes();renderScore();sheet.querySelector('.sh').scrollTop=0;placeCarte();}
+function openSheet(){selectShot(-1);toastEl.hidden=true;sheet.hidden=false;renderStrokes();renderScore();sheet.querySelector('.sh').scrollTop=0;placeCarte();}
 /* 17 déc. : la carte de score suit l'accueil — son haut à 38,2 % de l'écran (section d'or), remonté si elle ne tient pas */
 function placeCarte(){const st=document.getElementById('shSt'),sh=sheet.querySelector('.sh'),hd=sheet.querySelector('.shh');if(!st||!sh||!hd)return;
   st.style.removeProperty('margin-top');if(sheet.hidden||sheet.classList.contains('end'))return;
