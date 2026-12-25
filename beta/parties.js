@@ -28,17 +28,19 @@ export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
   if(g.owner)return g.owner===me;
   if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
-  return !me&&Date.now()-(g.fin||g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS);
+  return !me&&Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
 }
 
 // Partie finie sans compte : gardée 24 h. Si un compte est créé (ou ouvert) dans ce délai,
 // elle part dans « Mes parties » de ce compte au moment de la connexion.
 const FINIES='tee.invite.finies';
 const lireFinies=()=>{try{return JSON.parse(localStorage.getItem(FINIES))||{};}catch(e){return {};}};
-export function garderInvite(partie,coups){
-  const o=lireFinies();o[partie.id]={p:partie,c:coups,t:Date.parse(partie.fin)||Date.now()};
-  try{localStorage.setItem(FINIES,JSON.stringify(o));}catch(e){}
+const ecrireFinies=o=>{try{Object.keys(o).length?localStorage.setItem(FINIES,JSON.stringify(o)):localStorage.removeItem(FINIES);}catch(e){}};
+export function garderInvite(partie,coups,rendu){
+  const o=lireFinies();o[partie.id]={p:partie,c:coups,t:Math.max(Date.parse(partie.fin)||0,rendu||0)||Date.now()};ecrireFinies(o);
 }
+// le dernier trou rouvert (« Annuler », balle dans le trou supprimée) : la partie n'est plus finie, sa copie ne doit plus partir dans un compte créé ensuite
+export function oublierInvite(id){const o=lireFinies();if(!id||!o[id])return;delete o[id];ecrireFinies(o);}
 export function adopter(){
   const o=lireFinies(),ids=Object.keys(o);if(!ids.length)return 0;
   const me=profilLocal()?.anon?null:joueurConnecte();let n=0;
@@ -48,7 +50,7 @@ export function adopter(){
     if(!me)continue;
     att[id]={owner:me,p:e.p,c:e.c};delete o[id];n++;}
   if(n)setEnAttente(att);
-  try{Object.keys(o).length?localStorage.setItem(FINIES,JSON.stringify(o)):localStorage.removeItem(FINIES);}catch(e){}
+  ecrireFinies(o);
   return n;
 }
 export function lirePartie(key){
