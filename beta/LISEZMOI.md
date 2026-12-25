@@ -553,3 +553,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `fonts/Newsreader-500.woff2` et `-600.woff2` : hauteurs de ligne écrites dans le fichier, car Safari ignore `ascent-override` (sinon les chiffres qui roulent sont coupés). Repris par la bascule (`POLICES`). Crédits et licence OFL à jour.
   - Les pages d'information gardent leurs polices.
   - Cache v172 ; racine v149, car `credits.html` et `fonts.css` sont partagés. App principale pas encore basculée.
+- **Lot 155 · Troisième contrôle design** (25 décembre 2026)
+  - « Voir les coups » : les lignes sortent du trait à l'ouverture et y rentrent à la fermeture (`RENTRE.mp`, mesparties.js) ; pendant la sortie, `#mp.part` ne compte plus comme ouverte. Un pays, une région ou un golf de la liste se déplie comme les rubriques de Statistiques (`plier`, index.html).
+  - Le rouge (`--rg`, #a82a16) ne sert qu'à effacer : GPS imprécis = cercle vide ambre, erreurs = encre. Dans « Parties », il n'est là que pendant le glissement (`.mbGl.gl`).
+  - « Mes relevés » et l'Espace master, ouverts depuis le Profil, y ramènent (`dela`, vip.js). « Mes relevés » vide dit quoi faire. Bienvenue du contributeur : les courbes ont leur place au-dessus des mots.
+  - 44 points sous le doigt : Mesurer, Édition, « Garder » et « Cacher », Mon sac (les six fers trois par trois).
+  - Cache v174. App principale pas encore basculée.

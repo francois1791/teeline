@@ -582,7 +582,8 @@ TeeL.dico('de', {
 'depuis {0}': '({0})',
 '{0} du trou {1} refusé': '{0}, Loch {1}: abgelehnt',
 'Refais-le sur le parcours': 'Auf dem Platz noch einmal messen',
-'Aucun relevé': 'Keine Messungen',
+'Ton premier relevé s’affichera ici.': 'Deine erste Messung erscheint hier.',
+'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (Gelände ohne Bewuchs, Raster ≈ 2 m), zur besseren Lesbarkeit 2-fach überhöht.',
@@ -685,7 +686,7 @@ TeeL.dico('de', {
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Alle Plätze der App erscheinen auf der Europakarte, dann senkt sich die Ansicht bis zu dir: Die drei nächsten stehen oben in der Liste.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Neun Löcher werden gewählt, dann die gelben Abschläge, und „Start“ beginnt die Runde.',
 'Pas de position': 'Keine Position',
-'Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.': 'Der GPS-Kreis wechselt von leer zu Rot, Orange und dann Grün, während die Position auf der Karte genauer wird.',
+'Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.': 'Der GPS-Kreis wechselt von Grau zu einem orangen Ring, einem orangen Punkt und dann zu Grün, während die Position auf der Karte genauer wird.',
 'La balle rentre. Le bouton glisse vers la gauche, jusqu’au drapeau vert, et le résultat du trou s’affiche.': 'Der Ball fällt ins Loch. Die Taste gleitet nach links bis zur grünen Fahne, und das Ergebnis des Lochs erscheint.',
 'La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.': 'Der Ball ist unspielbar: Die Taste „Penalty Area“ wird angetippt, der Spieler geht zum Drop-Punkt und wischt die Taste.',
 'La carte de score se remplit trou après trou, et le score, les coups et l’heure de fin se mettent à jour.': 'Die Scorekarte füllt sich Loch für Loch, und Score, Schläge und Endzeit werden aktualisiert.',

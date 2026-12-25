@@ -290,7 +290,7 @@ body>.corde{z-index:70}
 /* rond « club du prochain coup » : sous le bouton nuit, menu en cascade */
 /* une partie, trou par trou : les coups et leurs clubs (« Voir les coups », mesparties.js) */
 #mp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:var(--tS) var(--md) 0 var(--mg);background:var(--pp);color:var(--mu);font-family:"IBM Plex Sans Condensed",sans-serif!important}
-#mp[hidden]{display:none}
+#mp[hidden]{display:none}#mp.part{pointer-events:none}
 #mp button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:0;text-align:left;padding:0}
 .mpTop{display:flex;align-items:center;gap:14px;height:44px;padding:0 24px;flex:none}
 .mpTop b{flex:0 1 auto;min-width:0;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -321,7 +321,7 @@ body>.corde{z-index:70}
 .mpC.nu{min-width:34px}.mpC.nu small{font-size:14px;color:var(--ik)}
 .mpP.pen{background:none;box-shadow:inset 0 0 0 1.5px var(--ac)}
 .mpP.drop,.mpP.lost{background:var(--gr)}
-.mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Sans Condensed",sans-serif;padding:16px 0}.mpErr{color:var(--rg)}
+.mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Sans Condensed",sans-serif;padding:16px 0}.mpErr{color:var(--ik)}
 /* revoir une partie : lecture seule */
 #revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.game.review #gBot #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel{display:none!important}
 body.review #gBot{justify-content:space-between}
@@ -810,10 +810,10 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc .accMn button:active{background:rgba(43,42,38,.06)}
 .accMn [aria-checked="true"]::before{content:"";position:absolute;left:23px;top:14px;width:6px;height:12px;border:solid var(--ik);border-width:0 2px 2px 0;transform:rotate(42deg)}
 /* mon sac : un rond par club, noir quand on l'a */
-.accSac{flex:none;display:flex;gap:4px}
+.accSac{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;max-width:166px}.accSac:has(:nth-child(5)){max-width:122px} /* 44 points d'un rond au suivant : les six fers se rangent trois par trois */
 #acc .accSac button{position:relative;width:34px;height:34px;border-radius:50%!important;text-align:center;background:rgba(43,42,38,.08);color:var(--mu);font:600 13.5px var(--sf);transition:background .16s,color .16s}
-#acc .accSac button[aria-checked="true"]{background:var(--ik);color:var(--cp)}.accSac button::before{content:"";position:absolute;inset:-9px -2px}
-.accC.s{gap:6px;padding-right:12px}
+#acc .accSac button[aria-checked="true"]{background:var(--ik);color:var(--cp)}.accSac button::before{content:"";position:absolute;inset:-5px}
+.accC.s{gap:6px;padding:9px 12px 9px 16px}
 #accBody #accSacN{margin:0 0 4px}#accBody .accNote.accSacP{margin:0 0 20px}
 /* les mots posés sur la ligne */
 #accBody h2,#acc .accM{position:relative;display:flex;align-items:center;font:600 22px/1.2 Newsreader,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ik)}
@@ -843,7 +843,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .pomme svg{display:block;width:28px;height:52px;margin:0 3px 0 -10px}
 #acc .accB:disabled{opacity:.4}
 #accOk[hidden]{display:none!important}
-#accBody .accMsg{font-size:13px;color:var(--rg)}
+#accBody .accMsg{font-size:13px;color:var(--ik)}
 #accBody .accMsg.ok{color:var(--ok)}
 #accBody .accNote{margin:14px 0 0;font-size:12px;color:var(--mu)}
 .accL+.accNote{padding:0 0 4px}
@@ -912,7 +912,7 @@ body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!impor
 .gTagG i{width:10px;height:10px;flex:none;box-sizing:border-box;border-radius:50%;border:1.4px solid #8f897b;background:var(--pp)}
 .gTagG.ok i{background:#4f8a3c;border-color:#4f8a3c}
 .gTagG.mid i{background:#d99a2b;border-color:#d99a2b}
-.gTagG.bad i{background:var(--ac);border-color:var(--ac)}
+.gTagG.bad i{background:none;border:2.4px solid #d99a2b} /* imprécis : l'ambre du signal moyen, en cercle vide ; le rouge ne sert qu'à effacer */
 body.vipEd .gTagG,body.review .gTagG{display:none!important}
 /* ===== Lot 7 (17 déc.) · partie C : l'écran du parcours (6I + 6J), DÉPART (7C), l'accueil qui glisse (5E) ===== */
 #mOv{display:none}
@@ -1021,11 +1021,10 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
 body.game .gTagG{cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.game .gTagG:active{background:rgba(43,42,38,.08)}
 /* ===== Lot 10 (18 déc.) · audit : vert sous le par, rouge au-dessus ; le vermillon garde la cible ===== */
-:root{--ok:#3a6e2c;--ko:#b8301a}
+:root{--ok:#3a6e2c}
 /* GPS : la précision écrite quand elle baisse (« ±8 m ») */
 .gTagG b{font-weight:inherit}
 body.game .gTagG.mid b,body.game .gTagG.bad b{text-transform:none;letter-spacing:.04em}
-.gTagG.bad i{background:var(--ko)!important;border-color:var(--ko)!important}
 /* carte de score */
 #sheet .sc9 .u{color:var(--ok)!important}
 #sheet .shSt b.u{color:var(--ok)!important}#sheet .shSt b.o{color:var(--ik)!important}
@@ -1109,7 +1108,7 @@ body.review #gTop .gTag{letter-spacing:.04em}body.review #gTop .gTag span{paddin
 /* ===== Lot 132 (23 déc.) · Les boutons de l'iPhone. La règle : ce qu'on touche est rond, avec l'écriture du téléphone (--sf), en minuscules ;
    ce qu'on lit reste du papier. L'accueil, le gros chiffre, la carte de score, les messages et les bulles d'aide ne changent pas. ===== */
 :root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif;
-  --cl:#f7f2e4;--cp:#fffdf6;--gr:rgba(43,42,38,.09);--mf:#59554a;--rg:#b8301a; /* touche claire, case choisie, bouton gris, texte discret posé sur ce gris, rouge qui efface */
+  --cl:#f7f2e4;--cp:#fffdf6;--gr:rgba(43,42,38,.09);--mf:#59554a;--rg:#a82a16; /* touche claire, case choisie, bouton gris, texte discret posé sur ce gris, rouge qui efface */
   --om:0 1px 8px rgba(43,42,38,.16);--omM:0 12px 40px rgba(43,42,38,.24);--omF:0 -6px 30px rgba(43,42,38,.14)}
 /* les ronds */
 html:root body #gTop #bOpt,html:root body #gTop #revBack,html:root body #gTop #prevH,html:root body #gTop #nextH,html:root body #shotX,html:root body #penDlg #penX,html:root body .tlTop .sq,html:root body #mTop .mCorner,html:root body #mTop #chg,
@@ -1145,6 +1144,7 @@ html:root body #vipSh .vSegM button.on,html:root body #vipSh .vSeg2 button.on,ht
 html:root body #mesSeg{box-shadow:0 1px 6px rgba(43,42,38,.16)!important}
 html:root body #mesCard{background:none!important;border:0!important}#mesCard::before{display:none}
 html:root body #mesSeg .fr{left:3px;top:3px;height:38px;width:calc((100% - 6px)/var(--n,3));border-radius:19px;background:var(--cp);box-shadow:0 1px 5px rgba(43,42,38,.18);transform:translateX(calc(100%*var(--i,0)))}
+html:root body #mesSeg button::after,html:root body #vipSh .vSegM button::after,html:root body #vipSh .vSeg2 button::after,html:root body #vipM .vTabs button::after{content:"";position:absolute;inset:-3px 0} /* toute la capsule se touche : 44 points */
 html:root body #mesSeg button{z-index:1}html:root body #mesSeg button.sel{color:var(--ik)!important;font-weight:600!important}html:root body .vSegM i{border-radius:50%!important}
 /* les feuilles : elles montent, et redescendent quand on les ferme */
 html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
@@ -1239,7 +1239,7 @@ html:root body .home .hAsk{display:block;width:100%;height:52px;border:0;border-
 html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 100px)}
 /* le plus petit iPhone (320 points), et les mots longs */
 @media(max-width:350px){html:root body .home .hAb{bottom:-6px}html:root body .home .hRp .hL.hW s{max-width:100%}
- .accC.s{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.accC.s .accSac{margin-left:auto;gap:3px}#acc .accC.s .accSac button{width:32px;height:32px}
+ .accC.s{flex-wrap:wrap;padding:9px 8px 9px 14px}.accC.s .accSac{margin-left:auto}
  #acc .accPied.bas{gap:0 18px;justify-content:flex-start;padding-top:16px}#acc .accPied.bas a{margin:0;padding:13px 0 14px}
  .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
 @media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
@@ -2323,7 +2323,19 @@ function pickCourse(){return new Promise(res=>{
     h+=`<div class="hFoot"><span>${pied[0]}</span><span>${pied[1]}</span></div>`;
     T.innerHTML=h;brancher(T);armFav(T);
     const dm=T.querySelector('.hAsk');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.demanderParcours(q.trim()));
-    T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const n=b.dataset.rg;ouvertes.has(n)?ouvertes.delete(n):ouvertes.add(n);liste();});}
+    T.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>plier(T,b));}
+  /* un pays, une région ou un golf se déplie comme les rubriques de Statistiques : les lignes s'ouvrent sous le mot ; tout en bas de l'écran, elles montent juste assez pour se montrer */
+  let finirPli=null;
+  function plier(T,b){if(finirPli)finirPli();
+    const n=b.dataset.rg,o=!ouvertes.has(n),avant=[...T.children],y0=pk.scrollTop;o?ouvertes.add(n):ouvertes.delete(n);liste();
+    const apres=[...T.children],k=Math.abs(apres.length-avant.length),c=apres.find(e=>e.dataset.rg===n);if(!c)return;c.focus({preventScroll:true});
+    if(calme()||!k){pk.scrollTop=y0;return;}
+    const i=apres.indexOf(c),j=avant.indexOf(b),L=o?apres.slice(i+1,i+1+k):avant.slice(j+1,j+1+k),d=document.createElement('div');d.style.overflow='hidden';if(!o)d.inert=true;c.after(d);d.append(...L);
+    const h=d.offsetHeight,y=c.getBoundingClientRect().top-pk.getBoundingClientRect().top,m=o&&y>pk.clientHeight*.4?Math.min(y-90,Math.max(0,y+c.offsetHeight+h-pk.clientHeight+24)):0;
+    if(o)d.style.height='0px';pk.scrollTop=y0;
+    const A=c.classList.contains('hGf')?[90,-90]:[0,90];c.querySelector('.hV svg').animate((o?A:[...A].reverse()).map(r=>({transform:`rotate(${r}deg)`})),{duration:420,easing:DOUX});
+    let id=0;const t0=performance.now(),fin=()=>{cancelAnimationFrame(id);finirPli=null;if(!d.isConnected)return;if(o)d.replaceWith(...d.childNodes);else d.remove();};finirPli=fin;
+    (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;d.style.height=h*(o?e:1-e)+'px';if(m)pk.scrollTop=y0+m*e;if(x<1&&d.isConnected)id=requestAnimationFrame(im);else fin();})(t0);}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher demande si on abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{x.onclick=()=>{const g=saved(x.dataset.x); // la même question que partout : deux appuis au même endroit effaçaient la partie
       teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{

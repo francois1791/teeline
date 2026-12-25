@@ -580,7 +580,8 @@ TeeL.dico('en', {
 'depuis {0}': 'since {0}',
 '{0} du trou {1} refusé': '{0}, hole {1}: declined',
 'Refais-le sur le parcours': 'Take it again on the course',
-'Aucun relevé': 'No readings',
+'Ton premier relevé s’affichera ici.': 'Your first reading will appear here.',
+'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (bare ground, ≈ 2 m grid), exaggerated ×2 for legibility.',
@@ -738,7 +739,7 @@ TeeL.dico('en', {
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Every course in the app appears on the map of Europe, then the view comes down to you: the three nearest go to the top of the list.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Nine holes, then the yellow tees are chosen, and “Tee off” begins the round.',
 'Pas de position': 'No position',
-'Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.': 'The GPS dot goes from empty to red, orange, then green, while the position narrows on the map.',
+'Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.': 'The GPS dot goes from grey to an orange ring, an orange dot, then green, while the position narrows on the map.',
 'La balle rentre. Le bouton glisse vers la gauche, jusqu’au drapeau vert, et le résultat du trou s’affiche.': 'The ball drops. The button slides left to the green flag, and the result of the hole appears.',
 'La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.': 'The ball is unplayable: the “Penalty area” button is tapped, the player walks to the drop point and slides the button.',
 'La carte de score se remplit trou après trou, et le score, les coups et l’heure de fin se mettent à jour.': 'The scorecard fills in hole after hole, and the score, strokes and finish time update.',

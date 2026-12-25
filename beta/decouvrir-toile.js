@@ -110,7 +110,7 @@ export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arron
   N.forEach((n,i)=>{const X=x+2+l*(i+.5);dessin?dessin(X,i,n):mot(X,y+h/2+4.7,n,{s:13.5,w:600,f:'sf',m:1});});}
 // l'étiquette du haut, qui se déroule depuis la gauche
 export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
-  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
+  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){{const v=q.rond==='vide',o=q.rond==='creux';rond(g+4.5,y+h/2,o?3.9:4.3,v||o?null:q.rond,v?'#8f897b':o?'#d99a2b':q.rond,o?2.2:1.4);};g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
 export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
 // il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup). note (0 à 1) : « Annuler » prend la place de la piste.

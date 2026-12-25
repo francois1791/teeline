@@ -73,15 +73,15 @@ SCENES.ecran=()=>{const h=HAUT-144,Z=[-13,300],f=m15(...PIN),V0=vue(m15(-4,312),
 // les positions tombent une à une ; elles se resserrent, le cercle avec elles, et la distance se pose
 SCENES.gps=()=>{const h=PETIT-74,V=vue(m15(-14,262),2.05,W/2,h/2),N=64,FX=Array.from({length:N},(_,i)=>{const t=1.1+i*.13,k=Math.min(1,i/48),s=mix(17,1.6,sort(k)),a=des(i)*6.283,r=Math.sqrt(-2*Math.log(1-des(i+99)*.92))*s*.62;return {t,p:[D1[0]+4+r*Math.cos(a),D1[1]+26+r*Math.sin(a)]};}),
     vrai=[D1[0]+4,D1[1]+26],pre=t=>suite(t,[[1.1,24],[2.6,18],[4.2,9.6],[5.6,7],[7,4.4],[8.4,3]],entre1),pos=t=>{let X=0,Y=0,S=0;for(const f of FX){if(f.t>t)break;const w=Math.exp((f.t-t)*1.4)*borne((t-f.t)*5);X+=f.p[0]*w;Y+=f.p[1]*w;S+=w;}return S>.02?[X/S,Y/S]:vrai;};
-  return {h:PETIT,T:11.6,fixe:9.4,alt:tt('Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.'),
-  dessin(t){const p=pre(t),fin=va(t,10,11.1),on=va(t,1.1,1.7,sort),q=t<1.1?vrai:pos(Math.min(t,10)),e=ecran(V,m15(...q)),col=t<1.2||t>10.9?'vide':p>10?'#b0281e':p>5?'#d99a2b':'#4f8a3c',d=dist(q,PIN);
+  return {h:PETIT,T:11.6,fixe:9.4,alt:tt('Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.'),
+  dessin(t){const p=pre(t),fin=va(t,10,11.1),on=va(t,1.1,1.7,sort),q=t<1.1?vrai:pos(Math.min(t,10)),e=ecran(V,m15(...q)),col=t<1.2||t>10.9?'vide':p>10?'creux':p>5?'#d99a2b':'#4f8a3c',d=dist(q,PIN);
     cadre(0,0,W,h,()=>{carte(V);drapeau(ecran(V,m15(...PIN)),t);
       const cy=ecran(V,m15(...vrai));if(t<1.6||t>10.6){const b=t<1.6?t:t-T_GPS;for(const j of [0,.5]){const k=((b+4+j*1.2)%1.2)/1.2;rond(...cy,70*k,null,`rgba(43,42,38,${.3*(1-k)*(t<1.6?1-va(t,1.1,1.6):va(t,10.6,11))})`,1);}}
       if(on>0&&fin<1){const r=p*V.z*on*(1+fin*7);rond(...e,r,`rgba(43,100,176,${.13*(1-fin)})`,`rgba(43,100,176,${.6*(1-fin)})`,1.2);}
       for(const f of FX){const k=ressort(t,f.t,.35),v=1-va(t,f.t+1.6,f.t+2.6);if(k<=0||v<=0||fin>0&&v*(1-fin)<=0)continue;const s=ecran(V,m15(...f.p));rond(s[0],s[1]-(1-Math.min(1,k))*22,2.3*k*v*(1-fin),IK,PP,.7);}
       joueur(e,t,ressort(t,1.3,.6)*(1-va(t,10,10.4)));});
     etiquette(12,12,TI(15,4,{l:72,rond:col,dessin:(x,y)=>{if(col==='vide'||p<=5)mot(x,y+.6,'GPS',{s:12,w:400,f:'sf',col:'#57524a'});else{mot(x,y,'±',{s:10.5,col:MU});const l=compteur(x+7,y,m2(p),10.5,MU);mot(x+8+l+1,y,u(),{s:10.5,col:MU});}}}),1);
-    filet(0,h,W);const c2=col==='vide'?null:col;rond(26,h+37,8,c2,c2||'#8f897b',1.6);
+    filet(0,h,W);const c2=col==='vide'||col==='creux'?null:col;rond(26,h+37,col==='creux'?7.4:8,c2,c2||(col==='creux'?'#d99a2b':'#8f897b'),col==='creux'?3:1.6);
     roule(t,[[0,tt('Pas de position')],[1.2,tt('Plus de 10 m')],[4.1,tt('Entre 5 et 10 m')],[6.65,tt('5 m ou mieux')],[10.9,tt('Pas de position')]],48,h+43,{s:18,f:1});
     if(on>0){const g=va(t,1.3,1.8,sort)*(1-va(t,10.4,10.9));cadre(W-108,h+1,108,73,()=>{const l=large('000',{s:24}),y=h+45+(1-g)*50;compteur(W-18-l-14,y,rd(d),24,IK);mot(W-18,y,u(),{s:11,col:MU,r:1});});}}};};
 const T_GPS=11.6;
