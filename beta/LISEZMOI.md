@@ -513,3 +513,10 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Recherche : les lieux se trouvent aussi dans les autres langues (« london », « munich »). Table `AILLEURS`, écrite par `node beta/ailleurs.mjs`, à relancer après un ajout de parcours.
   - Départ proposé la première fois : jaune partout où il existe (Le Phare proposait blanc). Noms longs sur deux lignes en haut de l'écran de départ. Boutons à plusieurs choix : 44 points sous le doigt.
   - Découvrir : sujets coup, carte et devenir mis à jour. Cache v167. App principale pas encore basculée.
+- **Lot 149 · Finitions du contrôle design** (25 décembre 2026) :
+  - Messages en partie, bulles d'aide et feuille d'un coup : une apparition et une disparition courtes (`teeEfface(élément, ms)`, qui s'annule si on rappelle l'élément avant la fin). Ne plus écrire `hidden=true` pour fermer un message que le joueur voit. Pénalité touchée à côté : elle redescend.
+  - Édition du trou : « Précision trop faible » et les autres erreurs se lisent en haut, en noir, dans le message commun (`#vipMsg`). Le cadre du drapeau suit sa taille à l'écran.
+  - « Voir les coups » : les clubs sans fond rond, à la même place ; la pénalité, le drop et la balle perdue gardent le leur.
+  - Repérage : la vue garde la place des numéros (`rpPlaces`), plus aucun coupé ni superposé à 320 points.
+  - « Glisser pour marquer » : déjà foncé au lot 146 (contraste 5).
+  - Cache v168. App principale pas encore basculée.

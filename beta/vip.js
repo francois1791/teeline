@@ -109,7 +109,7 @@ function carte(cv,D,n,pts,{marge=26,min=50}={}){
 /* ---------- styles (tout le module) ---------- */
 const css=`
 #vipToast{position:fixed;left:12px;right:70px;top:calc(110px + env(safe-area-inset-top));z-index:9;background:var(--ik);color:var(--pp);padding:12px 14px;display:flex;gap:12px;align-items:center;border:0;text-align:left;font:15px/1.3 "IBM Plex Sans Condensed",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-#vipToast[hidden]{display:none}#vipToast small{display:block;opacity:.7;font-size:12px}
+#vipToast[hidden],#vipMsg[hidden]{display:none}#vipMsg{position:fixed;top:calc(var(--tS) + 56px);z-index:31}#vipToast small{display:block;opacity:.7;font-size:12px}
 #vipSh,.vSheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--pp);color:var(--ik);border-top:1px solid var(--ik);box-shadow:0 -8px 30px rgba(43,42,38,.22);padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;font-family:"IBM Plex Sans Condensed",sans-serif}
 #vipSh[hidden],#vipM[hidden],#vipA[hidden]{display:none}
 .vGrab{width:40px;height:4px;border-radius:2px;background:var(--mu);opacity:.5;margin:0 auto 8px}
@@ -357,30 +357,31 @@ function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');i
 const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));return r&&r.maj?tt('Posé {0}',quand(r.maj)):'';};
 function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
   const tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?tt('Édition'):M.genre==='drapeau'?tt('Drapeau'):tt('Départ');
-  const msg=M.msg?`<p class="vMsg${M.ok?' ok':''}">${esc(M.msg)}</p>`:'';let h='';
+  // le message se lit en haut, comme tous ceux de la partie ; le panneau ne garde que les boutons
+  const ms=el('vipMsg');if(!ms.dataset.r){ms.dataset.r=1;ms.setAttribute('role','status');}if(M.msg){ms.textContent=M.msg.replace(/(\d) m\b/g,'$1\u00a0m');ms.classList.remove('out');ms.hidden=false;}else if(!ms.textContent)ms.hidden=true;else teeEfface(ms);let h='';
   if(M.etat==='envoye'){
     h=`<p class="vOk">${master?tt('Appliqué'):tt('Envoyé')}</p>${master?'':`<p class="vNote">${tt('Réponse dans Mes relevés.')}</p>`}
       <button class="vB" id="vFin" type="button">${tt('Retour à la partie')}</button>`;
   }else if(M.etat==='fin'&&M.res){const bad=M.res.prec>MAXP;
     h=`${bad?'':`<input id="vNoteIn" maxlength="200" placeholder="${tt('Une note, si tu veux')}" aria-label="${tt('Note')}" value="${esc(M.note||'')}">`}
-      ${msg}<div class="vBtns"><button class="vB o" id="vRe" type="button">${tt('Refaire')}</button>${bad?'':`<button class="vB" id="vSend" type="button">${master?tt('Appliquer'):tt('Envoyer')}</button>`}</div>`;
+      <div class="vBtns"><button class="vB o" id="vRe" type="button">${tt('Refaire')}</button>${bad?'':`<button class="vB" id="vSend" type="button">${master?tt('Appliquer'):tt('Envoyer')}</button>`}</div>`;
   }else if(M.etat==='mesure'||M.etat==='main'){const gps=M.mode==='gps';
     h=`<i class="vProg" id="vProg"${gps?'':' hidden'}></i>
       ${master?`<div class="vSeg2" role="group" aria-label="${tt('Mesure')}">${[['gps','GPS'],['main',tt('À la main')]].map(([k,l])=>`<button type="button" data-m="${k}" class="${M.mode===k?'on':''}" aria-pressed="${M.mode===k}">${l}</button>`).join('')}</div>`:''}
       ${gps?`<div class="vPr"><div><b id="vPrec" aria-label="${tt('Précision')}">–</b></div><div class="vTm"><b id="vSec">${Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))} s</b><span class="vBars" id="vBars">${barres(M.fixes.length>=2?moyenne(M.fixes).prec:null)}</span></div></div>`:''}
-      ${msg}<button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>${tt('Poser ici')}</button>
+      <button class="vB${gps?' o':''}" id="vPose" type="button"${gps?' disabled':''}>${tt('Poser ici')}</button>
       ${M.demo&&gps?`<p class="vNote">${tt('Démo : positions simulées.')}</p>`:''}`;
   }else{
     h=`<div class="vSegM" role="group" aria-label="${tt('Repère')}">${[['drapeau','']].concat(H.tees.map(c=>['depart',c])).map(([g,c])=>`<button type="button" data-g="${g}" data-c="${c}" class="${M.genre===g&&(g==='drapeau'||M.c===c)?'on':''}" aria-label="${g==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[c])}">${g==='drapeau'?DRP:`<i style="background:${TEEC[c]}"></i>`}</button>`).join('')}</div>
       <div class="vLn"><span>${M.genre==='drapeau'?tt('Drapeau'):tt('Départ {0}',TEEN[M.c])}</span><span>${posé()}</span></div>
-      ${msg}<button class="vB vGo" id="vGo" type="button">${M.genre==='drapeau'?tt('Placer le drapeau'):tt('Placer le départ')}</button>`;}
+      <button class="vB vGo" id="vGo" type="button">${M.genre==='drapeau'?tt('Placer le drapeau'):tt('Placer le départ')}</button>`;}
   sh.innerHTML=h;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   sh.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{M.genre=b.dataset.g;if(b.dataset.c)M.c=b.dataset.c;M.msg='';dessin();cadrer();});
   sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m===M.mode)return;if(b.dataset.m==='main')main();else lancer();});
   on('vFin',fermerSh);on('vGo',lancer);on('vPose',poserIci);on('vRe',()=>{M.etat='pret';M.res=null;M.msg='';dessin();cadrer();});
   on('vSend',envoyer);}
-function fermerSh(){stopGps();cancelAnimationFrame(vRaf);const sh=$('vipSh');if(sh)sh.hidden=true;const ov=$('vipOv');if(ov)ov.innerHTML='';
+function fermerSh(){stopGps();cancelAnimationFrame(vRaf);const sh=$('vipSh');if(sh)sh.hidden=true;const ms=$('vipMsg');if(ms)teeEfface(ms);const ov=$('vipOv');if(ov)ov.innerHTML='';
   const ouv=!!M;M=null;document.body.classList.remove('vipEd');if(ouv&&H.fermer)H.fermer();const tp=$('gTagP');if(tp&&tagAvant)tp.textContent=tagAvant;}
 // par-dessus la carte : les repères du trou (B1), la mire et sa précision (B2), l'ancien et le nouvel emplacement (B3)
 function boucle(){cancelAnimationFrame(vRaf);const go=()=>{if(!M)return;vOv();vRaf=requestAnimationFrame(go);};go();}
@@ -393,7 +394,8 @@ function vOv(){const ov=el('vipOv');if(!M||!H.proj){ov.innerHTML='';return;}
   if(M.etat==='pret'){
     for(const c of H.tees){const q=pointActuel(D,n,'depart',c);if(!q)continue;const [x,y]=P(q);s+=`<circle cx="${f(x)}" cy="${f(y)}" r="6" fill="${TEEC[c]}" stroke="#2b2a26" stroke-width="1.4"/>`;
       if(M.genre==='depart'&&M.c===c)s+=`<rect x="${f(x-14)}" y="${f(y-14)}" width="28" height="28" fill="none" stroke="#2b2a26" stroke-width="1.5"/>`;}
-    const [fx,fy]=P(pointActuel(D,n,'drapeau'));if(M.genre==='drapeau')s+=`<rect x="${f(fx-16)}" y="${f(fy-58)}" width="50" height="72" fill="none" stroke="#2b2a26" stroke-width="1.5"/>`;}
+    const [fx,fy]=P(pointActuel(D,n,'drapeau')),k=innerHeight/852; // le drapeau de la carte grandit avec la hauteur de l'écran, son cadre aussi
+    if(M.genre==='drapeau')s+=`<rect x="${f(fx-16*k)}" y="${f(fy-58*k)}" width="${f(50*k)}" height="${f(72*k)}" fill="none" stroke="#2b2a26" stroke-width="1.5"/>`;}
   else if(M.etat==='mesure'||M.etat==='main'){
     if(M.mode==='main'){const c=H.centre();s+=mire(c[0],c[1],0);}
     else if(M.fixes.length>=2){const m=moyenne(M.fixes),[x,y]=P(m.p);s+=mire(x,y,m.prec*ppm);}}
@@ -421,7 +423,7 @@ async function surveiller(){const l=await compterAttente();if(!l)return;nbAtt=l.
   const top=l[0];const id=top?+top.id:0;
   if(top&&vuMax&&id>vuMax&&document.body.classList.contains('game')){const t=el('vipToast','button');t.hidden=false;
     t.innerHTML=`${geo(22,'var(--ac)')}<span><b>${esc(top.profils?.pseudo||tt('Un contributeur'))}</b> ${top.genre==='drapeau'?tt('propose le drapeau du trou {0}',top.trou):tt('propose le départ {0} du trou {1}',TEEN[top.couleur],top.trou)}<small>${tt('±{0} m · touche pour valider',fr(top.precision_m))}</small></span>`;
-    t.onclick=()=>{t.hidden=true;ouvrirMaster();};setTimeout(()=>{t.hidden=true;},9000);}
+    t.classList.remove('out');t.onclick=()=>{teeEfface(t);ouvrirMaster();};setTimeout(()=>teeEfface(t),9000);}
   vuMax=Math.max(vuMax,id)||-1;}
 function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n=nbAtt&&estMaster(profilLocal())?nbAtt:'';}
 
