@@ -48,7 +48,7 @@ const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // {0}, {1}… reçoivent les valeurs. Dans une traduction, {0^} met une majuscule à la valeur (« {0^} tee » → « White tee »).
 const val=(s,v)=>v.length?s.replace(/\{(\d+)(\^?)\}/g,(m,i,M)=>+i<v.length?(M?maj(String(v[i])):String(v[i])):m):s;
 // l'apostrophe du joueur est courbe. Le code français et les clés des langues gardent la droite, plus simple à taper : elle change à l'affichage
-const apos=s=>s.replace(/(\p{L})'(?=[\p{L}\d{<«])/gu,'$1’');
+const apos=s=>s.replace(/(\p{L})'(?=[\p{L}\d{<«]| \p{Lu})/gu,'$1’'); // « l'eau », et « de' Medici »
 // en français, « : ; ? ! » et les guillemets restent collés à leur mot : ils ne passent jamais seuls à la ligne
 const colle=s=>apos(s).replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0');
 // la traduction du texte rangé sous la clé k, sinon « sinon »

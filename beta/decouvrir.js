@@ -73,7 +73,7 @@ function style(){
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
 .hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Sans Condensed",sans-serif}
 .hDec .dGar span{margin-right:auto}
-.home .hDec .dGar button{height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent;position:relative}
+.home .hDec .dGar button{min-width:44px;height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent;position:relative}
 .hDec .dGar button::before{content:"";position:absolute;inset:0 -9px}
 .hDec .dGar button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}`;
   document.head.appendChild(s);}
