@@ -198,9 +198,9 @@ export async function sansBulleAuto(page) {
 }
 // Le rappel du geste après un simple toucher sur le panneau. Depuis la bêta v65, c'est la bulle d'aide, pendant 4 secondes,
 // et rien d'autre (avant : un second message en bas de l'écran, « Maintenez le panneau… »).
-export async function rappelDuGeste(page) {
+export async function rappelDuGeste(page, sansBalle = false) { // sansBalle : GPS refusé, aucune balle sur la carte, l'app demande d'abord de la placer
   await expect(page.locator('#aideB')).toBeVisible();
-  await expect(page.locator('#aideT')).toHaveText('Arrivé à ta balle, glisse pour marquer le coup.');
+  await expect(page.locator('#aideT')).toHaveText(sansBalle ? 'Touche la carte pour placer ta balle.' : 'Arrivé à ta balle, glisse pour marquer le coup.');
   await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
 }
 // Marquer la balle : le bouton est glissé jusqu'à droite. Tant que « coup noté » est affiché (5 s), « Annuler » prend la place de la piste :

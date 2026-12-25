@@ -146,7 +146,7 @@ test.describe('app iPhone simulée (P-01, P-03, P-05)', () => {
     const toucher = async (x, y, ms) => { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
     // toucher court ailleurs sur le panneau : le rappel habituel, pas les réglages
     await toucher(p.x + p.width - 60, p.y + p.height - 50, 60);
-    await rappelDuGeste(page);
+    await rappelDuGeste(page, true);
     expect(await ouvertures()).toBe(0);
     // toucher court sur la raison : les réglages
     await toucher(b.x + b.width / 2, b.y + b.height / 2, 60);
