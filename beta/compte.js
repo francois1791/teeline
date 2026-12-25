@@ -450,9 +450,10 @@ function brancher(b){
     // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
     msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }
-// compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte (24 heures), au lieu d'y rester sans que personne puisse l'ouvrir ; ce qui attendait d'être envoyé s'en va
+// compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte (24 heures), au lieu d'y rester sans que personne puisse l'ouvrir ; ce qui attendait d'être envoyé s'en va.
+// Les 24 heures d'une partie finie partent de la suppression (g.rendu) : son heure de fin reste la vraie, sinon son « Temps » s'allongeait d'autant.
 function rendreParties(id){if(!id)return;try{
-  for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')){const g=JSON.parse(localStorage.getItem(k));if(g&&g.owner===id){g.owner=null;g.vu=Date.now();if(g.fin)g.fin=g.vu;localStorage.setItem(k,JSON.stringify(g));}}
+  for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')){const g=JSON.parse(localStorage.getItem(k));if(g&&g.owner===id){g.owner=null;g.vu=Date.now();if(g.fin)g.rendu=g.vu;localStorage.setItem(k,JSON.stringify(g));}}
   for(const k of ['tee.envoi.v1','tee.effacees']){const o=JSON.parse(localStorage.getItem(k)||'{}');for(const p in o)if((o[p]?.owner||o[p])===id)delete o[p];localStorage.setItem(k,JSON.stringify(o));}
  }catch(e){console.warn('parties du téléphone',e);}
  dispatchEvent(new CustomEvent('tee:compte'));}
@@ -460,7 +461,10 @@ function rendreParties(id){if(!id)return;try{
 function parEmail(url){const a=document.createElement('a');a.href=url;let parti=false;const oui=()=>{parti=true;},fin=()=>{removeEventListener('blur',oui);removeEventListener('pagehide',oui);document.removeEventListener('visibilitychange',oui);};
   addEventListener('blur',oui);addEventListener('pagehide',oui);document.addEventListener('visibilitychange',oui);a.click();
   setTimeout(()=>{fin();if(parti||document.hidden)return;const m=CONTACT.slice(7).split('?')[0];
-    teeConfirme(tt('Écris-nous'),tt('Aucune application e-mail ne s’est ouverte. Notre adresse : {0}',m),tt('Copier l’adresse'),()=>navigator.clipboard?.writeText(m).catch(()=>{}),true);},1600);}
+    teeConfirme(tt('Écris-nous'),tt('Aucune application e-mail ne s’est ouverte. Notre adresse : {0}',m),tt('Copier l’adresse'),()=>{
+      // la fenêtre se fermait sans un mot : elle reste une seconde, son bouton dit que l'adresse est copiée
+      const d=$('cfm'),b=$('cfmOk'),p=navigator.clipboard?.writeText(m),fait=tt('Adresse copiée');if(!p)return;
+      d.hidden=false;b.onclick=null;p.then(()=>{b.textContent=fait;setTimeout(()=>{if(b.textContent===fait)teeFermer(d);},1100);},()=>{d.hidden=true;});},true);},1600);}
 $('acc').addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a)return;e.preventDefault();parEmail(a.href);});
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{},id=profilLocal()?.id;return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===id));}catch(e){return {};}}
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
