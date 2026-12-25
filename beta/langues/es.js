@@ -105,6 +105,7 @@ TeeL.dico('es', {
 '{n} coup|{n} coups': ['{n} golpe', '{n} golpes'],
 'au drapeau': 'a la bandera',
 'hors du golf': 'fuera del campo',
+'GPS perdu': 'GPS perdido',
 'GPS indisponible': 'GPS no disponible',
 'pas de GPS': 'sin GPS',
 'GPS approximatif': 'GPS poco preciso',

@@ -481,8 +481,13 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Voir les coups : clubs en pastilles claires. Édition du trou : la précision en grand, la note dans un champ arrondi, étiquettes arrondies sur la carte.
   - Recherche sans résultat : « Demander ce parcours » ouvre la demande avec le nom déjà écrit (`demanderParcours()` ; un e-mail sans compte).
   - Cache v164. App principale pas encore basculée.
-- **Lot 146 · La voix de l'iPhone et le clavier** (25 décembre 2026, chasse aux bugs) : rien ne change à l'œil.
+- **Lot 147 · Chasse aux bugs de la nuit** (25 décembre 2026) : ce que la routine et les deux contrôles de la nuit ont trouvé.
+  - « Abandonner » tenu plus de deux secondes : le doigt, en se levant, appuyait sur « Départ » et une nouvelle partie commençait. Ce toucher est ignoré.
+  - « Abandonner » à l'accueil pose la même question que partout (`teeConfirme`) : deux appuis au même endroit effaçaient la partie.
+  - GPS perdu : la distance pâlit et « GPS perdu » s'écrit dessous. Sans point depuis 30 secondes, l'app en demande un au téléphone avant de le dire (`perdreGps()`).
+  - Recherche : les parcours qui ont le mot entier passent en premier (« anglet » donnait d'abord l'Angleterre).
+  - Fin de partie : l'écart de côté des dessins suit la largeur de la colonne, deux trous voisins ne se touchent plus. Trait noir retiré à gauche de « Supprimer » sur une pénalité.
   - Sur l'accueil, VoiceOver et la touche Tab trouvaient les boutons du parcours caché dessous (Retour, Repérage, Départ), sans effet. Ils ne sont plus atteints.
   - Carte de score, Pénalité, les questions de confirmation et les réglages se déclarent comme des fenêtres (`role="dialog"`, `aria-modal`) : la voix ne lit plus l'écran d'en dessous. Une nouvelle feuille qui couvre l'écran doit faire pareil.
   - Une question se ferme avec la touche Échap, sans rien valider.
-  - Cache v165. App principale pas encore basculée.
+  - Cache v166. App principale pas encore basculée.
