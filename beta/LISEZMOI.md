@@ -552,4 +552,4 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Trois rôles : Newsreader pour les titres (17 points et plus) et les très gros chiffres (score, longueur d'un trou, écart au par) ; IBM Plex Sans Condensed pour les étiquettes, les tableaux et les textes ; celle de l'iPhone (`--sf`) pour les boutons et la distance en partie. IBM Plex Mono ne sert plus qu'au nom « tee line ».
   - `fonts/Newsreader-500.woff2` et `-600.woff2` : hauteurs de ligne écrites dans le fichier, car Safari ignore `ascent-override` (sinon les chiffres qui roulent sont coupés). Repris par la bascule (`POLICES`). Crédits et licence OFL à jour.
   - Les pages d'information gardent leurs polices.
-  - Cache v172. App principale pas encore basculée.
+  - Cache v172 ; racine v149, car `credits.html` et `fonts.css` sont partagés. App principale pas encore basculée.
