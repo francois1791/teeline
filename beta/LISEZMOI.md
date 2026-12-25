@@ -501,3 +501,15 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Carte de score, Pénalité, les questions de confirmation et les réglages se déclarent comme des fenêtres (`role="dialog"`, `aria-modal`) : la voix ne lit plus l'écran d'en dessous. Une nouvelle feuille qui couvre l'écran doit faire pareil.
   - Une question se ferme avec la touche Échap, sans rien valider.
   - Cache v166. App principale pas encore basculée.
+- **Lot 148 · Les corrections de l'œil neuf** (25 décembre 2026) : le reste du rapport de la nuit, sur la demande de francois (« tu peux tout fix »).
+  - Partie finie sans compte : « Revoir » la rouvre depuis l'accueil pendant 24 heures ; son résumé dit qu'elle s'efface et « La garder » mène au compte. La fin de partie d'un membre ne change pas (piste 3C, sans boutons).
+  - Trou fini : toucher la carte propose d'ajouter un coup oublié (`oublie()`), rangé là où il rallonge le moins le chemin. La balle dans le trou se touche au drapeau et se supprime, le trou se rejoue alors.
+  - « Annuler » après « Balle dans le trou », une pénalité, un coup ajouté ou supprimé : `avant()` retient le trou et rend la fonction qui le remet. Un message court garde son bouton sur la même ligne (`#toast.ligne`).
+  - Carte de score : toute la colonne d'un trou se touche. Ensuite, le bouton du bas ramène au premier trou pas encore fini (`suivant()`), pas au voisin.
+  - Statistiques : si toutes les parties montrées ont neuf trous au plus, l'écart, les pénalités et les coups se comptent sur 9 trous (`BASE`), et la page dit toujours « sur 9 trous » ou « sur 18 trous ». « Drive moyen » a son unité.
+  - Compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte, 24 heures (`rendreParties()`). Avant, elle restait sans que personne puisse l'ouvrir.
+  - « Signaler un problème » : si aucune application e-mail ne s'ouvre, l'app donne l'adresse et la copie (`parEmail()`). `teeConfirme(…, true)` : bouton encre, quand rien n'est effacé.
+  - GPS à plus de 30 mètres près : le coup est noté, et un message le dit.
+  - Recherche : les lieux se trouvent aussi dans les autres langues (« london », « munich »). Table `AILLEURS`, écrite par `node beta/ailleurs.mjs`, à relancer après un ajout de parcours.
+  - Départ proposé la première fois : jaune partout où il existe (Le Phare proposait blanc). Noms longs sur deux lignes en haut de l'écran de départ. Boutons à plusieurs choix : 44 points sous le doigt.
+  - Découvrir : sujets coup, carte et devenir mis à jour. Cache v167. App principale pas encore basculée.
