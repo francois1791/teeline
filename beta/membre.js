@@ -111,7 +111,7 @@ function parties(v){
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
     const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
-    const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
+    const suite=[p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · '),sous=jour(p.date)+(suite?'<br>'+suite:'');
     const po=o?'<i class="mbPo"></i>':'',l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
     return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
@@ -400,7 +400,7 @@ function style(){
 /* le filtre : parcours, puis nombre de parties */
 .mbF{display:flex;gap:10px;height:44px;margin:4px 0 0}
 .home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:0 16px;border-radius:22px!important;background:var(--gr);font:500 15px/1 var(--sf);letter-spacing:0;text-transform:none}
-.home .hMb .mbF>:first-child{flex:1}
+.home .hMb .mbF>:first-child{flex:1}.home .hMb .mbF>.b{padding:0;border-radius:0!important;background:none}.home .hMb .mbF>.b+.b{color:var(--mu)}
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbFm{position:relative;z-index:4}.hMb .mbM{position:absolute;z-index:6;left:0;top:52px;min-width:min(270px,100%);max-width:100%;max-height:min(420px,60vh);overflow-y:auto;transform-origin:20% 0;margin:0;border-radius:26px;background:#fcf8ee;box-shadow:0 10px 30px rgba(43,42,38,.16)}
 .mbGl{position:relative;overflow:hidden;clip-path:inset(0 0 0 1px)}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}

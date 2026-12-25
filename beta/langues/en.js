@@ -164,6 +164,7 @@ TeeL.dico('en', {
 'Drop noté': 'Drop recorded',
 '{0}{1} coup noté': 'Shot {0} recorded',
 'Annuler|défaire': 'Undo',
+'Annuler|refuser': 'Cancel',
 "Touche d'abord la carte pour placer ta balle.": 'Tap the map first to place your ball.',
 "Hors limites ou perdue : rejoue de l'endroit précédent.": 'Out of bounds or lost: play again from the previous spot.',
 "Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer.": 'Out of bounds or lost: go back to where you played your previous shot and play again.',
