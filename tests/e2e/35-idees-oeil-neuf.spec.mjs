@@ -1,4 +1,5 @@
 // Lot 154 (25 décembre) : les sept idées de l'œil neuf, choisies par francois sur planches.
+// (Adapté au lot 159 : le tableau de score remplace « N coups » et « au drapeau » en partie.)
 // La bienvenue dit « golf », le nombre de coups du trou reste écrit, le mot du geste près du drapeau, le rond « Annuler » qui laisse la piste libre,
 // « Reprendre plus tard », l'étoile de l'écran de départ, le sac de 14 clubs.
 import { test, expect, rapide, CHEMIN, versLatLon, marche, drapeau, gps, menuPartie, glisser, pointPanneau, ouvrirParcours, demarrerPartie, etatPartie, sansBulleAuto, sansErreur } from '../outils/aide.mjs';
@@ -9,6 +10,8 @@ const aller = (page, p) => gps(page, versLatLon('phare', p));
 // le texte d'un élément du panneau, vide s'il n'est pas affiché
 const lu = (page, id) => page.locator(id).evaluate(e => e.checkVisibility() && e.getBoundingClientRect().width ? e.textContent.trim() : '');
 const coups = async page => (await etatPartie(page, 'phare')).shots[1] || [];
+// lot 159 : le tableau de score a pris la place de « N coups » et de « au drapeau ». Sa case noire est le coup à jouer ; vide si le tableau n'est pas affiché
+const noire = page => page.locator('#remB').evaluate(e => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width ? e.querySelector('.r1 i.c')?.textContent || '' : '');
 
 test.describe('premier lancement', () => {
   for (const [loc, l1, l2] of [['fr-FR', 'Ton golf,', 'trou par trou.'], ['en-GB', 'Your golf,', 'hole by hole.'], ['de-DE', 'Dein Golf,', 'Loch für Loch.'], ['es-ES', 'Tu golf,', 'hoyo a hoyo.'], ['it-IT', 'Il tuo golf,', 'buca per buca.']])
@@ -28,8 +31,8 @@ for (const [l, h] of [[320, 568], [393, 852]]) test.describe(`en partie, ${l} ×
   test.use({ viewport: { width: l, height: h } });
   test('le nombre de coups du trou reste écrit ; le rond « Annuler » laisse la piste libre', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
-    await aller(page, P[0]); await expect.poll(() => lu(page, '#remS')).toBe('au drapeau'); // le banc démarre au club-house, hors du trou : le joueur va d'abord au départ
-    expect(await lu(page, '#remC'), 'avant le premier coup, rien au-dessus de « au drapeau »').toBe('');
+    await aller(page, P[0]); await expect(page.locator('#gBot')).toHaveClass(/\bsc\b/); // le banc démarre au club-house, hors du trou : le joueur va d'abord au départ
+    expect(await noire(page), 'avant le premier coup, la case 1 du tableau est noire (lot 159 : le tableau de score a pris la place de « au drapeau »)').toBe('1');
     await aller(page, P[3]); await glisser(page, 340); await page.waitForTimeout(600);
     await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); expect(await lu(page, '#remN')).toBe('1er coup noté'); expect(await lu(page, '#remS')).toBe('');
     const u = page.locator('#undoB'), b = await u.boundingBox(), n = await page.locator('#remN').boundingBox(), v = await page.locator('#remV').boundingBox();
@@ -43,31 +46,30 @@ for (const [l, h] of [[320, 568], [393, 852]]) test.describe(`en partie, ${l} ×
     expect(await lu(page, '#remN')).toBe('2e coup noté'); expect(await coups(page), 'deux coups en moins de cinq secondes').toHaveLength(2);
     await u.click(); await page.waitForTimeout(500);
     expect(await coups(page), '« Annuler » retire le dernier').toHaveLength(1); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/); await expect(u).toBeHidden();
-    expect(await lu(page, '#remC')).toBe('1 coup'); expect(await lu(page, '#remS')).toBe('au drapeau');
+    expect(await noire(page), 'un coup joué : la case 2 est noire').toBe('2'); expect(await lu(page, '#remS')).toBe('');
     // cinq secondes sans y toucher : le rond s'en va seul, le coup reste
     await glisser(page, 340); await page.waitForTimeout(600); await expect(u).toBeVisible(); await expect(u).toBeHidden({ timeout: 7000 });
-    expect(await coups(page)).toHaveLength(2); expect(await lu(page, '#remC')).toBe('2 coups');
-    const c = await page.locator('#remC').boundingBox(), s = await page.locator('#remS').boundingBox();
-    expect(c.y + c.height, '« 2 coups » au-dessus de « au drapeau »').toBeLessThanOrEqual(s.y + 1); expect(c.x + c.width).toBeLessThanOrEqual(l);
+    expect(await coups(page)).toHaveLength(2); expect(await noire(page), 'deux coups joués : la case 3 est noire').toBe('3');
+    const c = await page.locator('#remB').boundingBox(); expect(c.x + c.width, 'le tableau reste dans l\'écran').toBeLessThanOrEqual(l);
     sansErreur(journal);
   });
 
   test('près du drapeau : pendant que le bouton glisse, le mot du geste s\'écrit à côté de la distance', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
-    await aller(page, P[0]); await expect.poll(() => lu(page, '#remS')).toBe('au drapeau');
+    await aller(page, P[0]); await expect(page.locator('#gBot')).toHaveClass(/\bsc\b/);
     await aller(page, P[4]); await glisser(page, 340);
     await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 9000 }); // « coup noté » s'affiche, puis s'en va : le rond « Annuler » n'est pas encore là tout de suite après le geste
     await aller(page, [PIN[0] + 4, PIN[1] + 4]); await expect(page.locator('#gBot')).toHaveClass(/\bpres\b/); await page.waitForTimeout(500);
-    expect(await lu(page, '#remG')).toBe(''); expect(await lu(page, '#remC')).toBe('1 coup');
+    expect(await lu(page, '#remG')).toBe(''); expect(await noire(page)).toBe('2');
     const [x, y] = await pointPanneau(page); await page.mouse.move(x, y); await page.mouse.down();
     await page.mouse.move(x - 50, y, { steps: 5 }); await page.waitForTimeout(150);
     expect(await lu(page, '#remG')).toBe('dans le trou'); expect(await page.locator('#remG').evaluate(e => getComputedStyle(e).color), 'en vert').toBe('rgb(63, 107, 58)');
-    expect(await lu(page, '#remS'), 'le mot prend la place de « au drapeau »').toBe(''); expect(await lu(page, '#remC')).toBe('');
+    expect(await noire(page), 'le mot prend la place du tableau').toBe(''); expect(await lu(page, '#remC')).toBe('');
     await page.mouse.move(x + 50, y, { steps: 8 }); await page.waitForTimeout(150);
     expect(await lu(page, '#remG')).toBe('encore un coup'); expect(await page.locator('#remG').evaluate(e => getComputedStyle(e).color), 'à l\'encre').toBe('rgb(43, 42, 38)');
     expect(await page.locator('#ball').evaluate(e => e.innerText.replace(/[\d\s+]/g, '')), 'aucun mot dans le bouton').toBe(''); // innerText : ce qui se lit à l'écran (« Glisser pour marquer » reste dans la page, caché)
     await page.mouse.move(x, y, { steps: 5 }); await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(500);
-    expect(await lu(page, '#remG'), 'bouton revenu au milieu : le mot s\'efface').toBe(''); expect(await lu(page, '#remS')).toBe('au drapeau'); expect(await coups(page), 'rien n\'est noté').toHaveLength(1);
+    expect(await lu(page, '#remG'), 'bouton revenu au milieu : le mot s\'efface').toBe(''); expect(await noire(page), 'le tableau revient').toBe('2'); expect(await coups(page), 'rien n\'est noté').toHaveLength(1);
     sansErreur(journal);
   });
 

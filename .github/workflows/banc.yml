@@ -1,4 +1,4 @@
-# Le banc d'essais, un fichier par machine : quelques minutes au lieu d'une heure. Ne part que si tests/LANCER change (une ligne par fichier à lancer, ou « tout » ; « webkit: » devant = moteur de Safari).
+# Le banc d'essais, un fichier par machine : quelques minutes au lieu d'une heure. Ne part que si tests/LANCER change (une ligne par fichier à lancer, ou « tout » ; « webkit: » devant = moteur de Safari ; « mac: » devant = moteur de Safari sur un Mac, avec la vraie police d'Apple, pour tout ce qui mesure un texte ; cinq Mac à la fois au plus).
 name: Banc d'essais
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       max-parallel: 20
       matrix:
         fichier: ${{ fromJSON(needs.liste.outputs.fichiers) }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ startsWith(matrix.fichier, 'mac:') && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
         env:
           FICHIER: ${{ matrix.fichier }}
         run: |
-          npm ci --silent; M=chromium; case "$FICHIER" in webkit:*) M=webkit; FICHIER=${FICHIER#webkit:};; esac
-          npx playwright install --with-deps $M >/dev/null 2>&1
+          npm ci --silent; M=chromium; case "$FICHIER" in webkit:*|mac:*) M=webkit; FICHIER=${FICHIER#*:};; esac
+          if [ "$RUNNER_OS" = macOS ]; then npx playwright install $M >/dev/null 2>&1; else npx playwright install --with-deps $M >/dev/null 2>&1; fi
           # une seule page à la fois : la 3D y est calculée par le processeur, à deux les écrans dépassent les délais
           npx playwright test $FICHIER --project=$M --workers=1 --trace off --reporter=line 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^\s*$'; exit ${PIPESTATUS[0]}

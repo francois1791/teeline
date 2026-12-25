@@ -3,6 +3,7 @@ import { test, expect, rapide, CHEMIN, ouvrirParcours } from '../outils/aide.mjs
 test.use({ ...rapide, serviceWorkers: 'allow' });
 const chargees = page => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')); });
 test('bêta sans réseau : les titres gardent leur écriture', async ({ page, context }) => {
+  test.skip(test.info().project.name === 'webkit', 'mode avion testé avec Chromium, comme e2e/07 : le Safari d\'essai ne sait pas recharger une page réseau coupé');
   await page.goto(CHEMIN); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.reload(); await page.waitForTimeout(1200);
   await context.setOffline(true); await page.reload(); await expect(page.locator('#pickList .hL').first()).toBeVisible();
   expect(await chargees(page)).toEqual(expect.arrayContaining(['Newsreader', 'IBM Plex Sans Condensed', 'IBM Plex Mono']));
