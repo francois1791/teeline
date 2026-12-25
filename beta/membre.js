@@ -324,8 +324,7 @@ function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClie
 const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1},{height:0,paddingBottom:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
-const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';
-  clearTimeout(w._t);if(x)w.classList.add('gl');else w._t=setTimeout(()=>w.classList.remove('gl'),anime&&!calme()?260:0);}; // gl : le rouge n'est là que pendant le glissement, sinon il dépasse sous la ligne
+const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';};
 function refermer(sauf){if(!ouverteG||ouverteG===sauf)return;placer(ouverteG,0,true);ouverteG.lastElementChild.tabIndex=-1;ouverteG=null;}
 function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
   d.addEventListener('pointerdown',e=>{avale=false;w=e.button>0||e.target.closest('.mbEf')?null:e.target.closest('.mbGl');if(!e.target.closest('.mbEf')&&ouverteG&&w!==ouverteG){refermer();avale=true;w=null;}
@@ -405,7 +404,7 @@ function style(){
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbFm{position:relative;z-index:4}.hMb .mbM{position:absolute;z-index:6;left:0;top:52px;min-width:min(270px,100%);max-width:100%;max-height:min(420px,60vh);overflow-y:auto;transform-origin:20% 0;margin:0;border-radius:26px;background:#fcf8ee;box-shadow:0 10px 30px rgba(43,42,38,.16)}
 .mbGl{position:relative;overflow:hidden;clip-path:inset(0 0 0 1px)}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
-.home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:none;color:#fff}.home .hMb .mbGl.gl .mbEf{background:var(--rg)}
+.home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--rg);color:#fff}
 .hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
 /* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert */
 .mbSu{position:relative}#mb-sc+.mbSu{margin-top:30px}

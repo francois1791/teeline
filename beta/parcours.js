@@ -330,4 +330,4 @@ export const PARCOURS={
   thraciancliffs:{nom:'Thracian Cliffs',par:[4,5,5,4,3,3,4,4,4,5,4,4,4,5,3,4,4,3]},
   koelnerchampionship:{nom:'Kölner Golfclub',par:[4,5,3,4,4,5,4,4,3,4,5,4,4,4,3,5,3,4]},
 };
-export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);
+export const nomParcours=id=>PARCOURS[id]?.nom||id;
