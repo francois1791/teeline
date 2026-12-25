@@ -524,7 +524,7 @@ body.game #toast{top:calc(max(16px,env(safe-area-inset-top)) + 52px)!important}
 #aideB{display:none}
 body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + 52px);z-index:4;pointer-events:none}
 @keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
-body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB,body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
+body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB:not(.v),body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot #nextTee[hidden]{display:none!important}
@@ -664,6 +664,7 @@ body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4
 @media (max-width:433px){#rpTop{gap:6px}#rpTop .tlTag{letter-spacing:.1em}#rpTop .tlTag span{padding:0 6px}}
 @media (max-width:390px),(min-width:441px) and (max-width:520px){#rpTop{gap:4px}#rpTop .tlTag{letter-spacing:.06em}#rpTop .tlTag span{padding:0 5px}}
 .tlTop .sq:active,#mTop .mCorner:active{background:#e2d9c4!important}
+#mFav.pop svg{animation:favP .3s cubic-bezier(.3,1.3,.5,1)}@keyframes favP{45%{transform:scale(1.3)}}@media (prefers-reduced-motion:reduce){#mFav.pop svg{animation:none}}
 .tlTag{display:flex;flex:none;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .tlTag>span{display:flex;align-items:center;padding:0 12px}.tlTag>span+span{border-left:1px solid var(--ik)}.tlTag>span:empty{display:none}
 .tlTag .tr{display:inline-block;height:1em;overflow:hidden;vertical-align:bottom;line-height:1}
@@ -679,8 +680,9 @@ body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4
 body.menu #mTop{display:flex}
 body:has(#pick:not([hidden])) .tlTop{z-index:5} /* pendant que le parcours se charge, sa barre reste sous l'accueil */
 #mTop .tlL{display:flex;align-items:center;gap:14px;min-width:0;flex:0 1 auto}
-#mTop h1{margin:0;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--mu)!important;overflow:hidden;min-width:0;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#mTop h1{line-height:1.35!important}#mTop h1.serre{font-size:11px!important;letter-spacing:.04em!important;line-height:1.3!important;-webkit-line-clamp:3} /* un nom long passe sur deux lignes, et se resserre s'il ne tient toujours pas */
+#mTop h1{margin:0;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--mu)!important;overflow:hidden;min-width:0;overflow-wrap:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#mTop h1{line-height:1.35!important}#mTop h1.serre{font-size:11px!important;letter-spacing:.04em!important;line-height:1.3!important;-webkit-line-clamp:3}#mTop h1.casse{overflow-wrap:break-word} /* un nom long passe sur deux lignes, et se resserre s'il ne tient toujours pas ; un mot ne se coupe en son milieu (.casse) que s'il ne tient pas même resserré */
 #mTop .tlR{display:flex;gap:8px;flex:none}
+@media (max-width:374px){#mTop .tlL{gap:10px}#mTop .tlR{gap:6px}}@media (max-width:359px){#mTop #mFav{display:none!important}} /* lot 154 : à 360 points, les trois ronds se serrent un peu et tous les noms tiennent ; en dessous, la place du nom manque et l'étoile s'efface (le glissé de la liste reste) */
 #mTop #explore span,#mTop #explore .jR{display:none!important}
 #mTop #chg svg{width:16px;height:16px}
 #mTop #explore svg{width:30px;height:30px}
@@ -861,7 +863,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc.v-bv .accPg{height:100%;min-height:520px}
 #acc.v-bv .tlLogo{transform:translate(28px,calc(17.3vh - var(--tS) - 9px))}
 #acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
-@media (max-height:600px){#acc.v-bv #accTl{top:29%}} /* un message garde sa place entre le titre et les boutons */
+@media (max-height:600px){#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « Loch für Loch. » tient sur sa ligne */ /* un message garde sa place entre le titre et les boutons */
 #acc.v-bv #accTl>span{display:block}#acc.v-bv #accTl>span>i{display:block;font-style:normal}
 #acc.v-bv #accTl .hPt{top:calc(8px + .525em)}
 #acc.v-bv #accBody{justify-content:flex-end}
@@ -1255,15 +1257,21 @@ body.game #gBot #pen,body.game #gBot #holed,body.game #gBot:not(.done) .cnt,body
 body.game #gBot .rem,body.game #gBot.done .cnt{display:flex!important;align-items:flex-end;justify-content:space-between;gap:16px;height:68px;margin:0!important;padding:0!important;border:0!important;text-align:left!important;line-height:1;position:relative;top:24px;pointer-events:none}
 html:root body.game #remV,html:root body.game #gBot.done .cnt b{display:flex!important;flex:none;align-items:baseline;gap:7px;width:auto;padding:0!important;background:none!important;color:var(--ik)!important;font:600 68px/.82 var(--sf)!important;font-variant-numeric:tabular-nums!important;letter-spacing:-.03em!important;white-space:nowrap;transform:none!important}
 html:root body.game #remV .u{font-size:21px;font-weight:500;letter-spacing:0;color:var(--mu)}
-html:root body.game #remS,html:root body.game #remN,html:root body.game #gBot.done #sLab{display:block;flex:0 1 auto;min-width:0;max-width:none;margin:0!important;overflow:visible;text-align:right;white-space:normal;font:500 14px/1.25 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important}
-html:root body.game #remN{display:none;color:var(--ik)!important;font-weight:600!important}
-html:root body.game #gBot.note:not(.done) #remN{display:block}html:root body.game #gBot.note:not(.done) #remS{display:none}
+html:root body.game #remS,html:root body.game #remN,html:root body.game #remC,html:root body.game #remG,html:root body.game #gBot.done #sLab{display:block;flex:0 1 auto;min-width:0;max-width:none;margin:0!important;overflow:visible;text-align:right;white-space:normal;font:500 14px/1.25 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important}
+html:root body.game #remN,html:root body.game #remG,html:root body.game #remC:empty{display:none}
+html:root body.game #remN,html:root body.game #remG,html:root body.game #remC{color:var(--ik)!important;font-weight:600!important}html:root body.game #remC{white-space:nowrap}
+/* à droite de la distance (25 déc., choix de francois) : le nombre de coups du trou reste écrit au-dessus de « au drapeau » ; après un coup, « 2e coup noté »
+   pendant cinq secondes ; près du drapeau, pendant que le bouton glisse, le mot du geste : « dans le trou » (vert) ou « encore un coup » */
+body.game #gBot .remD{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 1 auto;min-width:0}
+html:root body.game #gBot.note:not(.done) #remN{display:block}html:root body.game #gBot.note:not(.done) #remS,html:root body.game #gBot.note:not(.done) #remC{display:none}
+html:root body.game #gBot.gl:not(.done) #remG{display:block}html:root body.game #gBot.gl:not(.done) #remS,html:root body.game #gBot.gl:not(.done) #remC,html:root body.game #gBot.gl:not(.done) #remN{display:none}
+html:root body.game #remG.g{color:#3f6b3a!important}
 html:root body.game #gBot.done #sLab{font-size:20px!important;font-weight:600!important;color:var(--ik)!important}html:root body.game #gBot.done #sLab.u{color:var(--ok)!important}html:root body.game #gBot.done #sLab.o{color:var(--ik)!important}
 /* sans GPS fiable : la raison remplace « au drapeau », un point orange devant ; dans l'app iPhone, « réglages » se touche (voir reglagesGps) */
 html:root body.game #remS.gpsKo{color:var(--ik)!important}#remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--ac)}
 #remS.gpsReg{pointer-events:auto}#remS .regl{text-decoration:underline;text-underline-offset:3px}
 #finB,#undoB{display:none}
-html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.note:not(.done) #undoB,html:root body.game #gBot.pres:not(.done) #finB{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:var(--pan-b)!important;box-sizing:border-box;
+html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.pres:not(.done) #finB{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:var(--pan-b)!important;box-sizing:border-box;
   width:auto!important;height:68px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:34px!important;box-shadow:none!important;overflow:hidden;transform:none!important}
 html:root body.game #gBot #ball{display:block!important;background:var(--gr)!important;color:var(--mu)!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
 html:root body.game.review #gBot #ball{display:none!important}
@@ -1278,17 +1286,23 @@ html:root body.game.review #gBot #ball{display:none!important}
 #ball .mBo svg{grid-area:1/1}#ball .mB2,#gBot.pres #ball .mB1{opacity:0}#gBot.pres #ball .mB2{opacity:1}
 #ball.doux .mBo{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}#ball.doux .mRe{transition:clip-path .3s cubic-bezier(.3,.9,.5,1),opacity .3s}#ball.doux .mTx{transition:opacity .3s}
 #ball.non .mBo{animation:mNon .42s ease-out}@keyframes mNon{40%{transform:translateX(calc(var(--x,0px) + 16px))}}
-#gBot.note #ball{visibility:hidden}
 /* lecteurs d'écran : finir le trou est un bouton à part ; le doigt, lui, passe au travers */
 html:root body.game #gBot.pres:not(.done) #finB{display:block;right:auto!important;width:68px!important;background:none!important;pointer-events:none}
-html:root body.game #gBot.note:not(.done) #undoB{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gr)!important;color:var(--ik)!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
-#undoB>*{position:relative}#undoB i{position:absolute;inset:0;background:var(--gr);transform-origin:0 50%;animation:undoT 5s linear forwards}@keyframes undoT{to{transform:scaleX(0)}}
+/* « Annuler » (25 déc., choix de francois) : un rond à droite de la distance pendant cinq secondes, son anneau se vide ; la piste reste libre pour le coup suivant */
+html:root body.game #gBot.note:not(.done) #undoB{display:grid;place-items:center;position:absolute!important;right:0!important;left:auto!important;top:auto!important;bottom:-6px!important;box-sizing:border-box;width:48px!important;height:48px!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--gr)!important;color:var(--ik)!important;box-shadow:none!important;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:undoV .2s ease-out,undoF .3s 4.7s ease-in forwards}
+html:root body.game #gBot.note:not(.done) #undoB:active{background:rgba(43,42,38,.18)!important}
+html:root body.game #gBot.note:not(.done) .remD{margin-right:58px}
+/* écran étroit (iPhone SE, mini) : « coup noté » ne tient pas entre une distance à trois chiffres et le rond, il s'écrit au-dessus du rond */
+@media(max-width:389px){html:root body.game #gBot.note:not(.done) .remD{margin:0 0 46px}}
+#undoB svg{display:block;grid-area:1/1}#undoB .an{width:48px;height:48px;transform:rotate(-90deg)}#undoB .an circle{stroke-dasharray:144.6;animation:undoT 5s linear forwards}
+@keyframes undoT{to{stroke-dashoffset:144.6}}@keyframes undoV{from{opacity:0;transform:scale(.7)}}@keyframes undoF{to{opacity:0}}
 html:root body.game #gBot #nextTee{display:flex!important;align-items:center;justify-content:center;gap:12px;background:var(--ik)!important;color:var(--cp)!important;opacity:1}html:root body.game #gBot #nextTee[hidden]{display:none!important}
 html:root body.game #gBot #nextTee span{margin:0!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-indent:0!important;text-transform:none!important;color:var(--cp)!important}
 body.game #gBot .cred{top:4px}
-@media(min-width:600px){html:root body.game #gBot{padding:0 max(24px,calc(50% - 196px))!important}html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.note:not(.done) #undoB{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.pres:not(.done) #finB{left:max(24px,calc(50% - 196px))!important}}
-@media(max-width:350px){#ball .mTx{font-size:15px;padding-right:8px}html:root body.game #remS,html:root body.game #remN{font-size:13px!important}}
-@media (prefers-reduced-motion:reduce){#ball .mTx b{animation:none;-webkit-text-fill-color:var(--mf)}#ball.doux>*{transition:none!important}#ball.non .mBo{animation:none}}
+@media(min-width:600px){html:root body.game #gBot{padding:0 max(24px,calc(50% - 196px))!important}html:root body.game #gBot #ball,html:root body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.pres:not(.done) #finB{left:max(24px,calc(50% - 196px))!important}}
+@media(max-width:350px){#ball .mTx{font-size:15px;padding-right:8px}html:root body.game #remS,html:root body.game #remN,html:root body.game #remC,html:root body.game #remG{font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){#ball .mTx b{animation:none;-webkit-text-fill-color:var(--mf)}#ball.doux>*{transition:none!important}#ball.non .mBo{animation:none}html:root body.game #gBot.note:not(.done) #undoB{animation:none}}
 </style>
 </head>
 <body class="menu">
@@ -1414,9 +1428,8 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="pen" aria-label="Pénalité">+1</button>
  <button id="ball" aria-label="Marquer la balle ici"><i class="mRe"></i><span class="mTx"><b>Glisser pour marquer</b></span><svg class="mF mFg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3.5l10 4-10 4"/></svg><svg class="mF mFd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><i class="mBo"><svg class="mB1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="mB2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small><small id="remN"></small></div>
+ <div class="rem"><b id="remV">— m</b><span class="remD"><small id="remC"></small><small id="remS">au drapeau</small><small id="remN"></small><small id="remG"></small></span><button id="undoB" type="button" aria-label="Annuler" data-tc="défaire"></button></div>
  <button id="finB" aria-label="Balle dans le trou : finir le trou"></button>
- <button id="undoB" type="button" data-tc="défaire">Annuler<i></i></button>
  <button id="nextTee" class="pill" hidden></button>
 </div>
 <div id="aideB" hidden><span id="aideT"></span></div>
@@ -1437,7 +1450,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
 </div></div>
 <div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
- <button id="sxMenu" type="button"><span>Menu principal</span></button>
+ <button id="sxMenu" type="button"><span>Reprendre plus tard</span></button>
  <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button></div></div>
 <div id="stySh" hidden><div class="styIn" role="dialog" aria-modal="true" aria-labelledby="styT"><div class="styH"><span id="styT">Style de la carte</span><button type="button" class="styX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="styG"></div></div></div>
 <div id="srcSh" hidden><div class="srcIn" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="srcH"><span id="srcT">Sources</span><button type="button" class="srcX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><ul id="srcL"></ul><p class="srcF"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><a href="credits.html" target="_blank">Crédits et licences</a></p></div></div>
@@ -3127,6 +3140,7 @@ function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList
   const dp=!d&&G.drop===n;ballB.setAttribute('aria-label',dp?tt('Drop ici'):tt('Marquer la balle ici'));ballB.querySelector('.mTx b').textContent=dp?tt('Glisser pour dropper'):tt('Glisser pour marquer');}
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} ${tt('pén.')}`:ttn(k,'coup','coups');
+  document.getElementById('remC').textContent=k?ttn(k,'{n} coup','{n} coups'):''; // pendant le trou, le nombre de coups reste écrit au-dessus de « au drapeau » (25 déc.)
   if(!sheet.hidden)renderScore();}
 let lastCoup=0;
 function afterShots(){camReset();const n=curHole();syncStrokes(n);selShot=-1;moving=false;teeEfface(shotBar,200);save();renderStrokes();renderShots();updateDist();}
@@ -3158,21 +3172,25 @@ function aide(){piste.maj();const el=document.getElementById('aideB');let k='';c
         const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
         if(piste.pres){if(ns&&a.f<2)k='f';}else if(a.m<3&&dd>=(ns?5:10))k='m';}}}
   if(k)document.getElementById('aideT').textContent=k==='d'?tt('Touche la carte pour placer ta balle.'):k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à ta balle, glisse pour marquer le coup.');
-  if(k){el.className=k;el.hidden=false;}else teeEfface(el);}
+  if(k){el.className=force?k+' v':k;el.hidden=false;}else teeEfface(el);} // v : demandée d'un toucher sur le bouton, elle se montre même pendant « coup noté »
 function noteOff(){if(noteOff.f)noteOff.f();}
 const piste={pres:false,maj(){}};
-{const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),BOUT=.82;
- let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,snap=null;
+{const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),remG=$('remG'),BOUT=.82;
+ let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,snap=null,sens='';
  const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=()=>(x-centre())/((piste.pres?large()/2:large())||1);
  // v : où est le bouton, en points depuis la gauche ; la couleur part de l'endroit où il attend
  const poser=(v,doux)=>{x=v;const c=centre(),W=ballB.clientWidth,g=v<c-1,a=piste.pres?W/2:0,P=(k,q)=>ballB.style.setProperty(k,q);
   ballB.classList.toggle('doux',!!doux);ballB.classList.toggle('g',g);ballB.classList.toggle('t',Math.abs(v-c)>30);
-  P('--x',v+'px');P('--a',(g?v:a)+'px');P('--b',(g?W-a:Math.max(0,W-v-68))+'px');P('--o',Math.abs(v-c)>2?1:0);P('--t',1-Math.min(1,Math.abs(part())*2.2));};
+  P('--x',v+'px');P('--a',(g?v:a)+'px');P('--b',(g?W-a:Math.max(0,W-v-68))+'px');P('--o',Math.abs(v-c)>2?1:0);P('--t',1-Math.min(1,Math.abs(part())*2.2));
+  // près du drapeau, le bouton n'a que deux icônes : dès qu'il quitte le milieu, le mot du geste s'écrit à côté de la distance (25 déc.)
+  const m=piste.pres&&Math.abs(v-c)>2?(g?'g':'d'):'';if(m!==sens){sens=m;gb.classList.toggle('gl',!!m);if(m){remG.textContent=m==='g'?tt('dans le trou'):tt('encore un coup');remG.classList.toggle('g',m==='g');}}};
  // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, pour pouvoir finir le trou
  const proche=()=>{const n=curHole(),h=holeBy(n);if(REV||!h||G.done&&G.done[n]||G.drop===n||!player.visible)return false;
   if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
- piste.maj=()=>{if(act||occupe||mode!=='game'||!G||gb.classList.contains('note'))return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
- noteOff.f=()=>{clearTimeout(tNote);clearTimeout(tGo);occupe=act=false;snap=null;gb.classList.remove('note');piste.maj();poser(centre(),false);};
+ piste.maj=()=>{if(act||occupe||mode!=='game'||!G)return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
+ // « Annuler » n'est plus proposé (cinq secondes passées, ou autre chose a changé le trou) ; la piste, elle, ne bouge pas : un coup peut être en train de se glisser
+ const finNote=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
+ noteOff.f=()=>{clearTimeout(tGo);finNote();occupe=act=false;piste.maj();poser(centre(),false);};
  const revient=()=>poser(centre(),true);
  const marque=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
@@ -3181,8 +3199,9 @@ const piste={pres:false,maj(){}};
   teeVibre(18);const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;aidePlus('m');
   if(!demoOn&&gpsAcc>30)toast(tt('GPS précis à {0} près. Touche le coup sur la carte pour le déplacer.',TeeU.f(gpsAcc))); // le coup est noté, mais il peut être loin de la balle
   else if(!demoOn&&gpsPerdu)toast(tt('GPS perdu : le coup est noté à ta dernière position. Touche-le sur la carte pour le déplacer.')); // plus de signal depuis 30 secondes : le joueur a sans doute marché depuis
-  undoB.innerHTML='<i></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg><span></span>';undoB.lastChild.textContent=ttc('défaire','Annuler');
-  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');aide();tNote=setTimeout(()=>{noteOff();aide();},5000);},220);};
+  // « Annuler » : un rond à côté de « coup noté », son anneau se vide en cinq secondes ; le bouton de la piste revient à sa place, prêt pour le coup suivant
+  undoB.innerHTML='<svg class="an" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg>';undoB.setAttribute('aria-label',ANNULER());
+  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');revient();aide();tNote=setTimeout(()=>{finNote();aide();},5000);},220);};
  const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;occupe=true;lacher();poser(0,true);
   tGo=setTimeout(()=>{occupe=false;aidePlus('f');lacher();$('holed').click();noteOff();aide();},200);};
  undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
@@ -3435,7 +3454,8 @@ function fermerStyles(){fermerFeuille(stySh);}
 stySh.onclick=e=>{const c=e.target.closest('.styC');if(c){fermerStyles();import('./styles.js').then(m=>m.choisirStyle(c.dataset.s));return;}if(e.target===stySh||e.target.closest('.styX'))fermerStyles();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!stySh.hidden)fermerStyles();});
 addEventListener('tee:mode',fermerStyles);
-/* 4F · Sortir (case du menu « ··· ») : MENU PRINCIPAL, la partie reste en cours ; ABANDONNER, doigt appuyé 1,8 s ; RETOUR À LA PARTIE */
+/* 4F · Sortir (case du menu « ··· ») : REPRENDRE PLUS TARD (25 déc., avant « Menu principal ») ramène à l'accueil, la partie reste en cours et « Reprendre » l'y attend ;
+   ABANDONNER, doigt appuyé 1,2 s ; RETOUR À LA PARTIE */
 const sortieEl=document.getElementById('sortie'),sxAb=document.getElementById('sxAb');
 function ouvrirSortie(){if(!G)return;selectShot(-1);sortieEl.hidden=false;}
 function fermerSortie(){fermerFeuille(sortieEl);clearTimeout(sxAb._t);sxAb._t=0;sxAb.classList.remove('hold');}
@@ -3775,7 +3795,14 @@ function repLeave(now){if(!REP)return;if(MES.on)mesCloseNow();
  x.querySelector('svg').innerHTML='<g stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g>';
  const y=document.createElement('button');y.id='mSty';y.type='button';y.className='mCorner';y.setAttribute('aria-label',tt('Style de la carte'));
  y.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg>';y.onclick=()=>ouvrirStyles();
- l.prepend(c);r.append(y,x);const h=$i('mName'),tient=()=>{h.classList.remove('serre');h.classList.toggle('serre',h.scrollHeight>h.clientHeight+1||h.scrollWidth>h.clientWidth+1);};h.textContent=CO.short||CO.name;addEventListener('resize',tient);addEventListener('tee:mode',tient);document.fonts?.ready.then(tient);}
+ // 25 déc. · l'étoile des favoris, à côté des deux boutons : pleine quand le parcours est en favori (même liste que le glissé d'une ligne de l'accueil, tee.favoris)
+ const f=document.createElement('button'),favs=()=>{try{const v=JSON.parse(localStorage.getItem('tee.favoris'));return Array.isArray(v)?v:[];}catch(_){return [];}},
+  etoile=()=>{const e=favs().includes(CID);f.setAttribute('aria-label',e?tt('Retirer des favoris'):tt('Ajouter aux favoris'));
+   f.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="${e?'currentColor':'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg>`;};
+ f.id='mFav';f.type='button';f.className='mCorner';etoile();
+ f.onclick=()=>{const v=favs(),k=v.indexOf(CID);k<0?v.push(CID):v.splice(k,1);try{localStorage.setItem('tee.favoris',JSON.stringify(v));}catch(_){}etoile();f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');};
+ addEventListener('storage',e=>{if(e.key==='tee.favoris')etoile();}); // changé dans une autre fenêtre
+ l.prepend(c);r.append(f,y,x);const h=$i('mName'),deb=()=>h.scrollHeight>h.clientHeight+1||h.scrollWidth>h.clientWidth+1,tient=()=>{h.classList.remove('serre','casse');if(deb()){h.classList.add('serre');if(deb())h.classList.add('casse');}};h.textContent=CO.short||CO.name;addEventListener('resize',tient);addEventListener('tee:mode',tient);document.fonts?.ready.then(tient);}
 $i('explore').onclick=()=>{if(mode==='menu')rpOpen();};
 $i('chg').onclick=()=>{if(mode==='menu'){toPick();return;}if(mode==='explore'){$i('rpX').click();return;}toPick();};
 const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';

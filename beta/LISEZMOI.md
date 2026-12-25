@@ -553,6 +553,17 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - `fonts/Newsreader-500.woff2` et `-600.woff2` : hauteurs de ligne écrites dans le fichier, car Safari ignore `ascent-override` (sinon les chiffres qui roulent sont coupés). Repris par la bascule (`POLICES`). Crédits et licence OFL à jour.
   - Les pages d'information gardent leurs polices.
   - Cache v172 ; racine v149, car `credits.html` et `fonts.css` sont partagés. App principale pas encore basculée.
+- **Lot 154 · Les sept idées de l'œil neuf** (25 décembre 2026, choisies par francois) :
+  - Bienvenue : « Ton golf,<br>trou par trou. », même taille et même place. Sous 340 points de large, le titre passe à 36 points : « Loch für Loch. » tient sur sa ligne.
+  - En partie, à droite de la distance (`.remD`) : le nombre de coups du trou reste écrit au-dessus de « au drapeau » (`#remC`, vide avant le premier coup, pénalités comptées, drops non).
+  - Près du drapeau, pendant que le bouton glisse, le mot du geste s'écrit à la place : « dans le trou » en vert vers la gauche, « encore un coup » vers la droite (`#remG`, classe `gl` de `#gBot`). Aucun texte dans le bouton.
+  - « Annuler » : un rond de 48 points à droite de « coup noté », son anneau se vide en cinq secondes (`#undoB` dans `.rem`). La piste reste libre : le coup suivant se glisse tout de suite. Sous 390 points de large, « coup noté » s'écrit au-dessus du rond.
+  - Sortie de partie : « Reprendre plus tard » à la place de « Menu principal » (`#sxMenu`). Le geste ne change pas.
+  - Écran de départ : une étoile ronde (`#mFav`) avant les deux boutons, pleine quand le parcours est en favori. Même liste que le glissé d'une ligne (`tee.favoris`). Sous 375 points les ronds se serrent ; sous 360 points l'étoile s'efface, le nom du parcours n'aurait plus sa place (le glissé de la liste reste).
+  - Nom du parcours sur l'écran de départ : un nom long passe sur deux lignes, puis se resserre (`.serre`) ; un mot ne se coupe en son milieu (`.casse`) que s'il ne tient pas même resserré. Avant, « L'Impératrice » ou « Fontainebleau » se coupaient à 320 points.
+  - Sac : 14 clubs au départ (`HORS_SAC` : bois 7, hybrides 3 et 5, lob wedge). Un toucher ajoute ou retire un club, la phrase le dit. Un sac déjà choisi ne change pas ; `choisirSac` écrit toujours `tee.sac`, 18 clubs choisis restent 18.
+  - « Découvrir » suit : textes de « Choisir un parcours », « Lire l'écran de jeu » et « Marquer un coup » ; dessins `ecran`, `coup`, `finir` et `penalites` (nombre de coups, rond « Annuler », mot du geste ; le coup compté a son repère sur la carte).
+  - Cache v173. App principale pas encore basculée.
 - **Lot 155 · Troisième contrôle design** (25 décembre 2026)
   - « Voir les coups » : les lignes sortent du trait à l'ouverture et y rentrent à la fermeture (`RENTRE.mp`, mesparties.js) ; pendant la sortie, `#mp.part` ne compte plus comme ouverte. Un pays, une région ou un golf de la liste se déplie comme les rubriques de Statistiques (`plier`, index.html).
   - Le rouge (`--rg`, #a82a16) ne sert qu'à effacer : GPS imprécis = cercle vide ambre, erreurs = encre. Dans « Parties », il n'est là que pendant le glissement (`.mbGl.gl`).

@@ -137,7 +137,7 @@ const retenu=k=>{try{return localStorage.getItem(k);}catch(e){return '';}},reten
 const nomMbr=()=>retenu('tee.membre')?tt('Se connecter'):tt('Devenir membre');
 const PAGES={
   // la bienvenue : le titre, les façons d'entrer, et jouer tout de suite
-  bv:()=>[tt('Ta partie,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',tt('Jouer sans compte'),' t')}${infos()}`],
+  bv:()=>[tt('Ton golf,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',tt('Jouer sans compte'),' t')}${infos()}`],
   mbr:()=>[nomMbr(),`<p>${garde?tt('Ta partie sera gardée : {0}.',`<b>${esc(garde.coups)}</b>${garde.ecart?` (${esc(garde.ecart)})`:''}, ${esc(garde.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
     ${entrees()}${faceId()}${infos()}`],
   login:()=>[tt('Ton e-mail'),`<input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="${tt('prenom@exemple.fr')}" value="${esc(mail)}" aria-label="${tt('Adresse e-mail')}"><p class="accMsg accPsM${good?' ok':''}" role="status">${esc(msg)}</p>
@@ -163,7 +163,7 @@ const PAGES={
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>${tt('Demande envoyée')}</b><small>${tt('Notre réponse arrivera ici.')}</small></span></div>`
      :`${st==='refusee'?`<div class="accCtbW"><span><b>${tt('Demande non retenue')}</b><small>${tt('Tu peux redemander plus tard.')}</small></span></div>`:''}${B('accCtbOk',st==='refusee'?tt('Redemander'):tt('Demander'))}`}`];},
   // le sac : les clubs qu'on a, en noir ; en partie, seuls ceux-là sont proposés
-  sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
+  sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche un club pour l’ajouter ou le retirer. En partie, l’app ne te proposera que les tiens.')}</p>
     <div class="accT">${SAC.map(([t,K])=>`<div class="accC s" role="group" aria-label="${t}"><span>${t}</span><span class="accSac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}">${/^[BHF]\d/.test(k)?k[1]:court(k)}</button>`).join('')}</span></div>`).join('')}</div>`],
   // la clé Face ID n'existe pas dans l'app iPhone ; la copie des messages est dans la boîte de contact, un an au plus (page Confidentialité)
   del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],...(PASSKEY?[[tt('Ta clé Face ID'),1]]:[]),[tt('Les messages que tu nous as envoyés'),0,tt('Gardés un an au plus')],[tt('Les parties gardées dans ce téléphone'),0,tt('Gardées 24 heures')]];

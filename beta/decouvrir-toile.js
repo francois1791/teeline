@@ -113,18 +113,23 @@ export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.
   cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){{const v=q.rond==='vide',o=q.rond==='creux';rond(g+4.5,y+h/2,o?3.9:4.3,v||o?null:q.rond,v?'#8f897b':o?'#d99a2b':q.rond,o?2.2:1.4);};g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
 export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
-// il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup). note (0 à 1) : « Annuler » prend la place de la piste.
+// il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup) : le mot du geste s'écrit alors à côté de la distance.
+// note (0 à 1) : « coup noté » et le rond « Annuler », dont l'anneau se vide (reste, de 1 à 0) ; la piste reste libre. coups : « 2 coups », écrit au-dessus de « au drapeau ».
 // monte : le panneau arrive par le bas ; piste : à 0, la distance seule
-export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
+export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,coups='',dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
     c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
-    const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});mot(W-18,Y+57,note>.5?titre:T.drapeau,{s:12,f:'sf',r:1,col:note>.5?IK:MU,w:note>.5?600:500});
-    if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1),k=1-note;
-    if(note>0){c.globalAlpha=note;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.save();c.beginPath();c.rect(X,B,L*reste,H);c.clip();arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.restore();mot(X+L/2,B+R+5.3,T.annuler,{s:15,w:600,f:'sf',m:1});c.globalAlpha=1;}
-    if(k>0){c.globalAlpha=k;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
-      const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
-      if(pres<1){c.globalAlpha=k*(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:13.5,f:'sf',m:1,col:MU});}
-      if(pres>0){c.globalAlpha=k*pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
-      c.globalAlpha=k;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const o=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(o+s*p,B+R-5);c.lineTo(o+s*(p+4.5),B+R);c.lineTo(o+s*p,B+R+5);c.stroke();}c.globalAlpha=1;}});c.restore();}
+    const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});const o={s:12,f:'sf',r:1,col:IK,w:600};
+    if(note>.5)mot(W-60,Y+57,titre,o);else if(pres>.5&&Math.abs(gl)>.02)mot(W-18,Y+57,gl<0?T.dans:T.encore,{...o,col:gl<0?VERT:IK});
+    else{mot(W-18,Y+57,T.drapeau,{...o,col:MU,w:500});if(coups)mot(W-18,Y+41.5,coups,o);}
+    if(note>0){const x=W-35.5,q=Y+47;c.save();c.globalAlpha=note;rond(x,q,17.5,'rgba(43,42,38,.09)');c.strokeStyle=IK;c.lineJoin=c.lineCap='round';
+      if(reste>0){c.beginPath();c.arc(x,q,16.7,-Math.PI/2,-Math.PI/2+6.2832*reste);c.lineWidth=1.5;c.stroke();}
+      c.translate(x-7.3,q-7.9);c.scale(.61,.61);c.lineWidth=2;c.stroke(P2('annuler','M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3'));c.restore();}
+    if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1);
+    arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
+    const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
+    if(pres<1){c.globalAlpha=(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:13.5,f:'sf',m:1,col:MU});}
+    if(pres>0){c.globalAlpha=pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
+    c.globalAlpha=1;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const e=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(e+s*p,B+R-5);c.lineTo(e+s*(p+4.5),B+R);c.lineTo(e+s*p,B+R+5);c.stroke();}});c.restore();}
 export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
   if(fleche){const X=x+w/2+l/2-24,Y=y+h/2;c.strokeStyle=col;c.lineWidth=1.1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+24,Y);c.moveTo(X+20,Y-4);c.lineTo(X+24,Y);c.lineTo(X+20,Y+4);c.stroke();}};
 export const etoile=(x,y,r,plein,col=AC)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();if(plein>0){c.save();c.clip();c.fillStyle=col;c.fillRect(x-r,y+r-2*r*plein,2*r,2*r);c.restore();}c.strokeStyle=col;c.lineWidth=1.3;c.lineJoin='round';c.stroke();};
