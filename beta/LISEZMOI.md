@@ -564,3 +564,21 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Sac : 14 clubs au départ (`HORS_SAC` : bois 7, hybrides 3 et 5, lob wedge). Un toucher ajoute ou retire un club, la phrase le dit. Un sac déjà choisi ne change pas ; `choisirSac` écrit toujours `tee.sac`, 18 clubs choisis restent 18.
   - « Découvrir » suit : textes de « Choisir un parcours », « Lire l'écran de jeu » et « Marquer un coup » ; dessins `ecran`, `coup`, `finir` et `penalites` (nombre de coups, rond « Annuler », mot du geste ; le coup compté a son repère sur la carte).
   - Cache v173. App principale pas encore basculée.
+- **Lot 155 · Troisième contrôle design** (25 décembre 2026)
+  - « Voir les coups » : les lignes sortent du trait à l'ouverture et y rentrent à la fermeture (`RENTRE.mp`, mesparties.js) ; pendant la sortie, `#mp.part` ne compte plus comme ouverte. Un pays, une région ou un golf de la liste se déplie comme les rubriques de Statistiques (`plier`, index.html).
+  - Le rouge (`--rg`, #a82a16) ne sert qu'à effacer : GPS imprécis = cercle vide ambre, erreurs = encre. Dans « Parties », il n'est là que pendant le glissement (`.mbGl.gl`).
+  - « Mes relevés » et l'Espace master, ouverts depuis le Profil, y ramènent (`dela`, vip.js). « Mes relevés » vide dit quoi faire. Bienvenue du contributeur : les courbes ont leur place au-dessus des mots.
+  - 44 points sous le doigt : Mesurer, Édition, « Garder » et « Cacher », Mon sac (les six fers trois par trois), « Changer d'adresse » et « Renvoyer ».
+  - Suite, « Tout en A » de francois sur les défauts restants : l'heure de la nuit est en encre avec un point vermillon devant ; les mètres du Repérage sont en encre sous 360 points ; plus de voile au toucher (`-webkit-tap-highlight-color`, sur `html`).
+  - Apostrophe courbe partout à l'affichage (`TeeL.apos`, langue.js) : dans le code français et les clés des langues, on continue d'écrire la droite. Les noms de parcours passent par `TeeL.parcours` et `nomParcours`. Les pages d'information ne changent pas.
+  - Mauvais code pendant que « Renvoyer » compte : « Code incorrect ou expiré. » seulement. Bouton d'un trou fini : « + Schlag » et « + Colpo » (`data-tc="bouton"`), le « + » y reste à 320 points.
+  - VoiceOver : la croix de l'Édition se lit « Fermer », la flèche de « Mes relevés » et de l'Espace master « Retour ».
+  - Le téléphone des golfs dont le nom porte une apostrophe se cherche avec l'apostrophe droite de la table `TEL` (sinon l'icône disparaissait pour quinze golfs).
+  - Cache v174. App principale pas encore basculée.
+- **Lot 159 · Le tableau de score en partie** (25 décembre 2026, choix de francois sur planches : « le panneau complet »)
+  - À droite de la distance, au trait fin (`#remB`, dans `.remD`) : une case par coup jusqu'au par, la noire est le coup à jouer ; au-delà du par, sa case se met à l'écart. Au bout de la ligne, le score de la partie, compté sur les trous finis comme dans la carte de score (« — » tant qu'aucun trou n'est fini). Dessous, ce que vaut le coup à jouer : « Départ », « pour l'eagle », « pour le birdie », « pour le par », « pour le bogey », « pour le double », « pour le triple », « pour +4 ».
+  - Il prend la place de « 2 coups » et de « au drapeau » (classe `sc` de `#gBot`, posée par `updateDist0`). Un message reprend la place le temps de se montrer : « 2e coup noté » et le rond « Annuler », le mot du geste près du drapeau, la raison du GPS, « GPS perdu », « hors du golf », « touche la carte ».
+  - `tabEcrit()` (appelé par `renderStrokes`) dit ce qu'il montre ; `tabPlace()` choisit sa forme : cases de 24 points dès 390 de large, de 22 en dessous, et sous 350 la forme serrée (cases de 18, le mot seul « Birdie », le score de la partie sur la ligne du bas). La forme ne se resserre que si elle ne tient plus (par dépassé loin du drapeau) et ne regrossit pas dans le même trou. Si aucune forme ne tient, le texte d'avant reste.
+  - VoiceOver le lit d'une phrase : « 2 coups, pour le birdie, Score +2 ».
+  - « Découvrir » suit : texte de « Lire l'écran de jeu » ; dessins `ecran`, `coup`, `finir` et `penalites` (`tableau()` dans decouvrir-toile.js).
+  - Cache v175. App principale pas encore basculée.

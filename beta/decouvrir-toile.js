@@ -110,17 +110,25 @@ export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arron
   N.forEach((n,i)=>{const X=x+2+l*(i+.5);dessin?dessin(X,i,n):mot(X,y+h/2+4.7,n,{s:13.5,w:600,f:'sf',m:1});});}
 // l'étiquette du haut, qui se déroule depuis la gauche
 export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
-  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
+  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){{const v=q.rond==='vide',o=q.rond==='creux';rond(g+4.5,y+h/2,o?3.9:4.3,v||o?null:q.rond,v?'#8f897b':o?'#d99a2b':q.rond,o?2.2:1.4);};g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
 export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
 // il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup) : le mot du geste s'écrit alors à côté de la distance.
-// note (0 à 1) : « coup noté » et le rond « Annuler », dont l'anneau se vide (reste, de 1 à 0) ; la piste reste libre. coups : « 2 coups », écrit au-dessus de « au drapeau ».
-// monte : le panneau arrive par le bas ; piste : à 0, la distance seule
-export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,coups='',dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
+// note (0 à 1) : « coup noté » et le rond « Annuler », dont l'anneau se vide (reste, de 1 à 0) ; la piste reste libre. tab : le tableau de score, à droite de la distance
+// (lot 159) ; « coup noté » et le mot du geste prennent sa place le temps de se montrer. monte : le panneau arrive par le bas ; piste : à 0, la distance seule
+// le tableau de score : une case par coup jusqu'au par, la noire est le coup à jouer (au-delà du par, sa case est à l'écart), le score de la partie au bout,
+// et dessous ce que vaut le coup à jouer. xd : son bord droit, yb : son bas. k : coups déjà joués au trou
+function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,cz=k+1,ecart=cz>par,o={s:7.2,w:600,f:'sf',k:.11},M=String(m).toUpperCase(),
+    lc=par*C+(ecart?5+C:0),w=Math.max(lc+Math.max(28,large(sc,{s:10.5,w:600,f:'sf'})+10),large(M,o)+13)+2*e,x=xd-w,y=yb-H1-H2-2*e,X=x+e,Y=y+e;
+  const noire=(q,n)=>{boite(q,Y,C,H1,IK);mot(q+C/2-e/2,Y+H1/2+3.4,n,{s:9.5,w:600,f:'sf',m:1,col:PP});};
+  for(let i=1;i<=par;i++){const q=X+(i-1)*C;if(i===cz)noire(q,i);else mot(q+C/2-e/2,Y+H1/2+3.4,i,{s:9.5,f:'sf',m:1,col:i<cz?IK:MU});boite(q+C-e,Y,e,H1,IK);}
+  if(ecart){const q=X+par*C+5;boite(q-e,Y,e,H1,IK);noire(q,cz);boite(q+C-e,Y,e,H1,IK);}
+  mot((X+lc+xd-e)/2,Y+H1/2+3.8,sc,{s:10.5,w:600,f:'sf',m:1});boite(X,Y+H1,w-2*e,e,IK);mot(X+6,yb-e-4.3,M,o);boite(x,y,w,H1+H2+2*e,null,IK,e);}
+export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,tab,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
     c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
     const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});const o={s:12,f:'sf',r:1,col:IK,w:600};
     if(note>.5)mot(W-60,Y+57,titre,o);else if(pres>.5&&Math.abs(gl)>.02)mot(W-18,Y+57,gl<0?T.dans:T.encore,{...o,col:gl<0?VERT:IK});
-    else{mot(W-18,Y+57,T.drapeau,{...o,col:MU,w:500});if(coups)mot(W-18,Y+41.5,coups,o);}
+    else if(tab)tableau(W-18,Y+58,tab);
     if(note>0){const x=W-35.5,q=Y+47;c.save();c.globalAlpha=note;rond(x,q,17.5,'rgba(43,42,38,.09)');c.strokeStyle=IK;c.lineJoin=c.lineCap='round';
       if(reste>0){c.beginPath();c.arc(x,q,16.7,-Math.PI/2,-Math.PI/2+6.2832*reste);c.lineWidth=1.5;c.stroke();}
       c.translate(x-7.3,q-7.9);c.scale(.61,.61);c.lineWidth=2;c.stroke(P2('annuler','M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3'));c.restore();}
