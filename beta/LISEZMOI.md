@@ -562,4 +562,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Apostrophe courbe partout à l'affichage (`TeeL.apos`, langue.js) : dans le code français et les clés des langues, on continue d'écrire la droite. Les noms de parcours passent par `TeeL.parcours` et `nomParcours`. Les pages d'information ne changent pas.
   - Mauvais code pendant que « Renvoyer » compte : « Code incorrect ou expiré. » seulement. Bouton d'un trou fini : « + Schlag » et « + Colpo » (`data-tc="bouton"`), le « + » y reste à 320 points.
   - VoiceOver : la croix de l'Édition se lit « Fermer », la flèche de « Mes relevés » et de l'Espace master « Retour ».
+  - Le téléphone des golfs dont le nom porte une apostrophe se cherche avec l'apostrophe droite de la table `TEL` (sinon l'icône disparaissait pour quinze golfs).
   - Cache v174. App principale pas encore basculée.
