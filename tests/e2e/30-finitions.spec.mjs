@@ -18,7 +18,8 @@ test('message, feuille d’un coup, Pénalité : chacun s’efface puis dispara�
   expect(r).toEqual({ sort: true, rappele: true, parti: true });
   let ouvert = false;
   for (let y = 110; y < 620 && !ouvert; y += 15) for (const x of [196, 176, 216]) { await page.mouse.click(x, y); if (await page.locator('#shotBar').isVisible()) { ouvert = true; break; } }
-  expect(ouvert).toBe(true); await page.waitForTimeout(400);
+  expect(ouvert).toBe(true); // la feuille finit de monter (plus ou moins vite selon la machine), puis touche le bas de l'écran
+  await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('shotBar').getBoundingClientRect().bottom) - innerHeight), { timeout: 5000 }).toBe(0);
   const f = await page.evaluate(async () => { const b = document.getElementById('shotBar'), h = innerHeight, bas = b.getBoundingClientRect().bottom; document.getElementById('shotX').click(); const anim = b.classList.contains('out') && !b.hidden && getComputedStyle(b).animationName === 'iSbO';
     await new Promise(k => setTimeout(k, 30)); return { pose: Math.round(bas) === h, descend: anim, dessous: getComputedStyle(document.getElementById('gBot')).visibility }; });
   expect(f).toEqual({ pose: true, descend: true, dessous: 'visible' });

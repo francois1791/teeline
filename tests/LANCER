@@ -1,9 +1,1 @@
-webkit:e2e/31-connexion-expiree.spec.mjs
-webkit:e2e/29-corrections-oeil-neuf.spec.mjs
-webkit:e2e/30-finitions.spec.mjs
-webkit:e2e/05-compte.spec.mjs
-e2e/05-compte.spec.mjs
-e2e/07-hors-ligne.spec.mjs
-e2e/15-releves-revoir.spec.mjs --repeat-each=2
-e2e/22-retouches-stats.spec.mjs
-e2e/31-connexion-expiree.spec.mjs
+webkit:e2e/30-finitions.spec.mjs --repeat-each=2
