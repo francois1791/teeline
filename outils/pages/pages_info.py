@@ -284,7 +284,7 @@ def credits(langues=()):
        +'<p style="margin-top:12px">'+T('Licence Apache 2.0 :')+'</p>'
        +f'<pre>{esc(APACHE)}</pre>')
      +d(T('Polices'),
-       P(T('IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.',ext("https://openfontlicense.org/","SIL Open Font License 1.1")))
+       P(T('IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Newsreader. © 2020 The Newsreader Project Authors. Licence {0}.',ext("https://openfontlicense.org/","SIL Open Font License 1.1")))
        +f'<pre>{esc(OFL)}</pre>'))
 
 # ------------------------------------------------------------------ Mentions légales

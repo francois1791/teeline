@@ -548,3 +548,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Le bouton qui refuse une question a son propre mot (`data-tc="refuser"`) : « Zurück » en allemand. « Voir les coups » y devient « Alle Schläge ».
   - « Abandonner » à l'accueil : 44 points sous le doigt. « Devenir membre » : le retour ne se lit plus deux fois.
   - Cache v171. App principale pas encore basculée.
+- **Lot 153 · L'écriture « Carte gravée »** (25 décembre 2026, choisie par francois) :
+  - Trois rôles : Newsreader pour les titres (17 points et plus) et les très gros chiffres (score, longueur d'un trou, écart au par) ; IBM Plex Sans Condensed pour les étiquettes, les tableaux et les textes ; celle de l'iPhone (`--sf`) pour les boutons et la distance en partie. IBM Plex Mono ne sert plus qu'au nom « tee line ».
+  - `fonts/Newsreader-500.woff2` et `-600.woff2` : hauteurs de ligne écrites dans le fichier, car Safari ignore `ascent-override` (sinon les chiffres qui roulent sont coupés). Repris par la bascule (`POLICES`). Crédits et licence OFL à jour.
+  - Les pages d'information gardent leurs polices.
+  - Cache v172 ; racine v149, car `credits.html` et `fonts.css` sont partagés. App principale pas encore basculée.

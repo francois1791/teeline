@@ -50,8 +50,8 @@ function style(){
   s.textContent=CSS+`#pick.home{overflow-anchor:none}
 #pick.home:has(#pickDec:not([hidden])){scrollbar-width:none}#pick.home:has(#pickDec:not([hidden]))::-webkit-scrollbar{display:none}
 .home .hDec .dC,.home .hDec .dU{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
-.home .hDec .dC{padding:13px 0!important;font:600 26px/1.1 "IBM Plex Sans Condensed",sans-serif!important}
-.home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif!important;border-top:1px solid var(--ln)!important}
+.home .hDec .dC{padding:13px 0!important;font:600 26px/1.1 Newsreader,Georgia,serif!important}
+.home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 Newsreader,Georgia,serif!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
@@ -64,16 +64,16 @@ function style(){
 .hDec .dG{position:relative;padding:2px 0 22px}
 .hDec .dT{padding:5px 0 26px}
 .hDec .dScene+p{margin-top:19px!important}.hDec .dT p+.dScene{margin-top:26px}
-.hDec .dT p{margin:14px 0 0;font:500 14px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
-.hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Mono",monospace;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Mono",monospace;color:#3d3a34}
+.hDec .dT p{margin:14px 0 0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
+.hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
 .hDec .dFinS{height:34px}
 .hDec .dC:focus-visible,.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}
 .home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:54px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:27px!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:600 17px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
-.hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Mono",monospace}
+.hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Sans Condensed",sans-serif}
 .hDec .dGar span{margin-right:auto}
-.home .hDec .dGar button{height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
+.home .hDec .dGar button{height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
 .hDec .dGar button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}`;
   document.head.appendChild(s);}
 
