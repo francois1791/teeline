@@ -556,7 +556,7 @@ body.game #shotMove{grid-area:m}
 body.game #shotDel{grid-area:d;border-left:0!important}
 body.game #shotDel::after{content:"Supprimer"}
 body.game #shotMove[hidden]{display:none!important}
-body.game #shotMove[hidden]+#shotDel{grid-column:1/3;border-left:1px solid var(--ik)!important}
+body.game #shotMove[hidden]+#shotAdd[hidden]+#shotDel{grid-column:1/3;border-left:1px solid var(--ik)!important}
 body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 /* 2D · pénalité : une feuille en bas, deux lignes (plus de balle provisoire) */
 #penDlg{background:color-mix(in srgb,var(--pp) 55%,transparent)!important}
@@ -1063,6 +1063,8 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
 .cred{position:absolute;z-index:1;top:0;right:max(24px,calc(50% - 196px));max-width:calc(100% - 2*max(24px,calc(50% - 196px)));height:22px;display:flex;align-items:center;margin:0;padding:0}
 .cred span{line-height:22px;overflow:hidden;text-overflow:ellipsis} /* « © OpenStreetMap » se lit toujours en premier ; un nom trop long finit en « … », la feuille Sources le donne en entier */
 .cred::after{content:"";position:absolute;inset:-12px -10px -3px}
+/* écran de départ : la légende passait sur le haut de « 9 trous » (39 points touchables au lieu de 44) ; la première ligne des réglages passe devant, la légende se touche un peu plus haut */
+#menu #mTab{position:relative;z-index:2}#menu .cred::after{top:-17px}
 .cred:active,.shSrc a:active{color:var(--ik)!important}
 body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 @keyframes credOut{to{opacity:0;visibility:hidden}}
@@ -1182,7 +1184,13 @@ html:root body #gMenu .gmX{position:relative;height:55px;margin-top:8px!importan
 html:root body #shotClubs .g{border:0!important;gap:8px}html:root body #shotClubs .g button{border:0!important;border-radius:14px!important;background:var(--cl)!important;box-shadow:none!important;font:500 15px var(--sf)!important;letter-spacing:0!important;color:var(--ik)!important}
 html:root body #shotClubs .g button[aria-checked="true"]{background:var(--ik)!important;color:var(--cp)!important;font-weight:600!important}
 html:root body.game #shotMove,html:root body.game #shotDel,html:root body.game #shotBar #shotDel::after{font:500 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
-html:root body.game #shotMove,html:root body.game #shotDel{border:0!important;border-radius:24px!important;background:var(--cl)!important;color:var(--ik)!important}html:root body.game #shotDel{color:var(--rg)!important;margin-left:10px!important}html:root body.game #shotMove[hidden]+#shotDel{border:0!important;margin-left:0!important}
+html:root body.game #shotMove,html:root body.game #shotDel{border:0!important;border-radius:24px!important;background:var(--cl)!important;color:var(--ik)!important}html:root body.game #shotDel{color:var(--rg)!important;margin-left:10px!important}html:root body.game #shotMove[hidden]+#shotAdd[hidden]+#shotDel{border:0!important;margin-left:0!important}
+/* trou fini, drapeau touché : « Ajouter un coup » prend la place de « Déplacer », avec le même dessin */
+html:root body.game #shotAdd{grid-area:m;height:48px!important;min-height:48px!important;margin:16px 0 0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;border:0!important;border-radius:24px!important;background:var(--cl)!important;color:var(--ik)!important;font:500 15px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+html:root body.game #shotAdd svg{width:16px;height:16px}html:root body.game #shotAdd[hidden]{display:none!important}
+/* partie revue : lecture seule. « Déplacer » et « Supprimer » s'y montraient depuis que la règle d'origine (body.review, plus haut) est passée derrière celles du panneau */
+html:root body.review #shotAdd,html:root body.review #shotMove,html:root body.review #shotDel{display:none!important}
+@media (max-width:340px){html:root body.game #shotAdd svg{display:none}} /* 320 points : « Ajouter un coup » passait sur deux lignes, le « + » lui laisse la place */
 html:root body.game #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--cp)!important}
 html:root body #shotHint span{border:0!important;background:var(--gr)!important;font:500 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 /* pénalité : les piquets, sur deux grandes touches */
@@ -1396,6 +1404,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <p id="shotHint"><span>Touche le nouvel endroit</span></p>
  <div id="shotClubs" hidden><span class="lab">Club</span><div class="g" role="radiogroup" aria-label="Club de ce coup"></div></div>
  <button id="shotMove"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M9.2 5.8L12 3l2.8 2.8M9.2 18.2L12 21l2.8-2.8M5.8 9.2L3 12l2.8 2.8M18.2 9.2L21 12l-2.8 2.8"/></svg>Déplacer</button>
+ <button id="shotAdd" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un coup</button>
  <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15M9.6 6.8V4.4h4.8v2.4M6.6 6.8l.9 13.2h9l.9-13.2M10.2 10.4v6M13.8 10.4v6"/></svg></button>
  <button id="shotX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
@@ -1457,7 +1466,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
-import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
+import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite,oublierInvite} from './parties.js';
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
 import './pouce.js'; // le retour du pouce : tirer le trait
@@ -2276,8 +2285,10 @@ function pickCourse(){return new Promise(res=>{
   /* ce qu'on cherche : les noms du parcours et du golf, la ville, le département, la région, le pays (dans les deux langues) ; chaque mot tapé doit s'y trouver, dans n'importe quel ordre */
   // les mêmes lieux dans les autres langues de l'app (« london », « wales », « munich ») ; écrit par beta/ailleurs.mjs
   const AILLEURS={"Abou Dabi":"abu dhabi","Afrique du Sud":"south africa sudafrika sudafrica","Allemagne":"germany deutschland alemania germania","Andalousie":"andalusia andalusien andalucia","Angleterre":"england inglaterra inghilterra","Anvers":"antwerp antwerpen amberes anversa","Autriche":"austria osterreich","Bade-Wurtemberg":"baden wurttemberg","Basse-Autriche":"lower austria niederosterreich baja bassa","Basse-Saxe":"lower saxony niedersachsen baja sajonia bassa sassonia","Bavière":"bavaria bayern baviera","Belgique":"belgium belgien belgica belgio","Berlin":"berlino","Brabant flamand":"flemish flamisch brabante flamenco fiammingo","Brabant wallon":"walloon wallonisch brabante valon vallone","Brabant-Septentrional":"north nordbrabant brabante settentrionale","Brandebourg":"brandenburg brandeburgo","Bruxelles":"brussels bruselas","Bulgarie":"bulgaria bulgarien","Béarn":"bearne","Canada":"kanada","Catalogne":"catalonia katalonien cataluna catalogna","Centre du Portugal":"central zentralportugal centro portogallo","Chypre":"cyprus zypern chipre cipro","Cologne":"koln colonia","Colombie-Britannique":"british columbia britanica britannica","Communauté valencienne":"valencian community valencianische gemeinschaft comunidad valenciana comunita","Cornouailles":"cornwall cornualles cornovaglia","Corse-du-Sud":"south corsica sudkorsika corcega sur","Danemark":"denmark dinamarca danimarca","Dobritch":"dobrich dobritsch","Dublin":"dublino","Espagne":"spain spanien espana spagna","Est de l'Angleterre":"east england ostengland este inglaterra inghilterra","Estonie":"estonia estland","Eurasburg":"munich munchen","Finlande":"finnland finlandia","Fionie":"funen fionia","Flandre-Occidentale":"west flanders westflandern flandes fiandre occidentali","France":"frankreich francia","Galles du Nord":"north wales nordwales gales norte","Galles du Sud":"south wales sudwales gales sur","Genève":"geneva genf ginebra ginevra","Grand Londres":"greater london grande londra","Gueldre":"gelderland gueldres gheldria","Hambourg":"hamburg hamburgo","Haute-Carniole":"upper carniola oberkrain alta","Hesse":"hessen assia","Hollande-Méridionale":"south sudholland holanda","Hollande-Septentrionale":"north nordholland holanda settentrionale","Iffeldorf":"munich munchen","Irlande":"ireland irlanda","Irlande du Nord":"northern ireland nordirland irlanda norte","Italie":"italy italien italia","Jutland":"jutlandia","Karlovy Vary":"karlsbad","Latium":"lazio lacio","Lisbonne":"lissabon lisboa lisbona","Liège":"luttich lieja liegi","Lombardie":"lombardy lombardei lombardia","Londres":"london londra","Lucerne":"luzern lucerna","Luxembourg":"luxemburg luxemburgo lussemburgo","Mecklembourg-Poméranie-Occidentale":"mecklenburg vorpommern mecklemburgo pomerania meclemburgo anteriore","Midlands de l'Est":"east orientales orientali","Midlands de l'Ouest":"west occidentales occidentali","Moravie-Silésie":"moravia silesia mahren schlesien slesia","Nord-Est de l'Angleterre":"north east england nordostengland nordeste inglaterra inghilterra","Nord-Ouest de l'Angleterre":"north west england nordwestengland noroeste inglaterra ovest inghilterra","Norvège":"norway norwegen noruega norvegia","Nouvelle-Écosse":"nova scotia nueva escocia nuova scozia","Paphos":"pafos","Pays basque":"baskenland pais vasco frances paesi baschi","Pays de Galles":"wales gales","Pays-Bas":"netherlands niederlande paises bajos paesi bassi","Petite-Pologne":"lesser poland kleinpolen pequena polonia piccola","Piémont":"piedmont piamonte piemonte","Pologne":"poland polen polonia","Poméranie":"pomerania pommern","Poméranie-Occidentale":"west pomerania westpommern","Portugal":"portogallo","Prague":"praga","Province d'Anvers":"antwerp provinz antwerpen provincia amberes anversa","Province de Liège":"provinz luttich provincia lieja liegi","Rhénanie-Palatinat":"rhineland palatinate rheinland pfalz renania palatinado palatinato","Rhénanie-du-Nord-Westphalie":"north rhine westphalia nordrhein westfalen renania norte westfalia settentrionale vestfalia","Rome":"roma","Région de Göteborg":"gothenburg gotemburgo regione","Région de Stockholm":"estocolmo regione stoccolma","Saint-Gall":"gallen san galo gallo","Salzbourg":"salzburg salzburgo salisburgo","Saxe":"saxony sachsen sajonia sassonia","Scanie":"scania schonen escania","Seeland":"zealand selandia","Slovaquie":"slovakia slowakei eslovaquia slovacchia","Slovénie":"slovenia slowenien eslovenia","Sud-Est de l'Angleterre":"south east england sudostengland sudeste inglaterra inghilterra","Sud-Ouest de l'Angleterre":"south west england sudwestengland sudoeste inglaterra ovest inghilterra","Suisse":"switzerland schweiz suiza svizzera","Suède":"sweden schweden suecia svezia","Tchéquie":"czechia tschechien chequia cechia","Turquie":"turkey turkei turquia turchia","Tyrol":"tirol tirolo","Valais":"wallis vallese","Varsovie":"warsaw warschau varsovia varsavia","Vaud":"waadt","Venise":"venice venedig venecia venezia","Vienne":"vienna wien viena","Vénétie":"veneto venetien","Yorkshire de l'Ouest":"west oeste","Yorkshire du Nord":"north norte","Zurich":"zurigo","Écosse":"scotland schottland escocia scozia","Édimbourg":"edinburgh edimburgo","Émirats arabes unis":"united emirates arabische emiratos emirati uniti","Île Maurice":"mauritius mauricio","Îles Baléares":"balearic islands balearen islas isole","Îles Canaries":"canary islands kanarische inseln islas canarias isole"},ailleurs=(...a)=>a.map(n=>AILLEURS[n]||'').join(' ');
-  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),villeFr(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),ailleurs(villeFr(i),c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
+  const fiche=i=>{const c=COURSES[i],t=plat([c.short,c.name,golf(i),ville(i),villeFr(i),c.zone,region(i),pays(i),TeeL.noms(c.zone,region(i),pays(i)),region(i)==='Île-de-France'?'paris':''].join(' '));
     return t+(t.includes('saint')?' st ste':'')+(/\bst\b/.test(t)?' saint':'')+(/[æœß]/.test(t)?' '+t.replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ß/g,'ss'):'');}; // « saint andrews » et « st andrews », « baerum » et « Bærum »
+  // un nom étranger ne se trouve que par son début : « chi » est au milieu de « paesi baschi », « land » à la fin de « deutschland », et trois lettres remplissaient la liste de parcours sans rapport
+  const autre=i=>' '+ailleurs(villeFr(i),COURSES[i].zone,region(i),pays(i));
   function liste(){const T=all.querySelector('.hAllT');if(!T)return;
     const f=plat(q).trim().replace(/ +/g,' '),mots=f.split(' '),gps=parDistance().length>0;
     const pres=i=>gps&&dist(i)<LOIN,km=i=>pres(i)?KM(dist(i)):'';
@@ -2288,7 +2299,7 @@ function pickCourse(){return new Promise(res=>{
     const tri=r=>gps?r.slice().sort((x,y)=>dist(x)-dist(y)):r,plate=(r,km)=>r.map((i,k)=>row(i,k===r.length-1,km)).join('');
     const sec=(t,r)=>`<div class="hSec"><span>${t}</span><span>${r||''}</span><span></span></div>`;
     let h='',pied=['',''];
-    if(f){const F=new Map(ids.map(i=>[i,fiche(i)])),entier=i=>mots.every(m=>(' '+F.get(i)+' ').includes(' '+m+' ')),t0=tri(ids.filter(i=>mots.every(m=>F.get(i).includes(m)))),r=[...t0.filter(entier),...t0.filter(i=>!entier(i))]; // le mot entier d'abord : « anglet » est aussi le début d'« Angleterre »
+    if(f){const F=new Map(ids.map(i=>[i,fiche(i)])),A=new Map(ids.map(i=>[i,autre(i)])),entier=i=>mots.every(m=>(' '+F.get(i)+A.get(i)+' ').includes(' '+m+' ')),t0=tri(ids.filter(i=>mots.every(m=>F.get(i).includes(m)||A.get(i).includes(' '+m)))),r=[...t0.filter(entier),...t0.filter(i=>!entier(i))]; // le mot entier d'abord : « anglet » est aussi le début d'« Angleterre »
       
       h=`<div class="hTop"></div>`+(r.length?plate(r):`<div class="hNone">${tt('Aucun parcours')}</div><button type="button" class="hAsk">${tt('Demander ce parcours')}</button>`);if(r.length)pied=[tt('{0} SUR {1}',r.length,NB),''];}
     else{
@@ -2830,7 +2841,7 @@ const BORD=90;/* la carte continue un peu sous le panneau du bas, dont les coins
 const hautCarte=()=>MAINH?(FULLH?MAINH:MAINH+BORD):0;/* hauteur de l'image de la carte, pour retrouver un point sous le doigt */
 let MAINH=0,PPM=2,GLIDE=false,TRACE=null,FULLH=false;/* FULLH : la carte de partie se dessine sur tout l'écran (mesure, passage en Repérage) */const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45,me:false,tw:null,serre:0};
 const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut rater
-function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;GC.me=false;}
+function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;GC.me=false;GC.av=null;}
 function freeH(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,g=document.getElementById('gBot').getBoundingClientRect();
   const b=g.height>0?g.top:0;return [t,b>t?b:innerHeight-200];}
 function gameCam(snap){if(mode!=='game'||!G||(VED&&VED.on))return;const h=holeBy(curHole());const T=teeOf(h),Pn=pinOf(h),sh=REV?[]:G.shots[curHole()]||[],done=!REV&&G.done&&G.done[curHole()];
@@ -2933,7 +2944,7 @@ let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
-  if(G.fin&&!G.owner&&!G.mj){const b=build();if(b)garderInvite(b[0],b[1]);}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite
+  if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
   const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);if(G){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 /* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
@@ -3156,6 +3167,7 @@ const piste={pres:false,maj(){}};
   if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
   teeVibre(18);const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;aidePlus('m');
   if(!demoOn&&gpsAcc>30)toast(tt('GPS précis à {0} près. Touche le coup sur la carte pour le déplacer.',TeeU.f(gpsAcc))); // le coup est noté, mais il peut être loin de la balle
+  else if(!demoOn&&gpsPerdu)toast(tt('GPS perdu : le coup est noté à ta dernière position. Touche-le sur la carte pour le déplacer.')); // plus de signal depuis 30 secondes : le joueur a sans doute marché depuis
   undoB.innerHTML='<i></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg><span></span>';undoB.lastChild.textContent=ttc('défaire','Annuler');
   tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');aide();tNote=setTimeout(()=>{noteOff();aide();},5000);},220);};
  const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;occupe=true;lacher();poser(0,true);
@@ -3295,7 +3307,11 @@ function traceAnim(kind,segs,marks,ns){if(matchMedia('(prefers-reduced-motion: r
     for(const k of M){if(!k.sp.parent)continue;k.sp.material.opacity=u;k.sp.scale.copy(k.base).multiplyScalar(.6+.4*ease(u));}
     if(t<1||u<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 function selectShot(i){if(!G)return;const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
-  if(i<0||i>=sh.length){selShot=-1;teeEfface(shotBar,200);if(GC.ox||GC.oz||GC.zm!==ZDEF){camReset();gameCam();}if(was>=0)renderShots();return;}
+  if(i<0||i>=sh.length){selShot=-1;teeEfface(shotBar,200);const a=GC.av;
+    // la carte revient où elle était à l'ouverture du panneau : une vue agrandie à deux doigts juste avant n'est plus perdue
+    if(a){GC.av=null;if(GC.ox!==a[0]||GC.oz!==a[1]||GC.zm!==a[2]){[GC.ox,GC.oz,GC.zm]=a;gameCam();}}else if(GC.ox||GC.oz||GC.zm!==ZDEF){camReset();gameCam();}
+    if(was>=0)renderShots();return;}
+  if(!GC.av||shotBar.hidden)GC.av=[GC.ox,GC.oz,GC.zm];
   teeEfface(toastEl); // un message laissé là (« Il manque un coup ici ? ») parlerait d'autre chose
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
   document.getElementById('shotT').textContent={p:tt('Pénalité'),x:tt('Balle perdue'),d:tt('Drop'),q:tt("Balle d'origine"),v:tt('Coup {0} (prov.)',num)}[k]||`${tt('Coup')} ${num}`;
@@ -3303,7 +3319,7 @@ function selectShot(i){if(!G)return;const was=selShot;selShot=i;moving=false;sho
   document.getElementById('shotT').textContent+=' · '+(k==='p'||k==='x'?tt('+1 coup'):TeeU.f(metres(pv,sh[i])));
   clubGrid(i,canClub()&&(k===''||k==='v')); // 2C
   const auTrou=!!(G.done&&G.done[curHole()])&&i===sh.length-1;if(auTrou)document.getElementById('shotT').textContent=tt('Balle dans le trou');
-  document.getElementById('shotMove').hidden=k==='p'||k==='x'||auTrou;
+  document.getElementById('shotMove').hidden=k==='p'||k==='x'||auTrou;document.getElementById('shotAdd').hidden=!auTrou;
   shotBar.classList.remove('out');shotBar.hidden=false;renderShots();montrerChoisi();}
 // la feuille du coup, plus haute avec les clubs, ne cache pas la balle choisie : la carte remonte juste ce qu'il faut (elle revient quand on ferme)
 function montrerChoisi(){const s=shotHits.find(k=>k.i===selShot);if(!s)return;const P=new THREE.Vector3(s.x,s.y,s.z),y=ecran(P)[1],m=innerHeight-shotBar.offsetHeight-52-y;if(m>=0)return;
@@ -3328,18 +3344,31 @@ document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shots
   else if(k==='d'&&i===sh.length-1&&KIND(sh[i-1]||[])==='p')G.drop=n; // un drop effacé se redemande : sans cela, la marque suivante compterait un coup
   sh.splice(a,b-a);selShot=-1;afterShots();if(G.done&&G.done[n])showDone();toast(k==='d'&&G.drop===n?tt('Va au point de drop, puis glisse pour dropper.'):k==='p'||k==='x'?tt('Pénalité supprimée'):tt('Coup supprimé'),ANNULER(),def);};
 /* un coup oublié sur un trou fini : toucher la carte là où était la balle le propose ; il se range là où il rallonge le moins le chemin, jamais entre une balle perdue ou un drop et sa pénalité */
-function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque un coup ici ?'),tt('Ajouter un coup'),()=>{if(!G||curHole()!==n||!(G.done&&G.done[n]))return;const def=avant(),sh=shotsOf(n),P=[teeOf(holeBy(n)),...sh],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-  let k=0,m=1e9;sh.forEach((e,i)=>{if('pd'.includes(KIND(e)||'-'))return;const c=d(P[i],q)+d(q,e)-d(P[i],e);if(c<m){m=c;k=i;}});
-  const t0=k?sh[k-1][4]:G.t0,t1=(sh[k]||[])[4];sh.splice(k,0,[...q,'',null,t0&&t1?Math.round((t0+t1)/2):t1||Date.now()]);TRACE='all';afterShots();showDone();toast(tt('Coup ajouté'),ANNULER(),def);});}
+function ajouteCoup(q,k){const n=curHole(),def=avant(),sh=shotsOf(n),P=[teeOf(holeBy(n)),...sh],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(k==null){let m=1e9;k=0;sh.forEach((e,i)=>{if('pd'.includes(KIND(e)||'-'))return;const c=d(P[i],q)+d(q,e)-d(P[i],e);if(c<m){m=c;k=i;}});}
+  const t0=k?sh[k-1][4]:G.t0,t1=(sh[k]||[])[4];sh.splice(k,0,[...q,'',null,t0&&t1?Math.round((t0+t1)/2):t1||Date.now()]);TRACE='all';afterShots();showDone();toast(tt('Coup ajouté'),ANNULER(),def);}
+function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque un coup ici ?'),tt('Ajouter un coup'),()=>{if(G&&curHole()===n&&G.done&&G.done[n])ajouteCoup(q);});}
+/* près du drapeau, le doigt ne peut pas montrer la place d'un putt : le panneau « Balle dans le trou » propose donc d'ajouter le coup.
+   Il se range juste avant la balle dans le trou, à un mètre du trou du côté de la balle d'avant, et se déplace ensuite comme un autre. */
+document.getElementById('shotAdd').onclick=()=>{const n=curHole(),sh=shotsOf(n),k=sh.length-1;if(REV||!(G.done&&G.done[n])||selShot!==k)return;
+  const b=sh[k],a=k?sh[k-1]:teeOf(holeBy(n)),l=Math.hypot(a[0]-b[0],a[1]-b[1]),f=l>2?1/l:.5;ajouteCoup([rnd1(b[0]+(a[0]-b[0])*f),rnd1(b[1]+(a[1]-b[1])*f)],k);};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
 function moveSel(x,z){if(!inCourse(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
-function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.filter(s=>s.sp).map(s=>s.sp))[0];if(t)return t.object.userData.i; // a label was touched
-  const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height;let best=-1,bd=26;
-  for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
-  return best;}
+/* ce que le doigt touche : le repère le plus proche, à 26 points au plus. Chaque repère compte sur toute la longueur de son dessin : du point au numéro
+   écrit à sa droite, et, pour le drapeau d'un trou fini (la balle dans le trou, sans repère), du pied au fanion (dessin du drapeau : DRP).
+   Le reste de l'étiquette ne vient qu'ensuite, et seulement là où elle est dessinée : son rectangle, bien plus large, couvrait le drapeau voisin et un bout de carte vide. */
+function pickShot(){if(!tapXY)return -1;
+  const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height,[tx,ty]=tapXY,pe=camera.projectionMatrix.elements;let best=-1,bd=26;
+  for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,
+      ax=(s.sp?(s.sp.center.x<.5?.16*s.sp.scale.x:0):.0142)*pe[0]*r.width/2,ay=(s.sp?0:-.0631)*pe[5]*hh/2,l2=ax*ax+ay*ay,
+      t=l2?Math.max(0,Math.min(1,((tx-x)*ax+(ty-y)*ay)/l2)):0,d=Math.hypot(tx-x-t*ax,ty-y-t*ay);
+    if(d<=bd){bd=d;best=s.i;}}
+  if(best>=0)return best;
+  const t=ray.intersectObjects(shotHits.filter(s=>s.sp).map(s=>s.sp)).find(t=>{const c=t.object.center.x;return c>1||t.uv.x<=(c<.5?.62:.78);}); // la part dessinée : point et numéro, mot seul, ou tout le piquet de pénalité
+  return t?t.object.userData.i:-1;}
 function onMapTap(){ // returns true when the tap was used by the shot tools
   if(VED&&VED.on)return true;
   if(mode==='explore')return false;
