@@ -1,0 +1,61 @@
+# PROVISOIRE (25 décembre 2026) : l'iPhone pliant ouvert. La charnière du simulateur demande iOS 27.3, que la machine de GitHub n'a pas d'avance.
+# Sur la branche du fil « Préparer la validation App Store » seulement ; à retirer avant la fusion.
+name: iPhone, essai 146 (pliant ouvert)
+on:
+  push:
+    branches: [claude/project-thread-pr2pqp]
+    paths: ['.github/workflows/iphone-essai-146-duo.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-essai-146-duo
+  cancel-in-progress: true
+jobs:
+  ouvert:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with: # sans les cartes des autres golfs, comme dans l'app
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/lidar/
+            /lidar/phare/
+            !/data-*.json
+            /data-imperatrice.json
+            /data-ilbarritz.json
+            /data-chiberta.json
+            !/cartes/
+      - name: Voir les simulateurs, et les commandes pour plier
+        run: |
+          xcodebuild -version; xcodebuild -showsdks | grep -i simulator
+          xcrun simctl list runtimes; xcrun simctl list devices available | grep -iE "duo|^--"
+          xcrun simctl help | grep -iE "hinge|fold|posture|angle|ui " || true; xcrun simctl help ui 2>&1 | head -40
+      - name: iOS 27.3 s'il manque
+        run: |
+          if xcrun simctl list runtimes | grep -q "iOS 27\.3"; then echo "déjà là"; else ( time xcodebuild -downloadPlatform iOS ) 2>&1 | tail -6; fi
+          xcrun simctl list runtimes
+      - name: Préparer la prochaine version
+        run: |
+          python3 beta/bascule.py | tail -3
+          npm ci --no-audit --no-fund
+          node outils/www.mjs
+          git add -A && git -c user.name=essai -c user.email=essai@invalid commit -qm essai
+          npx cap sync ios
+          node outils/ios-reglages.mjs
+      - name: Construire pour le simulateur, et le doigt
+        run: |
+          python3 .github/essai-146/preparer.py
+          ( cd .github/essai-146 && xcodebuild build-for-testing -project Essai.xcodeproj -scheme Essai -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doigt" ARCHS=arm64 > "$RUNNER_TEMP/doigt.txt" 2>&1 ) & D=$!
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- ARCHS=arm64 build > "$RUNNER_TEMP/construire.txt" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; tail -30 "$RUNNER_TEMP/construire.txt"; exit 1; }
+          wait $D || { grep -E "error:" "$RUNNER_TEMP/doigt.txt" | sort -u | head -20; exit 1; }
+          echo construit
+      - name: Toucher
+        run: |
+          R=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;l=[r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]];l.sort(key=lambda r:[int(x) for x in r["version"].split(".")]);print(l[-1]["identifier"]);print(l[-1]["version"],l[-1]["buildversion"],file=sys.stderr)')
+          T=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys;print([t["identifier"] for t in json.load(sys.stdin)["devicetypes"] if t["name"]=="iPhone Duo"][-1])')
+          xcrun simctl create "Essai Duo" "$T" "$R"
+          .github/essai-146/essai.sh "Essai Duo" duo-ouvert test22_TourOuvert
