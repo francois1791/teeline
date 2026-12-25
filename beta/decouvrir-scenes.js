@@ -295,16 +295,6 @@ SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybrid
       const p=va(t,Q[0].t+V-.05,Q[0].t+V+.35)*(1-va(t,fin(r),fin(r)+.5));cadre(W-80,y+3,64,24,()=>{const Y=y+19.5,o=7.1625;if(p<1)mot(W-18,Y-24*p,'–',{s:12.5,w:600,r:1});if(p>0){const w=mot(W-18,Y+24*(1-p),u(),{s:12.5,w:600,r:1});compteur(W-18-w-o-o*String(Math.round(v)).length,Y+24*(1-p),v,12.5,IK,600);}});});
     filet(x0,y0,1,1,IK,N*R-1);double(18,y0+N*R,W-36);}};};
 
-/* 4 · Fast play */
-SCENES.verrou=()=>{const T=11,k=t=>va(t,1,8.2,entre1)*(1-va(t,9.2,10.6));
-  return {h:PETIT,T,fixe:5,alt:tt('L’écran verrouillé de l’iPhone : la distance au drapeau descend pendant que le joueur marche.'),
-  dessin(t){const g=toile(),d=g.createLinearGradient(0,0,0,PETIT),cl='#f3efe4',gr='#b9b2a2',q=k(t);d.addColorStop(0,'#33506f');d.addColorStop(1,'#4c6c83');g.fillStyle=d;g.fillRect(0,0,W,PETIT);
-    mot(W/2,96,'10:24',{s:66,f:1,m:1,col:cl});g.save();g.beginPath();g.roundRect?g.roundRect(12,176,W-24,118,24):g.rect(12,176,W-24,118);g.fillStyle=IK;g.fill();
-    const l=compteur(30,238,mix(rd(237),rd(154),q),50,cl);mot(30+l+8,238,u(),{s:16,col:gr});cap(31,264,tt('au drapeau'),{col:gr,s:9});filet(182,198,1,1,'rgba(243,239,228,.28)',70);mot(198,218,'2',{s:22,col:cl});cap(218,217,tt('Coups'),{col:gr,s:9});const w=mot(198,252,TeeU.v(12),{s:22,col:cl});mot(202+w,252,TeeU.uv,{s:11,col:gr});cap(198,268,tt('Vent de face'),{col:gr,s:8,k:.06});
-    g.restore();}};};
-
-
-
 /* l'ouverture de la page, sans cadre, à droite des mots : un trou se joue deux fois, puis les coups de toutes les parties s'y posent. h = la place qu'il y a */
 SCENES.ouverture=(h=600)=>{const k=Math.min(1.45,(h-52)/400),o=[W-3-21.2*k,h-12-15*k],V=vue(m15(0,0),k,...o),P=ecran(V,m15(0,386)),N=DEP15.length,e=q=>ecran(V,m15(q[0],q[1])),J=[[.9,1.5],[5.6,1.2]],T=17,
     // quand chaque coup se pose : ceux des deux parties jouées d'abord, puis les autres

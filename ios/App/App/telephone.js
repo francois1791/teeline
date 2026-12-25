@@ -5,10 +5,11 @@ const dire = m => webkit.messageHandlers.tee.postMessage(m);
 /* Ce que la page demande au téléphone (index.html) */
 window.TeeTel = {
   /* La page n'apprend la place de l'heure (env(safe-area-inset-top)) que quelques images après sa première ligne (défaut 191872 de WebKit) :
-     on l'attend, sinon le premier écran se dessine trop haut. Une seconde et demie au plus, et une seule fois si l'appareil n'a pas de marge. */
+     on l'attend, sinon le premier écran se dessine trop haut. Une seconde et demie au plus, et une seule fois si l'appareil n'a pas de marge.
+     Les quatre marges arrivent ensemble ; on regarde les quatre, car sur l'iPhone pliant l'heure est à droite et il n'y a rien en haut. */
   bords: () => new Promise(ok => {
     const S = sessionStorage, e = document.createElement('div'), fin = performance.now() + (S.getItem('tee.bords') ? 0 : 1500);
-    e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)';
+    e.style.cssText = 'position:fixed;visibility:hidden;height:calc(env(safe-area-inset-top) + env(safe-area-inset-right) + env(safe-area-inset-bottom) + env(safe-area-inset-left))';
     document.documentElement.append(e);
     const voir = () => {
       const la = e.offsetHeight > 0, tard = performance.now() > fin;

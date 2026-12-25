@@ -1,2 +1,3 @@
 /* Phrase affichée par iOS quand l'app demande la position (français). */
-"NSLocationWhenInUseUsageDescription" = "Tee Line utilise votre position pendant la partie pour mesurer les distances et noter vos coups.";
+"NSLocationWhenInUseUsageDescription" = "Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.";
