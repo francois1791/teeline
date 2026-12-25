@@ -148,7 +148,7 @@ test('devenir contributeur : la demande arrive chez le master, qui l\'accepte ; 
   await expect.poll(contributeur).toBe(true);
   await page.goto(CHEMIN); // l'app rouvre là où on était, dans les réglages : l'annonce attend dessous
   await page.locator('#accX').click();
-  await expect(page.locator('#vipA'), 'annonce au joueur').toContainText('Contributeur');
+  await expect(page.locator('#vipA'), 'annonce au joueur').toContainText('Nouveau statut');
   await page.locator('#vALater').click();
   await m.page.locator(`#vipM [data-sw="${lou}"]`).click();
   await m.page.locator('#vCfOk').click();

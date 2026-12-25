@@ -62,7 +62,7 @@ test('4 et 12 · trou fini : « Annuler » le rouvre, un coup oublié s\'ajoute,
 test('12 · une pénalité se défait d\'un toucher', async ({ page, journal }) => {
   await ouvrirParcours(page, ID); await demarrerPartie(page); await gps(page, versLatLon(ID, marche(ID, 1, 4)[1])); await coup(page); await expect.poll(() => genres(page)).toBe('coup');
   for (const b of ['#penOB', '#penHZ']) { await gps(page, versLatLon(ID, marche(ID, 1, 4)[2])); await page.waitForTimeout(500);
-    await page.evaluate(() => document.getElementById('pen').click()); await page.locator(b).click(); await expect(page.locator('#toastB')).toHaveText('Annuler'); expect(await genres(page)).toMatch(/p$/); if (b === '#penOB')
+    await page.evaluate(() => document.getElementById('pen').click()); await page.locator(b).click(); await expect(page.locator('#toastB')).toHaveText('Annuler'); expect(await genres(page)).toMatch(/p$/);
     await annuler(page); expect(await genres(page)).toBe('coup'); expect((await etatPartie(page, ID)).drop || 0).toBe(0); }
   sansErreur(journal);
 });
