@@ -186,8 +186,8 @@ test('premier lancement : « Découvrir » explique l\'app, sujet par sujet (à 
   await ouvrirAccueil(page);
   await mot(page, 'Découvrir').click();
   const page2 = page.locator('#pickDec'), chapitres = page2.locator('.dC');
-  await expect(chapitres).toHaveCount(4);
-  for (let k = 0; k < 4; k++) {
+  await expect(chapitres).toHaveCount(3);
+  for (let k = 0; k < 3; k++) {
     await chapitres.nth(k).click();
     await expect(chapitres.nth(k)).toHaveAttribute('aria-expanded', 'true');
     const sujets = page2.locator(`#dC${k} .dU`);

@@ -13,7 +13,7 @@ const suivre = (page, sel, lire, ms = 700, arrivee = null) => page.evaluate(([se
   const image = () => c.port2.postMessage(0); requestAnimationFrame(image); }), [sel, lire, ms, arrivee]);
 
 test('Découvrir : une catégorie s\'ouvre sans que « Jouer » saute', async ({ page, journal }) => {
-  await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(4); await page.waitForTimeout(1500);
+  await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(3); await page.waitForTimeout(1500);
   const y = await suivre(page, '#pickDec .dC[aria-controls="dC2"]', `() => document.querySelector('#pickDec .dC span').getBoundingClientRect().top`);
   expect(Math.abs(y[1] - y[0])).toBeLessThan(10); expect(Math.abs(y.at(-1) - y[0])).toBeGreaterThan(15); // il bouge bien, mais en glissant
   sansErreur(journal);
@@ -65,7 +65,7 @@ test('En partie, la mesure cache la bulle du geste et sa croix ferme', async ({ 
 
 // 23/12 : une correction avait mis le trou dessiné devant les mots pendant qu'une catégorie s'ouvrait
 test('Découvrir : les mots des catégories restent devant le dessin, même en mouvement', async ({ page }) => {
-  await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(4); await page.waitForTimeout(2600);
+  await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(3); await page.waitForTimeout(2600);
   const r = await page.evaluate(() => { document.querySelector('#pickDec .dC').click(); const d = document.getElementById('pickDec'), z = e => getComputedStyle(e); // image du milieu : rien ne monte le dessin, aucun fond de ligne ne coupe un mot
     return { dessin: z(d.querySelector('.dOuv')).zIndex, fonds: [...d.querySelectorAll('.dC')].map(e => z(e).backgroundColor) }; });
   expect(r.dessin).toBe('auto'); expect(new Set(r.fonds)).toEqual(new Set(['rgba(0, 0, 0, 0)']));
