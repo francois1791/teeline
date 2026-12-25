@@ -34,10 +34,10 @@ jobs:
           xcodebuild -version; xcodebuild -showsdks | grep -i simulator
           xcrun simctl list runtimes; xcrun simctl list devices available | grep -iE "duo|^--"
           xcrun simctl help | grep -iE "hinge|fold|posture|angle|ui " || true; xcrun simctl help ui 2>&1 | head -40
-      - name: iOS 27.3 s'il manque
+      - name: iOS 27.3 s'il manque (pendant que l'app se construit)
         run: |
-          if xcrun simctl list runtimes | grep -q "iOS 27\.3"; then echo "déjà là"; else ( time xcodebuild -downloadPlatform iOS ) 2>&1 | tail -6; fi
-          xcrun simctl list runtimes
+          if xcrun simctl list runtimes | grep -q "iOS 27\.3"; then echo "déjà là" | tee "$RUNNER_TEMP/ios.txt"; touch "$RUNNER_TEMP/ios.fini"
+          else nohup sh -c 'xcodebuild -downloadPlatform iOS > "$RUNNER_TEMP/ios.txt" 2>&1; touch "$RUNNER_TEMP/ios.fini"' > /dev/null 2>&1 & fi
       - name: Préparer la prochaine version
         run: |
           python3 beta/bascule.py | tail -3
@@ -49,13 +49,21 @@ jobs:
       - name: Construire pour le simulateur, et le doigt
         run: |
           python3 .github/essai-146/preparer.py
+          # sans charnière, le téléphone reste comme il démarre ; le journal du système est lent sur ces machines
+          sed -i '' 's/guard let c = XCUIDevice.shared.hinge else { return }/guard ProcessInfo.processInfo.environment["CHARNIERE"] != "non", let c = XCUIDevice.shared.hinge else { return }/' .github/essai-146/EssaiUI/EssaiUI.swift
+          sed -i '' 's/--last 20m/--last 5m/' .github/essai-146/essai.sh; grep -c CHARNIERE .github/essai-146/EssaiUI/EssaiUI.swift
           ( cd .github/essai-146 && xcodebuild build-for-testing -project Essai.xcodeproj -scheme Essai -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doigt" ARCHS=arm64 > "$RUNNER_TEMP/doigt.txt" 2>&1 ) & D=$!
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- ARCHS=arm64 build > "$RUNNER_TEMP/construire.txt" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; tail -30 "$RUNNER_TEMP/construire.txt"; exit 1; }
           wait $D || { grep -E "error:" "$RUNNER_TEMP/doigt.txt" | sort -u | head -20; exit 1; }
           echo construit
+      - name: Attendre iOS 27.3
+        run: |
+          for i in $(seq 1 100); do [ -f "$RUNNER_TEMP/ios.fini" ] && break; sleep 10; done; tail -c 600 "$RUNNER_TEMP/ios.txt"; echo; xcrun simctl list runtimes
       - name: Toucher
         run: |
-          R=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;l=[r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]];l.sort(key=lambda r:[int(x) for x in r["version"].split(".")]);print(l[-1]["identifier"]);print(l[-1]["version"],l[-1]["buildversion"],file=sys.stderr)')
+          R=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;l=[r for r in json.load(sys.stdin)["runtimes"] if r["identifier"].split(".")[-1].startswith("iOS") and r["isAvailable"]];l.sort(key=lambda r:[int(x) for x in r["version"].split(".")]);print(l[-1]["identifier"]);print(l[-1]["version"],l[-1]["buildversion"],file=sys.stderr)')
           T=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys;print([t["identifier"] for t in json.load(sys.stdin)["devicetypes"] if t["name"]=="iPhone Duo"][-1])')
           xcrun simctl create "Essai Duo" "$T" "$R"
-          .github/essai-146/essai.sh "Essai Duo" duo-ouvert test22_TourOuvert
+          .github/essai-146/essai.sh "Essai Duo" duo-ouvert test22_TourOuvert > "$RUNNER_TEMP/ouvert.txt" 2>&1; cat "$RUNNER_TEMP/ouvert.txt"
+          grep -q "hinge angle is unsupported" "$RUNNER_TEMP/ouvert.txt" && export TEST_RUNNER_CHARNIERE=non && echo "pas de charnière ici : le téléphone reste comme il démarre"
+          .github/essai-146/essai.sh "Essai Duo" duo-ferme test21_Tour
