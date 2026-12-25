@@ -520,3 +520,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Repérage : la vue garde la place des numéros (`rpPlaces`), plus aucun coupé ni superposé à 320 points.
   - « Glisser pour marquer » : déjà foncé au lot 146 (contraste 5).
   - Cache v168. App principale pas encore basculée.
+- **Lot 150 · Membre sur un golf sans réseau** (25 décembre 2026) :
+  - Une connexion se renouvelle toutes les heures. Sans réseau, la bibliothèque répond « aucune session » après une trentaine de secondes : l'app déconnectait le joueur et sa partie quittait l'écran, en plein parcours. Elle garde maintenant ce qu'elle sait du joueur tant que la connexion est rangée dans le téléphone (`refresh()` dans compte.js), et la relit au retour du réseau. Si le serveur refuse vraiment la connexion, la bibliothèque l'efface, et le joueur est bien déconnecté.
+  - « Se déconnecter » sans réseau ne faisait rien : ce téléphone est maintenant déconnecté tout de suite.
+  - Relevé d'un drapeau : une panne d'un instant du GPS ne fait plus dire « GPS indisponible : autorise la localisation » quand les positions sont revenues.
+  - Cache v169. App principale pas encore basculée.
