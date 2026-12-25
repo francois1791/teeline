@@ -5,6 +5,7 @@ import {court} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 import {chargerUne} from './statistiques.js';
 import {effacerPlusTard} from './parties.js';
+import {calme,sortir,rentrer,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,12 +56,25 @@ function revoir(p,trou){
   document.body.style.opacity=.6;
   teeGo(`${location.pathname}?golf=${encodeURIComponent(p.cid)}&revoir=${encodeURIComponent(p.id)}&trou=${trou}`);
 }
-const fermer=()=>{$('mp').hidden=true;voulue='';cur=null;};
+/* Comme les autres pages : les lignes rentrent dans le trait, puis celles de l'écran suivant en sortent. Les deux fonds sont du même papier, on ne voit que les lignes. */
+const vues=E=>[...E].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight;});
+const coups=()=>vues([...$('mpBody').children].flatMap(e=>e.classList.contains('mpRows')?[...e.children]:[e]));
+const statistiques=()=>{const p=$('pickMb');return !$('pick').hidden&&p&&!p.hidden&&RENTRE.pickMb?vues(RENTRE.pickMb()):[];};
+RENTRE.mp=()=>[$('mpT'),$('mpSub'),...coups()];
+let tour=0;
+function fermer(){
+  const m=$('mp');if(m.hidden||m.classList.contains('part'))return;const n=++tour;
+  const fin=X=>{m.hidden=true;m.classList.remove('part');X.forEach(x=>x.cancel());voulue='';cur=null;};
+  if(calme()){fin([]);return;}
+  m.classList.add('part'); // elle ne compte plus comme ouverte (nav.js)
+  const X=rentrer(RENTRE.mp(),12);setTimeout(()=>{if(n!==tour){X.forEach(x=>x.cancel());return;}fin(X);sortir(statistiques());},Math.max(0,...X.map(x=>x.effect.getComputedTiming().endTime)));
+}
 export async function ouvrir(id){
   if(!ON||!id)return;
-  voulue=id;cur=null;erreur='';supp=0;$('mp').hidden=false;dessiner();$('mpBody').scrollTop=0;
+  const m=$('mp');tour++;m.classList.remove('part');voulue=id;cur=null;erreur='';supp=0;const venait=m.hidden;m.hidden=false;dessiner();$('mpBody').scrollTop=0;
+  if(venait&&!calme())sortir([$('mpX')]);
   let p=null;try{p=await chargerUne(id);if(!p)erreur=tt('Cette partie n’existe plus.');}catch(e){erreur=tt('Impossible de lire les coups (pas de réseau ?).');}
-  if(voulue!==id)return;cur=p;dessiner();
+  if(voulue!==id)return;cur=p;dessiner();if(!calme())sortir(RENTRE.mp());
 }
 window.TEE_MP=()=>$('mp').hidden?'':voulue; // précédent / suivant (nav.js)
-$('mpX').onclick=fermer;
+$('mpX').onclick=()=>fermer();

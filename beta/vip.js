@@ -130,7 +130,7 @@ textarea.vIn{min-height:84px}
 .vBtns{display:flex;gap:10px;margin-top:12px}.vBtns button{min-height:52px}
 .vB{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:var(--ik);color:var(--pp);border:1px solid var(--ik);font:600 14px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;flex:1;white-space:nowrap}
 .vB.o{background:transparent;color:var(--ik);flex:none}.vB{border-radius:0!important}.vB:hover{background:var(--ik)}.vB.o:hover{background:transparent}.vB.a:hover{background:var(--ac)}.vB.ok:hover{background:#3f7d3a}.vRow:hover,.vHd button:hover,.vTop button:hover,.vTabs button:hover,.vSeg button:not(.on):hover,.vChips button:not(.on):hover{background:none}.vSw:hover{background:#c9c1ae}.vSw.on:hover{background:var(--ac)}.vB.a{background:var(--ac);border-color:var(--ac);color:#fff}.vB.ok{background:#3f7d3a;border-color:#3f7d3a;color:#fff}.vB:disabled{opacity:.4}
-.vMsg{margin-top:10px;font-size:14px;color:var(--rg)}.vMsg.ok{color:#3f7d3a}
+.vMsg{margin-top:10px;font-size:14px;color:var(--ik)}.vMsg.ok{color:#3f7d3a}
 #vipM,#vipA{position:fixed;inset:0;z-index:46;background:var(--pp);color:var(--ik);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"IBM Plex Sans Condensed",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .vTop{min-height:52px;padding-top:env(safe-area-inset-top);display:flex;align-items:center;gap:8px;padding-right:12px;background:var(--ik);color:var(--pp);position:sticky;top:0;z-index:3}
 .vTop button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;display:grid;place-items:center}.vTop b{font:600 21px "IBM Plex Sans Condensed",sans-serif;flex:1}
@@ -192,7 +192,7 @@ textarea.vIn{min-height:84px}
 #vipSh #vNoteIn::placeholder{color:var(--mu);opacity:.6}
 #vipSh .vOk{margin:0;font:600 22px/1.2 var(--sf);color:var(--ik)}#vipSh .vOk::before{content:"";display:inline-block;width:10px;height:10px;margin:0 9px 2px 0;border-radius:50%;background:var(--ok)}
 #vipSh .vNote{margin:12px 0 0;font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
-#vipSh .vMsg{margin:14px 0 0;font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--rg)}
+#vipSh .vMsg{margin:14px 0 0;font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}
 #vipOv{position:fixed;inset:0;z-index:3;pointer-events:none}
 body:not(.vipEd) #vipOv{display:none}
 #vipOv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -240,7 +240,7 @@ body:not(.vipEd) #vipOv{display:none}
 #vipM .vNums div{border-left:1px solid var(--ln)}#vipM .vNums b{font:500 20px "IBM Plex Sans Condensed",sans-serif;color:var(--ik);margin-top:4px}#vipM .vNums b.a{color:var(--ac)}
 #vipM .vNums .vLab{margin-top:0!important;padding:0;border:0}
 #vipM .vNote{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
-#vipM .vMsg{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--rg)}
+#vipM .vMsg{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}
 #vipM .vEmpty{padding:30px 0;text-align:left;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 #vipM .vDet canvas{height:min(44vh,360px);border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);margin-top:18px}
 #vipM input[type=search],#vipM label{border-radius:0}
@@ -252,8 +252,8 @@ body:not(.vipEd) #vipOv{display:none}
 .vSheet .vChips button{min-height:32px!important;height:32px;padding:0 10px;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
 .vSheet .vChips button.on{color:var(--ik)!important;box-shadow:inset 0 0 0 2px var(--ik)}
 .vSheet .vIn{font:500 16px "IBM Plex Sans Condensed",sans-serif;border-radius:0}
-#vipA{background:var(--pp)!important;color:var(--mu)!important;display:block!important;text-align:left!important;padding:0!important}#vipA[hidden]{display:none!important}
-#vipA .vAIn{position:absolute;left:var(--gS);right:var(--dS);bottom:var(--bS)}
+#vipA{background:var(--pp)!important;color:var(--mu)!important;display:flex!important;align-items:stretch!important;text-align:left!important;padding:var(--tS) var(--dS) var(--bS) var(--gS)!important}#vipA[hidden]{display:none!important}
+#vipA svg.bg{position:static;flex:1 1 0;min-height:0;height:0;margin:0 0 24px}#vipA .vAIn{flex:none} /* les courbes gardent leur place au-dessus des mots */
 #vipA .vLab{display:block;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 #vipA h2{margin:12px 0 18px!important;font:500 28px/1.1 "IBM Plex Sans Condensed",sans-serif!important;color:var(--ik)!important;text-transform:none}
 #vipA .vDbl{height:5px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
@@ -314,7 +314,7 @@ export function fermer(){fermerSh();}
 // mesure GPS moyennée
 let M=null;
 function mesure(genre,c){const n=H.curHole();M={genre,c:c||H.tees[0],n,fixes:[],etat:'pret',t0:0,res:null,msg:'',ok:false,mode:'gps'};
-  const tp=$('gTagP');if(tp&&!document.body.classList.contains('vipEd'))tagAvant=tp.textContent;H.ouvrir&&H.ouvrir();document.body.classList.add('vipEd');dessin();cadrer();boucle();}
+  const tp=$('gTagP');if(tp&&!document.body.classList.contains('vipEd'))tagAvant=tp.textContent;H.ouvrir&&H.ouvrir();document.body.classList.add('vipEd');nomCroix(tt('Fermer'));dessin();cadrer();boucle();}
 /* la caméra : le repère choisi (B1), la mesure (B2), l'ancien et le nouvel emplacement (B3) */
 const repere=()=>pointActuel(H.D,M.n,M.genre,M.genre==='drapeau'?'':M.c);
 function cadrer(){if(!M||!H.vue)return;if(M.etat==='fin'&&M.res){const a=repere(),b=M.res.p,d=Math.hypot(b[0]-a[0],b[1]-a[1]);H.vue([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.max(60,d*2.6));}
@@ -354,6 +354,7 @@ function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');i
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
   const st=$('vPose');if(st)st.disabled=Date.now()-M.t0<10000||M.fixes.length<3;
   if(M.fixes.length>=2){const m=moyenne(M.fixes);if(troploin(m.p)){dehors();return;}if(!M.vu){M.vu=true;H.vue&&H.vue(m.p,70);}const p=$('vPrec');if(p)p.innerHTML=`±${fr(m.prec)}<small>m</small>`;const b=$('vBars');if(b)b.innerHTML=barres(m.prec);}}
+const nomCroix=s=>$('bOpt')?.setAttribute('aria-label',s); // pendant l'Édition, « ··· » est une croix : VoiceOver lit « Fermer »
 const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));return r&&r.maj?tt('Posé {0}',quand(r.maj)):'';};
 function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
   const tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?tt('Édition'):M.genre==='drapeau'?tt('Drapeau'):tt('Départ');
@@ -382,7 +383,7 @@ function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLoc
   on('vFin',fermerSh);on('vGo',lancer);on('vPose',poserIci);on('vRe',()=>{M.etat='pret';M.res=null;M.msg='';dessin();cadrer();});
   on('vSend',envoyer);}
 function fermerSh(){stopGps();cancelAnimationFrame(vRaf);const sh=$('vipSh');if(sh)sh.hidden=true;const ms=$('vipMsg');if(ms)teeEfface(ms);const ov=$('vipOv');if(ov)ov.innerHTML='';
-  const ouv=!!M;M=null;document.body.classList.remove('vipEd');if(ouv&&H.fermer)H.fermer();const tp=$('gTagP');if(tp&&tagAvant)tp.textContent=tagAvant;}
+  const ouv=!!M;M=null;document.body.classList.remove('vipEd');if(ouv){nomCroix(tt('Menu de la partie'));if(H.fermer)H.fermer();}const tp=$('gTagP');if(tp&&tagAvant)tp.textContent=tagAvant;}
 // par-dessus la carte : les repères du trou (B1), la mire et sa précision (B2), l'ancien et le nouvel emplacement (B3)
 function boucle(){cancelAnimationFrame(vRaf);const go=()=>{if(!M)return;vOv();vRaf=requestAnimationFrame(go);};go();}
 function vOv(){const ov=el('vipOv');if(!M||!H.proj){ov.innerHTML='';return;}
@@ -441,7 +442,7 @@ export async function bandeau(box){if(!box)return;style();const p=profilLocal();
 export function annonce(){const p=profilLocal();if(!p||!p.vip||document.body.classList.contains('game'))return;
   let vu=null;try{vu=localStorage.getItem('tee.vip.annonce');}catch(e){}if(vu===p.id)return;style();
   const a=el('vipA');a.hidden=false;
-  a.innerHTML=`<svg class="bg" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[30,70,115,165,220,280,345,415].map(r=>`<ellipse cx="196" cy="300" rx="${r*1.2}" ry="${r*.85}" transform="rotate(-14 196 300)" fill="none" stroke="rgba(43,42,38,.14)" stroke-width="1"/>`).join('')}<path d="M196 276 214 308H178z" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="196" cy="298" r="3.4" fill="#e4572e"/></svg>
+  a.innerHTML=`<svg class="bg" viewBox="0 130 393 340" aria-hidden="true">${[30,70,115,150].map(r=>`<ellipse cx="196" cy="300" rx="${r*1.2}" ry="${r*.85}" transform="rotate(-14 196 300)" fill="none" stroke="rgba(43,42,38,.14)" stroke-width="1"/>`).join('')}<path d="M196 276 214 308H178z" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="196" cy="298" r="3.4" fill="#e4572e"/></svg>
    <div class="vAIn"><span class="vLab">${tt('Nouveau statut')}</span><h2>${tt('Contributeur')}</h2>
    <p>${tt('Drapeaux et départs du jour : menu « ··· », Édition.')}</p>
    <button class="vB" id="vACarte" type="button">${tt('Réglages')}</button><button class="vLater" id="vALater" type="button">${tt('Plus tard')}</button></div>`;
@@ -454,7 +455,10 @@ addEventListener('tee:mode',e=>{if(e.detail!=='game')setTimeout(annonce,300);});
 /* ---------- espace master : demandes, contributeurs, comptes ---------- */
 let MS={tab:'dem',vue:'att',list:[],det:null,ref:null,comptes:[],retours:[],nbRet:0,cand:[],nbCand:0,q:'',msg:'',busy:false,conf:null};
 const av=(nom,s=36)=>`<span class="vAv" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;">${esc((nom||'?')[0].toUpperCase())}</span>`;
-export async function ouvrirMaster(o={}){style();const m=el('vipM');m.hidden=false;if(o.retours)MS.tab='ret';if(o.joueurs){MS.tab='cpt';MS.q='';}if(o.nbRet!=null)MS.nbRet=o.nbRet;if(o.nbCand!=null)MS.nbCand=o.nbCand;MS.det=null;MS.ref=null;MS.msg='';MS.conf=null;await charger();}
+// d'où l'on vient : ouvertes depuis le Profil, ces deux pages y ramènent ; depuis l'accueil ou une partie, elles rendent l'écran de dessous
+let dela=null;
+function quitter(m){const f=dela;dela=null;if(f)f();m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));}
+export async function ouvrirMaster(o={}){dela=o.retour||null;style();const m=el('vipM');m.hidden=false;if(o.retours)MS.tab='ret';if(o.joueurs){MS.tab='cpt';MS.q='';}if(o.nbRet!=null)MS.nbRet=o.nbRet;if(o.nbCand!=null)MS.nbCand=o.nbCand;MS.det=null;MS.ref=null;MS.msg='';MS.conf=null;await charger();}
 async function charger(){MS.busy=true;dm();const c=await client();
   try{if(MS.tab==='dem'){const {data,error}=await c.from('releves').select('*,profils(pseudo)').order('cree_le',{ascending:false}).limit(200);if(error)throw error;MS.list=data||[];nbAtt=MS.list.filter(r=>r.statut==='attente').length;badge();}
     else if(MS.tab==='ret'){const {data,error}=await c.from('retours').select('id,texte,contexte,cree_le,lu_le,profils(pseudo)').order('cree_le',{ascending:false}).limit(200);if(error)throw error;MS.retours=data||[];
@@ -464,7 +468,7 @@ async function charger(){MS.busy=true;dm();const c=await client();
   catch(e){MS.msg=errFr(e);}MS.busy=false;dm();}
 function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(r=>r.statut==='attente');
   if(MS.det){return detail();}
-  let h=`<div class="vTop"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Espace master')}</b></div>
+  let h=`<div class="vTop"><button id="vMX" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${tt('Espace master')}</b></div>
   <div class="vTabs">${[['dem',tt('Demandes'),att.length],['ret',tt('Retours'),MS.nbRet],['cpt',tt('Joueurs'),MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
   if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
@@ -493,7 +497,7 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
       <div class="vBtns"><button class="vB o" id="vCfNo">${tt('Annuler')}</button><button class="vB${on?'':' a'}" id="vCfOk">${on?tt('Délivrer le statut'):tt('Retirer le statut')}</button></div></div>`;}
   m.innerHTML=h;m.scrollTop=MS.keep||0;MS.keep=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
-  on('vMX',()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));});
+  on('vMX',()=>quitter(m));
   m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{MS.tab=b.dataset.t;MS.msg='';charger();});
   m.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{MS.vue=b.dataset.v;dm();});
   m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{MS.det=MS.list.find(r=>String(r.id)===b.dataset.r);MS.msg='';MS.keep=0;detail();});
@@ -541,14 +545,14 @@ function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='a
   on('vRfOk',()=>{const t=($('vRfT').value||'').trim(),rs=MS.ref.r;dec(false,[rs,t].filter(Boolean).join(' : '),$('vRfOk'));});}
 
 /* ---------- mes relevés (contributeur) ---------- */
-export async function ouvrirMesReleves(){style();const m=el('vipM');m.hidden=false;
-  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p></div>`;
-  $('vMX').onclick=()=>{m.hidden=true;dispatchEvent(new CustomEvent('tee:vip'));};
+export async function ouvrirMesReleves(retour){dela=retour||null;style();const m=el('vipM');m.hidden=false;
+  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p></div>`;
+  $('vMX').onclick=()=>quitter(m);
   const p=profilLocal();let l=[];try{const c=await client();const {data,error}=await c.from('releves').select('*').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(60);if(error)throw error;l=data||[];
     c.rpc('releves_vus').then(()=>{},()=>{});}catch(e){m.querySelector('.vPad').innerHTML=`<p class="vMsg">${esc(errFr(e))}</p>`;return;}
   const neuf=l.filter(r=>r.statut!=='attente'&&!r.vu_le);
   let h=neuf.map(r=>r.statut==='valide'?`<div class="vRep ok"><span><b>${tt('{0} du trou {1} validé',esc(quoi(r)),r.trou)}</b><small>${tt('En ligne pour tous les joueurs {0}. Merci !',r.decide_le?tt('depuis {0}',quand(r.decide_le)):'')}</small></span></div>`
     :`<div class="vRep"><span><b>${tt('{0} du trou {1} refusé',esc(quoi(r)),r.trou)}</b>${r.commentaire?`<small>${tt('« {0} »',esc(r.commentaire))}</small>`:''}<small>${tt('Refais-le sur le parcours')}</small></span></div>`).join('');
-  h+=`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${(l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · <u>${tt('Trou')} ${r.trou}</u></b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
-     ${etat(r)}</div>`).join('')||`<p class="vEmpty">${tt('Aucun relevé')}</p>`)}`;
+  h+=l.length?`<p class="vLab" style="margin-top:6px">${tt('Historique')}</p>${l.map(r=>`<div class="vRow">${geo(18,'var(--ik)')}<span style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(quoi(r))} · <u>${tt('Trou')} ${r.trou}</u></b><small>${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)} · ±${fr(r.precision_m)} m${r.statut==='refuse'&&r.commentaire&&r.vu_le?' · '+tt('« {0} »',esc(r.commentaire)):''}</small></span>
+     ${etat(r)}</div>`).join('')}`:`<p class="vEmpty">${tt('Ton premier relevé s’affichera ici.')}<br>${tt('En partie : menu « ··· », puis Édition.')}</p>`;
   m.querySelector('.vPad').innerHTML=h;}
