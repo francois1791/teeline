@@ -84,6 +84,7 @@ test('trou fini : le drapeau ouvre « Balle dans le trou » même avec un coup �
 });
 
 test('la carte agrandie à deux doigts le reste quand le panneau d\'un coup se ferme', async ({ page, journal }) => {
+  test.skip(test.info().project.name === 'webkit', 'deux doigts simulés (CDP) : seulement dans Chromium');
   test.setTimeout(240_000); await trouFini(page);
   const R0 = await reperes(page), ec = R => Math.hypot(R.M[0].x - R.M[1].x, R.M[0].y - R.M[1].y);
   // sans zoom : un coup choisi puis fermé, la carte revient à la même place
@@ -170,6 +171,7 @@ test('sans compte : dernier trou fini, « Annuler », puis un compte créé : au
 });
 
 test('« Écris-nous » : « Copier l\'adresse » dit que c\'est fait, puis la fenêtre se ferme', async ({ page, context, journal }) => {
+  test.skip(test.info().project.name === 'webkit', 'autorisation du presse-papiers : seulement dans Chromium');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await ouvrirAccueil(page); await page.waitForTimeout(1200); await page.locator('#pickList [data-act="all"]').click(); const q = page.getByRole('searchbox', { name: 'Chercher un parcours' }); await expect(q).toBeVisible(); await page.waitForTimeout(900);
   await q.fill('zzzz'); await page.waitForTimeout(600); await page.locator('.hAsk').click(); await expect(page.locator('#cfm')).toBeVisible({ timeout: 8000 }); await page.waitForTimeout(500);
