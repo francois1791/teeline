@@ -49,6 +49,9 @@ const anon=()=>!!user?.is_anonymous;
 async function refresh(){
   const c=await client();
   const {data}=await c.auth.getSession(),u=data?.session?.user||null;
+  // une connexion se renouvelle toutes les heures ; sans réseau, la bibliothèque répond « aucune session » mais la garde.
+  // Le joueur n'est pas déconnecté pour autant : on garde ce qu'on sait, sinon sa partie quitterait l'écran en plein parcours.
+  if(!u&&hasSession())return;
   let p=null,k=[],r=null,nr=0,nc=0,cd=null;
   if(u){
     let x=await c.from('profils').select('pseudo,type_compte,contributeur,vip_depuis').eq('id',u.id).maybeSingle();
@@ -392,7 +395,7 @@ function brancher(b){
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
-  on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
+  on('accOut',()=>act(async()=>{const c=await client(),{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});view='';await refresh();}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
   on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
   on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves();fermer(true);}));
@@ -485,4 +488,5 @@ window.TEE_ACC=v=>{if(v===undefined)return /^(login|code|face)$/.test(view)?'mbr
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=()=>open());
 // retour depuis le lien de l'e-mail : la session arrive dans l'adresse de la page
 const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);
+addEventListener('online',()=>{if(ON&&!lu&&hasSession())refresh().catch(()=>{});}); // la connexion n'avait pas pu être renouvelée
 if(ON&&(hasSession()||fromLink||window.__teeMock))refresh().then(()=>{if(fromLink&&user&&retenu('tee.bienvenue')!=='1')open();}).catch(()=>{}); // Apple, depuis la bienvenue : on arrive sur l'accueil

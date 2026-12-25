@@ -520,6 +520,11 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Repérage : la vue garde la place des numéros (`rpPlaces`), plus aucun coupé ni superposé à 320 points.
   - « Glisser pour marquer » : déjà foncé au lot 146 (contraste 5).
   - Cache v168. App principale pas encore basculée.
+- **Lot 150 · Membre sur un golf sans réseau** (25 décembre 2026) :
+  - Une connexion se renouvelle toutes les heures. Sans réseau, la bibliothèque répond « aucune session » après une trentaine de secondes : l'app déconnectait le joueur et sa partie quittait l'écran, en plein parcours. Elle garde maintenant ce qu'elle sait du joueur tant que la connexion est rangée dans le téléphone (`refresh()` dans compte.js), et la relit au retour du réseau. Si le serveur refuse vraiment la connexion, la bibliothèque l'efface, et le joueur est bien déconnecté.
+  - « Se déconnecter » sans réseau ne faisait rien : ce téléphone est maintenant déconnecté tout de suite.
+  - Relevé d'un drapeau : une panne d'un instant du GPS ne fait plus dire « GPS indisponible : autorise la localisation » quand les positions sont revenues.
+  - Cache v169. App principale pas encore basculée.
 - **Lot 151 · Le recontrôle de l'œil neuf** (25 décembre 2026) : ce que le second contrôle de la bêta 168 a trouvé (rapport « œil neuf » et contrôle design). Préparé sur une branche ; en ligne seulement sur le oui de francois.
   - Trou fini, ce que le doigt touche sur la carte (`pickShot()`) : le repère le plus proche, sur toute la longueur de son dessin (du point au numéro ; pour le drapeau, du pied au fanion). Avant, le rectangle de l'étiquette d'un coup passait d'abord : avec un putt à 5 m du trou, toucher le drapeau ouvrait « Coup 3 » 24 fois sur 25, et « Supprimer » retirait un coup au lieu de rouvrir le trou. Le vide à droite d'un numéro ne choisit plus ce coup.
   - Coup oublié près du drapeau : le panneau « Balle dans le trou » propose « Ajouter un coup » (`#shotAdd`, `ajouteCoup()`). Le coup se range juste avant la balle dans le trou, à un mètre du trou du côté de la balle d'avant, et se déplace ensuite comme un autre. Avant, à moins de 26 points du drapeau (46 m sur le trou 1 du Phare vu en entier), la carte ouvrait ce panneau sans rien proposer : un putt oublié ne pouvait pas s'ajouter.
@@ -533,4 +538,4 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Partie revue (lecture seule) : le panneau d'un coup ne montre plus « Déplacer » ni « Supprimer ». Ils y étaient visibles, sans effet, depuis que la règle `body.review` était passée derrière celles du panneau (déjà le cas en bêta 168).
   - « Ajouter un coup » tient sur une ligne à 320 points : le « + » s'efface sous 340 points de large.
   - Laissé tel quel : « Revoir » reste caché à l'accueil tant qu'une autre partie est en cours ; « Pénalité » reste grisée sur un trou fini ; près d'un autre repère que le drapeau, un coup oublié s'ajoute en agrandissant la carte.
-  - Cache v170 (le lot 150, v169, attend son oui de son côté). App principale pas encore basculée.
+  - Cache v170 (après le lot 150, v169). App principale pas encore basculée.
