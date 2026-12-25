@@ -1,12 +1,2 @@
-e2e/03-gps.spec.mjs
-e2e/04-partie.spec.mjs
-e2e/13-reperage-gps.spec.mjs
-e2e/23-sauts.spec.mjs
-e2e/27-voix.spec.mjs
-e2e/05-compte.spec.mjs
-e2e/08-ecrans.spec.mjs
-e2e/14-penalites.spec.mjs
-e2e/19-fil.spec.mjs
-webkit:e2e/27-voix.spec.mjs
-webkit:e2e/04-partie.spec.mjs
-webkit:e2e/21-boutons-iphone.spec.mjs
+webkit:e2e/01-accueil.spec.mjs
+webkit:e2e/15-releves-revoir.spec.mjs
