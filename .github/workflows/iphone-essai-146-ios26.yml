@@ -1,0 +1,66 @@
+# PROVISOIRE (25 décembre 2026), en double sur les machines macos-26 (Xcode 26, iOS 26) si celles de Xcode 27 se font attendre : construit l'app iPhone du lot 146 et touche ses boutons dans les simulateurs (iPad, iPhone pliant, iPhone).
+# Sur la branche du fil « Préparer la validation App Store » seulement ; à retirer avant la fusion.
+name: iPhone, essai 146 (iOS 26)
+on:
+  push:
+    branches: [claude/project-thread-pr2pqp]
+    paths: ['.github/workflows/iphone-essai-146-ios26.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-essai-146-ios26
+  cancel-in-progress: true
+jobs:
+  simulateur:
+    name: ${{ matrix.nom }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: ipad, modele: 'iPad Pro 11-inch (M5)', essais: 'test20_Legal test21_Tour test8_Fenetre' }
+          - { nom: iphone, modele: 'iPhone 17 Pro', essais: 'test20_Legal test3_Refus test21_Tour' }
+    steps:
+      - uses: actions/checkout@v4
+        with: # sans les cartes des autres golfs, comme dans l'app
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/lidar/
+            /lidar/phare/
+            !/data-*.json
+            /data-imperatrice.json
+            /data-ilbarritz.json
+            /data-chiberta.json
+            !/cartes/
+      - name: Préparer la prochaine version
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; echo "$X"; xcrun simctl list devices available | grep -E "iPad Pro 11|iPhone 17 Pro|-- iOS"
+          # la charnière de l'iPhone pliant n'existe que dans Xcode 27
+          printf '\nfinal class Charniere { var angle: CGFloat = 0 }\nextension XCUIDevice { var hinge: Charniere? { nil } }\n' >> .github/essai-146/EssaiUI/EssaiUI.swift
+          python3 beta/bascule.py | tail -3
+          npm ci --no-audit --no-fund
+          node outils/www.mjs
+          git add -A && git -c user.name=essai -c user.email=essai@invalid commit -qm essai
+          npx cap sync ios
+          node outils/ios-reglages.mjs
+          echo "== changé par la construction :"; git status --short
+      - name: Construire comme pour l'App Store, sans signer
+        if: matrix.nom == 'iphone'
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ddr" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/r.txt" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/r.txt" | sort -u; tail -30 "$RUNNER_TEMP/r.txt"; exit 1; }
+          grep -E "warning:.*|BUILD" "$RUNNER_TEMP/r.txt" | grep -E "ios/App/|BUILD" | sort -u | head -30
+          A="$RUNNER_TEMP/ddr/Build/Products/Release-iphoneos/App.app"
+          for k in MinimumOSVersion CFBundleLocalizations UIDeviceFamily NSLocationWhenInUseUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription UISupportedInterfaceOrientations; do echo "PLIST $k = $(/usr/libexec/PlistBuddy -c "Print :$k" "$A/Info.plist" | tr '\n' ' ')"; done
+          for f in "$A"/*.lproj/InfoPlist.strings; do echo "LANGUE $(basename "$(dirname "$f")")"; plutil -p "$f"; done; du -sh "$A"
+      - name: Construire pour le simulateur, et le doigt
+        run: |
+          python3 .github/essai-146/preparer.py
+          ( cd .github/essai-146 && xcodebuild build-for-testing -project Essai.xcodeproj -scheme Essai -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doigt" ARCHS=arm64 > "$RUNNER_TEMP/doigt.txt" 2>&1 ) & D=$!
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- ARCHS=arm64 build > "$RUNNER_TEMP/construire.txt" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/construire.txt" | sort -u | head -40; tail -30 "$RUNNER_TEMP/construire.txt"; exit 1; }
+          grep -E "BUILD" "$RUNNER_TEMP/construire.txt"
+          wait $D || { grep -E "error:" "$RUNNER_TEMP/doigt.txt" | sort -u | head -20; tail -30 "$RUNNER_TEMP/doigt.txt"; exit 1; }
+          grep -E "\*\* " "$RUNNER_TEMP/doigt.txt"
+      - name: Toucher
+        run: .github/essai-146/essai.sh "${{ matrix.modele }}" ${{ matrix.nom }} ${{ matrix.essais }}
