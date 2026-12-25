@@ -520,3 +520,17 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Repérage : la vue garde la place des numéros (`rpPlaces`), plus aucun coupé ni superposé à 320 points.
   - « Glisser pour marquer » : déjà foncé au lot 146 (contraste 5).
   - Cache v168. App principale pas encore basculée.
+- **Lot 151 · Le recontrôle de l'œil neuf** (25 décembre 2026) : ce que le second contrôle de la bêta 168 a trouvé (rapport « œil neuf » et contrôle design). Préparé sur une branche ; en ligne seulement sur le oui de francois.
+  - Trou fini, ce que le doigt touche sur la carte (`pickShot()`) : le repère le plus proche, sur toute la longueur de son dessin (du point au numéro ; pour le drapeau, du pied au fanion). Avant, le rectangle de l'étiquette d'un coup passait d'abord : avec un putt à 5 m du trou, toucher le drapeau ouvrait « Coup 3 » 24 fois sur 25, et « Supprimer » retirait un coup au lieu de rouvrir le trou. Le vide à droite d'un numéro ne choisit plus ce coup.
+  - Coup oublié près du drapeau : le panneau « Balle dans le trou » propose « Ajouter un coup » (`#shotAdd`, `ajouteCoup()`). Le coup se range juste avant la balle dans le trou, à un mètre du trou du côté de la balle d'avant, et se déplace ensuite comme un autre. Avant, à moins de 26 points du drapeau (46 m sur le trou 1 du Phare vu en entier), la carte ouvrait ce panneau sans rien proposer : un putt oublié ne pouvait pas s'ajouter.
+  - Fermer le panneau d'un coup remet la carte où elle était à son ouverture (`GC.av`) : une vue agrandie à deux doigts juste avant n'est plus perdue.
+  - Compte supprimé : la partie finie rendue au téléphone garde sa vraie heure de fin ; les 24 heures partent de `g.rendu`. Son « Temps » ne s'allonge plus.
+  - Sans compte, dernier trou fini puis « Annuler » : la copie gardée pour un futur compte (`tee.invite.finies`) s'en va (`oublierInvite()`). Elle ne part plus comme une partie finie dans le compte créé ensuite.
+  - Recherche : un nom de lieu étranger (table `AILLEURS`) ne se trouve que par le début d'un mot. « chi » ne ramène plus tout le Pays basque (« paesi baschi »), ni « land » toute l'Allemagne.
+  - « Écris-nous » : après « Copier l'adresse », le bouton dit « Adresse copiée » une seconde, puis la fenêtre se ferme.
+  - Écran de départ : la légende de la carte ne passe plus sur le haut de « 9 trous » (44 points touchables).
+  - « GPS perdu » : un coup marqué sans signal le dit (« le coup est noté à ta dernière position »).
+  - Partie revue (lecture seule) : le panneau d'un coup ne montre plus « Déplacer » ni « Supprimer ». Ils y étaient visibles, sans effet, depuis que la règle `body.review` était passée derrière celles du panneau (déjà le cas en bêta 168).
+  - « Ajouter un coup » tient sur une ligne à 320 points : le « + » s'efface sous 340 points de large.
+  - Laissé tel quel : « Revoir » reste caché à l'accueil tant qu'une autre partie est en cours ; « Pénalité » reste grisée sur un trou fini ; près d'un autre repère que le drapeau, un coup oublié s'ajoute en agrandissant la carte.
+  - Cache v170 (le lot 150, v169, attend son oui de son côté). App principale pas encore basculée.
