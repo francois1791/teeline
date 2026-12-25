@@ -314,7 +314,7 @@ export function fermer(){fermerSh();}
 // mesure GPS moyennée
 let M=null;
 function mesure(genre,c){const n=H.curHole();M={genre,c:c||H.tees[0],n,fixes:[],etat:'pret',t0:0,res:null,msg:'',ok:false,mode:'gps'};
-  const tp=$('gTagP');if(tp&&!document.body.classList.contains('vipEd'))tagAvant=tp.textContent;H.ouvrir&&H.ouvrir();document.body.classList.add('vipEd');dessin();cadrer();boucle();}
+  const tp=$('gTagP');if(tp&&!document.body.classList.contains('vipEd'))tagAvant=tp.textContent;H.ouvrir&&H.ouvrir();document.body.classList.add('vipEd');nomCroix(tt('Fermer'));dessin();cadrer();boucle();}
 /* la caméra : le repère choisi (B1), la mesure (B2), l'ancien et le nouvel emplacement (B3) */
 const repere=()=>pointActuel(H.D,M.n,M.genre,M.genre==='drapeau'?'':M.c);
 function cadrer(){if(!M||!H.vue)return;if(M.etat==='fin'&&M.res){const a=repere(),b=M.res.p,d=Math.hypot(b[0]-a[0],b[1]-a[1]);H.vue([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.max(60,d*2.6));}
@@ -354,6 +354,7 @@ function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');i
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
   const st=$('vPose');if(st)st.disabled=Date.now()-M.t0<10000||M.fixes.length<3;
   if(M.fixes.length>=2){const m=moyenne(M.fixes);if(troploin(m.p)){dehors();return;}if(!M.vu){M.vu=true;H.vue&&H.vue(m.p,70);}const p=$('vPrec');if(p)p.innerHTML=`±${fr(m.prec)}<small>m</small>`;const b=$('vBars');if(b)b.innerHTML=barres(m.prec);}}
+const nomCroix=s=>$('bOpt')?.setAttribute('aria-label',s); // pendant l'Édition, « ··· » est une croix : VoiceOver lit « Fermer »
 const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));return r&&r.maj?tt('Posé {0}',quand(r.maj)):'';};
 function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
   const tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?tt('Édition'):M.genre==='drapeau'?tt('Drapeau'):tt('Départ');
@@ -382,7 +383,7 @@ function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLoc
   on('vFin',fermerSh);on('vGo',lancer);on('vPose',poserIci);on('vRe',()=>{M.etat='pret';M.res=null;M.msg='';dessin();cadrer();});
   on('vSend',envoyer);}
 function fermerSh(){stopGps();cancelAnimationFrame(vRaf);const sh=$('vipSh');if(sh)sh.hidden=true;const ms=$('vipMsg');if(ms)teeEfface(ms);const ov=$('vipOv');if(ov)ov.innerHTML='';
-  const ouv=!!M;M=null;document.body.classList.remove('vipEd');if(ouv&&H.fermer)H.fermer();const tp=$('gTagP');if(tp&&tagAvant)tp.textContent=tagAvant;}
+  const ouv=!!M;M=null;document.body.classList.remove('vipEd');if(ouv){nomCroix(tt('Menu de la partie'));if(H.fermer)H.fermer();}const tp=$('gTagP');if(tp&&tagAvant)tp.textContent=tagAvant;}
 // par-dessus la carte : les repères du trou (B1), la mire et sa précision (B2), l'ancien et le nouvel emplacement (B3)
 function boucle(){cancelAnimationFrame(vRaf);const go=()=>{if(!M)return;vOv();vRaf=requestAnimationFrame(go);};go();}
 function vOv(){const ov=el('vipOv');if(!M||!H.proj){ov.innerHTML='';return;}
@@ -467,7 +468,7 @@ async function charger(){MS.busy=true;dm();const c=await client();
   catch(e){MS.msg=errFr(e);}MS.busy=false;dm();}
 function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(r=>r.statut==='attente');
   if(MS.det){return detail();}
-  let h=`<div class="vTop"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Espace master')}</b></div>
+  let h=`<div class="vTop"><button id="vMX" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${tt('Espace master')}</b></div>
   <div class="vTabs">${[['dem',tt('Demandes'),att.length],['ret',tt('Retours'),MS.nbRet],['cpt',tt('Joueurs'),MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
   if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
@@ -545,7 +546,7 @@ function detail(){const m=$('vipM'),r=MS.det,att=MS.list.filter(x=>x.statut==='a
 
 /* ---------- mes relevés (contributeur) ---------- */
 export async function ouvrirMesReleves(retour){dela=retour||null;style();const m=el('vipM');m.hidden=false;
-  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Fermer')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p></div>`;
+  m.innerHTML=`<div class="vTop p"><button id="vMX" aria-label="${tt('Retour')}">${ic('back',22)}</button><b>${tt('Mes relevés')}</b></div><div class="vPad"><p class="vEmpty" role="status" aria-label="${tt('Chargement…')}"><span class="teeFil"><i></i></span></p></div>`;
   $('vMX').onclick=()=>quitter(m);
   const p=profilLocal();let l=[];try{const c=await client();const {data,error}=await c.from('releves').select('*').eq('auteur',p.id).order('cree_le',{ascending:false}).limit(60);if(error)throw error;l=data||[];
     c.rpc('releves_vus').then(()=>{},()=>{});}catch(e){m.querySelector('.vPad').innerHTML=`<p class="vMsg">${esc(errFr(e))}</p>`;return;}

@@ -155,6 +155,7 @@ body:not(.game) #nextTee{display:none}
 /* ===== Style Carte topo (papier / encre) ===== */
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22);--soft:rgba(43,42,38,.06);color-scheme:light}
 :root,body{--pan:var(--pp);--ink:var(--ik);--mut:var(--mu);--lime:var(--ac);--gold:var(--ik);--bink:var(--pp);--vio:var(--ik);--acc:var(--ac);--line:var(--ln)}
+html{-webkit-tap-highlight-color:transparent} /* aucun voile au toucher, nulle part (hérité par toute la page) */
 html,body{background:var(--pp)!important;color:var(--ik);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif}
 h1,.shh h2,#load b,button.big,.pill,#shotBar b,.pbtn b,.cnt b,.sv b,.rem b{font-family:"IBM Plex Sans Condensed",sans-serif!important;font-style:normal!important}
 h1,.shh h2,#load b{font-weight:600!important;text-transform:none!important;letter-spacing:-.01em}
@@ -476,7 +477,8 @@ body.mesOn.explore #mesOv{display:block}
 .shWx{display:grid;grid-template-columns:1fr 1fr;background:var(--pp);border:1px solid var(--ik);padding:12px 14px}
 .shWx>div{display:grid;gap:3px;align-content:start}.shWx>div+div{border-left:1px solid var(--ln);padding-left:12px}
 .shWx b{font:500 24px "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;color:var(--ik)}
-.shWx b.acc{color:var(--ac)}
+/* la nuit qui approche : l'heure en encre, un point vermillon devant (25 déc.) */
+#sheet .shWx b.acc{color:var(--ik)!important}.shWx b.acc::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .shWx small{font:500 11.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu);white-space:nowrap}
 .shWx svg{flex:none}
 body:has(#sheet:not([hidden])) #explore{visibility:hidden!important}
@@ -592,7 +594,7 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
   text-transform:uppercase;color:var(--mu)!important;white-space:nowrap;overflow:hidden}
 #sheet .shSt b,#sheet .shWx b{height:44px;display:flex!important;align-items:center;gap:6px;padding:0 0 0 10px;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;color:var(--mu)!important;letter-spacing:0!important;white-space:nowrap}
 #sheet .shSt>div:first-child>*,#sheet .shWx>div:first-child>*{padding-left:0}
-#sheet .shSt b.acc,#sheet .shWx b.acc{color:var(--ac)!important}
+#sheet .shSt b.acc{color:var(--ac)!important}
 #sheet .shWx b svg{width:14px;height:14px}
 #sheet .shWx small{font:inherit;letter-spacing:inherit}#sheet .shWx small:not(:empty)::before{content:" · "}
 #sheet .sc9{margin:28px 0 0!important;grid-template-columns:minmax(56px,max-content) repeat(9,minmax(0,1fr)) 40px!important;border-top:1px solid var(--ik)!important;border-bottom:1px solid var(--ik)!important;box-shadow:0 -3px 0 var(--pp),0 -4px 0 var(--ik),0 3px 0 var(--pp),0 4px 0 var(--ik);background:var(--pp)}
@@ -826,7 +828,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
 #acc .accPied.bas a{margin-top:-24px;padding-top:34px}
-#acc .accLk{padding:12px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+#acc .accLk{min-height:44px;padding:13px 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
 #acc .accLk:disabled{text-decoration:none}
 /* les pages : une phrase, un champ, un bouton */
 #acc input,#acc textarea{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 16px;border:0;border-radius:18px;background:var(--cl);box-shadow:none;color:var(--ik);font:400 17px/1.4 var(--sf);-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
@@ -1031,7 +1033,6 @@ body.game .gTagG.mid b,body.game .gTagG.bad b{text-transform:none;letter-spacing
 #sheet #shChr .shBig b.acc{color:var(--ik)!important}#sheet #shChr .shBig b.acc.u{color:var(--ok)!important}#sheet #shChr .shBig b.acc.o{color:var(--ik)!important}
 #sheet .shWx>div[hidden]{display:none!important}
 #sheet .shWx.solo{grid-template-columns:minmax(0,1fr)!important}
-#sheet .shWx b.acc{color:var(--ac)!important}
 #sheet .shWx #wxNs::before{content:none!important}#sheet .shWx #wxNs:not(:empty){margin-left:.6em}
 /* fin de partie : la maison, et ‹ pour revenir corriger un trou */
 #sheet .shh #shBack{position:relative;flex:none;width:44px!important;height:44px!important;min-height:44px!important;margin:0 0 0 -14px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;display:block!important;box-shadow:none!important}
@@ -1100,7 +1101,7 @@ body.game:has(:is(#sortie,#penDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5}
 body .hMb .mbR.mbJ>span:first-child{letter-spacing:-.06em;font-size:11px;padding-right:0}
 body .home .hDec .dGar button{margin-left:12px!important}body .hDec .dGar{font-size:10.5px;letter-spacing:-.03em}body .hDec .dGar span{flex:1 1 0;min-width:0}body .home .hDec .dGar button{flex:none}
 #rpTop{padding-left:12px;padding-right:12px}#rpTop .sq{width:40px!important;min-width:40px!important}#rpTop .tlTag{letter-spacing:0}#rpTop .tlTag span{padding:0 4px}
-#rpTab .rpCol [data-m]{font-size:10px;letter-spacing:-.05em}
+#rpTab .rpCol [data-m]{color:var(--ik)!important;font-size:10px;letter-spacing:-.05em}
 #sheet .shSt .shLab,#sheet .shWx .shLab{letter-spacing:0!important;padding-left:6px;font-size:10.5px!important}#sheet .shWx b .wxSrc{letter-spacing:0}#sheet .shWx:not(.solo){grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
 body.review #gTop .gTag{letter-spacing:.04em}body.review #gTop .gTag span{padding:0 7px}
 #toast:has(button:not([hidden])){flex-wrap:wrap}#toast:has(button:not([hidden])) span{flex:1 1 100%}#toast button{flex:1}
@@ -1190,7 +1191,7 @@ html:root body.game #shotAdd{grid-area:m;height:48px!important;min-height:48px!i
 html:root body.game #shotAdd svg{width:16px;height:16px}html:root body.game #shotAdd[hidden]{display:none!important}
 /* partie revue : lecture seule. « Déplacer » et « Supprimer » s'y montraient depuis que la règle d'origine (body.review, plus haut) est passée derrière celles du panneau */
 html:root body.review #shotAdd,html:root body.review #shotMove,html:root body.review #shotDel{display:none!important}
-@media (max-width:340px){html:root body.game #shotAdd svg{display:none}} /* 320 points : « Ajouter un coup » passait sur deux lignes, le « + » lui laisse la place */
+@media (max-width:340px){html:root:not([lang=de],[lang=it]) body.game #shotAdd svg{display:none}} /* 320 points : « Ajouter un coup » passait sur deux lignes, le « + » lui laisse la place. En allemand et en italien, le bouton dit « + Schlag », « + Colpo » : le « + » reste toujours */
 html:root body.game #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--cp)!important}
 html:root body #shotHint span{border:0!important;background:var(--gr)!important;font:500 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 /* pénalité : les piquets, sur deux grandes touches */
@@ -1404,7 +1405,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <p id="shotHint"><span>Touche le nouvel endroit</span></p>
  <div id="shotClubs" hidden><span class="lab">Club</span><div class="g" role="radiogroup" aria-label="Club de ce coup"></div></div>
  <button id="shotMove"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M9.2 5.8L12 3l2.8 2.8M9.2 18.2L12 21l2.8-2.8M5.8 9.2L3 12l2.8 2.8M18.2 9.2L21 12l-2.8 2.8"/></svg>Déplacer</button>
- <button id="shotAdd" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un coup</button>
+ <button id="shotAdd" aria-label="Ajouter un coup sur ce trou" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-tc="bouton">Ajouter un coup</span></button>
  <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15M9.6 6.8V4.4h4.8v2.4M6.6 6.8l.9 13.2h9l.9-13.2M10.2 10.4v6M13.8 10.4v6"/></svg></button>
  <button id="shotX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
