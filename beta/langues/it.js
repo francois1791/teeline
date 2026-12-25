@@ -166,6 +166,7 @@ TeeL.dico('it', {
 'Drop noté': 'Drop segnato',
 '{0}{1} coup noté': 'Colpo {0} segnato',
 'Annuler|défaire': 'Annulla',
+'Annuler|refuser': 'Annulla',
 "Touche d'abord la carte pour placer ta balle.": 'Tocca prima la mappa per posizionare la palla.',
 "Hors limites ou perdue : rejoue de l'endroit précédent.": 'Fuori limite o persa: rigioca dal punto precedente.',
 "Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer.": 'Fuori limite o persa: torna al punto del colpo precedente per rigiocare.',

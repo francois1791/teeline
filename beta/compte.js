@@ -244,7 +244,7 @@ function draw(si){
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
   const av=avant(view),f=$('accFil'),m=$('accFm');f.hidden=m.hidden=av===undefined;
-  if(av!==undefined){m.innerHTML=nomPage(av);f.setAttribute('aria-label',`${tt('Retour')} · ${m.textContent}`);}
+  if(av!==undefined){m.innerHTML=nomPage(av);f.setAttribute('aria-label',m.textContent===tt('Retour')?m.textContent:`${tt('Retour')} · ${m.textContent}`);}
   $('accTl').innerHTML=`<i class="hPt on"></i><span>${t}</span>`;
   {const c=$('acc').classList;[...c].forEach(x=>{if(x.startsWith('v-')&&x!=='v-'+view)c.remove(x);});if(view)c.add('v-'+view);} // nav.js suit les pages par la classe
   b.innerHTML=h;brancher(b);

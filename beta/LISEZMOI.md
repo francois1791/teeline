@@ -520,3 +520,12 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Repérage : la vue garde la place des numéros (`rpPlaces`), plus aucun coupé ni superposé à 320 points.
   - « Glisser pour marquer » : déjà foncé au lot 146 (contraste 5).
   - Cache v168. App principale pas encore basculée.
+- **Lot 152 · Second contrôle design** (25 décembre 2026) :
+  - Un seul rouge : « Quitter la partie » est en noir, il n'efface rien. Une seule croix partout : 16 points, trait de 1,4, encre, y compris sur la carte de score.
+  - Rond = se touche : l'étiquette du trou dans le Repérage, et le golf et le nombre de parties dans Statistiques quand il n'y a rien à choisir, sont du texte simple.
+  - Les repères des coups gardent leur taille sur un petit écran (`kRep`). Deux balles trop proches (un drop) écartent leurs numéros. Mesurer : deux points proches rangent leurs distances l'une sous l'autre.
+  - 320 points : le titre d'un coup et celui de la carte de score s'arrêtent avant la croix. Statistiques, Parties : la date sur une ligne, le reste dessous.
+  - Carte de score : le tableau commence sous le titre (fin de la règle des 38,2 %, `placeCarte` retirée).
+  - Le bouton qui refuse une question a son propre mot (`data-tc="refuser"`) : « Zurück » en allemand. « Voir les coups » y devient « Alle Schläge ».
+  - « Abandonner » à l'accueil : 44 points sous le doigt. « Devenir membre » : le retour ne se lit plus deux fois.
+  - Cache v171. App principale pas encore basculée.

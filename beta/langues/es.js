@@ -165,6 +165,7 @@ TeeL.dico('es', {
 'Drop noté': 'Drop anotado',
 '{0}{1} coup noté': 'Golpe {0} anotado',
 'Annuler|défaire': 'Deshacer',
+'Annuler|refuser': 'Cancelar',
 "Touche d'abord la carte pour placer ta balle.": 'Toca primero el mapa para colocar tu bola.',
 "Hors limites ou perdue : rejoue de l'endroit précédent.": 'Fuera de límites o perdida: vuelve a jugar desde el lugar anterior.',
 "Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer.": 'Fuera de límites o perdida: vuelve al lugar del golpe anterior para jugar de nuevo.',
