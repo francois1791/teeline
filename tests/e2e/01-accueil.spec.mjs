@@ -31,7 +31,7 @@ test('l\'accueil s\'ouvre sans erreur, en texte, sans charger de carte', async (
   sansErreur(journal);
 });
 
-test('les polices IBM Plex sont chargées et utilisées', async ({ page, journal }) => {
+test('les polices sont chargées et utilisées : Newsreader pour les titres, IBM Plex pour le reste', async ({ page, journal }) => {
   await ouvrirAccueil(page);
   await page.evaluate(() => document.fonts.ready);
   const r = await page.evaluate(() => ({
@@ -42,7 +42,8 @@ test('les polices IBM Plex sont chargées et utilisées', async ({ page, journal
   }));
   expect(r.charges.join(' | ')).toMatch(/IBM Plex Mono/);
   expect(r.charges.join(' | ')).toMatch(/IBM Plex Sans Condensed/);
-  expect(r.titre).toMatch(/IBM Plex/);
+  expect(r.charges.join(' | ')).toMatch(/Newsreader/);
+  expect(r.titre).toMatch(/^"?Newsreader/);
   sansErreur(journal);
 });
 

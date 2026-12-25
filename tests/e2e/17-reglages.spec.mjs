@@ -26,7 +26,7 @@ test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club ch
   await page.locator('#accMoi').click();
   await page.locator('#accSac').click();
   const club = k => page.locator(`#accBody [data-k="${k}"]`), avant = await page.locator('#accBody [data-k][aria-checked="true"]').count();
-  for (const k of ['B7', 'H3', 'F4']) { await club(k).click(); await expect(club(k)).toHaveAttribute('aria-checked', 'false'); }
+  for (const k of ['B5', 'H4', 'F4']) { await club(k).click(); await expect(club(k)).toHaveAttribute('aria-checked', 'false'); }
   await expect(page.locator('#accSacN')).toContainText(String(avant - 3));
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
@@ -37,7 +37,7 @@ test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club ch
   await expect(page.locator('#shotClubs')).toBeVisible();
   const vus = await page.locator('#shotClubs [data-k]').evaluateAll(l => l.map(b => b.dataset.k));
   expect(vus, 'un club par case, sans ceux qu\'on a retirés').toHaveLength(avant - 3);
-  for (const k of ['B7', 'H3', 'F4']) expect(vus).not.toContain(k);
+  for (const k of ['B5', 'H4', 'F4']) expect(vus).not.toContain(k);
   await page.locator('#shotClubs [data-k="F7"]').click();
   await page.locator('#shotClubs [data-k="DR"]').click(); // on change d'avis
   await expect(page.locator('#shotClubs [data-k="DR"]')).toHaveAttribute('aria-checked', 'true');

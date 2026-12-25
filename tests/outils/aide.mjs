@@ -38,6 +38,9 @@ export const trou = (id, n) => donnees(id).holes.find(h => h.n === n);
 // Le drapeau d'un trou, tel que l'app le place : le dernier point de la ligne de jeu
 export const drapeau = (id, n) => trou(id, n).p.at(-1);
 
+// Le départ d'un trou, tel que l'app le place : le repère de la couleur jouée (jaune par défaut depuis le lot 148), sinon le début de la ligne de jeu
+export const depart = (id, n, couleur = 'yellow') => (donnees(id).tees || []).find(t => t.h === n && t.c === couleur)?.p || trou(id, n).p[0];
+
 // Coordonnées de la carte (mètres « x, z » du fichier de données) → latitude / longitude.
 // C'est l'inverse exact de la projection écrite dans le fichier (proj) : la vraie position du point.
 export function versLatLon(id, [x, z]) {

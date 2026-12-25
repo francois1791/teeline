@@ -1,3 +1,5 @@
-webkit:e2e/34-polices.spec.mjs
-webkit:e2e/20-petit-ecran.spec.mjs
-e2e/07-hors-ligne.spec.mjs
+webkit:e2e/35-idees-oeil-neuf.spec.mjs
+webkit:e2e/04-partie.spec.mjs
+webkit:e2e/14-penalites.spec.mjs
+webkit:e2e/21-boutons-iphone.spec.mjs
+webkit:e2e/07-hors-ligne.spec.mjs --max-failures=1

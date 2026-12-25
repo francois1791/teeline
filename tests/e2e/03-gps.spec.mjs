@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect, sansErreur, BANC, ouvrirParcours, demarrerPartie, GOLFS, donnees, drapeau, versLatLon, distanceVraie, marche, gps,
-  distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices, coup } from '../outils/aide.mjs';
+  distanceAffichee, etatPartie, menuPartie, rapide, espionGps, couperServices, coup, depart } from '../outils/aide.mjs';
 
 test.use(rapide);
 
@@ -85,9 +85,9 @@ test('en marchant, les chiffres de la distance roulent (ils ne sont pas redessin
 test('un coup est enregistré à l\'endroit donné par le GPS, et le premier coup trop près du départ est signalé', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page, { trou: 1 });
-  const [depart, , milieu] = marche('phare', 1, 5);
+  const [, , milieu] = marche('phare', 1, 5);
   const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
-  await gps(page, versLatLon('phare', depart));
+  await gps(page, versLatLon('phare', depart('phare', 1)));
   await coup(page); // appui long sur le panneau, encore au départ : l'app prévient au lieu de noter
   await expect(page.locator('#toast')).toContainText(/encore au départ/);
   expect(await notes(), 'rien de noté au départ').toBe(0);

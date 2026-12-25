@@ -7,14 +7,14 @@ import { fauxSupabase, connecter } from '../outils/faux-supabase.mjs';
 test.use(rapide);
 const partie = page => page.evaluate(k => localStorage.getItem(k), `${GOLFS.phare.cle}.partie.v1`);
 
-test('quitter la partie : un toucher ne l\'abandonne pas, un appui maintenu oui, « Menu principal » la garde', async ({ page, journal }) => {
+test('quitter la partie : un toucher ne l\'abandonne pas, un appui maintenu oui, « Reprendre plus tard » la garde', async ({ page, journal }) => {
   await ouvrirParcours(page, 'phare'); await demarrerPartie(page);
   const ab = page.locator('#sxAb'), tenir = async ms => { await page.waitForTimeout(600); const b = await ab.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
   await menuPartie(page, 'exit'); await expect(ab).toBeVisible();
   await tenir(200); await page.waitForTimeout(1500);
   await expect(ab).toBeVisible(); expect(await partie(page), 'la partie est encore là').not.toBeNull();
   await page.locator('#sxRet').click(); await expect(page.locator('#sortie')).toBeHidden(); await expect(page.locator('#ball')).toBeVisible();
-  await menuPartie(page, 'exit'); await page.locator('#sxMenu').click();
+  await menuPartie(page, 'exit'); await expect(page.locator('#sxMenu')).toHaveText('Reprendre plus tard'); await page.locator('#sxMenu').click();
   await expect(page.locator('#pickList').getByRole('button', { name: 'Reprendre la partie' })).toBeVisible();
   await page.locator('#pickList').getByRole('button', { name: 'Reprendre la partie' }).click(); await expect(page.locator('#ball')).toBeVisible({ timeout: 60_000 });
   await menuPartie(page, 'exit'); await expect(ab).toBeVisible(); await tenir(1500);
