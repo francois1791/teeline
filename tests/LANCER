@@ -1,1 +1,3 @@
-webkit:e2e/33-controle-152.spec.mjs
+webkit:e2e/34-polices.spec.mjs
+webkit:e2e/20-petit-ecran.spec.mjs
+e2e/07-hors-ligne.spec.mjs
