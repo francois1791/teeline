@@ -5,7 +5,7 @@
 // Le parcours est dessiné en traits depuis nos cartes (decouvrir-carte.js), en mètres : la vue va de l'Europe au trou sans perdre en finesse.
 import {SOL,ARBRES,ARBRES15,RELIEF,TROUS,COTES} from './decouvrir-carte.js';
 export const W=317,HAUT=428,PETIT=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',GRIS='#aaa392',VERT='#3f6b3a',BLEU='#2b64b0',LN='rgba(43,42,38,.28)';
-const SERRE='"IBM Plex Sans Condensed",sans-serif',MONO='"IBM Plex Mono",monospace';
+const SERRE='Newsreader,Georgia,serif',MONO='"IBM Plex Sans Condensed",sans-serif';
 let c=null; // la toile en cours
 
 /* ---------- le temps ---------- */
@@ -140,7 +140,7 @@ export function projeter(ou,s,calme){
   // une image sautée ne fait pas sauter la scène : le temps n'avance jamais de plus de 50 ms
   const tour=n=>{if(!vit)return;t=(t+Math.min(.05,Math.max(0,(n-avant)/1000)))%s.T;avant=n;image();id=requestAnimationFrame(tour);};
   taille();const ro=window.ResizeObserver?new ResizeObserver(taille):null;if(ro)ro.observe(ou);
-  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('600 19px "IBM Plex Sans Condensed"'),document.fonts.load('500 13px "IBM Plex Mono"'),document.fonts.load('600 13px "IBM Plex Mono"')]).then(image,()=>{});
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('600 19px Newsreader,Georgia,serif'),document.fonts.load('500 13px "IBM Plex Sans Condensed"'),document.fonts.load('600 13px "IBM Plex Sans Condensed"')]).then(image,()=>{});
   return {duree:s.T,aller(v){t=v;image();},jouer(){if(calme||vit)return;vit=true;avant=performance.now();id=requestAnimationFrame(tour);},arreter(){vit=false;cancelAnimationFrame(id);},enlever(){vit=false;cancelAnimationFrame(id);ro&&ro.disconnect();ou.innerHTML='';}};}
 
 // le cadre d'une scène

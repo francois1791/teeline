@@ -141,8 +141,8 @@ TEXTES={
    'Licenza Apache 2.0:',
  'Polices':
    'Font',
- 'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Licence {0}.':
-   'IBM Plex Mono e IBM Plex Sans Condensed. © 2017 IBM Corp., nome di carattere riservato «Plex». Licenza {0}.',
+ 'IBM Plex Mono et IBM Plex Sans Condensed. © 2017 IBM Corp., nom de police réservé « Plex ». Newsreader. © 2020 The Newsreader Project Authors. Licence {0}.':
+   'IBM Plex Mono e IBM Plex Sans Condensed. © 2017 IBM Corp., nome di carattere riservato «Plex». Newsreader. © 2020 The Newsreader Project Authors. Licenza {0}.',
  # ---------------------------------------------------------------- Communs aux quatre pages : leurs noms, le retour, la ligne de contact
  'Mentions légales':
    'Note legali',

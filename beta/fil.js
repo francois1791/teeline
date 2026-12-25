@@ -45,7 +45,7 @@ export function monter(titre,de){
 /* Le retour : une copie du titre redescend en rapetissant jusqu'au mot, qui l'attend caché. nom : le texte du titre ; de : où il était */
 export function descendre(nom,de,mot){
   const W=lettres(mot),l=34,haut=W.top+W.height/2-l/2,c=document.createElement('span');
-  c.className='filV';c.setAttribute('aria-hidden','true');c.textContent=nom;c.style.cssText=`left:${W.left}px;top:${haut}px;font:600 ${l}px/1 "IBM Plex Sans Condensed",sans-serif`;
+  c.className='filV';c.setAttribute('aria-hidden','true');c.textContent=nom;c.style.cssText=`left:${W.left}px;top:${haut}px;font:600 ${l}px/1 Newsreader,Georgia,serif`;
   (mot.closest('#acc')||document.body).appendChild(c);
   const k0=de.height<l*1.6?de.height/l:1,k1=W.coupe?W.t/l:W.width/c.offsetWidth,dy=de.top+de.height/2-haut-l/2,ms=duree(dy,640);
   c.animate([{transform:`translate(${de.left-W.left}px,${dy}px) scale(${k0})`},{transform:`scale(${k1})`}],{duration:ms,easing:DOUX,fill:'both'}).onfinish=()=>c.remove();

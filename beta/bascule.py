@@ -51,7 +51,7 @@ CHEMINS = {
 }
 
 # ce que le service worker de l'app principale garde pour jouer sans réseau sur le parcours
-POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700']
+POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700', 'Newsreader-500', 'Newsreader-600']
 CACHE = ['app.html', 'nav.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'clubs.js', 'parties.js', 'membre.js', 'courbe.js', 'mesparties.js', 'exemple.js', 'statistiques.js', 'vip.js',
          'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
