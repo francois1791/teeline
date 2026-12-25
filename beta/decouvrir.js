@@ -9,7 +9,7 @@
 // PROPORTION : un seul rapport, 1,35. Les mots : 34 (titre), 26 (catégorie), 19 (sujet), 14 (texte). Les cadres : 428 et 317 de haut pour 317 de large.
 // Page fermée, les catégories respirent comme les mots de l'accueil et un trou se joue à leur droite ; un point s'ouvre, elles se resserrent.
 //
-// La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, etat?, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
+// La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
 import {SCENES,CSS,poser as poserScene} from './decouvrir-scenes.js';
 import {profilLocal} from './clubs.js';
 import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './fil.js';
@@ -33,10 +33,7 @@ const DOC=()=>[
   {id:'stats',scenes:['impacts','heures','clubs'],mot:tt('Statistiques'),texte:[tt('Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.'),tt('Dans « Parties », touche une partie, puis garde le doigt sur l’heure : elle avance ou recule. Plus la courbe descend, plus tes coups s’écartent de la ligne.'),tt('Touche un coup pour choisir son club : tes distances se précisent à chaque partie. Plus tu joues, plus les statistiques en disent.'),tt('Pas encore de partie ? « Voir un exemple » remplit la page au hasard.')]},
   {id:'devenir',compte:1,mot:tt('Ouvrir un compte'),texte:[window.TeeTel?.apple?tt('Avec Apple, ou par e-mail avec un code à six chiffres. Pas de mot de passe. « Statistiques » arrive sur l’accueil, et tes parties y sont gardées.'):tt('Une adresse e-mail, un code à six chiffres. Pas de mot de passe. « Statistiques » arrive sur l’accueil, et tes parties y sont gardées.'),tt('Sans compte, tu joues partout : la partie reste 24 heures dans le téléphone.')]},
   {id:'message',mot:tt('Problème ou suggestion'),texte:[tt('Un bunker qui a disparu, un départ déplacé : écris-nous quelques mots depuis Réglages, « Signaler un problème ». Nous vérifions, puis la carte est corrigée.'),tt('Le sujet d’abord : un parcours à ajouter, un bug, ou autre chose. Puis ton message.')]},
-  {id:'drapeau',mot:tt('Le mode contributeur'),texte:[tt('Le contributeur place les drapeaux et les départs du jour. Nous validons, et ils bougent pour tous les joueurs.'),tt('La demande se fait dans Réglages, « Signaler un problème », puis « Devenir contributeur ».')]}]},
- {mot:tt('Fast play'),sujets:[
-  {id:'verrou',mot:tt('L’écran verrouillé'),etat:tt('En préparation'),texte:[tt('Sur iPhone, la distance au drapeau, le nombre de coups et le vent se liront sans ouvrir l’app.')]},
-  {id:'',mot:tt('Au poignet'),etat:tt('En préparation'),texte:[tt('Lire la distance, marquer un coup, finir le trou, sans sortir le téléphone du sac.')]}]}];
+  {id:'drapeau',mot:tt('Le mode contributeur'),texte:[tt('Le contributeur place les drapeaux et les départs du jour. Nous validons, et ils bougent pour tous les joueurs.'),tt('La demande se fait dans Réglages, « Signaler un problème », puis « Devenir contributeur ».')]}]}];
 
 // déjà membre : « Ouvrir un compte », et son bouton qui ouvre la connexion par-dessus la page, n'ont plus lieu d'être
 // a-t-on déjà dit s'il faut garder Découvrir sur l'accueil ? tee.decouvrir : 1 gardé, 0 caché, rien = pas encore demandé (se change aussi dans Réglages)
@@ -57,9 +54,8 @@ function style(){
 .home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
-.hDec .dU small{flex:none;font:500 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
-.home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/4,113px) - 28.6px)/2) 0!important}
+.home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/3,113px) - 28.6px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
 .hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;clip-path:inset(0 0 0 100%)}
 .hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
@@ -135,7 +131,7 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
   style();const d=page();
   ouvrirPage(motAccueil(),net===true,()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));
     if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
-      +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span>${s.etat?`<small>${s.etat}</small>`:''}</button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
+      +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span></button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));

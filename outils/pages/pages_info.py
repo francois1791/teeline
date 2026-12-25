@@ -92,6 +92,13 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.''')
 esc=html.escape
 
+# Les côtés de la page, comme ceux de l'app (--gS et --dS dans index.html) : l'iPhone pliant garde l'heure et l'appareil photo à droite.
+# Sur un écran large, la colonne du milieu est loin des bords : 24 points suffisent.
+COTES=('24px','max(24px,calc(24px + env(safe-area-inset-right,0px) - max(0px,50vw - 280px)))','max(24px,calc(24px + env(safe-area-inset-left,0px) - max(0px,50vw - 280px)))')
+def cotes(txt):
+    bas='calc(40px + env(safe-area-inset-bottom))'; avant=f' {COTES[0]} {bas};'
+    assert txt.count(avant)==1
+    return txt.replace(avant,f' {COTES[1]} {bas} {COTES[2]};')
 CSS='''<style>
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
 html{background:var(--pp);color:var(--ik)}
@@ -433,8 +440,11 @@ def main():
     for dossier,polices in (('','fonts/fonts.css'),('beta/','../fonts/fonts.css')):
         # la page parle les langues de l'app posée à côté d'elle : sans langue.js, le français seul
         langues=LANGUES if os.path.exists(ROOT+dossier+'langue.js') else []
+        # et prend ses marges : la racine reçoit celles des côtés avec la bascule
+        large='--dS:' in open(ROOT+dossier+('index.html' if dossier else 'app.html'),encoding='utf-8').read()
         for nom,fabrique in FABRIQUES:
             txt=fabriquer(fabrique,langues).replace('href="fonts/fonts.css"',f'href="{polices}"')
+            if large: txt=cotes(txt)
             chemin=ROOT+dossier+nom
             if controle:
                 if not os.path.exists(chemin) or open(chemin,encoding='utf-8').read()!=txt: a_refaire.append(dossier+nom)

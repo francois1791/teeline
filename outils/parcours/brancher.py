@@ -63,9 +63,9 @@ def entree(cid):
         notes.append(f"Par, handicaps et distances ({coul}) : carte de score du club ({site}, relevée le {date})." + (' ' + F['note_carte'] if F.get('note_carte') else ''))
     est = sum(1 for t in D['tees'] if t.get('est')); tot = len(D['tees'])
     if est and est >= tot - 2:
-        notes.append(f"Pas de repères de départ dans OpenStreetMap : {est} repères estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m). À corriger sur place en mode contributeur.")
+        notes.append(f"Pas de repères de départ dans OpenStreetMap : {est} repères estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).")
     elif est:
-        notes.append(f"Départs : {est} repère{'s' if est > 1 else ''} sur {tot} estimé{'s' if est > 1 else ''} sur la ligne de jeu, à la distance de la carte (± 10 à 15 m). À corriger sur place en mode contributeur.")
+        notes.append(f"Départs : {est} repère{'s' if est > 1 else ''} sur {tot} estimé{'s' if est > 1 else ''} sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).")
     np = F.get('notes_plus', []); notes += [np] if isinstance(np, str) else np   # une phrase seule ou une liste
     notes.append("Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).")
     pr = D['proj']

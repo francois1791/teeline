@@ -12,10 +12,10 @@ const tic=()=>{if(window.teeTic)teeTic();};
 /* L'écran d'où l'on peut revenir, si le doigt part du bon endroit : b, son bouton de retour, à l'écran et que rien ne couvre ; t, son trait ; lignes, ce qui y rentre */
 const libre=b=>{if(!b||b.hidden)return false;const r=R(b),e=r.width&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&(e===b||b.contains(e));};
 function ecran(x){
-  const acc=$('acc'),mp=$('mp'),pk=$('pick'),g=Math.max(0,(innerWidth-440)/2),surTrait=x>=g&&x<=g+ZONE;
+  const acc=$('acc'),mp=$('mp'),pk=$('pick'),surTrait=p=>{const g=R(p).left;return x>=g&&x<=g+ZONE;}; // p : la page, une colonne au milieu d'un écran large
   if(mp&&!mp.hidden)return x<=BORD&&libre($('mpX'))?{b:$('mpX')}:null;
-  if(!acc.hidden)return surTrait&&!/\b(part|glis|bouge)\b/.test(acc.className)&&libre($('accFil'))?{b:$('accFil'),page:acc.firstElementChild,lignes:RENTRE.acc}:null;
-  if(!pk.hidden){const h=[...pk.querySelectorAll('.hAll')].find(e=>!e.hidden),b=h&&h.querySelector('.filF');return b&&surTrait&&libre(b)?{b,page:h,lignes:RENTRE[h.id]}:null;}
+  if(!acc.hidden)return surTrait(acc.firstElementChild)&&!/\b(part|glis|bouge)\b/.test(acc.className)&&libre($('accFil'))?{b:$('accFil'),page:acc.firstElementChild,lignes:RENTRE.acc}:null;
+  if(!pk.hidden){const h=[...pk.querySelectorAll('.hAll')].find(e=>!e.hidden),b=h&&h.querySelector('.filF');return b&&surTrait(h)&&libre(b)?{b,page:h,lignes:RENTRE[h.id]}:null;}
   return x<=BORD&&document.body.classList.contains('menu')&&libre($('chg'))?{b:$('chg')}:null;}
 
 // le trait de la page : son x, ses deux bouts, et le clou d'où la corde part (le point du titre, sinon la flèche)
