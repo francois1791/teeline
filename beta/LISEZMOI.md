@@ -489,4 +489,4 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Lisible dehors** : sources de la carte et du vent en 11 points ; trop longues, elles finissent par « … » (avant, « © OpenStreetMap » sortait de l'écran à gauche). `--mf` est l'encre du texte discret posé sur du gris. Liens légaux de la bienvenue : 44 points sous le doigt.
   - **« Réduire les animations »** : l'étiquette « Trou 4 · Par 4 » du Repérage revient ; elle n'apparaissait plus depuis le lot 137 (`tagSwap`).
   - **App iPhone** : iOS 16.4 au minimum, phrase de position complète et en « tu », cinq langues inscrites dans le projet (IPHONE.md).
-  - Cache v165. App principale pas encore basculée.
+  - Cache v165. App principale pas encore basculée ; son numéro passe à v148 sans rien changer d'autre (le contrôle GitHub en veut un neuf à chaque PR).
