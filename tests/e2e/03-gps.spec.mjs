@@ -154,7 +154,7 @@ test('joueur loin de tout parcours : pas de distance calculée depuis sa vraie p
   await demarrerPartie(page);
   await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/);
   expect(await distanceAffichee(page), 'distance depuis une balle posée au départ, pas depuis Paris').toBeLessThan(1000);
-  await expect(texteVisible(page, /hors du golf · \d+ km/i)).toBeVisible({ timeout: 3000 });
+  await expect(texteVisible(page, /hors du golf · \d+\s+km/i)).toBeVisible({ timeout: 3000 });
   sansErreur(journal);
 });
 
@@ -170,7 +170,7 @@ test('signal GPS perdu en pleine partie : la dernière position est gardée', as
     (window.__teeErreurGps || []).forEach(f => f(err)); return (window.__teeErreurGps || []).length;
   });
   expect(n, 'l\'app suit la position avec watchPosition').toBeGreaterThan(0);
-  await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/); // le rond se vide : seul signe visible
+  await expect(page.locator('#gTagG')).toHaveClass(/\boff\b/); // le rond se vide, et « GPS perdu » s'écrit sous la distance (e2e/28)
   await expect(page.locator('#remV')).toHaveAttribute('aria-label', `${d} mètres`);
   sansErreur(journal);
 });

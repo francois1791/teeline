@@ -348,7 +348,7 @@ test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'e
   await expect(ligne, 'la partie se joue encore sur ce téléphone').toContainText('Trou 2');
   await page.locator('#pickMb .hAllX').click();
   const abandon = page.locator('#pickList .hAb');
-  await abandon.click(); await expect(abandon).toHaveText('Abandonner ?'); await abandon.click(); // deux touches
+  await abandon.click(); await expect(page.locator('#cfmT')).toContainText('Elle restera dans tes statistiques.'); await page.locator('#cfmOk').click();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
   await mot(page, 'Statistiques').click();
   await expect(ligne).toBeVisible();
