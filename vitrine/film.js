@@ -116,5 +116,5 @@ function partir(){cancelAnimationFrame(id);if(calme.matches){k=1;t=FIXE[0];image
 mesurer();new ResizeObserver(()=>{mesurer();image();}).observe(film);
 new IntersectionObserver(E=>{vu=E[0].isIntersecting;}).observe(film);
 calme.addEventListener('change',partir);addEventListener('vitrine:langue',()=>{if(k)image();});
-Promise.all(['600 64px Newsreader','500 13px "IBM Plex Sans Condensed"','600 13px "IBM Plex Sans Condensed"'].map(f=>document.fonts.load(f))).then(partir,partir);
+Promise.all(['500 64px Inter','400 13px Inter'].map(f=>document.fonts.load(f))).then(partir,partir);
 window.film={aller(a,b=1){cancelAnimationFrame(id);t=a;k=b;image();},P,T};

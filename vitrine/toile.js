@@ -5,7 +5,7 @@
 // Le parcours est dessiné en traits depuis nos cartes (decouvrir-carte.js), en mètres : la vue va de l'Europe au trou sans perdre en finesse.
 // (le parcours est dessiné par film.js)
 export const W=317,HAUT=428,PETIT=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',GRIS='#aaa392',VERT='#3f6b3a',BLEU='#2b64b0',LN='rgba(43,42,38,.28)';
-const SERRE='Newsreader,Georgia,serif',MONO='"IBM Plex Sans Condensed",sans-serif';
+const SF='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif'; // l'écriture de l'iPhone ; Inter (vitrine.css) sur les autres appareils
 let c=null; // la toile en cours
 export const sur=x=>{c=x;};
 
@@ -46,8 +46,10 @@ export const trait=(a,b,k=1,{e=1.5,col=IK,tirets}={})=>{if(k<=0)return;c.beginPa
 // une ligne fine posée sur un point entier, qui se trace de gauche à droite
 export const filet=(x,y,w,k=1,col=IK,e=1)=>{c.fillStyle=col;c.fillRect(x,Math.round(y),w*k,e);};
 export const double=(x,y,w,k=1)=>{filet(x,y,w,k);filet(x,y+3,w,k);};
-// f : 1 = les titres et les grands chiffres (Newsreader), 'sf' = ce qui se touche, l'écriture de l'iPhone
-const SYS='-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif',police=(s,w,f)=>f==='sf'?`${w} ${s}px ${SYS}`:`${f?600:w} ${s}px ${f?SERRE:MONO}`;
+// f : 1 = les titres et les grands chiffres, 'sf' = ce qui se touche, sinon les petits textes. Une seule écriture, trois forces de trait
+const police=(s,w,f)=>`${f==='sf'?w:f?500:w-100} ${s}px ${SF}`;
+// la place d'un chiffre du compteur : le plus large des dix, dans l'écriture de cet appareil
+const roue=(s,w,f)=>{c.font=police(s,w,f);return .96*Math.max(...[...'0123456789'].map(d=>c.measureText(d).width));};
 export function mot(x,y,txt,{s=13,col=IK,w=500,f,k=0,r,m}={}){ // y : la ligne d'écriture ; r calé à droite, m centré, k interlettrage
   c.font=police(s,w,f);c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign='left';txt=String(txt);
   if(!k){const l=c.measureText(txt).width;c.fillText(txt,r?x-l:m?x-l/2:x,y);return l;}
@@ -58,7 +60,7 @@ export const large=(txt,{s=13,w=500,f,k=0}={})=>{c.font=police(s,w,f);txt=String
 export function roule(t,E,x,y,o={},d=.42){const s=o.s||13,h=s*1.5;let i=0;while(i+1<E.length&&t>=E[i+1][0])i++;const k=i?va(t,E[i][0],E[i][0]+d):1,g=o.ecrire||mot;
   cadre(o.r?x-W:o.m?x-W/2:x-2,y-s*1.12,W,h,()=>{if(k<1)g(x,y-h*k,E[i-1][1],{...o,...E[i-1][2]});g(x,y+h*(1-k),E[i][1],{...o,...E[i][2]});});}
 // un nombre dont chaque chiffre est une roue, comme un compteur : il s'arrête toujours droit sur un entier, et la retenue entraîne la roue d'à côté
-export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=s*(f===1?.611:f?.62:.573),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign=f?'center':'left';c.textBaseline='alphabetic';c.fillStyle=col;const o=f?l/2:0;
+export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=roue(s,w,f),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=col;const o=l/2;
   cadre(x-2,y-s*.86,l*(N+.3)+4,s*1.02,()=>{for(let i=0;i<N;i++){const u=10**(N-1-i),d=Math.floor(n/u)%10,r=n%u===u-1?k:0,vide=u>1&&n<u; // un zéro devant ne s'écrit pas
     if(r<1&&!vide)c.fillText(d,x+o+i*l,y-r*h);if(r>0)c.fillText((d+1)%10,x+o+i*l,y+(1-r)*h);}});return l*N;}
 
