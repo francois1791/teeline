@@ -1266,6 +1266,26 @@ body.game #gBot .remD{display:flex;flex-direction:column;align-items:flex-end;ga
 html:root body.game #gBot.note:not(.done) #remN{display:block}html:root body.game #gBot.note:not(.done) #remS,html:root body.game #gBot.note:not(.done) #remC{display:none}
 html:root body.game #gBot.gl:not(.done) #remG{display:block}html:root body.game #gBot.gl:not(.done) #remS,html:root body.game #gBot.gl:not(.done) #remC,html:root body.game #gBot.gl:not(.done) #remN{display:none}
 html:root body.game #remG.g{color:#3f6b3a!important}
+/* le tableau de score (25 déc., choix de francois : « le panneau complet ») : à droite de la distance, au trait fin. Une case par coup jusqu'au par, la noire est le coup
+   à jouer (au-delà du par, sa case se met à l'écart) ; au bout de la ligne le score de la partie, dessous ce que vaut le coup à jouer. Il prend la place de « 2 coups » et de
+   « au drapeau » ; un message (« 2e coup noté », le mot du geste, le GPS, « hors du golf ») reprend la place le temps de se montrer. Sans la classe sc de #gBot il reste posé hors
+   du flux, invisible, pour que tabPlace() puisse le mesurer : t1 à t4 resserrent les cases (22, 20, 18, 16 points), m1 n'écrit que le mot (« Birdie »), s1 descend le score de la partie sur la ligne du bas */
+#remB{position:absolute;right:0;bottom:4px;visibility:hidden;box-sizing:border-box;flex:none;display:flex;flex-direction:column;border:1px solid var(--ik);color:var(--ik);font:500 12.5px/1 var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
+#remB:empty{display:none}
+html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remB{position:static;visibility:visible;margin-bottom:4px;animation:tabV .22s ease-out}@keyframes tabV{from{opacity:0}}
+html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remS,html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remC{display:none}
+#remB .r1,#remB .r2{display:flex}
+#remB .r1 i{box-sizing:border-box;flex:none;display:grid;place-items:center;width:24px;height:24px;border-right:1px solid var(--ik);font-style:normal}
+#remB .r1 i.f{color:var(--mu)}#remB .r1 i.c{background:var(--ik);color:var(--pp);font-weight:600}#remB .r1 i.v{width:7px}
+#remB .t{flex:1;display:grid;place-items:center;min-width:38px;padding:0 5px;box-sizing:border-box;font-weight:600;font-size:14px}
+#remB .r2{justify-content:space-between;border-top:1px solid var(--ik);font:600 9.5px/1 var(--sf);letter-spacing:.11em;text-transform:uppercase}#remB .r2>span{padding:6px 8px}
+#remB .mc,#remB .t2{display:none}#remB.m1 .ml{display:none}#remB.m1 .mc,#remB.s1 .t2{display:block}#remB.s1 .r2>.t2{border-left:1px solid var(--ik);padding:4px 6px;font-size:11px;letter-spacing:0;text-transform:none}
+#remB.s1 .t{display:none}#remB.s1 .r1 i{flex:1 0 auto}#remB.s1 .r1 i:last-of-type{border-right:0}
+#remB.t1 .r1 i{width:22px;height:22px;font-size:12px}#remB.t1 .r1 i.v{width:6px}#remB.t1 .t{min-width:34px;font-size:13.5px}#remB.t1 .r2{letter-spacing:.1em}#remB.t1 .r2>span{padding:6px 7px}
+#remB.t2 .r1 i,#remB.t3 .r1 i{width:20px;height:20px;font-size:11.5px}#remB.t3 .r1 i{width:18px}#remB.t2 .r1 i.v,#remB.t3 .r1 i.v{width:5px}
+#remB.t2 .t,#remB.t3 .t{min-width:30px;padding:0 4px;font-size:13px}#remB.t3 .t{min-width:28px}
+#remB.t2 .r2,#remB.t3 .r2,#remB.t4 .r2{font-size:9px;letter-spacing:.08em}#remB.t2 .r2>span,#remB.t3 .r2>span,#remB.t4 .r2>span{padding:5px 6px}
+#remB.t4 .r1 i{width:16px;height:18px;font-size:10.5px}#remB.t4 .r1 i.v{width:4px}
 html:root body.game #gBot.done #sLab{font-size:20px!important;font-weight:600!important;color:var(--ik)!important}html:root body.game #gBot.done #sLab.u{color:var(--ok)!important}html:root body.game #gBot.done #sLab.o{color:var(--ik)!important}
 /* sans GPS fiable : la raison remplace « au drapeau », un point orange devant ; dans l'app iPhone, « réglages » se touche (voir reglagesGps) */
 html:root body.game #remS.gpsKo{color:var(--ik)!important}#remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--ac)}
@@ -1428,7 +1448,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="pen" aria-label="Pénalité">+1</button>
  <button id="ball" aria-label="Marquer la balle ici"><i class="mRe"></i><span class="mTx"><b>Glisser pour marquer</b></span><svg class="mF mFg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3.5l10 4-10 4"/></svg><svg class="mF mFd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><i class="mBo"><svg class="mB1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="mB2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <div class="rem"><b id="remV">— m</b><span class="remD"><small id="remC"></small><small id="remS">au drapeau</small><small id="remN"></small><small id="remG"></small></span><button id="undoB" type="button" aria-label="Annuler" data-tc="défaire"></button></div>
+ <div class="rem"><b id="remV">— m</b><span class="remD"><span id="remB" role="img"></span><small id="remC"></small><small id="remS">au drapeau</small><small id="remN"></small><small id="remG"></small></span><button id="undoB" type="button" aria-label="Annuler" data-tc="défaire"></button></div>
  <button id="finB" aria-label="Balle dans le trou : finir le trou"></button>
  <button id="nextTee" class="pill" hidden></button>
 </div>
@@ -2775,10 +2795,12 @@ function updateDist0(){
   const sous=(t,ko)=>{const r=!!ko&&gpsReg;remS.textContent=t;if(r){const a=document.createElement('span');a.className='regl';a.textContent=tt('réglages');remS.append(' · ',a);}
     remS.classList.toggle('gpsKo',!!ko);remS.classList.toggle('gpsReg',r);};
   sous(REV?tt('trou pas fini'):raison||(demoOn?tt('touche la carte'):tt('attente du GPS')),raison);
-  if(mode==='game'&&G&&G.done&&G.done[curHole()]){sans(tt('Trou fini'));sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();return;}
-  if(!player.visible||!h){sans();return;}
+  const tab=v=>document.getElementById('gBot').classList.toggle('sc',!!v); // le tableau de score prend la place de « au drapeau » ; tout autre mot (GPS, hors du golf) reste écrit, lui
+  if(mode==='game'&&G&&G.done&&G.done[curHole()]){tab(0);sans(tt('Trou fini'));sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();return;}
+  if(!player.visible||!h){tab(0);sans();return;}
   {rouleau(remV,TeeU.n(metres(pinOf(h),[P.x,P.z])));
-   const perdu=mode==='game'&&gpsPerdu&&!demoOn&&!REV;remV.classList.toggle('perdu',perdu);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);}
+   const perdu=mode==='game'&&gpsPerdu&&!demoOn&&!REV;remV.classList.toggle('perdu',perdu);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);
+   tab(mode==='game'&&G&&!REV&&!raison&&!perdu&&onHole()&&tabPlace());}
   updatePlayer();if(mode==='game')gameCam();
 }
 let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
@@ -3141,7 +3163,29 @@ function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} ${tt('pén.')}`:ttn(k,'coup','coups');
   document.getElementById('remC').textContent=k?ttn(k,'{n} coup','{n} coups'):''; // pendant le trou, le nombre de coups reste écrit au-dessus de « au drapeau » (25 déc.)
-  if(!sheet.hidden)renderScore();}
+  tabEcrit();if(!sheet.hidden)renderScore();}
+/* le tableau de score à droite de la distance (25 déc., choix de francois ; son style est écrit avec celui de #remB). tabEcrit() dit ce qu'il montre : appelé quand les coups du trou
+   changent. Le score de la partie se compte sur les trous finis, comme dans la carte de score (shInfo). */
+const POURN=d=>tt('pour {0}',(d>0?'+':'−')+Math.abs(d)),POUR=d=>d===-3?tt("pour l'albatros"):d===-2?tt("pour l'eagle"):d===-1?tt('pour le birdie'):!d?tt('pour le par'):d===1?tt('pour le bogey'):d===2?tt('pour le double'):d===3?tt('pour le triple'):POURN(d);
+function tabEcrit(){const el=document.getElementById('remB'),n=curHole(),h=holeBy(n),par=h?h.par|0:0;
+  if(!par||(G.done&&G.done[n])){el.textContent='';el.dataset.t='';el.removeAttribute('aria-label');return;}
+  const k=G.strokes[n]||0,c=k+1,d=c-par,pl=order().filter(m=>G.strokes[m]&&G.done&&G.done[m]),e=pl.reduce((a,m)=>a+G.strokes[m]-holeBy(m).par,0);
+  const sc=pl.length?(e?(e>0?'+':'−')+Math.abs(e):tt('Par')):'—',long=k?POUR(d):tt('Départ'),court=!k?long:d>=-3&&d<=2?scoreWord(d):POURN(d); // le mot seul, sur un écran étroit ; un score sans nom garde « pour » : seul, « +3 » se lirait comme le score de la partie
+  let cz='';for(let i=1;i<=par;i++)cz+=`<i${i<c?'':i===c?' class="c"':' class="f"'}>${i}</i>`;
+  if(c>par)cz+=`<i class="v"></i><i class="c">${c}</i>`; // au-delà du par : une case de plus, à l'écart
+  const t=`<span class="r1">${cz}<span class="t">${sc}</span></span><span class="r2"><span class="ml">${long}</span><span class="mc">${court}</span><span class="t2">${sc}</span></span>`;
+  if(el.dataset.t!==t){el.innerHTML=el.dataset.t=t;tabCle='';}
+  el.setAttribute('aria-label',[k?ttn(k,'{n} coup','{n} coups'):'',long,pl.length?`${tt('Score')} ${sc}`:''].filter(Boolean).join(', '));}
+/* tabPlace() choisit la forme du tableau et dit s'il tient entre la distance et le bord droit. La forme de départ suit la largeur de l'écran, pour que les cases aient la même
+   taille à tous les trous (un par 5 tient au départ) : cases de 24 points dès 390 de large, de 22 en dessous, et sous 350 la forme serrée (cases de 18, le mot seul, le score
+   de la partie en bas). Elle ne se resserre que si elle ne tient plus (par dépassé loin du drapeau), et dans un même trou elle ne regrossit pas : elle ne change donc pas de
+   taille quand la distance perd un chiffre. Aucune forme ne tient : le texte d'avant reste. */
+const TAB=[[],['t1'],['t2'],['t3'],['t3','m1'],['t3','m1','s1'],['t4','m1','s1']].map(f=>f.join(' '));let tabCle='',tabRef='',tabNiv=0,tabOk=false;
+function tabPlace(){const el=document.getElementById('remB'),rem=el.parentNode.parentNode;if(!el.firstChild)return false;
+  const libre=rem.clientWidth-document.getElementById('remV').offsetWidth-16,ref=`${curHole()}|${innerWidth}|${TeeU.u}`,cle=`${ref}|${libre}`;
+  if(cle===tabCle)return tabOk;tabCle=cle;if(ref!==tabRef){tabRef=ref;tabNiv=innerWidth>=390?0:innerWidth>=350?1:5;}
+  for(let i=tabNiv;i<TAB.length;i++){el.className=TAB[i];if(el.offsetWidth<=libre){tabNiv=i;return tabOk=true;}}
+  el.className=TAB[tabNiv];return tabOk=false;}
 let lastCoup=0;
 function afterShots(){camReset();const n=curHole();syncStrokes(n);selShot=-1;moving=false;teeEfface(shotBar,200);save();renderStrokes();renderShots();updateDist();}
 function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
