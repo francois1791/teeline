@@ -3,7 +3,7 @@
 // Chaque parcours d'écrans part d'une app neuve (mémoire du téléphone vide), fait les gestes d'un joueur
 // et photographie les écrans au passage : S.photo('nom-du-fichier', 'Titre sur la planche').
 // Les gestes visent les éléments par leur identifiant, jamais par leur texte : le même parcours sert pour toutes les langues.
-//   compte  : le joueur connecté au départ (camille : membre, alex : abonné, sam : VIP contributeur, master) ; rien = sans compte
+//   compte  : le joueur connecté au départ (camille : membre, alex : abonné, sam : contributeur, master) ; rien = sans compte
 //   gps     : false = le téléphone n'a pas donné sa position
 //   memoire : ce que le téléphone a gardé d'une visite précédente (localStorage)
 //   premiere : le tout premier lancement (la bienvenue) ; sinon elle est déjà passée
@@ -319,16 +319,16 @@ export const ECRANS = [
     await S.photo('partie-club-choisi', 'Le club choisi');
   } },
 
-  { id: 'vip', titre: 'VIP contributeur', compte: 'sam', async jouer(S) {
+  { id: 'vip', titre: 'Contributeur', compte: 'sam', async jouer(S) {
     await S.gps('phare', 1, 0);
     await S.accueil(); await S.$('#vipA').waitFor({ state: 'visible', timeout: 15000 }); await S.attendre(400);
-    await S.photo('vip-annonce', 'Annonce du statut VIP contributeur');
+    await S.photo('vip-annonce', 'Annonce du statut de contributeur');
     await S.$('#vALater').click(); await S.$('#pickVip .vBand').waitFor();
     await S.photo('vip-accueil', 'Accueil : des relevés ont reçu une réponse');
     await S.$('#pickVip .vBand').click(); await S.$('#vipM .vRow').first().waitFor(); await S.attendre(400);
     await S.photos('vip-releves', 'Mes relevés', '#vipM');
     await S.$('#vMX').click(); await S.compte();
-    await S.photo('vip-compte', 'Réglages d’un VIP contributeur');
+    await S.photo('vip-compte', 'Réglages d’un contributeur');
     await S.$('#accX').click();
     await S.parcours('phare'); await S.partie(); await S.attendre(1200);
     await S.gps('phare', 1, -4, 2, 3);
@@ -374,7 +374,7 @@ export const ECRANS = [
     await S.$('#vipM [data-t="cpt"]').click(); await S.$('#vipM .vCand').first().waitFor();
     await S.photos('master-joueurs', 'Joueurs et candidatures', '#vipM');
     await S.$('#vipM [data-sw]:not(.on)').first().click(); await S.$('#vCfOk').waitFor();
-    await S.photo('master-nommer', 'Nommer un VIP contributeur');
+    await S.photo('master-nommer', 'Nommer un contributeur');
     await S.$('#vCfNo').click(); await S.$('#vipM [data-sw].on').first().click(); await S.$('#vCfOk').waitFor();
     await S.photo('master-retirer', 'Retirer le statut');
     await S.$('#vCfNo').click(); await S.$('#vQ').fill('zzz'); await S.$('#vipM .vEmpty').waitFor();

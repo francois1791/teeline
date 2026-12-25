@@ -65,7 +65,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Tee Line utilise votre position pendant la partie pour mesurer les distances et noter vos coups.</string>
+	<string>Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.</string>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleDarkContent</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -74,6 +76,9 @@
 	<array>
 		<string>fr</string>
 		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>it</string>
 	</array>
 </dict>
 </plist>

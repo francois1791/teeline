@@ -60,7 +60,7 @@ async function refresh(){
     if(!u.is_anonymous)retenir('tee.membre','1');
     const maitre=p.type_compte==='master',sur=f=>f().catch(()=>{}); // ce qui suit ne sert qu'aux lignes des réglages : sans réponse, la ligne reste sans chiffre
     await Promise.all([
-      // VIP contributeur : ses relevés ; master : les demandes en attente
+      // contributeur : ses relevés ; master : les demandes en attente
       sur(async()=>{if(!maitre&&!p.contributeur)return;const q=c.from('releves').select('id,statut,precision_m,vu_le,auteur'),y=await (maitre?q.eq('statut','attente'):q.eq('auteur',u.id)).limit(300);if(y.data)r=y.data;}),
       // master : retours « Signaler un problème » pas encore lus
       sur(async()=>{if(!maitre)return;const y=await c.from('retours').select('id',{count:'exact',head:true}).is('lu_le',null);if(!y.error)nr=y.count||0;}),
@@ -72,9 +72,9 @@ async function refresh(){
   user=u;prof=p;keys=k;rel=r;nRet=nr;nCand=nc;cand=cd;lu=true;
   dispatchEvent(new CustomEvent('tee:compte'));
 }
-// nouveau membre : un pseudo tiré de son e-mail, modifiable ensuite. L'adresse de relais d'Apple (« Masquer mon adresse ») n'en donne pas.
+// nouveau membre : un pseudo tiré de son e-mail, modifiable ensuite. L'adresse de relais d'Apple (« Masquer mon adresse », deux domaines) n'en donne pas.
 async function nommer(c){if(!user||anon()||prof?.pseudo)return;const m=user.email||mail;
-  const p=(/@privaterelay\.appleid\.com$/i.test(m)?'':m.split('@')[0].split(/[._+\-]/)[0].slice(0,20))||tt('Joueur');
+  const p=(/@(privaterelay\.appleid|private\.icloud)\.com$/i.test(m)?'':m.split('@')[0].split(/[._+\-]/)[0].slice(0,20))||tt('Joueur');
   try{const r=await c.from('profils').update({pseudo:p[0].toUpperCase()+p.slice(1)}).eq('id',user.id);if(!r.error)await refresh();}catch(e){}}
 // le compte à afficher : celui du serveur ou, tant qu'il n'a pas répondu, ce que ce téléphone en sait
 function moi(){if(bv&&rejeu)return null;if(lu)return user&&!anon()?prof:null;const p=ON&&profilLocal();return p&&!p.anon?{pseudo:p.pseudo,type_compte:p.type,contributeur:p.vip}:null;}
@@ -145,7 +145,7 @@ const PAGES={
     <div class="accPied">${lien('accBack',tt('Changer d’adresse'))}${lien('accRe','')}</div>`],
   face:()=>['Face ID',`${FACE}<p>${tt('La prochaine fois, entre d’un regard, sans e-mail ni code. Ton visage ne quitte jamais le téléphone.')}</p>
     ${B('accAddPk',tt('Activer'))}${B('accLater',tt('Plus tard'),' g')}`],
-  ps:()=>[tt('Pseudo'),`<p>${tt('Le nom affiché aux autres joueurs. Ton e-mail n’est jamais montré.')}</p>
+  ps:()=>[tt('Pseudo'),`<p>${tt('Le nom affiché dans ton app. Ton e-mail n’est jamais montré.')}</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="${tt('Ton nom de joueur')}" value="${esc(psT??moi()?.pseudo??'')}" aria-label="${tt('Pseudo')}"><p class="accMsg accPsM" role="status">${esc(msg)}</p>
     ${B('accPsOk',tt('Enregistrer'))}`],
   // le sujet d'abord, puis le message ; sans compte, chaque sujet ouvre un e-mail
@@ -162,8 +162,9 @@ const PAGES={
   // le sac : les clubs qu'on a, en noir ; en partie, seuls ceux-là sont proposés
   sac:()=>[tt('Mon sac'),`<p id="accSacN">${nSac()}</p><p class="accNote accSacP">${tt('Touche ceux que tu n’as pas. En partie, l’app ne te proposera que les tiens.')}</p>
     <div class="accT">${SAC.map(([t,K])=>`<div class="accC s" role="group" aria-label="${t}"><span>${t}</span><span class="accSac">${K.map(k=>`<button type="button" role="checkbox" data-k="${k}" aria-checked="${monSac().includes(k)}" aria-label="${CLUB[k].nom}">${/^[BHF]\d/.test(k)?k[1]:court(k)}</button>`).join('')}</span></div>`).join('')}</div>`],
-  del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],[tt('Ta clé Face ID'),1],[tt('Les parties gardées dans ce téléphone'),0]];
-    return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):tt('Gardé')}</b></div>`).join('')}</div>
+  // la clé Face ID n'existe pas dans l'app iPhone ; la copie des messages est dans la boîte de contact, un an au plus (page Confidentialité)
+  del(){const L=[[tt('Ton compte et ton pseudo'),1],[tt('Tes parties et leurs coups'),1],...(PASSKEY?[[tt('Ta clé Face ID'),1]]:[]),[tt('Les messages que tu nous as envoyés'),0,tt('Gardés un an au plus')],[tt('Les parties gardées dans ce téléphone'),0]];
+    return [tt('Supprimer le compte'),`<p>${tt('C’est définitif.')}</p><div class="accDelL">${L.map(([t,d,g])=>`<div><span>${t}</span><b class="${d?'d':''}">${d?tt('Effacé'):g||tt('Gardé')}</b></div>`).join('')}</div>
     <p>${tt('Pour confirmer, tape <b>SUPPRIMER</b> :')}</p>
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tt('Tape SUPPRIMER pour confirmer')}">
     <button id="accDelOk" type="button" class="accB d" disabled>${tt('Supprimer')}</button>${B('accDelNo',tt('Annuler'),' g')}`];}};
@@ -190,7 +191,7 @@ const DEUX='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
 // un grand mot sur la ligne, avec son petit rond : il ouvre une page
 const motL=(t,s,cl='',at='')=>`<${at.startsWith('href')?'a':'button type="button"'} class="accM${cl}" ${at}><i class="hPt"></i><span>${t}</span><em>${s}</em></${at.startsWith('href')?'a':'button'}>`;
 const lu0=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
-const statut=m=>m.type_compte==='master'?'Master':m.contributeur?'VIP':m.type_compte==='abonne'?tt('Abonné'):tt('Membre');
+const statut=m=>m.type_compte==='master'?'Master':m.contributeur?tt('Contributeur'):tt('Membre');
 // ce qui attend : les demandes (master), ses relevés tranchés (contributeur)
 const nouveau=m=>m.type_compte==='master'?(rel||[]).length+nRet+nCand:m.contributeur?(rel||[]).filter(x=>x.statut!=='attente'&&!x.vu_le).length:0;
 const SAC=[[tt('Bois'),['DR','B3','B5','B7']],[tt('Hybrides'),['H3','H4','H5']],[tt('Fers'),['F4','F5','F6','F7','F8','F9']],[tt('Wedges'),['PW','GW','SW','LW']],[tt('Putter'),['PT']]];
