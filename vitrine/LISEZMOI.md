@@ -13,7 +13,7 @@ L'app web, elle, est dans `app.html` (teeline.eu/app) ; c'est `beta/bascule.py` 
 | `vitrine.css` | la mise en page |
 | `partage.jpg` | l'image qui s'affiche quand on envoie le lien (1200 × 630) ; la mention des cartes y est écrite |
 
-- Les polices viennent de `../fonts/` : « Carte gravée » comme dans la bêta (Newsreader pour les titres et les grands chiffres, Plex Sans Condensed pour le reste, Plex Mono pour le nom « tee line » seulement). Rien ne vient d'un autre site, aucune mesure d'audience, aucun cookie : la page Confidentialité le promet.
+- Une seule écriture, celle des boutons de l'app (25 décembre, choix de francois) : San Francisco sur les appareils Apple, Inter ailleurs (`inter-400.woff2`, `inter-500.woff2`, licence OFL dans `inter-licence.txt`). Le nom « tee line » garde Plex Mono (`../fonts/`). Rien ne vient d'un autre site.
 - « Carte © OpenStreetMap · IGN » reste visible et mène aux Crédits : les licences des cartes le demandent.
 - Pas de logo Apple ni de badge avant la sortie. Ensuite, le badge officiel fourni par Apple, sans le modifier.
 - Changer la vitrine sur demande de François : écrire `[vitrine]` dans le message du commit, sinon le contrôle « Vitrine protégée » refuse la PR.
