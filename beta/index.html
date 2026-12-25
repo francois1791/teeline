@@ -3095,11 +3095,12 @@ function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideC
 function aide(){piste.maj();const el=document.getElementById('aideB');let k='';const force=(aide.force||0)>Date.now();
   if(mode==='game'&&G&&!REV){const n=curHole(),h=holeBy(n);
     if(h&&!(G.done&&G.done[n])){
-      if(force)k=piste.pres?'f':'m';
+      if(demoOn&&!player.visible)k='d'; // GPS refusé, partie reprise : aucune balle sur la carte, on dit quoi faire jusqu'à ce qu'elle soit posée
+      else if(force)k=piste.pres?'f':'m';
       else if(!demoOn&&player.visible&&onHole()){ // en mode démo l'app dit déjà « touchez la carte » : une seule aide à la fois
         const a=aideLu(),[px,pz]=pinOf(h),d=Math.hypot(px-P.x,pz-P.z),ref=lastPos(n),dd=Math.hypot(ref[0]-P.x,ref[1]-P.z),ns=shotsOf(n).length;
         if(piste.pres){if(ns&&a.f<2)k='f';}else if(a.m<3&&dd>=(ns?5:10))k='m';}}}
-  if(k)document.getElementById('aideT').textContent=k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à ta balle, glisse pour marquer le coup.');
+  if(k)document.getElementById('aideT').textContent=k==='d'?tt('Touche la carte pour placer ta balle.'):k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à ta balle, glisse pour marquer le coup.');
   el.className=k;el.hidden=!k;}
 function noteOff(){if(noteOff.f)noteOff.f();}
 const piste={pres:false,maj(){}};

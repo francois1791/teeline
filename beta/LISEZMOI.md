@@ -485,6 +485,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - « Abandonner » tenu plus de deux secondes : le doigt, en se levant, appuyait sur « Départ » et une nouvelle partie commençait. Ce toucher est ignoré.
   - « Abandonner » à l'accueil pose la même question que partout (`teeConfirme`) : deux appuis au même endroit effaçaient la partie.
   - GPS perdu : la distance pâlit et « GPS perdu » s'écrit dessous. Sans point depuis 30 secondes, l'app en demande un au téléphone avant de le dire (`perdreGps()`).
+  - GPS refusé, partie reprise : « Touche la carte pour placer ta balle. » reste affiché jusqu'à ce que la balle soit posée.
   - Recherche : les parcours qui ont le mot entier passent en premier (« anglet » donnait d'abord l'Angleterre).
   - Fin de partie : l'écart de côté des dessins suit la largeur de la colonne, deux trous voisins ne se touchent plus. Trait noir retiré à gauche de « Supprimer » sur une pénalité.
   - Sur l'accueil, VoiceOver et la touche Tab trouvaient les boutons du parcours caché dessous (Retour, Repérage, Départ), sans effet. Ils ne sont plus atteints.
