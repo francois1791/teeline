@@ -6,10 +6,11 @@ import { fauxSupabase, connecter } from '../outils/faux-supabase.mjs';
 test.use(rapide);
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
 // touche « sel » et note à chaque image ce que rend « lire » (texte d'une fonction de la page)
-const suivre = (page, sel, lire, ms = 700) => page.evaluate(([sel, lire, ms]) => new Promise(fini => {
-  const f = eval(lire), o = [f()], c = new MessageChannel(), t0 = performance.now(); document.querySelector(sel).click();
-  c.port1.onmessage = () => { o.push(f()); if (performance.now() - t0 < ms) requestAnimationFrame(image); else fini(o); };
-  const image = () => c.port2.postMessage(0); requestAnimationFrame(image); }), [sel, lire, ms]);
+// « arrivee » : sur une machine lente, on suit jusqu'à ce que le mouvement soit vraiment fini (8 s au plus), au lieu d'une durée fixe
+const suivre = (page, sel, lire, ms = 700, arrivee = null) => page.evaluate(([sel, lire, ms, arrivee]) => new Promise(fini => {
+  const f = eval(lire), la = arrivee && eval(arrivee), o = [f()], c = new MessageChannel(), t0 = performance.now(); document.querySelector(sel).click();
+  c.port1.onmessage = () => { o.push(f()); const t = performance.now() - t0; if (t < ms || (la && t < 8000 && !la(o))) requestAnimationFrame(image); else fini(o); };
+  const image = () => c.port2.postMessage(0); requestAnimationFrame(image); }), [sel, lire, ms, arrivee]);
 
 test('Découvrir : une catégorie s\'ouvre sans que « Jouer » saute', async ({ page, journal }) => {
   await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(4); await page.waitForTimeout(1500);
@@ -31,7 +32,7 @@ test('Statistiques : une partie s\'ouvre sans saut à la fin', async ({ page }) 
 test('Repérage : le nom ne fait pas de pas de côté, à l\'aller ni au retour', async ({ page }) => {
   await ouvrir(page, 'phare'); await page.locator('#explore').click(); await expect(page.locator('#rpTab .rpCol').first()).toBeVisible(); await page.waitForTimeout(1500);
   const lire = `() => { const t = document.getElementById('rpTag'), r = document.getElementById('rpTa'); return [r.textContent, Math.round(r.getBoundingClientRect().left), +getComputedStyle(t).opacity]; }`;
-  for (const sel of ['#rpTab .rpCol', '#rpGrid']) { const L = (await suivre(page, sel, lire, 1200)).filter(x => x[2] > .05), lieux = {}; for (const [t, x] of L) (lieux[t] ||= new Set()).add(x);
+  for (const sel of ['#rpTab .rpCol', '#rpGrid']) { const L = (await suivre(page, sel, lire, 1200, '(o => o.at(-1)[0] !== o[0][0] && o.at(-1)[2] === 1)')).filter(x => x[2] > .05), lieux = {}; for (const [t, x] of L) (lieux[t] ||= new Set()).add(x);
     expect(Object.keys(lieux).length).toBe(2); for (const s of Object.values(lieux)) expect(s.size).toBe(1); await page.waitForTimeout(800); }
 });
 
