@@ -90,7 +90,7 @@ function courbes(g,cx,cz,sx,CW,CH,near,trait,colLab,aLab){const [c,q]=layer(CW,C
   q.save();q.globalCompositeOperation='destination-out';q.strokeStyle='#000';q.globalAlpha=1;q.lineCap='butt';
   for(const L of labs){const [[a1,b1],[a2,b2]]=L.gap;q.lineWidth=((L.h||3)*1.12)*sx;q.beginPath();q.moveTo(cx(a1),cz(b1));q.lineTo(cx(a2),cz(b2));q.stroke();}q.restore();
   g.drawImage(c,0,0);
-  for(const L of labs){g.save();g.translate(cx(L.x),cz(L.z));g.rotate(droit(L.a||0));g.font=`500 ${Math.max(6,(L.h||(L.k==='major'?3.2:2.2))*sx)}px "IBM Plex Mono", monospace`;
+  for(const L of labs){g.save();g.translate(cx(L.x),cz(L.z));g.rotate(droit(L.a||0));g.font=`500 ${Math.max(6,(L.h||(L.k==='major'?3.2:2.2))*sx)}px "IBM Plex Sans Condensed", sans-serif`;
     g.textAlign='center';g.textBaseline='middle';g.globalAlpha=aLab;g.fillStyle=colLab;g.fillText(L.t,0,0);g.restore();}}
 /* ---------- la fin commune : le grain du papier, puis on ne garde que le parcours, cerné d'un trait ---------- */
 function finir(g,cx,cz,sx,CW,CH,grain,trait){
