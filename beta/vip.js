@@ -331,7 +331,7 @@ const demoOk=()=>!natif()&&(!!window.__teeMock||/^(localhost|127\.|$)/.test(loca
 // B2 : la caméra descend sur le repère ; GPS : la mire suit la position moyenne pendant 20 s
 function lancer(){M.fixes=[];M.etat='mesure';M.t0=Date.now();M.msg='';M.res=null;M.demo=false;M.mode='gps';M.gpsKo=M.refus=false;
   const D=H.D;M.vu=false;
-  const ajout=(lon,lat,acc)=>{M.fixes.push({p:loc(D,lon,lat),acc:acc||10});};
+  const ajout=(lon,lat,acc)=>{M.gpsKo=false;M.fixes.push({p:loc(D,lon,lat),acc:acc||10});};
   // GPS d'iOS dans l'app iPhone, du navigateur ailleurs (window.TeeGeo, défini dans index.html)
   if(window.TeeGeo)watch=window.TeeGeo.suivre(p=>{if(p.coords.accuracy<=30)ajout(p.coords.longitude,p.coords.latitude,p.coords.accuracy);},e=>{if(!M)return;M.gpsKo=true;M.refus=!!e&&e.code===1;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   else M.gpsKo=true;
