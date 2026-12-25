@@ -481,3 +481,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Voir les coups : clubs en pastilles claires. Édition du trou : la précision en grand, la note dans un champ arrondi, étiquettes arrondies sur la carte.
   - Recherche sans résultat : « Demander ce parcours » ouvre la demande avec le nom déjà écrit (`demanderParcours()` ; un e-mail sans compte).
   - Cache v164. App principale pas encore basculée.
+- **Lot 146 · La voix de l'iPhone et le clavier** (25 décembre 2026, chasse aux bugs) : rien ne change à l'œil.
+  - Sur l'accueil, VoiceOver et la touche Tab trouvaient les boutons du parcours caché dessous (Retour, Repérage, Départ), sans effet. Ils ne sont plus atteints.
+  - Carte de score, Pénalité, les questions de confirmation et les réglages se déclarent comme des fenêtres (`role="dialog"`, `aria-modal`) : la voix ne lit plus l'écran d'en dessous. Une nouvelle feuille qui couvre l'écran doit faire pareil.
+  - Une question se ferme avec la touche Échap, sans rien valider.
+  - Cache v165. App principale pas encore basculée.
