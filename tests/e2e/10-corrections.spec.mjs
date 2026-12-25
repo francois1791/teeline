@@ -80,7 +80,7 @@ test.describe('navigateur (P-05)', () => {
     await page.context().setGeolocation({ latitude: 48.8566, longitude: 2.3522, accuracy: 5 }); // Paris
     await ouvrirParcours(page, 'phare');
     await demarrerPartie(page);
-    await expect(sous(page)).toHaveText(/^hors du golf · \d+ km$/);
+    await expect(sous(page)).toHaveText(/^hors du golf · \d+\s+km$/);
     await expect(sous(page)).toHaveClass(/gpsKo/);
     await gps(page, surLeTrou());
     await expect(sous(page)).toHaveText('au drapeau');

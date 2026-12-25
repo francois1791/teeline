@@ -1,10 +1,11 @@
 // Bugs trouvés par les deux contrôles de la nuit du 25 décembre (« œil neuf » et contrôle design).
-import { test, expect, sansErreur, ouvrirAccueil, ouvrirParcours, demarrerPartie, etatPartie, gps, versLatLon, marche, coup, jouerTrou, donnees, GOLFS, CHEMIN, reprendre, espionGps, distanceAffichee, rapide } from '../outils/aide.mjs';
+import { test, expect, sansErreur, ouvrirAccueil, ouvrirParcours, demarrerPartie, etatPartie, gps, versLatLon, marche, coup, jouerTrou, donnees, GOLFS, CHEMIN, reprendre, espionGps, distanceAffichee, rapide, couperServices } from '../outils/aide.mjs';
 test.use(rapide);
 const ID = 'imperatrice';
 async function unCoup(page) { await ouvrirParcours(page, ID); await demarrerPartie(page); await gps(page, versLatLon(ID, marche(ID, 1, 4)[1])); await coup(page); await expect.poll(async () => (await etatPartie(page, ID)).shots[1]?.length).toBe(1); }
 
-test('« Abandonner » tenu trois secondes : aucune nouvelle partie ne démarre quand le doigt se lève', async ({ page, journal }) => {
+test('« Abandonner » tenu trois secondes : aucune nouvelle partie ne démarre quand le doigt se lève', async ({ page, journal, browserName }) => {
+  test.skip(browserName !== 'chromium', 'un vrai doigt simulé ne se commande que dans Chromium');
   await unCoup(page);
   await page.locator('#bOpt').click(); await page.locator('#gMenu [data-m="exit"]').click();
   const b = page.locator('#sxAb'); await expect(b).toBeVisible(); await page.waitForTimeout(400);
@@ -66,4 +67,16 @@ for (const w of [320, 393]) test(`fin de partie, coups à 25 m de la ligne : auc
   await page.goto(`${CHEMIN}?golf=phare`); await reprendre(page); await jouerTrou(page, 'phare', 18); await page.locator('#nextTee').click(); await expect(page.locator('.trG svg')).toHaveCount(18);
   const pire = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.trG')].flatMap(g => { const c = [...g.nextElementSibling.children].slice(1, 10); return [...g.querySelectorAll('svg')].flatMap((s, i) => { const b = c[i].getBoundingClientRect(); return [...s.querySelectorAll('circle')].map(o => { const r = o.getBoundingClientRect(); return Math.max(b.left - r.left, r.right - b.right); }); }); })));
   expect(pire, 'points de dépassement').toBeLessThanOrEqual(0.5);
+});
+
+test('GPS refusé, partie reprise : l\'app dit de toucher la carte, jusqu\'à ce que la balle soit posée', async ({ browser }) => {
+  const ctx = await browser.newContext({ ...test.info().project.use, permissions: [], reducedMotion: 'reduce', serviceWorkers: 'block' }); await couperServices(ctx);
+  const page = await ctx.newPage();
+  try {
+    await ouvrirParcours(page, ID); await demarrerPartie(page); await page.mouse.click(190, 130); await page.waitForTimeout(300); await coup(page);
+    await expect.poll(async () => (await etatPartie(page, ID))?.shots[1]?.length).toBe(1);
+    await page.goto(`${CHEMIN}?golf=${ID}`); await reprendre(page); await page.waitForTimeout(1500);
+    await expect(page.locator('#aideB')).toBeVisible(); await expect(page.locator('#aideB')).toHaveText('Touche la carte pour placer ta balle.');
+    await page.mouse.click(188, 250); await expect(page.locator('#aideB')).toBeHidden(); await expect(page.locator('#remV')).toHaveAttribute('aria-label', /mètres/);
+  } finally { await ctx.close(); }
 });
