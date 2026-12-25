@@ -557,5 +557,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - « Voir les coups » : les lignes sortent du trait à l'ouverture et y rentrent à la fermeture (`RENTRE.mp`, mesparties.js) ; pendant la sortie, `#mp.part` ne compte plus comme ouverte. Un pays, une région ou un golf de la liste se déplie comme les rubriques de Statistiques (`plier`, index.html).
   - Le rouge (`--rg`, #a82a16) ne sert qu'à effacer : GPS imprécis = cercle vide ambre, erreurs = encre. Dans « Parties », il n'est là que pendant le glissement (`.mbGl.gl`).
   - « Mes relevés » et l'Espace master, ouverts depuis le Profil, y ramènent (`dela`, vip.js). « Mes relevés » vide dit quoi faire. Bienvenue du contributeur : les courbes ont leur place au-dessus des mots.
-  - 44 points sous le doigt : Mesurer, Édition, « Garder » et « Cacher », Mon sac (les six fers trois par trois).
+  - 44 points sous le doigt : Mesurer, Édition, « Garder » et « Cacher », Mon sac (les six fers trois par trois), « Changer d'adresse » et « Renvoyer ».
+  - Suite, « Tout en A » de francois sur les défauts restants : l'heure de la nuit est en encre avec un point vermillon devant ; les mètres du Repérage sont en encre sous 360 points ; plus de voile au toucher (`-webkit-tap-highlight-color`, sur `html`).
+  - Apostrophe courbe partout à l'affichage (`TeeL.apos`, langue.js) : dans le code français et les clés des langues, on continue d'écrire la droite. Les noms de parcours passent par `TeeL.parcours` et `nomParcours`. Les pages d'information ne changent pas.
+  - Mauvais code pendant que « Renvoyer » compte : « Code incorrect ou expiré. » seulement. Bouton d'un trou fini : « + Schlag » et « + Colpo » (`data-tc="bouton"`), le « + » y reste à 320 points.
+  - VoiceOver : la croix de l'Édition se lit « Fermer », la flèche de « Mes relevés » et de l'Espace master « Retour ».
   - Cache v174. App principale pas encore basculée.

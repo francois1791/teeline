@@ -86,7 +86,7 @@ const errFr=e=>{
   if(/^apple/.test(m))return tt('Apple ne répond pas. Ton iPhone est-il connecté à ton compte Apple ?');
   if(/not enabled|audience/i.test(m+(e?.message||'')))return tt('La connexion Apple n’est pas encore en service.');
   if(/rate|429|too_many|over_email/i.test(m))return tt('Trop de demandes. Attends une minute puis réessaie.');
-  if(/expired|invalid|otp/i.test(m))return tt('Code incorrect ou expiré. Redemande un code.');
+  if(/expired|invalid|otp/i.test(m))return Date.now()-sentAt<59000?tt('Code incorrect ou expiré.'):tt('Code incorrect ou expiré. Redemande un code.'); // « Renvoyer » compte encore : on ne demande pas ce qu'il refuse
   if(/email_exists|already.{0,10}registered/i.test(m))return tt('Cette adresse a déjà un compte Tee Line : quitte le mode invité pour t’y connecter.');
   if(/not.?authorized|not allowed/i.test(m))return tt('Cette adresse ne peut pas recevoir d’e-mail pour le moment.');
   if(/cancel|abort|NotAllowed/i.test(m))return tt('Opération annulée.');

@@ -47,8 +47,10 @@ const manques=new Set();   // textes demandés que la langue n'a pas (pour les o
 const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // {0}, {1}… reçoivent les valeurs. Dans une traduction, {0^} met une majuscule à la valeur (« {0^} tee » → « White tee »).
 const val=(s,v)=>v.length?s.replace(/\{(\d+)(\^?)\}/g,(m,i,M)=>+i<v.length?(M?maj(String(v[i])):String(v[i])):m):s;
+// l'apostrophe du joueur est courbe. Le code français et les clés des langues gardent la droite, plus simple à taper : elle change à l'affichage
+const apos=s=>s.replace(/(\p{L})'(?=[\p{L}\d{<«])/gu,'$1’');
 // en français, « : ; ? ! » et les guillemets restent collés à leur mot : ils ne passent jamais seuls à la ligne
-const colle=s=>s.replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0');
+const colle=s=>apos(s).replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0');
 // la traduction du texte rangé sous la clé k, sinon « sinon »
 const mot=(k,sinon)=>{if(!D)return colle(sinon);const t=D[k];if(typeof t==='string')return t;manques.add(k);return sinon;};
 // accord avec un nombre. En français : pluriel à partir de 2. Ailleurs la langue donne ses formes, [une, plusieurs] ou {one,few,many,other}
@@ -77,7 +79,7 @@ const morceau=s=>{const m=N.mots||{},
 const phrase=s=>{const t=D[s];if(typeof t==='string')return t;
   for(const g of N?N.re:[]){const m=g.re.exec(s);if(m)return g.t.replace(/\{(\d+)\}/g,(x,i)=>morceau(m[+i+1]||'')).replace(/'/g,'’');}
   manques.add(s);return s;};
-const note=s=>{if(!D)return s;const t=D[s];return typeof t==='string'?t:phrases(s).map(phrase).join(' ');};
+const note=s=>{if(!D)return apos(s);const t=D[s];return typeof t==='string'?t:phrases(s).map(phrase).join(' ');};
 
 /* ---------- les textes écrits en dur dans la page (balises fixes de index.html, texte posé par le CSS) ---------- */
 const ATTRIBUTS=['aria-label','title','placeholder','alt'];
@@ -103,8 +105,13 @@ window.TeeL={
     document.documentElement.lang=code;},
   // traduit, une fois, les textes fixes de la page : chaque texte entre deux balises et les attributs lus par le joueur.
   // data-tc="sens" sur une balise donne le sens d'un mot qui en a plusieurs ; translate="no" met une balise à l'abri.
-  page(racine){if(!D)return;
+  // En français, seules les apostrophes changent.
+  page(racine){
     const w=document.createTreeWalker(racine||document.body,5,{acceptNode:n=>n.nodeType===1&&(/^(script|style)$/i.test(n.nodeName)||n.getAttribute('translate')==='no')?2:1});
+    if(!D){for(let n=w.nextNode();n;n=w.nextNode()){
+        if(n.nodeType===3){if(n.nodeValue.includes("'"))n.nodeValue=apos(n.nodeValue);}
+        else for(const a of ATTRIBUTS){const v=n.getAttribute(a);if(v&&v.includes("'"))n.setAttribute(a,apos(v));}}
+      return;}
     for(let n=w.nextNode();n;n=w.nextNode()){
       if(n.nodeType===3){const s=n.nodeValue,k=propre(s);if(!LETTRES.test(k))continue;
         const c=n.parentNode.getAttribute&&n.parentNode.getAttribute('data-tc'),t=mot(c?k+'|'+c:k,null);
@@ -114,13 +121,15 @@ window.TeeL={
           const t=mot(c?k+'|'+c:k,null);if(t!=null)n.setAttribute(a,t);}}}
     css();},
   // La table des parcours reste en français : c'est avec elle que le code range, compare et cherche (pays, région, golf).
-  // Seules ses notes « Sources », qui ne servent qu'à être lues, sont traduites sur place. Le reste se traduit là où il s'affiche.
-  parcours(C){if(!D)return C;
-    for(const id in C){const c=C[id];if(c.notes)c.notes=c.notes.map(note);}
+  // Seules ses notes « Sources », qui ne servent qu'à être lues, sont traduites sur place, et les noms prennent l'apostrophe courbe.
+  // Le reste se traduit là où il s'affiche.
+  parcours(C){
+    for(const id in C){const c=C[id];if(c.notes)c.notes=c.notes.map(note);for(const k of ['name','short','full','sub'])if(c[k])c[k]=apos(c[k]);}
     return C;},
   // un nom de lieu de la table (pays, région, département) dans la langue du joueur : « Île Maurice » → « Mauritius ».
   // La plupart ne changent pas : seuls ceux de la liste « lieux » du fichier de langue sont traduits. Les noms de golfs et de villes restent.
-  nom:s=>{const t=N&&N.lieux?N.lieux[s]:null;return typeof t==='string'?t:s;},
+  nom:s=>{const t=N&&N.lieux?N.lieux[s]:null;return apos(typeof t==='string'?t:s);},
+  apos,
   // pour la recherche : les mêmes noms dans la langue du joueur, à ajouter au texte où l'on cherche (rien en français)
   noms:(...a)=>D?' '+a.map(s=>TeeL.nom(s)).join(' '):'',
   // le sous-titre d'un parcours, « Anglet · 18 trous · par 70 » : seul le nombre de trous se traduit (et « Par » prend sa majuscule en allemand)
