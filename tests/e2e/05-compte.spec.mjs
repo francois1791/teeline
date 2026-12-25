@@ -59,7 +59,7 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await expect(page.locator('#accBody')).toContainText('lea.martin@test.invalid');
   expect(faux.journal.emails, 'demande de code (aucun e-mail réellement envoyé)').toEqual(['lea.martin@test.invalid']);
   await page.locator('#accCode').fill('000000');
-  await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré. Redemande un code.');
+  await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré.');
   await page.locator('#accCode').fill('123456');
   await expect(page.locator('#accTl')).toHaveText('Réglages');
   await expect(page.locator('#accMoi')).toContainText('Profil');
@@ -164,7 +164,7 @@ test('serveur en panne : rien n\'est perdu, le compte affiche la partie en atten
   await page.waitForTimeout(4000);
   expect(await parties(faux, moi)).toEqual([]);
   await ouvrirReglages(page);
-  await expect(page.locator('#accBody')).toContainText(/1 partie en attente d'envoi/);
+  await expect(page.locator('#accBody')).toContainText(/1 partie en attente d’envoi/);
   faux.panne = false;
   // retour dans l'app (l'iPhone repasse l'app au premier plan) : nouvel essai
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));

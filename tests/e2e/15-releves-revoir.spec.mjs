@@ -86,7 +86,7 @@ test('un drapeau relevé par un contributeur, validé par le master, arrive chez
   await page.goto(`${CHEMIN}?golf=${id}`);
   await reprendre(page);
   await menuPartie(page, 'edit');
-  await expect(page.locator('#vipSh .vLn')).toContainText(/Posé (à l'instant|il y a)/);
+  await expect(page.locator('#vipSh .vLn')).toContainText(/Posé (à l’instant|il y a)/);
   sansErreur(journal);
   expect([...m.erreurs, ...j.erreurs], 'erreurs JavaScript des autres téléphones').toEqual([]);
   await m.ctx.close(); await j.ctx.close();

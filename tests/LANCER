@@ -1,5 +1,5 @@
-mac:e2e/35-idees-oeil-neuf.spec.mjs
-mac:e2e/39-tableau-score.spec.mjs
 mac:e2e/20-petit-ecran.spec.mjs
-mac:e2e/33-controle-152.spec.mjs
-mac:e2e/34-polices.spec.mjs
+mac:e2e/36-defauts-retenus.spec.mjs
+mac:e2e/41-troisieme-controle.spec.mjs
+mac:e2e/40-contexte-3d.spec.mjs
+mac:e2e/05-compte.spec.mjs
