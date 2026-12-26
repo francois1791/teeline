@@ -434,7 +434,7 @@ final class Enregistreur: NSObject, ObservableObject {
         }
         dossier = nil
         let n = reponses
-        DispatchQueue.main.async { self.enCours = false; self.message = (n > 0 ? "\(n) balles notées. " : seance.compteur ? "\(compte.total) balles. " : "") + "Envoi vers l'iPhone…" }
+        DispatchQueue.main.async { self.enCours = false; self.message = (n > 0 ? "\(n) balles notées. " : self.seance.compteur ? "\(self.compte.total) balles. " : "") + "Envoi vers l'iPhone…" }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
             self.compterAEnvoyer()
             guard !self.enCours, self.aEnvoyer > 0 else { return }
