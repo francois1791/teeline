@@ -46,8 +46,9 @@ export async function client(){
 export const rafraichir=()=>refresh();
 // invité d'une partie à plusieurs (connexion anonyme) : en se connectant, il garde ses parties
 const anon=()=>!!user?.is_anonymous;
-async function refresh(){
-  const c=await client();
+// voulu : le joueur se déconnecte lui-même, ou supprime son compte. Ce n'est pas une connexion perdue.
+async function refresh(voulu){
+  const c=await client(),avant=profilLocal();
   const {data}=await c.auth.getSession(),u=data?.session?.user||null;
   // une connexion se renouvelle toutes les heures ; sans réseau, la bibliothèque répond « aucune session » mais la garde.
   // Le joueur n'est pas déconnecté pour autant : on garde ce qu'on sait, sinon sa partie quitterait l'écran en plein parcours.
@@ -72,8 +73,11 @@ async function refresh(){
         else if(!p.contributeur&&!u.is_anonymous){const y=await c.from('candidatures').select('statut,cree_le').eq('auteur',u.id).maybeSingle();if(!y.error)cd=y.data;}}),
       sur(async()=>{if(PASSKEY&&c.auth.passkey){const y=await c.auth.passkey.list();k=y.data||[];}})]);
   }else setProfilLocal(null);
+  // perdue : ce téléphone tenait un membre pour connecté, et le serveur n'en veut plus (connexion refusée ou retirée ailleurs). La page le dit si une partie quitte l'écran.
+  const perdue=!u&&!!avant&&!avant.anon&&voulu!==true;
+  try{if(perdue)localStorage.setItem('tee.perdue','1');else if(u||voulu===true)localStorage.removeItem('tee.perdue');}catch(e){} // noté dans le téléphone : la page peut ne pas encore écouter, ou ne montrer l'écran de départ que plus tard
   user=u;prof=p;keys=k;rel=r;nRet=nr;nCand=nc;cand=cd;lu=true;
-  dispatchEvent(new CustomEvent('tee:compte'));
+  dispatchEvent(new CustomEvent('tee:compte',{detail:{perdue}}));
 }
 // nouveau membre : un pseudo tiré de son e-mail, modifiable ensuite. L'adresse de relais d'Apple (« Masquer mon adresse », deux domaines) n'en donne pas.
 async function nommer(c){if(!user||anon()||prof?.pseudo)return;const m=user.email||mail;
@@ -395,7 +399,7 @@ function brancher(b){
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
-  on('accOut',()=>act(async()=>{const c=await client(),{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});view='';await refresh();}));
+  on('accOut',()=>act(async()=>{const c=await client(),{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});view='';await refresh(true);}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
   on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({retour:auProfil,joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
   on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves(auProfil);fermer(true);}));
@@ -446,7 +450,7 @@ function brancher(b){
     if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const dt=$('accDelTx'),ok=()=>(dt.value||'').trim().toUpperCase()===tt('SUPPRIMER');if(dt)dt.oninput=()=>{$('accDelOk').disabled=!ok();};
   on('accDelOk',()=>act(async()=>{if(!ok())return;const c=await client(),pomme=user?.app_metadata?.providers?.includes('apple');const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
-    const id=user?.id;await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh();rendreParties(id);good=true;
+    const id=user?.id;await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh(true);rendreParties(id);good=true;
     // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
     msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }

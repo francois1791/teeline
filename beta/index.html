@@ -972,10 +972,10 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .home .hAll .hRow.hPc{height:48px;padding-left:16px;box-shadow:inset 2px 0 0 var(--ik)}
 .home .hRow.hPc.in{margin-left:16px;width:calc(100% - 16px)}.home .hRow.hPc.in2{margin-left:32px;width:calc(100% - 32px);padding-left:16px}
 @media (prefers-reduced-motion:reduce){.hRow.hGf .hV svg{transition:none}}
-/* favoris : l'étoile attend sous la ligne, à droite */
+/* favoris : l'étoile attend hors de la ligne, derrière son bord droit ; elle entre quand on glisse (armFav) */
 .hFw{position:relative;overflow:hidden}
 .hFw>.hRow{background:var(--pp)!important;touch-action:pan-y;z-index:1}
-.hFx{position:absolute;right:0;top:0;bottom:1px;width:56px;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:grid;place-items:center}
+.hFx{position:absolute;right:0;top:0;bottom:1px;width:56px;z-index:2;transform:translateX(56px);min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:grid;place-items:center}
 .home .hRow>.hEt{justify-content:center;padding:0;color:var(--ik)}
 /* 21 déc. · téléphone du golf à la place des km (hors « Près de toi ») */
 .home .hRow>.hTel{justify-content:center;padding:0;color:var(--mu);transition:background .18s ease-out,color .18s ease-out}
@@ -2297,7 +2297,10 @@ function pickCourse(){return new Promise(res=>{
   function armFav(T){T.querySelectorAll('.hRow[data-g]').forEach(row=>{const id=row.dataset.g,w=document.createElement('div');w.className='hFw';row.parentNode.insertBefore(w,row);
     const x=document.createElement('button');x.type='button';x.className='hFx';x.tabIndex=-1;const est=favoris().includes(id);x.innerHTML=ETOILE(est);x.setAttribute('aria-label',est?tt('Retirer des favoris'):tt('Ajouter aux favoris'));
     w.appendChild(x);w.appendChild(row);let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
-    const mettre=(v,anim)=>{row.style.transition=anim&&!calme()?'transform .22s cubic-bezier(.2,.7,.2,1)':'none';row.style.transform=v?`translateX(${v}px)`:'';};
+    /* 25 déc. · la ligne ne part plus vers la gauche (le nom du parcours sortait de l'écran) : elle se resserre par la droite, son nom reste à sa place,
+       et l'étoile entre par le bord droit, au même pas. Tirée vers la droite, la ligne résiste comme avant. v : de 0 (fermée) à -56 (ouverte) */
+    const mettre=(v,anim)=>{const t=anim&&!calme()?' .22s cubic-bezier(.2,.7,.2,1)':'';row.style.transition=t?`transform${t},padding-right${t}`:'none';x.style.transition=t?`transform${t}`:'none';
+      row.style.transform=v>0?`translateX(${v}px)`:'';row.style.paddingRight=v<0?`${-v}px`:'';x.style.transform=`translateX(${Math.max(0,56+Math.min(0,v))}px)`;};
     const ouvrir=o=>{w.classList.toggle('open',o);x.tabIndex=o?0:-1;mettre(o?-56:0,true);if(o)T.querySelectorAll('.hFw.open').forEach(a=>{if(a!==w)a._ferme();});};w._ferme=()=>ouvrir(false);
     row.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;pid=e.pointerId;base=w.classList.contains('open')?-56:0;});
     row.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const ex=e.clientX-x0,ey=e.clientY-y0;
@@ -2414,7 +2417,7 @@ function pickCourse(){return new Promise(res=>{
       annule(){window.teeAttente=null;sansVoile();pk.hidden=true;pk.classList.remove('busy');pk.removeAttribute('aria-busy');}};}
   /* 3D · La table s'ouvre : le haut monte, le bas descend, la ligne touchée s'efface ; derrière, la carte est déjà prête */
   function tableOuvre(row){
-    if(calme()){pk.hidden=true;return;}
+    if(calme()){pk.hidden=true;direPerdu();return;}
     const m=morceaux(row);pk.hidden=true;
     const E={duration:460,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
     m.haut.animate([{transform:'none'},{transform:`translateY(${-m.t}px)`}],E);
@@ -2422,7 +2425,7 @@ function pickCourse(){return new Promise(res=>{
     m.ligne.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});
     const v=document.getElementById('view');
     if(v){v.style.transformOrigin=`50% ${Math.round((m.t+m.b)/2)}px`;v.animate([{transform:'scale(.96)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.7,0,.2,1)'});}
-    setTimeout(()=>enlever(m),560);}
+    setTimeout(()=>{enlever(m);direPerdu();},560);}
   /* retour d'un parcours : la table se referme sur la ligne qu'on avait ouverte */
   draw();
   /* connexion, déconnexion : la partie en cours et « Statistiques » suivent le compte. Tout se passe dans les réglages, par-dessus l'accueil :
@@ -3035,9 +3038,21 @@ const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.part
    Celle qui a joué en dernier a raison ; l'autre reprend sa partie, au lieu d'écrire l'ancienne par-dessus et de perdre des coups. */
 function suivre(){if(REV||!G)return;const g=load();if(!g||!(g.vu>(G.vu||0)))return;
   G=g;G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(mode==='game'){if(MES.on)mesCloseNow();showHole();}}
-function majReprendre(){if(REV)return;suivre();if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;sheet.hidden=true;showMenu();}return;}
+/* Le serveur ne veut plus de la connexion du membre (compte.js, « perdue ») : sa partie quitte l'écran, mais reste dans le téléphone et revient quand il se reconnecte.
+   On le lui dit, au lieu de revenir à l'écran de départ sans un mot (25 déc.). Le refus peut arriver pendant le chargement, ou sous l'accueil :
+   on s'en souvient (perdu) et on le dit dès que l'écran de départ d'un parcours qui garde une telle partie est découvert. */
+/* Une connexion perdue (le serveur l'a refusée) : compte.js la note dans le téléphone (« tee.perdue »), car son signal peut partir avant que cette page n'écoute.
+   On le dit une fois, quand l'écran de départ est vraiment sous les yeux du joueur et que sa partie y est cachée. */
+const gardee=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.owner&&!g.fin&&!partieVisible(g)?g:null;}catch(e){return null;}}; // la partie d'un compte, cachée tant qu'il n'est pas reconnecté
+const cachee=()=>!!gardee();
+function direPerdu(){const r=document.getElementById('acc');
+  try{if(mode!=='menu'||mCache()||(r&&!r.hidden)||!localStorage.getItem('tee.perdue')||!cachee())return;localStorage.removeItem('tee.perdue');}catch(e){return;}
+  toast(tt('Connexion perdue. Ta partie est gardée.'),tt('Me reconnecter'),()=>import('./compte.js').then(m=>m.devenirMembre()));} // le bouton ouvre « Se connecter » ; reconnecté, la partie revient sur l'écran de départ (majReprendre)
+{const r=document.getElementById('acc');if(r)new MutationObserver(direPerdu).observe(r,{attributes:true,attributeFilter:['hidden']});} // les réglages ouverts par-dessus : la phrase attend qu'ils se ferment
+function majReprendre(){if(REV)return;suivre();
+  if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;sheet.hidden=true;showMenu();}return;}
   if(mode==='menu'){G=load();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
-addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
+addEventListener('tee:compte',()=>{purgeInvites();majReprendre();direPerdu();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(mode==='menu')majReprendre();else suivre();});
 addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
   else if(e.newValue===null){if(mode==='game'&&G){G=null;showMenu();}}else suivre();}); // null : la partie a été quittée dans l'autre fenêtre
@@ -3062,14 +3077,17 @@ function camMenu(){const v=menuView();if(!camMenu.ok||reduce){camMenu.ok=1;CT.on
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
 function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow();const first=!camMenu.ok;setMode('menu');controls.enabled=false;shotGrp.clear();selShot=-1;shotBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
-  menuUI();fitView();camMenu();if(first||reduce){unfade(menuEl);unfade(mTop);}else{fade(menuEl,false,0);fade(mTop,false,0);fade(menuEl,true,160,260);fade(mTop,true,160,260);}}
+  menuUI();fitView();camMenu();if(first||reduce){unfade(menuEl);unfade(mTop);}else{fade(menuEl,false,0);fade(mTop,false,0);fade(menuEl,true,160,260);fade(mTop,true,160,260);}direPerdu();}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
 const fermerFeuille=teeFermer,confirmBox=teeConfirme;
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
 function newGame(){auDoigt=false;G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
-startB.onclick=()=>{const old=load();if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
-  confirmBox(tt('Nouvelle partie'),`${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?','Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?',h)} ${lostTxt(old)}`,old.owner?tt('Oui, recommencer'):tt('Oui, effacer et recommencer'),newGame);}else newGame();};
+/* Une partie gardée d'un compte déconnecté (connexion perdue, ou « Se déconnecter ») est cachée : load() ne la voit pas, et « Départ » la remplaçait sans rien dire.
+   La même question « Nouvelle partie » se pose donc pour elle aussi, en disant ce qui attend et ce qu'on perd (francois, 25 déc. : « Question et « Me reconnecter » »). */
+startB.onclick=()=>{const old=load(),att=old?null:gardee(),g=old||att;if(g&&!g.fin&&Object.keys(g.strokes||{}).length){const [h,n]=gameInfo(g);
+  confirmBox(tt('Nouvelle partie'),att?ttn(n,'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.','Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.',h)
+    :`${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?','Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?',h)} ${lostTxt(old)}`,g.owner?tt('Oui, recommencer'):tt('Oui, effacer et recommencer'),newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
 for(const b of [startB,resumeB]){const f=b.onclick;b.onclick=e=>{if(b.classList.contains('go'))return;b.classList.add('go');
   setTimeout(()=>{try{f.call(b,e);}finally{setTimeout(()=>b.classList.remove('go'),450);}},reduce?0:300);};}
@@ -3211,7 +3229,8 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
   if(demoOn&&!auDoigt&&!sh.length){toast(tt('Touche la carte pour placer ta balle.'));return;}
   if(!force&&!sh.length&&dd<10){toast(tt("Tu es encore au départ. Marque la balle là où elle s'est arrêtée."),tt('Enregistrer quand même'),()=>addShot(true));return;}
-  if(!force&&sh.length&&dd<5){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
+  // près du drapeau (la glissière dit « dans le trou » ou « encore un coup »), deux putts sont à moins de 5 m l'un de l'autre : la question ne se pose plus (25 déc.)
+  if(!force&&sh.length&&dd<5&&!piste.pres){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
   sh.push([...pos,'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
 /* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant) */
@@ -4015,8 +4034,9 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
     x=(meV.x+1)/2*innerWidth;y=(1-meV.y)/2*VH;on=meV.z<1&&x>-40&&x<innerWidth+40&&y>-40&&y<VH+40;}
   if(on!==meOn){meOn=on;meR.classList.toggle('on',on);}
   if(on&&(Math.abs(x-meX)>.3||Math.abs(y-meY)>.3)){meX=x;meY=y;meR.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;}}
-{const l=document.getElementById('load');if(window.teeAttente)l.remove(); // 4A : rien entre l'accueil et la carte
- else{l.classList.add('out');setTimeout(()=>l.remove(),520);}}
+{const l=document.getElementById('load'),fini=()=>{l.remove();direPerdu();}; // l'écran de départ est découvert : c'est là qu'on dit une connexion perdue
+ if(window.teeAttente)fini(); // 4A : rien entre l'accueil et la carte
+ else{l.classList.add('out');setTimeout(fini,520);}}
 /* ---------- revoir une partie sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
