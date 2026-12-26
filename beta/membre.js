@@ -135,7 +135,7 @@ function lesRecords(v){
   if(r.b9!=null)R.push([tt('Meilleure carte 9 trous'),sg(r.b9)]);
   if(r.drive!=null)R.push([tt('Plus long drive'),TeeU.f(r.drive)]);
   if(r.putt>=1)R.push([tt('Plus long putt rentré'),TeeU.f(r.putt)]);
-  R.push([tt('Birdies ou mieux'),nf(r.birdies)]);if(r.serie>1)R.push([tt('Pars d’affilée'),nf(r.serie)]);
+  R.push([tt('Birdies ou mieux'),nf(r.birdies)]);if(r.serie>1)R.push([tt('Pars ou mieux d’affilée'),nf(r.serie)]); // la série compte les trous au par ou mieux : le mot le dit, comme « Birdies ou mieux » (26 déc.)
   return tableau(tt('Records'),R);}
 
 /* ---------- 3 · jeu ---------- */
@@ -157,7 +157,7 @@ function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i
 /* ---------- 4 · départs et approches ---------- */
 function departs(v){
   const s=stats(v.tw),A=s.drives;if(!A.length)return '';
-  const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=cent([g,A.filter(t=>t.fw).length,dr,perdu]);
+  const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=[g,A.filter(t=>t.fw).length,dr,perdu].map(x=>pc(x/A.length*100)); // chaque part arrondie pour elle-même : « Fairway » dit ici le même chiffre que « Fairways » dans le Jeu (83 %, et non 84 pour faire cent)
   let h=`<div class="mbG">${grand(q[0],tt('Gauche'))}${grand(q[1],tt('Fairway'))}${grand(q[2],tt('Droite'))}${perdu?grand(q[3],tt('Perdues')):''}</div>`;
   if(!B.length)return h;
   // hauteur = distance ; largeur = le fairway ramené à une largeur commune, puis les mètres après son bord
