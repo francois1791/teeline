@@ -680,5 +680,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - « Découvrir » suit : le mot du tableau grandit aussi dans les dessins (`tableau()` de `decouvrir-toile.js`).
   - Laissé tel quel, pas demandé : quelques villes longues finissent encore par « … » sous le nom du golf (5 à 393 points, 13 à 320).
   - Aucun texte nouveau.
-  - Essais : `tests/e2e/46-lot-165-trois-corrections-du-controle.spec.mjs`, 19 essais. Sur la v186, 18 échouent ; le dix-neuvième vérifie ce qui ne change pas (la forme serrée). Pas essayé : un vrai iPhone, VoiceOver réel, Safari.
+  - Essais : `tests/e2e/46-lot-165-trois-corrections-du-controle.spec.mjs`, 19 essais. Sur la v186, 18 échouent ; le dix-neuvième vérifie ce qui ne change pas (la forme serrée). Avec `30`, `39`, `45` et les essais de la liste dans `01`, `17`, `20`, `35`, `37` et `41`, sans rien y changer : 78 essais bons dans Chromium, sur la version fusionnée avec le lot 164. Pas essayé : un vrai iPhone, VoiceOver réel, Safari.
   - Cache v188. App principale pas encore basculée.
