@@ -116,6 +116,7 @@ test('sur un grand iPhone rien ne change : la page ouverte a la hauteur de l\'é
 });
 
 test.describe('le retour du pouce sur une page descendue', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'les doigts simulés n\'existent que dans Chromium');
   test('le titre que le fondu cache rentre avec les lignes, son point avec lui ; tant que son point tient la corde, il reste', async ({ page, journal }) => {
     await anime(page); await ouvrirAccueil(page); await page.waitForTimeout(900);
     await mot(page, 'Parcours').click(); await expect(page.locator('#pickAll')).toBeVisible(); await page.waitForTimeout(1300);

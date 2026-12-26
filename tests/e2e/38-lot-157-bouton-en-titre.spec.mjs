@@ -68,7 +68,7 @@ for (const calme of [true, false]) test(`${calme ? 'moins d\'animations' : 'anim
       await expect(page.getByRole('heading', { level: 1, name: nom, exact: true }), 'un titre pour VoiceOver, pas un bouton').toBeVisible();
       await expect(page.locator(`#${id}`).getByRole('button', { name: nom, exact: true })).toHaveCount(0);
       expect(await page.locator(`#${id} .hTi`).evaluate(e => getComputedStyle(e).cursor), 'rien ne dit qu\'il se touche').not.toBe('pointer');
-      await expect(rond).toBeVisible(); const r = await creme(rond, 'le rond retour');
+      await expect(rond).toBeVisible(); await expect.poll(async () => (await allure(rond)).l, 'le rond a fini de grossir (il dépasse un peu sa taille, puis revient)').toBe(44); const r = await creme(rond, 'le rond retour');
       expect([r.l, r.h], 'un rond de 44 points').toEqual([44, 44]); expect(r.x + r.l, 'dans le coin, à gauche du titre').toBeLessThanOrEqual(t.x); expect(r.y + r.h, 'au-dessus du titre').toBeLessThan(t.y);
       await expect(rond).toHaveAttribute('aria-label', 'Retour · Accueil');
       await expect.poll(() => logo(page), 'une page n\'a pas de logo, ni pour l\'œil ni pour VoiceOver').toBe('hidden');
