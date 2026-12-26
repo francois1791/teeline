@@ -1,5 +1,2 @@
-webkit:e2e/43-lot-161-tour-complet.spec.mjs
-e2e/43-lot-161-tour-complet.spec.mjs
-e2e/04-partie.spec.mjs
-e2e/14-penalites.spec.mjs
-e2e/16-chiffres.spec.mjs
+webkit:e2e/41-troisieme-controle.spec.mjs
+mac:e2e/43-lot-161-tour-complet.spec.mjs e2e/37-lot-156-trois-corrections.spec.mjs

@@ -51,9 +51,12 @@ for (const [l, h] of [[320, 568], [393, 852]]) test.describe(`${l} × ${h}`, () 
     if (await page.locator('#accSac').count()) { await page.locator('#accSac').click(); await page.waitForTimeout(500); await photo(page, `${l}-sac`); const n = await page.locator('.accSac button').count(); for (let i = 0; i < n; i++) { await page.locator('.accSac button').nth(i).evaluate(e => e.scrollIntoView({ block: 'center' })); assez(await zone(page, '.accSac button', i), 'club ' + i); }
       expect.soft(await page.evaluate(() => document.querySelector('#acc').scrollWidth <= innerWidth)).toBe(true); } else console.log('pas de sac');
   });
-  test('GPS imprécis en ambre, Mesurer et Découvrir sous le doigt', async ({ page }) => {
+  test('Découvrir sous le doigt', async ({ page }) => {
     await page.goto(CHEMIN); await page.locator('#pickList [data-act="dec"], #pickList .hL').last().click(); await page.waitForTimeout(700);
     if (await page.locator('.dGar button').count()) { for (const i of [0, 1]) { await page.locator('.dGar button').nth(i).scrollIntoViewIfNeeded(); assez(await zone(page, '.dGar button', i), 'Garder, Cacher'); } await photo(page, `${l}-garder`); } else console.log('pas de question Garder');
+  });
+  // à part : après l'accueil, le Safari d'essai ne suit plus les points GPS inventés ; ici le parcours s'ouvre directement
+  test('GPS imprécis en ambre, Mesurer sous le doigt', async ({ page }) => {
     await ouvrirParcours(page, 'phare'); await demarrerPartie(page); await gps(page, versLatLon('phare', P[3]), 18); await page.waitForTimeout(900);
     console.log(l, 'GPS', await page.locator('#gTagG').evaluate(e => [e.className, e.innerText, getComputedStyle(e.querySelector('i')).borderColor])); await photo(page, `${l}-gps`);
     await gps(page, versLatLon('phare', P[4]), 4); await page.waitForTimeout(400); await menuPartie(page, 'mesure'); await page.waitForTimeout(800); for (let i = 0; i < 3; i++) assez(await zone(page, '#mesSeg button', i), 'Mesurer ' + i);
