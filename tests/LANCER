@@ -1,2 +1,3 @@
-webkit:e2e/41-troisieme-controle.spec.mjs
-mac:e2e/43-lot-161-tour-complet.spec.mjs e2e/37-lot-156-trois-corrections.spec.mjs
+webkit:e2e/99-sonde.spec.mjs
+webkit:e2e/38-lot-157-bouton-en-titre.spec.mjs
+mac:e2e/38-lot-157-bouton-en-titre.spec.mjs e2e/37-lot-156-trois-corrections.spec.mjs e2e/20-petit-ecran.spec.mjs

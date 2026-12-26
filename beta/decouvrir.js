@@ -50,14 +50,16 @@ function style(){
   s.textContent=CSS+`#pick.home{overflow-anchor:none}
 #pick.home:has(#pickDec:not([hidden])){scrollbar-width:none}#pick.home:has(#pickDec:not([hidden]))::-webkit-scrollbar{display:none}
 .home .hDec .dC,.home .hDec .dU{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
-.home .hDec .dC{padding:13px 0!important;font:600 26px/1.1 Newsreader,Georgia,serif!important}
+.home .hDec .dC{padding:7px 0!important;font:600 calc(var(--tB) - 1px)/52px var(--sf)!important}
+.hDec .dC>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
+.hDec .dC:active>span{background:var(--ba)}
 .home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 Newsreader,Georgia,serif!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
-.home .hDec.clos .dC{padding:calc((clamp(54px,(100vh - 352px)/3,113px) - 28.6px)/2) 0!important}
+.home .hDec.clos .dC{padding:calc((clamp(66px,(100vh - 352px)/3,113px) - 52px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
-.hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 84px);pointer-events:none;clip-path:inset(0 0 0 100%)}
+.hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 140px);pointer-events:none;clip-path:inset(0 0 0 100%)} /* sous le titre, qui tient toute la largeur (son bas est à 128) */
 .hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
 /* pendant qu'un sujet s'ouvre ou se ferme (pas une catégorie : ses mots se rapprochent, l'un couperait l'autre), les lignes du dessous sont pleines : sur iPhone elles vont un peu plus vite que la découpe, et on lisait deux textes l'un sur l'autre */
 .home .hDec.gl .dC,.home .hDec.gl .dU,.home .hDec.gl .dGar{background:var(--pp)!important}.hDec .dOuv .dS{border:0;background:none}
@@ -67,7 +69,7 @@ function style(){
 .hDec .dT p{margin:14px 0 0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
 .hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
 .hDec .dFinS{height:34px}
-.hDec .dC:focus-visible,.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}
+.hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}.hDec .dC:focus-visible{outline:0}.hDec .dC:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
 .home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:54px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:27px!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:600 17px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
@@ -109,15 +111,18 @@ const place=d=>{const b=[...d.querySelectorAll('.dU[aria-expanded="true"]')].fin
 function basculer(b){
   if(finir)finir();
   const pk=$('pick'),d=$('pickDec'),bi=d.querySelector('.dBi'),cat=b.classList.contains('dC'),etait=d.classList.contains('clos'),ouvrirB=b.getAttribute('aria-expanded')!=='true',net=calme();
-  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.filM,.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,mot=e=>haut(e.classList.contains('dC')?e.firstElementChild:e),avant=new Map(lignes().map(e=>[e,mot(e)])),b0=place(d); // une catégorie est plus haute quand tout est fermé : c'est son mot qui glisse, pas son cadre
+  const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,mot=e=>haut(e.classList.contains('dC')?e.firstElementChild:e),avant=new Map(lignes().map(e=>[e,mot(e)])),b0=place(d); // une catégorie est plus haute quand tout est fermé : c'est son mot qui glisse, pas son cadre
   // ce qui se ferme : la catégorie ouverte avec tout ce qu'elle contient, ou le sujet ouvert
   const ferme=[...d.querySelectorAll(cat?'.dC[aria-expanded="true"]':'.dU[aria-expanded="true"]')].map(v=>{const z=zone(v),q=z.getBoundingClientRect();return {v,z,y:q.top,h:q.height};}),vieilles=scenes;scenes=[];
   vieilles.forEach(({s,oeil})=>{if(oeil)oeil.disconnect();s.arreter();});const jeter=()=>vieilles.forEach(({s})=>s.enlever());if(net)jeter();
   ferme.forEach(({v,z,h})=>{plier(v,false);if(!net){z.classList.add('part');z.style.cssText=`top:${v.offsetTop+v.offsetHeight}px;left:${v.offsetLeft}px;width:${v.offsetWidth}px;height:${h}px`;}});
   if(ouvrirB){plier(b,true);if(!cat)lancerScene(zone(b),net?0:DUREE-60);}
   const clos=!d.querySelector('.dC[aria-expanded="true"]');d.classList.toggle('clos',clos);jouerOuv();
-  // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut
-  const y=haut(b)+pk.scrollTop,but=cat?96:84,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
+  // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut.
+  // « Près du haut » se compte depuis le rond retour, qui reste à l'écran (tS : son haut, sous l'heure et la batterie de l'iPhone) : le mot touché se pose
+  // juste sous le fondu du haut de page, et ce qui est au-dessus de lui est tout entier caché derrière. Le premier sujet d'une catégorie garde son bouton au-dessus de lui
+  const tS=pk.querySelector('.hHd').offsetTop,chef=!cat&&d.querySelector('.dC[aria-expanded="true"]'),tete=chef&&zone(chef).querySelector('.dU')===b?chef:b;
+  const y=haut(tete)+pk.scrollTop,but=tS+61,fond=cat&&ouvrirB?zone(b).getBoundingClientRect().bottom+pk.scrollTop:0;
   pk.scrollTop=ouvrirB?(cat&&fond<innerHeight-24?0:y-but):Math.min(pk.scrollTop,Math.max(0,y-but));
   const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.remove('gl');d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
   if(net){range();return;}
@@ -136,13 +141,13 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
-    d.querySelectorAll('.hAllX,.filF,.filM').forEach(b=>b.onclick=fermer);
+    d.querySelectorAll('.hAllX,.filF').forEach(b=>b.onclick=fermer);
     d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));b.dataset.gar==='0'?ranger():fermer();}); // l'accueil se redessine dessous, puis la page se ferme
     const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
     poserOuv();return d;},
     ms=>{d.querySelector('.dOuv').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:ms+100,easing:DOUX,fill:'backwards'});sortir(d.querySelectorAll('.dC,.dGar'),ms,70);});}
 
-RENTRE.pickDec=()=>[...$('pickDec').children].filter(e=>!/hTi|filR|filM/.test(e.className)); // la balle orange aussi
+RENTRE.pickDec=()=>[...$('pickDec').children].filter(e=>!/hTi|filR/.test(e.className)); // la balle orange aussi
 export function fermer(net){
   const pk=$('pick'),d=$('pickDec');if(!pk||!d||d.hidden||net!==true&&pk.classList.contains('busy'))return;if(finir)finir();d.classList.remove('loin');
   fermerPage(d,net===true,RENTRE.pickDec(),motAccueil,()=>{pk.classList.remove('all');quitterScene();if(ouv){ouv.enlever();ouv=null;}d.hidden=true;d.innerHTML='';pk.scrollTop=0;});}

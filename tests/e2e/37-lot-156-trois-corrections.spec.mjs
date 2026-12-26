@@ -197,6 +197,7 @@ test('24 : après la phrase, « Départ » pose la question avant de remplacer l
   await q.locator('#cfmNo').click(); await expect(q).toBeHidden();
   await expect(page.locator('body'), '« Annuler » : on reste sur l\'écran de départ').toHaveClass(/\bmenu\b/);
   expect((await gardee(page))?.id, 'et la partie gardée est toujours là').toBe(m.g.id);
+  await expect(page.locator('#start')).not.toHaveClass(/\bgo\b/); // un double toucher sur « Départ » ne compte qu'une fois : sur un Mac rapide, l'essai allait plus vite que ces 0,45 seconde
   await page.locator('#start').click(); await expect(q).toBeVisible(); await q.locator('#cfmOk').click();
   await expect(page.locator('body'), '« Oui, recommencer » : la nouvelle partie démarre').toHaveClass(/\bgame\b/, { timeout: 30000 });
   const e = await gardee(page); expect(e.id, 'une autre partie').not.toBe(m.g.id); expect(e.owner ?? null, 'sans compte').toBeNull();
