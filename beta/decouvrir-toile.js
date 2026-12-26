@@ -111,7 +111,10 @@ export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arron
 // l'étiquette du haut, qui se déroule depuis la gauche
 export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
   cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){{const v=q.rond==='vide',o=q.rond==='creux';rond(g+4.5,y+h/2,o?3.9:4.3,v||o?null:q.rond,v?'#8f897b':o?'#d99a2b':q.rond,o?2.2:1.4);};g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
-export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
+export const BT='#f7f2e4'; // le bouton clair de l'app : crème (--bt)
+// son ombre légère (--ob), pour un bouton de l'accueil ou un titre : ce que f dessine la reçoit
+export const ombre=f=>{const g=toile();g.save();g.shadowColor='rgba(43,42,38,.16)';g.shadowBlur=8;g.shadowOffsetY=1;f();g.restore();};
+export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,BT);for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
 // il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup) : le mot du geste s'écrit alors à côté de la distance.
 // note (0 à 1) : « coup noté » et le rond « Annuler », dont l'anneau se vide (reste, de 1 à 0) ; la piste reste libre. tab : le tableau de score, à droite de la distance
