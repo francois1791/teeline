@@ -1,3 +1,2 @@
-mac:e2e/39-tableau-score.spec.mjs e2e/42-reveil.spec.mjs e2e/40-contexte-3d.spec.mjs
-mac:e2e/36-defauts-retenus.spec.mjs e2e/41-troisieme-controle.spec.mjs e2e/20-petit-ecran.spec.mjs
-e2e/42-reveil.spec.mjs
+webkit:e2e/37-lot-156-trois-corrections.spec.mjs
+mac:e2e/39-tableau-score.spec.mjs e2e/42-reveil.spec.mjs e2e/40-contexte-3d.spec.mjs e2e/36-defauts-retenus.spec.mjs e2e/41-troisieme-controle.spec.mjs
