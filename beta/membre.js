@@ -31,12 +31,15 @@ let D=null,L=317,tour=0,sig='',tirage=0;   // les parties lues, la largeur utile
 const NEUF=()=>({ouv:[],tous:false,golf:null,n:null,partie:null,toutes:false,jeu:null,club:null,gt:null,trou:{},menu:null}),V=NEUF();
 const moi=()=>{const p=profilLocal();return p&&!p.anon?p:null;};
 const page=()=>$('pickMb');
+// l'écart, les pénalités et les coups par tour se comptent sur 9 trous si on n'a que des parties de neuf trous, sur 18 sinon ; la page dit toujours lequel
+let BASE=18;const surN=()=>tt('sur {0} trous',BASE),e18=p=>p.e18*BASE/18;
 // ce que montre le filtre : G toutes les parties du parcours choisi, F celles qui comptent (neuf trous joués ou plus), S la saison (douze mois), W la fenêtre
 function vue(){
   const G=D.parties.filter(p=>!V.golf||p.cid===V.golf),N=G.filter(p=>p.e18!=null),F=N.length?N:G.filter(p=>p.finis.length),an=Date.now()-365*864e5;
   const S=F.filter(p=>+new Date(p.date)>=an),choix=[5,10,20].filter(n=>n<F.length);if(S.length&&S.length<F.length)choix.push('an');choix.push('tout');
   let n=V.n??5;if(!choix.includes(n))n='tout';
   const W=n==='tout'?F:n==='an'?S:F.slice(-n),T=P=>P.flatMap(p=>p.trous);
+  BASE=F.length&&F.every(p=>p.finis.length<=9)?9:18;
   return {G,F,S:n==='tout'?F:S.length?S:F,W,n,choix,tw:T(W),ts:T(n==='tout'?F:S.length?S:F),tf:T(F)};
 }
 const nomN=(n,k)=>n==='tout'?(k<=5?ttn(k,'{n} partie','{n} parties'):tt('Toutes')):n==='an'?tt('Saison'):ttn(n,'{n} partie','{n} parties');
@@ -89,14 +92,14 @@ function filtres(v){
     +(V.menu==='golf'&&g1?`<div class="mbO mbM">${opt('golf','',tt('Tous les parcours'),!V.golf,D.parties.length)}${golfs.map(id=>opt('golf',id,esc(nomParcours(id)),V.golf===id,nb(id))).join('')}</div>`:'')
     +(V.menu==='n'&&n1?`<div class="mbO mbM">${v.choix.map(c=>opt('n',c,c==='tout'?tt('Toutes'):c==='an'?tt('Les douze derniers mois'):ttn(c,'{n} partie','{n} dernières parties'),c===v.n,c==='tout'?v.F.length:c==='an'?v.S.length:'')).join('')}</div>`:'')+'</div>';}
 function score(v){
-  const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(p=>p.e18)):v.W.reduce((a,p)=>a+p.e,0);
-  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}</p></div>`;
-  const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:p.e18,d:p.date,t:`<b>${sg(p.e18)}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
-  if(C.length>1)h+=titre(C.length>2?epais(Math.min(5,C.length)):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à 18 trous')});
+  const P=v.W.filter(p=>p.e18!=null),m=P.length?moy(P.map(e18)):v.W.reduce((a,p)=>a+p.e,0);
+  let h=`<div class="mbN"><b>${sg(m)}</b><p>${tt('Écart au par')}${P.length?`<br>${surN()}`:''}</p></div>`;
+  const C=v.S.filter(p=>p.e18!=null).slice(-60).map(p=>({v:e18(p),d:p.date,t:`<b>${sg(e18(p))}</b> · ${esc(nomParcours(p.cid))} · ${jour(p.date)}`}));
+  if(C.length>1)h+=titre(C.length>2?epais(Math.min(5,C.length)):'','','sc')+courbe('sc',C,{f:sg,min:1,alt:tt('Écart au par de chaque partie, ramené à {0} trous',BASE)});
   else if(!D.exemple)h+=`<p class="mbV">${tt('La courbe apparaît à partir de deux parties de neuf trous ou plus.')}</p><button type="button" class="mbBt g" data-a="exemple">${tt('Voir un exemple')}</button>`;
   return h;}
-function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*18:0);
-  return titre(tt('Répartition'))+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
+function repartition(v){const T=v.W.flatMap(p=>p.finis),r=[x=>x<0,x=>x===0,x=>x===1,x=>x===2,x=>x>2].map(q=>T.length?T.filter(t=>q(t.e)).length/T.length*BASE:0);
+  return titre(tt('Répartition'),surN())+colonnes([tt('Birdie'),tt('Par'),tt('Bogey'),tt('Double'),tt('Triple +')],r);}
 // barres verticales, une valeur par barre
 function colonnes(N,R,h=186){const mx=Math.max(...R,1),pas=L/N.length,lb=Math.min(38,pas-18),b=h-24;
   return svg(h,R.map((v,i)=>{const x=pas*(i+.5),H=(b-22)*v/mx;return rec(x-lb/2,b-H,lb,H,INK)+tx(x,b-H-7,nf(v,1),'middle','g')+tx(x,h-4,N[i],'middle','m');}).join('')+hor(0,L,b,INK),{alt:N.map((n,i)=>`${n} ${nf(R[i],1)}`).join(', ')});}
@@ -108,14 +111,14 @@ function parties(v){
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
     const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
-    const sous=[jour(p.date),p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · ');
+    const suite=[p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · '),sous=jour(p.date)+(suite?'<br>'+suite:'');
     const po=o?'<i class="mbPo"></i>':'',l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
     return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
   return `<div class="mbTb"><div class="mbH mbP"><span></span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
     +(G.length>5?`<button type="button" class="mbR mbTo" data-a="toutes" aria-expanded="${V.toutes}"><span>${tt('Toutes les parties')} · ${G.length}</span><span>${V.toutes?'−':'+'}</span></button>`:'')
-    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${tt('sur 18 trous')}</i></span><span>${sg(moy(W.map(p=>p.e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*18)}</span></div>`:'')+'</div>'+lesRecords(v);}
+    +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${surN()}</i></span><span>${sg(moy(W.map(e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*BASE)}</span></div>`:'')+'</div>'+lesRecords(v);}
 // une partie ouverte : la carte et la courbe de précision, au fil des heures ; sans coups datés, une barre par trou
 const HEURES=new WeakMap(),surHeures=p=>{if(!HEURES.has(p))HEURES.set(p,preparer(p));return HEURES.get(p);};
 const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)+(p.coups.filter(c=>c.genre==='coup').length<4?`<p class="mbV">${tt('La courbe de précision apparaît à partir de quatre longs coups marqués.')}</p>`:'')}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
@@ -132,29 +135,29 @@ function lesRecords(v){
   if(r.b9!=null)R.push([tt('Meilleure carte 9 trous'),sg(r.b9)]);
   if(r.drive!=null)R.push([tt('Plus long drive'),TeeU.f(r.drive)]);
   if(r.putt>=1)R.push([tt('Plus long putt rentré'),TeeU.f(r.putt)]);
-  R.push([tt('Birdies ou mieux'),nf(r.birdies)]);if(r.serie>1)R.push([tt('Pars d’affilée'),nf(r.serie)]);
+  R.push([tt('Birdies ou mieux'),nf(r.birdies)]);if(r.serie>1)R.push([tt('Pars ou mieux d’affilée'),nf(r.serie)]); // la série compte les trous au par ou mieux : le mot le dit, comme « Birdies ou mieux » (26 déc.)
   return tableau(tt('Records'),R);}
 
 /* ---------- 3 · jeu ---------- */
-const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v),1],['pen',tt('Pénalités'),v=>nf(v,1),.1]];
-const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():s[k];
+const MESURES=()=>[['fw',tt('Fairways'),pc,1],['gir',tt('Greens'),pc,1],['putts',tt('Putts par trou'),v=>nf(v,1),.1],['sauves',tt('Pars sauvés'),pc,1],['drive',tt('Drive moyen'),v=>nf(v)+(v==null?'':' '+TeeU.u),1],['pen',`${tt('Pénalités')} <small>${surN()}</small>`,v=>nf(v,1),.1]];
+const val=(k,s)=>s[k]==null?null:k==='drive'?s[k]/U():k==='pen'?s[k]*BASE/18:s[k];
 function jeu(v){
   const sw=stats(v.tw),ss=stats(v.ts),seul=v.W.length===v.S.length,C=v.S.slice(-60).map(p=>({p,s:stats(p.trous)}));
   const li=([k,n,f,min],i)=>{const P=C.filter(x=>val(k,x.s)!=null).map(x=>({v:val(k,x.s),d:x.p.date,t:`<b>${f(val(k,x.s))}</b> · ${esc(nomParcours(x.p.cid))} · ${jour(x.p.date)}`})),o=V.jeu===k&&P.length>1;
     return `<button type="button" class="mbR mbJ${seul?' un':''}" data-a="jeu" data-v="${k}" aria-expanded="${o}"${P.length>1?'':' disabled'}><span>${n}</span><span>${P.length>1?etincelle(P.map(p=>p.v)):''}</span><span>${f(val(k,sw))}</span>${seul?'':`<span class="m">${f(val(k,ss))}</span>`}</button>`
-      +(o?`<div class="mbO">${titre(P.length>2?epais(Math.min(5,P.length)):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n})}</div>`:'');};
+      +(o?`<div class="mbO">${titre(P.length>2?epais(Math.min(5,P.length)):'',tendance(P,5,x=>k==='putts'||k==='pen'?nf(x,1):nf(x),k==='drive'?' '+TeeU.u:''),'je')}${courbe('je',P,{f:k==='drive'?nf:f,min,g:42,alt:n.replace(/<[^>]+>/g,'')})}</div>`:'');};
   const col=v.n==='an'?tt('12 mois'):v.n==='tout'?ttn(v.W.length,'{n} partie','{n} parties'):tt('{0} dern.',v.W.length);
   let h=`<div class="mbTb"><div class="mbH mbJ${seul?' un':''}"><span></span><span>${seul?'':ttn(v.S.length,'{n} partie','{n} parties')}</span><span>${col}</span>${seul?'':`<span class="m">${ttc('colonne','Saison')}</span>`}</div>${MESURES().map(li).join('')}</div>`;
   if(!v.tw.length)return h+repartition(v);
-  const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]],mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
-  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${tt('sur 18 trous')}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
+  const c=sw.coups,R=[[tt('Putts'),c.put],[tt('Approches'),c.app],[tt('Départs'),c.dep],[tt('Petit jeu'),c.aut],[tt('Pénalités'),c.pen]].map(([a,b])=>[a,b*BASE/18]),mx=Math.max(...R.map(r=>r[1]),1),lw=Math.round(L*.42);
+  return h+`<div class="mbTb"><div class="mbH mbQ"><span>${tt('Tes coups')}</span><span>${surN()}</span><span>${nf(R.reduce((a,r)=>a+Math.round(r[1]),0))}</span></div>${R.map(([a,b])=>`<div class="mbR mbQ"><span>${a}</span><span>${svg(14,rec(0,0,Math.max(1.5,lw*b/mx),14,INK),{w:lw})}</span><span>${nf(b)}</span></div>`).join('')}</div>`+repartition(v);}
 function etincelle(vs,w=70,h=30){const lo=Math.min(...vs),hi=Math.max(...vs),X=i=>3+(w-8)*i/(vs.length-1),Y=v=>hi===lo?h/2:h-5-(h-10)*(v-lo)/(hi-lo);
   return svg(h,`<polyline points="${vs.map((v,i)=>`${f1(X(i))},${f1(Y(v))}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`+car(X(vs.length-1),Y(vs.at(-1)),3.2,VER),{w});}
 
 /* ---------- 4 · départs et approches ---------- */
 function departs(v){
   const s=stats(v.tw),A=s.drives;if(!A.length)return '';
-  const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=cent([g,A.filter(t=>t.fw).length,dr,perdu]);
+  const u=U(),B=A.filter(t=>t.fin1).map(t=>({x:lateral(t),y:t.drive/u,ok:t.fw})),g=B.filter(b=>!b.ok&&b.x<0).length,dr=B.filter(b=>!b.ok&&b.x>=0).length,perdu=A.length-B.length,q=[g,A.filter(t=>t.fw).length,dr,perdu].map(x=>pc(x/A.length*100)); // chaque part arrondie pour elle-même : « Fairway » dit ici le même chiffre que « Fairways » dans le Jeu (83 %, et non 84 pour faire cent)
   let h=`<div class="mbG">${grand(q[0],tt('Gauche'))}${grand(q[1],tt('Fairway'))}${grand(q[2],tt('Droite'))}${perdu?grand(q[3],tt('Perdues')):''}</div>`;
   if(!B.length)return h;
   // hauteur = distance ; largeur = le fairway ramené à une largeur commune, puis les mètres après son bord
@@ -321,7 +324,8 @@ function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClie
 const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1},{height:0,paddingBottom:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
-const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';};
+const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';
+  clearTimeout(w._t);if(x)w.classList.add('gl');else w._t=setTimeout(()=>w.classList.remove('gl'),anime&&!calme()?260:0);}; // gl : le rouge n'est là que pendant le glissement, sinon il dépasse sous la ligne
 function refermer(sauf){if(!ouverteG||ouverteG===sauf)return;placer(ouverteG,0,true);ouverteG.lastElementChild.tabIndex=-1;ouverteG=null;}
 function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
   d.addEventListener('pointerdown',e=>{avale=false;w=e.button>0||e.target.closest('.mbEf')?null:e.target.closest('.mbGl');if(!e.target.closest('.mbEf')&&ouverteG&&w!==ouverteG){refermer();avale=true;w=null;}
@@ -379,15 +383,15 @@ addEventListener('tee:compte',()=>{const p=moi();if(D&&D.qui!==p?.id){sansExempl
 
 function style(){
   if($('mbCss'))return;const s=document.createElement('style');s.id='mbCss';
-  s.textContent=`.hMb{color:var(--ik);font:500 13px/1.2 "IBM Plex Mono",monospace;--t:clamp(11px,3.3vw,13px);--p:clamp(9.5px,2.8vw,11px)}
+  s.textContent=`.hMb{color:var(--ik);font:500 13px/1.2 "IBM Plex Sans Condensed",sans-serif;--t:clamp(11px,3.3vw,13px);--p:clamp(9.5px,2.8vw,11px)}
 .home .hMb button{min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:inherit;-webkit-tap-highlight-color:transparent}
 .home .hMb button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .hMb svg{display:block;overflow:visible}.hMb .mbCa{overflow:hidden}
-.hMb svg text{font:500 11px "IBM Plex Mono",monospace;fill:var(--mu)}
+.hMb svg text{font:500 11px "IBM Plex Sans Condensed",sans-serif;fill:var(--mu)}
 .hMb svg text.g{font-size:13px;fill:var(--ik);paint-order:stroke;stroke:var(--pp);stroke-width:4px;stroke-linejoin:round}.hMb svg text.m{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 .hMb svg text.s{font-size:10px}.hMb svg text.p{opacity:.45}
 .mbCo{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
-.home .hMb .mbLk{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.home .hMb .mbLk{font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .home .hMb .mbLk{display:inline-flex;align-items:center;gap:6px;margin:-16px 0;padding:16px 0 16px 12px;white-space:nowrap}
 .hMb .ch{flex:none;transition:transform .2s ease-out}.hMb [aria-expanded="true"] .ch{transform:rotate(180deg)}
 .mbT{display:flex;justify-content:space-between;align-items:center;gap:12px;height:16px;margin:22px 0 10px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
@@ -397,15 +401,15 @@ function style(){
 /* le filtre : parcours, puis nombre de parties */
 .mbF{display:flex;gap:10px;height:44px;margin:4px 0 0}
 .home .hMb .mbF>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:0 16px;border-radius:22px!important;background:var(--gr);font:500 15px/1 var(--sf);letter-spacing:0;text-transform:none}
-.home .hMb .mbF>:first-child{flex:1}
+.home .hMb .mbF>:first-child{flex:1}.home .hMb .mbF>.b{padding:0;border-radius:0!important;background:none}.home .hMb .mbF>.b+.b{color:var(--mu)}
 .mbF span>span,.mbF button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbFm{position:relative;z-index:4}.hMb .mbM{position:absolute;z-index:6;left:0;top:52px;min-width:min(270px,100%);max-width:100%;max-height:min(420px,60vh);overflow-y:auto;transform-origin:20% 0;margin:0;border-radius:26px;background:#fcf8ee;box-shadow:0 10px 30px rgba(43,42,38,.16)}
 .mbGl{position:relative;overflow:hidden;clip-path:inset(0 0 0 1px)}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
-.home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--rg);color:#fff}
+.home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:none;color:#fff}.home .hMb .mbGl.gl .mbEf{background:var(--rg)}
 .hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
 /* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert */
 .mbSu{position:relative}#mb-sc+.mbSu{margin-top:30px}
-.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;font:600 24px/1.1 "IBM Plex Sans Condensed",sans-serif}
+.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;font:600 24px/1.1 Newsreader,Georgia,serif}
 .mbSt span{transition:opacity .2s}.mbSt:active span{opacity:.55}.hMb .mbSt .ch{width:18px;height:18px;stroke-width:2;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
 .mbSt i{position:absolute;left:-25.5px;top:50%;box-sizing:border-box;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pp);border:1px solid var(--ik);transition:background .25s,border-color .25s,transform .3s}
 .mbSt[aria-expanded="true"] i{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
@@ -416,13 +420,13 @@ function style(){
 .home .hMb .mbLi button[aria-pressed]{background:none!important}.home .hMb .mbLi button{position:relative;flex:none;width:48px;height:150px;scroll-snap-align:center}
 .mbLi b{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:500 18px/28px var(--sf);transition:color .2s}.mbLi .on b{color:var(--cp);font-weight:600}
 .mbLi u{position:absolute;left:14px;width:20px;background:#b9b09b;transition:background .2s}.mbLi .on u{background:var(--ik)}
-.mbLi s{position:absolute;left:0;right:0;text-align:center;text-decoration:none;font:600 13px/1 "IBM Plex Mono",monospace;opacity:0;transition:opacity .2s}.mbLi .on s{opacity:1}
+.mbLi s{position:absolute;left:0;right:0;text-align:center;text-decoration:none;font:600 13px/1 "IBM Plex Sans Condensed",sans-serif;opacity:0;transition:opacity .2s}.mbLi .on s{opacity:1}
 .mbLi .dz{position:absolute;left:0;right:0;height:1px;background:var(--ik)}.mbLi .rd{position:absolute;left:50%;bottom:2px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--ik)}
 #mbTr{transition:opacity .16s}#mbTr.x{opacity:0}#mbTr .mbD{border:0;box-shadow:none;padding-top:6px}
 .home .hMb .mbPl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:20px 0 0;border-radius:24px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.mbTa{height:0;overflow:hidden;margin-left:-22px;padding-left:22px}
 .home .hMb .mbGf{display:inline-flex;align-items:center;gap:8px;height:40px;margin:4px 0 0;padding:0 16px;border-radius:20px!important;background:var(--gr);font:500 15px var(--sf)}
 /* une partie ouverte, au fil des heures (courbe.js) */
-.mbHe{position:relative;-webkit-user-select:none;user-select:none}.mbHe canvas{display:block;margin:-6px 0 0 -21px}.mbHe .tr{display:block;margin:2px 0 26px;font:600 20px/1 "IBM Plex Sans Condensed",sans-serif}
+.mbHe{position:relative;-webkit-user-select:none;user-select:none}.mbHe canvas{display:block;margin:-6px 0 0 -21px}.mbHe .tr{display:block;margin:2px 0 26px;font:600 20px/1 Newsreader,Georgia,serif}
 .hMb .mbHe .gr text{letter-spacing:.02em}.hMb .mbHe .gr text:not([text-anchor]){text-transform:uppercase;letter-spacing:.06em}
 .mbHe .pi{position:relative;height:52px;margin:22px 0 0;border-radius:26px;background:var(--gr);touch-action:none;cursor:grab;outline-offset:3px}
 .mbHe .pi b{position:absolute;top:4px;height:44px;border-radius:22px;background:var(--ik);color:var(--cp);font:600 16px/44px var(--sf);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
@@ -432,7 +436,7 @@ function style(){
 .mbPo{position:relative;z-index:3;display:block;height:0}.mbPo::before{content:"";position:absolute;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 /* le grand chiffre */
 .mbN{display:flex;align-items:flex-end;gap:16px;margin:34px 0 0}
-.mbN b{flex:none;margin-left:-4px;font:600 108px/.74 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em}
+.mbN b{flex:none;margin-left:-4px;font:600 108px/.74 Newsreader,Georgia,serif;letter-spacing:-.02em}
 .mbN p{margin:0 0 6px;font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}
 .mbN~.mbT{margin-top:34px}
 /* les tableaux : doubles filets, colonnes, une ligne = un bouton */
@@ -455,7 +459,7 @@ function style(){
 .home .hMb .mbS{font-weight:600}.mbS .n{grid-column:1/3}.mbS .n b{font-weight:600}
 .mbTo{grid-template-columns:minmax(0,1fr) 48fr;grid-template-columns:minmax(0,1fr) 48px}
 .mbK{grid-template-columns:minmax(0,1fr) auto}.mbK>span+span{min-width:74px;box-sizing:border-box}.home .hMb .mbR.mbK{min-height:36px}
-.mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}
+.mbJ{grid-template-columns:127fr 74fr 60fr 56fr}.mbJ.un{grid-template-columns:127fr 74fr 82fr}.home .hMb .mbR.mbJ{min-height:54px}.mbJ>span:nth-child(2){justify-content:center;padding:0}.mbJ>span:first-child{flex-wrap:wrap}.mbJ small{flex-basis:100%;font-size:11px;line-height:1.3;color:var(--mu)}
 .mbQ{grid-template-columns:124fr 146fr 44fr}.mbQ>span:nth-child(2){justify-content:flex-start;padding-left:8px}.home .hMb .mbR.mbQ{min-height:40px}
 .mbC{grid-template-columns:minmax(0,1fr) auto 64px}.mbC>span{border:0!important;padding:0!important}.home .hMb .mbR.mbC{min-height:48px}.mbCh{height:22px;border-top:1px solid var(--ik)}
 .mbC em{position:absolute;right:0;bottom:-7px;z-index:1;padding-left:10px;background:var(--pp);font-style:normal;font-size:10.5px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ik)}
@@ -467,10 +471,10 @@ function style(){
 /* départs et approches */
 .mbG{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:20px 0 18px}
 .mbG>div{text-align:center}.mbG>div:first-child{text-align:left}.mbG>div:last-child{text-align:right}.mbG:has(>:nth-child(4))>div{text-align:left}
-.mbG b{display:block;font:600 26px/1 "IBM Plex Sans Condensed",sans-serif}.mbG span{display:block;margin-top:6px;font-size:var(--p);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.mbG b{display:block;font:600 26px/1 Newsreader,Georgia,serif}.mbG span{display:block;margin-top:6px;font-size:var(--p);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 /* le trou : la carte à gauche, ses chiffres et le gros plan du green à droite */
 .mbD{display:flex;justify-content:space-between;margin:14px 0 0 -22px;padding-top:14px;border-top:1px solid var(--ik);box-shadow:inset 0 2px 0 var(--pp),inset 0 3px 0 var(--ik)}
-.mbD h3{margin:6px 0 14px;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif}
+.mbD h3{margin:6px 0 14px;font:600 28px/1 Newsreader,Georgia,serif}
 .mbD .mbTb{margin:0 0 14px}.mbD .mbTb::before{content:"";display:block;border-top:1px solid var(--ik)}.home .hMb .mbD .mbR{min-height:35px;padding-left:0}.mbD .mbK>span+span{min-width:0;border:0;padding-right:0}
 .mbLg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 .mbLg span{display:flex;align-items:center;gap:7px}.mbLg i{display:block;background:var(--ik)}.mbLg .b{width:20px;height:10px}.mbLg .l{width:20px;height:1px}.mbLg .q{width:8px;height:8px}.mbLg .o{width:9px;height:9px;border-radius:50%}.mbLg .v{color:var(--ik)}.mbLg .v i{background:var(--ac)}

@@ -4,7 +4,7 @@
 // première mise en vente ne l'est pas (note QA1623 d'Apple). Un iPad peut quand même l'installer : elle s'y ouvre à la taille d'un iPhone.
 //
 // La phrase de la demande de position existe dans chaque langue de l'app : ios/App/App/<code>.lproj/InfoPlist.strings (la changer là aussi).
-// Le français et l'anglais sont inscrits dans le projet Xcode ; les langues suivantes y sont inscrites ici, à la construction (fin du fichier).
+// Les cinq langues sont inscrites dans le projet Xcode ; une langue de plus y serait inscrite ici, à la construction (fin du fichier).
 // La déclaration de confidentialité pour Apple : ios/App/App/PrivacyInfo.xcprivacy.
 //
 // Les langues. L'app traduit elle-même ses écrans (beta/langue.js), d'après les langues du téléphone que son navigateur
@@ -23,9 +23,12 @@ const racine = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const plist = path.join(racine, 'ios', 'App', 'App', 'Info.plist');
 if (!fs.existsSync(plist)) { console.log("Pas encore de projet iPhone : lancer d'abord « npx cap add ios »."); process.exit(0); }
 let s = fs.readFileSync(plist, 'utf8');
-// posée seulement si elle manque : un autre texte a pu être choisi
+// posée seulement si elle manque : un autre texte a pu être choisi. La seconde clé est réclamée par Apple parce que le module de position
+// sait aussi demander la position « toujours » ; l'app ne le fait jamais, c'est donc la même phrase.
+const PHRASE = '<string>Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.</string>';
 const siAbsent = {
-  NSLocationWhenInUseUsageDescription: '<string>Tee Line utilise votre position pendant la partie pour mesurer les distances et noter vos coups.</string>',
+  NSLocationWhenInUseUsageDescription: PHRASE,
+  NSLocationAlwaysAndWhenInUseUsageDescription: PHRASE,
 };
 // remis tels quels à chaque construction : le modèle de Capacitor met d'autres valeurs (barre d'état blanche en mode sombre, écran qui tourne)
 const toujours = {

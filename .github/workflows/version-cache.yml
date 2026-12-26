@@ -1,4 +1,4 @@
-# Contrôle : si un fichier de l'app change, la version du cache (golf-phare-vNN dans sw.js)
+# Contrôle : si un fichier de l'app change, la version de son cache (golf-phare-vNN dans sw.js, tee-line-beta-vNN dans beta/sw.js)
 # doit changer aussi, sinon les iPhone où l'app est installée ne reçoivent jamais la mise à jour.
 name: Version du cache
 on:
@@ -14,9 +14,14 @@ jobs:
       - name: sw.js suit les fichiers de l'app
         run: |
           base=$(git merge-base origin/${{ github.base_ref }} HEAD)
-          app=$(git diff --name-only "$base" HEAD | grep -vE '^(supabase/|\.github/|README|.*\.md$|index\.html$|vitrine/)' || true)
-          if [ -z "$app" ]; then echo "Aucun fichier de l'app modifié."; exit 0; fi
-          if git diff "$base" HEAD -- sw.js | grep -qE "^\+const C='golf-phare-v[0-9]+'"; then echo "Version du cache changée."; exit 0; fi
-          echo "Fichiers de l'app modifiés sans changer la version du cache dans sw.js :"; echo "$app"
-          echo "::error file=sw.js::Incrémenter golf-phare-vNN dans sw.js"
-          exit 1
+          # deux apps, deux caches : la bêta (dossier beta/, beta/sw.js) et l'app principale (la racine, sw.js) ; la racine ne charge rien de beta/
+          change=$(git diff --name-only "$base" HEAD); rate=0
+          controle() { # fichiers modifiés, fichier du cache, nom du cache
+            if [ -z "$1" ]; then echo "$2 : aucun fichier de cette app modifié."; return; fi
+            if git diff "$base" HEAD -- "$2" | grep -qE "^\+const C='$3-v[0-9]+'"; then echo "$2 : version du cache changée."; return; fi
+            echo "Fichiers modifiés sans changer la version du cache dans $2 :"; echo "$1"
+            echo "::error file=$2::Incrémenter $3-vNN dans $2"; rate=1
+          }
+          controle "$(echo "$change" | grep -vE '^(beta/|supabase/|\.github/|README|.*\.md$|index\.html$|vitrine/)' || true)" sw.js golf-phare
+          controle "$(echo "$change" | grep -E '^beta/' | grep -vE '(\.md|\.py)$' || true)" beta/sw.js tee-line-beta
+          exit $rate

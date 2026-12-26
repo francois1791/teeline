@@ -36,6 +36,27 @@ final class TeeViewController: CAPBridgeViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.lever() }
     }
 
+    // Sur iPad, l'app est une fenêtre de la largeur d'un iPhone, et iOS pose ses ronds dedans : fermer, réduire, agrandir en haut à gauche,
+    // plein écran et paysage en bas à droite. Ils recouvraient « Retour » et le bout des boutons du bas. Les marges grandissent d'autant :
+    // la page les lit dans env(safe-area-inset-*), comme la place de l'heure sur un iPhone.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        degagerLesRonds()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        degagerLesRonds()
+    }
+
+    private func degagerLesRonds() {
+        guard #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad"), let fenetre = view.window else { return }
+        let marges = fenetre.safeAreaInsets // celles de la fenêtre : nos ajouts ne les changent pas
+        let haut = fenetre.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top
+        let ajout = UIEdgeInsets(top: max(0, haut - marges.top), left: 0, bottom: max(0, 68 - marges.bottom), right: 0)
+        if additionalSafeAreaInsets != ajout { additionalSafeAreaInsets = ajout }
+    }
+
     private func lever() {
         lancement?.willMove(toParent: nil)
         lancement?.view.removeFromSuperview()

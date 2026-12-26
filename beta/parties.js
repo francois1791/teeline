@@ -21,24 +21,28 @@ const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=
 const refus=e=>/^(2|4|P0)/.test(e.code||'');
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
-// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), et disparaît
-// dès qu'on se connecte. Une partie de compte reste cachée quand on est déconnecté.
+// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause).
+// Quand le joueur devient membre ou se connecte : finie, sa copie part dans « Mes parties » (adopter) ; en cours, elle passe à son compte
+// et continue (lirePartie ; jusqu'au 26 déc. elle s'effaçait sans un mot). Une partie de compte reste cachée quand on est déconnecté.
 export const INVITE_MS=24*3600e3,INVITE_FIN_MS=24*3600e3;
+const fraiche=g=>Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
 export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
   if(g.owner)return g.owner===me;
   if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
-  return !me&&Date.now()-(g.fin||g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS);
+  return !me&&fraiche(g);
 }
 
 // Partie finie sans compte : gardée 24 h. Si un compte est créé (ou ouvert) dans ce délai,
 // elle part dans « Mes parties » de ce compte au moment de la connexion.
 const FINIES='tee.invite.finies';
 const lireFinies=()=>{try{return JSON.parse(localStorage.getItem(FINIES))||{};}catch(e){return {};}};
-export function garderInvite(partie,coups){
-  const o=lireFinies();o[partie.id]={p:partie,c:coups,t:Date.parse(partie.fin)||Date.now()};
-  try{localStorage.setItem(FINIES,JSON.stringify(o));}catch(e){}
+const ecrireFinies=o=>{try{Object.keys(o).length?localStorage.setItem(FINIES,JSON.stringify(o)):localStorage.removeItem(FINIES);}catch(e){}};
+export function garderInvite(partie,coups,rendu){
+  const o=lireFinies();o[partie.id]={p:partie,c:coups,t:Math.max(Date.parse(partie.fin)||0,rendu||0)||Date.now()};ecrireFinies(o);
 }
+// le dernier trou rouvert (« Annuler », balle dans le trou supprimée) : la partie n'est plus finie, sa copie ne doit plus partir dans un compte créé ensuite
+export function oublierInvite(id){const o=lireFinies();if(!id||!o[id])return;delete o[id];ecrireFinies(o);}
 export function adopter(){
   const o=lireFinies(),ids=Object.keys(o);if(!ids.length)return 0;
   const me=profilLocal()?.anon?null:joueurConnecte();let n=0;
@@ -48,13 +52,20 @@ export function adopter(){
     if(!me)continue;
     att[id]={owner:me,p:e.p,c:e.c};delete o[id];n++;}
   if(n)setEnAttente(att);
-  try{Object.keys(o).length?localStorage.setItem(FINIES,JSON.stringify(o)):localStorage.removeItem(FINIES);}catch(e){}
+  ecrireFinies(o);
   return n;
 }
 export function lirePartie(key){
   let g=null;try{g=JSON.parse(localStorage.getItem(key));}catch(e){}
   if(!g)return null;if(partieVisible(g))return g;
-  if(!g.owner&&!g.mj){try{localStorage.removeItem(key);}catch(e){}} // partie invité expirée ou remplacée par un compte
+  if(!g.owner&&!g.mj){
+    // lancée sans compte, encore en cours, et un membre vient d'entrer (pas la connexion anonyme d'une partie à plusieurs) : elle est à lui.
+    // C'est fait ici, là où elle s'effaçait : le profil du membre est connu avant le signal « tee:compte », et tout ce qui lit la partie passe par cette fonction.
+    // av : pas encore versée au serveur ; la page du parcours l'envoie dès qu'elle l'ouvre (index.html, verser), sans attendre le prochain coup
+    const p=ON?profilLocal():null,me=p&&!p.anon?p.id:null;
+    if(me&&!g.fin&&fraiche(g)){g.owner=me;g.av=1;try{localStorage.setItem(key,JSON.stringify(g));}catch(e){}return g;}
+    try{localStorage.removeItem(key);}catch(e){} // partie invité expirée ; ou finie quand un compte entre : sa copie part par adopter()
+  }
   return null;
 }
 

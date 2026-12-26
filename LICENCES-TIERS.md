@@ -13,8 +13,9 @@ La page « Crédits » de l'app (`credits.html`) les reprend.
 | ion-ios-geolocation (app iPhone seulement) | paquet Swift demandé par `@capacitor/geolocation` | © 2025 Ionic | MIT |
 | Apache Cordova, une partie reprise par Capacitor (app iPhone seulement) | produit `Cordova` du paquet Swift `capacitor-swift-pm` | © The Apache Software Foundation | Apache 2.0 |
 | IBM Plex Mono, IBM Plex Sans Condensed | `fonts/*.woff2` | © 2017 IBM Corp., nom de police réservé « Plex » | SIL Open Font License 1.1 |
+| Newsreader | `fonts/Newsreader-*.woff2` | © 2020 The Newsreader Project Authors | SIL Open Font License 1.1 |
 
-Les polices sont des sous-ensembles latins des fichiers d'IBM, au format WOFF2. Le texte de leur licence est aussi dans `fonts/OFL.txt`.
+Les polices sont des sous-ensembles latins des fichiers d'origine, au format WOFF2 (Newsreader : hauteurs de ligne modifiées). Le texte de leur licence est aussi dans `fonts/OFL.txt`.
 
 ## Licence MIT
 
@@ -245,10 +246,11 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-## SIL Open Font License 1.1 (IBM Plex)
+## SIL Open Font License 1.1 (IBM Plex, Newsreader)
 
 ```
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 

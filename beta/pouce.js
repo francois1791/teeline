@@ -3,7 +3,7 @@
 // arrière, et la page ressort. Un écran sans trait (le départ d'un parcours, le détail d'une partie) en reçoit un, tiré du bord.
 // À la fin, c'est le bouton de retour de l'écran qui est touché : ce qu'il fait reste dans sa page. Rien pendant une partie ni en Repérage : là, un doigt parti du
 // bord déplace la carte. Dans Safari et sur Android, le geste du téléphone garde la main : il interrompt celui-ci et passe par l'historique (nav.js).
-import {calme,rentrer,replier,tenir,RENTRE} from './fil.js';
+import {calme,rentrer,replier,tenir,RENTRE,RESTE} from './fil.js';
 
 const $=id=>document.getElementById(id),R=e=>e.getBoundingClientRect(),entre=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ZONE=46,BORD=24,PRIS=8,CRAN=72,NS='http://www.w3.org/2000/svg'; // ZONE : du bord jusqu'au trait, largeur du pouce comprise ; BORD : sans trait
@@ -12,24 +12,25 @@ const tic=()=>{if(window.teeTic)teeTic();};
 /* L'écran d'où l'on peut revenir, si le doigt part du bon endroit : b, son bouton de retour, à l'écran et que rien ne couvre ; t, son trait ; lignes, ce qui y rentre */
 const libre=b=>{if(!b||b.hidden)return false;const r=R(b),e=r.width&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&(e===b||b.contains(e));};
 function ecran(x){
-  const acc=$('acc'),mp=$('mp'),pk=$('pick'),g=Math.max(0,(innerWidth-440)/2),surTrait=x>=g&&x<=g+ZONE;
-  if(mp&&!mp.hidden)return x<=BORD&&libre($('mpX'))?{b:$('mpX')}:null;
-  if(!acc.hidden)return surTrait&&!/\b(part|glis|bouge)\b/.test(acc.className)&&libre($('accFil'))?{b:$('accFil'),page:acc.firstElementChild,lignes:RENTRE.acc}:null;
-  if(!pk.hidden){const h=[...pk.querySelectorAll('.hAll')].find(e=>!e.hidden),b=h&&h.querySelector('.filF');return b&&surTrait&&libre(b)?{b,page:h,lignes:RENTRE[h.id]}:null;}
+  const acc=$('acc'),mp=$('mp'),pk=$('pick'),surTrait=p=>{const g=R(p).left;return x>=g&&x<=g+ZONE;}; // p : la page, une colonne au milieu d'un écran large
+  if(mp&&!mp.hidden)return x<=BORD&&libre($('mpX'))?{b:$('mpX'),lignes:RENTRE.mp}:null;
+  if(!acc.hidden)return surTrait(acc.firstElementChild)&&!/\b(part|glis|bouge)\b/.test(acc.className)&&libre($('accFil'))?{b:$('accFil'),page:acc.firstElementChild,lignes:RENTRE.acc,reste:RESTE.acc}:null;
+  if(!pk.hidden){const h=[...pk.querySelectorAll('.hAll')].find(e=>!e.hidden),b=h&&h.querySelector('.filF');return b&&surTrait(h)&&libre(b)?{b,page:h,lignes:RENTRE[h.id]}:null;}
   return x<=BORD&&document.body.classList.contains('menu')&&libre($('chg'))?{b:$('chg')}:null;}
 
-// le trait de la page : son x, ses deux bouts, et le clou d'où la corde part (le point du titre, sinon la flèche)
+// le trait de la page : son x, ses deux bouts, et le clou d'où la corde part (le point du titre, sinon la flèche).
+// Page descendue (classe desc, fil.js) : le point du titre ne sert de clou que s'il est tout entier sous le fondu du haut de page ; plus haut il est caché, la corde part du rond
 function trait(q){
   if(!q.page)return {x:-.5,haut:-40,bas:innerHeight+40,ou:null};
   const p=R(q.page),l=q.page.querySelector('.hLn'),v=l?null:getComputedStyle(q.page,'::before'),r=l?R(l):{left:p.left+parseFloat(v.left),top:p.top+parseFloat(v.top),bottom:p.bottom};
-  const f=R(q.b),pt=q.page.querySelector('.hTi .hPt,#accTl .hPt'),o=pt&&R(pt),bout=Math.max(r.top,f.top+22);
-  return {x:r.left+.5,haut:Math.max(r.top,-2),bas:Math.min(r.bottom,innerHeight+30),clou:o&&o.top+o.height/2>bout?o.top+o.height/2:bout,ou:l||$('pick').querySelector('.hLn')};}
+  const f=R(q.b),pt=q.page.querySelector('.hTi .hPt,#accTl .hPt'),o=pt&&R(pt),bout=Math.max(r.top,f.top+22),desc=!!q.page.closest('.desc'),pris=!!o&&(desc?o.top>=f.top+58:o.top+o.height/2>bout);
+  return {x:r.left+.5,haut:Math.max(r.top,-2),bas:Math.min(r.bottom,innerHeight+30),clou:pris?o.top+o.height/2:bout,pt:pris,ou:l||$('pick').querySelector('.hLn')};}
 
 /* La corde : tendue par le doigt, deux droites et un arrondi sous le pouce ; lâchée, elle vibre et se remet droite */
 let svg=null,ch=null,boucle=0;
 function corde(T){ranger();svg=document.createElementNS(NS,'svg');svg.setAttribute('class','corde');svg.setAttribute('aria-hidden','true');ch=svg.appendChild(document.createElementNS(NS,'path'));
-  T.ou?T.ou.after(svg):document.body.appendChild(svg);document.documentElement.classList.add('tire',...(T.ou?['tendu']:[]));} // tendu : la corde remplace le trait
-function ranger(){cancelAnimationFrame(boucle);if(svg)svg.remove();svg=null;document.documentElement.classList.remove('tire','tendu');}
+  T.ou?T.ou.after(svg):document.body.appendChild(svg);document.documentElement.classList.add('tire',...(T.ou?['tendu']:[]),...(T.pt?['clou']:[]));} // tendu : la corde remplace le trait ; clou : elle part du point du titre
+function ranger(){cancelAnimationFrame(boucle);if(svg)svg.remove();svg=null;document.documentElement.classList.remove('tire','tendu','clou');}
 const n=v=>v.toFixed(1);
 function tendre(T,d,y){
   const a=T.clou??T.haut,b=T.bas,s=[T.x+d,entre(y,a+44,b-44)],vers=([X,Y],k)=>{const l=Math.hypot(X-s[0],Y-s[1]),r=Math.min(k,l*.6);return [s[0]+(X-s[0])*r/l,s[1]+(Y-s[1])*r/l];};
@@ -54,7 +55,7 @@ let g=null,muet=0; // g : le geste en cours ; muet : jusqu'à quand un clic ne c
 function prendre(e){
   g.pris=true;g.T=trait(g.q);g.X=[];g.p=0;g.cran=false;g.net=calme();if(g.net)return;
   corde(g.T);const H=innerHeight,L=g.q.lignes?[...g.q.lignes()].filter(x=>{const r=x&&R(x);return r&&r.height&&r.bottom>0&&r.top<H;}):[];
-  g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page?replier(g.q.page):[]).map(a=>({a,e:0}))];
+  g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page&&!(g.q.reste&&g.q.reste())?replier(g.q.page,0,{logo:!$('pick').hidden}):[]).map(a=>({a,e:0}))];
   g.X.forEach(({a})=>a.pause());}
 function dessiner(){if(!g||!g.pris)return;g.im=0;const dx=Math.max(0,g.dx-PRIS),c=g.cran?g.dx>CRAN-16:g.dx>=CRAN; // une marge : au bord du cran, la corde n'hésite pas
   if(c!==g.cran){g.cran=c;tic();}if(g.net)return;

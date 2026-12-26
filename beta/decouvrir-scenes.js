@@ -3,7 +3,7 @@
 // Une seule scène sert donc à toutes les langues et aux deux unités.
 // Deux cadres seulement, à la proportion de la page (1,35, voir decouvrir.js) : HAUT = 317 × 428, PETIT = 317 × 317. Une scène prend l'un des deux.
 import {W,HAUT,PETIT,IK,PP,AC,MU,GRIS,VERT,LN,borne,sort,entre1,droit,va,la,ressort,mix,suite,dist,des,DROIT,m15,vue,vues,ecran,cadre,boite,rond,trait,filet,double,mot,cap,large,roule,compteur,
-  CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
+  CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,BT,ombre,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
 import {TROUS,DEPARTS1,LONG1,COS,ICI} from './decouvrir-carte.js';
 const u=()=>TeeU.u,IMG='img/decouvrir/';
 export {CSS};
@@ -12,7 +12,9 @@ export const SCENES={};
 // Une scène montre UNE idée : un geste et ce qu'il produit. Le reste se lit dans le texte du sujet.
 // Écrire une scène : SCENES.nom = () => ({h: HAUT ou PETIT, T: durée de la boucle, fixe: instant montré si les animations sont coupées,
 // alt: ce qu'on voit, dessin(t)}). dessin(t) dessine tout, pour l'heure t. La fin ramène au début : rien ne disparaît en fondu.
-const m2=v=>TeeU.yd?v/0.9144:v,rd=v=>Math.round(m2(v)),PT=()=>({drapeau:tt('au drapeau'),annuler:ttc('défaire','Annuler'),glisser:tt('Glisser pour marquer')}),TI=(i,p,g)=>[{t:tt('Trou {0}',i)},{t:tt('Par {0}',p)},...(g?[g]:[])],GP={t:'GPS',rond:'#4f8a3c'};
+const m2=v=>TeeU.yd?v/0.9144:v,rd=v=>Math.round(m2(v)),PT=()=>({dans:tt('dans le trou'),encore:tt('encore un coup'),glisser:tt('Glisser pour marquer')}),
+  // le tableau de score du panneau : k coups déjà joués au trou (par 4 dans les scènes), une partie à +3 ; dessous, ce que vaut le coup à jouer
+  TB=(k,par=4)=>({k,par,sc:'+3',mot:k?[tt("pour l'eagle"),tt('pour le birdie'),tt('pour le par')][k-1]:tt('Départ')}),TI=(i,p,g)=>[{t:tt('Trou {0}',i)},{t:tt('Par {0}',p)},...(g?[g]:[])],GP={t:'GPS',rond:'#4f8a3c'};
 // le trou 15 : le drapeau, l'arrivée du premier coup, et les coups suivants
 const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),PIN=[0,386],D1=[-24,226],D2=[7,369],D3=[2.6,381];
 
@@ -59,42 +61,44 @@ SCENES.preparer=()=>{const h=226,C=[['white','#fff',tt('Blancs')],['yellow','#f2
 
 // l'écran se compose pièce par pièce, puis il vit : le joueur marche et la distance descend
 SCENES.ecran=()=>{const h=HAUT-144,Z=[-13,300],f=m15(...PIN),V0=vue(m15(-4,312),1.02,W/2,h/2+28),V1=vue(m15(-4,340),1.3,W/2,h/2+28),T=16;
-  return {h:HAUT,T,fixe:7.6,alt:tt('L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi, la distance. Puis tu marches et la distance descend.'),
+  return {h:HAUT,T,fixe:7.6,alt:tt('L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.'),
   dessin(t){const v=vues(t,[[8,V0],[11.6,V1],[13.3,V1],[15.2,V0]]),ma=va(t,8,11.6)*(1-va(t,14.1,15.2)),a=ecran(v,m15(...mix(D1,Z,ma))),b=ecran(v,f),en=.12+.88*va(t,.1,2.1,entre1)*(1-va(t,14.4,15.9)),co=va(t,1.3,2.7)*(1-va(t,13.7,14.9)),val=mix(rd(dist(D1,PIN)),rd(dist(Z,PIN)),ma);
     cadre(0,0,W,h,()=>{ // le trait d'abord, puis la couleur gagne depuis le départ
       carte(v,{arbres:0,relief:0,plein:0,encre:en});if(co>0){const g=toile();g.save();g.beginPath();const o=ecran(v,m15(-10,120));g.arc(...o,co*520,0,7);g.clip();boite(0,0,W,h,PP);carte(v,{encre:en});g.restore();}
       const l1=la(t,3.1,7.6),l2=la(t,4.1,7.6);
       if(l1>0){trait([b[0]-10,b[1]],[96,b[1]],l1,{e:1});cadre(18,b[1]-14,78*l1,24,()=>mot(18,b[1]+5,tt('Drapeau'),{s:15,f:1}));}
       if(l2>0){trait([a[0]+16,a[1]],[W-70,a[1]],l2,{e:1});cadre(W-64,a[1]-14,64*l2,24,()=>mot(W-62,a[1]+5,tt('Toi'),{s:15,f:1}));}
-      drapeau(b,t,ressort(t,2.7,.6)*(1-va(t,13.9,14.2)));joueur(a,t,ressort(t,3.7,.6)*(1-va(t,13.9,14.3)));});
+      drapeau(b,t,ressort(t,2.7,.6)*(1-va(t,13.9,14.2)));const jk=ressort(t,3.7,.6)*(1-va(t,13.9,14.3)),c1=ecran(v,m15(...D1));
+      if(jk>0){trait(c1,ecran(v,m15(0,0)),borne(jk),{e:1.6});rond(...c1,4.6*jk,IK,PP,1.2);mot(c1[0]-11,c1[1]+4.3,1,{s:12,w:600,r:1,col:`rgba(43,42,38,${borne(jk)})`});} // lot 154 : le premier coup, déjà noté là où tu es. C'est lui que compte le tableau du panneau : la case 2 est noire
+      joueur(a,t,jk);});
     etiquette(12,10,TI(15,4,GP),va(t,5.2,6)*(1-va(t,13.1,13.7)));plus(10,va(t,6,6.6,sort)*(1-va(t,13.1,13.6)));
-    panneau(h,144,val,u(),{monte:va(t,4.3,5.1,sort)*(1-va(t,13.4,14)),T:PT()});}};};
+    panneau(h,144,val,u(),{monte:va(t,4.3,5.1,sort)*(1-va(t,13.4,14)),tab:TB(1),T:PT()});}};};
 
 // les positions tombent une à une ; elles se resserrent, le cercle avec elles, et la distance se pose
 SCENES.gps=()=>{const h=PETIT-74,V=vue(m15(-14,262),2.05,W/2,h/2),N=64,FX=Array.from({length:N},(_,i)=>{const t=1.1+i*.13,k=Math.min(1,i/48),s=mix(17,1.6,sort(k)),a=des(i)*6.283,r=Math.sqrt(-2*Math.log(1-des(i+99)*.92))*s*.62;return {t,p:[D1[0]+4+r*Math.cos(a),D1[1]+26+r*Math.sin(a)]};}),
     vrai=[D1[0]+4,D1[1]+26],pre=t=>suite(t,[[1.1,24],[2.6,18],[4.2,9.6],[5.6,7],[7,4.4],[8.4,3]],entre1),pos=t=>{let X=0,Y=0,S=0;for(const f of FX){if(f.t>t)break;const w=Math.exp((f.t-t)*1.4)*borne((t-f.t)*5);X+=f.p[0]*w;Y+=f.p[1]*w;S+=w;}return S>.02?[X/S,Y/S]:vrai;};
-  return {h:PETIT,T:11.6,fixe:9.4,alt:tt('Le rond du GPS passe du vide au rouge, à l’orange, puis au vert, pendant que la position se resserre sur la carte.'),
-  dessin(t){const p=pre(t),fin=va(t,10,11.1),on=va(t,1.1,1.7,sort),q=t<1.1?vrai:pos(Math.min(t,10)),e=ecran(V,m15(...q)),col=t<1.2||t>10.9?'vide':p>10?'#b0281e':p>5?'#d99a2b':'#4f8a3c',d=dist(q,PIN);
+  return {h:PETIT,T:11.6,fixe:9.4,alt:tt('Le rond du GPS passe du gris au cercle orange, au rond orange, puis au vert, pendant que la position se resserre sur la carte.'),
+  dessin(t){const p=pre(t),fin=va(t,10,11.1),on=va(t,1.1,1.7,sort),q=t<1.1?vrai:pos(Math.min(t,10)),e=ecran(V,m15(...q)),col=t<1.2||t>10.9?'vide':p>10?'creux':p>5?'#d99a2b':'#4f8a3c',d=dist(q,PIN);
     cadre(0,0,W,h,()=>{carte(V);drapeau(ecran(V,m15(...PIN)),t);
       const cy=ecran(V,m15(...vrai));if(t<1.6||t>10.6){const b=t<1.6?t:t-T_GPS;for(const j of [0,.5]){const k=((b+4+j*1.2)%1.2)/1.2;rond(...cy,70*k,null,`rgba(43,42,38,${.3*(1-k)*(t<1.6?1-va(t,1.1,1.6):va(t,10.6,11))})`,1);}}
       if(on>0&&fin<1){const r=p*V.z*on*(1+fin*7);rond(...e,r,`rgba(43,100,176,${.13*(1-fin)})`,`rgba(43,100,176,${.6*(1-fin)})`,1.2);}
       for(const f of FX){const k=ressort(t,f.t,.35),v=1-va(t,f.t+1.6,f.t+2.6);if(k<=0||v<=0||fin>0&&v*(1-fin)<=0)continue;const s=ecran(V,m15(...f.p));rond(s[0],s[1]-(1-Math.min(1,k))*22,2.3*k*v*(1-fin),IK,PP,.7);}
       joueur(e,t,ressort(t,1.3,.6)*(1-va(t,10,10.4)));});
     etiquette(12,12,TI(15,4,{l:72,rond:col,dessin:(x,y)=>{if(col==='vide'||p<=5)mot(x,y+.6,'GPS',{s:12,w:400,f:'sf',col:'#57524a'});else{mot(x,y,'±',{s:10.5,col:MU});const l=compteur(x+7,y,m2(p),10.5,MU);mot(x+8+l+1,y,u(),{s:10.5,col:MU});}}}),1);
-    filet(0,h,W);const c2=col==='vide'?null:col;rond(26,h+37,8,c2,c2||'#8f897b',1.6);
+    filet(0,h,W);const c2=col==='vide'||col==='creux'?null:col;rond(26,h+37,col==='creux'?7.4:8,c2,c2||(col==='creux'?'#d99a2b':'#8f897b'),col==='creux'?3:1.6);
     roule(t,[[0,tt('Pas de position')],[1.2,tt('Plus de 10 m')],[4.1,tt('Entre 5 et 10 m')],[6.65,tt('5 m ou mieux')],[10.9,tt('Pas de position')]],48,h+43,{s:18,f:1});
     if(on>0){const g=va(t,1.3,1.8,sort)*(1-va(t,10.4,10.9));cadre(W-108,h+1,108,73,()=>{const l=large('000',{s:24}),y=h+45+(1-g)*50;compteur(W-18-l-14,y,rd(d),24,IK);mot(W-18,y,u(),{s:11,col:MU,r:1});});}}};};
 const T_GPS=11.6;
 
 // on suit le joueur : la balle part devant, il marche jusqu'à elle, il glisse le bouton, et son coup est noté
-SCENES.coup=()=>{const h=278,A=vue(m15(-3,44),1.75,W/2,150),B=vue(m15(D1[0]+3,D1[1]+30),1.75,W/2,150),C=vue(m15(-12,113),.83,W/2,170),O=[0,0],T=14.4;
+SCENES.coup=()=>{const h=278,A=vue(m15(-3,44),1.75,W/2,150),B=vue(m15(D1[0]+3,D1[1]+30),1.75,W/2,150),C=vue(m15(-12,113),.83,W/2,170),O=[0,0],T=15.4;
   return {h:HAUT,T,fixe:9.6,alt:tt('Le joueur marche jusqu’à sa balle, glisse le bouton vers la droite, et le coup est noté.'),
-  dessin(t){const v=vues(t,[[1.3,A],[5,B],[6.5,B],[7.9,C],[11.9,C],[13.7,A]]),mk=va(t,1.5,5,entre1),re=va(t,11.9,13.5),jo=t<11.9?mix(O,D1,mk):mix(D1,O,re),a=ecran(v,m15(0,0)),b=ecran(v,m15(...D1)),lig=va(t,6.7,7.9)*(1-re),val=mix(rd(386),rd(dist(D1,PIN)),t<11.9?mk:1-re),pl=va(t,5.6,6.3),no=va(t,6.36,6.8,sort)*(1-va(t,11.6,12.2));
+  dessin(t){const v=vues(t,[[1.3,A],[5,B],[6.5,B],[7.9,C],[12.9,C],[14.7,A]]),mk=va(t,1.5,5,entre1),re=va(t,12.9,14.5),jo=t<12.9?mix(O,D1,mk):mix(D1,O,re),a=ecran(v,m15(0,0)),b=ecran(v,m15(...D1)),lig=va(t,6.7,7.9)*(1-re),val=mix(rd(386),rd(dist(D1,PIN)),t<12.9?mk:1-re),pl=va(t,5.6,6.3)*(1-va(t,6.52,6.95,sort)),no=va(t,6.36,6.8,sort)*(1-va(t,11.6,11.9));
     cadre(0,0,W,h,()=>{carte(v);drapeau(ecran(v,m15(...PIN)),t);
       const L=rd(dist(O,D1));if(lig>0){const e=mix(b,a,lig);trait(b,a,lig,{e:1.6});if(lig>.15){const g=mix(b,e,.5),q=borne((lig-.15)*4);toile().save();toile().translate(g[0]+12,g[1]);boite(0,-12,58*q,24,PP);cadre(0,-12,58*q,24,()=>{const l=compteur(8,4.6,L*lig,12.5,IK,600);mot(10+l,4.6,u(),{s:10,col:MU});});boite(0,-12,58*q,24,null,IK);toile().restore();}rond(...e,3.6,IK,PP,1);}
-      joueur(ecran(v,m15(...jo)),t);vol(a,b,va(t,.55,2.6,k=>1-(1-k)**1.5),{h:120,s:1.15,dev:-26});if(t<.55||t>13.6)balle(a);if(t>=2.6&&t<6.36)balle(b);if(t<12.6)marque(b,1,t,6.36,{gauche:1});else if(t<13)rond(...b,4.6*(1-va(t,12.6,13)),IK,PP);});
+      joueur(ecran(v,m15(...jo)),t);vol(a,b,va(t,.55,2.6,k=>1-(1-k)**1.5),{h:120,s:1.15,dev:-26});if(t<.55||t>14.6)balle(a);if(t>=2.6&&t<6.36)balle(b);if(t<13.6)marque(b,1,t,6.36,{gauche:1});else if(t<14)rond(...b,4.6*(1-va(t,13.6,14)),IK,PP);});
     etiquette(12,12,TI(15,4,GP));
-    panneau(h,150,val,u(),{gl:t<9?pl:0,note:no,titre:tt('{0}{1} coup noté',1,TeeL.langue==='fr'?'er':'st'),reste:1-va(t,6.6,11.6,droit),T:PT()});
+    panneau(h,150,val,u(),{gl:pl,note:no,titre:tt('{0}{1} coup noté',1,TeeL.langue==='fr'?'er':'st'),reste:1-va(t,6.6,11.6,droit),tab:TB(t>6.36&&t<13.4?1:0),T:PT()});
     doigt(t,[{t:5.5,h:.84,par:[[5.6,[43,h+101]],[6.3,[W-43,h+101]]]}]);}};};
 
 // le dernier putt tombe, le bouton part vers le drapeau, puis le trou entier se relit coup par coup
@@ -104,15 +108,16 @@ SCENES.finir=()=>{const H=150,h=HAUT-H,V=vue(m15(1,383),9.4,W/2,h/2+14),E=vue(m1
     cadre(0,0,W,h,()=>{carte(v,{autour:va(t,10.6,11.6)*(1-va(t,14.4,15.4))});drapeau(P,t,1-va(t,10.6,11.1)+ressort(t,15,.6));
       // le trou, coup par coup
       const re=1-va(t,10.5,11.1);if(t>6.6&&re>0)st.slice(1).forEach((q,i)=>{const k=va(t,6.7+i*.55,7.2+i*.55)*re,a=ecran(v,m15(...st[i])),z=ecran(v,m15(...q));if(k>0){trait(a,z,k,{e:1.6});if(i<3)marque(z,i?'':i+1,t,7.15+i*.55,{gauche:1,s:re});}});
+      const k3=t<5.6?1-va(t,5.2,5.6):t>15.7?ressort(t,15.7,.5):0;if(k3>0){const m=ecran(v,m15(...D3));trait(m,ecran(v,m15(...D2)),borne(k3),{e:1.6});rond(...m,4.6*k3,IK,PP,1.2);mot(m[0]-11,m[1]+4.3,3,{s:12,w:600,r:1,col:`rgba(43,42,38,${borne(k3)})`});} // lot 154 : le troisième coup, noté là où la balle attend. C'est lui que compte le tableau : la case 4 est noire
       if(t<5.6||t>15.2){if(t<5.6&&to<1){trait(ecran(v,m15(...D3)),b,1,{e:1.2,tirets:[2,4]});}
         if(to<1||t>15.7)balle(t>15.7?ecran(v,m15(...D3)):[b[0],b[1]+to*2],t>15.7?ressort(t,15.7,.5):1-to);}
       if(t<6.4)joueur(ecran(v,m15(...jo)),t,1-va(t,5.9,6.4));else if(t>11.6)joueur(t<14.2?ecran(v,S[0]):ecran(v,m15(...jo)),t,t<14.2?ressort(t,11.9,.5)*(1-va(t,13.8,14.2)):ressort(t,15.5,.5));
       if(t>11&&t<15){const k=va(t,11.9,12.9)*(1-va(t,14,14.4)),Q=S.map(q=>ecran(v,q));let l=Q.slice(1).reduce((a,q,i)=>a+dist(q,Q[i]),0)*k;for(let i=1;i<Q.length&&l>0;i++){const d=dist(Q[i-1],Q[i]);trait(Q[i-1],Q[i],Math.min(1,l/d),{e:1.3,tirets:[2,4]});l-=d;}drapeau(Q.at(-1),t);}});
     etiquette(12,12,t>10.9&&t<15?TI(16,TROU(16).par,GP):TI(15,4,GP));
     // près du drapeau, le bouton attend au milieu : à gauche, la balle est dans le trou
-    if(t<10.6)panneau(h,H,val,u(),{gl:-gl,pres:1,T:PT()});cadre(0,h-14,W,H+14,()=>{
+    if(t<10.6)panneau(h,H,val,u(),{gl:-gl,pres:1,tab:TB(3),T:PT()});cadre(0,h-14,W,H+14,()=>{
       if(rs>0&&t<11.4){const y=h+(1-rs)*H,dx=-pas*W,g=toile();g.save();g.translate(dx,0);arrondi(0,y,W,H+40,PP,null,24,0);const nc=[0,1,2,3].reduce((a,i)=>a+va(t,7+i*.55,7.25+i*.55),0);compteur(18,y+58,nc,48,IK,600,'sf');cadre(W-138,y+36,120,30,()=>mot(W-18,y+57+(1-va(t,8.9,9.3,sort))*30,tt('Par'),{s:16,w:600,f:'sf',r:1}));bouton(18,y+76,W-36,50,tt('Trou {0}',16),{fleche:1,appui:va(t,10.3,10.4)*(1-va(t,10.5,10.7))});g.restore();}
-      if(t>10.6){const re=va(t,14.4,16);panneau(h,H,mix(long*va(t,11.2,12.4),rd(dist(D3,PIN)),re),u(),{dx:(1-pas)*W,pres:va(t,14.6,15.6),T:PT()});}});
+      if(t>10.6){const re=va(t,14.4,16);panneau(h,H,mix(long*va(t,11.2,12.4),rd(dist(D3,PIN)),re),u(),{dx:(1-pas)*W,pres:va(t,14.6,15.6),tab:re>.55?TB(3):TB(0,TROU(16).par),T:PT()});}});
     doigt(t,[{t:3.4,h:.94,par:[[3.5,[W/2,h+101]],[4.3,[43,h+101]]]}]);if(t>9)doigt(t,[{t:10.3,x:170,y:h+101}],1);}};};
 
 // le cas le plus fréquent, en entier : la balle est injouable, on avance jusqu'au point de drop
@@ -127,9 +132,9 @@ SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,23
       if(t<12.6)marque(d,tt('Drop'),t,9.36);else if(t<13)rond(...d,4.6*(1-va(t,12.6,13)),IK,PP);
       joueur(ecran(V,m15(...jo)),t,1);});
     etiquette(12,12,TI(15,4,GP));plus();
-    panneau(h,H,val,u(),{gl:t<12?va(t,8.6,9.3):0,note:va(t,9.36,9.8,sort)*(1-va(t,12.6,13.2)),titre:tt('Drop noté'),reste:1-va(t,9.6,12.6,droit),T:t>6.2&&t<11?{...PT(),glisser:tt('Glisser pour dropper')}:PT()});
+    panneau(h,H,val,u(),{gl:va(t,8.6,9.3)*(1-va(t,9.52,9.95,sort)),note:va(t,9.36,9.8,sort)*(1-va(t,12.6,12.9)),titre:tt('Drop noté'),reste:1-va(t,9.6,12.6,droit),tab:TB(t>5.5&&t<12.9?2:0),T:t>6.2&&t<11?{...PT(),glisser:tt('Glisser pour dropper')}:PT()});
     if(men>0)cadre(0,h,W,H,()=>{const y=h+(1-men)*H;arrondi(0,y,W,H+30,PP,null,22,0);mot(W/2,y+29,tt('Pénalité'),{s:16,w:600,f:'sf',m:1});const s=va(t,5.4,5.5);
-      [[12,tt('Hors limites'),tt('Balle perdue'),['#faf7f0']],[W/2+4,tt('Zone à pénalité'),tt('Injouable'),[AC,'#f2c230']]].forEach(([x,a,b,P],i)=>{const on=i&&s;arrondi(x,y+44,w2,94,on?IK:'#f7f2e4',null,18,0);P.forEach((col,j)=>piquet([x+w2/2+(j-(P.length-1)/2)*18,y+88],1,col));mot(x+w2/2,y+108,a,{s:13,w:600,f:'sf',m:1,col:on?PP:IK});mot(x+w2/2,y+124,b,{s:11,f:'sf',m:1,col:on?GRIS:MU});});});
+      [[12,tt('Hors limites'),tt('Balle perdue'),['#faf7f0']],[W/2+4,tt('Zone à pénalité'),tt('Injouable'),[AC,'#f2c230']]].forEach(([x,a,b,P],i)=>{const on=i&&s;arrondi(x,y+44,w2,94,on?IK:BT,null,18,0);P.forEach((col,j)=>piquet([x+w2/2+(j-(P.length-1)/2)*18,y+88],1,col));mot(x+w2/2,y+108,a,{s:13,w:600,f:'sf',m:1,col:on?PP:IK});mot(x+w2/2,y+124,b,{s:11,f:'sf',m:1,col:on?GRIS:MU});});});
     doigt(t,[{t:3.8,x:W-29,y:27},{t:5.4,x:W/2+4+w2/2,y:h+90}]);doigt(t,[{t:8.5,h:.84,par:[[8.6,[43,h+101]],[9.3,[W-43,h+101]]]}]);}};};
 
 /* 2 · En jeu */
@@ -187,12 +192,17 @@ SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   return {h:PETIT,T,fixe:10.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
-    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);mot(18,88,tt('Ton e-mail'),{s:26,f:1});arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
-    vu(1,()=>{mot(18,88,tt('Code envoyé'),{s:26,f:1});[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
-    vu(2,()=>{const k=va(t,8,9.1),Y=[72,152,232],w=ressort(t,8.9,.6);filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),AC],[mix(Y[1],Y[2],k),tt('Découvrir'),PP]].forEach(([y,n0,col])=>{rond(30.5,y-10,col===AC?4.6:3.6,col,col===AC?null:IK,1.1);mot(52,y,n0,{s:30,f:1});});
-      if(w>0&&t<12.6){const l=large(tt('Statistiques'),{s:30,f:1});rond(30.5,Y[1]-10,3.6*w,PP,IK,1.1);cadre(38,Y[1]-32,(l+20)*Math.min(1,w),44,()=>mot(52-(1-Math.min(1,w))*30,Y[1],tt('Statistiques'),{s:30,f:1}));}});
+    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
+    vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
+    // l'accueil : les boutons sur le fil, tous clairs (seul le bouton d'une partie, « Reprendre » ou « Revoir », est à l'encre) ; « Statistiques » sort du trait entre les deux
+    vu(2,()=>{const k=va(t,8,9.1),Y=[92,152,212],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
+        bouton=(y,n0,un)=>{if(un)arrondi(X,y-H/2,L,H,IK,null,H/2,0);else ombre(()=>arrondi(X,y-H/2,L,H,BT,null,H/2,0));mot(X+L/2,y+5.5,n0,{s:16,w:600,f:'sf',col:un?'#fffdf6':IK,m:1});};
+      filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),1],[mix(Y[1],Y[2],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,0);});
+      if(w>0&&t<12.6){rond(30.5,Y[1],3.6*w,PP,IK,1.1);cadre(X-10,Y[1]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[1],tt('Statistiques'),0));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
 // le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres
+// le titre d'une page (lot 157) : le bouton entier, crème, avec son ombre légère ; y : son milieu
+const titre=(y,s,x=18,w=W-36,h=44)=>{ombre(()=>arrondi(x,y-h/2,w,h,BT,null,h/2,0));mot(x+w/2,y+5.5,s,{s:16,w:600,f:'sf',col:IK,m:1});};
 const valider=(x,y,w,h,s,appui=0)=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,IK,null,h/2,0);mot(x+w/2,y+h/2+5.5,s,{s:16,w:600,f:'sf',col:PP,m:1});};
 
 const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
@@ -201,7 +211,7 @@ const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
 SCENES.message=()=>{const D=10.6,S=[[tt('Demander l’ajout d’un parcours'),tt('Le nom du golf et sa ville')],[tt('Signaler un bug'),tt('Ce qui s’est passé, et où')],[tt('Autre')]],MS=[[1,tt('Trou 4 : ce bunker n’existe plus.')],[0,tt('Pouvez-vous ajouter le golf de Lacanau ?')]],T=2*D,L=46,y0=66;
   return {h:PETIT,T,fixe:6,alt:tt('Un bunker disparu est signalé, puis un parcours est demandé : le sujet d’abord, puis quelques mots, envoyés.'),
   dessin(t0){const t=t0%D,[q,M]=MS[Math.floor(t0/D)%2],o=va(t,1.45,1.85,sort)*(1-va(t,9.6,10.1,sort)),n0=Math.max(0,Math.min(M.length,Math.floor((t-2.5)/.075))),pa=va(t,6.9,7.7,k=>k*k*k),H=mix(3*L,L,o),b=[18,y0+L+12,W-36,104],yB=b[1]+b[3]+12,op=(v,f)=>{const g=toile();g.save();g.globalAlpha*=v;f();g.restore();};
-    mot(18,46,tt('Signaler un problème'),{s:22,f:1});arrondi(18,y0,W-36,H,CL,null,22,0);
+    titre(32,tt('Signaler un problème'));arrondi(18,y0,W-36,H,CL,null,22,0);
     cadre(18,y0,W-36,H,()=>S.forEach(([l],i)=>{const y=y0+mix(i,i===q?0:i,o)*L;op(i===q?1:1-o,()=>{if(i===q&&t>1.1&&t<1.5)filet(18,y,W-36,1,'rgba(43,42,38,.07)',L);if(i)op(1-o,()=>filet(32,y,W-64,1,LN));mot(32,y+28.5,l,{s:15,f:'sf'});
       const x=W-37,c=y+L/2;op(1-o,()=>{trait([x-3,c-4],[x+1,c],1,{e:1.5,col:MU});trait([x+1,c],[x-3,c+4],1,{e:1.5,col:MU});});if(i===q)op(o,()=>[-1,1].forEach(k=>{trait([x-5,c+k*2.6],[x-1,c+k*6.4],1,{e:1.6,col:MU});trait([x-1,c+k*6.4],[x+3,c+k*2.6],1,{e:1.6,col:MU});}));});}));
     // le message part vers le haut à droite
@@ -294,16 +304,6 @@ SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybrid
       // la distance prend la place du tiret, et la lui rend
       const p=va(t,Q[0].t+V-.05,Q[0].t+V+.35)*(1-va(t,fin(r),fin(r)+.5));cadre(W-80,y+3,64,24,()=>{const Y=y+19.5,o=7.1625;if(p<1)mot(W-18,Y-24*p,'–',{s:12.5,w:600,r:1});if(p>0){const w=mot(W-18,Y+24*(1-p),u(),{s:12.5,w:600,r:1});compteur(W-18-w-o-o*String(Math.round(v)).length,Y+24*(1-p),v,12.5,IK,600);}});});
     filet(x0,y0,1,1,IK,N*R-1);double(18,y0+N*R,W-36);}};};
-
-/* 4 · Fast play */
-SCENES.verrou=()=>{const T=11,k=t=>va(t,1,8.2,entre1)*(1-va(t,9.2,10.6));
-  return {h:PETIT,T,fixe:5,alt:tt('L’écran verrouillé de l’iPhone : la distance au drapeau descend pendant que le joueur marche.'),
-  dessin(t){const g=toile(),d=g.createLinearGradient(0,0,0,PETIT),cl='#f3efe4',gr='#b9b2a2',q=k(t);d.addColorStop(0,'#33506f');d.addColorStop(1,'#4c6c83');g.fillStyle=d;g.fillRect(0,0,W,PETIT);
-    mot(W/2,96,'10:24',{s:66,f:1,m:1,col:cl});g.save();g.beginPath();g.roundRect?g.roundRect(12,176,W-24,118,24):g.rect(12,176,W-24,118);g.fillStyle=IK;g.fill();
-    const l=compteur(30,238,mix(rd(237),rd(154),q),50,cl);mot(30+l+8,238,u(),{s:16,col:gr});cap(31,264,tt('au drapeau'),{col:gr,s:9});filet(182,198,1,1,'rgba(243,239,228,.28)',70);mot(198,218,'2',{s:22,col:cl});cap(218,217,tt('Coups'),{col:gr,s:9});const w=mot(198,252,TeeU.v(12),{s:22,col:cl});mot(202+w,252,TeeU.uv,{s:11,col:gr});cap(198,268,tt('Vent de face'),{col:gr,s:8,k:.06});
-    g.restore();}};};
-
-
 
 /* l'ouverture de la page, sans cadre, à droite des mots : un trou se joue deux fois, puis les coups de toutes les parties s'y posent. h = la place qu'il y a */
 SCENES.ouverture=(h=600)=>{const k=Math.min(1.45,(h-52)/400),o=[W-3-21.2*k,h-12-15*k],V=vue(m15(0,0),k,...o),P=ecran(V,m15(0,386)),N=DEP15.length,e=q=>ecran(V,m15(q[0],q[1])),J=[[.9,1.5],[5.6,1.2]],T=17,
