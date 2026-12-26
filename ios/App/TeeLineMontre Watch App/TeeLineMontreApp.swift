@@ -138,7 +138,7 @@ struct EcranEnregistreur: View {
             }
         } else {
             Text("Quel club ?").font(.system(size: 18, weight: .semibold))
-            grille(Bloc.clubs, hauteur: 40) { enr.choisir(Bloc.clubs[$0]) }
+            grille(Bloc.clubs, hauteur: 38) { enr.choisir(Bloc.clubs[$0]) }
         }
     }
 

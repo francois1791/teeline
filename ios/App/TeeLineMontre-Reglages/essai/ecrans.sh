@@ -67,7 +67,7 @@ tour() { # montre, prefixe
   photo $1 $2-18-serie-club serie:1
   photo $1 $2-19-serie serie:1:12 "" 14
   photo $1 $2-20-serie-bas serie:1:12 bas 14
-  photo $1 $2-21-serie-finie serie:1:30 "" 26
+  photo $1 $2-21-serie-finie serie:1:30 "" 36
 }
 # SEULEMENT="18 19 20 21" : ces écrans-là, sur la petite montre, sans les deux séances (2 minutes).
 if [ -n "$SEULEMENT" ]; then tour $P petite; exit; fi
