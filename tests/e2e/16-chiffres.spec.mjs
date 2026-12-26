@@ -79,7 +79,7 @@ test('fairways, greens, putts, drive, pénalités et clubs : les mêmes que ceux
   // où tombent les départs et les approches ; répartition des scores ; où passent les coups (une partie de neuf trous se compte sur 9 trous, lot 148 ; la somme fait le score)
   const texte = (await page0.innerText()).replace(/\s+/g, ' ');
   for (const v of ['0 % GAUCHE 60 % FAIRWAY 20 % DROITE 20 % PERDUES', '89 % GREEN 11 % COURT 0 % CÔTÉS 0 % LONG', '1,0 Birdie 5,0 Par 2,0 Bogey 1,0 Double 0,0 Triple +',
-    `SUR 9 TROUS ${total} Putts 15 Approches 11 Départs 6 Petit jeu 1 Pénalités 2`, `Plus long drive ${rond(Math.max(...drives))} m`, 'Plus long putt rentré 4 m', 'Birdies ou mieux 1', 'Pars d’affilée 3'])
+    `SUR 9 TROUS ${total} Putts 15 Approches 11 Départs 6 Petit jeu 1 Pénalités 2`, `Plus long drive ${rond(Math.max(...drives))} m`, 'Plus long putt rentré 4 m', 'Birdies ou mieux 1', 'Pars ou mieux d’affilée 3'])
     expect(texte.toUpperCase(), v).toContain(v.toUpperCase());
   // la distance moyenne de chaque club, à un mètre près
   for (const [k, l] of Object.entries(clubs)) {

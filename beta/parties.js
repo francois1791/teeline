@@ -21,14 +21,16 @@ const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=
 const refus=e=>/^(2|4|P0)/.test(e.code||'');
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
-// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), et disparaît
-// dès qu'on se connecte. Une partie de compte reste cachée quand on est déconnecté.
+// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause).
+// Quand le joueur devient membre ou se connecte : finie, sa copie part dans « Mes parties » (adopter) ; en cours, elle passe à son compte
+// et continue (lirePartie ; jusqu'au 26 déc. elle s'effaçait sans un mot). Une partie de compte reste cachée quand on est déconnecté.
 export const INVITE_MS=24*3600e3,INVITE_FIN_MS=24*3600e3;
+const fraiche=g=>Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
 export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
   if(g.owner)return g.owner===me;
   if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
-  return !me&&Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
+  return !me&&fraiche(g);
 }
 
 // Partie finie sans compte : gardée 24 h. Si un compte est créé (ou ouvert) dans ce délai,
@@ -56,7 +58,14 @@ export function adopter(){
 export function lirePartie(key){
   let g=null;try{g=JSON.parse(localStorage.getItem(key));}catch(e){}
   if(!g)return null;if(partieVisible(g))return g;
-  if(!g.owner&&!g.mj){try{localStorage.removeItem(key);}catch(e){}} // partie invité expirée ou remplacée par un compte
+  if(!g.owner&&!g.mj){
+    // lancée sans compte, encore en cours, et un membre vient d'entrer (pas la connexion anonyme d'une partie à plusieurs) : elle est à lui.
+    // C'est fait ici, là où elle s'effaçait : le profil du membre est connu avant le signal « tee:compte », et tout ce qui lit la partie passe par cette fonction.
+    // av : pas encore versée au serveur ; la page du parcours l'envoie dès qu'elle l'ouvre (index.html, verser), sans attendre le prochain coup
+    const p=ON?profilLocal():null,me=p&&!p.anon?p.id:null;
+    if(me&&!g.fin&&fraiche(g)){g.owner=me;g.av=1;try{localStorage.setItem(key,JSON.stringify(g));}catch(e){}return g;}
+    try{localStorage.removeItem(key);}catch(e){} // partie invité expirée ; ou finie quand un compte entre : sa copie part par adopter()
+  }
   return null;
 }
 

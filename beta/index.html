@@ -531,7 +531,7 @@ body.game #gBot #nextTee[hidden]{display:none!important}
 body.game #gBot #nextTee .arr{width:22px;height:9px;flex:0 0 22px}
 /* le coup choisi et la balle provisoire se posent au-dessus du panneau */
 /* carte de score (3B) : Pénalité, Mesurer, Repérage */
-body.game #score .sc9 [data-n]{cursor:pointer}
+body.game #score .sc9 [data-n]{cursor:pointer}#score .sc9 [role="button"]:focus-visible{outline:2px solid var(--ac);outline-offset:-2px} /* au clavier : l'anneau de l'app, pas celui du système */
 /* ===== Partie (lot 3b) : coup choisi 2C, pénalité 2D, carte de score 3B, fin de partie 3C =====
    Doubles filets : le trait du bord + une ombre papier de 3 px + une ombre encre de 1 px. */
 /* 2C · le coup choisi : une feuille en bas, « COUP 1 · 212 M » et ×, la grille des clubs, Déplacer | Supprimer */
@@ -621,11 +621,12 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 #shChr>.shLab{display:block;margin-top:16px;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 #sheet.end .shWx{display:none!important}
 #sheet.end .shf{display:none!important} /* 3C validée : pas de boutons, la croix ramène à l'accueil */
-/* sans compte : une ligne dit que la partie s'efface, un bouton la garde (25 déc.) */
-.shMem{display:none}#sheet.invite.end .shMem{display:flex;align-items:center;gap:16px;margin:18px 0 0}.shMem p{flex:1;margin:0;font:400 14px/1.4 var(--sf);color:var(--mu)}
+/* sans compte : une ligne dit que la partie s'efface, un bouton la garde (25 déc.) ; pendant la partie aussi (26 déc. : en cours, elle s'effaçait sans avoir prévenu) */
+.shMem{display:none}#sheet.invite .shMem{display:flex;align-items:center;gap:16px;margin:18px 0 0}.shMem p{flex:1;margin:0;font:400 14px/1.4 var(--sf);color:var(--mu)}
 html:root body .shMem #bMem{flex:none;width:auto;height:44px;min-height:44px;margin:0;padding:0 20px!important;border:0!important;border-radius:22px!important;background:var(--ik)!important;color:var(--cp)!important;font:600 15px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 #sheet.end .shSt{grid-template-columns:repeat(3,minmax(0,1fr))}
 #remV{transition:opacity .4s}#remV.perdu{opacity:.38}
+#remDit{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* ce que VoiceOver annonce (« 2e coup noté ») : toujours là, jamais visible */
 /* la partie dessinée : chaque trou debout au-dessus de sa colonne du tableau ; les mots cachés donnent à la première colonne la même largeur que dessous */
 .trG{display:grid;grid-template-columns:minmax(56px,max-content) repeat(9,minmax(0,1fr)) 40px;margin:30px 0 10px}
 .sc9+.trG{margin-top:36px}.trG+.sc9{margin-top:0!important}
@@ -950,7 +951,7 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hFind{display:flex;align-items:center;gap:12px;height:48px;margin:0 0 22px;padding:0 14px;border:1.5px solid var(--ik);color:var(--ik)}
 .hFind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ik);font:500 16px "IBM Plex Sans Condensed",sans-serif;padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none;border-radius:0}
 .hFind input::-webkit-search-cancel-button,.hFind input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-.hFind input::placeholder{color:var(--mu);opacity:.8}
+.hFind input::placeholder{color:var(--mf);opacity:1}
 .hAll .hRow .hN>s{font-size:11px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
 .hAll .hRow>.hC{justify-content:flex-end;padding-right:12px}
 .hAll .hRow mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--ac)}
@@ -1433,7 +1434,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="rpNums"></div>
 <section id="rpTab" class="tlPan" aria-label="Les trous du parcours"></section>
 <section id="rpHole" class="tlPan" aria-label="Le trou"><div id="rpBig" class="rpBig"></div><span class="tlLab">Longueur</span><div id="rpStrip" class="rpStrip" role="group" aria-label="Trous"></div></section>
-<div id="toast" hidden><span id="toastT"></span><button id="toastB" hidden></button></div>
+<div id="toast" hidden><span id="toastT"></span><button id="toastB" hidden></button></div><span id="remDit" role="status"></span>
 <div id="shotBar" class="bar" hidden>
  <b id="shotT">Coup 1</b>
  <p id="shotHint"><span>Touche le nouvel endroit</span></p>
@@ -1485,7 +1486,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 /* unité des distances de jeu : mètres ou yards, choisie dans Réglages (localStorage tee.unite). Les données restent en mètres ; seul l'affichage change.
    Sans choix du joueur : yards si la région du téléphone est le Royaume-Uni, l'Irlande ou les États-Unis (TeeL.yards, langue.js), mètres ailleurs.
    Les grandes distances et le vent suivent le même réglage : miles et mph avec les yards, km et km/h avec les mètres. */
-window.TeeU={get yd(){try{const v=localStorage.getItem('tee.unite');if(v)return v==='yd';}catch(e){}return !!(window.TeeL&&TeeL.yards);},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':tt('mètres');},
+window.TeeU={get yd(){try{const v=localStorage.getItem('tee.unite');if(v)return v==='yd';}catch(e){}return !!(window.TeeL&&TeeL.yards);},get u(){return this.yd?'yd':'m';},get mot(){return this.yd?'yards':tt('mètres');},dit(n){return this.yd?ttn(n,'{n} yard','{n} yards'):ttn(n,'{n} mètre','{n} mètres');}, // dit : la distance pour VoiceOver, accordée (« 1 mètre », « 2 mètres »)
   n(m){return Math.round(this.yd?m/0.9144:m);},f(m){return m==null||m===''||isNaN(m)?'? '+this.u:this.n(+m)+' '+this.u;},
   get uk(){return this.yd?'mi':'km';},k(km){return this.yd?km/1.609344:km;},        // une distance en km : la même en km ou en miles, et son unité
   get uv(){return this.yd?'mph':'km/h';},v(kmh){return Math.round(this.yd?kmh/1.609344:kmh);}, // le vent, donné en km/h : arrondi en km/h ou en mph
@@ -2375,7 +2376,7 @@ function pickCourse(){return new Promise(res=>{
     (function im(t){const x=Math.min(1,Math.max(0,(t-t0)/420)),e=x<.5?4*x**3:1-(2-2*x)**3/2;d.style.height=h*(o?e:1-e)+'px';if(m)pk.scrollTop=y0+m*e;if(x<1&&d.isConnected)id=requestAnimationFrame(im);else fin();})(t0);}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher demande si on abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{x.onclick=()=>{const g=saved(x.dataset.x); // la même question que partout : deux appuis au même endroit effaçaient la partie
-      teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{
+      teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()&&!g.av?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{ // av : lancée sans compte, passée au compte et pas encore versée au serveur (parties.js)
         try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);},calme()?0:180);});};});}
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
@@ -2780,7 +2781,7 @@ function updatePlayer(){redessiner();if(!player.visible)return;player.position.s
     for(const m of teeMs)if(m.userData.hole===sel&&m.userData.c===teeC)m.visible=!(sh&&Math.hypot(P.x-m.userData.p[0],P.z-m.userData.p[1])<7);}}
 /* 2B · Rouleau : chaque chiffre est une colonne 0 à 9 qui glisse (160 ms) ; nombre de chiffres différent = sans rouler */
 function rouleau(el,v){const s=String(v),old=el.dataset.u===TeeU.u?el.dataset.v||'':'';if(old===s&&el.querySelector('.rl'))return;el.dataset.v=s;el.dataset.u=TeeU.u;
-  el.setAttribute('role','img');el.setAttribute('aria-label',`${s} ${TeeU.mot}`); // VoiceOver lit « 444 mètres », pas les dix chiffres de chaque colonne
+  el.setAttribute('role','img');el.setAttribute('aria-label',/^\d+$/.test(s)?TeeU.dit(+s):`${s} ${TeeU.mot}`); // VoiceOver lit « 444 mètres », pas les dix chiffres de chaque colonne
   const col=c=>`translateY(${-(+c)*10}%)`;
   if(old.length!==s.length||!/^\d+$/.test(old)||!el.querySelector('.rl')){
     el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">${TeeU.u}</span>`;return;}
@@ -3019,8 +3020,10 @@ const GENRE={'':'coup',p:'penalite',x:'perdu',d:'drop',q:'originale',v:'provisoi
 const toLL=(x,z)=>[+(proj.lon0+x/proj.mx).toFixed(7),+(proj.lat0-z/proj.my).toFixed(7)];
 const iso=t=>t?new Date(t).toISOString():null;
 function cloudPrep(){ // returns [partie, coups] to send, or null
-  const me=joueurConnecte();if(!me||(G.owner?G.owner!==me:!G.mj))return null; // une partie lancée en invité n'est versée que finie, si un compte est créé (garderInvite)
-  const b=build();if(b)G.owner=me;return b;}
+  const me=joueurConnecte();if(!me||(G.owner?G.owner!==me:!G.mj))return null; // sans compte, rien ne part : finie, sa copie attend un compte (garderInvite) ; en cours, elle passe au compte qui entre (lirePartie, parties.js)
+  const b=build();delete G.av;if(b)G.owner=me;return b;}
+/* une partie lancée sans compte et passée au compte (av, parties.js) : elle part au serveur dès que son parcours est ouvert, sans attendre le prochain coup */
+function verser(){if(G&&G.av&&!REV)save();}
 function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun coup
   if(!G.id)G.id=uuid();if(!G.t0)G.t0=Date.now();
   const coups=[];let total=0,trous=0;
@@ -3050,8 +3053,12 @@ function direPerdu(){const r=document.getElementById('acc');
   toast(tt('Connexion perdue. Ta partie est gardée.'),tt('Me reconnecter'),()=>import('./compte.js').then(m=>m.devenirMembre()));} // le bouton ouvre « Se connecter » ; reconnecté, la partie revient sur l'écran de départ (majReprendre)
 {const r=document.getElementById('acc');if(r)new MutationObserver(direPerdu).observe(r,{attributes:true,attributeFilter:['hidden']});} // les réglages ouverts par-dessus : la phrase attend qu'ils se ferment
 function majReprendre(){if(REV)return;suivre();
-  if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;sheet.hidden=true;showMenu();}return;}
-  if(mode==='menu'){G=load();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
+  if(mode==='game'&&G){if(partieVisible(G))save();
+    else{const g=load(); // lancée sans compte, et le joueur vient d'entrer dans son compte au milieu du trou : la partie est à lui (parties.js), il y reste
+      if(g&&g.id===G.id&&!g.fin){G=g;G.shots=G.shots||{};save();if(!sheet.hidden)renderScore();}
+      else{G=null;sheet.hidden=true;showMenu();}}
+    return;}
+  if(mode==='menu'){G=load();verser();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();direPerdu();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(mode==='menu')majReprendre();else suivre();});
 addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
@@ -3076,7 +3083,7 @@ function nouvelle(){const old=load(),go=()=>{G=null;save();softMenu();};
 function camMenu(){const v=menuView();if(!camMenu.ok||reduce){camMenu.ok=1;CT.on=false;camSet(v);return;}camTo(v,420);}
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
-function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow();const first=!camMenu.ok;setMode('menu');controls.enabled=false;shotGrp.clear();selShot=-1;shotBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
+function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow();const first=!camMenu.ok;setMode('menu');controls.enabled=false;shotGrp.clear();selShot=-1;shotBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();verser();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
   menuUI();fitView();camMenu();if(first||reduce){unfade(menuEl);unfade(mTop);}else{fade(menuEl,false,0);fade(mTop,false,0);fade(menuEl,true,160,260);fade(mTop,true,160,260);}direPerdu();}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
@@ -3177,7 +3184,7 @@ function avant(){const n=curHole(),av=JSON.stringify(shotsOf(n)),fini=!!(G.done&
 function rouvert(){nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');updateDist();}
 const ANNULER=()=>ttc('défaire','Annuler');
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
-function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}
+function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
   ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
@@ -3254,7 +3261,7 @@ function aide(){piste.maj();const el=document.getElementById('aideB');let k='';c
 function noteOff(){if(noteOff.f)noteOff.f();}
 const piste={pres:false,attend:0,maj(){},reprend(){}};
 {const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),remG=$('remG'),BOUT=.82;
- let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,snap=null,sens='';
+ let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,tDit=0,snap=null,sens='';
  const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=()=>(x-centre())/((piste.pres?large()/2:large())||1);
  // v : où est le bouton, en points depuis la gauche ; la couleur part de l'endroit où il attend
  const poser=(v,doux)=>{x=v;const c=centre(),W=ballB.clientWidth,g=v<c-1,a=piste.pres?W/2:0,P=(k,q)=>ballB.style.setProperty(k,q);
@@ -3267,23 +3274,27 @@ const piste={pres:false,attend:0,maj(){},reprend(){}};
   if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
  piste.maj=()=>{if(act||occupe||mode!=='game'||!G)return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
  // « Annuler » n'est plus proposé (cinq secondes passées, ou autre chose a changé le trou) ; la piste, elle, ne bouge pas : un coup peut être en train de se glisser
- const finNote=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
+ const finNote=()=>{clearTimeout(tNote);clearTimeout(tDit);snap=null;gb.classList.remove('note');$('remDit').textContent='';};
  noteOff.f=()=>{clearTimeout(tGo);finNote();piste.attend=0;occupe=act=false;piste.maj();poser(centre(),false);};
  const revient=()=>poser(centre(),true);
  const marque=pret=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
   // rouvert à l'instant, le GPS n'a pas encore répondu : le bouton reste au bout de la piste, et la balle se marque d'elle-même dès qu'il répond
-  if(reveil){piste.attend=n;occupe=true;lacher();poser(large(),true);sens='a';gb.classList.add('gl');remG.classList.remove('g');remG.textContent=tt('attente du GPS');teeEfface(toastEl);aide();return;}
+  if(reveil){piste.attend=n;occupe=true;lacher();poser(large(),true);sens='a';gb.classList.add('gl');remG.classList.remove('g');remG.textContent=tt('attente du GPS');tDit=setTimeout(()=>{$('remDit').textContent=remG.textContent;},80);teeEfface(toastEl);aide();return;}
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
   occupe=true;lacher();poser(large(),true);teeEfface(toastEl);addShot(false); // un message d'avant ne reste pas à côté du coup noté
   if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
   teeVibre(18);const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;aidePlus('m');
+  {const d=$('remDit'),t=remN.textContent;d.textContent='';tDit=setTimeout(()=>{d.textContent=t;},80);} // remN n'existe à l'écran que cinq secondes : une zone d'annonce à part le dit à VoiceOver
   if(!demoOn&&gpsAcc>30)toast(tt('GPS précis à {0} près. Touche le coup sur la carte pour le déplacer.',TeeU.f(gpsAcc))); // le coup est noté, mais il peut être loin de la balle
   else if(!demoOn&&gpsPerdu)toast(tt('GPS perdu : le coup est noté à ta dernière position. Touche-le sur la carte pour le déplacer.')); // plus de signal depuis 30 secondes : le joueur a sans doute marché depuis
   // « Annuler » : un rond à côté de « coup noté », son anneau se vide en cinq secondes ; le bouton de la piste revient à sa place, prêt pour le coup suivant
   undoB.innerHTML='<svg class="an" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg>';undoB.setAttribute('aria-label',ANNULER());
   tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');revient();aide();tNote=setTimeout(()=>{finNote();aide();},5000);},pret?0:220);};
  piste.reprend=()=>{const n=piste.attend;if(!n)return;if(mode==='game'&&G&&!REV&&!demoOn&&curHole()===n)marque(true);else noteOff();};
- const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;occupe=true;lacher();poser(0,true);
+ const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
+  // hors du golf la piste garde le drapeau, pour finir un trou commencé ; sans aucun coup il n'y a rien à finir (au club-house, ce geste écrivait « Trou en un »)
+  if(player.visible&&!onHole()&&!shotsOf(n).length){toast(tt('Tu es hors du golf.'));revient();return;}
+  occupe=true;lacher();poser(0,true);
   tGo=setTimeout(()=>{occupe=false;aidePlus('f');lacher();$('holed').click();noteOff();aide();},200);};
  undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
   G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
@@ -3523,6 +3534,7 @@ addEventListener('tee:mode',()=>menuPartie(false));
 scoreEl.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c||mode!=='game'||!G)return;
   const n=+c.dataset.n,i=order().indexOf(n);if(i<0)return;document.getElementById(sheet.classList.contains('end')&&!REV?'shBack':'closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}
   if(!REV&&G.done&&G.done[n])toast(tt('Il manque un coup ? Touche la carte là où était ta balle.'));});
+scoreEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sc9 [role="button"]')){e.preventDefault();e.target.click();}}); // clavier et lecteurs d'écran : le bouton du trou
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox(tt('Nouvelle partie'),`${ttn(n,'Abandonner la partie en cours (trou {0}, {n} coup) ?','Abandonner la partie en cours (trou {0}, {n} coups) ?',h)} ${lostTxt(G)}`,tt('Oui, abandonner'),go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
@@ -3559,13 +3571,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!sortieEl.hidden)fermerSorti
  sxAb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();go();}});
  sxAb.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop();});
  sxAb.addEventListener('click',e=>e.preventDefault());sxAb.addEventListener('contextmenu',e=>e.preventDefault());}
-document.getElementById('bMem').onclick=()=>{const o=order(),ts=o.reduce((a,n)=>a+(G.strokes[n]||0),0),tp=o.reduce((a,n)=>a+holeBy(n).par,0),d=ts-tp;
-  save();import('./compte.js').then(m=>m.devenirMembre({coups:ts,ecart:d===0?tt('Par'):(d>0?'+':'−')+Math.abs(d),golf:CO.short||CO.name||''}));};
+document.getElementById('bMem').onclick=()=>{const o=order(),ts=o.reduce((a,n)=>a+(G.strokes[n]||0),0),tp=o.reduce((a,n)=>a+holeBy(n).par,0),d=ts-tp,golf=CO.short||CO.name||'';
+  // cle : où la partie est rangée, pour que la page retrouve sa phrase après un rechargement ; en cours, le score n'est pas encore celui de la partie : la page ne dit que le golf
+  save();import('./compte.js').then(m=>m.devenirMembre(allDone()?{coups:ts,ecart:d===0?tt('Par'):(d>0?'+':'−')+Math.abs(d),golf,cle:KEY}:{golf,cle:KEY,cours:1}));};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();
-  sheet.classList.toggle('end',end);sheet.classList.toggle('invite',end&&COMPTES&&!REV&&!G.owner&&!G.mj&&!joueurConnecte());
-  const cell=n=>{const h=holeBy(n),s=G.strokes[n],f=!!(G.done&&G.done[n]),c=s?(f&&s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}" data-n="${n}">${s||'·'}</b>`;};
+  sheet.classList.toggle('end',end);sheet.classList.toggle('invite',COMPTES&&!REV&&!G.owner&&!G.mj&&!joueurConnecte()); // sans compte : en cours ou finie, la partie s'efface au bout de 24 heures, la carte le dit
+  // où elle le dit : sous le score d'une partie finie (sa place d'origine) ; pendant la partie, sous le tableau, pour que les 18 trous tiennent toujours sur le petit iPhone et que le score passe avant le bouton sombre
+  {const m=sheet.querySelector('.shMem'),ou=document.getElementById(end?'shWx':'shSrc');if(m&&ou&&m.nextElementSibling!==ou)ou.before(m);}
+  const cell=n=>{const h=holeBy(n),s=G.strokes[n],f=!!(G.done&&G.done[n]),c=s?(f&&s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}" data-n="${n}" aria-hidden="true">${s||'·'}</b>`;};
+  // pour VoiceOver : un bouton par trou, qui dit tout de sa colonne (« Trou 3, Par 5, 5 coups ») et y emmène ; le reste du tableau, lu d'une traite, se tait
+  const dit=(p,s)=>`${tt('Par {0}',p)}${s?', '+ttn(s,'{n} coup','{n} coups'):''}`,nom=n=>`${tt('Trou {0}',n)}, ${dit(holeBy(n).par,G.strokes[n])}`;
   const nums=o.slice().sort((a,b)=>a-b),rowsOf=l=>{let p=0,t=0;for(const n of l){p+=holeBy(n).par;t+=G.strokes[n]||0;}
-    return `<span class="l">${tt('Trou')}</span>${l.map(n=>`<span class="h" data-n="${n}">${n}</span>`).join('')}<span class="h"></span><span class="l">${tt('Par')}</span>${l.map(n=>`<span data-n="${n}">${holeBy(n).par}</span>`).join('')}<span class="t">${p}</span><span class="l">${tt('Coups')}</span>${l.map(cell).join('')}<span class="t">${t||'·'}</span>`;};
+    return `<span class="l" aria-hidden="true">${tt('Trou')}</span>${l.map(n=>`<span class="h" data-n="${n}" role="button" tabindex="0" aria-label="${nom(n)}">${n}</span>`).join('')}<span class="h" aria-hidden="true"></span><span class="l" aria-hidden="true">${tt('Par')}</span>${l.map(n=>`<span data-n="${n}" aria-hidden="true">${holeBy(n).par}</span>`).join('')}<span class="t" role="img" aria-label="${tt('Trous {0} à {1} : {2}',l[0],l.at(-1),dit(p,t))}">${p}</span><span class="l" aria-hidden="true">${tt('Coups')}</span>${l.map(cell).join('')}<span class="t" aria-hidden="true">${t||'·'}</span>`;};
   const parts=nums.length>9?[nums.slice(0,9),nums.slice(9)]:[nums];
   scoreEl.innerHTML=parts.map(l=>`${end?traces(l):''}<div class="sc9">${rowsOf(l)}</div>`).join('');
   {const fin=end&&!REV;sheet.classList.toggle('rv',!!REV);document.getElementById('shBack').hidden=!fin;document.getElementById('closeSheet').setAttribute('aria-label',fin?tt('Accueil'):tt('Fermer'));}
