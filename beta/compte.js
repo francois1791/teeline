@@ -25,7 +25,12 @@ let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
 const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
 const MOT={moi:'accMoi',aff:'accAff',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
-let garde=null; // fin de partie sans compte : la partie jouée est gardée ({coups, ecart, golf})
+let garde=null; // « La garder » d'une partie sans compte : {coups, ecart, golf, cle} finie, {golf, cle, cours:1} en cours (cle : où elle est rangée dans le téléphone)
+// La page rechargée perdait cette phrase (26 déc.) : elle est notée pour la durée de l'onglet, et ne revient que si la partie attend toujours un compte.
+const GARDE='tee.garde';
+function poserGarde(g){garde=g||null;try{garde?sessionStorage.setItem(GARDE,JSON.stringify(garde)):sessionStorage.removeItem(GARDE);}catch(e){}}
+function relireGarde(){try{const g=JSON.parse(sessionStorage.getItem(GARDE)||'null'),x=g&&g.cle&&JSON.parse(localStorage.getItem(g.cle)||'null');
+  if(x&&!x.owner&&!x.mj&&!x.fin===!!g.cours)return g;sessionStorage.removeItem(GARDE);}catch(e){}return null;}
 
 // la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
 async function version(){
@@ -142,8 +147,9 @@ const nomMbr=()=>retenu('tee.membre')?tt('Se connecter'):tt('Devenir membre');
 const PAGES={
   // la bienvenue : le titre, les façons d'entrer, et jouer tout de suite
   bv:()=>[tt('Ton golf,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',tt('Jouer sans compte'),' t')}${infos()}`],
-  mbr:()=>[nomMbr(),`<p>${garde?tt('Ta partie sera gardée : {0}.',`<b>${esc(garde.coups)}</b>${garde.ecart?` (${esc(garde.ecart)})`:''}, ${esc(garde.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
-    ${entrees()}${faceId()}${infos()}`],
+  mbr:()=>{const g=garde||(garde=relireGarde()); // en cours : le score n'est pas encore celui de la partie, la phrase ne dit que le golf
+    return [nomMbr(),`<p>${g?tt('Ta partie sera gardée : {0}.',g.cours?`<b>${esc(g.golf||'')}</b>`:`<b>${esc(g.coups)}</b>${g.ecart?` (${esc(g.ecart)})`:''}, ${esc(g.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
+    ${entrees()}${faceId()}${infos()}`];},
   login:()=>[tt('Ton e-mail'),`<input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="${tt('prenom@exemple.fr')}" value="${esc(mail)}" aria-label="${tt('Adresse e-mail')}"><p class="accMsg accPsM${good?' ok':''}" role="status">${esc(msg)}</p>
     ${B('accSend',tt('Recevoir le code'))}${bv?faceId():''}`],
   code:()=>[tt('Code envoyé'),`<p>${tt('à {0}',`<b>${esc(mail)}</b>`)}</p>
@@ -368,9 +374,9 @@ function glisser(entre,fin){
   if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
 // connecté : « Profil » arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
-function entre(){msg='';if(bv){accueillir();return;}if(garde){garde=null;msg=tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
+function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
-function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;garde=null;arrive=false;clearInterval(tick);clearInterval(demoT);
+function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);arrive=false;clearInterval(tick);clearInterval(demoT);
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
   if(net===true||calme()){fin();return;}
   if(!$('pick').hidden){dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // l'accueil qui revient est déjà le bon : connecté, « Statistiques » y est, à sa place ; déconnecté, elle n'y est plus
@@ -399,7 +405,7 @@ function brancher(b){
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
-  on('accOut',()=>act(async()=>{const c=await client(),{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});view='';await refresh(true);}));
+  on('accOut',()=>act(async()=>{const c=await client(),id=user?.id,{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});oublierFinies(id);view='';await refresh(true);}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
   on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({retour:auProfil,joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
   on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves(auProfil);fermer(true);}));
@@ -454,6 +460,12 @@ function brancher(b){
     // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
     msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }
+// « Se déconnecter » : les parties FINIES de ce compte quittent le téléphone (26 déc. : la dernière y restait, avec l'identifiant du joueur et la place de ses coups,
+// sans qu'aucun écran la montre). Le serveur les garde, « Statistiques » les rend à la reconnexion. Une partie EN COURS reste, cachée : elle ne se reprend que d'ici
+// (« Me reconnecter »). Ce qui attend d'être envoyé (tee.envoi.v1) reste aussi : sans réseau, une partie finie serait perdue.
+function oublierFinies(id){if(!id)return;try{
+  for(const k of Object.keys(localStorage))if(k.endsWith('.partie.v1')){const g=JSON.parse(localStorage.getItem(k));if(g&&g.owner===id&&g.fin)localStorage.removeItem(k);}
+ }catch(e){console.warn('parties du téléphone',e);}}
 // compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte (24 heures), au lieu d'y rester sans que personne puisse l'ouvrir ; ce qui attendait d'être envoyé s'en va.
 // Les 24 heures d'une partie finie partent de la suppression (g.rendu) : son heure de fin reste la vraie, sinon son « Temps » s'allongeait d'autant.
 function rendreParties(id){if(!id)return;try{
@@ -473,7 +485,7 @@ $('acc').addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{},id=profilLocal()?.id;return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===id));}catch(e){return {};}}
 addEventListener('tee:envoi',()=>{if(!$('acc').hidden&&user&&!busy)draw(true);});
 // ouvre directement « Devenir membre » : à la fin d'une partie sans compte (info = la partie, rangée dans le compte ensuite), ou depuis Découvrir
-export function devenirMembre(info){garde=info||null;open('mbr',true);}
+export function devenirMembre(info){poserGarde(info);open('mbr',true);}
 // ouvre « Demander l'ajout d'un parcours », le nom cherché déjà écrit ; sans compte, un e-mail
 export function demanderParcours(nom){if(!moi()){parEmail(CONTACT+encodeURIComponent('Tee Line · '+SUJET().parcours[0])+'&body='+encodeURIComponent(nom));return;}
   bugS='parcours';bugTxt=nom;open('bug',true);}
