@@ -98,7 +98,7 @@ test('la carte agrandie à deux doigts le reste quand le panneau d\'un coup se f
   const Z3 = await reperes(page); expect((await essai(page, Z3.M[2].x, Z3.M[2].y)).sel || '').toMatch(/^Coup 3/); sansErreur(journal);
 });
 
-for (const [l, mot] of [['de', 'Hinzufügen'], ['fr', 'Ajouter un coup']]) test(`320 points, ${l} : « ${mot} » tient sur une ligne à côté de « Supprimer »`, async ({ page, journal }) => {
+for (const [l, mot] of [['de', 'Schlag'], ['fr', 'Ajouter un coup']]) test(`320 points, ${l} : « ${mot} » tient sur une ligne à côté de « Supprimer »`, async ({ page, journal }) => {
   test.setTimeout(200_000); await page.setViewportSize({ width: 320, height: 568 }); await page.addInitScript(l => localStorage.setItem('tee.langue', l), l); await trouFini(page);
   const { fanion } = await reperes(page); await touche(page, fanion[0], fanion[1]); await page.waitForTimeout(450); await expect(page.locator('#shotAdd')).toHaveText(mot);
   const m = await page.locator('#shotAdd').evaluate(e => { const s = document.createRange(); s.selectNodeContents(e); const b = s.getBoundingClientRect(), r = e.getBoundingClientRect(); return { g: b.left - r.left, d: r.right - b.right, haut: b.height, deborde: e.scrollWidth > e.clientWidth + 1 }; });
