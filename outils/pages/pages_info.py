@@ -4,8 +4,9 @@
     python3 outils/pages/pages_info.py              (depuis la racine du dépôt)
     python3 outils/pages/pages_info.py --controle   (n'écrit rien : dit si les pages ou leur anglais sont à refaire)
 
-Les pages sortent à la racine et dans beta/ (seul le chemin des polices change). Ne pas les corriger à la main :
-changer le texte ici, relancer, puis monter la version du cache (sw.js et beta/sw.js).
+Les pages sortent à la racine et dans beta/. Chacune suit l'app posée à côté d'elle : le chemin des polices, les langues,
+les marges des côtés et l'écriture (celle des boutons là où l'app l'a prise partout, voir boutons() plus bas).
+Ne pas les corriger à la main : changer le texte ici, relancer, puis monter la version du cache (sw.js et beta/sw.js).
 Les textes de licence sont lus dans LICENSE (le nom du titulaire), LICENCES-TIERS.md (MIT) et fonts/OFL.txt.
 
 Les langues. Le français s'écrit ici, dans T('…') : c'est la référence. L'anglais est dans pages_en.py, rangé par
@@ -99,6 +100,28 @@ def cotes(txt):
     bas='calc(40px + env(safe-area-inset-bottom))'; avant=f' {COTES[0]} {bas};'
     assert txt.count(avant)==1
     return txt.replace(avant,f' {COTES[1]} {bas} {COTES[2]};')
+# L'écriture. Depuis le lot 158 la bêta s'écrit toute dans celle des boutons, var(--sf) : ses pages d'information aussi
+# (francois, 26 décembre 2026 : « faut tout remettre »). Une page prend l'écriture de l'app posée à côté d'elle : celle des
+# boutons si cette app la donne à ses dessins (window.TEE_SF), avec la même liste de polices qu'elle ; sinon IBM Plex,
+# comme avant. La racine change donc avec la bascule, pas avant. Les capitales sont plus larges qu'en Plex Mono : l'écart
+# entre les lettres diminue (.1em pour le titre : « Conditions d'utilisation » tient alors sur une ligne à 320 points de large,
+# ce qu'il ne faisait pas avant ; .08em pour les liens du bas, qui gardent leurs rangs). Les gras passent de 700 à 600,
+# le poids des boutons. Les tailles ne changent pas. Le lien vers fonts.css reste : bascule.py le cherche, et Crédits cite ces polices tant que fonts/ est servi.
+def boutons(txt,app):
+    m=re.search(r':root\{--sf:([^;}]+)[;}]',app)
+    assert m, "l'app n'a plus de variable --sf dans :root"
+    regles=[(':root{--pp:',':root{--sf:'+m.group(1)+';--pp:'),
+            ('font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}','font:500 16px/1.55 var(--sf)}b{font-weight:600}'),
+            ('h1{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;','h1{font:500 13px/1 var(--sf);letter-spacing:.1em;'),
+            ('min-height:50px;font-weight:700;font-size:16.5px;','min-height:50px;font-weight:600;font-size:16.5px;'),
+            ('font:500 11.5px/1.5 "IBM Plex Mono",monospace;','font:500 11.5px/1.5 var(--sf);'),
+            ('font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;','font:500 10.5px/1 var(--sf);letter-spacing:.08em;')]
+    for avant,apres in regles:
+        assert txt.count(avant)==1, avant
+        txt=txt.replace(avant,apres)
+    style=txt[txt.index('<style>'):txt.index('</style>')]
+    assert 'IBM Plex' not in style and 'font-weight:700' not in style, 'une autre écriture reste dans le style de la page'
+    return txt
 CSS='''<style>
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
 html{background:var(--pp);color:var(--ik)}
@@ -441,10 +464,14 @@ def main():
         # la page parle les langues de l'app posée à côté d'elle : sans langue.js, le français seul
         langues=LANGUES if os.path.exists(ROOT+dossier+'langue.js') else []
         # et prend ses marges : la racine reçoit celles des côtés avec la bascule
-        large='--dS:' in open(ROOT+dossier+('index.html' if dossier else 'app.html'),encoding='utf-8').read()
+        app=open(ROOT+dossier+('index.html' if dossier else 'app.html'),encoding='utf-8').read()
+        large='--dS:' in app
+        # et son écriture : celle des boutons là où l'app l'a prise partout
+        sf='window.TEE_SF=' in app
         for nom,fabrique in FABRIQUES:
             txt=fabriquer(fabrique,langues).replace('href="fonts/fonts.css"',f'href="{polices}"')
             if large: txt=cotes(txt)
+            if sf: txt=boutons(txt,app)
             chemin=ROOT+dossier+nom
             if controle:
                 if not os.path.exists(chemin) or open(chemin,encoding='utf-8').read()!=txt: a_refaire.append(dossier+nom)
