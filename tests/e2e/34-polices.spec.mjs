@@ -13,10 +13,11 @@ const PAGES_INFO = ['credits', 'mentions-legales', 'confidentialite', 'condition
 const controle = async (page, ou) => { const v = await ecritures(page); expect.soft(Object.keys(v).filter(f => !SEULES.includes(f)).map(f => `${f} : ${v[f].slice(0, 3).join(' | ')}`), `${ou} : une seule écriture`).toEqual([]);
   // le nom s'écrit « tee lıne », son « ı » sans point porte le point vermillon
   expect.soft([...new Set(v['IBM Plex Mono'] || [])].filter(t => !/^(tee l[ıi]ne|[ıi])$/.test(t)), `${ou} : seul le nom de l'app garde son écriture`).toEqual([]); };
-test('une seule écriture, de l\'accueil à la partie, et sans réseau', async ({ page, context }) => {
+test('une seule écriture, de l\'accueil à la partie, et sans réseau', async ({ page, context, browserName }) => {
   await page.goto(CHEMIN); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.reload(); await page.waitForTimeout(1200);
   await controle(page, 'accueil');
-  await context.setOffline(true); await page.reload(); await page.waitForTimeout(1500); await controle(page, 'accueil sans réseau');
+  // recharger sans réseau : le Safari d'essai ne sait pas le faire (« internal error »), ce pas se contrôle dans Chromium
+  if (browserName !== 'webkit') { await context.setOffline(true); await page.reload(); await page.waitForTimeout(1500); await controle(page, 'accueil sans réseau'); }
   const chargees = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')); });
   expect(chargees, 'les anciennes écritures ne sont plus demandées').not.toEqual(expect.arrayContaining(['Newsreader'])); expect(chargees).not.toEqual(expect.arrayContaining(['IBM Plex Sans Condensed']));
   await context.setOffline(false);
