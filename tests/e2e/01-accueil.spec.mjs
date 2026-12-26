@@ -31,19 +31,17 @@ test('l\'accueil s\'ouvre sans erreur, en texte, sans charger de carte', async (
   sansErreur(journal);
 });
 
-test('les polices sont chargées et utilisées : Newsreader pour les titres, IBM Plex pour le reste', async ({ page, journal }) => {
+test('une seule écriture, celle des boutons ; seul le nom « tee line » garde la sienne (lot 158)', async ({ page, journal }) => {
   await ouvrirAccueil(page);
   await page.evaluate(() => document.fonts.ready);
   const r = await page.evaluate(() => ({
-    mono: document.fonts.check('500 14px "IBM Plex Mono"'),
-    sans: document.fonts.check('600 14px "IBM Plex Sans Condensed"'),
-    charges: [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight}`),
-    titre: getComputedStyle(document.querySelector('#pickList .hL b')).fontFamily,
+    charges: [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight}`).join(' | '),
+    titre: getComputedStyle(document.querySelector('#pickList .hL b')).fontFamily, bouton: getComputedStyle(document.documentElement).getPropertyValue('--sf').trim(),
   }));
-  expect(r.charges.join(' | ')).toMatch(/IBM Plex Mono/);
-  expect(r.charges.join(' | ')).toMatch(/IBM Plex Sans Condensed/);
-  expect(r.charges.join(' | ')).toMatch(/Newsreader/);
-  expect(r.titre).toMatch(/^"?Newsreader/);
+  const nu = f => f.replace(/["'\s]/g, '');
+  expect(r.charges).toMatch(/IBM Plex Mono/);
+  expect(r.charges, 'les anciennes écritures ne sont plus chargées').not.toMatch(/Condensed|Newsreader/);
+  expect(nu(r.titre)).toBe(nu(r.bouton));
   sansErreur(journal);
 });
 

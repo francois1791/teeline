@@ -1,7 +1,7 @@
-webkit:e2e/05-compte.spec.mjs
-webkit:e2e/16-chiffres.spec.mjs e2e/28-oeil-neuf.spec.mjs
+mac:e2e/34-polices.spec.mjs e2e/39-tableau-score.spec.mjs e2e/01-accueil.spec.mjs
+mac:e2e/35-idees-oeil-neuf.spec.mjs e2e/20-petit-ecran.spec.mjs e2e/17-reglages.spec.mjs
+webkit:e2e/34-polices.spec.mjs
 webkit:e2e/17-reglages.spec.mjs
-webkit:e2e/19-fil.spec.mjs e2e/21-boutons-iphone.spec.mjs
-webkit:e2e/23-sauts.spec.mjs e2e/29-corrections-oeil-neuf.spec.mjs
-mac:e2e/04-partie.spec.mjs e2e/14-penalites.spec.mjs e2e/05-compte.spec.mjs
-mac:e2e/16-chiffres.spec.mjs e2e/17-reglages.spec.mjs e2e/21-boutons-iphone.spec.mjs
+e2e/08-ecrans.spec.mjs
+e2e/10-corrections.spec.mjs
+e2e/15-releves-revoir.spec.mjs

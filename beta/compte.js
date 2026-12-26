@@ -122,7 +122,7 @@ const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-la
   <circle class="dRing" cx="254" cy="104" r="26" fill="rgba(43,100,176,.12)" stroke="#2b64b0" stroke-width="1.2"/>
   <g class="dNew"><line x1="254" y1="104" x2="254" y2="62" stroke="#2b2a26" stroke-width="1.8"/><path d="M254 62h20v13h-20z" fill="#e4572e" stroke="#2b2a26" stroke-width=".9"/></g>
   <circle class="dMoi" cx="254" cy="104" r="6" fill="#2b64b0" stroke="#fffdf6" stroke-width="2"/>
-  <text class="dTx" x="226" y="46" text-anchor="middle" fill="#2b2a26" font-family="IBM Plex Sans Condensed,sans-serif" font-size="13">${tt('relevé · 20 s')}</text>
+  <text class="dTx" x="226" y="46" text-anchor="middle" fill="#2b2a26" style="font-family:var(--sf)" font-size="13">${tt('relevé · 20 s')}</text>
   </svg></div><p class="accDmP" id="accDmP">${DEMO[demoI]}</p>
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);

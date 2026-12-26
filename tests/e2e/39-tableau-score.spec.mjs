@@ -104,6 +104,16 @@ test('GPS perdu : le message reprend la place, avec le nombre de coups ; le sign
   sansErreur(journal);
 });
 
+// lot 158 : la feuille d'un coup choisi cache la barre (visibility:hidden) ; le tableau forçait « visible » et dépassait au-dessus de la feuille
+test('un coup choisi sur la carte : la barre se cache sous la feuille du coup, le tableau avec elle', async ({ page, journal }) => {
+  await ouvrirPartie(page, 6, 2, .6); await page.waitForTimeout(800); expect((await tab(page)).vu).toBe(true);
+  await page.evaluate(() => window.TEE_NAV.go({ ...window.TEE_NAV.snap(), t: 'shot0' })); await expect(page.locator('#shotBar')).toBeVisible(); await page.waitForTimeout(700);
+  expect((await tab(page)).vu, 'feuille du coup ouverte : le tableau ne dépasse pas au-dessus').toBe(false); await photo(page, '39-coup-choisi');
+  await page.locator('#shotX').click(); await expect(page.locator('#shotBar')).toBeHidden(); await page.waitForTimeout(500);
+  expect((await tab(page)).vu, 'feuille refermée : le tableau revient').toBe(true);
+  sansErreur(journal);
+});
+
 // le plus petit écran, dans chaque langue de l'app ; au Royaume-Uni la distance est en yards (« yd » prend plus de place que « m »)
 for (const [loc, depart, eagle, bogey] of [['de-DE', 'Abschlag', 'Eagle', 'Bogey'], ['en-GB', 'Tee', 'Eagle', 'Bogey'], ['es-ES', 'Salida', 'Eagle', 'Bogey'], ['it-IT', 'Partenza', 'Eagle', 'Bogey']]) test.describe(`320 × 568, ${loc}`, () => {
   test.use({ viewport: { width: 320, height: 568 }, locale: loc });
