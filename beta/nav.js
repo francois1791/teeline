@@ -12,14 +12,15 @@ const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part'
 const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false;e.click();return true;};
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
-  ['cfm','#cfmNo'],['penDlg','#penX'],['vipSh','#vShX'],['vipA','#vALater'],
+  ['cfm','#cfmNo'],['penDlg','#penX'],['regDlg','#rgX'],['vipSh','#vShX'],['vipA','#vALater'],
   ['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
 // celles qu'on sait rouvrir quand on revient dessus avec Suivant (les autres sont sautées)
 const OPEN={
   acc:()=>clk('.acctBtn'),
   mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m)),
   sheet:()=>$('bOpt')?.click(),
-  penDlg:()=>$('pen')?.click()};
+  penDlg:()=>$('pen')?.click(),
+  regDlg:()=>import('./regles.js').then(m=>m.ouvrir())};
 // les pages ouvertes sur l'accueil (d.b) : les statistiques, la liste des parcours, Découvrir
 const FONDS={1:['pickMb',()=>import('./membre.js')],2:['pickAll',async()=>window.TEE_LISTE],3:['pickDec',()=>import('./decouvrir.js')]};
 const KEY='tee.nav';
