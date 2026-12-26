@@ -5,6 +5,7 @@
 import {W,HAUT,PETIT,IK,PP,AC,MU,GRIS,VERT,LN,borne,sort,entre1,droit,va,la,ressort,mix,suite,dist,des,DROIT,m15,vue,vues,ecran,cadre,boite,rond,trait,filet,double,mot,cap,large,roule,compteur,
   CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,BT,ombre,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
 import {TROUS,DEPARTS1,LONG1,COS,ICI} from './decouvrir-carte.js';
+import {LIEUX,DESSINS,dessin} from './regles.js';
 const u=()=>TeeU.u,IMG='img/decouvrir/';
 export {CSS};
 export const SCENES={};
@@ -182,6 +183,22 @@ SCENES.reperage=()=>{const h=292,L=TROUS.slice(9),cw=(W-36-44)/9,x0=62,cx=i=>x0+
       const Y=y+135,l=compteur(18,Y+66,lo*va(t,2.4,3.6),58,IK);mot(18+l+9,Y+66,u(),{s:18,col:MU});cap(19,Y+96,tt('Longueur'));cap(W-18,Y+40,tt('Trou {0}',15),{r:1,col:IK});cap(W-18,Y+60,tt('Par {0}',4),{r:1});});
     doigt(t,[{t:1.3,x:cx(5),y:h+33}]);}};};
 
+// la feuille « Règles » : huit lieux, les situations du bunker, la fiche. Les mots et les dessins sont ceux de l'app (regles.js)
+SCENES.regles=()=>{const L=LIEUX(),B=L[3],F=B.s[0],V=vue(m15(-8,292),1.62,W/2,120),T=12.4,w2=(W-42)/2,IM=L.map(q=>{const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(dessin(DESSINS[q.id]));return i;});
+  // un texte sur plusieurs lignes, coupé aux espaces ; rend le nombre de lignes
+  const para=(x,y,w,txt,o)=>{const R=[''];for(const m of txt.split(' ')){const e=(R.at(-1)+' '+m).trim();if(large(e,o)>w&&R.at(-1))R.push(m);else R[R.length-1]=e;}R.forEach((r,i)=>mot(x,y+i*16,r,o));return R.length;};
+  const tuiles=(H,s)=>L.forEach((q,i)=>{const x=16+(i%2)*(w2+10),y=H+52+(i>>1)*56,on=i===3&&s;arrondi(x,y,w2,48,on?'rgba(43,42,38,.14)':BT,null,17,0);if(IM[i].naturalWidth)toile().drawImage(IM[i],x+7,y+8,32,32);
+    const o={s:12,w:600,f:'sf'},M=q.mot.split(' ');let a=q.mot,b='';if(large(a,o)>w2-50&&M.length>1){b=M.pop();a=M.join(' ');}mot(x+44,y+(b?22:28),a,o);if(b)mot(x+44,y+36,b,o);});
+  const liste=(H,s)=>B.s.forEach((q,i)=>{const y=H+48+i*42;if(!i&&s)boite(16,y,W-32,42,'rgba(43,42,38,.1)');filet(16,y,W-32,1,i?LN:IK);mot(16,y+26,q.mot,{s:14.5,w:600,f:'sf'});});
+  const fiche=H=>{let y=H+50;filet(16,y,W-32);for(const [c,x] of F.l){const p=c!=='0';boite(16,y+11,34,23,p?IK:null,IK);mot(33,y+27,c,{s:12.5,w:600,f:'sf',m:1,col:p?PP:IK});y+=Math.max(46,para(62,y+26,W-80,x,{s:12,f:'sf'})*16+18);filet(16,y,W-32,1,LN);}};
+  return {h:HAUT,T,fixe:9.5,alt:tt('La feuille « Règles » s’ouvre : la tuile « Bunker » est touchée, puis « Toucher le sable », et la fiche s’affiche.'),
+  dessin(t){const o=va(t,1.5,2.1,sort)*(1-va(t,11.4,12)),k=va(t,4.4,4.8),k2=va(t,7.1,7.5),H=mix(mix(HAUT-290,HAUT-232,k),HAUT-236,k2)+(1-o)*300,g=toile();
+    cadre(0,0,W,HAUT,()=>{carte(V);drapeau(ecran(V,m15(...PIN)),t);});etiquette(12,12,TI(15,4,GP));plus();
+    if(o>0)cadre(0,0,W,HAUT,()=>{g.globalAlpha=.3*o;boite(0,0,W,HAUT,IK);g.globalAlpha=1;arrondi(0,H,W,320,PP,null,22,0);
+      const n=k2>.5?2:k>.5?1:0,al=n===2?k2*2-1:n?(k*2-1)*(1-k2*2):1-k*2;
+      const x=n?52:16;if(n){rond(30,H+27,15,BT);trait([32.5,H+21.5],[27.5,H+27],1);trait([27.5,H+27],[32.5,H+32.5],1);}
+      g.globalAlpha=borne(al);mot(x,H+32,[tt('Règles'),B.mot,F.mot][n],{s:15,w:600,f:'sf'});[tuiles,liste,fiche][n](H,n?t>6.7:t>4);g.globalAlpha=1;});
+    doigt(t,[{t:1.1,x:W-29,y:27},{t:4,x:16+w2+10+w2/2,y:HAUT-290+52+56+24},{t:6.7,x:110,y:HAUT-232+69}]);}};};
 // le même endroit dessiné des quatre façons : un trait passe, et le dessin change derrière lui
 SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
   return {h:PETIT,T,fixe:P+1.2,alt:tt('Le même trou dessiné dans les quatre styles, l’un après l’autre.'),

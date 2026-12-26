@@ -264,6 +264,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   | Carte de score, vent, nuit, heure de fin | `carte` |
   | Mesure (Moi, Départ, Libre) | `mesurer` |
   | Repérage du parcours | `reperage` |
+  | Feuille « Règles » | `regles` |
   | Styles de carte | `style` (refaire les quatre images `style-…`) |
   | Espace membre : impacts des trous, clubs (`membre.js`) | « Statistiques » : scènes `impacts` et `clubs` |
   | Connexion, code, mot « Espace membre » de l'accueil, durée de la partie sans compte | `devenir` |
@@ -684,3 +685,14 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Cache v188. App principale pas encore basculée.
 
 - **Bascule du 26 décembre 2026** (demande de francois à 7 h 55 : « Dès que tout est fini tu met a jour teeline.eu/app teeline.eu/beta et l'app xcode ») : la bêta v188 (lots 139 à 165) devient l'app principale, `app.html`, racine v151. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.
+
+- **Lot 166 : les Règles de golf en jeu** (demande de francois, 26 décembre 2026 : « garder le style de rangement de l'application, quelque chose de compact et accessible en jeu » ; ses choix, à 18 h 03 : « Pas de règles dans l'accueil, seulement en jeu et option B. Pas d'ouverture automatique. On simplifie les règles »).
+  - « ··· » puis « Règles » (deuxième ligne du menu, sous « Pénalité ») ouvre une feuille du bas, `#regDlg` : huit tuiles (Départ, Fairway et rough, Balle perdue, Bunker, Zone à pénalité, Green, Dropper, La partie), puis les situations du lieu, puis la fiche. La flèche ronde remonte d'un étage, la croix ferme. La feuille a le fond, le voile et l'ouverture de `#penDlg` (mêmes lignes de style, `:is(#penDlg,#regDlg)`) ; d'un étage à l'autre elle change de hauteur sans sauter. Une liste plus haute que l'écran défile, et son bas s'efface tant qu'il reste des lignes.
+  - Tout est dans `regles.js` : la table `LIEUX` (47 fiches), les dessins, la feuille. Une fiche = des lignes [coût, texte] (case vide 0, case pleine +1 ou +2), une note, le numéro de la règle et un lien « Texte officiel » vers randa.org (en anglais, il faut du réseau).
+  - **Les textes sont les nôtres.** Le livre du R&A et ses traductions sont protégés : on ne les recopie pas, et la rubrique ne se dit jamais officielle (« En compétition, le texte officiel et le comité font foi »). Fiches relues contre randa.org, puis contre le livre français 2023 donné par francois. La règle locale « deux coups » pour une balle perdue n'est pas dans ce livre : sa fiche dit qu'elle dépend du club. La prochaine édition des Règles paraît le 1er janvier 2028 : tout relire à ce moment-là.
+  - Le module est demandé trois secondes après l'ouverture de la partie, pour être là sans réseau au milieu du parcours ; dans l'app principale il est dans la copie gardée (`bascule.py`).
+  - `nav.js` : la feuille est un écran de plus, Précédent la ferme. Changer de trou la ferme aussi.
+  - « Découvrir » : nouveau sujet « Les règles du golf », dans « En jeu », et sa scène, faite avec les mots et les dessins de `regles.js`.
+  - 188 textes nouveaux, traduits en anglais, allemand, espagnol et italien. À 320 points les tuiles passent à 13 points, pour que « penalización » et « Partenza » tiennent sur une ligne.
+  - Essais (Chromium) : les 47 fiches ouvertes à 320 × 568 en cinq langues et à 393 × 852 en français, rien de coupé. Pas essayé : un vrai iPhone, VoiceOver réel, Safari. Traductions pas relues par un golfeur du pays.
+  - Cache v189. App principale pas encore basculée.
