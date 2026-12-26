@@ -1,3 +1,7 @@
-webkit:e2e/99-sonde.spec.mjs
-webkit:e2e/38-lot-157-bouton-en-titre.spec.mjs
-mac:e2e/38-lot-157-bouton-en-titre.spec.mjs e2e/37-lot-156-trois-corrections.spec.mjs e2e/20-petit-ecran.spec.mjs
+webkit:e2e/05-compte.spec.mjs
+webkit:e2e/16-chiffres.spec.mjs e2e/28-oeil-neuf.spec.mjs
+webkit:e2e/17-reglages.spec.mjs
+webkit:e2e/19-fil.spec.mjs e2e/21-boutons-iphone.spec.mjs
+webkit:e2e/23-sauts.spec.mjs e2e/29-corrections-oeil-neuf.spec.mjs
+mac:e2e/04-partie.spec.mjs e2e/14-penalites.spec.mjs e2e/05-compte.spec.mjs
+mac:e2e/16-chiffres.spec.mjs e2e/17-reglages.spec.mjs e2e/21-boutons-iphone.spec.mjs
