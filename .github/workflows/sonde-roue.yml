@@ -13,8 +13,15 @@ concurrency:
 jobs:
   simulateur:
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { mac: [macos-latest] } }
+    name: ${{ matrix.mac }}, page ${{ matrix.page }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: # page app : l'app telle qu'elle est sur son iPhone (racine v151) ; page beta : la bêta du fil, avec la correction ; xcode-27 : le simulateur d'iOS 27, comme son iPhone
+        include:
+          - { mac: xcode-27, page: app }
+          - { mac: xcode-27, page: beta }
+          - { mac: macos-latest, page: beta }
     steps:
       - uses: actions/checkout@v4
         with: # sans les cartes des autres golfs : elles viennent de teeline.eu, comme sur un vrai iPhone
@@ -28,7 +35,7 @@ jobs:
             /data-ilbarritz.json
             /data-chiberta.json
             !/cartes/
-      - run: X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo $X; echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; npm ci --no-audit --no-fund && python3 beta/bascule.py && node outils/www.mjs && cp .github/sonde-roue/sonde.js www/ && python3 -c "p='www/index.html';s=open(p).read();open(p,'w').write(s.replace('</head>','<script src=\"sonde.js\"></script></head>',1))" && grep -c sonde.js www/index.html && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
+      - run: ls -d /Applications/Xcode*.app; X=$(ls -d /Applications/Xcode_2[67]*.app | sort -V | tail -1); echo "choisi = ${X:-celui de la machine, $(xcode-select -p)}"; [ -z "$X" ] || echo "DEVELOPER_DIR=$X/Contents/Developer" >> $GITHUB_ENV; npm ci --no-audit --no-fund && { [ "${{ matrix.page }}" != beta ] || python3 beta/bascule.py; } && node outils/www.mjs && cp .github/sonde-roue/sonde.js www/ && python3 -c "p='www/index.html';s=open(p).read();open(p,'w').write(s.replace('</head>','<script src=\"sonde.js\"></script></head>',1))" && grep -c sonde.js www/index.html && npx cap sync ios && node outils/ios-reglages.mjs && git status --short | head -20
       - name: Construire l'app et le doigt
         run: |
           curl -sfL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/x.zip" && unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP" && cp -R .github/sonde-roue "$RUNNER_TEMP/essai"
