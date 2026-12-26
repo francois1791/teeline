@@ -1,3 +1,5 @@
-webkit:e2e/99-sonde.spec.mjs
-mac:e2e/99-sonde.spec.mjs e2e/45-annuler-gros-bouton.spec.mjs
-mac:e2e/42-reveil.spec.mjs e2e/39-tableau-score.spec.mjs
+mac:e2e/45-annuler-gros-bouton.spec.mjs e2e/42-reveil.spec.mjs
+mac:e2e/46-lot-165-trois-corrections-du-controle.spec.mjs e2e/39-tableau-score.spec.mjs
+mac:e2e/20-petit-ecran.spec.mjs e2e/35-idees-oeil-neuf.spec.mjs e2e/01-accueil.spec.mjs e2e/04-partie.spec.mjs
+webkit:e2e/46-lot-165-trois-corrections-du-controle.spec.mjs
+webkit:e2e/45-annuler-gros-bouton.spec.mjs e2e/42-reveil.spec.mjs
