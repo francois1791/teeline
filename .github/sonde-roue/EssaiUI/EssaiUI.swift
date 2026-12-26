@@ -51,6 +51,6 @@ final class EssaiUI: XCTestCase {
         t("Fermer", 5)
         dire("PHASE en partie")
         t("Départ", 7); photo("partie"); t("Menu de la partie", 1.6); t("Repérage", 8); t("Trou 4", 7); photo("jeu-1"); roue("en partie", 4); photo("jeu-2"); carte("en partie")
-        Thread.sleep(forTimeInterval: 2)
+        Thread.sleep(forTimeInterval: 7)
     }
 }

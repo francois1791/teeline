@@ -2,16 +2,35 @@
 // Note ce qui arrive à la ligne des numéros du Repérage quand un doigt la fait tourner : touchers, défilements, vibrations demandées, réponse du téléphone.
 // Le journal part dans la mémoire de la page (tee.sonde), que le téléphone recopie dans memoire.json : le script le relit à la fin.
 (() => {
-  const J = [], dire = m => { J.push(`${Date.now()} ${m}`); sale = performance.now(); };
-  let sale = 0, ecrit = 0, n = 0;
+  const J = [], dire = m => { J.push(`${Date.now()} ${m}`); };
+  let ecrit = 0, n = 0;
   window.__sonde = { J, dire };
-  setInterval(() => { if (!sale || sale === ecrit || performance.now() - sale < 600) return; ecrit = sale; try { localStorage.setItem('tee.sonde', JSON.stringify(J.slice(-2500))); } catch (e) {} }, 400);
+  const SI = window.setInterval.bind(window), RAF = window.requestAnimationFrame.bind(window);
+  SI(() => { if (J.length === ecrit) return; ecrit = J.length; try { localStorage.setItem('tee.sonde', JSON.stringify(J.slice(-3500))); } catch (e) {} }, 4000);
+  // La charge de la page, seconde par seconde : images dessinées (img), fonctions de l'app appelées à chaque image (app : nombre / temps), minuteries (min),
+  // plus long blocage (bloc, ms), demandes au réseau (fetch : faites / ratées, et où), écritures en mémoire (mem : nombre / lettres), messages vers le téléphone (vers) et reçus (de).
+  let img = 0, nImg = 0, tImg = 0, nMin = 0, tMin = 0, bloc = 0, tic = performance.now(), fe = 0, fk = 0, mem = 0, memo = 0; const vers = {}, de = {}, ou = {}, cle = {};
+  const compte = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  window.requestAnimationFrame = f => RAF(t => { const a = performance.now(); try { return f(t); } finally { tImg += performance.now() - a; nImg++; } });
+  (function tour() { img++; RAF(tour); })();
+  for (const k of ['setTimeout', 'setInterval']) { const o = window[k].bind(window); window[k] = (f, ...r) => o(typeof f === 'function' ? (...a) => { const d = performance.now(); try { return f(...a); } finally { tMin += performance.now() - d; nMin++; } } : f, ...r); }
+  SI(() => { const t = performance.now(), g = t - tic - 50; tic = t; if (g > bloc) bloc = g; if (g > 250) dire(`BLOQUE ${Math.round(g)} ms`); }, 50);
+  if (window.fetch) { const F = window.fetch.bind(window); window.fetch = (...a) => { fe++; try { const u = new URL(typeof a[0] === 'string' ? a[0] : a[0].url, location.href); compte(ou, u.host + u.pathname.slice(0, 28)); } catch (e) {} return F(...a).catch(e => { fk++; throw e; }); }; }
+  { const si = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (this === localStorage && k !== 'tee.sonde') { mem++; memo += String(v).length; compte(cle, k); } return si.call(this, k, v); }; }
+  const pont = () => { const c = window.Capacitor; if (!c || c.__s || !c.toNative || !c.fromNative) return; c.__s = 1;
+    const tn = c.toNative; c.toNative = function (p, m, ...r) { compte(vers, `${p}.${m}`); return tn.call(this, p, m, ...r); };
+    const fn = c.fromNative; c.fromNative = function (r) { compte(de, `${r && r.pluginId}.${r && r.methodName}`); return fn.call(this, r); }; dire('pont branché'); };
+  pont();
+  try { const w = navigator.wakeLock; if (w) { const q = w.request.bind(w); w.request = (...a) => { dire('VEILLE demandée'); return q(...a).then(v => { dire('VEILLE obtenue'); v.addEventListener('release', () => dire('VEILLE rendue')); return v; }, e => { dire(`VEILLE refusée ${e}`); throw e; }); }; } else dire('VEILLE : pas de navigator.wakeLock'); } catch (e) { dire(`VEILLE erreur ${e}`); }
+  SI(() => { const c = document.body ? document.body.className : '';
+    if (/game|explore/.test(c) || bloc > 250) dire(`CHARGE img=${img} app=${nImg}/${Math.round(tImg)}ms min=${nMin}/${Math.round(tMin)}ms bloc=${Math.round(bloc)} fetch=${fe}/${fk} ${JSON.stringify(ou)} mem=${mem}/${memo} ${JSON.stringify(cle)} vers=${JSON.stringify(vers)} de=${JSON.stringify(de)} [${c}]`);
+    img = nImg = tImg = nMin = tMin = bloc = fe = fk = mem = memo = 0; for (const o of [vers, de, ou, cle]) for (const k in o) delete o[k]; }, 1000);
   const nom = e => !e || e.nodeType !== 1 ? String(e && e.nodeName) : e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].join('.') : '') + (e.dataset && e.dataset.n ? `[n=${e.dataset.n}]` : '');
   const chaine = e => { const o = []; for (let x = e; x && x.nodeType === 1 && o.length < 7; x = x.parentElement) { const c = getComputedStyle(x); o.push(`${nom(x)}{ta:${c.touchAction},pe:${c.pointerEvents},op:${c.opacity}${x.inert ? ',inert' : ''}}`); } return o.join(' < '); };
   // tout toucher de la page, avec ce qu'il y a sous le doigt
   for (const k of ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'touchcancel', 'click'])
     addEventListener(k, e => { const p = e.changedTouches ? e.changedTouches[0] : e; dire(`${k} ${Math.round(p.clientX)},${Math.round(p.clientY)} sur ${nom(e.target)} [${document.body.className}]`); }, { capture: true, passive: true });
-  const brancher = () => {
+  const brancher = () => { pont();
     // la vibration : la même demande que l'app, avec la réponse du téléphone
     if (window.teeVibre && !window.teeVibre.__s) {
       const w = ms => { const k = ++n; dire(`VIBRE ${ms} n${k}`);
@@ -30,7 +49,7 @@
       dire('roue branchée');
     }
   };
-  setInterval(brancher, 250);
+  SI(brancher, 250);
   // le trou ouvert (l'étiquette du haut) : on note chaque changement
-  let tag = ''; setInterval(() => { const e = document.getElementById('rpTag'), t = e ? e.textContent.trim() : ''; if (t !== tag) { tag = t; dire(`OUVRE « ${t} »`); } }, 60);
+  let tag = ''; SI(() => { const e = document.getElementById('rpTag'), t = e ? e.textContent.trim() : ''; if (t !== tag) { tag = t; dire(`OUVRE « ${t} »`); } }, 60);
 })();

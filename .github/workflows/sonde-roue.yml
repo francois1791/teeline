@@ -20,8 +20,7 @@ jobs:
       matrix: # page app : l'app telle qu'elle est sur son iPhone (racine v151) ; page beta : la bêta du fil, avec la correction ; xcode-27 : le simulateur d'iOS 27, comme son iPhone
         include:
           - { mac: xcode-27, page: app }
-          - { mac: xcode-27, page: beta }
-          - { mac: macos-latest, page: beta }
+          - { mac: macos-latest, page: app }
     steps:
       - uses: actions/checkout@v4
         with: # sans les cartes des autres golfs : elles viennent de teeline.eu, comme sur un vrai iPhone
