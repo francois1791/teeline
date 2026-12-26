@@ -122,7 +122,7 @@ const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-la
   <circle class="dRing" cx="254" cy="104" r="26" fill="rgba(43,100,176,.12)" stroke="#2b64b0" stroke-width="1.2"/>
   <g class="dNew"><line x1="254" y1="104" x2="254" y2="62" stroke="#2b2a26" stroke-width="1.8"/><path d="M254 62h20v13h-20z" fill="#e4572e" stroke="#2b2a26" stroke-width=".9"/></g>
   <circle class="dMoi" cx="254" cy="104" r="6" fill="#2b64b0" stroke="#fffdf6" stroke-width="2"/>
-  <text class="dTx" x="226" y="46" text-anchor="middle" fill="#2b2a26" font-family="IBM Plex Sans Condensed,sans-serif" font-size="13">${tt('relevé · 20 s')}</text>
+  <text class="dTx" x="226" y="46" text-anchor="middle" fill="#2b2a26" style="font-family:var(--sf)" font-size="13">${tt('relevé · 20 s')}</text>
   </svg></div><p class="accDmP" id="accDmP">${DEMO[demoI]}</p>
   <div class="accDots">${DEMO.map((_,k)=>`<button type="button" data-dm="${k}" class="${k===demoI?'on':''}" aria-label="${tt('Étape')} ${k+1}"></button>`).join('')}</div>`;
 function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
@@ -213,7 +213,7 @@ const LOC={granted:()=>tt('Autorisée'),denied:()=>tt('Refusée'),prompt:()=>tt(
 function reglages(){
   const m=moi(),n=m?nouveau(m):0,wait=m?Object.keys(enAttenteMoi()).length:0;
   return [tt('Réglages'),
-    (!ON?'':m?motL(tt('Profil'),n||statut(m),n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
+    (!ON?'':m?motL(tt('Profil'),n||'',n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
     +motL(tt('Affichage'),'','','id="accAff"')
     +motL(tt('Signaler un problème'),'','','id="accBug"')
     +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
@@ -499,7 +499,7 @@ function open(v='',d=false){const a=$('acc');gl++;pas++;a.classList.remove('part
 function auProfil(){const a=$('acc');gl++;pas++;a.classList.remove('part','glis','bouge');direct=false;view='moi';msg='';draw();a.hidden=false;a.scrollTop=0;if(!calme()&&view==='moi'){finA=performance.now()+700;sortir([titre(),...lignes()]);}}
 function plusTard(){const de=view;entre();if(!$('acc').classList.contains('part'))changer(de);} // Face ID : pas maintenant
 $('accX').onclick=()=>view==='face'?plusTard():fermer();
-$('accFil').onclick=$('accFm').onclick=$('accTl').onclick=retour;
+$('accFil').onclick=$('accFm').onclick=retour; // le titre ne se touche plus (lot 162)
 // Précédent du navigateur : la page affichée (nav.js). Lire, ou y aller ; les étapes de la connexion ne laissent pas de trace.
 window.TEE_ACC=v=>{if(v===undefined)return /^(login|code|face)$/.test(view)?'mbr':view;if(!busy)aller(v,!$('acc').classList.contains('glis'));};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=()=>open());

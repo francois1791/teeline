@@ -21,7 +21,7 @@ const DOC=()=>[
   {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.')]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau. À côté, les cases comptent tes coups du trou : la noire est celui que tu vas jouer. Au bout, le score de ta partie. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touche « GPS » pour recentrer la carte sur toi.')]},
-  {id:'coup',mot:tt('Marquer un coup'),texte:[tt('Marche jusqu’à ta balle, puis glisse le bouton vers la droite : le coup est noté là où tu es.'),tt('Pendant cinq secondes, le rond à côté de la distance annule le coup. Ensuite, touche un coup sur la carte pour le déplacer ou le supprimer.'),tt('Trou fini, un coup oublié ? Touche la carte là où était ta balle.')]},
+  {id:'coup',mot:tt('Marquer un coup'),texte:[tt('Marche jusqu’à ta balle, puis glisse le bouton vers la droite : le coup est noté là où tu es.'),tt('Pendant cinq secondes, glisse le bouton dans l’autre sens pour annuler le coup. Ensuite, touche un coup sur la carte pour le déplacer ou le supprimer.'),tt('Trou fini, un coup oublié ? Touche la carte là où était ta balle.')]},
   {id:'finir',mot:tt('Finir le trou'),texte:[tt('Près du drapeau, le bouton se place au milieu. Vers la droite, un coup de plus. Vers la gauche, la balle est dans le trou.')]},
   {id:'penalites',mot:tt('Pénalités'),texte:[tt('« ··· », puis « Pénalité ». Le coup joué compte, et un coup s’ajoute.')],defs:[[tt('Zone à pénalité, injouable'),tt('Touche le bouton là où est la balle, va au point de drop, puis glisse pour dropper.')],[tt('Hors limites, balle perdue'),tt('Retourne à l’endroit du coup précédent et rejoue.')]]}]},
  {mot:tt('En jeu'),sujets:[
@@ -53,11 +53,11 @@ function style(){
 .home .hDec .dC{padding:7px 0!important;font:600 calc(var(--tB) - 1px)/52px var(--sf)!important}
 .hDec .dC>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
 .hDec .dC:active>span{background:var(--ba)}
-.home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 Newsreader,Georgia,serif!important;border-top:1px solid var(--ln)!important}
+.home .hDec .dU{padding:13px 0!important;font:600 calc(var(--tB) - 1px)/1.2 var(--sf)!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
-.home .hDec.clos .dC{padding:calc((clamp(66px,(100vh - 352px)/3,113px) - 52px)/2) 0!important}
+.home .hDec.clos .dC{padding:calc((clamp(66px,(100vh - 352px)/3,88px) - 52px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
 .hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 140px);pointer-events:none;clip-path:inset(0 0 0 100%)} /* sous le titre, qui tient toute la largeur (son bas est à 128) */
 .hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
@@ -66,16 +66,16 @@ function style(){
 .hDec .dG{position:relative;padding:2px 0 22px}
 .hDec .dT{padding:5px 0 26px}
 .hDec .dScene+p{margin-top:19px!important}.hDec .dT p+.dScene{margin-top:26px}
-.hDec .dT p{margin:14px 0 0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
-.hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 "IBM Plex Sans Condensed",sans-serif;color:#3d3a34}
+.hDec .dT p{margin:14px 0 0;font:500 14px/1.6 var(--sf);color:#3d3a34}
+.hDec .dT dl{margin:14px 0 0}.hDec .dT dt{margin:14px 0 0;font:600 14px/1.6 var(--sf);color:var(--ik)}.hDec .dT dd{margin:0;font:500 14px/1.6 var(--sf);color:#3d3a34}
 .hDec .dFinS{height:34px}
 .hDec .dU:focus-visible{outline:2px solid var(--ik);outline-offset:2px}.hDec .dC:focus-visible{outline:0}.hDec .dC:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
 .home .hDec .dFin{display:flex;align-items:center;justify-content:center;width:100%;height:54px;min-height:0!important;margin:20px 0 0!important;padding:0!important;border:0!important;border-radius:27px!important;background:var(--ik)!important;box-shadow:none!important;color:var(--pp)!important;font:600 17px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;-webkit-tap-highlight-color:transparent}
 .home .hDec .dFin:active{opacity:.85}
 .hDec{display:flex;flex-direction:column}.hDec>*{flex:none}
-.hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 "IBM Plex Sans Condensed",sans-serif}
+.hDec .dGar{display:flex;align-items:center;margin:auto 0 -8px;color:var(--mu);font:500 11px/1 var(--sf)}
 .hDec .dGar span{margin-right:auto}
-.home .hDec .dGar button{min-width:44px;height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent;position:relative}
+.home .hDec .dGar button{min-width:44px;height:44px;min-height:0!important;margin:0 0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:500 11px/1 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;-webkit-tap-highlight-color:transparent;position:relative}
 .hDec .dGar button::before{content:"";position:absolute;inset:0 -9px}
 .hDec .dGar button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}`;
   document.head.appendChild(s);}
@@ -136,12 +136,12 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
   style();const d=page();
   ouvrirPage(motAccueil(),net===true,()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));
-    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
+    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<h1 class="hTi"><i class="hPt on"></i><span>${tt('Découvrir')}</span></h1>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span></button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
-    d.querySelectorAll('.hAllX,.filF').forEach(b=>b.onclick=fermer);
+    d.querySelector('.filF').onclick=fermer;
     d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));b.dataset.gar==='0'?ranger():fermer();}); // l'accueil se redessine dessous, puis la page se ferme
     const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
     poserOuv();return d;},

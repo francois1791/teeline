@@ -12,6 +12,7 @@
 <script>
 /* Juste après une mise en ligne, le navigateur peut mélanger deux versions de l'app (il garde chaque fichier 10 minutes) : un module réclame alors
    à un autre une fonction qu'il n'a pas, et rien ne s'ouvre. On redemande les modules au site, puis on recharge la page, une fois. */
+window.TEE_SF='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif'; // la police de l'app (--sf), pour ce qui se dessine : une seule écriture partout (lot 158)
 window.teeMelange=x=>{if(!(x instanceof SyntaxError)||!/module|export|import|binding/i.test(x.message))return;
   try{if(Date.now()-sessionStorage.getItem('tee.melange')<6e4)return;sessionStorage.setItem('tee.melange',Date.now());}catch(e){return;}
   const L=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&/\.js$/.test(u));
@@ -26,10 +27,10 @@ addEventListener('error',e=>teeMelange(e.error));addEventListener('unhandledreje
 <style>
 :root{color-scheme:light;--pan:#1a1033;--ink:#f4f9ef;--mut:#bcd3c2;--lime:#ffc83d;--acc:#ff6f59;--sky:#9fd8f5;--line:rgba(255,255,255,.15)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#cfe9f5,#eef5e8 70%);font:15px/1.45 "IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#cfe9f5,#eef5e8 70%);font:15px/1.45 var(--sf);color:var(--ink);-webkit-user-select:none;user-select:none}
 #view{position:fixed;inset:0}
 canvas{display:block;outline:none;touch-action:none}
-h1{font:600 28px/1.05 "IBM Plex Sans Condensed",sans-serif;margin:0 0 2px}
+h1{font:600 28px/1.05 var(--sf);margin:0 0 2px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:10px;min-height:42px}
 button:hover{background:rgba(255,255,255,.15)}
 button:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
@@ -37,13 +38,13 @@ button.on{background:var(--lime);color:var(--pan);border-color:var(--lime)}
 details{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:28px}
 details ul{padding-left:18px;margin:6px 0}
-#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--pan);font:600 16px "IBM Plex Sans Condensed",sans-serif;z-index:5;text-align:center;padding:20px}
-#load b{display:block;font:600 36px/1.05 "IBM Plex Sans Condensed",sans-serif;margin-bottom:10px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--pan);font:600 16px var(--sf);z-index:5;text-align:center;padding:20px}
+#load b{display:block;font:600 36px/1.05 var(--sf);margin-bottom:10px}
 #menu{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:3;background:linear-gradient(rgba(13,42,33,.15),rgba(13,42,33,.55))}
 #menu .mc{width:min(420px,100%);background:var(--pan);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:grid;gap:10px}
 #menu h1{font-size:38px}
 .lab{margin:6px 0 0;font-weight:800;font-size:13px;color:var(--mut)}
-button.big{min-height:54px;font:600 19px "IBM Plex Sans Condensed",sans-serif;background:var(--acc);border-color:var(--acc);color:#fff;border-radius:14px}
+button.big{min-height:54px;font:600 19px var(--sf);background:var(--acc);border-color:var(--acc);color:#fff;border-radius:14px}
 button.big:hover{background:#ff8571}
 button.ghost{background:none;font-weight:700}
 body:not(.game) #gTop,body:not(.game) #gBot,body:not(.game) #nextTee{display:none}
@@ -51,17 +52,17 @@ body.game #view canvas{touch-action:none}
 .bar{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 16px));background:var(--pan);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px;z-index:2}
 #gTop{top:calc(8px + env(safe-area-inset-top))}
 #gBot{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px}
-.nav{width:44px;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif;flex:none}
+.nav{width:44px;font:600 28px/1 var(--sf);flex:none}
 .nav:disabled{opacity:.3}
 .opt{width:44px;padding:0;flex:none;display:grid;place-items:center}
-.sv{text-align:center;min-width:36px}.cnt{min-width:64px;padding:0 6px}.cnt b{font-size:34px!important}.sv b{display:block;font:600 26px/1 "IBM Plex Sans Condensed",sans-serif}.sv small{color:var(--mut);font-size:11px}
+.sv{text-align:center;min-width:36px}.cnt{min-width:64px;padding:0 6px}.cnt b{font-size:34px!important}.sv b{display:block;font:600 26px/1 var(--sf)}.sv small{color:var(--mut);font-size:11px}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
-.rem{flex:1;text-align:right;line-height:1.1}.rem b{display:block;font:600 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:11.5px}
+.rem{flex:1;text-align:right;line-height:1.1}.rem b{display:block;font:600 34px/1 var(--sf);color:var(--lime)}.rem small{color:var(--mut);font-size:11.5px}
 .pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(216px + env(safe-area-inset-bottom));z-index:2;padding:0 18px;background:var(--lime);color:var(--pan);border-radius:30px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #shotBar{bottom:calc(216px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 16px));padding:8px 8px 8px 16px}
 #shotBar[hidden]{display:none}
-#shotBar b{font:600 20px "IBM Plex Sans Condensed",sans-serif}
+#shotBar b{font:600 20px var(--sf)}
 #shotBar button{padding:0 12px;font-weight:700}
 #shotDel{width:48px;padding:0!important;display:grid;place-items:center;background:#7a2318;border-color:#ff6f59;color:#fff}
 #shotX{width:44px;padding:0!important}
@@ -69,13 +70,13 @@ body.game #view canvas{touch-action:none}
 #sheet{position:fixed;inset:0;z-index:4;background:rgba(13,42,33,.45);display:grid;align-items:end;justify-items:center}
 #sheet[hidden]{display:none}
 .sh{width:min(560px,100%);max-height:85%;overflow:auto;background:var(--pan);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px}
-.shh{display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font:600 24px "IBM Plex Sans Condensed",sans-serif}.shh button{padding:0 14px;font-weight:700}
+.shh{display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font:600 24px var(--sf)}.shh button{padding:0 14px;font-weight:700}
 body:not(.menu) #menu{display:none}
-.sv{text-align:center;min-width:54px}.sv b{display:block;font:600 30px/1 "IBM Plex Sans Condensed",sans-serif}.sv small{color:var(--mut);font-size:11.5px}
+.sv{text-align:center;min-width:54px}.sv b{display:block;font:600 30px/1 var(--sf)}.sv small{color:var(--mut);font-size:11.5px}
 #nextTee{width:100%;margin-bottom:8px;font-size:16px}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
-.rem{flex:1;text-align:right}.rem b{display:block;font:600 44px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
+.rem{flex:1;text-align:right}.rem b{display:block;font:600 44px/1 var(--sf);color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
 #score{margin-top:6px;overflow-x:auto}
 #score table{border-collapse:collapse;width:100%;font-size:12.5px;text-align:center}
 #score th,#score td{padding:4px 2px;border-bottom:1px solid var(--line)}
@@ -125,7 +126,7 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #menu .mc{margin:auto}
 @media(max-width:700px){#menu .mc{margin:auto auto 0}}
 @media(orientation:landscape) and (max-height:500px){#menu .mc{margin:8px auto}
- body.game::after{content:"Tourne ton téléphone en vertical pour jouer";position:fixed;inset:0;z-index:9;background:#0f0b1f;color:#fff;display:grid;place-items:center;text-align:center;padding:30px;font:600 26px/1.1 "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase}}
+ body.game::after{content:"Tourne ton téléphone en vertical pour jouer";position:fixed;inset:0;z-index:9;background:#0f0b1f;color:#fff;display:grid;place-items:center;text-align:center;padding:30px;font:600 26px/1.1 var(--sf);text-transform:uppercase}}
 #gBot{height:calc(92px);flex-wrap:nowrap}
 #remS{letter-spacing:.05em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
 .rem{min-width:0}.rem b{white-space:nowrap;font-size:30px!important}.rem b#remV.small{font-size:20px!important;padding-top:4px}#gBot .cnt{min-width:44px;padding:0 2px}#gBot{gap:6px}
@@ -147,7 +148,7 @@ body:not(.game) #nextTee{display:none}
 .dlg .sh{max-height:90%}
 .dlg p{margin:0;color:var(--mut);font-size:14.5px}
 .pbtn{display:block;text-align:left;padding:10px 14px;min-height:60px;width:100%;background:rgba(255,255,255,.07)}
-.pbtn b{display:block;font:600 20px/1.1 "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;color:var(--gold)}
+.pbtn b{display:block;font:600 20px/1.1 var(--sf);text-transform:uppercase;color:var(--gold)}
 .pbtn span{font-size:13px;color:var(--mut)}
 .shf{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--pan);display:grid;gap:8px;padding:8px 0 4px;margin-bottom:-4px}
 .big.danger{background:#e63946;border-color:#e63946;color:#fff}
@@ -156,8 +157,8 @@ body:not(.game) #nextTee{display:none}
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22);--soft:rgba(43,42,38,.06);color-scheme:light}
 :root,body{--pan:var(--pp);--ink:var(--ik);--mut:var(--mu);--lime:var(--ac);--gold:var(--ik);--bink:var(--pp);--vio:var(--ik);--acc:var(--ac);--line:var(--ln)}
 html{-webkit-tap-highlight-color:transparent} /* aucun voile au toucher, nulle part (hérité par toute la page) */
-html,body{background:var(--pp)!important;color:var(--ik);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif}
-h1,.shh h2,#load b,button.big,.pill,#shotBar b,.pbtn b,.cnt b,.sv b,.rem b{font-family:"IBM Plex Sans Condensed",sans-serif!important;font-style:normal!important}
+html,body{background:var(--pp)!important;color:var(--ik);font-family:var(--sf)}
+h1,.shh h2,#load b,button.big,.pill,#shotBar b,.pbtn b,.cnt b,.sv b,.rem b{font-family:var(--sf)!important;font-style:normal!important}
 h1,.shh h2,#load b{font-weight:600!important;text-transform:none!important;letter-spacing:-.01em}
 #load{background:var(--pp);color:var(--ik)}
 button{border-radius:0!important;border:1px solid var(--ik);background:transparent;color:var(--ik)}
@@ -167,7 +168,7 @@ button.on{background:var(--ik)!important;color:var(--pp)!important;border-color:
 button.big{background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important;font-weight:600!important;font-size:16px!important;letter-spacing:.12em;text-transform:uppercase}
 button.big.danger{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
 button.ghost{border-color:transparent}
-.lab,.sv small,.rem small,#sLab,#remS{font-family:"IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em!important;font-weight:600!important;color:var(--mu)!important;font-style:normal}
+.lab,.sv small,.rem small,#sLab,#remS{font-family:var(--sf);text-transform:uppercase;letter-spacing:.12em!important;font-weight:600!important;color:var(--mu)!important;font-style:normal}
 #menu{background:color-mix(in srgb,var(--pp) 55%,transparent)}
 #menu .mc,.sh{background:var(--pp)!important;color:var(--ik);border-radius:0!important;border:1px solid var(--ik)!important;border-top:4px solid var(--ik)!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 /* top bar */
@@ -186,7 +187,7 @@ button.ghost{border-color:transparent}
 .rem b{background:none!important;transform:none!important;padding:0!important;color:var(--ac)!important;font-weight:600!important;font-size:26px!important}
 #remS{font-size:10px!important;letter-spacing:.06em!important}
 /* overlays */
-.pill,#nextTee{background:var(--ik)!important;color:var(--pp)!important;border-radius:0!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.08em;left:12px!important;transform:none!important;width:calc(100% - 24px)!important;top:calc(112px + env(safe-area-inset-top))!important}
+.pill,#nextTee{background:var(--ik)!important;color:var(--pp)!important;border-radius:0!important;font:600 14px var(--sf)!important;text-transform:uppercase;letter-spacing:.08em;left:12px!important;transform:none!important;width:calc(100% - 24px)!important;top:calc(112px + env(safe-area-inset-top))!important}
 #toast{top:calc(112px + env(safe-area-inset-top))!important;background:var(--pp)!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-left:5px solid var(--ac)!important;border-radius:0}
 #toast button{background:var(--ik)!important;color:var(--pp)!important}
 #shotBar{left:0!important;transform:none!important;width:100%!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;border-top:1px solid var(--ik);bottom:calc(176px + env(safe-area-inset-bottom))!important;box-shadow:none!important}
@@ -197,15 +198,19 @@ button.ghost{border-color:transparent}
 .pbtn{background:var(--soft)!important;border:1px solid var(--ln)!important}
 .pbtn b{color:var(--ik)!important;font-size:16px!important;font-weight:600!important;text-transform:none!important}
 #score tr.cur td{background:var(--soft)!important}#score td.u{color:var(--ac)!important}
-@media(orientation:landscape) and (max-height:500px){body.game::after{background:var(--pp)!important;color:var(--ik)!important;font-family:"IBM Plex Sans Condensed",sans-serif!important;font-style:normal!important}}
+@media(orientation:landscape) and (max-height:500px){body.game::after{background:var(--pp)!important;color:var(--ik)!important;font-family:var(--sf)!important;font-style:normal!important}}
 /* ===== Accueil (lot 2) : 3A Section d'or, entrée 1A Cascade, toucher 2A Gris, 3D La table s'ouvre =====
    Tout est en classes (pas d'#id) : les trois morceaux de la table qui s'ouvre sont des copies de l'accueil. */
-.home{position:fixed;inset:0;z-index:6;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--mu);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:500}
+.home{position:fixed;inset:0;z-index:6;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--mu);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:var(--sf);font-weight:500}
 .home[hidden]{display:none}
 .home.hCut{z-index:7;pointer-events:none;overflow:hidden}
 /* app iPhone : ce qui défile passait sous l'heure et la batterie ; une bande de papier les garde lisibles (hauteur nulle dans un navigateur) */
 #pick::before,#acc::before{content:"";position:fixed;z-index:3;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--pp) 82%,rgba(232,228,208,0));pointer-events:none}
 .hIn{position:relative;width:min(100%,440px);height:max(100%,600px);margin:0 auto}
+/* les 600 points sont ceux de l'accueil (son logo, son trait, ses boutons). Une page ouverte n'en a pas besoin : sur un écran plus court (320 × 568),
+   une page qui tenait entière gardait 32 points de défilement, et restait descendue après une recherche sans résultat ou une catégorie refermée,
+   son titre à moitié sous le fondu (contrôle design, 26 déc.) */
+.home.all .hIn{height:100%}
 .hHd{position:absolute;z-index:1;left:24px;right:24px;top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;justify-content:space-between}
 .hVip{position:absolute;left:24px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 68px)}
 .hVip:empty{display:none}
@@ -216,7 +221,7 @@ button.ghost{border-color:transparent}
 .home .hRow>span:not(.ov){display:flex;align-items:center;min-width:0}
 .home .hRow>.hC,.home .hRow>.hV{border-left:1px solid var(--ln);padding-left:10px}
 .home .hRow{position:relative;isolation:isolate;width:100%;height:64px;min-height:0;box-sizing:border-box;margin:0;padding:0;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;
-  border-radius:0;background:none!important;color:var(--mu)!important;font:500 14px/1.2 "IBM Plex Sans Condensed",sans-serif;text-align:left;-webkit-tap-highlight-color:transparent}
+  border-radius:0;background:none!important;color:var(--mu)!important;font:500 14px/1.2 var(--sf);text-align:left;-webkit-tap-highlight-color:transparent}
 .home .hRow.der{border-bottom-color:var(--ik)!important}
 .home .hRow:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .hN{flex-direction:column;justify-content:center;align-items:flex-start!important;gap:4px;padding-right:10px}
@@ -236,13 +241,14 @@ button.ghost{border-color:transparent}
 .hLn{position:absolute;left:30px;top:calc(max(16px,env(safe-area-inset-top)) + 62px);bottom:0;width:1px;background:var(--ik)}
 .home.all .hLn{display:none}
 .hAll::before{content:"";position:absolute;left:30px;top:calc(var(--tS) + 22px);bottom:0;width:1px;background:var(--ik)} /* le trait d'une page monte jusqu'à son bouton retour */
-/* Le titre d'une page est le bouton qui l'a ouverte (25 déc., choix de francois : « le bouton entier ») : il est monté de l'accueil et reste en haut, sur toute
-   la largeur ; le toucher ramène à l'accueil. --tB : la taille de son écriture, celle des boutons de l'accueil ; un bouton resserré, dans une page, fait un point de moins. */
-.home .hTi{position:relative;display:block;width:100%;min-height:0!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
-  font:600 var(--tB)/52px var(--sf)!important;color:var(--ik)!important;text-transform:none!important;letter-spacing:0!important;text-align:center;-webkit-tap-highlight-color:transparent}
-.home .hTi>span,#acc.bt #accTl>span{display:block;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home .hTi:active>span,#acc.bt #accTl:active>span{background:var(--ba)}
-.home .hTi:focus-visible{outline:0}.home .hTi:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
+/* Le titre d'une page a la forme du bouton qui l'a ouverte (25 déc., choix de francois : « le bouton entier ») : il est monté de l'accueil et reste en haut, sur toute
+   la largeur. --tB : la taille de son écriture, celle des boutons de l'accueil ; un bouton resserré, dans une page, fait un point de moins.
+   Lot 162 (26 déc., demande de francois) : ce n'est plus un bouton. Il ne se touche pas, seul le rond en haut à gauche ramène en arrière ; et il se distingue des
+   boutons par son dessin (son choix : « contour à l'encre ») : la couleur de la page, cerclée d'un trait d'encre, sans ombre. Sa première ombre, transparente,
+   répond à celle du bouton : le bouton qui monte devenir titre passe de l'une à l'autre d'un fondu régulier (fil.js, mener). */
+.home .hTi{position:relative;display:block;width:100%;margin:0 0 16px!important;padding:0!important;
+  font:600 var(--tB)/52px var(--sf)!important;color:var(--ik)!important;text-transform:none!important;letter-spacing:0!important;text-align:center}
+.home .hTi>span,#acc.bt #accTl>span{display:block;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--pp);box-shadow:0 1px 8px rgba(43,42,38,0),inset 0 0 0 1px var(--ik);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Le bouton retour (25 déc., choix de francois : « 3 et B ») : un rond d'iPhone dans le coin en haut à gauche, à la place du logo ; le trait de la page monte
    jusqu'à lui. Il reste à l'écran quand on fait défiler (fil.js). Son rond est celui de tous les ronds de l'app (plus bas : « les ronds »). */
 .filR{position:sticky;z-index:3;top:var(--tS);width:52px;height:44px;margin:-76px 0 32px -52px;flex:none;pointer-events:none}
@@ -302,7 +308,7 @@ body>.corde{z-index:70}
 .hPt.filP{position:fixed;z-index:0}
 .hRp{position:relative}.hRp.gone{opacity:0;transition:opacity .18s linear}
 .home .hAb{position:absolute;right:0;bottom:22px;min-height:0!important;margin:0!important;padding:16px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
-  font:500 11px/14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
+  font:500 11px/14px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
 .home .hVip{left:52px}
 /* 1A Cascade : le haut de la table, puis chaque ligne, puis le bas, à 60 ms d'écart */
 @keyframes hCasc{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -318,33 +324,33 @@ body>.corde{z-index:70}
 .memB:active{background:rgba(43,42,38,.08)}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
-.joinB span{flex:1;display:grid}.joinB b{font:600 16px "IBM Plex Sans Condensed",sans-serif}.joinB small{font:500 12.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}.joinB em{font-style:normal;font:600 22px "IBM Plex Sans Condensed",sans-serif}
+.joinB span{flex:1;display:grid}.joinB b{font:600 16px var(--sf)}.joinB small{font:500 12.5px var(--sf);color:var(--mu)}.joinB em{font-style:normal;font:600 22px var(--sf)}
 .mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mTop{margin-top:-6px}.mTop #chg{margin:0}
 #sheet.invite.end .shf{display:none!important}
 /* rond « club du prochain coup » : sous le bouton nuit, menu en cascade */
 /* une partie, trou par trou : les coups et leurs clubs (« Voir les coups », mesparties.js) */
-#mp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:var(--tS) var(--md) 0 var(--mg);background:var(--pp);color:var(--mu);font-family:"IBM Plex Sans Condensed",sans-serif!important}
+#mp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:var(--tS) var(--md) 0 var(--mg);background:var(--pp);color:var(--mu);font-family:var(--sf)!important}
 #mp[hidden]{display:none}#mp.part{pointer-events:none}
 #mp button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:0;text-align:left;padding:0}
 .mpTop{display:flex;align-items:center;gap:14px;height:44px;padding:0 24px;flex:none}
-.mpTop b{flex:0 1 auto;min-width:0;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mpTop small{margin-left:auto;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.mpTop b{flex:0 1 auto;min-width:0;font:500 13px/1 var(--sf);letter-spacing:.22em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpTop small{margin-left:auto;font:500 11px var(--sf);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 #mp #mpX{flex:none;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);display:grid;place-items:center}
 #mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
 #mp button.mpRow:active{background:var(--soft)}
 .mpSum{display:flex;align-items:baseline;gap:10px;margin:4px 0 30px;flex-wrap:wrap}
-.mpSum em{font:500 104px/.82 Newsreader,Georgia,serif;font-style:normal;letter-spacing:-.03em;color:var(--ik)}
-.mpDv{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}.mpDv.u{color:var(--ok)}.mpDv.o{color:var(--ik)}
+.mpSum em{font:500 104px/.82 var(--sf);font-style:normal;letter-spacing:-.03em;color:var(--ik)}
+.mpDv{font:600 16px var(--sf);color:var(--mu)}.mpDv.u{color:var(--ok)}.mpDv.o{color:var(--ik)}
 .mpSum small{color:var(--mu);font-size:13px}
 .mpRows{border-top:1px solid var(--ln)}
-.mpDel{padding:26px 0 10px;text-align:center}.mpDel p{color:var(--mu);font-size:15px;margin:0 0 12px}.mpDel div{display:flex;gap:10px}
-#mp .mpDelA{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;color:var(--mu);font:500 14px 'IBM Plex Sans Condensed',monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;min-height:40px}
-#mp .mpDelB{flex:1;min-height:48px;text-align:center;background:none;border:1px solid var(--ik);border-radius:0;color:var(--ik);font:600 14px 'IBM Plex Sans Condensed',monospace;letter-spacing:.1em;text-transform:uppercase}
+.mpDel{padding:26px 0 10px;text-align:center}.mpDel p{color:var(--mu);font-size:15px;margin:0 0 12px;text-wrap:balance}.mpDel div{display:flex;gap:10px}
+#mp .mpDelA{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;color:var(--mu);font:500 14px var(--sf);letter-spacing:.06em;text-transform:uppercase;padding:6px 0;min-height:40px}
+#mp .mpDelB{flex:1;min-height:48px;text-align:center;background:none;border:1px solid var(--ik);border-radius:0;color:var(--ik);font:600 14px var(--sf);letter-spacing:.1em;text-transform:uppercase}
 #mp .mpDelB.d{background:var(--ac);border-color:var(--ac);color:#fff}
 #mp .mpRow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border-bottom:1px solid var(--ln)}
-.mpN{font:600 15px "IBM Plex Sans Condensed",sans-serif;width:22px;flex:none}
-.mpS{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:600 14px "IBM Plex Sans Condensed",sans-serif;margin-right:4px}
+.mpN{font:600 15px var(--sf);width:22px;flex:none}
+.mpS{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:600 14px var(--sf);margin-right:4px}
 .mpS.b{border-radius:50%;border:1px solid var(--ok);color:var(--ok)}
 .mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ok),0 0 0 3.5px var(--pp),0 0 0 5px var(--ok);color:var(--ok)}
 .mpS.o{border:1px solid var(--ik)}.mpS.d{border:1px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
@@ -356,7 +362,7 @@ body>.corde{z-index:70}
 .mpC.nu{min-width:34px}.mpC.nu small{font-size:14px;color:var(--ik)}
 .mpP.pen{background:none;box-shadow:inset 0 0 0 1.5px var(--ac)}
 .mpP.drop,.mpP.lost{background:var(--gr)}
-.mpVide,.mpErr{font:500 14px/1.5 "IBM Plex Sans Condensed",sans-serif;padding:16px 0}.mpErr{color:var(--ik)}
+.mpVide,.mpErr{font:500 14px/1.5 var(--sf);padding:16px 0}.mpErr{color:var(--ik)}
 /* revoir une partie : lecture seule */
 #revBack{display:none}body.review #revBack{display:grid;place-items:center}body.review #bOpt,body.game.review #gBot #ball,body.review #holed,body.review #pen,body.review #shotMove,body.review #shotDel{display:none!important}
 body.review #gBot{justify-content:space-between}
@@ -369,22 +375,22 @@ body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-are
 #chg{min-height:44px!important;white-space:nowrap}
 /* ===== Épure (déc. 2026) : rien qui ne serve pas au moment présent ===== */
 .mTop{margin:0 0 2px}#chg{font-size:12px!important;opacity:.8}
-#explore{display:inline-block!important;width:auto!important;min-height:40px!important;margin:6px 0 0!important;padding:0 6px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#explore{display:inline-block!important;width:auto!important;min-height:40px!important;margin:6px 0 0!important;padding:0 6px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px var(--sf)!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 #pen svg path{fill:none;stroke:currentColor}#pen svg rect,#pen svg circle{fill:currentColor}
 #gBot.done #ball,#gBot.done #pen,#gBot.done .rem{display:none!important}
 #gTop .nav.go{background:transparent!important;color:var(--ik)!important}
 #shotDel{background:transparent!important;border-color:var(--ln)!important;color:var(--ik)!important}
 .shh button#closeSheet{width:44px;padding:0!important;border:0!important;background:transparent!important;font-size:0!important}
 .shh button#closeSheet::after{content:"✕";font-size:22px;color:var(--ik)}
-.sc9{display:grid;grid-template-columns:44px repeat(9,1fr) 40px;border-top:1px solid var(--ik);margin:10px 0 2px;font:500 13px "IBM Plex Sans Condensed",sans-serif;text-align:center}
+.sc9{display:grid;grid-template-columns:44px repeat(9,1fr) 40px;border-top:1px solid var(--ik);margin:10px 0 2px;font:500 13px var(--sf);text-align:center}
 .sc9>*{padding:7px 0;border-bottom:1px solid var(--ln)}
-.sc9 .h{color:var(--mu);font-size:11px}.sc9 .l{text-align:left;font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);align-self:center}
+.sc9 .h{color:var(--mu);font-size:11px}.sc9 .l{text-align:left;font:600 10px var(--sf);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);align-self:center}
 .sc9 .t{font-weight:600}.sc9 .u{color:var(--ac)}.sc9 .cur{background:var(--soft)}
 .sc9 b.s{font-weight:600}.sc9 .e{color:var(--ln)}
 .shf{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
-.shf button{flex:1;min-height:48px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.shf button{flex:1;min-height:48px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px var(--sf)!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .shf #bNew{color:var(--ac)!important}
-.end .shf #bQuit{background:var(--ik)!important;color:var(--pp)!important;text-decoration:none;font:600 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;flex:2}
+.end .shf #bQuit{background:var(--ik)!important;color:var(--pp)!important;text-decoration:none;font:600 15px var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;flex:2}
 .end .shf #bNew{color:var(--ik)!important}
 .pbtn span{font-size:12.5px}
 /* corrections campagne de tests (2026-12-14) */
@@ -392,7 +398,7 @@ body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-are
 /* déplacer un coup : consigne posée au-dessus de la barre, carte libre (2026-12-14) */
 #shotHint{display:none;position:absolute;left:0;right:0;bottom:100%;margin:0 0 10px;text-align:center;pointer-events:none}
 #shotBar.moving #shotHint{display:block}
-#shotHint span{display:inline-block;padding:6px 10px;background:var(--pp);color:var(--ik);border:1px solid var(--ik);font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#shotHint span{display:inline-block;padding:6px 10px;background:var(--pp);color:var(--ik);border:1px solid var(--ik);font:600 11px var(--sf);letter-spacing:.06em;text-transform:uppercase}
 #shotBar.moving{outline:0!important}
 #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important}
 /* bande d'avancée : glisser vers le bas pour la ranger, vers le haut pour la sortir (mémorisé) */
@@ -429,8 +435,8 @@ body:has(#pick:not([hidden])) :is(#chg,#explore,#mTop,#menu){visibility:hidden} 
 /* relevé VIP */
 /* coup choisi */
 #shotBar{border-top:1px solid var(--ln)!important;gap:2px!important;padding:0 6px 0 16px!important;min-height:56px}
-#shotBar b{font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.06em;text-transform:uppercase}
-#shotBar button{background:transparent!important;border:0!important;color:var(--ik)!important;min-height:44px!important;padding:0 10px!important;border-radius:22px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+#shotBar b{font:600 14px var(--sf)!important;letter-spacing:.06em;text-transform:uppercase}
+#shotBar button{background:transparent!important;border:0!important;color:var(--ik)!important;min-height:44px!important;padding:0 10px!important;border-radius:22px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 13px var(--sf)!important;letter-spacing:.02em!important;text-transform:none!important}
 #shotBar button[hidden]{display:none!important}
 #shotDel,#shotX{width:44px!important;padding:0!important;justify-content:center}
 #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important}
@@ -444,20 +450,20 @@ body:not(.menu) #menu{display:none!important}
 .mCorner{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 8px);display:none;background:none!important;border:0!important;color:var(--ik)!important;padding:0!important;min-height:0!important;box-shadow:none!important;filter:drop-shadow(0 0 3px var(--pp)) drop-shadow(0 0 7px var(--pp))}
 body.menu .mCorner,body.explore .mCorner{display:grid}
 .mBack{left:6px;width:48px;height:48px;place-items:center}
-.mRep{right:8px;width:76px;justify-items:center;gap:3px;font:500 9.5px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em;text-transform:uppercase}
+.mRep{right:8px;width:76px;justify-items:center;gap:3px;font:500 9.5px/1 var(--sf)!important;letter-spacing:.14em;text-transform:uppercase}
 .mRep svg{display:block}
 body.explore .mRep .jR{fill:var(--ik)}body.explore .mRep g{stroke:var(--pp)}
 .mAct{display:flex;gap:8px}
-.mAct .big{flex:1;margin:0!important;min-height:54px!important;letter-spacing:.3em!important;font-size:15px!important;font-family:"IBM Plex Sans Condensed",sans-serif!important}
+.mAct .big{flex:1;margin:0!important;min-height:54px!important;letter-spacing:.3em!important;font-size:15px!important;font-family:var(--sf)!important}
 .mAct .big[hidden]{display:none!important}
 #resume:not([hidden])~#start{display:none!important}
-#explore.mRep{display:none!important;width:76px!important;min-height:0!important;margin:0!important;padding:0!important;font:500 9.5px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+#explore.mRep{display:none!important;width:76px!important;min-height:0!important;margin:0!important;padding:0!important;font:500 9.5px/1 var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 body.menu #explore.mRep,body.explore #explore.mRep{display:grid!important}
 #chg.mBack{opacity:1!important;font-size:0!important}
 /* ---- Départ, feuille ouverte (déc. 2026) : 18 / 9, molette et repères visibles, + À plusieurs ---- */
 /* molette du trou à gauche, repères à droite, sur une seule ligne */
 #menu .mc{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;gap:10px!important}
-#menu button.big{background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;height:54px;min-height:54px!important;display:flex!important;align-items:center;justify-content:space-between;padding:0 18px 0 20px!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .2s,color .2s}
+#menu button.big{background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;height:54px;min-height:54px!important;display:flex!important;align-items:center;justify-content:space-between;padding:0 18px 0 20px!important;font:500 15px var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .2s,color .2s}
 #menu button.big:after{content:"";width:28px;height:9px;flex:0 0 28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat}
 #menu button.big[hidden]{display:none!important}
 #menu button.big:active{background:var(--ik)!important;color:var(--pp)!important}
@@ -469,13 +475,13 @@ body.inGame #explore.mRep,body.inGame #chg.mBack{display:none!important}
 body.inGame #mesCard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 body:not(.mesOn) #mesCard,body:not(.explore) #mesCard{display:none}
 #mesSeg{display:flex;gap:22px;align-items:center}
-#mesSeg button{background:none!important;border:0!important;border-bottom:1px solid transparent!important;color:var(--mu)!important;padding:12px 0 8px!important;min-height:0!important;width:auto!important;margin:0!important;font:600 12px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;box-shadow:none!important}
+#mesSeg button{background:none!important;border:0!important;border-bottom:1px solid transparent!important;color:var(--mu)!important;padding:12px 0 8px!important;min-height:0!important;width:auto!important;margin:0!important;font:600 12px/1 var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;box-shadow:none!important}
 #mesSeg button.sel{color:var(--ik)!important;border-bottom-color:var(--ik)!important}
 #mesSeg button:disabled{opacity:.35}
 #mesOv{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
 body.mesOn.explore #mesOv{display:block}
 #mesOv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#mesOv .mT{position:absolute;transform:translate(-50%,-50%);background:var(--pp);color:var(--ik);font:600 13px/1 "IBM Plex Sans Condensed",sans-serif;padding:4px 6px;white-space:nowrap}
+#mesOv .mT{position:absolute;transform:translate(-50%,-50%);background:var(--pp);color:var(--ik);font:600 13px/1 var(--sf);padding:4px 6px;white-space:nowrap}
 #mesOv .mT.a{background:var(--ik);color:var(--pp)}
 #mesOv .mT.o{background:none;padding:0;font-size:12px;color:var(--mu);text-shadow:0 0 3px var(--pp),0 0 3px var(--pp)}
 #mesOv .mT[hidden]{display:none}
@@ -489,31 +495,31 @@ body.mesOn.explore #mesOv{display:block}
 @keyframes shUp{from{transform:translateY(100%)}}@keyframes shDown{to{transform:translateY(100%)}}
 @keyframes shIn{from{opacity:0}}@keyframes shOut{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#sheet .sh{animation:none!important}}
-.shLab{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.shLab{font:600 10px var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 #sheet .shh{min-height:30px}
-#sheet .shh h2{font:600 10px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)}
+#sheet .shh h2{font:600 10px var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)}
 #shChr{display:flex;align-items:baseline;gap:12px;margin-top:2px}
-#shChr b{font:500 64px/1 Newsreader,Georgia,serif;letter-spacing:-.04em;color:var(--ik)}
+#shChr b{font:500 64px/1 var(--sf);letter-spacing:-.04em;color:var(--ik)}
 #shChr b.acc{font-size:40px;color:var(--ac)}
 #shChr span{display:inline-flex;align-items:center;gap:5px}
 .shSt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-top:12px}
 .shSt>div{padding:10px 0 9px;display:grid;gap:4px}.shSt>div+div{padding-left:10px;border-left:1px solid var(--ln)}
-.shSt b{font:600 19px "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ik)}.shSt b.acc{color:var(--ac)}
+.shSt b{font:600 19px var(--sf);letter-spacing:-.02em;white-space:nowrap;color:var(--ik)}.shSt b.acc{color:var(--ac)}
 #sheet .sc9{margin:10px 0 2px}
 #sheet .shf{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#sheet .shf button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px!important;padding:0 12px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:transparent!important;color:var(--ik)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap}
+#sheet .shf button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px!important;padding:0 12px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:transparent!important;color:var(--ik)!important;font:600 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap}
 #sheet .shf button svg{flex:none}
 #sheet .shf #bNew{border-color:var(--ac)!important;color:var(--ac)!important}
 #sheet .shf #bQuit{background:var(--ik)!important;color:var(--pp)!important}
 #sheet.end .shf #bNew{border-color:var(--ik)!important;color:var(--ik)!important;letter-spacing:.1em!important}
 #sheet .shf button:active{transform:scale(.98)}
-#sheet.end .shf #bQuit{font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important}
+#sheet.end .shf #bQuit{font:600 13px var(--sf)!important;letter-spacing:.16em!important}
 .shWx{display:grid;grid-template-columns:1fr 1fr;background:var(--pp);border:1px solid var(--ik);padding:12px 14px}
 .shWx>div{display:grid;gap:3px;align-content:start}.shWx>div+div{border-left:1px solid var(--ln);padding-left:12px}
-.shWx b{font:500 24px "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;color:var(--ik)}
+.shWx b{font:500 24px var(--sf);letter-spacing:-.02em;display:flex;align-items:center;gap:6px;color:var(--ik)}
 /* la nuit qui approche : l'heure en encre, un point vermillon devant (25 déc.) */
 #sheet .shWx b.acc{color:var(--ik)!important}.shWx b.acc::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac)}
-.shWx small{font:500 11.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu);white-space:nowrap}
+.shWx small{font:500 11.5px var(--sf);color:var(--mu);white-space:nowrap}
 .shWx svg{flex:none}
 body:has(#sheet:not([hidden])) #explore{visibility:hidden!important}
 @media (max-height:740px){#shChr b{font-size:48px}#shChr b.acc{font-size:32px}.shSt b{font-size:17px}#sheet .sc9>*{padding:5px 0}#sheet .shf button{min-height:48px!important}}
@@ -521,13 +527,13 @@ body:has(#sheet:not([hidden])) #explore{visibility:hidden!important}
 <style>
 /* Barre de jeu « Deux temps » : un seul bouton (toucher = coup, appui long = trou fini), +1, fin de trou en filet dans la barre */
 #gBot{justify-content:space-between!important}
-#gBot #pen{width:44px!important;height:44px!important;min-height:44px!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:-.02em;color:var(--ik)!important;text-transform:none}
+#gBot #pen{width:44px!important;height:44px!important;min-height:44px!important;font:500 15px var(--sf)!important;letter-spacing:-.02em;color:var(--ik)!important;text-transform:none}
 #gBot #holed{display:none!important}
 #gBot.done #holed{display:grid!important;background:var(--ik)!important;border-color:var(--ik)!important;color:var(--pp)!important}
 #gBot #holed .fl{display:none}#gBot #holed .ck{display:block}
 #gBot .cnt,#gBot .rem{flex:1 1 0!important;min-width:0}#gBot .rem{text-align:right}
 #gBot.done{gap:12px!important;justify-content:flex-start!important}
-body.game #gBot #nextTee{position:static!important;inset:auto!important;transform:none!important;flex:1;width:auto!important;min-width:0;height:52px!important;min-height:52px!important;margin:0!important;padding:0 16px 0 18px!important;display:flex!important;align-items:center;justify-content:space-between;background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;z-index:auto!important;transition:background .2s,color .2s}
+body.game #gBot #nextTee{position:static!important;inset:auto!important;transform:none!important;flex:1;width:auto!important;min-width:0;height:52px!important;min-height:52px!important;margin:0!important;padding:0 16px 0 18px!important;display:flex!important;align-items:center;justify-content:space-between;background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;font:500 14px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase;z-index:auto!important;transition:background .2s,color .2s}
 body.game #gBot #nextTee[hidden]{display:none!important}
 body.game #gBot #nextTee:active{background:var(--ik)!important;color:var(--pp)!important}
 #nextTee span{white-space:nowrap}
@@ -539,7 +545,7 @@ body.game #gTop{background:transparent!important;border:0!important;box-shadow:n
 body.game #gTop>*{pointer-events:auto}
 body.game:not(.review) #prevH,body.game:not(.review) #nextH{display:none!important}
 .gTag{display:none}
-body.game .gTag{display:flex;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;order:0;white-space:nowrap}
+body.game .gTag{display:flex;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 var(--sf);letter-spacing:.16em;text-transform:uppercase;order:0;white-space:nowrap}
 .gTag span{display:flex;align-items:center;padding:0 12px}.gTag span+span{border-left:1px solid var(--ik)}
 body.game #gTop #bOpt,body.review #gTop #revBack,body.review #gTop #prevH,body.review #gTop #nextH{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;box-sizing:border-box;
   border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--mu)!important;padding:0!important;display:grid!important;place-items:center;border-radius:0!important}
@@ -573,21 +579,21 @@ body.game #shotBar{position:fixed!important;left:0!important;right:0!important;t
   display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"t x" "h h" "c c" "m d";align-items:center;gap:0!important;
   padding:16px 24px max(20px,calc(env(safe-area-inset-bottom) + 8px))!important;background:var(--pp)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important}
 body.game #shotBar[hidden]{display:none!important}
-body.game #shotT{grid-area:t;font:500 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;white-space:nowrap}
+body.game #shotT{grid-area:t;font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;white-space:nowrap}
 body.game #shotX{grid-area:x;justify-self:end;width:44px!important;height:44px!important;min-height:44px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:var(--pp)!important;color:var(--mu)!important;padding:0!important;display:grid!important;place-items:center}
 body.game #shotHint{grid-area:h;display:block;max-height:0;margin:0!important;opacity:0;overflow:hidden;position:static!important;transition:max-height .28s cubic-bezier(.3,.7,.2,1),margin .28s cubic-bezier(.3,.7,.2,1),opacity .2s}body.game #shotBar.moving #shotHint{max-height:60px;margin:12px 0 0!important;opacity:1}
 body.game #shotClubs{grid-area:c;margin-top:12px}
 body.game #shotClubs[hidden]{display:none}
-#shotClubs .lab{display:block;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+#shotClubs .lab{display:block;font:500 11px var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 #shotClubs .g{margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ik)}
-#shotClubs .g button{display:grid!important;place-items:center;text-align:center!important;height:44px;min-height:44px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;
+#shotClubs .g button{display:grid!important;place-items:center;text-align:center!important;height:44px;min-height:44px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;font:500 14px var(--sf)!important;
   box-shadow:inset 1px 0 0 var(--ln),inset 0 1px 0 var(--ln)}
 #shotClubs .g button:nth-child(6n+1){box-shadow:inset 0 1px 0 var(--ln)}
 #shotClubs .g button:nth-child(-n+6){box-shadow:inset 1px 0 0 var(--ln)}
 #shotClubs .g button:first-child{box-shadow:none}
 #shotClubs .g button.on{box-shadow:inset 0 0 0 2px var(--ik)!important;color:var(--ik)!important}
 body.game #shotMove,body.game #shotDel{height:48px!important;min-height:48px!important;margin:16px 0 0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--mu)!important;
-  padding:0!important;display:flex!important;align-items:center;justify-content:center;gap:10px;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em;text-transform:uppercase;width:auto!important}
+  padding:0!important;display:flex!important;align-items:center;justify-content:center;gap:10px;font:500 11px var(--sf)!important;letter-spacing:.16em;text-transform:uppercase;width:auto!important}
 body.game #shotMove{grid-area:m}
 body.game #shotDel{grid-area:d;border-left:0!important}
 body.game #shotDel::after{content:"Supprimer"}
@@ -599,13 +605,13 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 #penDlg .sh{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;
   padding:16px 24px max(28px,calc(env(safe-area-inset-bottom) + 16px))!important;background:var(--pp)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important}
 #penDlg .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0 0 4px!important;border-bottom:1px solid var(--ik);box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)}
-#penDlg .shh h2{font:500 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
-#penDlg #penX{border:0!important;background:none!important;padding:0!important;min-height:44px!important;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important}
+#penDlg .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
+#penDlg #penX{border:0!important;background:none!important;padding:0!important;min-height:44px!important;font:500 11px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pbtn{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 32px;align-items:stretch;width:100%;height:64px;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;
   border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:none!important;color:var(--mu)!important;text-align:left;box-shadow:none!important}
 #penDlg .pbtn[hidden]{display:none!important}
 #penDlg .pbtn>*{display:flex;align-items:center;min-width:0}
-#penDlg .pbtn em{font:500 14px "IBM Plex Sans Condensed",sans-serif;font-style:normal;color:var(--ik);border-left:1px solid var(--ln);padding-left:10px}
+#penDlg .pbtn em{font:500 14px var(--sf);font-style:normal;color:var(--ik);border-left:1px solid var(--ln);padding-left:10px}
 #penDlg .pbtn i{justify-content:center;border-left:1px solid var(--ln);color:var(--mu)}
 #penDlg #penHZ{border-bottom-color:var(--ik)!important;box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)!important}
 #penDlg .pbtn:active{background:rgba(43,42,38,.08)!important}
@@ -615,7 +621,7 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
   padding:var(--tS) var(--dS) max(24px,calc(env(safe-area-inset-bottom) + 12px)) var(--gS)!important;background:var(--pp)!important}
 #sheet .sh::before{display:none!important}
 #sheet .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0!important}
-#sheet .shh h2{font:500 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
+#sheet .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
 #sheet .shh button#closeSheet{width:44px!important;height:44px!important;min-height:44px!important;border:1px solid var(--ik)!important;background:var(--pp)!important;display:grid!important;place-items:center;padding:0!important}
 #sheet .shh button#closeSheet::after{content:"✕";font-size:15px;color:var(--mu)}
 #sheet:not(.end) #shChr{display:none!important}
@@ -624,9 +630,9 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 #sheet .shWx{grid-template-columns:repeat(2,minmax(0,1fr))}
 #sheet .shSt>div,#sheet .shWx>div{display:flex!important;flex-direction:column;padding:0!important;gap:0!important;min-width:0;border:0!important}
 #sheet .shSt>div+div,#sheet .shWx>div+div{border-left:1px solid var(--ln)!important}
-#sheet .shSt .shLab,#sheet .shWx .shLab{height:28px;box-sizing:border-box;display:flex;align-items:center;padding:0 0 0 10px;border-bottom:1px solid var(--ik);font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;
+#sheet .shSt .shLab,#sheet .shWx .shLab{height:28px;box-sizing:border-box;display:flex;align-items:center;padding:0 0 0 10px;border-bottom:1px solid var(--ik);font:500 11px var(--sf)!important;letter-spacing:.16em!important;
   text-transform:uppercase;color:var(--mu)!important;white-space:nowrap;overflow:hidden}
-#sheet .shSt b,#sheet .shWx b{height:44px;display:flex!important;align-items:center;gap:6px;padding:0 0 0 10px;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;color:var(--mu)!important;letter-spacing:0!important;white-space:nowrap}
+#sheet .shSt b,#sheet .shWx b{height:44px;display:flex!important;align-items:center;gap:6px;padding:0 0 0 10px;font:500 14px var(--sf)!important;color:var(--mu)!important;letter-spacing:0!important;white-space:nowrap}
 #sheet .shSt>div:first-child>*,#sheet .shWx>div:first-child>*{padding-left:0}
 #sheet .shSt b.acc{color:var(--ac)!important}
 #sheet .shWx b svg{width:14px;height:14px}
@@ -635,10 +641,10 @@ body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 #sheet .sc9+.sc9{margin-top:20px!important}
 #sheet .sc9>*{padding:0!important;height:36px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--ln)!important;box-shadow:inset 1px 0 0 var(--ln)}
 #sheet .sc9>*:nth-last-child(-n+11){border-bottom:0!important}
-#sheet .sc9 .l{justify-content:flex-start;padding-right:6px!important;box-shadow:none;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;color:var(--mu)!important}
+#sheet .sc9 .l{justify-content:flex-start;padding-right:6px!important;box-shadow:none;font:500 11px var(--sf)!important;letter-spacing:.16em!important;color:var(--mu)!important}
 #sheet .sc9 .cur{background:none!important;box-shadow:inset 0 0 0 2px var(--ik)!important}
 #sheet .shf{display:grid!important;grid-template-columns:1fr 1fr;gap:16px!important;margin-top:28px!important}
-#sheet .shf button{min-height:56px!important;height:56px;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important}
+#sheet .shf button{min-height:56px!important;height:56px;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;font:500 11px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important}
 #sheet .shf button svg{width:16px;height:16px}
 #sheet .shf #bNew,#sheet .shf #bQuit,#sheet.end .shf #bNew,#sheet.end .shf #bQuit{background:none!important;color:var(--mu)!important;border-color:var(--ik)!important}
 #sheet .shf button:active{background:rgba(43,42,38,.08)!important;transform:none!important}
@@ -650,9 +656,9 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 /* 3C · fin de partie : le score en grand, PAR · PÉNALITÉS, huit chiffres en deux colonnes, la carte, Statistiques, Nouvelle | Accueil */
 #sheet.end #shChr{display:block!important;margin:28px 0 0!important;padding:0!important;background:none!important;border:0!important}
 #shChr .shBig{display:flex;align-items:baseline;gap:14px}
-#shChr .shBig b{font:500 104px/.82 Newsreader,Georgia,serif!important;letter-spacing:-.03em!important;color:var(--ik)!important}
+#shChr .shBig b{font:500 104px/.82 var(--sf)!important;letter-spacing:-.03em!important;color:var(--ik)!important}
 #shChr .shBig b.acc{font-size:32px!important;letter-spacing:0!important;color:var(--ac)!important}
-#shChr>.shLab{display:block;margin-top:16px;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
+#shChr>.shLab{display:block;margin-top:16px;font:500 11px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 #sheet.end .shWx{display:none!important}
 #sheet.end .shf{display:none!important} /* 3C validée : pas de boutons, la croix ramène à l'accueil */
 /* sans compte : une ligne dit que la partie s'efface, un bouton la garde (25 déc.) ; pendant la partie aussi (26 déc. : en cours, elle s'effaçait sans avoir prévenu) */
@@ -664,7 +670,7 @@ html:root body .shMem #bMem{flex:none;width:auto;height:44px;min-height:44px;mar
 /* la partie dessinée : chaque trou debout au-dessus de sa colonne du tableau ; les mots cachés donnent à la première colonne la même largeur que dessous */
 .trG{display:grid;grid-template-columns:minmax(56px,max-content) repeat(9,minmax(0,1fr)) 40px;margin:30px 0 10px}
 .sc9+.trG{margin-top:36px}.trG+.sc9{margin-top:0!important}
-.trG>i{display:grid;height:0;padding-right:6px;overflow:hidden;visibility:hidden;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.trG>i{display:grid;height:0;padding-right:6px;overflow:hidden;visibility:hidden;font:500 11px var(--sf);letter-spacing:.16em;text-transform:uppercase}
 .trG svg{display:block;justify-self:center;overflow:visible}
 .trG path{fill:none;stroke:var(--ik);stroke-width:1.4;stroke-linejoin:round}.trG .ax{stroke-width:1;stroke-opacity:.28;stroke-dasharray:1.5 4}.trG .mt{stroke-width:1.2}.trG .dr{fill:var(--ac);stroke:none}
 .trG circle{fill:var(--ik)}.trG .dp{fill:var(--pp);stroke:var(--ik);stroke-width:1.2}
@@ -700,22 +706,22 @@ body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4
 @media (max-width:390px),(min-width:441px) and (max-width:520px){#rpTop{gap:4px}#rpTop .tlTag{letter-spacing:.06em}#rpTop .tlTag span{padding:0 5px}}
 .tlTop .sq:active,#mTop .mCorner:active{background:var(--ba)!important}
 #mFav.pop svg{animation:favP .3s cubic-bezier(.3,1.3,.5,1)}@keyframes favP{45%{transform:scale(1.3)}}@media (prefers-reduced-motion:reduce){#mFav.pop svg{animation:none}}
-.tlTag{display:flex;flex:none;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.tlTag{display:flex;flex:none;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 var(--sf);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .tlTag>span{display:flex;align-items:center;padding:0 12px}.tlTag>span+span{border-left:1px solid var(--ik)}.tlTag>span:empty{display:none}
 .tlTag .tr{display:inline-block;height:1em;overflow:hidden;vertical-align:bottom;line-height:1}
 .tlTag .tr i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
 .tlTag .tr b{display:block;height:1em;font-weight:inherit}
 .tlTag .tr i.up.go,.tlTag .tr i.dn{transform:translateY(-50%)}.tlTag .tr i.dn.go{transform:none}
 /* panneau du bas : papier, filet encre en haut */
-.tlPan{position:fixed;z-index:5;left:0;right:0;bottom:0;box-sizing:border-box;background:rgba(236,228,210,.996);border-top:1px solid var(--ik);padding:24px 24px var(--bS);color:var(--mu);font:500 14px "IBM Plex Sans Condensed",sans-serif}
-.tlLab{display:block;font:500 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.tlPan{position:fixed;z-index:5;left:0;right:0;bottom:0;box-sizing:border-box;background:rgba(236,228,210,.996);border-top:1px solid var(--ik);padding:24px 24px var(--bS);color:var(--mu);font:500 14px var(--sf)}
+.tlLab{display:block;font:500 11px var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 .tlDbl{height:5px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
 .tlDbl.b{height:3px;border-top:0}
 /* ----- 1A · Parcours : ‹ et le nom, À plusieurs et Repérage ; la carte ; un tableau ; DÉPART ----- */
 body.menu #mTop{display:flex}
 body:has(#pick:not([hidden])) .tlTop{z-index:5} /* pendant que le parcours se charge, sa barre reste sous l'accueil */
 #mTop .tlL{display:flex;align-items:center;gap:14px;min-width:0;flex:0 1 auto}
-#mTop h1{margin:0;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--mu)!important;overflow:hidden;min-width:0;overflow-wrap:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#mTop h1{line-height:1.35!important}#mTop h1.serre{font-size:11px!important;letter-spacing:.04em!important;line-height:1.3!important;-webkit-line-clamp:3}#mTop h1.casse{overflow-wrap:break-word} /* un nom long passe sur deux lignes, et se resserre s'il ne tient toujours pas ; un mot ne se coupe en son milieu (.casse) que s'il ne tient pas même resserré */
+#mTop h1{margin:0;font:500 13px/1 var(--sf)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mu)!important;overflow:hidden;min-width:0;overflow-wrap:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#mTop h1{line-height:1.35!important}#mTop h1.serre{font-size:10.5px!important;letter-spacing:0!important;line-height:1.3!important;-webkit-line-clamp:3}#mTop h1.casse{overflow-wrap:break-word} /* un nom long passe sur deux lignes, et se resserre s'il ne tient toujours pas ; un mot ne se coupe en son milieu (.casse) que s'il ne tient pas même resserré. Lot 158 : l'écriture des boutons est plus large, les lettres se resserrent (.22em devient .12em) pour que les 328 noms tiennent comme avant (à 393 points : 183 sur une ligne, 14 resserrés ; sans cela 140 et 36, « L'Impératrice » compris), et le nom resserré passe de 11 à 10,5 points sans écart entre ses lettres (sinon « Castelgandolfo » se coupait en son milieu de 360 à 375 points : essai 35 du banc) */
 #mTop .tlR{display:flex;gap:8px;flex:none}
 @media (max-width:374px){#mTop .tlL{gap:10px}#mTop .tlR{gap:6px}}@media (max-width:359px){#mTop #mFav{display:none!important}} /* lot 154 : à 360 points, les trois ronds se serrent un peu et tous les noms tiennent ; en dessous, la place du nom manque et l'étoile s'efface (le glissé de la liste reste) */
 #mTop #explore span,#mTop #explore .jR{display:none!important}
@@ -727,7 +733,7 @@ body.menu #menu .mc::before{display:none!important}
 #menu .mc>div[hidden]{display:none!important}
 #menu .mAct{position:static!important;display:block!important;margin:0!important;padding:0!important}
 #menu .mAct button.big{position:absolute!important;left:24px!important;right:24px!important;bottom:var(--bS)!important;top:auto!important;width:auto!important;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
-  background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;font:500 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important}
+  background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;font:500 13px var(--sf)!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important}
 #menu .mAct button.big[hidden]{display:none!important}
 #menu .mAct button.big::after,#menu .mAct button.big::before{display:none!important;content:none!important}
 #menu .mAct button.big:active{background:#3d3b35!important}
@@ -739,7 +745,7 @@ body.explore #rpSvg{display:block;position:fixed;left:0;top:0;width:100%;height:
 body.explore #rpNums{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:3}
 body.explore #rpTab,body.explore #rpHole{display:block}
 #rpNums button{position:absolute;left:0;top:0;width:18px;height:18px;min-width:0!important;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;
-  background:var(--pp)!important;color:var(--mu)!important;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;display:grid;place-items:center;box-shadow:none!important;will-change:transform}
+  background:var(--pp)!important;color:var(--mu)!important;font:500 11px/1 var(--sf)!important;letter-spacing:0!important;display:grid;place-items:center;box-shadow:none!important;will-change:transform}
 #rpNums button::before{content:"";position:absolute;inset:-13px}
 #rpNums button.on{background:var(--ik)!important;color:var(--pp)!important}
 /* 1B : le tableau des trous (TROU, PAR, M), doubles filets, la colonne du trou encadrée */
@@ -750,9 +756,9 @@ body.explore #rpTab,body.explore #rpHole{display:block}
 .rpLabs{flex:0 0 56px}
 .rpLabs span,.rpCol span{display:flex;align-items:center;height:32px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
 .rpLabs span:last-child,.rpCol span:last-child{border-bottom-color:var(--ik)}
-.rpLabs span{font:500 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.rpLabs span{font:500 12px var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 button.rpCol{flex:1 1 0;min-width:0;display:block;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
-.rpCol span{justify-content:center;font:500 14px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
+.rpCol span{justify-content:center;font:500 14px var(--sf);color:var(--mu)}
 .rpCol span:first-child{color:var(--ik)}
 .rpCol span:last-child{font-size:13px}
 button.rpCol:active{background:rgba(43,42,38,.08)!important}
@@ -760,7 +766,7 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 .rpFr.on{display:block}
 /* 1A : la longueur en grand, LONGUEUR, et les trous comme une ligne de tableur */
 #rpHole{height:calc(206px + var(--bS))}
-#rpBig{display:flex;align-items:baseline;gap:8px;height:85px;font:500 104px/.82 Newsreader,Georgia,serif;letter-spacing:-.03em;color:var(--ik);white-space:nowrap}
+#rpBig{display:flex;align-items:baseline;gap:8px;height:85px;font:500 104px/.82 var(--sf);letter-spacing:-.03em;color:var(--ik);white-space:nowrap}
 #rpBig .rl{display:inline-flex}
 #rpBig .u{font-size:32px;letter-spacing:0;color:var(--mu)}
 #rpBig .dg{display:inline-block;height:.82em;overflow:hidden;vertical-align:bottom}
@@ -777,14 +783,14 @@ html:root body .rpStrip button.on{color:var(--cp)!important;font-weight:600!impo
 body.mesOn #mesOv{display:block!important}
 #mesOv{z-index:3!important}
 #mesOv .mT{transform:translateY(-50%)!important;height:26px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)!important;color:var(--ik)!important;padding:0 8px!important;display:flex;align-items:center;
-  font:500 14px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0;text-shadow:none!important;white-space:nowrap}
+  font:500 14px/1 var(--sf)!important;letter-spacing:0;text-shadow:none!important;white-space:nowrap}
 #mesOv .mT.o{color:var(--mu)!important}
 body.mesOn #mesCard{display:block!important}
 #mesCard{position:fixed!important;z-index:5!important;left:24px!important;right:24px!important;bottom:var(--bS)!important;top:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--pp)!important;box-shadow:none!important;border:0!important}
 body.inGame #mesCard{padding:0!important}
 #mesSeg{position:relative;display:flex!important;gap:0!important;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
 #mesSeg button{flex:1 1 0;display:grid!important;place-items:center;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;
-  color:var(--mu)!important;font:500 13px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-indent:.16em;text-transform:uppercase!important;box-shadow:none!important}
+  color:var(--mu)!important;font:500 13px/1 var(--sf)!important;letter-spacing:.16em!important;text-indent:.16em;text-transform:uppercase!important;box-shadow:none!important}
 #mesSeg button:first-of-type{border-left:0!important}
 #mesSeg button.sel{color:var(--ik)!important}
 #mesSeg button:disabled{opacity:.4}
@@ -800,13 +806,13 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 @media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip button,#mesSeg .fr{transition:none}}
 /* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
    on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
-#acc{position:fixed;inset:0;z-index:50;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 "IBM Plex Sans Condensed",sans-serif}
+#acc{position:fixed;inset:0;z-index:50;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 var(--sf)}
 #acc[hidden]{display:none}
 .accPg{position:relative;width:min(100%,440px);min-height:100%;box-sizing:border-box;margin:0 auto;padding:calc(var(--tS) + 76px) 24px max(24px,env(safe-area-inset-bottom)) 52px}
-#accTl{position:relative;margin:0 0 18px;padding:8px 0;font:600 34px/1 Newsreader,Georgia,serif!important;letter-spacing:0!important}
+#accTl{position:relative;margin:0 0 18px;padding:8px 0;font:600 34px/1 var(--sf)!important;letter-spacing:0!important}
 #accTl .hPt{top:25px}
 #accTl>span{display:inline-block;transform-origin:0 0}
-#acc.bt #accTl{margin:0 0 16px;padding:0;font:600 var(--tB)/52px var(--sf)!important;text-align:center;cursor:pointer} /* une page d'où l'on revient : son titre est un bouton entier, comme sur l'accueil */
+#acc.bt #accTl{margin:0 0 16px;padding:0;font:600 var(--tB)/52px var(--sf)!important;text-align:center} /* une page d'où l'on revient : son titre a la forme d'un bouton entier, comme sur l'accueil ; il ne se touche pas (lot 162) */
 #acc.bt #accTl .hPt{top:26px}
 #accBody.busy{opacity:.55;pointer-events:none}
 #accBody p{margin:0 0 20px;text-wrap:balance}
@@ -828,6 +834,9 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc a.accL{color:inherit;text-decoration:none}#acc button.accL:first-child{border-radius:24px 24px 0 0!important}#acc button.accL:last-child{border-radius:0 0 24px 24px!important}#acc .accT>button.accL:first-child:last-child{border-radius:24px!important}
 #acc button.accL:active{background:rgba(43,42,38,.06)}
 .accL>span{flex:1 0 auto}
+/* un mot seul sur sa ligne, sans valeur à sa droite : trop long pour la carte, il passe sur deux lignes au lieu de pousser dehors sa flèche
+   (français à 320 points, « Demander l'ajout d'un parcours » dans « Signaler un problème » ; contrôle design, 26 déc.) */
+.accL>span:not(:has(+em)){flex:1 1 auto;min-width:0;text-align:start;text-wrap:balance}
 .accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;color:var(--mu)}
 .accL.n em,.accM.n em{color:var(--ac)}
 #acc .accL.r{color:var(--rg)}
@@ -856,15 +865,16 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accC.s{gap:6px;padding:9px 12px 9px 16px}
 #accBody #accSacN{margin:0 0 4px}#accBody .accNote.accSacP{margin:0 0 20px}
 /* les mots posés sur la ligne */
-#accBody h2{position:relative;display:flex;align-items:center;margin:0 0 10px;font:600 22px/1.2 Newsreader,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ik)}
+#accBody h2{position:relative;display:flex;align-items:center;margin:0 0 10px;font:600 22px/1.2 var(--sf);letter-spacing:0;text-transform:none;color:var(--ik)}
 /* « Que des boutons » (francois, 25 déc.) : chaque mot des réglages est un bouton resserré autour de son mot, un point d'écriture sous le titre */
-#acc .accM{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:52px;margin:0 0 14px;font:600 calc(var(--tB) - 1px)/52px var(--sf);letter-spacing:0;text-transform:none;color:var(--ik);text-decoration:none}
-.accM>span{flex:0 1 auto;min-width:0;box-sizing:border-box;display:flex;height:52px;padding:0 14px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);overflow:hidden;white-space:nowrap}
-.accM>span::before,.accM>span::after{content:"";flex:0 1 auto;width:8px} /* 22 points de chaque côté du mot ; un mot trop long pour un petit écran (« Informar de un problema » à 320 points) les ramène jusqu'à 14 au lieu d'être coupé */
-.accM>em:empty{display:none} /* rien à droite du bouton : il peut prendre toute la largeur */
+/* Lot 162 (26 déc., demande de francois : le bouton touché « devrait être de la même taille que Réglages en haut et rester tel quel car dans réglages tout pèse pareil ») :
+   des boutons entiers, la largeur, la hauteur et l'écriture du titre. Touché, le bouton monte à la place du titre sans changer de taille ; seule sa teinte change à l'arrivée. */
+#acc .accM{position:relative;display:block;width:100%;min-height:52px;margin:0 0 14px;font:600 var(--tB)/52px var(--sf);letter-spacing:0;text-transform:none;color:var(--ik);text-decoration:none;text-align:center}
+.accM>span{display:block;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accM>em:empty{display:none}
 #acc .accM:active>span{background:var(--ba)}
 #acc .accM:focus-visible{outline:0}#acc .accM:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
-.accM em{margin-left:auto;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.accM em{position:absolute;right:20px;top:0;font:600 15px/52px var(--sf);font-variant-numeric:tabular-nums;color:var(--mu);pointer-events:none} /* ce qui attend le membre : un nombre, dans le bouton, à droite */
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
 .accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
@@ -875,7 +885,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc input,#acc textarea{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 16px;border:0;border-radius:18px;background:var(--cl);box-shadow:none;color:var(--ik);font:400 17px/1.4 var(--sf);-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 #acc textarea{height:auto;padding:14px 16px}
 #acc input::placeholder,#acc textarea::placeholder{color:var(--mu);opacity:1}
-#acc input:focus,#acc textarea:focus{outline:0;box-shadow:inset 0 0 0 1px var(--ik)}
+#acc input:focus,#acc textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--ac)} /* le champ où l'on écrit : cerclé de vermillon, comme la case du code (.accBoxes .cur). Lot 162 : le trait d'encre est au titre de la page, juste au-dessus ; à l'encre aussi, le champ passait pour son double */
 #acc .accB{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin:12px 0 0;border:0;border-radius:26px!important;background:var(--ik);color:var(--cp);font:600 17px/1 var(--sf)}
 #acc .accB.g{background:var(--gr);color:var(--ik)}
 #acc .accB.t{height:46px;margin:5px 0 0;border:0;background:none;color:var(--mu);font-size:16px;font-weight:500}
@@ -902,7 +912,8 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc.v-bv .accPg{height:100%;min-height:520px}
 #acc.v-bv .tlLogo{transform:translate(28px,calc(17.3vh - var(--tS) - 9px))}
 #acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
-@media (max-height:600px){#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « Loch für Loch. » tient sur sa ligne */ /* un message garde sa place entre le titre et les boutons */
+@media (max-height:600px){#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */
+html:root:is([lang=de],[lang=it]) #acc.v-bv #accTl{font-size:clamp(32px,calc((100vw - 76px)/7.36),48px)!important} /* « Loch für Loch. » et « buca per buca. » sont plus longs : la taille suit la largeur pour qu'ils tiennent sur leur ligne (lot 158) */ /* un message garde sa place entre le titre et les boutons */
 #acc.v-bv #accTl>span{display:block}#acc.v-bv #accTl>span>i{display:block;font-style:normal}
 #acc.v-bv #accTl .hPt{top:calc(8px + .525em)}
 #acc.v-bv #accBody{justify-content:flex-end}
@@ -948,7 +959,7 @@ body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!impor
 #penDlg .pTiles #penHZ{border-left:1px solid var(--ik)!important}
 #penDlg .pTile .pq{width:172px;max-width:100%;height:74px;flex:none}
 #penDlg .pTiles .pTile b{margin-top:8px;font-size:13px!important;font-weight:500!important;line-height:1.2;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--ik)!important}
-#penDlg .pTiles .pTile span{margin-top:8px;font:500 12px/1.2 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
+#penDlg .pTiles .pTile span{margin-top:8px;font:500 12px/1.2 var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pTiles .pTile:active{background:rgba(43,42,38,.08)!important}
 /* ===== Lot 7 (17 déc.) · partie B : le point GPS dans l'en-tête (8A) ; la barre noire n'est plus là ===== */
 .gTag .gTagG{gap:7px;padding:0 12px 0 10px}
@@ -970,12 +981,12 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hL.der{border-bottom:0!important}
 .hL:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .hL>span:not(.ov):not(.hProg){display:flex;flex-direction:column;min-width:0}
-.hL k{display:flex;align-items:center;gap:8px;font:500 11px/14px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.hL k{display:flex;align-items:center;gap:8px;font:500 11px/14px var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 .hL k i{width:14px;height:2px;background:var(--ac);flex:none}
 .hL k u{width:10px;height:10px;border-radius:50%;background:#3d6fb6;box-shadow:0 0 0 2px var(--pp);flex:none;text-decoration:none}
-.hL b{display:block;margin-top:8px;font:600 34px/1 Newsreader,Georgia,serif;color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hL b small{margin-left:8px;font:500 17px/1 Newsreader,Georgia,serif;color:var(--mu)}
-.hL s{display:block;margin-top:9px;font:500 11px/14px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hL b{display:block;margin-top:8px;font:600 34px/1 var(--sf);color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hL b small{margin-left:8px;font:500 17px/1 var(--sf);color:var(--mu)}
+.hL s{display:block;margin-top:9px;font:500 11px/14px var(--sf);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hL>.hV{display:flex!important;align-items:center;justify-content:center;color:var(--mu)}
 /* le gris qu'iOS pose de lui-même sous le doigt faisait un pavé à angles droits, par-dessus le nôtre */
 .home .hL,#sheet .shh button{-webkit-tap-highlight-color:transparent}
@@ -987,13 +998,13 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .hAll{position:relative;min-height:100%;box-sizing:border-box;padding:calc(max(16px,env(safe-area-inset-top)) + 76px) 24px max(24px,env(safe-area-inset-bottom)) 52px}
 .hAll[hidden]{display:none}
 .hFind{display:flex;align-items:center;gap:12px;height:48px;margin:0 0 22px;padding:0 14px;border:1.5px solid var(--ik);color:var(--ik)}
-.hFind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ik);font:500 16px "IBM Plex Sans Condensed",sans-serif;padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none;border-radius:0}
+.hFind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ik);font:500 16px var(--sf);padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none;border-radius:0}
 .hFind input::-webkit-search-cancel-button,.hFind input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .hFind input::placeholder{color:var(--mf);opacity:1}
-.hAll .hRow .hN>s{font-size:11px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.hAll .hRow .hN>s{font-size:11px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase} /* lot 158 : .14em devient .06em, comme les régions, pour que les villes longues ne se coupent pas plus qu'avant avec l'écriture des boutons (15 coupées à 393 points sinon, 3 avant) */
 .hAll .hRow>.hC{justify-content:flex-end;padding-right:12px}
 .hAll .hRow mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--ac)}
-.hSec{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;padding:18px 0 8px;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.16em;color:var(--mu);border-bottom:1px solid var(--ik)}
+.hSec{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;padding:18px 0 8px;font:500 11px/1 var(--sf);letter-spacing:.16em;color:var(--mu);border-bottom:1px solid var(--ik)}
 .hAllT>.hSec:first-child{padding-top:0}
 .hSec>span+span{padding-left:10px}.hSec>span:nth-child(2){text-align:right;padding-right:12px}
 .home .hRow.hRg{height:52px;border-bottom-color:var(--ik)!important}
@@ -1005,22 +1016,29 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
 .home .hAll .hRow.hRg{height:48px;border-bottom-color:rgba(43,42,38,.3)!important}
 .home .hAll .hRow.hRg.op{border-bottom-color:var(--ik)!important}
 .home .hRow.in{padding-left:16px}.home .hRow.in2{padding-left:32px}
-.hRow.hRe.in .hN>b{letter-spacing:.12em;font-size:11.5px}
+.hRow.hRe.in .hN>b{letter-spacing:.06em;font-size:11.5px} /* lot 158 : l'écriture des boutons est plus large que l'ancienne, les lettres des régions se resserrent pour que « AUVERGNE-RHÔNE-ALPES » reste sur sa ligne */
 .hAll .hRow .hN>s{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hRow.hGf .hV svg{transition:transform .18s ease-out;transform:rotate(90deg)}.hRow.hGf.op .hV svg{transform:rotate(-90deg)}
 .home .hAll .hRow.hPc{height:48px;padding-left:16px;box-shadow:inset 2px 0 0 var(--ik)}
+/* lot 165 : un nom de golf trop long passe sur deux lignes à toutes les largeurs (il finissait par « … » dès 360 points de large : 106 noms sur 364 à 393 points). Sa ligne grandit
+   avec lui (56 points pour un nom d'une ligne, comme avant ; 71 pour deux lignes) au lieu de serrer deux lignes dans 56 points. « pretty » évite un mot seul sur la deuxième ligne
+   (iOS 26 et suivants) ; « balance » le remplace sur les iOS d'avant. */
+.hAll .hRow:not(.hRg) .hN>b{white-space:normal;line-height:1.25;text-wrap:balance;text-wrap:pretty}
+.home .hAll .hRow:not(.hRg){height:auto;min-height:56px}.home .hAll .hRow.hPc{height:auto;min-height:48px}
+.hAll .hRow:not(.hRg) .hN{padding-top:9px;padding-bottom:9px}.hAll .hRow.hPc .hN{padding-top:6px;padding-bottom:6px}
 .home .hRow.hPc.in{margin-left:16px;width:calc(100% - 16px)}.home .hRow.hPc.in2{margin-left:32px;width:calc(100% - 32px);padding-left:16px}
 @media (prefers-reduced-motion:reduce){.hRow.hGf .hV svg{transition:none}}
 /* favoris : l'étoile attend hors de la ligne, derrière son bord droit ; elle entre quand on glisse (armFav) */
 .hFw{position:relative;overflow:hidden}
 .hFw>.hRow{background:var(--pp)!important;touch-action:pan-y;z-index:1}
+.hFw>.hRow>.hN{overflow:hidden;padding-right:0;border-right:10px solid transparent} /* lot 165 : l'étoile sortie, un nom de deux lignes garde sa largeur et sa fin est coupée à 10 points de la colonne du téléphone (voir armFav) ; la marge de droite devient un bord, pour couper avant elle */
 .hFx{position:absolute;right:0;top:0;bottom:1px;width:56px;z-index:2;transform:translateX(56px);min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:grid;place-items:center}
 .home .hRow>.hEt{justify-content:center;padding:0;color:var(--ik)}
 /* 21 déc. · téléphone du golf à la place des km (hors « Près de toi ») */
 .home .hRow>.hTel{justify-content:center;padding:0;color:var(--mu);transition:background .18s ease-out,color .18s ease-out}
 .home .hRow>.hTel:active{background:var(--ik);color:var(--pp);transition:none}
 @media (prefers-reduced-motion:reduce){.home .hRow>.hTel{transition:none}}
-.hNone{padding:22px 0 18px;font:500 12px/1.5 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;color:var(--mu)}
+.hNone{padding:22px 0 18px;font:500 12px/1.5 var(--sf);letter-spacing:.06em;color:var(--mu)}
 /* ===== 19 déc. · style de la carte (menu « ··· » de la partie, écran de départ, repérage) ===== */
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 /* lot 21 · le même bouton sur l'écran de départ, à côté de Repérage */
@@ -1029,7 +1047,7 @@ html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display
 #stySh[hidden]{display:none!important}
 #stySh .styIn{width:100%;max-width:560px;box-sizing:border-box;background:var(--pp);border-top:1px solid var(--ik);padding:18px 24px calc(24px + env(safe-area-inset-bottom))}
 #stySh .styH{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-#stySh .styH span{font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+#stySh .styH span{font:500 11px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 #stySh .styX{width:44px;height:44px;min-height:44px!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;display:grid;place-items:center}
 #stySh .styG{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #stySh .styC{display:block;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ik)!important;text-align:left}
@@ -1038,7 +1056,7 @@ html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display
 #stySh .styI img{display:block;width:100%;height:100%;object-fit:cover}
 #stySh .styC[aria-pressed="true"] .styI{border:2px solid var(--ik)}
 #stySh .styC[aria-pressed="true"] .styI::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;background:var(--ac)}
-#stySh .styC b{display:block;margin-top:8px;font:600 17px/1.1 Newsreader,Georgia,serif}
+#stySh .styC b{display:block;margin-top:8px;font:600 17px/1.1 var(--sf)}
 /* ===== Lot 6 · Réduire les animations : rien ne glisse ni ne s'efface, partout (les évènements de fin arrivent quand même) ===== */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
@@ -1100,7 +1118,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
    Une légende sous la carte, en haut du panneau du bas : « © OpenStreetMap · IGN ». Elle reste sur l'écran de départ et en
    Repérage ; en partie elle s'efface au bout de 6 s (OpenStreetMap le permet si le crédit reste trouvable : il l'est en bas de
    la carte de score). La toucher ouvre les sources du parcours. En bas de l'accueil : Crédits, Mentions légales, Confidentialité. */
-.cred,.shSrc a{font:500 11px/1 "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:var(--mu)!important;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.cred,.shSrc a{font:500 11px/1 var(--sf)!important;letter-spacing:.02em;text-transform:uppercase;color:var(--mu)!important;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .cred{position:absolute;z-index:1;top:0;right:max(24px,calc(50% - 196px));max-width:calc(100% - 2*max(24px,calc(50% - 196px)));height:22px;display:flex;align-items:center;margin:0;padding:0}
 .cred span{line-height:22px;overflow:hidden;text-overflow:ellipsis} /* « © OpenStreetMap » se lit toujours en premier ; un nom trop long finit en « … », la feuille Sources le donne en entier */
 .cred::after{content:"";position:absolute;inset:-12px -10px -3px}
@@ -1112,17 +1130,17 @@ body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 #sheet .shSrc{display:flex;justify-content:flex-end;margin:10px 0 0}
 #sheet .shSrc a{display:block;box-sizing:border-box;max-width:100%;line-height:24px!important;padding:10px 0 10px 12px;overflow:hidden;text-overflow:ellipsis}
 #sheet.end .shSrc{display:none}
-#sheet .shWx b .wxSrc{margin-left:auto;padding-right:2px;font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;font-style:normal;color:var(--mu)}
+#sheet .shWx b .wxSrc{margin-left:auto;padding-right:2px;font:500 11px/1 var(--sf);letter-spacing:.02em;text-transform:uppercase;font-style:normal;color:var(--mu)}
 #srcSh{position:fixed;inset:0;z-index:40;background:rgba(43,42,38,.3);display:flex;align-items:flex-end;justify-content:center}
 #srcSh[hidden]{display:none}
 #srcSh .srcIn{width:100%;max-width:560px;max-height:82%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:var(--pp);border-top:1px solid var(--ik);padding:18px max(24px,calc(var(--dS) - max(0px,50vw - 280px))) calc(20px + env(safe-area-inset-bottom)) 24px;color:var(--ik)}
 #srcSh .srcH{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-#srcSh .srcH span{font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+#srcSh .srcH span{font:500 11px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 #srcSh .srcX{width:44px;height:44px;min-height:44px!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;display:grid;place-items:center;box-shadow:none!important}
 #srcSh ul{list-style:none;margin:0;padding:0}
-#srcSh li{padding:11px 0;border-bottom:1px solid var(--ln);font:500 14.5px/1.4 "IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--ik)}
+#srcSh li{padding:11px 0;border-bottom:1px solid var(--ln);font:500 14.5px/1.4 var(--sf);color:var(--ik)}
 #srcSh .srcF{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0}
-#srcSh .srcF a{font:500 10.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ik);text-underline-offset:4px;padding:8px 0}
+#srcSh .srcF a{font:500 10.5px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--ik);text-underline-offset:4px;padding:8px 0}
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
@@ -1281,12 +1299,14 @@ html:root body #toast.ligne{flex-wrap:nowrap;padding:8px 8px 8px 34px!important}
 body.game #shotBar{animation:iSb .3s cubic-bezier(.2,.8,.2,1)}body.game #shotBar.out{animation:iSbO .2s ease-in forwards;pointer-events:none}
 @keyframes iMs{from{opacity:0;translate:0 -8px}}@keyframes iMsO{to{opacity:0;translate:0 -8px}}@keyframes iSb{from{translate:0 100%}}@keyframes iSbO{to{translate:0 100%}}
 #accBody .accPsM{min-height:20px;margin:8px 0 4px}#acc.v-code #accBody .accPsM{min-height:40px;margin:10px 0 0}#acc.v-code #accBody .accPied{margin-top:4px}
-html:root body .home .hAsk{display:block;width:100%;height:52px;border:0;border-radius:26px!important;background:var(--gr);color:var(--ik);font:600 17px/1 var(--sf)}
+/* « Demander ce parcours » : le dessin des boutons de la page, crème et ombre légère. Gris, il avait la teinte et la forme du champ de recherche posé juste au-dessus (contrôle design, 26 déc.) */
+html:root body .home .hAsk{display:block;width:100%;height:52px;border:0;border-radius:26px!important;background:var(--bt);box-shadow:var(--ob);color:var(--ik);font:600 17px/1 var(--sf)}
+html:root body .home .hAsk:active{background:var(--ba)}
 html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 100px)}
 /* le plus petit iPhone (320 points), et les mots longs */
-@media(max-width:350px){.home .hTi>span,#acc.bt #accTl>span{padding:0 12px}html:root body .home .hAb{bottom:-4px}html:root body .home .hRp .hL.hW s{max-width:100%!important}html:root body .home .hLi .hRp .hL.hW{padding-bottom:38px!important}
+@media(max-width:350px){.home .hTi>span,#acc.bt #accTl>span,.accM>span{padding:0 12px}html:root body .home .hAb{bottom:-4px}html:root body .home .hRp .hL.hW s{max-width:100%!important}html:root body .home .hLi .hRp .hL.hW{padding-bottom:38px!important}
  .accC.s{flex-wrap:wrap;padding:9px 8px 9px 14px}.accC.s .accSac{margin-left:auto}
- #acc .accPied.bas{gap:0 18px;justify-content:flex-start;padding-top:16px}#acc .accPied.bas a{margin:0;padding:13px 0 14px}
+ #acc .accPied.bas a{font-size:10px;letter-spacing:-.01em} #acc .accPied.bas{gap:0 12px;justify-content:flex-start;padding-top:16px}#acc .accPied.bas a{margin:0;padding:13px 0 14px}
  .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
 @media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
 /* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
@@ -1300,72 +1320,78 @@ body.game #gBot #pen,body.game #gBot #holed,body.game #gBot:not(.done) .cnt,body
 body.game #gBot .rem,body.game #gBot.done .cnt{display:flex!important;align-items:flex-end;justify-content:space-between;gap:16px;height:68px;margin:0!important;padding:0!important;border:0!important;text-align:left!important;line-height:1;position:relative;top:24px;pointer-events:none}
 html:root body.game #remV,html:root body.game #gBot.done .cnt b{display:flex!important;flex:none;align-items:baseline;gap:7px;width:auto;padding:0!important;background:none!important;color:var(--ik)!important;font:600 68px/.82 var(--sf)!important;font-variant-numeric:tabular-nums!important;letter-spacing:-.03em!important;white-space:nowrap;transform:none!important}
 html:root body.game #remV .u{font-size:21px;font-weight:500;letter-spacing:0;color:var(--mu)}
-html:root body.game #remS,html:root body.game #remN,html:root body.game #remC,html:root body.game #remG,html:root body.game #gBot.done #sLab{display:block;flex:0 1 auto;min-width:0;max-width:none;margin:0!important;overflow:visible;text-align:right;white-space:normal;font:500 14px/1.25 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important}
-html:root body.game #remN,html:root body.game #remG,html:root body.game #remC:empty{display:none}
-html:root body.game #remN,html:root body.game #remG,html:root body.game #remC{color:var(--ik)!important;font-weight:600!important}html:root body.game #remC{white-space:nowrap}
-/* à droite de la distance (25 déc., choix de francois) : le nombre de coups du trou reste écrit au-dessus de « au drapeau » ; après un coup, « 2e coup noté »
-   pendant cinq secondes ; près du drapeau, pendant que le bouton glisse, le mot du geste : « dans le trou » (vert) ou « encore un coup » */
+html:root body.game #remS,html:root body.game #remC,html:root body.game #remG,html:root body.game #gBot.done #sLab{display:block;flex:0 1 auto;min-width:0;max-width:none;margin:0!important;overflow:visible;text-align:right;white-space:normal;font:500 14px/1.25 var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important}
+html:root body.game #remG,html:root body.game #remC:empty{display:none}
+html:root body.game #remG,html:root body.game #remC{color:var(--ik)!important;font-weight:600!important}html:root body.game #remC{white-space:nowrap}
+/* à droite de la distance (25 déc., choix de francois) : le nombre de coups du trou reste écrit au-dessus de « au drapeau » ; près du drapeau, pendant que le bouton
+   glisse, le mot du geste : « dans le trou » (vert), « encore un coup » ou « annuler » */
 body.game #gBot .remD{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 1 auto;min-width:0}
-html:root body.game #gBot.note:not(.done) #remN{display:block}html:root body.game #gBot.note:not(.done) #remS,html:root body.game #gBot.note:not(.done) #remC{display:none}
-html:root body.game #gBot.gl:not(.done) #remG{display:block}html:root body.game #gBot.gl:not(.done) #remS,html:root body.game #gBot.gl:not(.done) #remC,html:root body.game #gBot.gl:not(.done) #remN{display:none}
+html:root body.game #gBot.gl:not(.done) #remG{display:block}html:root body.game #gBot.gl:not(.done) #remS,html:root body.game #gBot.gl:not(.done) #remC{display:none}
 html:root body.game #remG.g{color:#3f6b3a!important}
 /* le tableau de score (25 déc., choix de francois : « le panneau complet ») : à droite de la distance, au trait fin. Une case par coup jusqu'au par, la noire est le coup
    à jouer (au-delà du par, sa case se met à l'écart) ; au bout de la ligne le score de la partie, dessous ce que vaut le coup à jouer. Il prend la place de « 2 coups » et de
-   « au drapeau » ; un message (« 2e coup noté », le mot du geste, le GPS, « hors du golf ») reprend la place le temps de se montrer. Sans la classe sc de #gBot il reste posé hors
+   « au drapeau » ; un message (le mot du geste, le GPS, « hors du golf ») reprend la place le temps de se montrer. Sans la classe sc de #gBot il reste posé hors
    du flux, invisible, pour que tabPlace() puisse le mesurer : t1 à t4 resserrent les cases (22, 20, 18, 16 points), m1 n'écrit que le mot (« Birdie »), s1 descend le score de la partie sur la ligne du bas */
 #remB{position:absolute;right:0;bottom:4px;visibility:hidden;box-sizing:border-box;flex:none;display:flex;flex-direction:column;border:1px solid var(--ik);color:var(--ik);font:500 12.5px/1 var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
 #remB:empty{display:none}
-html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remB{position:static;visibility:visible;margin-bottom:4px;animation:tabV .22s ease-out}@keyframes tabV{from{opacity:0}}
-html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remS,html:root body.game #gBot.sc:not(.done):not(.note):not(.gl) #remC{display:none}
+html:root body.game #gBot.sc:not(.done):not(.gl) #remB{position:static;visibility:inherit;margin-bottom:4px;animation:tabV .22s ease-out}@keyframes tabV{from{opacity:0}}
+html:root body.game #gBot.sc:not(.done):not(.gl) #remS,html:root body.game #gBot.sc:not(.done):not(.gl) #remC{display:none}
 #remB .r1,#remB .r2{display:flex}
 #remB .r1 i{box-sizing:border-box;flex:none;display:grid;place-items:center;width:24px;height:24px;border-right:1px solid var(--ik);font-style:normal}
 #remB .r1 i.f{color:var(--mu)}#remB .r1 i.c{background:var(--ik);color:var(--pp);font-weight:600}#remB .r1 i.v{width:7px}
 #remB .t{flex:1;display:grid;place-items:center;min-width:38px;padding:0 5px;box-sizing:border-box;font-weight:600;font-size:14px}
-#remB .r2{justify-content:space-between;border-top:1px solid var(--ik);font:600 9.5px/1 var(--sf);letter-spacing:.11em;text-transform:uppercase}#remB .r2>span{padding:6px 8px}
+/* lot 165 : les mots de la ligne du bas passent de 9,5 à 11 points (10,5 avec les cases de 22 points, 10 avec les cases de 20 et de 18 ; 9 avant). Les lettres se resserrent et la
+   marge du haut et du bas diminue d'autant : le tableau garde sa forme, sa largeur et sa hauteur (mesuré : par 3, 4, 5, de 0 à 10 coups, cinq langues, de 320 à 430 points de
+   large ; seuls « per il doppio bogey » et « per il triplo bogey », en italien, élargissent le tableau d'un par 3, de 4,5 points au plus). La forme serrée s1 (moins de 350 points
+   de large) garde ses mots à 9 points. */
+#remB .r2{justify-content:space-between;border-top:1px solid var(--ik);font:600 11px/1 var(--sf);letter-spacing:.05em;text-transform:uppercase}#remB .r2>span{padding:5.25px 8px}
 #remB .mc,#remB .t2{display:none}#remB.m1 .ml{display:none}#remB.m1 .mc,#remB.s1 .t2{display:block}#remB.s1 .r2>.t2{border-left:1px solid var(--ik);padding:4px 6px;font-size:11px;letter-spacing:0;text-transform:none}
 #remB.s1 .t{display:none}#remB.s1 .r1 i{flex:1 0 auto}#remB.s1 .r1 i:last-of-type{border-right:0}
-#remB.t1 .r1 i{width:22px;height:22px;font-size:12px}#remB.t1 .r1 i.v{width:6px}#remB.t1 .t{min-width:34px;font-size:13.5px}#remB.t1 .r2{letter-spacing:.1em}#remB.t1 .r2>span{padding:6px 7px}
+#remB.t1 .r1 i{width:22px;height:22px;font-size:12px}#remB.t1 .r1 i.v{width:6px}#remB.t1 .t{min-width:34px;font-size:13.5px}#remB.t1 .r2{font-size:10.5px;letter-spacing:.03em}#remB.t1 .r2>span{padding:5.5px 7px}
 #remB.t2 .r1 i,#remB.t3 .r1 i{width:20px;height:20px;font-size:11.5px}#remB.t3 .r1 i{width:18px}#remB.t2 .r1 i.v,#remB.t3 .r1 i.v{width:5px}
 #remB.t2 .t,#remB.t3 .t{min-width:30px;padding:0 4px;font-size:13px}#remB.t3 .t{min-width:28px}
-#remB.t2 .r2,#remB.t3 .r2,#remB.t4 .r2{font-size:9px;letter-spacing:.08em}#remB.t2 .r2>span,#remB.t3 .r2>span,#remB.t4 .r2>span{padding:5px 6px}
+#remB.t2 .r2,#remB.t3 .r2,#remB.t4 .r2{font-size:10px;letter-spacing:.04em}#remB.t2 .r2>span,#remB.t3 .r2>span,#remB.t4 .r2>span{padding:4.5px 6px}
+#remB.s1 .r2{font-size:9px;letter-spacing:.08em}#remB.s1 .r2>span{padding:5px 6px} /* la forme serrée (moins de 350 points de large) garde ses mots à 9 points : à 10, le tableau ne tenait plus à côté de la distance dans deux cas (« Albatross », anglais et italien) */
 #remB.t4 .r1 i{width:16px;height:18px;font-size:10.5px}#remB.t4 .r1 i.v{width:4px}
 html:root body.game #gBot.done #sLab{font-size:20px!important;font-weight:600!important;color:var(--ik)!important}html:root body.game #gBot.done #sLab.u{color:var(--ok)!important}html:root body.game #gBot.done #sLab.o{color:var(--ik)!important}
 /* sans GPS fiable : la raison remplace « au drapeau », un point orange devant ; dans l'app iPhone, « réglages » se touche (voir reglagesGps) */
 html:root body.game #remS.gpsKo{color:var(--ik)!important}#remS.gpsKo::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--ac)}
 #remS.gpsReg{pointer-events:auto}#remS .regl{text-decoration:underline;text-underline-offset:3px}
 #finB,#undoB{display:none}
-html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.pres:not(.done) #finB{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:var(--pan-b)!important;box-sizing:border-box;
+html:root body.game #gBot #ball,html:root body.game #gBot #nextTee,html:root body.game #gBot.pres:not(.done) #finB,html:root body.game #gBot.note:not(.done) #undoB{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:var(--pan-b)!important;box-sizing:border-box;
   width:auto!important;height:68px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:34px!important;box-shadow:none!important;overflow:hidden;transform:none!important}
 html:root body.game #gBot #ball{display:block!important;background:var(--gr)!important;color:var(--mu)!important;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
 html:root body.game.review #gBot #ball{display:none!important}
 #ball>*{position:absolute;pointer-events:none}
 #ball .mRe{inset:0;background:var(--ac);opacity:var(--o,0);clip-path:inset(0 var(--b,100%) 0 var(--a,0px) round 34px)}#ball.g .mRe{background:#3f6b3a}
-#ball .mTx{inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px 0 68px;font:500 16px/1.15 var(--sf);text-align:center;opacity:var(--t,1)}
+#ball .mTx,#ball .mCl{inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px 0 68px;font:500 18px/1.15 var(--sf);text-align:center;opacity:var(--t,1)}
 #ball .mTx b{font-weight:500;color:var(--mf);background:linear-gradient(100deg,var(--mf) 40%,#fffdf6 50%,var(--mf) 60%) 120% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mLu 3.6s linear infinite}
 @keyframes mLu{0%,30%{background-position:120% 0}100%{background-position:-60% 0}}
 #ball svg{display:block!important;width:26px;height:26px}#ball .mF{top:21px;transition:color .15s,opacity .2s;opacity:0}#ball .mFg{left:21px;color:#3f6b3a}#ball .mFd{right:21px}
-#gBot.pres #ball .mF{opacity:1}#gBot.pres #ball .mTx{display:none}#ball.t .mF{color:#fffdf6}
+#gBot.pres #ball .mF{opacity:1}#gBot.pres #ball .mTx,#gBot.pres #ball .mCl{display:none}#ball.t .mF{color:#fffdf6}
 #ball .mBo{left:5px;top:5px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--ik);color:var(--cp);box-shadow:0 2px 8px rgba(43,42,38,.3);transform:translateX(var(--x,0px))}
 #ball .mBo svg{grid-area:1/1}#ball .mB2,#gBot.pres #ball .mB1{opacity:0}#gBot.pres #ball .mB2{opacity:1}
 #ball.doux .mBo{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}#ball.doux .mRe{transition:clip-path .3s cubic-bezier(.3,.9,.5,1),opacity .3s}#ball.doux .mTx{transition:opacity .3s}
-#ball.non .mBo{animation:mNon .42s ease-out}@keyframes mNon{40%{transform:translateX(calc(var(--x,0px) + 16px))}}
-/* lecteurs d'écran : finir le trou est un bouton à part ; le doigt, lui, passe au travers */
+#ball.non .mBo{animation:mNon .42s ease-out}@keyframes mNon{40%{transform:translateX(calc(var(--x,0px) + var(--non,16px)))}}
+/* Annuler sur le bouton même (26 déc., choix de francois : « la barre se vide ») : le coup marqué, le bouton attend au bout cinq secondes (.note). La couleur se vide
+   vers lui, sa flèche se retourne, et le ramener à sa place annule le coup ; le tableau de score reste visible. Les mots sont écrits deux fois : en clair sur la
+   couleur (.mCl), en gris sur la piste vide. .an dure un peu plus que .note : le temps que « Glisser pour annuler » s'efface. Près du drapeau, une flèche de retour
+   marque la place du bouton, au milieu ; le drapeau reste, pour finir le trou. vider() bouge tout cela image par image, sans transition. */
+#ball .mCl{position:absolute;color:var(--cp);opacity:0}#gBot.an #ball .mCl{opacity:var(--t,1)}
+#gBot.an #ball .mTx,#gBot.an #ball .mCl{padding:0 68px 0 14px}#gBot.an #ball .mTx{clip-path:inset(0 calc(100% - var(--a,0px)) 0 0)}#gBot.an #ball .mTx b{animation-direction:reverse}
+#gBot.note #ball .mRe{transition:none}#ball.doux .mCl{transition:opacity .3s}
+#ball .mB1{transition:transform .3s cubic-bezier(.3,.9,.5,1),opacity .2s}#ball .mB2{transition:opacity .2s}
+#gBot.note #ball .mB1{transform:rotate(180deg);opacity:1}#gBot.note #ball .mB2,#gBot.note #ball .mFd{opacity:0}
+#ball .mRt{left:calc(50% - 13px);top:21px;color:var(--mf);opacity:0;transition:opacity .2s}#gBot.pres.note #ball:not(.g) .mRt{opacity:1}
+/* lecteurs d'écran : finir le trou est un bouton à part, annuler le coup aussi ; le doigt, lui, passe au travers */
 html:root body.game #gBot.pres:not(.done) #finB{display:block;right:auto!important;width:68px!important;background:none!important;pointer-events:none}
-/* « Annuler » (25 déc., choix de francois) : un rond à droite de la distance pendant cinq secondes, son anneau se vide ; la piste reste libre pour le coup suivant */
-html:root body.game #gBot.note:not(.done) #undoB{display:grid;place-items:center;position:absolute!important;right:0!important;left:auto!important;top:auto!important;bottom:-6px!important;box-sizing:border-box;width:48px!important;height:48px!important;min-width:0!important;min-height:0!important;
-  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--gr)!important;color:var(--ik)!important;box-shadow:none!important;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:undoV .2s ease-out,undoF .3s 4.7s ease-in forwards}
-html:root body.game #gBot.note:not(.done) #undoB:active{background:rgba(43,42,38,.18)!important}
-html:root body.game #gBot.note:not(.done) .remD{margin-right:58px}
-/* écran étroit (iPhone SE, mini) : « coup noté » ne tient pas entre une distance à trois chiffres et le rond, il s'écrit au-dessus du rond */
-@media(max-width:389px){html:root body.game #gBot.note:not(.done) .remD{margin:0 0 46px}}
-#undoB svg{display:block;grid-area:1/1}#undoB .an{width:48px;height:48px;transform:rotate(-90deg)}#undoB .an circle{stroke-dasharray:144.6;animation:undoT 5s linear forwards}
-@keyframes undoT{to{stroke-dashoffset:144.6}}@keyframes undoV{from{opacity:0;transform:scale(.7)}}@keyframes undoF{to{opacity:0}}
+html:root body.game #gBot.note:not(.done) #undoB{display:block;left:auto!important;width:68px!important;background:none!important;pointer-events:none}
 html:root body.game #gBot #nextTee{display:flex!important;align-items:center;justify-content:center;gap:12px;background:var(--ik)!important;color:var(--cp)!important;opacity:1}html:root body.game #gBot #nextTee[hidden]{display:none!important}
 html:root body.game #gBot #nextTee span{margin:0!important;font:600 17px var(--sf)!important;letter-spacing:0!important;text-indent:0!important;text-transform:none!important;color:var(--cp)!important}
 body.game #gBot .cred{top:4px}
-@media(min-width:600px){html:root body.game #gBot{padding:0 max(24px,calc(50% - 196px))!important}html:root body.game #gBot #ball,html:root body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.pres:not(.done) #finB{left:max(24px,calc(50% - 196px))!important}}
-@media(max-width:350px){#ball .mTx{font-size:15px;padding-right:8px}html:root body.game #remS,html:root body.game #remN,html:root body.game #remC,html:root body.game #remG{font-size:13px!important}}
-@media (prefers-reduced-motion:reduce){#ball .mTx b{animation:none;-webkit-text-fill-color:var(--mf)}#ball.doux>*{transition:none!important}#ball.non .mBo{animation:none}html:root body.game #gBot.note:not(.done) #undoB{animation:none}}
+@media(min-width:600px){html:root body.game #gBot{padding:0 max(24px,calc(50% - 196px))!important}html:root body.game #gBot #ball,html:root body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.pres:not(.done) #finB{left:max(24px,calc(50% - 196px))!important}html:root body.game #gBot.note:not(.done) #undoB{right:max(24px,calc(50% - 196px))!important}}
+@media(max-width:350px){#ball .mTx,#ball .mCl{font-size:16px;padding-right:8px}#gBot.an #ball .mTx,#gBot.an #ball .mCl{padding:0 68px 0 8px}html:root body.game #remS,html:root body.game #remC,html:root body.game #remG{font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){#ball .mTx b{animation:none;-webkit-text-fill-color:var(--mf)}#ball.doux>*,#ball .mCl,#ball .mB1{transition:none!important}#ball.non .mBo{animation:none}}
 </style>
 </head>
 <body class="menu">
@@ -1489,9 +1515,10 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
  <button id="pen" aria-label="Pénalité">+1</button>
- <button id="ball" aria-label="Marquer la balle ici"><i class="mRe"></i><span class="mTx"><b>Glisser pour marquer</b></span><svg class="mF mFg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3.5l10 4-10 4"/></svg><svg class="mF mFd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><i class="mBo"><svg class="mB1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="mB2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></button>
+ <button id="ball" aria-label="Marquer la balle ici"><i class="mRe"><span class="mCl">Glisser pour annuler</span></i><span class="mTx"><b>Glisser pour marquer</b></span><svg class="mRt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg><svg class="mF mFg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3.5l10 4-10 4"/></svg><svg class="mF mFd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><i class="mBo"><svg class="mB1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="mB2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <div class="rem"><b id="remV">— m</b><span class="remD"><span id="remB" role="img"></span><small id="remC"></small><small id="remS">au drapeau</small><small id="remN"></small><small id="remG"></small></span><button id="undoB" type="button" aria-label="Annuler" data-tc="défaire"></button></div>
+ <div class="rem"><b id="remV">— m</b><span class="remD"><span id="remB" role="img"></span><small id="remC"></small><small id="remS">au drapeau</small><small id="remG"></small></span></div>
+ <button id="undoB" aria-label="Annuler" data-tc="défaire"></button>
  <button id="finB" aria-label="Balle dans le trou : finir le trou"></button>
  <button id="nextTee" class="pill" hidden></button>
 </div>
@@ -2301,8 +2328,8 @@ function pickCourse(){return new Promise(res=>{
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
   function ouvrirListe(net){if(pk.classList.contains('all'))return;net=net===true; // net : tout de suite, sans faire monter le mot (nav.js)
     ouvrirPage(motListe(),net,()=>{const g=laissee(),r=net&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;draw();
-      all.innerHTML=`${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Parcours')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Parcours')}</span></button><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
-      all.querySelectorAll('.hAllX,.filF').forEach(b=>b.onclick=fermerListe);
+      all.innerHTML=`${fleche(tt('Accueil'))}<h1 class="hTi"><i class="hPt on"></i><span>${tt('Parcours')}</span></h1><label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${tt('Golf, ville, région')}" aria-label="${tt('Chercher un parcours')}"></label><div class="hAllT"></div>`;
+      all.querySelector('.filF').onclick=fermerListe; // le titre ne se touche plus (lot 162) : seul le rond ramène à l'accueil
       const inp=all.querySelector('input');inp.value=q;inp.oninput=()=>{q=inp.value;liste();};
       liste();if(r)pk.scrollTop=g.y;return all;},ms=>sortir(lignesListe(),ms));}
   const lignesListe=RENTRE.pickAll=()=>[all.querySelector('.hFind'),...all.querySelector('.hAllT').children];
@@ -2345,8 +2372,15 @@ function pickCourse(){return new Promise(res=>{
     w.appendChild(x);w.appendChild(row);let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
     /* 25 déc. · la ligne ne part plus vers la gauche (le nom du parcours sortait de l'écran) : elle se resserre par la droite, son nom reste à sa place,
        et l'étoile entre par le bord droit, au même pas. Tirée vers la droite, la ligne résiste comme avant. v : de 0 (fermée) à -56 (ouverte) */
+    /* lot 165 : depuis que les noms longs passent sur deux lignes, un nom se recouperait quand la ligne se resserre, et la ligne changerait de hauteur sous le doigt.
+       Tant que l'étoile est sortie, un nom d'une ligne reste donc sur sa ligne et finit par « … », comme avant ; un nom de deux lignes garde sa largeur, et sa fin est
+       coupée avant la colonne du téléphone (.hFw>.hRow>.hN). L'étoile rentrée, le nom retrouve sa colonne. */
+    const nomB=row.querySelector('.hN>b');let gel=0;
+    const geler=(o,t)=>{clearTimeout(gel);if(o){if(!nomB.dataset.gel){nomB.dataset.gel=1;if(nomB.offsetHeight<parseFloat(getComputedStyle(nomB).lineHeight)*1.5)nomB.style.whiteSpace='nowrap';
+        else nomB.style.width=nomB.style.maxWidth=nomB.getBoundingClientRect().width+'px';}}
+      else if(t)gel=setTimeout(()=>geler(false),260);else{delete nomB.dataset.gel;nomB.style.whiteSpace=nomB.style.width=nomB.style.maxWidth='';}};
     const mettre=(v,anim)=>{const t=anim&&!calme()?' .22s cubic-bezier(.2,.7,.2,1)':'';row.style.transition=t?`transform${t},padding-right${t}`:'none';x.style.transition=t?`transform${t}`:'none';
-      row.style.transform=v>0?`translateX(${v}px)`:'';row.style.paddingRight=v<0?`${-v}px`:'';x.style.transform=`translateX(${Math.max(0,56+Math.min(0,v))}px)`;};
+      geler(v<0,t);row.style.transform=v>0?`translateX(${v}px)`:'';row.style.paddingRight=v<0?`${-v}px`:'';x.style.transform=`translateX(${Math.max(0,56+Math.min(0,v))}px)`;};
     const ouvrir=o=>{w.classList.toggle('open',o);x.tabIndex=o?0:-1;mettre(o?-56:0,true);if(o)T.querySelectorAll('.hFw.open').forEach(a=>{if(a!==w)a._ferme();});};w._ferme=()=>ouvrir(false);
     row.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;pid=e.pointerId;base=w.classList.contains('open')?-56:0;});
     row.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const ex=e.clientX-x0,ey=e.clientY-y0;
@@ -2516,7 +2550,7 @@ document.title=`${CO.short||CO.name} · Tee Line`;
  const s=document.getElementById('shSrc');if(s)s.appendChild(lien(''));}
 /* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
 function pasDeReseau(){if(window.teeAttente)window.teeAttente.annule();const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label',tt('Pas de réseau'));
-  l.innerHTML=`<b style="margin:0">${tt('Pas de réseau')}</b><button id="lRetry" style="font:600 15px 'IBM Plex Sans Condensed',monospace;padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">${tt('Réessayer')}</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">${tt('Accueil')}</button>`;
+  l.innerHTML=`<b style="margin:0">${tt('Pas de réseau')}</b><button id="lRetry" style="font:600 15px var(--sf);padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">${tt('Réessayer')}</button><button id="lHome" style="font:500 14px var(--sf);background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">${tt('Accueil')}</button>`;
   document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{location.href=location.pathname;};}
 let D;try{D=await getJSON(CO.file,{'data.json':928056,'data-ilbarritz.json':591044,'data-chiberta.json':1475889,'data-imperatrice.json':544074,'data-arcangues.json':1136076,'data-hossegor.json':718335,'data-seignosse.json':1049433,'data-airial.json':461103,'data-chantaco.json':1425847,'data-makila.json':1567562,'data-souraide.json':579447,'data-pinsolle.json':611720,'data-ileauxcerfs.json':1270297,'data-heritage.json':1052409,'data-montchoisy.json':886652,'data-anahita.json':590286,'data-moliets.json':1373191,'data-vieilletoulouse.json':1148105,'data-medocchateaux.json':1139328,'data-medocvignes.json':1150316,'data-pau.json':533418,'data-artiguelouve.json':1278723,'data-lourdes.json':850138,'data-planchetorte.json':785626,'data-arcachon.json':1434208,'data-saintes.json':854993,'data-ariege.json':1159138,'data-montauban.json':1326305,'data-albi.json':1140157,'data-touquetmer.json':1545729,'data-touquetforet.json':1302447,'data-albatros.json':1421750,'data-bordeauxjalle.json':810127,'data-bordeauxetangs.json':842439,'data-saintcloudvert.json':1167552,'data-saintcloudjaune.json':1193722,'data-hardelotpins.json':1047902,'data-hardelotdunes.json':1129882,'data-bonduestj.json':995685,'data-bondueshawtree.json':1121264,'data-fontainebleau.json':1042996,'data-nantes.json':1068945,'data-aixmarseille.json':1132448,'data-terreblanchechateau.json':1584835,'data-terreblancheriou.json':1530717,'data-aigle.json':647616,'data-boulievallee.json':847075,'data-bouliefore.json':1099181,'data-saintgermain.json':1205777,'data-touquetmanoir.json':582775,'data-coursonlilas.json':1007562,'data-coursonorange.json':934573,'data-coursonvert.json':1179991,'data-coursonnoir.json':1048951,'data-chantilly.json':1322513,'data-saintnomrouge.json':1076432,'data-saintnombleu.json':1275685,'data-joyenvalretz.json':1121262,'data-joyenvalmarly.json':1276679,'data-saintquentinrouge.json':1520769,'data-saintquentinbleu.json':1262948,'data-cannesoldcourse.json':1495870,'data-saintgermaingenets.json':480152,'data-gutlarchenhof.json':1239166,'data-koln.json':1028229,'data-badmunstereifel.json':991255,'data-beuerberg.json':1268678,'data-wurzburg.json':921893,'data-klingenburg.json':1463818,'data-wilkendorf.json':1263039,'data-badsaarowfaldo.json':846074,'data-badsaarowpalmer.json':1327021,'data-seddinersud.json':1052676,'data-motzenersee.json':1157373,'data-stleonrot.json':1689018,'data-winstonlinks.json':685373,'data-winstonopen.json':1082490,'data-budersand.json':756354,'data-altenhof.json':1499054,'data-stdionys.json':1218737,'data-greeneaglenord.json':1348052,'data-hardenbergniedersachsen.json':1327618,'data-elbflorenz.json':1012032,'data-jakobsberg.json':1146472,'data-rheinwied.json':822531,'data-badneuenahr.json':971349,'data-timmendorfnord.json':1049725,'data-travemundebc.json':1302816,'data-fohr.json':1009784,'data-rohrenfeld.json':1194201,'data-sainteurach.json':1466279,'data-wittenbeck.json':794568,'data-semlin.json':1588346,'data-hubbelrathost.json':938779,'data-hittfeld.json':834775,'data-langenstein.json':1621118,'data-camiralstadium.json':1110967,'data-lascolinas.json':1467971,'data-songual.json':988589,'data-losnaranjos.json':1353962,'data-fincacortesin.json':1545079,'data-lacalaasia.json':1053999,'data-lacalaamerica.json':1239792,'data-lacalaeuropa.json':633462,'data-elsaler.json':1000354,'data-golfdelsur.json':1023982,'data-valderrama.json':949639,'data-lareservasotogrande.json':1161183,'data-oldcoursevilamoura.json':1129167,'data-quintadolagosouth.json':1117981,'data-comportadunas.json':1056940,'data-westcliffs.json':1588024,'data-monterei.json':1555969,'data-oitavosdunes.json':672211,'data-valedoloboocean.json':1074939,'data-valedoloboroyal.json':1375572,'data-praiadelrey.json':829416,'data-sunningdaleold.json':1655339,'data-sunningdalenew.json':1449328,'data-wentworthwest.json':1631707,'data-westerham.json':888962,'data-chelsfieldlakes.json':1076868,'data-cobtree.json':735260,'data-royalstgeorges.json':1394812,'data-royalcinqueports.json':895365,'data-silvermere.json':1229223,'data-pyrfordlakes.json':1016021,'data-waltonheathold.json':1016953,'data-abbeyhill.json':885100,'data-richingspark.json':944739,'data-hamptoncourt.json':931441,'data-shirelondon.json':1183472,'data-thegrove.json':1531684,'data-heron.json':1168597,'data-manorhouse.json':1297831,'data-stenodoc.json':878548,'data-sauntoneast.json':1365732,'data-belfrybrabazon.json':1008154,'data-formby.json':1521500,'data-ganton.json':962611,'data-woodhallspa.json':1403633,'data-barsebackocean.json':1525870,'data-barsebackpine.json':1533366,'data-bastadgamla.json':738754,'data-brohofstadium.json':1536266,'data-falsterbo.json':1039514,'data-halmstadnorra.json':1124945,'data-haverdal.json':1227200,'data-hills.json':1361637,'data-hookspark.json':588401,'data-kristianstadostra.json':819743,'data-linkoping.json':913492,'data-ljunghusen.json':878385,'data-nationallakes.json':1342212,'data-osterakeroster.json':1229665,'data-sollentuna.json':866711,'data-torekov.json':920560,'data-ullna.json':1067825,'data-vallda.json':1092218,'data-vasatorpclassic.json':1108501,'data-vasatorptournament.json':1321726,'data-depan.json':122629,'data-haagsche.json':80160,'data-kennemer.json':83433,'data-noordwijkse.json':100452,'data-bernardus.json':189489,'data-thedutch.json':166689,'data-hilversumsche.json':49201,'data-rosendaelsche.json':50832,'data-nationalbrussels.json':284654,'data-cleydael.json':117777,'data-damme.json':139747,'data-anderlecht.json':39604,'data-tournetteamericain.json':73855,'data-naxhelet.json':68749,'data-cabotcliffs.json':113475,'data-cabotlinks.json':164050,'data-highlandslinks.json':89672,'data-stgeorges.json':144530,'data-jasper.json':103638,'data-banffsprings.json':234403,'data-capilano.json':175749,'data-greywolf.json':126558,'data-royalcountydown.json':75891,'data-ballybunionold.json':115114,'data-lahinchold.json':138728,'data-waterville.json':134463,'data-tralee.json':121740,'data-oldhead.json':193460,'data-portmarnock.json':104595,'data-europeanclub.json':216105,'data-marcosimone.json':164592,'data-yaslinks.json':446564,'data-majlis.json':83580,'data-jumeirahearth.json':249660,'data-dubaicreek.json':99640,'data-lykialinks.json':121587,'data-gloriaold.json':79806,'data-durban.json':88431,'data-abudhabi.json':155012,'data-rinkvennorth.json':88266,'data-rinkvensouth.json':110351,'data-tournetteanglais.json':61566,'data-standrewsold.json':96398,'data-kingsbarns.json':155740,'data-carnoustie.json':130970,'data-gleneaglesking.json':123793,'data-muirfield.json':103354,'data-northberwick.json':122743,'data-gullane.json':103991,'data-turnberryailsa.json':177551,'data-royaltroon.json':97342,'data-prestwick.json':118621,'data-westerngailes.json':210073,'data-royaldornoch.json':80556,'data-castlestuart.json':163552,'data-nairn.json':116138,'data-crudenbay.json':156351,'data-royalaberdeen.json':247702,'data-royalporthcawl.json':136136,'data-pennard.json':93665,'data-royalstdavids.json':181123,'data-aberdovey.json':118396,'data-llavaneras.json':73620,'data-realsevilla.json':98813,'data-morfontaine.json':109242,'data-ozoir.json':48334,'data-bethemont.json':31288,'data-gouverneurbreuil.json':81336,'data-gouverneurmontaplan.json':59933,'data-fregate.json':117654,'data-wantzenau.json':100876,'data-royalwimbledon.json':71812,'data-midsurreytaylor.json':126974,'data-midsurreybarton.json':104701,'data-coombehill.json':106449,'data-berlinwannsee.json':42865,'data-stolperheidewest.json':128122,'data-stolperheideost.json':105806,'data-hanau.json':73810,'data-hofhausen.json':58683,'data-falkenstein.json':67334,'data-nippenburg.json':188978,'data-royaldublin.json':89399,'data-portmarnocklinks.json':116030,'data-theisland.json':131915,'data-baltray.json':119621,'data-druidsglen.json':132399,'data-tolcinasco.json':88023,'data-lerobinie.json':228673,'data-bogognobonora.json':67226,'data-parcomedici.json':81103,'data-castelgandolfo.json':135978,'data-golfvenezia.json':93569,'data-kobenhavn.json':54506,'data-rungsted.json':62708,'data-scandinavianold.json':238123,'data-scandinaviannew.json':176432,'data-greatnorthern.json':105459,'data-himmerland.json':155831,'data-lubker.json':255153,'data-geneve.json':143279,'data-domaineimperial.json':110221,'data-lausanne.json':63251,'data-zurichzumikon.json':98960,'data-cransballesteros.json':86779,'data-andermatt.json':99779,'data-luzern.json':53854,'data-sempachwoodside.json':86159,'data-sempachlakeside.json':77505,'data-badragaz.json':65459,'data-wienfreudenau.json':47446,'data-fontana.json':160297,'data-diamondatzenbrugg.json':283931,'data-gutenhofwest.json':71365,'data-gutenhofost.json':69441,'data-eugendorf.json':55887,'data-schmittenhohe.json':54315,'data-innsbruckrinn.json':65967,'data-schwarzsee.json':65005,'data-oslo.json':81305,'data-losby.json':126861,'data-miklagard.json':104030,'data-byneset.json':98457,'data-baerum.json':58399,'data-linna.json':124717,'data-vuosaari.json':78481,'data-tapiola.json':105038,'data-espoo.json':106939,'data-kytajase.json':117440,'data-hirsala.json':73618,'data-albatross.json':172933,'data-karlovyvary.json':76894,'data-celadnaold.json':172552,'data-celadnanew.json':195874,'data-firstwarsaw.json':135789,'data-modrylas.json':91605,'data-krakowvalley.json':70697,'data-tokary.json':50123,'data-penatilegend.json':156539,'data-penatiheritage.json':138263,'data-hrubaborsa.json':91047,'data-royalbled.json':90041,'data-grandducal.json':107081,'data-egccsea.json':80098,'data-parnubay.json':107161,'data-niitvalja.json':52429,'data-aphrodite.json':223825,'data-eleafaldo.json':138396,'data-seilhjaune.json':57364,'data-seilhrouge.json':79926,'data-donnery.json':56176,'data-barbaroux.json':135487,'data-saintemaxime.json':58598,'data-sperone.json':120418,'data-bentham.json':57738,'data-alwoodley.json':84164,'data-stgeorgeshill.json':143221,'data-wallasey.json':108358,'data-dunstanburgh.json':57000,'data-closehousecolt.json':136411,'data-broomemanor.json':63374,'data-richmondprinces.json':95851,'data-richmonddukes.json':112999,'data-braidhills.json':38815,'data-landerydclassic.json':94295,'data-thraciancliffs.json':133310,'data-koelnerchampionship.json':181480}[CO.file]);}
 catch(e){console.warn('chargement du parcours',e);pasDeReseau();await new Promise(()=>{});} // on s'arrête là : le bouton recharge la page
@@ -2690,7 +2724,7 @@ const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange
 const TEEN={white:tt('Blanc'),yellow:tt('Jaune'),blue:tt('Bleu'),red:tt('Rouge'),orange:tt('Orange')};
 function canvasTex(draw,w=128,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function label(txt,fill){fill=fill||K.ink;const lt=parseInt(fill.slice(1,3),16)>150,fg=lt?'#1a1915':'#fff';const t=canvasTex(q=>{q.fillStyle=fill;q.beginPath();q.arc(64,64,56,0,7);q.fill();q.lineWidth=8;q.strokeStyle=fg;q.stroke();
-  q.fillStyle=fg;q.font='800 62px "IBM Plex Sans Condensed", sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,64,70);});
+  q.fillStyle=fg;q.font='800 62px '+TEE_SF;q.textAlign='center';q.textBaseline='middle';q.fillText(txt,64,70);});
   const s=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:t,depthTest:false,transparent:true}));s.renderOrder=10;s.scale.set(20,20,1);return s;}
 const NUMV=.026; // taille à l'écran du numéro d'un trou voisin, en partie (le drapeau gris mesure .042 × .0594)
 const holeGrp=new THREE.Group(),numGrp=new THREE.Group();scene.add(holeGrp,numGrp);
@@ -2848,7 +2882,7 @@ function updateDist0(){
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){tab(0);sans(tt('Trou fini'));sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();return;}
   if(!player.visible||!h){tab(0);sans();return;}
   {rouleau(remV,TeeU.n(metres(pinOf(h),[P.x,P.z])));
-   const perdu=mode==='game'&&gpsPerdu&&!demoOn&&!REV;remV.classList.toggle('perdu',perdu);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);
+   const jeu=mode==='game'&&!demoOn&&!REV,perdu=jeu&&gpsPerdu;remV.classList.toggle('perdu',perdu||jeu&&!!reveil);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);
    tab(mode==='game'&&G&&!REV&&!raison&&!perdu&&onHole()&&tabPlace());}
   updatePlayer();if(mode==='game')gameCam();
 }
@@ -2856,7 +2890,10 @@ let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquo
 // auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
 function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
-function perdreGps(){if(gpsPerdu||demoOn)return;gpsPerdu=true;gpsAcc=null;gpsCell('');if(mode==='game')updateDist();}
+/* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
+   la distance pâlit, et un coup glissé dans cet instant attend (piste.attend) au lieu de se marquer à l'ancienne place */
+let reveil=0;
+function perdreGps(){reveil=0;if(!gpsPerdu&&!demoOn){gpsPerdu=true;gpsAcc=null;gpsCell('');if(mode==='game')updateDist();}piste.reprend();}
 /* app iPhone, GPS refusé ou coupé : un toucher court sur la raison (« GPS refusé · réglages ») ouvre les réglages de Tee Line.
    La raison ne prend les touchers que dans ce cas (#remS.gpsReg). */
 function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
@@ -2874,24 +2911,36 @@ function startGps(){
     if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison=tt('GPS approximatif');gpsReg=false;gpsCell('demo');if(mode==='game')updateDist();}return;}
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
+    // au retour dans l'app, iOS redonne d'abord le dernier point qu'il connaît (d'avant la marche), puis souvent un point très large : le bon les suit de peu
+    if(reveil){const t=Date.now()-reveil;if(t<6000&&pos.timestamp<reveil-5000||t<4000&&accuracy>Math.max(25,(gpsAcc||0)*3))return;}
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
     if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
-    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
-    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
+    reveil=0;
+    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
+    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
+    if(reveil&&err.code!==1)return; // le GPS se remet en route : on lui laisse ses huit secondes
     // signal perdu en cours de route (sous les arbres, téléphone en poche) : on garde la dernière position, sans passer en démo,
     // sinon un simple toucher sur la carte déplacerait la balle
     if(gpsFix&&err.code!==1){gpsAcc=null;gpsCell('');perdreGps();return;}
+    reveil=0;
     if(err.code===1)demo(err.coupee?tt('GPS coupé'):tt('GPS refusé'),GEO.natif);
     else demo(tt('GPS indisponible'));
+    piste.reprend();
   };
   try{GEO.suivre(ok,ko,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
   catch(e){demo(tt('GPS indisponible'));return;}
   // le téléphone ne prévient pas toujours qu'il a perdu le signal : sans point depuis 30 secondes, on lui en demande un ; s'il n'en a pas, on le dit
-  let demande=false;setInterval(()=>{if(demande||gpsPerdu||demoOn||!gpsFix||mode!=='game'||REV||document.hidden||Date.now()-gpsFix<30000)return;demande=true;
-    GEO.une(p=>{demande=false;ok(p);if(Date.now()-gpsFix>=30000)perdreGps();},()=>{demande=false;if(!document.hidden&&Date.now()-gpsFix>=30000)perdreGps();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});},5000);
+  let demande=false;setInterval(()=>{if(demande||gpsPerdu||demoOn||!gpsFix||mode!=='game'||REV||document.hidden||reveil||Date.now()-gpsFix<30000)return;demande=true;
+    const muet=()=>{if(!document.hidden&&!reveil&&Date.now()-gpsFix>=30000)perdreGps();};
+    GEO.une(p=>{demande=false;ok(p);muet();},()=>{demande=false;muet();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});},5000);
+  // retour dans l'app : on demande un point tout de suite ; s'il n'en vient aucun en huit secondes, « GPS perdu ». Reparti avec un coup en attente : il est compté, à la dernière place connue
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(piste.attend)perdreGps();return;}
+    if(demoOn||!gpsFix||Date.now()-gpsFix<5000)return;
+    const t=reveil=Date.now();gpsCell('');if(mode==='game')updateDist();
+    GEO.une(ok,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:8000});setTimeout(()=>{if(reveil===t)perdreGps();},8000);});
 }
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 /* carte de partie : glisser (un doigt) ou deux doigts pour déplacer et zoomer ; un appui court reste un appui */
@@ -3229,7 +3278,7 @@ function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;sel
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();else if(REV)boutonSuivant();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);penB.disabled=document.querySelector('#gMenu [data-m="pen"]').disabled=d;
-  const dp=!d&&G.drop===n;ballB.setAttribute('aria-label',dp?tt('Drop ici'):tt('Marquer la balle ici'));ballB.querySelector('.mTx b').textContent=dp?tt('Glisser pour dropper'):tt('Glisser pour marquer');}
+  const dp=!d&&G.drop===n;ballB.setAttribute('aria-label',dp?tt('Drop ici'):tt('Marquer la balle ici'));piste.mots();}
 function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G.strokes[n];}
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} ${tt('pén.')}`:ttn(k,'coup','coups');
   document.getElementById('remC').textContent=k?ttn(k,'{n} coup','{n} coups'):''; // pendant le trou, le nombre de coups reste écrit au-dessus de « au drapeau » (25 déc.)
@@ -3270,16 +3319,18 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!force&&sh.length&&dd<5&&!piste.pres){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
   sh.push([...pos,'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
-/* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Annuler, Trou suivant) */
+/* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Trou suivant) */
 let LACHE=0,tLache=0;const lacher=()=>{LACHE=1;clearTimeout(tLache);tLache=setTimeout(()=>{LACHE=0;},400);};
 /* l'unité change dans Réglages : la distance, les longueurs et l'en-tête du trou se réécrivent */
 addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.innerHTML='';r.dataset.v='';if(mode==='game'&&G){updateDist();renderShots();}});
 /* 23 déc. : « Glisser pour marquer » (choix de francois, version Papier). Le bouton rond se tire jusqu'au bout de la piste ; lâché avant, il revient et
-   rien n'est noté. Près du drapeau il part du milieu : à droite un coup, à gauche la balle est dans le trou. Un simple toucher rappelle le geste. */
+   rien n'est noté. Près du drapeau il part du milieu : à droite un coup, à gauche la balle est dans le trou. Un simple toucher rappelle le geste.
+   26 déc. : le coup marqué, le bouton attend au bout cinq secondes, le temps de le ramener pour annuler (piste.note). Près du drapeau, ramené à sa place, au milieu,
+   il annule ; emmené jusqu'au drapeau, il garde le coup et finit le trou ; et le doigt posé ailleurs que sur lui fait le geste d'habitude : on enchaîne ses putts. */
 function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
 function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideCoup',JSON.stringify(a));}catch(e){}}
 function aide(){piste.maj();const el=document.getElementById('aideB');let k='';const force=(aide.force||0)>Date.now();
-  if(mode==='game'&&G&&!REV){const n=curHole(),h=holeBy(n);
+  if(mode==='game'&&G&&!REV&&!piste.attend){const n=curHole(),h=holeBy(n);
     if(h&&!(G.done&&G.done[n])){
       if(demoOn&&!player.visible)k='d'; // GPS refusé, partie reprise : aucune balle sur la carte, on dit quoi faire jusqu'à ce qu'elle soit posée
       else if(force)k=piste.pres?'f':'m';
@@ -3289,62 +3340,101 @@ function aide(){piste.maj();const el=document.getElementById('aideB');let k='';c
   if(k)document.getElementById('aideT').textContent=k==='d'?tt('Touche la carte pour placer ta balle.'):k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à ta balle, glisse pour marquer le coup.');
   if(k){el.className=force?k+' v':k;el.hidden=false;}else teeEfface(el);} // v : demandée d'un toucher sur le bouton, elle se montre même pendant « coup noté »
 function noteOff(){if(noteOff.f)noteOff.f();}
-const piste={pres:false,maj(){}};
-{const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),remG=$('remG'),BOUT=.82;
- let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,tDit=0,snap=null,sens='';
- const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=()=>(x-centre())/((piste.pres?large()/2:large())||1);
+const piste={pres:false,attend:0,note:false,maj(){},reprend(){},mots(){}};
+{const $=i=>document.getElementById(i),gb=$('gBot'),remG=$('remG'),mTx=ballB.querySelector('.mTx b'),BOUT=.82,TEMPS=5000,calme=matchMedia('(prefers-reduced-motion: reduce)');
+ let x=0,x0=0,xd=0,vise=0,act=false,ailleurs=false,passe=0,occupe=false,tGo=0,tDit=0,tMot=0,tDoux=0,snap=null,sens='',fin=0,reste=0,ecart=0,tE=0,boucle=0;
+ const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=v=>(v-centre())/((piste.pres?large()/2:large())||1),css=(k,q)=>ballB.style.setProperty(k,q);
+ // près du drapeau, le bouton n'a que des icônes : dès qu'il quitte sa place, le mot du geste s'écrit à côté de la distance (25 déc.)
+ const dire=m=>{if(m===sens||piste.attend)return;sens=m;gb.classList.toggle('gl',!!m);if(m){remG.textContent=m==='g'?tt('dans le trou'):m==='r'?tt('annuler'):tt('encore un coup');remG.classList.toggle('g',m==='g');}};
  // v : où est le bouton, en points depuis la gauche ; la couleur part de l'endroit où il attend
- const poser=(v,doux)=>{x=v;const c=centre(),W=ballB.clientWidth,g=v<c-1,a=piste.pres?W/2:0,P=(k,q)=>ballB.style.setProperty(k,q);
+ const poser=(v,doux)=>{x=v;const c=centre(),W=ballB.clientWidth,g=v<c-1,a=piste.pres?W/2:0;
   ballB.classList.toggle('doux',!!doux);ballB.classList.toggle('g',g);ballB.classList.toggle('t',Math.abs(v-c)>30);
-  P('--x',v+'px');P('--a',(g?v:a)+'px');P('--b',(g?W-a:Math.max(0,W-v-68))+'px');P('--o',Math.abs(v-c)>2?1:0);P('--t',1-Math.min(1,Math.abs(part())*2.2));
-  // près du drapeau, le bouton n'a que deux icônes : dès qu'il quitte le milieu, le mot du geste s'écrit à côté de la distance (25 déc.)
-  const m=piste.pres&&Math.abs(v-c)>2?(g?'g':'d'):'';if(m!==sens){sens=m;gb.classList.toggle('gl',!!m);if(m){remG.textContent=m==='g'?tt('dans le trou'):tt('encore un coup');remG.classList.toggle('g',m==='g');}}};
+  css('--x',v+'px');css('--a',(g?v:a)+'px');css('--b',(g?W-a:Math.max(0,W-v-68))+'px');css('--o',Math.abs(v-c)>2?1:0);css('--t',1-Math.min(1,Math.abs(part(v))*2.2));
+  const i=ecart?vise:v;dire(piste.pres&&Math.abs(i-c)>2?(i<c-1?'g':'d'):'');};
+ // pendant le compte à rebours : la couleur se vide vers le bouton, qui attend au bout ou suit le doigt ; près du drapeau elle part de l'icône de retour, et passé sa place il file vers le drapeau
+ const vider=()=>{const L=large(),W=L+68,k=part(x),g=piste.pres&&k<BOUT-1,a0=piste.pres?W/2+20:0,a=a0+(L+5-a0)*(1-Math.max(0,Math.min(1,reste/TEMPS)));
+  ballB.classList.toggle('g',g);ballB.classList.toggle('t',x<centre()-30);
+  css('--x',x+'px');css('--a',(g?x:a)+'px');css('--b',(g?W/2:Math.max(0,L-x))+'px');css('--o',g||a<x+5?1:0);css('--t',1-Math.min(1,(1-k)*2.2));
+  dire(act&&piste.pres&&x<L-2?(g?'g':'r'):'');};
+ // ce que ferait le doigt en se levant ici : 1 un coup, -1 dans le trou, 2 annuler, 0 rien
+ const geste=k=>(piste.note||piste.attend)&&Math.abs(k)<=1-BOUT?2:piste.attend?0:k<-BOUT?-1:!piste.note&&k>BOUT?1:0;
+ // image par image : le temps qui passe, et le bouton qui rejoint sa place ou le doigt (ecart se referme en 0,3 s)
+ const tour=()=>{boucle=0;if(mode!=='game'||!G)return noteOff();if(ecart){const u=calme.matches?1:Math.min(1,(performance.now()-tE)/300);x=vise+ecart*(1-u)**3;if(u===1)ecart=0;if(!piste.note)poser(x,false);}
+  if(piste.note){if(!act)reste=fin-Date.now();if(reste<=0)return rentre();vider();}
+  if(piste.note||ecart)lance();};
+ const lance=()=>{if(!boucle)boucle=requestAnimationFrame(tour);};
+ const rejoint=v=>{vise=v;ecart=x-v;tE=performance.now();lance();};
  // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, pour pouvoir finir le trou
  const proche=()=>{const n=curHole(),h=holeBy(n);if(REV||!h||G.done&&G.done[n]||G.drop===n||!player.visible)return false;
   if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
- piste.maj=()=>{if(act||occupe||mode!=='game'||!G)return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
- // « Annuler » n'est plus proposé (cinq secondes passées, ou autre chose a changé le trou) ; la piste, elle, ne bouge pas : un coup peut être en train de se glisser
- const finNote=()=>{clearTimeout(tNote);clearTimeout(tDit);snap=null;gb.classList.remove('note');$('remDit').textContent='';};
- noteOff.f=()=>{clearTimeout(tGo);finNote();occupe=act=false;piste.maj();poser(centre(),false);};
+ const regarde=()=>{const p=proche();if(p===piste.pres)return false;piste.pres=p;gb.classList.toggle('pres',p);return true;};
+ piste.maj=()=>{if(act||occupe||piste.note||mode!=='game'||!G)return;if(regarde())poser(centre(),true);};
+ piste.mots=()=>{if(!G)return;const n=curHole();mTx.textContent=gb.classList.contains('an')?tt('Glisser pour annuler'):G.drop===n&&!(G.done&&G.done[n])?tt('Glisser pour dropper'):tt('Glisser pour marquer');};
+ // on ne peut plus annuler (cinq secondes passées, ou autre chose a changé le trou) : le coup reste, la piste redevient celle de d'habitude
+ const finNote=()=>{clearTimeout(tDit);clearTimeout(tMot);clearTimeout(tDoux);tMot=0;snap=null;ecart=0;ailleurs=piste.note=false;gb.classList.remove('note','an');piste.mots();$('remDit').textContent='';};
+ const libre=()=>{clearTimeout(tGo);finNote();piste.attend=0;occupe=act=false;};
+ noteOff.f=()=>{libre();piste.maj();poser(centre(),false);};
  const revient=()=>poser(centre(),true);
- const marque=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
+ // le temps est passé : « Glisser pour annuler » s'efface pendant que le bouton rentre, puis les mots d'avant reviennent
+ const rentre=()=>{const an=!regarde();finNote();if(!an||calme.matches){revient();aide();return;}
+  gb.classList.add('an');piste.mots();x=centre();ballB.classList.add('doux');css('--x',x+'px');css('--o',0);css('--t',0);dire('');tMot=setTimeout(motsAvant,300);aide();};
+ const motsAvant=()=>{clearTimeout(tMot);tMot=0;gb.classList.remove('an');piste.mots();revient();};
+ // le bouton au bout, le coup marqué : cinq secondes pour le ramener. fin est une heure : téléphone verrouillé entre-temps, le temps a passé quand même
+ const compte=()=>{occupe=false;reste=fin-Date.now();if(document.hidden||reste<=0){noteOff();aide();return;}
+  piste.note=true;x=large();gb.classList.add('note','an');piste.mots();vider();tDoux=setTimeout(()=>ballB.classList.remove('doux'),320);aide();lance();};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&piste.note)noteOff();}); // téléphone rangé : le coup reste, la piste est libre au retour
+ const annule=()=>{const e=snap;finNote();revient();if(!e||e.n!==curHole()||(G.done&&G.done[e.n]))return;G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
+ const marque=pret=>{const n=curHole();if(G.done&&G.done[n])return noteOff();libre();regarde(); // le bouton part de sous le doigt : le remettre à sa place d'abord se voyait
+  // rouvert à l'instant, le GPS n'a pas encore répondu : le bouton reste au bout de la piste, et la balle se marque d'elle-même dès qu'il répond
+  if(reveil){piste.attend=n;occupe=true;lacher();poser(large(),true);sens='a';gb.classList.add('gl');remG.classList.remove('g');remG.textContent=tt('attente du GPS');tDit=setTimeout(()=>{$('remDit').textContent=remG.textContent;},80);teeEfface(toastEl);aide();return;}
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
   occupe=true;lacher();poser(large(),true);teeEfface(toastEl);addShot(false); // un message d'avant ne reste pas à côté du coup noté
   if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
-  teeVibre(18);const k=G.strokes[n]||0;remN.textContent=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');snap=etat;aidePlus('m');
-  {const d=$('remDit'),t=remN.textContent;d.textContent='';tDit=setTimeout(()=>{d.textContent=t;},80);} // remN n'existe à l'écran que cinq secondes : une zone d'annonce à part le dit à VoiceOver
+  teeVibre(18);const k=G.strokes[n]||0;snap=etat;aidePlus('m');
+  {const d=$('remDit'),t=etaitDrop?tt('Drop noté'):tt('{0}{1} coup noté',k,k===1?'er':'e');d.textContent='';tDit=setTimeout(()=>{d.textContent=t;},80);} // le tableau de score montre le coup ; VoiceOver, lui, l'entend dire
   if(!demoOn&&gpsAcc>30)toast(tt('GPS précis à {0} près. Touche le coup sur la carte pour le déplacer.',TeeU.f(gpsAcc))); // le coup est noté, mais il peut être loin de la balle
   else if(!demoOn&&gpsPerdu)toast(tt('GPS perdu : le coup est noté à ta dernière position. Touche-le sur la carte pour le déplacer.')); // plus de signal depuis 30 secondes : le joueur a sans doute marché depuis
-  // « Annuler » : un rond à côté de « coup noté », son anneau se vide en cinq secondes ; le bouton de la piste revient à sa place, prêt pour le coup suivant
-  undoB.innerHTML='<svg class="an" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg>';undoB.setAttribute('aria-label',ANNULER());
-  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');revient();aide();tNote=setTimeout(()=>{finNote();aide();},5000);},220);};
- const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
+  const va=pret?0:220;fin=Date.now()+va+TEMPS;tGo=setTimeout(compte,va);};
+ piste.reprend=()=>{const n=piste.attend;if(!n)return;if(mode==='game'&&G&&!REV&&!demoOn&&curHole()===n)marque(true);else noteOff();};
+ const finit=()=>{const n=curHole();if(G.done&&G.done[n])return noteOff();libre();regarde();
   // hors du golf la piste garde le drapeau, pour finir un trou commencé ; sans aucun coup il n'y a rien à finir (au club-house, ce geste écrivait « Trou en un »)
   if(player.visible&&!onHole()&&!shotsOf(n).length){toast(tt('Tu es hors du golf.'));revient();return;}
   occupe=true;lacher();poser(0,true);
   tGo=setTimeout(()=>{occupe=false;aidePlus('f');lacher();$('holed').click();noteOff();aide();},200);};
- undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
-  G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
- ballB.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary||occupe||REV||ballB.classList.contains('done'))return;
-  act=true;passe=0;x0=e.clientX;xd=x=centre();ballB.classList.remove('non');try{ballB.setPointerCapture(e.pointerId);}catch(_){}});
- ballB.addEventListener('pointermove',e=>{if(!act)return;poser(Math.max(0,Math.min(large(),xd+e.clientX-x0)),false);
-  const k=part(),p=k>BOUT?1:k<-BOUT?-1:0;if(p&&p!==passe)teeTic();passe=p;}); // un cran sous le doigt : lâcher maintenant marque
- const fin=e=>{if(!act)return;act=false;const k=part();
-  if(e.type==='pointercancel')revient();else if(k>BOUT)marque();else if(k<-BOUT)finit();
-  else if(Math.abs(e.clientX-x0)<6){poser(centre(),false);void ballB.offsetWidth;ballB.classList.add('non');aide.force=Date.now()+4000;aide();setTimeout(aide,4100);} // un simple toucher : le bouton montre le geste, la bulle le dit
+ const secoue=v=>{ballB.classList.remove('non');css('--non',v+'px');void ballB.offsetWidth;ballB.classList.add('non');}; // un simple toucher : le bouton montre de quel côté il va
+ ballB.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary||occupe&&!piste.attend||REV||ballB.classList.contains('done'))return;
+  if(piste.note&&(reste=fin-Date.now())<=0)rentre();if(tMot)motsAvant();
+  passe=0;x0=e.clientX;ecart=0;ballB.classList.remove('non','doux');clearTimeout(tDoux);
+  // près du drapeau, pendant le compte à rebours : le doigt posé ailleurs que sur le bouton qui attend fera le geste d'habitude, s'il glisse
+  ailleurs=piste.note&&piste.pres&&e.clientX-ballB.getBoundingClientRect().left<large()-36;
+  if(!piste.note&&!piste.attend)x=centre();xd=ailleurs?centre():x;vise=x;act=true;try{ballB.setPointerCapture(e.pointerId);}catch(_){}});
+ ballB.addEventListener('pointermove',e=>{if(!act)return;const d=e.clientX-x0,v=Math.max(0,Math.min(large(),xd+d));
+  if(ailleurs){if(Math.abs(d)<6)return;finNote();rejoint(v);aide();} // le coup d'avant reste ; le bouton rejoint le doigt
+  else if(ecart)vise=v;else if(piste.note){x=vise=v;vider();}else poser(vise=piste.attend?Math.max(centre(),v):v,false);
+  const p=geste(part(vise));if(p&&p!==passe)teeTic();passe=p;}); // un cran sous le doigt : lâcher maintenant marque, annule ou finit le trou
+ const leve=e=>{if(!act)return;act=false;const perdu=e.type==='pointercancel',court=Math.abs(e.clientX-x0)<6,p=perdu||ailleurs?0:geste(part(vise));
+  if(piste.note){fin=Date.now()+reste;
+   if(p===2){teeVibre(10);annule();}else if(p<0)finit();
+   else{if(!ailleurs)rejoint(large());ailleurs=false;if(court&&!perdu)secoue(-16);} // lâché avant sa place : il repart au bout, et le compte à rebours reprend
+   return;}
+  if(piste.attend){if(p===2){teeVibre(10);noteOff();revient();aide();}else{poser(large(),true);if(court&&!perdu)secoue(-16);}return;} // le coup attendait le GPS : il n'est pas encore noté, il n'y a que lui à oublier
+  ecart=0;
+  if(perdu)revient();else if(p>0)marque();else if(p<0)finit();
+  else if(court){poser(centre(),false);secoue(16);aide.force=Date.now()+4000;aide();setTimeout(aide,4100);} // un simple toucher : le bouton montre le geste, la bulle le dit
   else revient();if(!occupe)piste.maj();};
- ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,fin));
+ ['pointerup','pointercancel'].forEach(k=>ballB.addEventListener(k,leve));
  ballB.addEventListener('contextmenu',e=>e.preventDefault());
- if(window.ResizeObserver)new ResizeObserver(()=>{if(!act&&!occupe)poser(centre(),false);}).observe(ballB);
- /* clavier et lecteurs d'écran : l'activation simple marque la balle, et le bouton du drapeau finit le trou */
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(act||occupe)return;if(piste.note){ecart=0;x=large();vider();}else if(!tMot)poser(centre(),false);}).observe(ballB);
+ /* clavier et lecteurs d'écran : l'activation simple marque la balle, le bouton du drapeau finit le trou, « Annuler » retire le coup pendant cinq secondes */
  ballB.onclick=e=>{if(e.detail===0&&!REV&&!occupe)marque();};
+ $('undoB').onclick=e=>{if(e.detail===0&&piste.note)annule();};
  $('finB').onclick=e=>{if(e.detail===0&&!occupe)finit();};
  $('remS').onclick=reglagesGps;}
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;noteOff();selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)fermerFeuille(penDlg);};
-function needPlayer(){if(player.visible&&onHole())return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
+function needPlayer(){if(player.visible&&onHole()&&!reveil)return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
   const A=lastPos(n);const t=Date.now();sh.push([A[0],A[1],'x',null,t],[A[0],A[1],'p',null,t]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
@@ -3381,7 +3471,7 @@ function dotMat(){if(!dotM){const t=canvasTex(q=>{q.fillStyle='#fff';q.beginPath
 const REFH=600,kRep=()=>Math.max(1,REFH/(MAINH||innerHeight));
 function lenTag(d){const t=String(d),w=34+t.length*17,c=document.createElement('canvas');c.width=w;c.height=48;const q=c.getContext('2d');
   q.fillStyle=K.paper;q.fillRect(1,1,w-2,46);q.strokeStyle=K.ink;q.lineWidth=1.5;q.strokeRect(1.5,1.5,w-3,45);
-  q.font='600 25px "IBM Plex Sans Condensed", sans-serif';q.textBaseline='middle';q.textAlign='center';q.fillStyle=K.ink;q.fillText(t,w/2,25);
+  q.font='600 25px '+TEE_SF;q.textBaseline='middle';q.textAlign='center';q.fillStyle=K.ink;q.fillText(t,w/2,25);
   const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:x,depthTest:false,transparent:true}));
   sp.renderOrder=8;sp.material.sizeAttenuation=false;sp.scale.set(.029*w/48,.029,1).multiplyScalar(kRep());return sp;}
 function ecran(v){const r=renderer.domElement.getBoundingClientRect(),hh=hautCarte()||r.height;V2.copy(v).project(camera);return [r.left+(V2.x+1)/2*r.width,r.top+(1-V2.y)/2*hh];}
@@ -3413,7 +3503,7 @@ function shotMark(L,on){if(L.pen)return stakeMark(L.pen,on);const c=document.cre
   if(L.ball){if(on){q.strokeStyle=K.acc;q.lineWidth=3.5;q.fillStyle=K.paper;q.beginPath();q.arc(36,36,24,0,7);q.fill();q.stroke();q.fillStyle=K.acc;q.beginPath();q.arc(36,36,9,0,7);q.fill();}
     else{q.fillStyle=K.ink;q.beginPath();q.arc(36,36,6.5,0,7);q.fill();}}
   const fin=L.ball&&!on; // petit numéro gris à côté du point plein
-  q.font=`${fin?500:600} ${on?32:fin?21:28}px "IBM Plex Sans Condensed", sans-serif`;q.textBaseline='middle';q.textAlign='left';q.lineJoin='round';const x=L.ball?(on?66:52):8,y=(fin?37:36)+(fin&&L.dy||0);
+  q.font=`${fin?500:600} ${on?32:fin?21:28}px ${TEE_SF}`;q.textBaseline='middle';q.textAlign='left';q.lineJoin='round';const x=L.ball?(on?66:52):8,y=(fin?37:36)+(fin&&L.dy||0);
   q.strokeStyle=K.paper;q.lineWidth=fin?6:9;q.strokeText(L.t,x,y);q.fillStyle=fin?(K.mu||'#6b665a'):ink;q.fillText(L.t,x,y);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:t,depthTest:false,transparent:true}));
   sp.renderOrder=on?10:9;sp.material.sizeAttenuation=false;sp.scale.set(.052*200/72,.052,1).multiplyScalar(on?1:kRep());sp.center.set(L.ball?36/200:.5,.5);return sp;}
@@ -3457,7 +3547,7 @@ function traceAnim(kind,segs,marks,ns){if(matchMedia('(prefers-reduced-motion: r
     const u=Math.max(0,Math.min(1,(performance.now()-T0-D)/P));
     for(const k of M){if(!k.sp.parent)continue;k.sp.material.opacity=u;k.sp.scale.copy(k.base).multiplyScalar(.6+.4*ease(u));}
     if(t<1||u<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
-function selectShot(i){if(!G)return;const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
+function selectShot(i){if(!G)return;if(i>=0&&piste.note)noteOff();const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
   if(i<0||i>=sh.length){selShot=-1;teeEfface(shotBar,200);const a=GC.av;
     // la carte revient où elle était à l'ouverture du panneau : une vue agrandie à deux doigts juste avant n'est plus perdue
     if(a){GC.av=null;if(GC.ox!==a[0]||GC.oz!==a[1]||GC.zm!==a[2]){[GC.ox,GC.oz,GC.zm]=a;gameCam();}}else if(GC.ox||GC.oz||GC.zm!==ZDEF){camReset();gameCam();}
@@ -3772,7 +3862,12 @@ const rpV=new THREE.Vector3();
 function scr(x,z){rpV.set(x,H(x,z),z).project(camera);return [(rpV.x+1)/2*innerWidth,(1-rpV.y)/2*innerHeight];}
 rpNums.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('');
 const rpNumEl=[...rpNums.querySelectorAll('button')];
-rpNums.onclick=e=>{const b=e.target.closest('button');if(b)rpDive(+b.dataset.n);};
+// Les zones de toucher (44 points) de deux numéros voisins se recouvrent, et la dernière écrite gagnait : au Phare, le 13 ouvrait le 16. On ouvre donc le numéro dont la case
+// est la plus proche du doigt (écart mesuré en carré, comme la case : un doigt posé dans une case ouvre toujours son trou). Un clic sans doigt (clavier, VoiceOver) garde son bouton.
+rpNums.onclick=e=>{let b=e.target.closest('button');if(!b)return;
+  const ec=el=>{const r=el.getBoundingClientRect();return Math.max(Math.abs(r.left+r.width/2-e.clientX),Math.abs(r.top+r.height/2-e.clientY));};
+  let m=ec(b);if(m<=22.5)for(const el of rpNumEl){const d=ec(el);if(d<m){m=d;b=el;}}
+  rpDive(+b.dataset.n);};
 /* 6I + 6J (17 déc.) : sur l'écran du parcours, chaque trou en pointillés, son numéro au départ ; tes trous à l'encre, les autres effacés,
    le premier à l'encre pleine (17 déc. soir : plus de vermillon) ; à l'ouverture, les tracés se dessinent l'un après l'autre, dans l'ordre où tu vas les jouer */
 const mOv=document.getElementById('mOv');let mKey='',mT0=0;
@@ -3796,7 +3891,7 @@ function menuFrame(){if(mode!=='menu')return;if(mCache())mT0=performance.now()+2
     traits+=`<polyline points="${pts.map(v=>f(v[0])+','+f(v[1])).join(' ')}" fill="none" stroke="#2b2a26" stroke-opacity="${on?(prem1?1:.75):.2}" stroke-width="${prem1?1.4:1}" stroke-dasharray="2 3"/>`;
     const w=h.n<10?19:26,[x,y]=T[i],op=(on?1:.35)*Math.min(1,p*3);
     nums+=`<g opacity="${op.toFixed(2)}"><rect x="${f(x-w/2)}" y="${f(y-9.5)}" width="${w}" height="19" fill="${prem1?'#2b2a26':'#ece4d2'}" stroke="#2b2a26" stroke-width=".9"/>`
-      +`<text x="${f(x)}" y="${f(y+4.3)}" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-weight="500" font-size="12" fill="${prem1?'#ece4d2':'#2b2a26'}">${h.n}</text></g>`;});
+      +`<text x="${f(x)}" y="${f(y+4.3)}" text-anchor="middle" style="font-family:var(--sf)" font-weight="500" font-size="12" fill="${prem1?'#ece4d2':'#2b2a26'}">${h.n}</text></g>`;});
   mOv.innerHTML=traits+nums;}
 // les numéros du Repérage : 16 px derrière le départ, écartés jusqu'à ce que deux cases (18 px) ne se touchent plus
 function rpPlaces(ecr){const B=D.holes.map(h=>{const a=ecr(h.p[0]),b=ecr(h.p[1]),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [a[0]-dx/l*16,a[1]-dy/l*16];});
@@ -4019,7 +4114,7 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
     for(let Ru=50,i=0;Ru*(TeeU.yd?.9144:1)<=max&&i<12;Ru+=50,i++){const R=Ru*(TeeU.yd?.9144:1),a=Math.min(1,Math.max(0,(kk-i)*130/160));if(!a)break;const pts=[];for(let j=0;j<=18;j++){const an=dir-.45+.9*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]));}
       const pl=pts.map(p=>p.map(f).join(',')).join(' '),e=pts[0][0]>pts[18][0]?pts[0]:pts[18];
       s+=`<g opacity="${a.toFixed(2)}"><polyline points="${pl}" fill="none" stroke="#ece4d2" stroke-width="3" stroke-opacity=".8"/><polyline points="${pl}" fill="none" stroke="#2b2a26" stroke-width="1"${Ru%100?' stroke-dasharray="2 4"':''}/>`+
-        `<text x="${f(e[0]+7.4)}" y="${f(e[1]-3.3)}" font-family="IBM Plex Sans Condensed,sans-serif" font-weight="500" font-size="11" fill="#6b665a" stroke="#ece4d2" stroke-width="3" paint-order="stroke">${Ru}</text></g>`;}}
+        `<text x="${f(e[0]+7.4)}" y="${f(e[1]-3.3)}" style="font-family:var(--sf)" font-weight="500" font-size="11" fill="#6b665a" stroke="#ece4d2" stroke-width="3" paint-order="stroke">${Ru}</text></g>`;}}
   if(tr)s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.4" stroke-linecap="round" opacity="${tr.toFixed(2)}"/>`;
   if(dots){s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${dots.toFixed(2)}"/>`;
     s+=`<line x1="${f(T[0])}" y1="${f(T[1])}" x2="${f(Pn[0])}" y2="${f(Pn[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${(.45*dots).toFixed(2)}"/>`;}
