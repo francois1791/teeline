@@ -3,7 +3,7 @@
 // Une seule scène sert donc à toutes les langues et aux deux unités.
 // Deux cadres seulement, à la proportion de la page (1,35, voir decouvrir.js) : HAUT = 317 × 428, PETIT = 317 × 317. Une scène prend l'un des deux.
 import {W,HAUT,PETIT,IK,PP,AC,MU,GRIS,VERT,LN,borne,sort,entre1,droit,va,la,ressort,mix,suite,dist,des,DROIT,m15,vue,vues,ecran,cadre,boite,rond,trait,filet,double,mot,cap,large,roule,compteur,
-  CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
+  CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,BT,ombre,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
 import {TROUS,DEPARTS1,LONG1,COS,ICI} from './decouvrir-carte.js';
 const u=()=>TeeU.u,IMG='img/decouvrir/';
 export {CSS};
@@ -134,7 +134,7 @@ SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,23
     etiquette(12,12,TI(15,4,GP));plus();
     panneau(h,H,val,u(),{gl:va(t,8.6,9.3)*(1-va(t,9.52,9.95,sort)),note:va(t,9.36,9.8,sort)*(1-va(t,12.6,12.9)),titre:tt('Drop noté'),reste:1-va(t,9.6,12.6,droit),tab:TB(t>5.5&&t<12.9?2:0),T:t>6.2&&t<11?{...PT(),glisser:tt('Glisser pour dropper')}:PT()});
     if(men>0)cadre(0,h,W,H,()=>{const y=h+(1-men)*H;arrondi(0,y,W,H+30,PP,null,22,0);mot(W/2,y+29,tt('Pénalité'),{s:16,w:600,f:'sf',m:1});const s=va(t,5.4,5.5);
-      [[12,tt('Hors limites'),tt('Balle perdue'),['#faf7f0']],[W/2+4,tt('Zone à pénalité'),tt('Injouable'),[AC,'#f2c230']]].forEach(([x,a,b,P],i)=>{const on=i&&s;arrondi(x,y+44,w2,94,on?IK:'#f7f2e4',null,18,0);P.forEach((col,j)=>piquet([x+w2/2+(j-(P.length-1)/2)*18,y+88],1,col));mot(x+w2/2,y+108,a,{s:13,w:600,f:'sf',m:1,col:on?PP:IK});mot(x+w2/2,y+124,b,{s:11,f:'sf',m:1,col:on?GRIS:MU});});});
+      [[12,tt('Hors limites'),tt('Balle perdue'),['#faf7f0']],[W/2+4,tt('Zone à pénalité'),tt('Injouable'),[AC,'#f2c230']]].forEach(([x,a,b,P],i)=>{const on=i&&s;arrondi(x,y+44,w2,94,on?IK:BT,null,18,0);P.forEach((col,j)=>piquet([x+w2/2+(j-(P.length-1)/2)*18,y+88],1,col));mot(x+w2/2,y+108,a,{s:13,w:600,f:'sf',m:1,col:on?PP:IK});mot(x+w2/2,y+124,b,{s:11,f:'sf',m:1,col:on?GRIS:MU});});});
     doigt(t,[{t:3.8,x:W-29,y:27},{t:5.4,x:W/2+4+w2/2,y:h+90}]);doigt(t,[{t:8.5,h:.84,par:[[8.6,[43,h+101]],[9.3,[W-43,h+101]]]}]);}};};
 
 /* 2 · En jeu */
@@ -192,12 +192,17 @@ SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   return {h:PETIT,T,fixe:10.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
-    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);mot(18,88,tt('Ton e-mail'),{s:26,f:1});arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
-    vu(1,()=>{mot(18,88,tt('Code envoyé'),{s:26,f:1});[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
-    vu(2,()=>{const k=va(t,8,9.1),Y=[72,152,232],w=ressort(t,8.9,.6);filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),AC],[mix(Y[1],Y[2],k),tt('Découvrir'),PP]].forEach(([y,n0,col])=>{rond(30.5,y-10,col===AC?4.6:3.6,col,col===AC?null:IK,1.1);mot(52,y,n0,{s:30,f:1});});
-      if(w>0&&t<12.6){const l=large(tt('Statistiques'),{s:30,f:1});rond(30.5,Y[1]-10,3.6*w,PP,IK,1.1);cadre(38,Y[1]-32,(l+20)*Math.min(1,w),44,()=>mot(52-(1-Math.min(1,w))*30,Y[1],tt('Statistiques'),{s:30,f:1}));}});
+    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
+    vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
+    // l'accueil : les boutons sur le fil, tous clairs (seul le bouton d'une partie, « Reprendre » ou « Revoir », est à l'encre) ; « Statistiques » sort du trait entre les deux
+    vu(2,()=>{const k=va(t,8,9.1),Y=[92,152,212],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
+        bouton=(y,n0,un)=>{if(un)arrondi(X,y-H/2,L,H,IK,null,H/2,0);else ombre(()=>arrondi(X,y-H/2,L,H,BT,null,H/2,0));mot(X+L/2,y+5.5,n0,{s:16,w:600,f:'sf',col:un?'#fffdf6':IK,m:1});};
+      filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),1],[mix(Y[1],Y[2],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,0);});
+      if(w>0&&t<12.6){rond(30.5,Y[1],3.6*w,PP,IK,1.1);cadre(X-10,Y[1]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[1],tt('Statistiques'),0));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
 // le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres
+// le titre d'une page (lot 157) : le bouton entier, crème, avec son ombre légère ; y : son milieu
+const titre=(y,s,x=18,w=W-36,h=44)=>{ombre(()=>arrondi(x,y-h/2,w,h,BT,null,h/2,0));mot(x+w/2,y+5.5,s,{s:16,w:600,f:'sf',col:IK,m:1});};
 const valider=(x,y,w,h,s,appui=0)=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,IK,null,h/2,0);mot(x+w/2,y+h/2+5.5,s,{s:16,w:600,f:'sf',col:PP,m:1});};
 
 const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
@@ -206,7 +211,7 @@ const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
 SCENES.message=()=>{const D=10.6,S=[[tt('Demander l’ajout d’un parcours'),tt('Le nom du golf et sa ville')],[tt('Signaler un bug'),tt('Ce qui s’est passé, et où')],[tt('Autre')]],MS=[[1,tt('Trou 4 : ce bunker n’existe plus.')],[0,tt('Pouvez-vous ajouter le golf de Lacanau ?')]],T=2*D,L=46,y0=66;
   return {h:PETIT,T,fixe:6,alt:tt('Un bunker disparu est signalé, puis un parcours est demandé : le sujet d’abord, puis quelques mots, envoyés.'),
   dessin(t0){const t=t0%D,[q,M]=MS[Math.floor(t0/D)%2],o=va(t,1.45,1.85,sort)*(1-va(t,9.6,10.1,sort)),n0=Math.max(0,Math.min(M.length,Math.floor((t-2.5)/.075))),pa=va(t,6.9,7.7,k=>k*k*k),H=mix(3*L,L,o),b=[18,y0+L+12,W-36,104],yB=b[1]+b[3]+12,op=(v,f)=>{const g=toile();g.save();g.globalAlpha*=v;f();g.restore();};
-    mot(18,46,tt('Signaler un problème'),{s:22,f:1});arrondi(18,y0,W-36,H,CL,null,22,0);
+    titre(32,tt('Signaler un problème'));arrondi(18,y0,W-36,H,CL,null,22,0);
     cadre(18,y0,W-36,H,()=>S.forEach(([l],i)=>{const y=y0+mix(i,i===q?0:i,o)*L;op(i===q?1:1-o,()=>{if(i===q&&t>1.1&&t<1.5)filet(18,y,W-36,1,'rgba(43,42,38,.07)',L);if(i)op(1-o,()=>filet(32,y,W-64,1,LN));mot(32,y+28.5,l,{s:15,f:'sf'});
       const x=W-37,c=y+L/2;op(1-o,()=>{trait([x-3,c-4],[x+1,c],1,{e:1.5,col:MU});trait([x+1,c],[x-3,c+4],1,{e:1.5,col:MU});});if(i===q)op(o,()=>[-1,1].forEach(k=>{trait([x-5,c+k*2.6],[x-1,c+k*6.4],1,{e:1.6,col:MU});trait([x-1,c+k*6.4],[x+3,c+k*2.6],1,{e:1.6,col:MU});}));});}));
     // le message part vers le haut à droite
