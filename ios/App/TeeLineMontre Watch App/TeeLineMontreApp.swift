@@ -49,12 +49,11 @@ struct EcranEnregistreur: View {
         if !enr.message.isEmpty {
             Text(enr.message).font(.footnote).foregroundStyle(.secondary)
         }
-        titre("AU GOLF, AVEC LE SON")
+        titre("AU GOLF")
         ForEach(Seance.auGolf, id: \.self) { depart($0) }
-        titre("AU GOLF, SANS LE SON")
-        depart(.practice)
+        titre("SUR LE PARCOURS")
         depart(.libre)
-        titre("CHEZ TOI, AVEC LE SON")
+        titre("CHEZ TOI")
         depart(.putt)
         Button("Renvoyer les fichiers") { enr.renvoyerTout() }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)).padding(.top, 8)
         ligne("À ENVOYER", "\(enr.aEnvoyer)")
@@ -80,10 +79,10 @@ struct EcranEnregistreur: View {
     // MARK: Pendant la séance
 
     @ViewBuilder private var enMarche: some View {
-        let nombre = enr.seance.fiche.count, but = enr.seance.bloc(enr.bloc)?.but ?? 0, faites = enr.notes[enr.bloc, default: 0]
+        let nombre = enr.seance.fiche.count, but = enr.ici?.but ?? 0, faites = enr.rangs[enr.bloc]?.count ?? 0
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(nombre == 0 ? "EN MARCHE" : enr.bloc > nombre ? "FINI" : "BLOC \(enr.bloc)/\(nombre)")
+                Text(enr.seance == .serie ? (enr.ici?.club ?? "Série \(enr.bloc)").uppercased() : nombre == 0 ? "EN MARCHE" : enr.bloc > nombre ? "FINI" : "BLOC \(enr.bloc)/\(nombre)")
                 Spacer()
                 if but > 0 { Text("\(faites)/\(but)").foregroundStyle(.primary) }
                 else if let d = enr.debut { Text(d, style: .timer).multilineTextAlignment(.trailing).frame(width: 78, alignment: .trailing) }
@@ -96,27 +95,74 @@ struct EcranEnregistreur: View {
                     .font(.system(size: 12, weight: .bold, design: .monospaced))
                     .foregroundStyle(.white).padding(6).frame(maxWidth: .infinity).background(Color.red)
             }
+            if case .coupe = enr.son { Button("Micro coupé, relance-le") { enr.relancerLeSon() }.buttonStyle(Plein(fond: .stop, hauteur: 32, taille: 13)) }
 
-            if let b = enr.seance.bloc(enr.bloc) {
+            if enr.seance == .serie {
+                serie
+            } else if let b = enr.ici {
                 consigne(b)
             } else if nombre > 0 {
                 Text("Fiche finie, bravo").font(.system(size: 20, weight: .semibold))
-                Text("\(compte(enr.notes.values.reduce(0, +), "réponse")), \(compte(enr.sonsGardes, "son"))").font(.system(size: 14)).foregroundStyle(.secondary)
+                Text("\(compte(enr.reponses, "réponse")), \(compte(enr.sonsGardes, "son"))").font(.system(size: 14)).foregroundStyle(.secondary)
                 Button("Arrêter et envoyer") { enr.arreter() }.buttonStyle(Plein(fond: .tee))
             } else {
                 green
             }
         }
 
+        if enr.seance == .serie, faites < but { Button("Changer de club") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)) }
         etat
-        if enr.bloc > 1 { Button("Revenir au bloc \(enr.bloc - 1)") { enr.changerDeBloc(-1) }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)) }
+        if enr.bloc > 1 {
+            Button(enr.seance == .serie ? "Revenir à la série \(enr.bloc - 1)" : "Revenir au bloc \(enr.bloc - 1)") { enr.changerDeBloc(-1) }
+                .buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14))
+        }
         Button("Arrêter") { confirmer = true }.buttonStyle(Plein(fond: .stop))
+    }
+
+    /// « 30 balles » : d'abord le club, puis un toucher par balle, et le compte à la fin. Tout tient sans faire défiler, avec de grands boutons.
+    @ViewBuilder private var serie: some View {
+        if let b = enr.ici {
+            let rangs = enr.rangs[enr.bloc] ?? []
+            if rangs.count < b.but {
+                grille(b.reponses, hauteur: 48, choisi: enr.dernierChoix) { enr.repondre($0) }
+                HStack(spacing: 4) {
+                    Button("Réécouter") { enr.reecouter() }.buttonStyle(Plein(fond: .discret, hauteur: 34, taille: 14)).disabled(enr.dernierCoup == nil).opacity(enr.dernierCoup == nil ? 0.4 : 1)
+                    Button("Effacer") { enr.effacerLaReponse() }.buttonStyle(Plein(fond: .discret, hauteur: 34, taille: 14)).disabled(rangs.isEmpty).opacity(rangs.isEmpty ? 0.4 : 1)
+                }
+            } else {
+                ForEach(b.reponses.indices, id: \.self) { i in
+                    HStack { Text(b.reponses[i]); Spacer(); Text("\(rangs.filter { $0 == i }.count)").monospacedDigit() }.font(.system(size: 15, weight: .medium))
+                }
+                Button("Autre série") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .tee))
+                Button("Arrêter et envoyer") { enr.arreter() }.buttonStyle(Plein(fond: .gris))
+            }
+        } else {
+            Text("Quel club ?").font(.system(size: 18, weight: .semibold))
+            grille(Bloc.clubs, hauteur: 40) { enr.choisir(Bloc.clubs[$0]) }
+        }
+    }
+
+    /// Des boutons deux par deux, tous de la même taille.
+    private func grille(_ mots: [String], hauteur: CGFloat, choisi: Int = -1, toucher: @escaping (Int) -> Void) -> some View {
+        VStack(spacing: 4) {
+            ForEach(Array(stride(from: 0, to: mots.count, by: 2)), id: \.self) { ligne in
+                HStack(spacing: 4) {
+                    ForEach(ligne..<min(ligne + 2, mots.count), id: \.self) { i in
+                        Button(mots[i]) { toucher(i) }.buttonStyle(Plein(fond: choisi == i ? .tee : .gris, hauteur: hauteur, taille: 17))
+                    }
+                }
+            }
+        }
     }
 
     /// Ce qu'il faut faire, puis la question. Quand toutes les balles ont leur réponse, le bouton du bloc suivant prend la place des réponses.
     @ViewBuilder private func consigne(_ b: Bloc) -> some View {
-        let faites = enr.notes[enr.bloc, default: 0], fini = b.but > 0 && faites >= b.but
-        Text(b.club).font(.system(size: 21, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+        let faites = enr.rangs[enr.bloc]?.count ?? 0, fini = b.but > 0 && faites >= b.but
+        HStack(spacing: 4) {
+            Text(b.club).font(.system(size: 21, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 0)
+            if enr.dernierCoup != nil { reecouter }
+        }
         if !fini {
             Text(b.quoi).font(.system(size: 15)).lineLimit(b.but > 0 ? 2 : 4).minimumScaleFactor(0.8)
             if let p = b.prochaine(faites) { Text(p).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.tee).lineLimit(1).minimumScaleFactor(0.8) }
@@ -143,6 +189,12 @@ struct EcranEnregistreur: View {
         }
     }
 
+    /// Le dernier coup, dans le haut-parleur de la montre.
+    private var reecouter: some View {
+        Button { enr.reecouter() } label: { Image(systemName: "play.fill") }
+            .buttonStyle(Plein(fond: .discret, hauteur: 28, taille: 12)).frame(width: 34).accessibilityLabel("Réécouter le dernier coup")
+    }
+
     /// La même taille pour toutes les réponses d'une ligne : celle que permet la plus longue.
     private func taille(_ reponses: [String]) -> CGFloat {
         let n = CGFloat(reponses.count), place = (WKInterfaceDevice.current().screenBounds.width - 2 * marge - 4 * (n - 1)) / n - 8
@@ -162,7 +214,7 @@ struct EcranEnregistreur: View {
                 case .ecart(let ms): Text(abs(ms) < 50 ? "Son bien calé, continue" : "Son décalé de \(ms) ms, continue quand même")
                 }
             case .refuse: Text("Micro refusé : la suite marche sans le son")
-            case .coupe: Text("Micro coupé : relance-le plus bas")
+            case .coupe: Text("Micro coupé : relance-le en haut")
             case .sans: EmptyView()
             }
         }
@@ -176,6 +228,7 @@ struct EcranEnregistreur: View {
             HStack { Text("Encore"); Text(fin, style: .timer) }.font(.system(size: 14)).foregroundStyle(.secondary)
             Button("Fini de putter") { enr.finirDePutter() }.buttonStyle(Plein(fond: .tee))
         } else {
+            if enr.dernierCoup != nil { Button("Réécouter") { enr.reecouter() }.buttonStyle(Plein(fond: .gris)) }
             Button("Je putte") { enr.putter() }.buttonStyle(Plein(fond: .tee))
             Text("Touche-le en arrivant sur le green : les putts sont trop doux pour être gardés sans ça.")
                 .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -199,11 +252,13 @@ struct EcranEnregistreur: View {
         case .sans: EmptyView()
         case .ecoute: ligne("SONS GARDÉS", "\(enr.sonsGardes)")
         case .refuse: ligne("SON", "refusé")
-        case .coupe:
-            ligne("SON", "coupé")
-            Button("Relancer le son") { enr.relancerLeSon() }.buttonStyle(Plein(fond: .gris, hauteur: 36, taille: 14))
+        case .coupe: ligne("SON", "coupé")
         }
         ligne("CAPTEURS", enr.capteurs)
+        ligne("CŒUR", enr.appoint.coeur == 0 ? "—" : "\(enr.appoint.coeur)")
+        ligne("BOUSSOLE", enr.appoint.cap < 0 ? "—" : "\(Int(enr.appoint.cap))°")
+        ligne("DÉNIVELÉ", enr.appoint.montee.map { String(format: "%+.1f m", locale: Locale(identifier: "fr_FR"), $0) } ?? "—")
+        ligne("PAS", "\(enr.appoint.pas)")
         if enr.seance.gps { ligne("GPS", enr.points == 0 ? "—" : "\(enr.points) pts · ±\(Int(enr.precision)) m") }
         ligne("BATTERIE", enr.batterie < 0 ? "—" : "\(enr.batterie) %")
         if !enr.message.isEmpty {
@@ -220,10 +275,23 @@ struct EcranEnregistreur: View {
     }
 }
 
-/// Un point par balle, sur un trait : combien sont faites, combien il en reste.
+/// Un point par balle, sur un trait : combien sont faites, combien il en reste. Au-delà de quinze, un simple trait qui se remplit.
 struct Avancee: View {
     let faites: Int, but: Int
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if but > 15 {
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color(white: 0.3))
+                    Capsule().fill(Color.tee).frame(width: g.size.width * CGFloat(faites) / CGFloat(but))
+                }
+            }
+            .frame(height: 4).padding(.vertical, 2)
+            .accessibilityLabel("\(faites) sur \(but)")
+        } else { points }
+    }
+
+    private var points: some View {
         ZStack {
             Rectangle().fill(Color(white: 0.3)).frame(height: 1)
             HStack(spacing: 0) {

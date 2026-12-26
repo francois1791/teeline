@@ -140,13 +140,16 @@ verifier("60 séances qui changent de réglage en route", mauvais == 0, "· \(to
 
 // Les fiches. Les numéros des blocs ne doivent pas bouger : l'analyse s'en sert.
 func doux(_ s: Seance) -> [Int] { (0...17).filter { s.toutGarder($0) && s.bloc($0) != nil } }
-verifier("fiches", [Seance.green, .approches, .contact, .face, .practice, .putt, .libre].map(\.fiche.count) == [8, 6, 7, 3, 16, 5, 0]
+verifier("fiches", [Seance.green, .approches, .contact, .face, .practice, .putt, .libre, .serie].map(\.fiche.count) == [8, 6, 7, 3, 16, 5, 0, 0]
     && doux(.practice) == [2, 3] && doux(.green) == Array(2...8) && doux(.approches) == Array(2...6) && doux(.contact).isEmpty && doux(.face).isEmpty
     && Seance.putt.toutGarder(1) && !Seance.libre.toutGarder(0))
 let questions = Seance.allCases.flatMap(\.fiche).filter { !$0.reponses.isEmpty || !$0.question.isEmpty || $0.but > 0 }
 verifier("questions", questions.allSatisfy { (2...3).contains($0.reponses.count) && !$0.question.isEmpty && $0.but > 0 && !$0.reponses.joined().contains(",") }
     && questions.allSatisfy { $0.quoi.count <= 45 && $0.reponses.allSatisfy { $0.count <= 6 } }   // sinon les boutons sortent de l'écran de la petite montre
     && Seance.practice.fiche.allSatisfy { $0.reponses.isEmpty }, "· \(questions.count) blocs, \(questions.reduce(0) { $0 + $1.but }) réponses en tout")
+let trente = Bloc.serie("Fer 7")
+verifier("30 balles", trente.but == 30 && trente.club == "Fer 7" && trente.reponses == ["Bonne", "Moyenne", "Grattée", "Topée"] && !trente.toutGarder && !Seance.serie.toutGarder(1)
+    && (Bloc.clubs + trente.reponses).allSatisfy { $0.count <= 7 && !$0.contains(",") })
 let essais = Seance.contact.fiche[5]
 verifier("une balle sur deux après un essai", essais.prochaine(0) == "Balle 1 : sans essai" && essais.prochaine(11) == "Balle 12 : un essai avant" && essais.prochaine(12) == nil)
 
@@ -238,6 +241,15 @@ func claquer(retard: Double, force: Float = 8) -> [Double] {
 func trois(_ e: [Double], _ attendu: Double) -> Bool { e.count == 3 && e.allSatisfy { abs($0 - attendu) < 0.0005 } }
 verifier("son : l'écart de trois claquements de mains", trois(claquer(retard: 0.004), 0.004) && trois(claquer(retard: -0.02), -0.02) && claquer(retard: 0.5).isEmpty)
 verifier("son : trois claquements mous (0,9 g, comme le 25 décembre)", trois(claquer(retard: 0.004, force: 0.88), 0.004))
+
+// Réécouter : une seconde avant la frappe, 0,6 après, montée au maximum
+let coup = Sons.Morceau(debut: sec, cadence: cadence, valeurs: (0..<144_000).map { Int16($0 == 72_000 ? 8000 : $0 % 7) }), extrait = coup.autour(sec + 1.5)
+verifier("son : réécouter un coup", abs(extrait.debut - sec - 0.5) < 1e-6 && extrait.valeurs.count == 76_800 && extrait.valeurs[48_000] == 8000
+    && coup.autour(sec + 0.2).valeurs.count == 38_400 && coup.autour(sec + 99).valeurs.count == 144_000)
+let joue = FichierWav.aJouer(extrait)
+func j32(_ o: Int) -> UInt32 { joue.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: o, as: UInt32.self) } }
+verifier("son : à jouer sans fichier", joue.count == 44 + 153_600 && j32(4) == 36 + 153_600 && j32(40) == 153_600
+    && joue.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 44 + 96_000, as: Int16.self) } == 32_000)
 
 let wav = FileManager.default.temporaryDirectory.appendingPathComponent("essai-sons.wav")
 try? FileManager.default.removeItem(at: wav)

@@ -28,13 +28,25 @@ Les tests au golf (24 décembre, fiche 3) :
 - « Je putte », pendant une séance sans fiche : tout est gardé pendant 4 minutes, putts compris ;
 - la montre reconnaît chaque frappe (`Extraits.swift`, 124 balles sur 125 le 24 décembre au matin) : un choc net, le bras en bas, juste après un geste rapide.
 
+« 30 balles » et toutes les mesures de la montre (26 décembre, fiche 4) :
+- « 30 balles » : un seul club, choisi au départ, et une réponse par balle (Bonne, Moyenne, Grattée, Topée). « Changer de club » ou « Autre série » recommence avec un autre ;
+- le son dans tous les programmes, « Practice complet » et « Sans fiche » compris. « Réécouter » joue le dernier coup dans le haut-parleur de la montre ;
+- le cœur, la boussole, l'altitude et la marche (`Appoint.swift`), écrits dans le journal quand ils changent. Refusés ou absents, la séance continue sans eux.
+  Lire le cœur demande une autorisation de plus, une fois, au premier départ.
+
 Le journal (`journal.csv` : heure, genre, valeurs), ce qui est nouveau :
 
 | Genre | Valeurs |
 |---|---|
-| `note` | bloc, numéro de la balle, rang de la réponse (1 à 3 ; 0 : la dernière réponse est effacée), la réponse, 1 si la fiche demandait un essai avant |
+| `club` | « 30 balles » : numéro de la série, club |
+| `note` | bloc, numéro de la balle, rang de la réponse (à partir de 1 ; 0 : la dernière réponse est effacée), la réponse, 1 si la fiche demandait un essai avant |
 | `frappe` | numéro de l'extrait, instant, saut entre deux mesures (g) |
 | `son` | rang de la première valeur dans `sons.wav`, nombre de valeurs, instant de la première, valeurs par seconde, la plus forte (32 767 : saturé), instant du premier choc |
+| `coeur` | battements par minute, âge de la mesure (s) |
+| `cap` | la boussole : cap magnétique, cap vrai (négatif : inconnu), précision (degrés), champ x, y, z. Quatre lignes par seconde au plus |
+| `alt` | mètres depuis le départ, pression (kPa) |
+| `marche` | arret, marche, course, velo, voiture ou inconnu, puis la confiance (0 à 2) |
+| `pas` | pas, mètres, pas par seconde, depuis le départ |
 | `horloge` | la montre, la dernière mesure des capteurs, la dernière valeur du micro : la même horloge, qui s'arrête quand la montre dort |
 
 Tous les instants sont en secondes, à l'horloge des capteurs. Dans un simulateur, `Faux.swift` invente des coups et leur bruit : `SIMCTL_CHILD_ESSAI=contact:6:5` ouvre

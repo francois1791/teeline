@@ -6,11 +6,11 @@
 //   4. écoute les capteurs rapides (accéléromètre 800 fois par seconde, mouvement 200 fois par seconde)
 //      et ne garde dans capteurs.bin que des extraits : de 2,5 s avant le premier choc à 1,5 s après le dernier,
 //      ou tout, sans attendre de choc, pour les gestes très doux (Extraits.swift, Fiche.swift) ;
-//   5. dans les tests au golf, écoute aussi le micro et ne garde dans sons.wav que le son autour de chaque choc (Micro.swift, Sons.swift) ;
+//   5. écoute aussi le micro et ne garde dans sons.wav que le son autour de chaque choc (Micro.swift, Sons.swift) ;
 //   6. note ce que francois répond après chaque balle, en un toucher ;
-//   7. à l'arrêt, envoie les fichiers à l'iPhone.
-// Les capteurs passent avant tout : si le micro manque ou se coupe, le reste continue sans lui.
-// Aucune donnée de santé n'est lue (ni cœur, ni calories).
+//   7. écrit aussi le cœur, la boussole, l'altitude et la marche (Appoint.swift) ;
+//   8. à l'arrêt, envoie les fichiers à l'iPhone.
+// Les capteurs passent avant tout : si le micro ou le cœur manque ou se coupe, le reste continue sans lui.
 import CoreLocation
 import CoreMotion
 import Foundation
@@ -33,14 +33,21 @@ final class Enregistreur: NSObject, ObservableObject {
     @Published var seance = Seance.libre
     @Published var bloc = 0          // numéro du bloc de la fiche en cours
     @Published var debutBloc = Date()
-    @Published var notes: [Int: Int] = [:]    // réponses données, par bloc
+    @Published var rangs: [Int: [Int]] = [:]  // les réponses données, par bloc : leur rang, à partir de 0
+    @Published var clubs: [Int: String] = [:] // « 30 balles » : le club de chaque série
     @Published var vues: [Int: Int] = [:]     // frappes que la montre a reconnues, par bloc
     @Published var dernierChoix = -1          // le bouton qui vient d'être touché
     @Published var son = EtatDuSon.sans
     @Published var sonsGardes = 0
+    @Published var dernierCoup: Sons.Morceau?  // à réécouter
+    @Published var appoint = Appoint.Etat()
     @Published var calage = Calage.attend     // le son et les capteurs sont-ils à la même heure ? Trois claquements de mains le disent
     @Published var greenJusqua: Date?         // Sans fiche : on garde tout jusqu'à cette heure
     @Published var finies: [String: Date] = UserDefaults.standard.dictionary(forKey: "fiches-finies") as? [String: Date] ?? [:]
+
+    /// Le bloc en cours : celui de la fiche, ou la série jouée avec le club choisi. Rien : pas de fiche, fiche finie, ou club pas encore choisi.
+    var ici: Bloc? { seance == .serie ? clubs[bloc].map(Bloc.serie) : seance.bloc(bloc) }
+    var reponses: Int { rangs.values.reduce(0) { $0 + $1.count } }
 
     /// La fiche a été finie il y a moins de 12 heures.
     func dejaFaite(_ s: Seance) -> Bool { finies[s.rawValue].map { Date().timeIntervalSince($0) < 43_200 } ?? false }
@@ -83,6 +90,8 @@ final class Enregistreur: NSObject, ObservableObject {
     private var micro: Micro!
     private var sonVoulu = false
     private var dernierEssaiDuSon = Date.distantPast
+    private var derniersSons: [Sons.Morceau] = [], derniereFrappe = -Double.infinity, dernierToucher = -Double.infinity
+    private var autres: Appoint!
 
     // Notes.
     private var changements: [(heure: Double, bloc: Int)] = []   // pour rendre une frappe au bloc où elle a eu lieu
@@ -95,6 +104,7 @@ final class Enregistreur: NSObject, ObservableObject {
     override init() {
         super.init()
         micro = Micro(sons: sons) { [weak self] in self?.noter("info", $0) }
+        autres = Appoint(noter: { [weak self] in self?.noter($0, $1) }, montrer: { [weak self] in self?.appoint = $0 })
         gps.delegate = self
         if WCSession.isSupported() { WCSession.default.delegate = self; WCSession.default.activate() }
         WKInterfaceDevice.current().isBatteryMonitoringEnabled = true
@@ -108,15 +118,16 @@ final class Enregistreur: NSObject, ObservableObject {
     #if targetEnvironment(simulator)
     func recevoirDuFauxMicro(_ m: Sons.Morceau) { if sonVoulu { sons.ajouter(m) } }
 
-    /// ESSAI=fiche:bloc:réponses (Faux.swift), pour photographier un écran sans toucher la montre.
+    /// ESSAI=fiche:bloc:réponses (Faux.swift), pour photographier un écran sans toucher la montre. « 30 balles » : au fer 7, dès qu'un nombre de réponses est donné.
     private func essayerToutSeul() {
         let mots = (ProcessInfo.processInfo.environment["ESSAI"] ?? "").split(separator: ":").map(String.init)
         guard let quoi = mots.first.flatMap(Seance.init) else { return }
         func suite() {
             guard enCours else { return DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: suite) }
             for _ in 1..<max(1, mots.count > 1 ? Int(mots[1]) ?? 1 : 1) { self.changerDeBloc(1) }
+            if quoi == .serie, mots.count > 2 { self.choisir("Fer 7") }
             for i in 0..<(mots.count > 2 ? Int(mots[2]) ?? 0 : 0) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8 * Double(i)) { self.repondre(i % 3) }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 * Double(i)) { self.repondre(quoi == .serie ? [0, 0, 1, 0, 3, 2, 0][i % 7] : i % 3) }
             }
             if mots.last == "green" { self.putter() }
         }
@@ -136,13 +147,12 @@ final class Enregistreur: NSObject, ObservableObject {
         seance = quoi
         dire("Autorisation…")
         #if targetEnvironment(simulator)
-        commencer(quoi, son: quoi.son ? .ecoute : .sans)   // pas de capteurs ni de séance dans un simulateur : Faux.swift les invente
+        commencer(quoi, son: .ecoute)   // pas de capteurs ni de séance dans un simulateur : Faux.swift les invente
         #else
         if quoi.gps { gps.requestWhenInUseAuthorization() }
-        sante.requestAuthorization(toShare: [HKObjectType.workoutType()], read: nil) { [weak self] ok, err in
+        sante.requestAuthorization(toShare: [HKObjectType.workoutType()], read: [HKQuantityType(.heartRate)]) { [weak self] ok, err in
             guard let self else { return }
             guard ok else { self.demarrage = false; self.dire("Santé refusée : \(err?.localizedDescription ?? "?")"); return }
-            guard quoi.son else { self.commencer(quoi, son: .sans); return }
             Micro.demander { oui in self.commencer(quoi, son: oui ? .ecoute : .refuse) }
         }
         #endif
@@ -152,7 +162,7 @@ final class Enregistreur: NSObject, ObservableObject {
         let f = DateFormatter(); f.dateFormat = "yyyyMMdd-HHmmss"
         let nom = "seance-" + f.string(from: Date()) + "-" + quoi.rawValue
         ouvrirFichiers(nom: nom)
-        guard lancerSeance(quoi, bloc: quoi.fiche.isEmpty ? 0 : 1, reprise: nil) else { return }
+        guard lancerSeance(quoi, bloc: quoi == .libre ? 0 : 1, reprise: nil) else { return }
         if etat == .refuse { noter("info", "son : refuse") }
         lancerLeSon(etat)
     }
@@ -191,6 +201,8 @@ final class Enregistreur: NSObject, ObservableObject {
                 s = try HKWorkoutSession(healthStore: sante, configuration: c)
             }
             let b = s.associatedWorkoutBuilder()
+            b.dataSource = HKLiveWorkoutDataSource(healthStore: sante, workoutConfiguration: s.workoutConfiguration)   // sans lui, pas de cœur
+            b.delegate = autres
             s.delegate = self
             entrainement = s; constructeur = b
             if reprise == nil {
@@ -207,7 +219,8 @@ final class Enregistreur: NSObject, ObservableObject {
             regler(quoi, numero)
             if reprise == nil, numero > 0 { noter("bloc", "\(numero)") }
             DispatchQueue.main.async {
-                if reprise == nil { self.points = 0; self.candidats = 0; self.swings = 0; self.sonsGardes = 0; self.notes = [:]; self.vues = [:] }
+                if reprise == nil { self.points = 0; self.candidats = 0; self.swings = 0; self.sonsGardes = 0; self.rangs = [:]; self.clubs = [:]; self.vues = [:] }
+                self.dernierCoup = nil; self.derniersSons = []; self.derniereFrappe = -.infinity
                 self.seance = quoi; self.bloc = numero; self.debutBloc = Date(); self.dernierChoix = -1; self.greenJusqua = nil; self.calage = .attend
                 self.changements.append((Date().timeIntervalSince1970, numero))
                 self.enCours = true; self.demarrage = false; self.debut = d0; self.message = ""
@@ -221,6 +234,8 @@ final class Enregistreur: NSObject, ObservableObject {
             #if targetEnvironment(simulator)
             DispatchQueue.main.async { self.faux.demarrer(self) }
             #else
+            autres.demarrer()
+            if CLLocationManager.headingAvailable() { DispatchQueue.main.async { self.gps.startUpdatingHeading() } }
             if s.state == .running { DispatchQueue.main.async { self.ecouterCapteurs() } }   // sinon : au passage à « active » (délégué de la séance)
             #endif
             noterBatterie(force: true)
@@ -240,39 +255,47 @@ final class Enregistreur: NSObject, ObservableObject {
 
     /// Marque dans le journal le début d'un bloc de la fiche. « nombre » vaut -1 pour revenir en arrière après un appui en trop.
     func changerDeBloc(_ nombre: Int) {
-        guard enCours, bloc + nombre >= 1, bloc + nombre <= seance.fiche.count + 1 else { return }
-        bloc += nombre; debutBloc = Date(); dernierChoix = -1; calage = .attend
+        guard enCours, bloc + nombre >= 1, seance == .serie ? nombre < 0 || ici != nil : bloc + nombre <= seance.fiche.count + 1 else { return }
+        bloc += nombre; debutBloc = Date(); dernierChoix = -1; calage = .attend; dernierCoup = nil
         regler(seance, bloc)
         noter("bloc", "\(bloc)")
         changements.append((Date().timeIntervalSince1970, bloc))
-        if bloc > seance.fiche.count {
+        if seance != .serie, bloc > seance.fiche.count {
             finies[seance.rawValue] = Date()
             UserDefaults.standard.set(finies, forKey: "fiches-finies")
             noter("info", "fiche finie")
         }
-        WKInterfaceDevice.current().play(.click)
+        vibrer()
+    }
+
+    /// « 30 balles » : le club de la série. Ligne « club » : numéro de la série, club.
+    func choisir(_ club: String) {
+        guard enCours, seance == .serie, ici == nil else { return }
+        clubs[bloc] = club; debutBloc = Date()
+        noter("club", "\(bloc),\(club)")
+        vibrer()
     }
 
     // MARK: Une réponse par balle
 
-    /// Ligne « note » : bloc, numéro de la balle dans le bloc, rang de la réponse (1 à 3), la réponse, et 1 si la fiche demandait un essai avant cette balle.
+    /// Ligne « note » : bloc, numéro de la balle dans le bloc, rang de la réponse (à partir de 1), la réponse, et 1 si la fiche demandait un essai avant cette balle.
     func repondre(_ rang: Int) {
-        guard enCours, let b = seance.bloc(bloc), b.reponses.indices.contains(rang), Date().timeIntervalSince(derniereReponse) > 0.5 else { return }
+        let faites = rangs[bloc]?.count ?? 0
+        guard enCours, let b = ici, b.reponses.indices.contains(rang), faites < b.but, Date().timeIntervalSince(derniereReponse) > 0.5 else { return }
         derniereReponse = Date()
-        let faites = notes[bloc, default: 0]
         noter("note", "\(bloc),\(faites + 1),\(rang + 1),\(b.reponses[rang]),\(b.essaiUneSurDeux && faites % 2 == 1 ? 1 : 0)")
-        notes[bloc] = faites + 1
+        rangs[bloc, default: []].append(rang)
         dernierChoix = rang
-        WKInterfaceDevice.current().play(faites + 1 == b.but ? .success : .click)
+        vibrer(faites + 1 == b.but ? .success : .click)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { if Date().timeIntervalSince(self.derniereReponse) >= 0.9 { self.dernierChoix = -1 } }
     }
 
     /// Un mauvais bouton : la dernière réponse du bloc est retirée. Dans le journal, son rang vaut 0.
     func effacerLaReponse() {
-        guard enCours, let faites = notes[bloc], faites > 0 else { return }
+        guard enCours, let faites = rangs[bloc]?.count, faites > 0 else { return }
         noter("note", "\(bloc),\(faites),0,effacee,0")
-        notes[bloc] = faites - 1; dernierChoix = -1
-        WKInterfaceDevice.current().play(.click)
+        rangs[bloc]?.removeLast(); dernierChoix = -1
+        vibrer()
     }
 
     // MARK: Sans fiche, sur un green
@@ -282,30 +305,59 @@ final class Enregistreur: NSObject, ObservableObject {
         guard enCours, seance == .libre else { return }
         let fin = Date().addingTimeInterval(Enregistreur.dureeGreen)
         greenJusqua = fin
-        extraits.toutGarder(true)
+        extraits.toutGarder(true); chocsNets.regler(.doux)
         noter("info", "green : tout garder")
-        WKInterfaceDevice.current().play(.click)
+        vibrer()
         DispatchQueue.main.asyncAfter(deadline: .now() + Enregistreur.dureeGreen) { if self.greenJusqua == fin { self.finirDePutter() } }
     }
 
     func finirDePutter() {
         guard greenJusqua != nil else { return }
         greenJusqua = nil
-        extraits.toutGarder(false)
+        extraits.toutGarder(false); chocsNets.regler(.frappe)
         noter("info", "green : fini")
-        WKInterfaceDevice.current().play(.click)
+        vibrer()
     }
 
-    /// Le dernier bloc écrit dans le journal d'une séance reprise, et les réponses déjà données.
-    private func ouEnEtaitOn(_ nom: String) -> (bloc: Int, notes: [Int: Int]) {
+    // MARK: Réécouter
+
+    func reecouter() {
+        guard let m = dernierCoup else { return }
+        noter("info", "reecoute")
+        micro.rejouer(m)
+        dernierToucher = ProcessInfo.processInfo.systemUptime
+    }
+
+    /// Une petite vibration sous le doigt. Elle secoue la montre comme un putt : le bruit gardé juste après n'est pas un coup.
+    private func vibrer(_ genre: WKHapticType = .click) {
+        WKInterfaceDevice.current().play(genre)
+        dernierToucher = ProcessInfo.processInfo.systemUptime
+    }
+
+    /// Le dernier coup : le son où tombe la dernière frappe reconnue. La frappe et son bruit arrivent l'un après l'autre, dans un ordre ou dans l'autre.
+    /// Un putt n'est pas reconnu comme une frappe : quand tout est gardé, c'est le dernier son, sauf juste après une frappe (le club qu'on repose) ou un toucher.
+    private func rapprocher(son: Sons.Morceau? = nil, frappe: Double? = nil) {
+        if let son { derniersSons = derniersSons.suffix(5) + [son] }
+        if let frappe { derniereFrappe = max(derniereFrappe, frappe) }
+        if son.map({ $0.debut < derniereFrappe + 15 }) ?? true, let m = derniersSons.last(where: { $0.debut <= derniereFrappe && derniereFrappe <= $0.fin }) {
+            dernierCoup = m.autour(derniereFrappe)
+        } else if let son, seance.toutGarder(bloc) || greenJusqua != nil, let choc = son.chocs.first, choc > derniereFrappe + 15, !(-0.1...2.5).contains(choc - dernierToucher) {
+            dernierCoup = son
+        }
+    }
+
+    /// Le dernier bloc écrit dans le journal d'une séance reprise, les réponses déjà données et les clubs déjà choisis.
+    private func ouEnEtaitOn(_ nom: String) -> (bloc: Int, rangs: [Int: [Int]], clubs: [Int: String]) {
         let u = racine.appendingPathComponent(nom).appendingPathComponent("journal.csv")
         let lignes = ((try? String(contentsOf: u, encoding: .utf8)) ?? "").split(separator: "\n").map { $0.split(separator: ",") }
-        var notes: [Int: Int] = [:]
-        for l in lignes where l.count > 4 && l[1] == "note" {
-            guard let b = Int(l[2]), let n = Int(l[3]) else { continue }
-            notes[b] = l[4] == "0" ? n - 1 : n
+        var rangs: [Int: [Int]] = [:], clubs: [Int: String] = [:]
+        for l in lignes where l.count > 3 {
+            guard let b = Int(l[2]) else { continue }
+            if l[1] == "club" { clubs[b] = String(l[3]) }
+            guard l[1] == "note", l.count > 4, let rang = Int(l[4]) else { continue }
+            if rang > 0 { rangs[b, default: []].append(rang - 1) } else { _ = rangs[b]?.popLast() }
         }
-        return (lignes.last(where: { $0.count > 2 && $0[1] == "bloc" }).flatMap { Int($0[2]) } ?? 0, notes)
+        return (lignes.last(where: { $0.count > 2 && $0[1] == "bloc" }).flatMap { Int($0[2]) } ?? 0, rangs, clubs)
     }
 
     func arreter() {
@@ -318,6 +370,8 @@ final class Enregistreur: NSObject, ObservableObject {
         faux.arreter()
         #else
         if sonVoulu { micro.arreter() }
+        autres.arreter()
+        gps.stopUpdatingHeading()
         #endif
         sonVoulu = false
         taches.forEach { $0.cancel() }; taches = []; ecoute = false; essais = 0
@@ -337,7 +391,7 @@ final class Enregistreur: NSObject, ObservableObject {
             if let d { self.envoyer(dossier: d) }
         }
         dossier = nil
-        let n = notes.values.reduce(0, +)
+        let n = reponses
         DispatchQueue.main.async { self.enCours = false; self.message = (n > 0 ? "\(n) balles notées. " : "") + "Envoi vers l'iPhone…" }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
             self.compterAEnvoyer()
@@ -358,11 +412,11 @@ final class Enregistreur: NSObject, ObservableObject {
                 return
             }
             let quoi = nom.split(separator: "-").last.flatMap { Seance(rawValue: String($0)) } ?? .libre
-            let (bloc, notes) = self.ouEnEtaitOn(nom)
+            let (bloc, rangs, clubs) = self.ouEnEtaitOn(nom)
             self.ouvrirFichiers(nom: nom)
-            DispatchQueue.main.async { self.notes = notes }
+            DispatchQueue.main.async { self.rangs = rangs; self.clubs = clubs }
             self.lancerSeance(quoi, bloc: bloc, reprise: s)
-            if quoi.son { self.lancerLeSon(Micro.autorise ? .ecoute : .refuse) }
+            self.lancerLeSon(Micro.autorise ? .ecoute : .refuse)
         }
     }
 
@@ -375,7 +429,7 @@ final class Enregistreur: NSObject, ObservableObject {
         let nouveau = !FileManager.default.fileExists(atPath: j.path)
         if nouveau {
             let app = WKInterfaceDevice.current()
-            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 4 ; fiche 3\n"
+            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 4 ; fiche 4\n"
                 + "heure,genre,a,b,c,d,e,f\n"
             FileManager.default.createFile(atPath: j.path, contents: tete.data(using: .utf8))
             FileManager.default.createFile(atPath: b.path, contents: nil)
@@ -386,7 +440,7 @@ final class Enregistreur: NSObject, ObservableObject {
         try? nom.write(to: marque, atomically: true, encoding: .utf8)
     }
 
-    /// Une ligne du journal : heure, genre (gps, bat, horloge, bloc, cand, suite, frappe, son, note, info), puis jusqu'à 6 valeurs.
+    /// Une ligne du journal : heure, genre (gps, bat, horloge, bloc, club, cand, suite, frappe, son, note, coeur, cap, alt, marche, pas, info), puis jusqu'à 6 valeurs.
     private func noter(_ genre: String, _ valeurs: String) {
         let heure = Date()
         ecriture.async { self.ecrire(genre, valeurs, heure) }
@@ -543,10 +597,8 @@ final class Enregistreur: NSObject, ObservableObject {
         let maintenant = Date()
         DispatchQueue.main.async { self.dernierLot = maintenant }
         garderLesExtraits()
-        if seance.son {
-            sons.garder(chocsNets.chercher(lot))
-            garderLesSons()
-        }
+        sons.garder(chocsNets.chercher(lot))
+        garderLesSons()
         noterBatterie()
     }
 
@@ -558,8 +610,9 @@ final class Enregistreur: NSObject, ObservableObject {
             noter(e.continu ? "suite" : "cand", "\(e.numero),\(String(format: "%.1f", e.pic)),\(e.donnees.count),\(String(format: "%.1f", e.retard)),\(Int(e.rotation * 57.2958)),\(e.swings)")
             // « frappe » : numéro de l'extrait, instant (horloge des capteurs), saut entre deux mesures (g). La montre a cru voir le club toucher quelque chose.
             for b in e.balles { noter("frappe", "\(e.numero),\(String(format: "%.5f", b.t)),\(String(format: "%.1f", b.saut))") }
-            let heures = e.balles.map { $0.t + e.decalage }
+            let heures = e.balles.map { $0.t + e.decalage }, derniere = e.balles.last?.t
             DispatchQueue.main.async {
+                if let derniere { self.rapprocher(frappe: derniere) }
                 self.candidats += e.continu ? 0 : 1; self.swings += e.swings
                 for h in heures { self.vues[self.changements.last { $0.heure <= h }?.bloc ?? self.bloc, default: 0] += 1 }
             }
@@ -576,7 +629,7 @@ final class Enregistreur: NSObject, ObservableObject {
                 if self.wav == nil { self.wav = FichierWav(d.appendingPathComponent("sons.wav"), cadence: Int(m.cadence)) }
                 guard let w = self.wav, w.nombre * 2 < Enregistreur.limiteDuSon, let rang = try? w.ajouter(m.valeurs) else { return }
                 self.ecrire("son", "\(rang),\(m.valeurs.count),\(String(format: "%.6f", m.debut)),\(Int(m.cadence)),\(m.plusFort),\(String(format: "%.5f", m.chocs.first ?? 0))")
-                DispatchQueue.main.async { self.sonsGardes += 1; self.caler(m) }
+                DispatchQueue.main.async { self.sonsGardes += 1; self.caler(m); self.rapprocher(son: m) }
             }
         }
     }
@@ -674,6 +727,8 @@ extension Enregistreur: CLLocationManagerDelegate {
         DispatchQueue.main.async { self.points += n; self.precision = prec }
         noterBatterie()
     }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading cap: CLHeading) { autres.recevoir(cap: cap) }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         noter("info", "gps : \(error.localizedDescription)")

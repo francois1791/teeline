@@ -1,13 +1,14 @@
 // Les séances préparées : la montre dit quoi faire à chaque bloc, et après chaque balle on lui dit en un toucher ce qui s'est passé.
-// Le même texte, pour l'iPhone : fiche-practice-2.md (practice, putt) et fiche-tests-3.md (les quatre autres).
+// Le même texte, pour l'iPhone : fiche-practice-2.md (practice, putt) et fiche-tests-3.md (green, approches, contact, face).
 // Changer l'un, c'est changer l'autre : l'analyse se sert du numéro du bloc et du rang de la réponse.
+// « 30 balles » n'a pas de fiche : un club au choix, 30 balles, et le même retour après chacune.
 import Foundation
 
 struct Bloc {
     let club: String, quoi: String, combien: String   // avec des réponses à toucher, « quoi » tient en 45 lettres : deux lignes sur la petite montre
     var toutGarder = false            // gestes trop doux pour dépasser 3 g : on enregistre sans attendre un choc
     var question = ""                 // ce qu'on demande après chaque balle…
-    var reponses: [String] = []       // …et les réponses, trois au plus, une par bouton
+    var reponses: [String] = []       // …et les réponses, une par bouton : trois au plus sur une ligne, quatre dans « 30 balles »
     var but = 0                       // combien de réponses attendues : c'est le nombre de balles
     var essaiUneSurDeux = false       // une balle sur deux est jouée après un swing d'essai
     var calage = false                // des claquements de mains : la montre vérifie que le son et les capteurs sont à la même heure
@@ -17,16 +18,24 @@ struct Bloc {
         guard essaiUneSurDeux, faites < but else { return nil }
         return "Balle \(faites + 1) : \(faites % 2 == 0 ? "sans essai" : "un essai avant")"
     }
+
+    /// « 30 balles » : les clubs proposés, et la série jouée avec l'un d'eux.
+    static let clubs = ["Wedge", "Fer 9", "Fer 7", "Hybride", "Driver", "Autre"]
+    static func serie(_ club: String) -> Bloc {
+        Bloc(club: club, quoi: "", combien: "30 balles", question: "Comment tu l'as touchée ?", reponses: ["Bonne", "Moyenne", "Grattée", "Topée"], but: 30)
+    }
 }
 
 enum Seance: String, CaseIterable {
-    case green, approches, contact, face      // les tests au golf, avec le son
+    case serie                                // un seul club, une réponse par balle
+    case green, approches, contact, face      // les tests au golf
     case practice, putt, libre                // les trois d'avant
 
-    static let auGolf: [Seance] = [.approches, .contact, .face, .green]   // on s'échauffe avec les approches, on finit par le putt
+    static let auGolf: [Seance] = [.serie, .approches, .contact, .face, .green, .practice]
 
     var titre: String {
         switch self {
+        case .serie: return "30 balles"
         case .green: return "Putt au golf"
         case .approches: return "Approches"
         case .contact: return "Balle ou tapis"
@@ -41,15 +50,13 @@ enum Seance: String, CaseIterable {
     var minutes: Int {
         switch self {
         case .green, .practice: return 35
+        case .serie: return 30
         case .approches, .contact: return 20
         case .face: return 15
         case .putt: return 10
         case .libre: return 0
         }
     }
-
-    /// Le son de chaque coup. Jamais dans Practice complet ni Sans fiche : ils restent tels qu'ils ont fait leurs preuves.
-    var son: Bool { self != .practice && self != .libre }
 
     /// La position ne sert ni au putt ni sur un tapis.
     var gps: Bool { self == .practice || self == .libre }
@@ -134,7 +141,7 @@ enum Seance: String, CaseIterable {
                 maison("Putt de 1 m"), maison("Putt de 2 m"), maison("Le plus long possible chez toi"),
                 Bloc(club: "Pas de putt", quoi: "Marche, ramasse les balles, tape 3 fois dans tes mains", combien: "1 minute")
             ]
-        case .libre: return []
+        case .serie, .libre: return []
         }
     }
 

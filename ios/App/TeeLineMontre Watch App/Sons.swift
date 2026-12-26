@@ -57,6 +57,12 @@ final class Sons {
         var fin: Double { debut + Double(valeurs.count) / cadence }
         var plusFort: Int { valeurs.reduce(0) { max($0, abs(Int($1))) } }
 
+        /// Une seconde avant cet instant, 0,6 seconde après : ce qu'on réécoute d'un coup.
+        func autour(_ t: Double) -> Morceau {
+            let i = max(0, Int((t - 1 - debut) * cadence)), j = min(valeurs.count, Int((t + 0.6 - debut) * cadence))
+            return i < j ? Morceau(debut: debut + Double(i) / cadence, cadence: cadence, valeurs: Array(valeurs[i..<j]), chocs: chocs) : self
+        }
+
         /// Secondes entre un choc et son bruit (la valeur du milieu s'il y en a plusieurs) : presque rien quand le micro et les capteurs sont à la même heure.
         var ecart: Double? {
             let tous = chocs.compactMap(ecart).sorted()
@@ -157,16 +163,27 @@ final class FichierWav {
 
     init?(_ url: URL, cadence: Int) {
         if !FileManager.default.fileExists(atPath: url.path) {
-            func n32(_ v: Int) -> Data { withUnsafeBytes(of: UInt32(v).littleEndian) { Data($0) } }
-            func n16(_ v: Int) -> Data { withUnsafeBytes(of: UInt16(v).littleEndian) { Data($0) } }
-            var d = Data("RIFF".utf8); d += n32(36); d += Data("WAVEfmt ".utf8)
-            d += n32(16); d += n16(1); d += n16(1); d += n32(cadence); d += n32(cadence * 2); d += n16(2); d += n16(16)
-            d += Data("data".utf8); d += n32(0)
-            guard FileManager.default.createFile(atPath: url.path, contents: d) else { return nil }
+            guard FileManager.default.createFile(atPath: url.path, contents: FichierWav.tete(cadence: cadence, octets: 0)) else { return nil }
         }
         guard let f = try? FileHandle(forUpdating: url), let taille = try? f.seekToEnd() else { return nil }
         fichier = f
         nombre = max(0, Int(taille) - FichierWav.entete) / 2
+    }
+
+    private static func tete(cadence: Int, octets: Int) -> Data {
+        func n32(_ v: Int) -> Data { withUnsafeBytes(of: UInt32(v).littleEndian) { Data($0) } }
+        func n16(_ v: Int) -> Data { withUnsafeBytes(of: UInt16(v).littleEndian) { Data($0) } }
+        var d = Data("RIFF".utf8); d += n32(36 + octets); d += Data("WAVEfmt ".utf8)
+        d += n32(16); d += n16(1); d += n16(1); d += n32(cadence); d += n32(cadence * 2); d += n16(2); d += n16(16)
+        d += Data("data".utf8); d += n32(octets)
+        return d
+    }
+
+    /// Un morceau à jouer tout de suite, sans passer par un fichier. Le plus fort est monté au maximum : sinon, un clac doux ne s'entendrait pas.
+    static func aJouer(_ m: Sons.Morceau) -> Data {
+        let gain = 32_000 / Double(max(1, m.plusFort))
+        let valeurs = m.valeurs.map { Int16(Double($0) * gain) }
+        return tete(cadence: Int(m.cadence), octets: valeurs.count * 2) + valeurs.withUnsafeBytes { Data($0) }
     }
 
     /// Rend le rang de la première valeur ajoutée. Les deux tailles de l'en-tête sont remises à jour à chaque fois : le fichier est toujours lisible.

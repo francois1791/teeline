@@ -13,6 +13,7 @@ final class Faux {
     func demarrer(_ e: Enregistreur) {
         guard minuterie == nil else { return }
         enr = e
+        e.appoint = .init(coeur: 96, cap: 214, montee: 3.2, pas: 1840)
         t = ProcessInfo.processInfo.systemUptime
         prochain = t + 3
         minuterie = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.uneSeconde() }

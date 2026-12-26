@@ -22,7 +22,7 @@ apres('            .onChange(of: enr.bloc)', '''            .onAppear { if let v
 ''', avant=True)
 apres('ligne("À ENVOYER", "\\(enr.aEnvoyer)")', '.id("bas")')
 apres('Button("Arrêter") { confirmer = true }.buttonStyle(Plein(fond: .stop))', '.id("bas")')
-apres('        titre("AU GOLF, SANS LE SON")', '.id("milieu")')
+apres('        titre("SUR LE PARCOURS")', '.id("milieu")')
 open(p, 'w').write(s)
 i = plistlib.load(open('ios/App/TeeLineMontre-Reglages/Info.plist', 'rb'))
 i.update(CFBundleIdentifier='fr.fls.teeline.watchkitapp', CFBundleExecutable='Enr', CFBundleName='Enregistreur', CFBundleDisplayName='Enregistreur',
@@ -45,7 +45,7 @@ lancer() { # montre, ESSAI, VERS, ARRET
   rm -f "$(xcrun simctl get_app_container $1 $B data)/Documents/en-cours.txt"
   SIMCTL_CHILD_ESSAI="$2" SIMCTL_CHILD_VERS="$3" SIMCTL_CHILD_ARRET="$4" xcrun simctl launch $1 $B >/dev/null
 }
-photo() { lancer $1 "$3" "$4"; sleep ${5:-8}; xcrun simctl io $1 screenshot --type=png "$S/ph/$2.png" >/dev/null 2>&1; }
+photo() { [ -z "$SEULEMENT" ] || [[ " $SEULEMENT " == *" $(cut -d- -f2 <<<"$2") "* ]] || return 0; lancer $1 "$3" "$4"; sleep ${5:-8}; xcrun simctl io $1 screenshot --type=png "$S/ph/$2.png" >/dev/null 2>&1; }
 tour() { # montre, prefixe
   photo $1 $2-01-accueil "" "" 10
   photo $1 $2-02-accueil-bas "" bas
@@ -64,11 +64,17 @@ tour() { # montre, prefixe
   photo $1 $2-15-libre-green libre:1:green
   photo $1 $2-16-fini contact:8
   photo $1 $2-17-practice practice:2
+  photo $1 $2-18-serie-club serie:1
+  photo $1 $2-19-serie serie:1:12 "" 14
+  photo $1 $2-20-serie-bas serie:1:12 bas 14
+  photo $1 $2-21-serie-finie serie:1:30 "" 26
 }
+# SEULEMENT="18 19 20 21" : ces écrans-là, sur la petite montre, sans les deux séances (2 minutes).
+if [ -n "$SEULEMENT" ]; then tour $P petite; exit; fi
 tour $P petite; tour $G grande   # l'une après l'autre : ensemble, elles se ralentissent
 
 echo "== deux séances entières, de faux coups"
-lancer $P contact:6:5 "" 45 & lancer $G green:3:8 "" 45 & wait; sleep 62
+lancer $P serie:1:8 "" 45 & lancer $G green:3:8 "" 45 & wait; sleep 62
 for m in $P $G; do
   c="$(xcrun simctl get_app_container $m $B data)/Documents"; s=$(ls -d "$c"/seance-* | tail -1); cp -R "$s" "$S/seances/"
   ls -l "$s"; grep -vE ",(cand|suite)," "$s/journal.csv" | head -60

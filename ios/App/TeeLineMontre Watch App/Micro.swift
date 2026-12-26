@@ -1,4 +1,4 @@
-// Le micro de la montre, pour entendre la frappe : la balle d'abord, ou le sol d'abord.
+// Le micro de la montre, pour entendre la frappe : la balle d'abord, ou le sol d'abord. Et son haut-parleur, pour réécouter le dernier coup.
 // Il ne sert qu'aux capteurs : refusé, absent, coupé par un appel ou en panne, l'enregistrement des coups continue sans lui.
 // watchOS ne laisse démarrer le micro que si l'app est à l'écran ; ensuite il continue, écran éteint (mode d'arrière-plan « audio », Info.plist).
 import AVFoundation
@@ -113,6 +113,20 @@ final class Micro {
     private func rouvrir() {
         // Un moteur qui tourne encore n'a pas besoin d'être rouvert : le rouvrir relancerait le même avertissement, sans fin.
         file.asyncAfter(deadline: .now() + 0.5) { if self.voulu, self.moteur?.isRunning != true { self.ouvrir() } }
+    }
+
+    // MARK: Réécouter
+
+    private var lecteur: AVAudioPlayer?
+
+    /// Joue un coup dans le haut-parleur de la montre. Le micro continue d'écouter : sa séance audio permet les deux.
+    func rejouer(_ m: Sons.Morceau) {
+        file.async {
+            do {
+                self.lecteur = try AVAudioPlayer(data: FichierWav.aJouer(m))
+                guard self.lecteur?.play() == true else { return self.noter("son : reecoute refusee") }
+            } catch { self.noter("son : reecoute impossible, \(error.localizedDescription)") }
+        }
     }
 
     // MARK: Recevoir
