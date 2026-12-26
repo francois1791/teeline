@@ -51,7 +51,7 @@ test('T1 : partie en cours sans compte, compte créé depuis l\'accueil : « Rep
   sansErreur(journal);
 });
 
-test('T1, T3, T11 : en plein trou, « La garder » dans la carte de score ; la phrase tient après un rechargement ; compte créé, on reste dans le trou et les coups partent tout de suite', async ({ page, journal }) => {
+test('T1, T3, T11 : en plein trou, « La garder » dans la carte de score ; la phrase tient après un rechargement ; compte créé, on reste dans le trou et les coups partent tout de suite', async ({ page, journal, browserName }) => {
   const faux = await fauxSupabase(); await faux.brancher(page);
   const avant = await deuxCoups(page);
   await menuPartie(page, 'carte'); await expect(page.locator('#sheet')).toBeVisible();
@@ -68,8 +68,9 @@ test('T1, T3, T11 : en plein trou, « La garder » dans la carte de score ; la p
   await page.locator('#accX').click(); await expect(page.locator('body'), 'on est resté dans la partie').toHaveClass(/\bgame\b/);
   const g = await etatPartie(page, ID); expect(g.id).toBe(avant.id); expect(g.owner).toBe(moi); expect(g.strokes[1]).toBe(2);
   // la partie continue : un troisième coup part au compte ; un membre ne lit plus la ligne « Sans compte »
-  await aller(page, P[7]); await coup(page);
-  await expect.poll(async () => (await parties(faux, moi))[0]?.total, { timeout: 20_000 }).toBe(3);
+  // (le Safari d'essai ne suit plus le GPS simulé après un rechargement, même sur une page nue : le joueur ne peut pas y avancer, ce coup-là se contrôle dans Chromium)
+  if (browserName !== 'webkit') { await aller(page, P[7]); await coup(page);
+    await expect.poll(async () => (await parties(faux, moi))[0]?.total, { timeout: 20_000 }).toBe(3); }
   await menuPartie(page, 'carte'); await expect(page.locator('#sheet')).toBeVisible(); await expect(page.locator('#sheet .shMem')).toBeHidden();
   expect(await page.evaluate(() => sessionStorage.getItem('tee.garde')), 'la phrase ne reste pas pour une autre fois').toBeNull();
   sansErreur(journal);
