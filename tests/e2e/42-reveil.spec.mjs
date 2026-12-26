@@ -6,6 +6,7 @@ const ID = 'phare', P = marche(ID, 1, 9);
 // le GPS de l'essai : il n'envoie un point que quand on le demande, avec l'âge que l'on veut (comme celui d'un iPhone, qui commence par le dernier point connu)
 const tenirLeGps = page => page.addInitScript(() => {
   const S = new Set(); let k = 0; window.__point = (lat, lon, age = 0, acc = 4) => { for (const s of S) s.ok({ coords: { latitude: lat, longitude: lon, accuracy: acc }, timestamp: Date.now() - age }); };
+  window.__refus = () => { for (const s of S) s.ko({ code: 1 }); };
   const G = { watchPosition: (ok, ko) => { S.add({ id: ++k, ok, ko }); return k; }, clearWatch: id => { for (const s of S) if (s.id === id) S.delete(s); }, getCurrentPosition: (ok, ko, o) => { setTimeout(() => ko({ code: 3 }), Math.min(o?.timeout || 1e4, 3000)); } };
   Object.defineProperty(navigator, 'geolocation', { configurable: true, get: () => G });
   let cache = false; Object.defineProperty(document, 'hidden', { configurable: true, get: () => cache }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => cache ? 'hidden' : 'visible' });
@@ -80,3 +81,20 @@ test('au retour, une pénalité ne part pas de l\'ancienne place', async ({ page
   const b = await balles(page); expect(b).toHaveLength(3); expect(ecart(b[1], P[7])).toBeLessThan(1);
   sansErreur(journal);
 });
+
+test('rouvert près du drapeau : le coup se marque sur le green, et le bouton passe au milieu', async ({ page, journal }) => {
+  await verrouille(page, 180_000); await expect(page.locator('#gBot')).not.toHaveClass(/pres/);
+  await glisser(page, 260); await page.clock.runFor(300); await point(page, P[8]); await page.clock.runFor(300);
+  await expect(page.locator('#remN')).toHaveText('2e coup noté'); await expect(page.locator('#remN')).toBeVisible(); await expect(page.locator('#remG')).toBeHidden();
+  await expect(page.locator('#gBot')).toHaveClass(/pres/); const b = await balles(page); expect(b).toHaveLength(2); expect(ecart(b[1], P[8])).toBeLessThan(1);
+  sansErreur(journal);
+});
+
+for (const [cas, venir, mot] of [['hors du golf', page => page.evaluate(() => window.__point(48.85, 2.35)), 'hors du golf'], ['GPS refusé entre-temps', page => page.evaluate(() => window.__refus()), 'GPS refusé']])
+  test(`le coup attendait, et la réponse est « ${cas} » : le bouton revient, rien n'est noté ailleurs`, async ({ page, journal }) => {
+    await verrouille(page, 180_000); await glisser(page, 260); await page.clock.runFor(300); await venir(page); await page.clock.runFor(9_000);
+    await expect(page.locator('#remS')).toBeVisible(); await expect(page.locator('#remS')).toContainText(mot); await expect(page.locator('#remG')).toBeHidden();
+    expect(await balles(page)).toHaveLength(1); expect(await pale(page)).toBe(false);
+    expect(await page.evaluate(() => document.getElementById('ball').style.getPropertyValue('--x'))).toBe('0px');
+    sansErreur(journal);
+  });
