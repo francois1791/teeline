@@ -1,7 +1,7 @@
 // Les quatre styles de la nouvelle carte (noms validés par François le 19 décembre).
 // Le choix reste sur ce téléphone ; on le change dans le menu ··· de la partie, sur l'écran de départ ou en repérage.
-export const STYLES=[['sauge',tt('Sauge complet'),tt('par défaut · relief vert sauge')],['carnet',tt('Carnet de parcours'),tt('le plus lisible au soleil')],
- ['lisere',tt('Liseré aquarelle'),tt('encre verte, liseré de couleur')],['talus',tt('Talus et lèvres'),tt('encre seule, talus au trait')]].map(([id,nom,desc])=>({id,nom,desc}));
+export const STYLES=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],
+ ['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]].map(([id,nom])=>({id,nom}));
 export const STY=Object.fromEntries(STYLES.map(s=>[s.id,s]));
 export function styleChoisi(){try{const v=localStorage.getItem('tee.carte');return STY[v]?v:'sauge';}catch(e){return 'sauge';}}
 export function choisirStyle(id){if(!STY[id])return;try{localStorage.setItem('tee.carte',id);}catch(e){}dispatchEvent(new CustomEvent('tee:carte',{detail:id}));}
