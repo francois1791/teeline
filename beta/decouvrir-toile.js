@@ -123,12 +123,12 @@ export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+
 // piste : à 0, la distance seule
 // le tableau de score : une case par coup jusqu'au par, la noire est le coup à jouer (au-delà du par, sa case est à l'écart), le score de la partie au bout,
 // et dessous ce que vaut le coup à jouer. xd : son bord droit, yb : son bas. k : coups déjà joués au trou
-function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,cz=k+1,ecart=cz>par,o={s:7.2,w:600,f:'sf',k:.11},M=String(m).toUpperCase(),
+function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,cz=k+1,ecart=cz>par,o={s:8.3,w:600,f:'sf',k:.05},M=String(m).toUpperCase(), // lot 165 : les mots du tableau à 11 points dans l'app (9,5 avant), soit 8,3 à l'échelle du dessin
     lc=par*C+(ecart?5+C:0),w=Math.max(lc+Math.max(28,large(sc,{s:10.5,w:600,f:'sf'})+10),large(M,o)+13)+2*e,x=xd-w,y=yb-H1-H2-2*e,X=x+e,Y=y+e;
   const noire=(q,n)=>{boite(q,Y,C,H1,IK);mot(q+C/2-e/2,Y+H1/2+3.4,n,{s:9.5,w:600,f:'sf',m:1,col:PP});};
   for(let i=1;i<=par;i++){const q=X+(i-1)*C;if(i===cz)noire(q,i);else mot(q+C/2-e/2,Y+H1/2+3.4,i,{s:9.5,f:'sf',m:1,col:i<cz?IK:MU});boite(q+C-e,Y,e,H1,IK);}
   if(ecart){const q=X+par*C+5;boite(q-e,Y,e,H1,IK);noire(q,cz);boite(q+C-e,Y,e,H1,IK);}
-  mot((X+lc+xd-e)/2,Y+H1/2+3.8,sc,{s:10.5,w:600,f:'sf',m:1});boite(X,Y+H1,w-2*e,e,IK);mot(X+6,yb-e-4.3,M,o);boite(x,y,w,H1+H2+2*e,null,IK,e);}
+  mot((X+lc+xd-e)/2,Y+H1/2+3.8,sc,{s:10.5,w:600,f:'sf',m:1});boite(X,Y+H1,w-2*e,e,IK);mot(X+6,yb-e-4,M,o);boite(x,y,w,H1+H2+2*e,null,IK,e);}
 export function panneau(y,h,val,unite,{gl=0,pres=0,annule=0,reste=1,tab,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
     c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
     const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});const o={s:12,f:'sf',r:1,col:IK,w:600};
