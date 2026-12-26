@@ -53,11 +53,11 @@ function style(){
 .home .hDec .dC{padding:7px 0!important;font:600 calc(var(--tB) - 1px)/52px var(--sf)!important}
 .hDec .dC>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
 .hDec .dC:active>span{background:var(--ba)}
-.home .hDec .dU{padding:13px 0!important;font:600 19px/1.2 var(--sf)!important;border-top:1px solid var(--ln)!important}
+.home .hDec .dU{padding:13px 0!important;font:600 calc(var(--tB) - 1px)/1.2 var(--sf)!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
 .hDec .dC .hPt{transition:background .2s}.hDec .dC[aria-expanded="true"] .hPt{background:var(--ik)}
-.home .hDec.clos .dC{padding:calc((clamp(66px,(100vh - 352px)/3,113px) - 52px)/2) 0!important}
+.home .hDec.clos .dC{padding:calc((clamp(66px,(100vh - 352px)/3,88px) - 52px)/2) 0!important}
 .hDec .dP{display:none}.hDec .dP.op,.hDec .dP.part{display:block}.hDec .dP.part{position:absolute!important;pointer-events:none}
 .hDec .dOuv{position:absolute;left:52px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 140px);pointer-events:none;clip-path:inset(0 0 0 100%)} /* sous le titre, qui tient toute la largeur (son bas est à 128) */
 .hDec.clos .dOuv{clip-path:inset(0 0 0 0)}
@@ -136,12 +136,12 @@ export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (n
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
   style();const d=page();
   ouvrirPage(motAccueil(),net===true,()=>{pk.classList.add('all');d.hidden=false;d.classList.add('clos');pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));
-    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<button type="button" class="hAllX hTi" aria-label="${tt('Découvrir')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Découvrir')}</span></button>`
+    if(finir)finir();d.classList.remove('loin');d.innerHTML=`<i class="dBi" aria-hidden="true"></i><div class="dOuv"></div>${fleche(tt('Accueil'))}<h1 class="hTi"><i class="hPt on"></i><span>${tt('Découvrir')}</span></h1>`
       +DOC().map((c,i)=>`<button type="button" class="dC" aria-expanded="false" aria-controls="dC${i}"><span><i class="hPt"></i>${c.mot}</span></button><div class="dP" id="dC${i}"><div><div class="dG">${c.sujets.map((s,j)=>s.compte&&connecte()?'':`<button type="button" class="dU" aria-expanded="false" aria-controls="dU${i}-${j}"><span>${s.mot}</span></button><div class="dP" id="dU${i}-${j}"><div><div class="dT">${corps(s)}${s.defs?`<dl>${s.defs.map(([a,b])=>`<dt>${a}</dt><dd>${lie(b)}</dd>`).join('')}</dl>`:''}${s.compte?`<button type="button" class="dFin">${tt('Devenir membre')}</button>`:''}</div></div></div>`).join('')}</div></div></div>`).join('')
       +'<div class="dFinS"></div>'
       +(repondu()?'':`<div class="dGar"><span>${tt('Garder Découvrir ?')}</span><button type="button" data-gar="1">${tt('Garder')}</button><button type="button" data-gar="0">${tt('Cacher')}</button></div>`);
     d.querySelectorAll('.dC,.dU').forEach(b=>b.onclick=()=>basculer(b));
-    d.querySelectorAll('.hAllX,.filF').forEach(b=>b.onclick=fermer);
+    d.querySelector('.filF').onclick=fermer;
     d.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tee.decouvrir',b.dataset.gar);}catch(e){}dispatchEvent(new Event('tee:accueil'));b.dataset.gar==='0'?ranger():fermer();}); // l'accueil se redessine dessous, puis la page se ferme
     const dm=d.querySelector('.dFin');if(dm)dm.onclick=()=>import('./compte.js').then(m=>m.devenirMembre());
     poserOuv();return d;},

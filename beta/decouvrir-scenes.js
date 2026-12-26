@@ -193,17 +193,17 @@ SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de
 SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   return {h:PETIT,T,fixe:10.4,alt:tt('Une adresse e-mail, un code à six chiffres, et « Statistiques » arrive sur l’accueil.'),
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
-    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,null,IK);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
-    vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,null,ici?AC:IK,10,ici?2:1);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
+    vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,BT,AC,18,1.5);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
+    vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,BT,ici?AC:null,12,ici?1.5:0);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
     // l'accueil : les boutons sur le fil, tous clairs (seul le bouton d'une partie, « Reprendre » ou « Revoir », est à l'encre) ; « Statistiques » sort du trait entre les deux
     vu(2,()=>{const k=va(t,8,9.1),Y=[92,152,212],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
         bouton=(y,n0,un)=>{if(un)arrondi(X,y-H/2,L,H,IK,null,H/2,0);else ombre(()=>arrondi(X,y-H/2,L,H,BT,null,H/2,0));mot(X+L/2,y+5.5,n0,{s:16,w:600,f:'sf',col:un?'#fffdf6':IK,m:1});};
       filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),1],[mix(Y[1],Y[2],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,0);});
       if(w>0&&t<12.6){rond(30.5,Y[1],3.6*w,PP,IK,1.1);cadre(X-10,Y[1]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[1],tt('Statistiques'),0));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
-// le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres
-// le titre d'une page (lot 157) : le bouton entier, crème, avec son ombre légère ; y : son milieu
-const titre=(y,s,x=18,w=W-36,h=44)=>{ombre(()=>arrondi(x,y-h/2,w,h,BT,null,h/2,0));mot(x+w/2,y+5.5,s,{s:16,w:600,f:'sf',col:IK,m:1});};
+// le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres. Le champ et les cases du code sont crème, celui où l'on écrit cerclé de vermillon (lot 162) : à côté du titre cerclé d'encre, un champ au trait d'encre passait pour un second titre
+// le titre d'une page (lot 162) : la forme du bouton entier, couleur de la page, cerclée d'un trait d'encre, sans ombre ; y : son milieu
+const titre=(y,s,x=18,w=W-36,h=44)=>{arrondi(x,y-h/2,w,h,PP,IK,h/2,1);mot(x+w/2,y+5.5,s,{s:16,w:600,f:'sf',col:IK,m:1});};
 const valider=(x,y,w,h,s,appui=0)=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,IK,null,h/2,0);mot(x+w/2,y+h/2+5.5,s,{s:16,w:600,f:'sf',col:PP,m:1});};
 
 const CL='#f7f2e4'; // le blanc cassé des blocs de Réglages
