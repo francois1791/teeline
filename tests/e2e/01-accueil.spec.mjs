@@ -210,7 +210,9 @@ test('« Précédent » du téléphone ferme la liste ou Découvrir et ramène �
     await page.goForward();
     await expect(page.locator(id), `${nom} : rouverte par Suivant`).toBeVisible({ timeout: 5000 });
     await page.waitForTimeout(700);
-    await page.locator(`${id} .hAllX`).click(); // toucher le titre : retour, comme Précédent
+    await page.locator(`${id} .hTi`).click({ force: true }); await page.waitForTimeout(700); // lot 162 : le titre n'est plus un bouton, le toucher ne ferme rien
+    await expect(page.locator(id), `${nom} : le titre touché, la page reste`).toBeVisible();
+    await page.locator(`${id} .filF`).click(); // le rond retour : comme Précédent
     await expect(page.locator(id)).toBeHidden();
     await page.waitForTimeout(900);
   }

@@ -11,7 +11,7 @@ test('recherche vide, membre : le nom est déjà écrit dans la demande, le reto
   await page.locator('.hAsk').click();
   await expect(page.locator('#accBugT')).toHaveValue('Zlacanau');
   await page.waitForTimeout(800); await page.screenshot({ path: '/tmp/work/n/ask2.png' });
-  await page.locator('#accTl').click(); await expect(page.locator('#acc')).toBeHidden(); await expect(page.locator('.hAsk')).toBeVisible();
+  await page.locator('#accFil').click(); await expect(page.locator('#acc')).toBeHidden(); await expect(page.locator('.hAsk')).toBeVisible(); // lot 162 : le rond retour, le titre ne se touche plus
   await page.locator('.hAsk').click(); await page.locator('#accBugOk').click();
   await expect(page.locator('#acc')).toContainText('Merci, c’est envoyé.');
   await page.waitForTimeout(500); await page.screenshot({ path: '/tmp/work/n/ask3.png' });

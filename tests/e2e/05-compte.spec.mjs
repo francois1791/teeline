@@ -62,8 +62,10 @@ test('créer un compte : e-mail, code à 6 chiffres, pseudo tiré de l\'adresse 
   await expect(page.locator('.accMsg')).toHaveText('Code incorrect ou expiré.');
   await page.locator('#accCode').fill('123456');
   await expect(page.locator('#accTl')).toHaveText('Réglages');
-  await expect(page.locator('#accMoi')).toContainText('Profil');
-  await expect(page.locator('#accMoi')).toContainText('Membre');
+  await expect(page.locator('#accMoi'), 'lot 162 : le bouton entier ne porte que son mot').toHaveText('Profil');
+  await page.locator('#accMoi').click(); await expect(page.locator('#accTl')).toHaveText('Profil');
+  await expect(page.locator('#accBody'), 'le statut se lit dans la page « Profil »').toContainText('Membre');
+  await page.locator('#accFil').click(); await expect(page.locator('#accTl')).toHaveText('Réglages');
   const [u] = await faux.sql(`select u.id, p.pseudo, p.type_compte::text t from auth.users u join public.profils p on p.id = u.id where u.email = 'lea.martin@test.invalid'`);
   expect(u, 'compte et profil créés dans la base').toMatchObject({ pseudo: 'Lea', t: 'gratuit' });
   // l'accueil a maintenant « Statistiques », sous « Parcours »
@@ -127,7 +129,7 @@ test('partie jouée en étant connecté : elle arrive dans la base avec chaque c
   await expect(page.locator('#pickMb')).toContainText('Ta première partie s’affichera ici.');
   await page.waitForTimeout(4500); // l'app range et envoie 4 secondes après l'ouverture
   expect(await parties(faux, moi), 'rien ne revient dans la base').toEqual([]);
-  await page.locator('#pickMb .hAllX').click();
+  await page.locator('#pickMb .filF').click(); // lot 162 : seul le rond retour ramène à l'accueil
   await expect(mot(page, 'Statistiques')).toBeVisible();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);
   sansErreur(journal);
@@ -346,7 +348,7 @@ test('une partie abandonnée ne reste pas « en cours » pour toujours dans l\'e
   await mot(page, 'Statistiques').click();
   await page.locator('#pickMb .mbSt[data-v="pa"]').click(); // le sujet « Parties » s'ouvre sur le fil
   await expect(ligne, 'la partie se joue encore sur ce téléphone').toContainText('Trou 2');
-  await page.locator('#pickMb .hAllX').click();
+  await page.locator('#pickMb .filF').click(); // lot 162 : seul le rond retour ramène à l'accueil
   const abandon = page.locator('#pickList .hAb');
   await abandon.click(); await expect(page.locator('#cfmT')).toContainText('Elle restera dans tes statistiques.'); await page.locator('#cfmOk').click();
   await expect(mot(page, 'Reprendre la partie')).toHaveCount(0);

@@ -15,7 +15,8 @@ const suivre = (page, sel, lire, ms = 700, arrivee = null) => page.evaluate(([se
 test('Découvrir : une catégorie s\'ouvre sans que « Jouer » saute', async ({ page, journal }) => {
   await page.setViewportSize({ width: 393, height: 852 }); await page.goto(CHEMIN); await page.locator('#pickList [data-act="decouvrir"]').click(); await expect(page.locator('#pickDec .dC')).toHaveCount(3); await page.waitForTimeout(1500);
   const y = await suivre(page, '#pickDec .dC[aria-controls="dC2"]', `() => document.querySelector('#pickDec .dC span').getBoundingClientRect().top`);
-  expect(Math.abs(y[1] - y[0])).toBeLessThan(10); expect(Math.abs(y.at(-1) - y[0])).toBeGreaterThan(15); // il bouge bien, mais en glissant
+  // lot 162 : fermées, les catégories sont rapprochées (un bouton tous les 88 points, 113 avant) ; « Jouer » ne monte donc plus que de 11 points quand une autre s'ouvre
+  expect(Math.abs(y[1] - y[0]), `première image (${y.slice(0, 4).map(v => v.toFixed(1)).join(' ')})`).toBeLessThan(5); expect(Math.abs(y.at(-1) - y[0])).toBeGreaterThan(8); // il bouge bien, mais en glissant
   sansErreur(journal);
 });
 

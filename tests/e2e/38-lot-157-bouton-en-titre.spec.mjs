@@ -1,10 +1,11 @@
 // Lot 157 (25 et 26 décembre) : les boutons de l'accueil, et le bouton qui devient le titre (choix de francois).
 //  - le bouton clair de l'app est crème, avec une ombre légère (son dernier mot, le 26 : « Remet ombre légère et les boutons blanc », « Crème pas blanc ») ;
 //    seul le bouton d'une partie (« Reprendre », « Revoir ») est à l'encre ; en partie, les ronds, les clubs et les touches sont ceux d'avant le lot ;
-//  - le bouton touché sur l'accueil monte et reste, entier, le titre de sa page ; le toucher ramène en arrière ;
+//  - le bouton touché sur l'accueil monte et reste, entier, le titre de sa page. Lot 162 (26 décembre, demande de francois) : ce titre ne se touche plus,
+//    seul le rond ramène en arrière, et il se distingue des boutons par son dessin (son choix : « contour à l'encre ») : couleur de la page, cerclé d'encre, sans ombre ;
 //  - le bouton retour est un rond dans le coin en haut à gauche, à la place du logo ; il reste à l'écran quand la page défile, et ce qui passe en haut s'efface sous un fondu couleur de page ;
 //    ce que le fondu cache ne se touche pas ;
-//  - Réglages : que des boutons (le titre en bouton entier, les mots en boutons resserrés) ;
+//  - Réglages : que des boutons. Lot 162 : les mots sont des boutons entiers, de la taille du titre (« dans réglages tout pèse pareil ») ;
 //  - le retour du pouce : d'une page des réglages à une autre, le rond ne bouge pas ;
 //  - rien de coupé à 320 points dans les cinq langues (« Informar de un problema » serre ses marges).
 // Rien ne sort du banc : faux Supabase (base locale), adresses en .invalid.
@@ -15,6 +16,9 @@ test.use(rapide);
 const CREME = 'rgb(247, 242, 228)', ENCRE = 'rgb(43, 42, 38)', OMBRE = /^rgba\(43, 42, 38, 0\.16\) 0px 1px 8px 0px$/;
 const mot = (page, nom) => page.locator('#pickList').getByRole('button', { name: nom, exact: true });
 const allure = loc => loc.evaluate(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return { fond: c.backgroundColor, bord: c.boxShadow, taille: c.fontSize, h: Math.round(r.height), x: Math.round(r.left), y: Math.round(r.top), l: Math.round(r.width) }; });
+// le titre d'une page (lot 162) : la forme du bouton entier, couleur de la page, cerclée d'un trait d'encre, sans ombre (la première, transparente, sert au fondu du bouton qui monte)
+const PAGE = 'rgb(236, 228, 210)', CONTOUR = /^rgba\(43, 42, 38, 0\) 0px 1px 8px 0px, rgb\(43, 42, 38\) 0px 0px 0px 1px inset$/;
+async function enTitre(loc, quoi) { const a = await allure(loc); expect(a.fond, `${quoi} : couleur de la page`).toBe(PAGE); expect(a.bord, `${quoi} : cerclé d'encre, sans ombre`).toMatch(CONTOUR); return a; }
 // un bouton clair : crème, avec son ombre légère
 async function creme(loc, quoi) { const a = await allure(loc); expect(a.fond, `${quoi} : crème`).toBe(CREME); expect(a.bord, `${quoi} : son ombre légère`).toMatch(OMBRE); return a; }
 // le mot tient dans son bouton : ses lettres ne touchent pas les bords, rien n'est coupé
@@ -50,22 +54,27 @@ test('l\'accueil : chaque mot est un bouton crème avec son ombre légère ; seu
   sansErreur(journal);
 });
 
-for (const calme of [true, false]) test(`${calme ? 'moins d\'animations' : 'animé'} : le bouton touché devient le titre, entier ; le rond retour prend la place du logo ; le titre ou le rond ramènent à l'accueil`, async ({ page, journal }) => {
+for (const calme of [true, false]) test(`${calme ? 'moins d\'animations' : 'animé'} : le bouton touché devient le titre, entier ; le rond retour prend la place du logo ; le titre ne se touche pas, le rond ramène à l'accueil`, async ({ page, journal }) => {
   await page.emulateMedia({ reducedMotion: calme ? 'reduce' : 'no-preference' });
   await ouvrirAccueil(page); await page.waitForTimeout(calme ? 100 : 900);
   for (const [nom, id] of [['Parcours', 'pickAll'], ['Découvrir', 'pickDec']]) {
     const b = await allure(mot(page, nom).locator('.hT')), titre = page.locator(`#${id} .hTi > span`), rond = page.locator(`#${id} .filF`);
-    for (const retour of ['titre', 'rond']) {
+    for (const passe of [1, 2]) {
       await mot(page, nom).click();
       await expect(titre).toBeVisible(); await expect.poll(() => restes(page), 'le mouvement est fini').toBe(0);
-      const t = await creme(titre, `le titre « ${nom} »`);
-      expect(t.x, 'le titre est le bouton entier : même bord gauche').toBe(b.x); expect(t.l, 'même largeur').toBe(b.l); expect(t.h).toBe(52); expect(t.taille).toBe('18px');
+      const t = await enTitre(titre, `le titre « ${nom} »`);
+      expect(t.x, 'le titre a la forme du bouton entier : même bord gauche').toBe(b.x); expect(t.l, 'même largeur').toBe(b.l); expect(t.h).toBe(52); expect(t.taille).toBe('18px');
       await expect(titre).toHaveText(nom);
+      await expect(page.getByRole('heading', { level: 1, name: nom, exact: true }), 'un titre pour VoiceOver, pas un bouton').toBeVisible();
+      await expect(page.locator(`#${id}`).getByRole('button', { name: nom, exact: true })).toHaveCount(0);
+      expect(await page.locator(`#${id} .hTi`).evaluate(e => getComputedStyle(e).cursor), 'rien ne dit qu\'il se touche').not.toBe('pointer');
       await expect(rond).toBeVisible(); const r = await creme(rond, 'le rond retour');
       expect([r.l, r.h], 'un rond de 44 points').toEqual([44, 44]); expect(r.x + r.l, 'dans le coin, à gauche du titre').toBeLessThanOrEqual(t.x); expect(r.y + r.h, 'au-dessus du titre').toBeLessThan(t.y);
       await expect(rond).toHaveAttribute('aria-label', 'Retour · Accueil');
       await expect.poll(() => logo(page), 'une page n\'a pas de logo, ni pour l\'œil ni pour VoiceOver').toBe('hidden');
-      await (retour === 'titre' ? titre : rond).click();
+      await titre.click(); await page.waitForTimeout(calme ? 250 : 800); // le titre touché : rien ne bouge, la page reste
+      await expect(page.locator(`#${id}`), 'le titre ne ramène plus en arrière').toBeVisible(); expect(await restes(page)).toBe(0); expect((await allure(titre)).y).toBe(t.y);
+      await rond.click();
       await expect(page.locator(`#${id}`)).toBeHidden(); await expect(mot(page, nom)).toBeVisible();
       await expect.poll(() => restes(page), 'rien ne reste à l\'écran').toBe(0);
       await expect.poll(async () => (await allure(mot(page, nom).locator('.hT'))).y, 'le bouton est revenu à sa place').toBe(b.y);
@@ -129,24 +138,28 @@ test('page descendue : ce qui est caché sous le fondu ne se touche pas ; le ron
   sansErreur(journal);
 });
 
-test('Réglages : que des boutons. Le titre est le bouton entier et reste un titre pour VoiceOver ; les mots sont des boutons resserrés', async ({ page, journal }) => {
+test('Réglages : que des boutons. Le titre a la forme du bouton entier, cerclé d\'encre, et reste un titre pour VoiceOver ; les mots sont des boutons entiers, de sa taille', async ({ page, journal }) => {
   await ouvrirAccueil(page);
   await page.locator('#pick .acctBtn').first().click();
   const titre = page.locator('#accTl > span'), rond = page.locator('#accFil');
   await expect(page.locator('#acc')).toHaveClass(/\bbt\b/);
-  const t = await creme(titre, 'le titre « Réglages »'); expect(t.h).toBe(52); expect(t.taille).toBe('18px');
+  const t = await enTitre(titre, 'le titre « Réglages »'); expect(t.h).toBe(52); expect(t.taille).toBe('18px');
   await expect(page.getByRole('heading', { level: 1, name: 'Réglages' })).toBeVisible();
   await expect(rond).toHaveAttribute('aria-label', 'Retour · Accueil'); await creme(rond, 'le rond retour');
   await expect.poll(() => logo(page, '#acc')).toBe('hidden');
   for (const [id, nom] of [['accIn', 'Devenir membre'], ['accAff', 'Affichage'], ['accBug', 'Signaler un problème']]) {
     const a = await creme(page.locator(`#${id} > span`), nom);
-    expect(a.taille, `${nom} : un point de moins que le titre`).toBe('17px'); expect(a.h).toBe(52); expect(a.x, 'aligné sous le titre').toBe(t.x); expect(a.l, 'resserré autour de son mot').toBeLessThan(t.l);
+    expect(a.taille, `${nom} : l'écriture du titre`).toBe('18px'); expect(a.h).toBe(52); expect(a.x, 'aligné sous le titre').toBe(t.x); expect(a.l, 'entier : la largeur du titre').toBe(t.l);
     await expect(page.locator(`#${id}`)).toHaveText(nom);
   }
   await page.locator('#accAff').click();
-  await expect(titre).toHaveText('Affichage'); await creme(titre, 'le titre « Affichage »');
+  await expect(titre).toHaveText('Affichage'); const t2 = await enTitre(titre, 'le titre « Affichage »');
+  expect([t2.x, t2.y, t2.l, t2.h], 'le bouton touché est monté à la place du titre sans changer de taille').toEqual([t.x, t.y, t.l, t.h]);
   await expect(rond).toHaveAttribute('aria-label', 'Retour · Réglages');
-  await titre.click(); // le titre se touche : il ramène en arrière
+  await titre.click(); await page.waitForTimeout(500); // le titre ne se touche plus : la page reste
+  await expect(titre, 'le titre ne ramène plus en arrière').toHaveText('Affichage');
+  expect(await page.locator('#accTl').evaluate(e => getComputedStyle(e).cursor)).not.toBe('pointer');
+  await rond.click();
   await expect(titre).toHaveText('Réglages'); await expect(page.locator('#accAff')).toBeVisible();
   await rond.click();
   await expect(page.locator('#acc')).toBeHidden(); await expect(mot(page, 'Parcours')).toBeVisible();
@@ -237,7 +250,7 @@ test.describe('premier lancement', () => {
     await expect(page.locator('#accTl')).toHaveText('Ton e-mail'); await expect(page.locator('#accFil')).toBeVisible();
     const r = await allure(page.locator('#accFil'));
     expect(await haut(), 'le trait finit sous le rond').toBeGreaterThan(r.y); expect(await haut()).toBeLessThan(r.y + r.h);
-    await creme(page.locator('#accTl > span'), 'le titre « Ton e-mail »');
+    await enTitre(page.locator('#accTl > span'), 'le titre « Ton e-mail »');
     await page.locator('#accFil').click();
     expect(await coupe(), 'au retour non plus').toBe(0);
     await expect(page.locator('#acc.bv')).toBeVisible(); await expect(page.locator('#accFil')).toBeHidden();
