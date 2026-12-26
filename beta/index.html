@@ -564,7 +564,7 @@ body.game #toast{top:calc(max(16px,env(safe-area-inset-top)) + 52px)!important}
 #aideB{display:none}
 body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + 52px);z-index:4;pointer-events:none}
 @keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
-body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB:not(.v),body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
+body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB:not(.v),body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(:is(#penDlg,#regDlg):not([hidden])) #aideB{display:none!important}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot #nextTee[hidden]{display:none!important}
@@ -601,11 +601,11 @@ body.game #shotMove[hidden]{display:none!important}
 body.game #shotMove[hidden]+#shotAdd[hidden]+#shotDel{grid-column:1/3;border-left:1px solid var(--ik)!important}
 body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 /* 2D · pénalité : une feuille en bas, deux lignes (plus de balle provisoire) */
-#penDlg{background:color-mix(in srgb,var(--pp) 55%,transparent)!important}
-#penDlg .sh{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;
+:is(#penDlg,#regDlg){background:color-mix(in srgb,var(--pp) 55%,transparent)!important}
+:is(#penDlg,#regDlg) .sh{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;
   padding:16px 24px max(28px,calc(env(safe-area-inset-bottom) + 16px))!important;background:var(--pp)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important}
-#penDlg .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0 0 4px!important;border-bottom:1px solid var(--ik);box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)}
-#penDlg .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
+:is(#penDlg,#regDlg) .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0 0 4px!important;border-bottom:1px solid var(--ik);box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)}
+:is(#penDlg,#regDlg) .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
 #penDlg #penX{border:0!important;background:none!important;padding:0!important;min-height:44px!important;font:500 11px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pbtn{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 32px;align-items:stretch;width:100%;height:64px;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;
   border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:none!important;color:var(--mu)!important;text-align:left;box-shadow:none!important}
@@ -942,7 +942,7 @@ html:root:is([lang=de],[lang=it]) #acc.v-bv #accTl{font-size:clamp(32px,calc((10
 .accCtbW>i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac)}
 .accCtbW b{display:block;font-weight:600}.accCtbW small{display:block;font-size:12.5px;color:var(--mu)}
 /* ===== Lot 6 · panneaux posés sur la carte de partie : le même papier à 99,6 % (sinon Chrome laisse le haut de la carte vide) ===== */
-body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!important}
+body.game #shotBar,body.game :is(#penDlg,#regDlg) .sh{background:rgba(236,228,210,.996)!important}
 /* ===== Lot 7 (17 déc.) · partie A : carte de score, sortir (4F), menu (10B, 5A, 9A), pénalités (10C) ===== */
 /* menu « ··· » : les piquets en haut, la sortie à part sous la colonne, l'édition (VIP) en vermillon */
 #gMenu [data-m="edit"]{color:var(--ac)!important}
@@ -951,7 +951,7 @@ body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!impor
 #sheet .shh button#closeSheet{position:relative;border:0!important;background:none!important;color:var(--mu)!important}
 #sheet .shh button#closeSheet::after{content:""!important;color:inherit;position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 /* 10C · la feuille aux piquets */
-#penDlg .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
+:is(#penDlg,#regDlg) .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
 #penDlg #penX{width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;color:var(--mu)!important}
 #penDlg .pTiles{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--ik)}
 #penDlg .pTiles .pTile,#penDlg .pTiles #penOB,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:auto!important;min-height:150px!important;
@@ -1111,7 +1111,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
   body.menu #menu .mc{transform:none!important;padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   body.game #gBot{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   body.menu #menu .mAct button.big{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
-  .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
+  .tlPan,#sheet .sh,:is(#penDlg,#regDlg) .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   #mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
 }
 /* ===== 20 déc. · crédits des sources =====
@@ -1144,7 +1144,7 @@ body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
-body.game:has(:is(#sortie,#penDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5} /* mais une feuille qui s'ouvre passe devant l'en-tête, tout de suite */
+body.game:has(:is(#sortie,#penDlg,#regDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5} /* mais une feuille qui s'ouvre passe devant l'en-tête, tout de suite */
 @media (max-width:430px){.vBtns .vB{letter-spacing:.04em!important;padding-left:6px!important;padding-right:6px!important}} /* « Délivrer le statut » touchait les bords de son bouton */
 @media (max-width:389px),(min-width:441px) and (max-width:520px){ /* 466 : l'iPhone pliant fermé, l'heure prend 84 points à droite */
 .home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
@@ -1210,17 +1210,17 @@ html:root body #mesSeg .fr{left:3px;top:3px;height:38px;width:calc((100% - 6px)/
 html:root body #mesSeg button::after,html:root body #vipSh .vSegM button::after,html:root body #vipSh .vSeg2 button::after,html:root body #vipM .vTabs button::after{content:"";position:absolute;inset:-3px 0} /* toute la capsule se touche : 44 points */
 html:root body #mesSeg button{z-index:1}html:root body #mesSeg button.sel{color:var(--ik)!important;font-weight:600!important}html:root body .vSegM i{border-radius:50%!important}
 /* les feuilles : elles montent, et redescendent quand on les ferme */
-html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
-html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body #stySh .styIn,html:root body #srcSh .srcIn{animation:iFe .3s cubic-bezier(.2,.8,.2,1)}
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body :is(#penDlg,#regDlg) .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body :is(#penDlg,#regDlg) .sh,html:root body #stySh .styIn,html:root body #srcSh .srcIn{animation:iFe .3s cubic-bezier(.2,.8,.2,1)}
 html:root body #cfm{z-index:45}html:root body:has(#acc:not([hidden])) #cfm{z-index:55}html:root body #cfm.doux #cfmOk{background:var(--ik)!important;color:var(--cp)!important} /* posée par les réglages, la question passe devant eux */
 /* le gris derrière une feuille arrive et s'en va seul : la feuille, elle, reste pleine et glisse, on ne lit jamais deux écrans l'un sur l'autre */
-html:root body #cfm,html:root body #sortie,html:root body #penDlg,html:root body #stySh,html:root body #srcSh{background:none!important}
-#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(43,42,38,.34)}
-#cfm:not([hidden])::before,#sortie:not([hidden])::before,#penDlg:not([hidden])::before,#stySh:not([hidden])::before,#srcSh:not([hidden])::before{animation:iVo .2s linear}
-.out#cfm,.out#sortie,.out#penDlg,.out#stySh,.out#srcSh{pointer-events:none}.out#cfm::before,.out#sortie::before,.out#penDlg::before,.out#stySh::before,.out#srcSh::before{animation:iVoO .2s linear forwards!important}.out#cfm .sh,.out#sortie .sxIn,.out#penDlg .sh,.out#stySh .styIn,.out#srcSh .srcIn{animation:iFeO .2s ease-in forwards!important}
+html:root body #cfm,html:root body #sortie,html:root body :is(#penDlg,#regDlg),html:root body #stySh,html:root body #srcSh{background:none!important}
+#cfm::before,#sortie::before,:is(#penDlg,#regDlg)::before,#stySh::before,#srcSh::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(43,42,38,.34)}
+#cfm:not([hidden])::before,#sortie:not([hidden])::before,:is(#penDlg,#regDlg):not([hidden])::before,#stySh:not([hidden])::before,#srcSh:not([hidden])::before{animation:iVo .2s linear}
+.out#cfm,.out#sortie,.out:is(#penDlg,#regDlg),.out#stySh,.out#srcSh{pointer-events:none}.out#cfm::before,.out#sortie::before,.out:is(#penDlg,#regDlg)::before,.out#stySh::before,.out#srcSh::before{animation:iVoO .2s linear forwards!important}.out#cfm .sh,.out#sortie .sxIn,.out:is(#penDlg,#regDlg) .sh,.out#stySh .styIn,.out#srcSh .srcIn{animation:iFeO .2s ease-in forwards!important}
 @keyframes iFe{from{transform:translateY(100%)}}@keyframes iFeO{to{transform:translateY(100%)}}@keyframes iVo{from{opacity:0}}@keyframes iVoO{to{opacity:0}}
 @keyframes iMn{from{opacity:0;transform:scale(.7)}}@keyframes iMnO{to{opacity:0;transform:scale(.85)}}
-html:root body #penDlg .shh h2,html:root body #styT,html:root body #srcT{font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
+html:root body :is(#penDlg,#regDlg) .shh h2,html:root body #styT,html:root body #srcT{font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
 /* une question (Nouvelle partie, Supprimer) et « Quitter la partie » : la même feuille */
 html:root body #cfm .sh,html:root body #sortie .sxIn{width:100%;max-width:560px;box-sizing:border-box;padding:26px 24px max(24px,calc(env(safe-area-inset-bottom) + 10px))!important;background:var(--pp)!important}
 html:root body #cfm .shh{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
@@ -1308,7 +1308,7 @@ html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 10
  .accC.s{flex-wrap:wrap;padding:9px 8px 9px 14px}.accC.s .accSac{margin-left:auto}
  #acc .accPied.bas a{font-size:10px;letter-spacing:-.01em} #acc .accPied.bas{gap:0 12px;justify-content:flex-start;padding-top:16px}#acc .accPied.bas a{margin:0;padding:13px 0 14px}
  .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
-@media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,:is(#penDlg,#regDlg),:is(#penDlg,#regDlg) .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,:is(#penDlg,#regDlg)::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
 /* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
    Le bouton rond part de la gauche : au bout, le coup est marqué là où est le joueur. Près du drapeau (.pres), il se met au milieu :
    à droite un coup de plus, à gauche la balle est dans le trou. Lâché avant le bout, il revient et rien n'est noté.
@@ -1493,7 +1493,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
  <button id="bOpt" class="opt" aria-label="Menu de la partie" aria-expanded="false" aria-controls="gMenu"><svg class="dots" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><svg class="cross" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
- <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="fini" aria-label="Finir le trou"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18V3.5l8 3-8 3"/><path d="M7 16.6c-2 .4-3.2 1-3.2 1.8 0 1.3 2.9 2.3 6.2 2.3s6.2-1 6.2-2.3c0-.8-1.2-1.4-3.2-1.8"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Quitter la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
+ <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="fini" aria-label="Finir le trou"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18V3.5l8 3-8 3"/><path d="M7 16.6c-2 .4-3.2 1-3.2 1.8 0 1.3 2.9 2.3 6.2 2.3s6.2-1 6.2-2.3c0-.8-1.2-1.4-3.2-1.8"/></svg></button><button data-m="regles" aria-label="Règles"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5c-2.6-1.9-6-2.5-10.5-2v17.5c4.5-.5 7.9.1 10.5 2 2.6-1.9 6-2.5 10.5-2V10.5c-4.5-.5-7.9.1-10.5 2z"/><path d="M20 12.5V30"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Quitter la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
 </div>
 <div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div></div>
 <div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div></div>
@@ -1540,6 +1540,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div class="shh"><h2 id="penH">Pénalité</h2><button id="penX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
 </div></div>
+<div id="regDlg" class="dlg" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="regH"><div class="shh"><button id="rgX" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div></div>
 <div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <button id="sxMenu" type="button"><span>Reprendre plus tard</span></button>
  <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button></div></div>
@@ -3271,7 +3272,7 @@ function avant(){const n=curHole(),av=JSON.stringify(shotsOf(n)),fini=!!(G.done&
 function rouvert(){nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');updateDist();}
 const ANNULER=()=>ttc('défaire','Annuler');
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
-function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
+function enterGame(){setTimeout(()=>import('./regles.js').catch(()=>{}),3000);G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
   ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
@@ -3279,7 +3280,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
   if(!GLIDE||old===undefined||+old===+v||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=`${w} ${v}`;return;}
   const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
   const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
-function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
+function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('regDlg').hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
@@ -3662,7 +3663,7 @@ function menuPartie(open){open=open===undefined?gMenu.hidden:open;if(open===!gMe
 function finirIci(){const n=curHole();if(REV||G.done&&G.done[n]||!shotsOf(n).length)return;if(piste.attend){toast(tt('Position GPS pas encore trouvée.'));return;}noteOff();selectShot(-1);document.getElementById('holed').click();aide();}
 bOpt.onclick=()=>{if(VED&&VED.on){VIP.fermer();return;}if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
 gMenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;menuPartie(false);
-  ({pen:()=>penB.click(),fini:finirIci,exit:ouvrirSortie,style:ouvrirStyles,carte:openSheet,mesure:()=>MES.on?mesClose():mesOpen(),rep:()=>repEnter(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
+  ({pen:()=>penB.click(),fini:finirIci,regles:ouvrirRegles,exit:ouvrirSortie,style:ouvrirStyles,carte:openSheet,mesure:()=>MES.on?mesClose():mesOpen(),rep:()=>repEnter(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
 // toucher ailleurs (la carte) : le menu se referme, et ce toucher ne fait rien d'autre
 addEventListener('pointerdown',e=>{if(gMenu.hidden||gMenu.classList.contains('out')||e.target.closest('#gMenu,#bOpt'))return;menuPartie(false);menuAvale=true;e.preventDefault();e.stopPropagation();},true);
 for(const ev of ['pointerup','click'])addEventListener(ev,e=>{if(!menuAvale)return;e.preventDefault();e.stopPropagation();if(ev==='click')menuAvale=false;},true);
@@ -3679,6 +3680,8 @@ document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=n
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
 /* B (19 déc.) · le style de la carte, dans le menu « ··· » : les quatre styles en vignettes ; toucher un style le met tout de suite */
 const stySh=document.getElementById('stySh');
+// les Règles de golf (regles.js) : demandées dès que la partie s'ouvre, pour être là sans réseau au milieu du parcours
+function ouvrirRegles(){noteOff();selectShot(-1);import('./regles.js').then(m=>m.ouvrir()).catch(()=>toast(tt('Les règles s’ouvriront au retour du réseau.')));}
 async function ouvrirStyles(){if(!CARTE)return;const {STYLES}=await import('./styles.js');const cur=CARTE.style;
   stySh.querySelector('.styG').innerHTML=STYLES.map(s=>`<button type="button" class="styC" data-s="${s.id}" aria-pressed="${s.id===cur}"><span class="styI"><img src="img/styles/${s.id}.jpg" alt="" width="164" height="118"></span><b>${s.nom}</b></button>`).join('');
   stySh.hidden=false;}
