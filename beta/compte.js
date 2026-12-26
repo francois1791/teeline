@@ -1,7 +1,7 @@
 // Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
 // Une fois connecté, « Profil » ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
 // On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
-// La bienvenue du premier lancement (bienvenue) est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
+// La bienvenue (bienvenue), montrée à chaque lancement tant que personne n'est connecté, est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
 // On passe d'une page à l'autre sans quitter ce trait (changer) ; les gestes sont dans fil.js.
 // Les parties et les statistiques sont ailleurs : « Statistiques », sur l'accueil (membre.js).
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
@@ -20,7 +20,7 @@ const POM=APPLE||!!window.TeeTel?.apple;
 const CONTACT='mailto:contact@teeline.eu?subject=';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
 // la vue affichée : '' les réglages, aff (l'affichage), lg (la langue), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
-// direct : « Devenir membre » ouverte sans passer par les réglages ; bv : premier lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
+// direct : « Devenir membre » ouverte sans passer par les réglages ; bv : la bienvenue du lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
 let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
 const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
@@ -315,10 +315,15 @@ function arriver(delai){const x=$('accMoi'),p=x.querySelector('.hPt'),d=point().
   chevron(x,delai+780);}
 const chevron=(x,delai)=>{try{x.animate([{opacity:0,transform:'translateX(-10px) rotate(45deg)'},{opacity:1,transform:'rotate(45deg)'}],{duration:420,delay:delai,easing:'ease-out',fill:'backwards',pseudoElement:'::after'});}catch(e){}};
 
-/* ---------- la bienvenue, au premier lancement ---------- */
-// à montrer ? une seule fois, à quelqu'un qui n'est pas connecté. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
+/* ---------- la bienvenue, à chaque lancement sans compte ---------- */
+// à montrer ? à chaque lancement de l'app, tant que personne n'est connecté (demande de François, 26 déc. ; avant : une seule fois, au premier lancement).
+// Un lancement, pas un rechargement : tee.lance vit dans la mémoire de l'onglet, vide quand l'app s'ouvre. Il est posé dès que le lancement a eu sa réponse
+// (on est entré, ou l'accueil s'est montré sans elle : compte connecté, partie en cours) ; après, la page peut se recharger sans la remontrer.
+// Sans mémoire d'onglet, on retombe sur l'ancienne règle : une seule fois. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
 const rejouer=()=>/[?&]bienvenue/.test(location.search);
-export const aAccueillir=()=>ON&&(rejouer()||!retenu('tee.bienvenue')&&!retenu('tee.membre')&&!fromLink&&!hasSession()&&!profilLocal());
+const LANCE='tee.lance',lancement=()=>{try{return !sessionStorage.getItem(LANCE);}catch(e){return !retenu('tee.bienvenue');}};
+export const lance=()=>{try{sessionStorage.setItem(LANCE,'1');}catch(e){}};
+export const aAccueillir=()=>ON&&(rejouer()||lancement()&&!fromLink&&!hasSession()&&!profilLocal());
 /* Elle s'ouvre par-dessus l'accueil déjà dessiné : le trait se tire, le point le descend, le titre sort du point, puis les boutons */
 export function bienvenue(){
   const a=$('acc');bv=true;rejeu=rejouer();direct=false;view='bv';msg='';a.classList.add('bv');draw();a.hidden=false;a.scrollTop=0;if(calme())return;
@@ -331,7 +336,7 @@ export function bienvenue(){
 /* Le choix est fait (compte ou pas) : la page rentre dans le trait, le logo va à sa place, en haut, le point descend jusqu'au premier mot de l'accueil, et les mots sortent du trait */
 async function accueillir(){
   const a=$('acc'),pk=$('pick'),n=++pas;if(a.classList.contains('part'))return;a.classList.add('part');$('accBody').classList.remove('busy');
-  if(!retenu('tee.bienvenue'))retenir('tee.bienvenue','1');
+  if(!retenu('tee.bienvenue'))retenir('tee.bienvenue','1');lance();
   if(rejouer()){retenir('tee.bienvenue','1');history.replaceState(history.state,'',location.pathname);}
   rejeu=false;dispatchEvent(new Event('tee:accueil')); // dessous, l'accueil se redessine : Découvrir d'abord, et Statistiques si on vient de se connecter
   const fin=()=>{a.hidden=true;a.classList.remove('part','bv','glis');bv=false;view='';pk.classList.remove('attend');X.forEach(x=>x.cancel());},X=[],but=pk.querySelector('.hLi .hPt.on');
@@ -372,7 +377,7 @@ function glisser(entre,fin){
     const B=[{opacity:0,transform:de(48)},{opacity:1,transform:'none'}];if(entre||!enMain())[...pied.children].forEach((e,k)=>ruban.push(entre?e.animate(B,{duration:560,delay:520+k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}):e.animate([...B].reverse(),{duration:240,delay:k*25,easing:'ease-in',fill:'forwards'})));}
   if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
-// connecté : « Profil » arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
+// connecté : « Profil » arrive sur le trait des réglages ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
 function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);arrive=false;clearInterval(tick);clearInterval(demoT);
@@ -437,7 +442,7 @@ function brancher(b){
     if(window.TeeTel?.apple){const r=await TeeTel.apple();if(!r)return; // la feuille a été refermée
       const {error}=await c.auth.signInWithIdToken({provider:'apple',token:r.jeton,nonce:r.grain});if(error)throw error;
       rejeu=false;await refresh();await nommer(c);entre();return;}
-    if(bv)retenir('tee.bienvenue','1');const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
+    if(bv){retenir('tee.bienvenue','1');lance();}const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
   on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;await refresh();
     if(view==='face')entre();else{msg=tt('Face ID est activé sur ce téléphone.');good=true;}}));
   on('accLater',plusTard);

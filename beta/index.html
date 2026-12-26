@@ -905,7 +905,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac)}
 #acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
 .accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
-/* La bienvenue (22 déc.), au premier lancement : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
+/* La bienvenue (22 déc.), à chaque lancement sans compte (26 déc. ; avant, au premier seulement) : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
    C'est une page des réglages (v-bv) : la connexion s'écrit ensuite au même endroit. bv : tant qu'on n'est pas entré, pas de croix. */
 #acc.bv #accX,#acc.v-bv .filR,#acc.v-bv .filM{display:none}
 #acc.v-bv .hLn{top:0}
@@ -1573,7 +1573,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite,oublierInvite} from './parties.js';
-import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
+import {ON as COMPTES,aAccueillir,bienvenue,lance} from './compte.js';
 import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
 import './pouce.js'; // le retour du pouce : tirer le trait
 import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
@@ -2524,7 +2524,8 @@ function pickCourse(){return new Promise(res=>{
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
   const e0=history.state&&history.state.d,entree=()=>{
-    if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
+    const bv=aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L));if(!bv)lance(); // ce lancement a eu sa réponse : sans bienvenue (compte connecté, partie en cours), elle ne viendra plus avant le prochain
+    if(bv)bienvenue(); // à chaque lancement sans compte (compte.js) ; l'accueil est déjà prêt dessous
     else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`))el.querySelector(`[data-act="${rouvre}"]`).click();
     else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
     else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
