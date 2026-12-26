@@ -20,15 +20,14 @@ export function setProfilLocal(p){try{p?localStorage.setItem(PK,JSON.stringify(p
 // l'app est gratuite (22 déc.) : tout membre connecté choisit ses clubs ; l'invité (pas de compte, ou connexion anonyme) non
 export const peutChoisirClub=p=>!!p&&!p.anon;
 
-// le sac : les clubs qu'on a, gardés dans ce téléphone (tee.sac) ; sans choix, tous
-export function monSac(){let l=null;try{l=JSON.parse(localStorage.getItem('tee.sac'));}catch(e){}const S=CLUBS.map(c=>c[0]);l=Array.isArray(l)?S.filter(k=>l.includes(k)):[];return l.length?l:S;}
-export function choisirSac(l){try{l.length<CLUBS.length?localStorage.setItem('tee.sac',JSON.stringify(l)):localStorage.removeItem('tee.sac');}catch(e){}}
+// le sac : les clubs qu'on a, gardés dans ce téléphone (tee.sac). Sans choix, quatorze clubs, le maximum de la règle (25 déc., choix de francois ;
+// avant, les dix-huit) : tous sauf le bois 7, les hybrides 3 et 5 et le lob wedge. Un toucher dans « Mon sac » en ajoute ou en retire, sans limite.
+const HORS_SAC=['B7','H3','H5','LW'];
+export function monSac(){let l=null;try{l=JSON.parse(localStorage.getItem('tee.sac'));}catch(e){}const S=CLUBS.map(c=>c[0]);l=Array.isArray(l)?S.filter(k=>l.includes(k)):[];return l.length?l:S.filter(k=>!HORS_SAC.includes(k));}
+export function choisirSac(l){try{localStorage.setItem('tee.sac',JSON.stringify(l));}catch(e){}} // toujours écrit : dix-huit clubs choisis ne doivent pas retomber à quatorze
 
 // parties en attente d'envoi (hors ligne) : { id: {owner, p, c} }
 export const ENVOI='tee.envoi.v1';
 export function enAttente(){try{return JSON.parse(localStorage.getItem(ENVOI))||{};}catch(e){return {};}}
 export function setEnAttente(o){try{localStorage.setItem(ENVOI,JSON.stringify(o));}catch(e){}}
 
-// la couleur de la famille du club : carbone, vert anglais, bleu acier, chrome, bronze, orange Tee Line (adoucis)
-const MATIERE={driver:'#5b5850',bois:'#8fae94',hybride:'#9cb3cc',fer:'#c9cdd1',wedge:'#d8b48c',putter:'#f0a083'};
-export const matiere=code=>MATIERE[CLUB[code]?.leg||'fer'];

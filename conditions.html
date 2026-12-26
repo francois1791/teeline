@@ -16,9 +16,9 @@ pageLangue(l);})();
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif;--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
 html{background:var(--pp);color:var(--ik)}
-body{margin:0 auto;max-width:560px;padding:max(16px,env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
+body{margin:0 auto;max-width:560px;padding:max(16px,env(safe-area-inset-top)) max(24px,calc(24px + env(safe-area-inset-right,0px) - max(0px,50vw - 280px))) calc(40px + env(safe-area-inset-bottom)) max(24px,calc(24px + env(safe-area-inset-left,0px) - max(0px,50vw - 280px)));font:500 16px/1.55 var(--sf)}b{font-weight:600}
 .sub{color:var(--mu);margin:14px 0 18px}
 ul{padding-left:20px}li{margin:4px 0}
 a{color:inherit}
@@ -26,21 +26,21 @@ a{color:inherit}
 .top{display:flex;align-items:center;gap:14px;height:44px;margin:0 0 8px}
 .back{width:44px;height:44px;box-sizing:border-box;flex:none;display:grid;place-items:center;border:1px solid var(--ik);color:var(--mu);text-decoration:none}
 .back:active{background:rgba(43,42,38,.08)}
-h1{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin:0}
+h1{font:500 13px/1 var(--sf);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:0}
 .ess{border:1.5px solid var(--ik);margin:18px 0 22px}
 .ess div{display:flex;gap:14px;padding:14px}.ess div+div{border-top:1px solid var(--ln)}
 .ess i{width:40px;height:40px;flex:none;background:var(--ik);color:var(--pp);display:grid;place-items:center}
 .ess b{display:block;font-size:17px;line-height:1.25}.ess p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.4}
 details{border-bottom:1px solid var(--ln)}
-summary{list-style:none;display:flex;align-items:center;min-height:50px;font-weight:700;font-size:16.5px;cursor:pointer}
+summary{list-style:none;display:flex;align-items:center;min-height:50px;font-weight:600;font-size:16.5px;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
 details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-top:0}
-pre{margin:8px 0 0;padding:12px;border:1px solid var(--ln);font:500 11.5px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu)}
+pre{margin:8px 0 0;padding:12px;border:1px solid var(--ln);font:500 11.5px/1.5 var(--sf);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu)}
 .contact{margin-top:18px;color:var(--mu);font-size:14px}
 /* les autres pages d'information, en bas de chacune */
-.autres{display:flex;flex-wrap:wrap;gap:4px 20px;margin:26px 0 0;padding-top:14px;border-top:1.5px solid var(--ik);font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.autres{display:flex;flex-wrap:wrap;gap:4px 20px;margin:26px 0 0;padding-top:14px;border-top:1.5px solid var(--ik);font:500 10.5px/1 var(--sf);letter-spacing:.08em;text-transform:uppercase}
 .autres a{color:var(--mu);text-decoration:none;padding:10px 0}.autres a[aria-current]{color:var(--ik)}
 @media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>

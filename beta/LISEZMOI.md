@@ -682,3 +682,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Aucun texte nouveau.
   - Essais : `tests/e2e/46-lot-165-trois-corrections-du-controle.spec.mjs`, 19 essais. Sur la v186, 18 échouent ; le dix-neuvième vérifie ce qui ne change pas (la forme serrée). Avec `30`, `39`, `45` et les essais de la liste dans `01`, `17`, `20`, `35`, `37` et `41`, sans rien y changer : 78 essais bons dans Chromium, sur la version fusionnée avec le lot 164. Pas essayé : un vrai iPhone, VoiceOver réel, Safari.
   - Cache v188. App principale pas encore basculée.
+
+- **Bascule du 26 décembre 2026** (demande de francois à 7 h 55 : « Dès que tout est fini tu met a jour teeline.eu/app teeline.eu/beta et l'app xcode ») : la bêta v188 (lots 139 à 165) devient l'app principale, `app.html`, racine v151. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.

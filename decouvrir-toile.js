@@ -5,7 +5,6 @@
 // Le parcours est dessiné en traits depuis nos cartes (decouvrir-carte.js), en mètres : la vue va de l'Europe au trou sans perdre en finesse.
 import {SOL,ARBRES,ARBRES15,RELIEF,TROUS,COTES} from './decouvrir-carte.js';
 export const W=317,HAUT=428,PETIT=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',GRIS='#aaa392',VERT='#3f6b3a',BLEU='#2b64b0',LN='rgba(43,42,38,.28)';
-const SERRE='"IBM Plex Sans Condensed",sans-serif',MONO='"IBM Plex Mono",monospace';
 let c=null; // la toile en cours
 
 /* ---------- le temps ---------- */
@@ -46,7 +45,9 @@ export const trait=(a,b,k=1,{e=1.5,col=IK,tirets}={})=>{if(k<=0)return;c.beginPa
 export const filet=(x,y,w,k=1,col=IK,e=1)=>{c.fillStyle=col;c.fillRect(x,Math.round(y),w*k,e);};
 export const double=(x,y,w,k=1)=>{filet(x,y,w,k);filet(x,y+3,w,k);};
 // f : 1 = les titres (Barlow), 'sf' = ce qui se touche, l'écriture de l'iPhone
-const SYS='-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif',police=(s,w,f)=>f==='sf'?`${w} ${s}px ${SYS}`:`${f?600:w} ${s}px ${f?SERRE:MONO}`;
+const police=(s,w,f)=>`${f&&f!=='sf'?600:w} ${s}px ${TEE_SF}`;
+// la place d'un chiffre du compteur : le plus large des dix, dans l'écriture de cet appareil
+const roue=(s,w,f)=>{c.font=police(s,w,f);return .96*Math.max(...[...'0123456789'].map(d=>c.measureText(d).width));};
 export function mot(x,y,txt,{s=13,col=IK,w=500,f,k=0,r,m}={}){ // y : la ligne d'écriture ; r calé à droite, m centré, k interlettrage
   c.font=police(s,w,f);c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign='left';txt=String(txt);
   if(!k){const l=c.measureText(txt).width;c.fillText(txt,r?x-l:m?x-l/2:x,y);return l;}
@@ -57,7 +58,7 @@ export const large=(txt,{s=13,w=500,f,k=0}={})=>{c.font=police(s,w,f);txt=String
 export function roule(t,E,x,y,o={},d=.42){const s=o.s||13,h=s*1.5;let i=0;while(i+1<E.length&&t>=E[i+1][0])i++;const k=i?va(t,E[i][0],E[i][0]+d):1,g=o.ecrire||mot;
   cadre(o.r?x-W:o.m?x-W/2:x-2,y-s*1.12,W,h,()=>{if(k<1)g(x,y-h*k,E[i-1][1],{...o,...E[i-1][2]});g(x,y+h*(1-k),E[i][1],{...o,...E[i][2]});});}
 // un nombre dont chaque chiffre est une roue, comme un compteur : il s'arrête toujours droit sur un entier, et la retenue entraîne la roue d'à côté
-export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=s*(f?.62:.573),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign=f?'center':'left';c.textBaseline='alphabetic';c.fillStyle=col;const o=f?l/2:0;
+export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=roue(s,w,f),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=col;const o=l/2;
   cadre(x-2,y-s*.86,l*(N+.3)+4,s*1.02,()=>{for(let i=0;i<N;i++){const u=10**(N-1-i),d=Math.floor(n/u)%10,r=n%u===u-1?k:0,vide=u>1&&n<u; // un zéro devant ne s'écrit pas
     if(r<1&&!vide)c.fillText(d,x+o+i*l,y-r*h);if(r>0)c.fillText((d+1)%10,x+o+i*l,y+(1-r)*h);}});return l*N;}
 
@@ -110,21 +111,38 @@ export function capsule(x,y,w,h,N,pos,dessin,r=h/2){const l=(w-4)/N.length;arron
   N.forEach((n,i)=>{const X=x+2+l*(i+.5);dessin?dessin(X,i,n):mot(X,y+h/2+4.7,n,{s:13.5,w:600,f:'sf',m:1});});}
 // l'étiquette du haut, qui se déroule depuis la gauche
 export function etiquette(x,y,L,k=1,h=34){if(k<=0)return;const l=L.map((q,i)=>q.l||(large(q.t,{s:12,w:i?400:600,f:'sf'})+13+(q.rond?13:0))),w=l.reduce((a,b)=>a+b,0)+13;
-  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){rond(g+4.5,y+h/2,4.3,q.rond==='vide'?null:q.rond,q.rond==='vide'?'#8f897b':q.rond,1.4);g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
-export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,'#f7f2e4');for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
+  cadre(x,y,w*k+(k<1?0:1),h,()=>{arrondi(x,y,w*k,h,'#f7f2e4',null,h/2,0);let X=x+3;L.forEach((q,i)=>{let g=X+10;if(q.rond){{const v=q.rond==='vide',o=q.rond==='creux';rond(g+4.5,y+h/2,o?3.9:4.3,v||o?null:q.rond,v?'#8f897b':o?'#d99a2b':q.rond,o?2.2:1.4);};g+=13;}q.dessin?q.dessin(g,y+h/2+3.7):mot(g,y+h/2+4.3,q.t,{s:12,w:i?400:600,f:'sf',col:i?'#57524a':IK});X+=l[i];});});}
+export const BT='#f7f2e4'; // le bouton clair de l'app : crème (--bt)
+// son ombre légère (--ob), pour un bouton de l'accueil ou un titre : ce que f dessine la reçoit
+export const ombre=f=>{const g=toile();g.save();g.shadowColor='rgba(43,42,38,.16)';g.shadowBlur=8;g.shadowOffsetY=1;f();g.restore();};
+export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,BT);for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
-// il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup). note (0 à 1) : « Annuler » prend la place de la piste.
-// monte : le panneau arrive par le bas ; piste : à 0, la distance seule
-export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
+// il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup) : le mot du geste s'écrit alors à côté de la distance.
+// annule (0 à 1) : le coup marqué, le bouton attend au bout et la couleur se vide vers lui (reste, de 1 à 0) ; sa flèche se retourne, la piste écrit « Glisser pour annuler »
+// (lot 164). tab : le tableau de score, à droite de la distance (lot 159) ; le mot du geste prend sa place le temps de se montrer. monte : le panneau arrive par le bas ;
+// piste : à 0, la distance seule
+// le tableau de score : une case par coup jusqu'au par, la noire est le coup à jouer (au-delà du par, sa case est à l'écart), le score de la partie au bout,
+// et dessous ce que vaut le coup à jouer. xd : son bord droit, yb : son bas. k : coups déjà joués au trou
+function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,cz=k+1,ecart=cz>par,o={s:8.3,w:600,f:'sf',k:.05},M=String(m).toUpperCase(), // lot 165 : les mots du tableau à 11 points dans l'app (9,5 avant), soit 8,3 à l'échelle du dessin
+    lc=par*C+(ecart?5+C:0),w=Math.max(lc+Math.max(28,large(sc,{s:10.5,w:600,f:'sf'})+10),large(M,o)+13)+2*e,x=xd-w,y=yb-H1-H2-2*e,X=x+e,Y=y+e;
+  const noire=(q,n)=>{boite(q,Y,C,H1,IK);mot(q+C/2-e/2,Y+H1/2+3.4,n,{s:9.5,w:600,f:'sf',m:1,col:PP});};
+  for(let i=1;i<=par;i++){const q=X+(i-1)*C;if(i===cz)noire(q,i);else mot(q+C/2-e/2,Y+H1/2+3.4,i,{s:9.5,f:'sf',m:1,col:i<cz?IK:MU});boite(q+C-e,Y,e,H1,IK);}
+  if(ecart){const q=X+par*C+5;boite(q-e,Y,e,H1,IK);noire(q,cz);boite(q+C-e,Y,e,H1,IK);}
+  mot((X+lc+xd-e)/2,Y+H1/2+3.8,sc,{s:10.5,w:600,f:'sf',m:1});boite(X,Y+H1,w-2*e,e,IK);mot(X+6,yb-e-4,M,o);boite(x,y,w,H1+H2+2*e,null,IK,e);}
+export function panneau(y,h,val,unite,{gl=0,pres=0,annule=0,reste=1,tab,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
     c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
-    const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});mot(W-18,Y+57,note>.5?titre:T.drapeau,{s:12,f:'sf',r:1,col:note>.5?IK:MU,w:note>.5?600:500});
-    if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1),k=1-note;
-    if(note>0){c.globalAlpha=note;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.save();c.beginPath();c.rect(X,B,L*reste,H);c.clip();arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);c.restore();mot(X+L/2,B+R+5.3,T.annuler,{s:15,w:600,f:'sf',m:1});c.globalAlpha=1;}
-    if(k>0){c.globalAlpha=k;arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
-      const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
-      if(pres<1){c.globalAlpha=k*(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:13.5,f:'sf',m:1,col:MU});}
-      if(pres>0){c.globalAlpha=k*pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
-      c.globalAlpha=k;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const o=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(o+s*p,B+R-5);c.lineTo(o+s*(p+4.5),B+R);c.lineTo(o+s*p,B+R+5);c.stroke();}c.globalAlpha=1;}});c.restore();}
+    const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});const o={s:12,f:'sf',r:1,col:IK,w:600};
+    if(pres>.5&&Math.abs(gl)>.02)mot(W-18,Y+57,gl<0?T.dans:T.encore,{...o,col:gl<0?VERT:IK});
+    else if(tab)tableau(W-18,Y+58,tab);
+    if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1);
+    arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
+    // la couleur : du bouton jusqu'à sa place, ou jusqu'où le compte à rebours l'a vidée. « Glisser pour annuler » s'écrit en gris sur la piste vide, en clair sur la couleur
+    const a=pres>.5?L/2:(L-H+4)*(1-reste),rail=(q,l)=>{c.beginPath();c.roundRect?c.roundRect(q,B,l,H,R):c.rect(q,B,l,H);c.clip();},annuler=col=>{if(annule<=0)return;c.globalAlpha=annule;mot(X+(L-H)/2+4,B+R+4.8,T.annuler,{s:15.2,f:'sf',m:1,col});c.globalAlpha=1;};
+    annuler(MU);
+    if(Math.abs(gl)>.02&&(gl<0||a<x+4)){c.save();rail(X,L);if(gl<0)arrondi(X+x,B,a-x,H,VERT,null,R,0);else{arrondi(X+a,B,x+H-a,H,AC,null,R,0);rail(X+a,L-a);annuler('#fffdf6');}c.restore();}
+    if(pres<1){c.globalAlpha=(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:15.2,f:'sf',m:1,col:MU});}
+    if(pres>0){c.globalAlpha=pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
+    c.globalAlpha=1;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const e=X+4+b/2+x;c.translate(e,B+R);c.rotate(Math.PI*annule);for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(s*p,-5);c.lineTo(s*(p+4.5),0);c.lineTo(s*p,5);c.stroke();}});c.restore();}
 export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
   if(fleche){const X=x+w/2+l/2-24,Y=y+h/2;c.strokeStyle=col;c.lineWidth=1.1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+24,Y);c.moveTo(X+20,Y-4);c.lineTo(X+24,Y);c.lineTo(X+20,Y+4);c.stroke();}};
 export const etoile=(x,y,r,plein,col=AC)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();if(plein>0){c.save();c.clip();c.fillStyle=col;c.fillRect(x-r,y+r-2*r*plein,2*r,2*r);c.restore();}c.strokeStyle=col;c.lineWidth=1.3;c.lineJoin='round';c.stroke();};
@@ -140,7 +158,6 @@ export function projeter(ou,s,calme){
   // une image sautée ne fait pas sauter la scène : le temps n'avance jamais de plus de 50 ms
   const tour=n=>{if(!vit)return;t=(t+Math.min(.05,Math.max(0,(n-avant)/1000)))%s.T;avant=n;image();id=requestAnimationFrame(tour);};
   taille();const ro=window.ResizeObserver?new ResizeObserver(taille):null;if(ro)ro.observe(ou);
-  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('600 19px "IBM Plex Sans Condensed"'),document.fonts.load('500 13px "IBM Plex Mono"'),document.fonts.load('600 13px "IBM Plex Mono"')]).then(image,()=>{});
   return {duree:s.T,aller(v){t=v;image();},jouer(){if(calme||vit)return;vit=true;avant=performance.now();id=requestAnimationFrame(tour);},arreter(){vit=false;cancelAnimationFrame(id);},enlever(){vit=false;cancelAnimationFrame(id);ro&&ro.disconnect();ou.innerHTML='';}};}
 
 // le cadre d'une scène
