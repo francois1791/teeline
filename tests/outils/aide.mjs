@@ -174,7 +174,7 @@ export async function espionGps(page) {
 
 // ---------- Gestes de partie ----------
 // Depuis le 20 décembre (bêta v54), tout le panneau sombre du bas est le bouton :
-// - appui long (0,7 s) = la balle est marquée là où se trouve le joueur ; « 1er coup noté » reste 5 secondes, avec « Annuler » ;
+// - glisser le bouton jusqu'au bout = la balle est marquée là où se trouve le joueur ; pendant 5 secondes, le bouton ramené à sa place annule (lot 164) ;
 // - glisser le panneau vers la gauche découvre le drapeau vert ; le toucher = balle dans le trou ;
 // - un toucher court ne note rien (l'app rappelle le geste).
 // Le point d'appui : le bouton rond de la piste (bêta v153 : on le glisse jusqu'au bout pour marquer).
@@ -206,10 +206,17 @@ export async function rappelDuGeste(page, sansBalle = false) { // sansBalle : GP
   await expect(page.locator('#aideT')).toHaveText(sansBalle ? 'Touche la carte pour placer ta balle.' : 'Arrivé à ta balle, glisse pour marquer le coup.');
   await expect(page.locator('#toast'), 'une seule aide à la fois : pas de second message').toBeHidden();
 }
-// Marquer la balle : le bouton est glissé jusqu'à droite. Tant que « coup noté » est affiché (5 s), « Annuler » prend la place de la piste :
+// Marquer la balle : le bouton est glissé jusqu'à droite. Pendant les 5 secondes d'après, la piste sert à annuler (lot 164) :
 // on attend qu'elle revienne, comme un joueur qui marche jusqu'à sa balle.
 export async function coup(page) {
   await attendrePiste(page); await glisser(page, 340); await page.waitForTimeout(450);
+}
+// Annuler le coup qui vient d'être marqué : pendant le compte à rebours, le bouton est ramené à sa place (loin du drapeau, le début de la piste ; près du drapeau, le milieu).
+export async function annulerCoup(page) {
+  await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); await page.waitForTimeout(350); // le bouton finit d'aller au bout
+  const b = await page.locator('#ball').boundingBox(), k = await page.locator('#ball .mBo').boundingBox(), pres = await page.locator('#gBot').evaluate(e => e.classList.contains('pres'));
+  await glisser(page, (pres ? b.x + (b.width - k.width) / 2 : b.x + (b.height - k.height) / 2) - k.x);
+  await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 1500 }); await page.waitForTimeout(450);
 }
 // Balle dans le trou : près du drapeau, le bouton est glissé à gauche. Loin du drapeau, ce geste n'existe pas : le trou est fini directement.
 export async function dansLeTrou(page) {

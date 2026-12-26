@@ -52,7 +52,7 @@ test('zone à pénalité : un coup de pénalité, puis un drop qui ne compte pas
   expect(await score(page)).toBe(2);
   await expect(page.locator('#ball')).toHaveClass(/\bdrop\b/);
   await aller(page, 2); await coup(page);
-  await expect(page.locator('#remN')).toHaveText('Drop noté');
+  await expect(page.locator('#remDit')).toHaveText('Drop noté');
   expect(await genres(page)).toBe('coup p d');
   expect(await score(page), 'le drop ne compte pas').toBe(2);
   // drop noté au mauvais endroit : on l'efface, l'app le redemande

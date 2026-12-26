@@ -60,7 +60,7 @@ test.describe('navigateur (P-05)', () => {
     await rappelDuGeste(page);
     expect((await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0, 'un toucher court ne note rien').toBe(0);
     await coup(page);
-    await expect(page.locator('#remN')).toHaveText('1er coup noté');
+    await expect(page.locator('#remDit')).toHaveText('1er coup noté');
     await expect.poll(async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0).toBe(1);
     sansErreur(journal);
   });

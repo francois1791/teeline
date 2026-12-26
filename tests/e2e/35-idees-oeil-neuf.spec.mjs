@@ -2,7 +2,7 @@
 // (Adapté au lot 159 : le tableau de score remplace « N coups » et « au drapeau » en partie.)
 // La bienvenue dit « golf », le nombre de coups du trou reste écrit, le mot du geste près du drapeau, le rond « Annuler » qui laisse la piste libre,
 // « Reprendre plus tard », l'étoile de l'écran de départ, le sac de 14 clubs.
-import { test, expect, rapide, CHEMIN, versLatLon, marche, drapeau, gps, menuPartie, glisser, pointPanneau, ouvrirParcours, demarrerPartie, etatPartie, sansBulleAuto, sansErreur } from '../outils/aide.mjs';
+import { test, expect, annulerCoup, rapide, CHEMIN, versLatLon, marche, drapeau, gps, menuPartie, glisser, pointPanneau, ouvrirParcours, demarrerPartie, etatPartie, sansBulleAuto, sansErreur } from '../outils/aide.mjs';
 import { fauxSupabase, connecter } from '../outils/faux-supabase.mjs';
 test.use(rapide);
 const P = marche('phare', 1, 9), PIN = drapeau('phare', 1);
@@ -29,26 +29,19 @@ test.describe('premier lancement', () => {
 
 for (const [l, h] of [[320, 568], [393, 852]]) test.describe(`en partie, ${l} × ${h}`, () => {
   test.use({ viewport: { width: l, height: h } });
-  test('le nombre de coups du trou reste écrit ; le rond « Annuler » laisse la piste libre', async ({ page, journal }) => {
+  test('le nombre de coups du trou reste écrit, même pendant les cinq secondes où le coup s\'annule', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
     await aller(page, P[0]); await expect(page.locator('#gBot')).toHaveClass(/\bsc\b/); // le banc démarre au club-house, hors du trou : le joueur va d'abord au départ
     expect(await noire(page), 'avant le premier coup, la case 1 du tableau est noire (lot 159 : le tableau de score a pris la place de « au drapeau »)').toBe('1');
+    // le coup se marque : le tableau reste et passe tout de suite au coup suivant (lot 164 : le compte à rebours est sur le gros bouton)
     await aller(page, P[3]); await glisser(page, 340); await page.waitForTimeout(600);
-    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); expect(await lu(page, '#remN')).toBe('1er coup noté'); expect(await lu(page, '#remS')).toBe('');
-    const u = page.locator('#undoB'), b = await u.boundingBox(), n = await page.locator('#remN').boundingBox(), v = await page.locator('#remV').boundingBox();
-    expect([Math.round(b.width), Math.round(b.height)], 'un rond de 48 points').toEqual([48, 48]); expect(await u.evaluate(e => getComputedStyle(e).borderRadius)).toBe('50%');
-    await expect(u).toHaveAccessibleName('Annuler'); expect(b.x + b.width, 'le rond reste dans l\'écran').toBeLessThanOrEqual(l);
-    // « coup noté » ne passe ni sur la distance ni sur le rond : à côté sur un grand écran, au-dessus sur un petit
-    expect.soft(n.x, 'après la distance').toBeGreaterThanOrEqual(v.x + v.width - 1); expect.soft(n.x + n.width <= b.x + 1 || n.y + n.height <= b.y + 1, '« coup noté » ne touche pas le rond').toBe(true);
-    expect.soft(await page.locator('#remN').evaluate(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))), '« coup noté » sur une ligne').toBe(1);
-    // la piste est libre : le coup suivant se glisse pendant que « Annuler » est encore là
-    await expect(page.locator('#ball')).toBeVisible(); await aller(page, P[5]); await page.waitForTimeout(700); await glisser(page, 340); await page.waitForTimeout(600);
-    expect(await lu(page, '#remN')).toBe('2e coup noté'); expect(await coups(page), 'deux coups en moins de cinq secondes').toHaveLength(2);
-    await u.click(); await page.waitForTimeout(500);
-    expect(await coups(page), '« Annuler » retire le dernier').toHaveLength(1); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/); await expect(u).toBeHidden();
-    expect(await noire(page), 'un coup joué : la case 2 est noire').toBe('2'); expect(await lu(page, '#remS')).toBe('');
-    // cinq secondes sans y toucher : le rond s'en va seul, le coup reste
-    await glisser(page, 340); await page.waitForTimeout(600); await expect(u).toBeVisible(); await expect(u).toBeHidden({ timeout: 7000 });
+    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); expect(await noire(page), 'la case 2 est déjà noire').toBe('2'); expect(await lu(page, '#remS')).toBe('');
+    await expect(page.locator('#ball .mTx b')).toHaveText('Glisser pour annuler');
+    // ramené à sa place, le coup est retiré
+    await annulerCoup(page); expect(await coups(page), 'le coup est retiré').toHaveLength(0); expect(await noire(page)).toBe('1');
+    // cinq secondes sans y toucher : le bouton revient seul, le coup reste, et le suivant se marque
+    await glisser(page, 340); await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 9000 }); await page.waitForTimeout(450);
+    await aller(page, P[5]); await page.waitForTimeout(700); await glisser(page, 340); await page.waitForTimeout(600);
     expect(await coups(page)).toHaveLength(2); expect(await noire(page), 'deux coups joués : la case 3 est noire').toBe('3');
     const c = await page.locator('#remB').boundingBox(); expect(c.x + c.width, 'le tableau reste dans l\'écran').toBeLessThanOrEqual(l);
     sansErreur(journal);
@@ -58,7 +51,7 @@ for (const [l, h] of [[320, 568], [393, 852]]) test.describe(`en partie, ${l} ×
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
     await aller(page, P[0]); await expect(page.locator('#gBot')).toHaveClass(/\bsc\b/);
     await aller(page, P[4]); await glisser(page, 340);
-    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 9000 }); // « coup noté » s'affiche, puis s'en va : le rond « Annuler » n'est pas encore là tout de suite après le geste
+    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 9000 }); // les cinq secondes où le coup s'annule
     await aller(page, [PIN[0] + 4, PIN[1] + 4]); await expect(page.locator('#gBot')).toHaveClass(/\bpres\b/); await page.waitForTimeout(500);
     expect(await lu(page, '#remG')).toBe(''); expect(await noire(page)).toBe('2');
     const [x, y] = await pointPanneau(page); await page.mouse.move(x, y); await page.mouse.down();

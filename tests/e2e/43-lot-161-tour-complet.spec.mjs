@@ -264,7 +264,7 @@ test('T8 : « 1er coup noté » est donné à une zone d\'annonce, qui se vide a
   await ouvrirParcours(page, ID); await sansBulleAuto(page); await demarrerPartie(page, { trous: 9 });
   const zone = page.locator('#remDit'); await expect(zone).toHaveAttribute('role', 'status'); await expect(zone).toHaveText('');
   await aller(page, P[4]); await coup(page);
-  await expect(zone).toHaveText('1er coup noté'); await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(zone).toHaveText('1er coup noté');
   expect(await zone.evaluate(e => { const r = e.getBoundingClientRect(); return r.width <= 1 && r.height <= 1; }), 'la zone ne se voit pas').toBe(true);
   await expect(zone, 'la note partie, la zone se tait').toHaveText('', { timeout: 9000 });
   sansErreur(journal);

@@ -93,7 +93,7 @@ test('un coup est enregistré à l\'endroit donné par le GPS, et le premier cou
   expect(await notes(), 'rien de noté au départ').toBe(0);
   await gps(page, versLatLon('phare', milieu));
   await coup(page);
-  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(page.locator('#remDit')).toHaveText('1er coup noté');
   await expect.poll(notes).toBe(1);
   const balle = (await etatPartie(page, 'phare')).shots[1][0];
   expect(Math.hypot(balle[0] - milieu[0], balle[1] - milieu[1]), 'position du coup (m)').toBeLessThan(0.5);

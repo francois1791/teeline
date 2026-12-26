@@ -41,7 +41,7 @@ test('rouvert après trois minutes de marche : le coup glissé tout de suite att
   await point(page, P[5], 0, 65); await page.clock.runFor(300); // puis un point très large
   expect(await balles(page), 'rien ne se marque avant un vrai point').toHaveLength(1);
   await point(page, P[7]); await page.clock.runFor(300);
-  await expect(page.locator('#gBot')).toHaveClass(/note/); await expect(page.locator('#remN')).toHaveText('2e coup noté');
+  await expect(page.locator('#gBot')).toHaveClass(/note/); await expect(page.locator('#remDit')).toHaveText('2e coup noté');
   const fin = await balles(page); expect(fin).toHaveLength(2); expect(ecart(fin[1], P[7]), 'balle marquée là où il est (m)').toBeLessThan(1);
   expect(await pale(page)).toBe(false); await expect(page.locator('#remG')).toBeHidden(); await expect(page.locator('#toast')).toBeHidden();
   sansErreur(journal);
@@ -55,6 +55,16 @@ test('rouvert sans GPS : au bout de huit secondes le coup est compté quand mêm
   await expect(page.locator('#toastT')).toContainText('GPS perdu : le coup est noté à ta dernière position');
   expect(ecart((await balles(page))[1], P[4])).toBeLessThan(1); expect(await pale(page)).toBe(true);
   await point(page, P[7]); await page.clock.runFor(300); expect(await pale(page)).toBe(false); expect(await balles(page), 'compté une seule fois').toHaveLength(2);
+  sansErreur(journal);
+});
+
+test('le coup qui attend le GPS s\'oublie en ramenant le bouton ; le coup d\'avant reste', async ({ page, journal }) => {
+  const x = () => page.evaluate(() => document.getElementById('ball').style.getPropertyValue('--x'));
+  await verrouille(page, 180_000); await glisser(page, 260); await page.clock.runFor(500); await expect(page.locator('#remG')).toHaveText('attente du GPS');
+  await glisser(page, -100); await page.clock.runFor(500); expect(await x(), 'ramené à moitié : il repart au bout, et attend toujours').not.toBe('0px'); await expect(page.locator('#remG')).toBeVisible();
+  await glisser(page, -280); await page.clock.runFor(500); expect(await x()).toBe('0px'); await expect(page.locator('#remG')).toBeHidden();
+  await point(page, P[7]); await page.clock.runFor(9_000); expect(await balles(page), 'le GPS répond : rien ne se marque, et le coup d\'avant est toujours là').toHaveLength(1);
+  await glisser(page, 260); await page.clock.runFor(500); expect(await balles(page), 'la piste marque de nouveau').toHaveLength(2);
   sansErreur(journal);
 });
 
@@ -85,7 +95,7 @@ test('au retour, une pénalité ne part pas de l\'ancienne place', async ({ page
 test('rouvert près du drapeau : le coup se marque sur le green, et le bouton passe au milieu', async ({ page, journal }) => {
   await verrouille(page, 180_000); await expect(page.locator('#gBot')).not.toHaveClass(/pres/);
   await glisser(page, 260); await page.clock.runFor(300); await point(page, P[8]); await page.clock.runFor(300);
-  await expect(page.locator('#remN')).toHaveText('2e coup noté'); await expect(page.locator('#remN')).toBeVisible(); await expect(page.locator('#remG')).toBeHidden();
+  await expect(page.locator('#remDit')).toHaveText('2e coup noté'); await expect(page.locator('#gBot')).toHaveClass(/note/); await expect(page.locator('#remG')).toBeHidden();
   await expect(page.locator('#gBot')).toHaveClass(/pres/); const b = await balles(page); expect(b).toHaveLength(2); expect(ecart(b[1], P[8])).toBeLessThan(1);
   sansErreur(journal);
 });

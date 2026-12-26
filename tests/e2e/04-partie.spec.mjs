@@ -2,7 +2,7 @@
 // panneau glissé à gauche puis drapeau vert = balle dans le trou, trou suivant, carte de score, fin de partie.
 // Puis les situations qui cassent les apps : fermeture brutale, appuis répétés, changements de trou rapides,
 // partie de 5 heures, changement de fuseau horaire, perte du réseau.
-import { test, expect, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
+import { test, expect, annulerCoup, sansErreur, ouvrirParcours, demarrerPartie, GOLFS, donnees, versLatLon, marche, gps,
   distanceAffichee, etatPartie, rapide, couperServices, CHEMIN, coup, dansLeTrou, jouerTrou, reprendre, appuiPanneau, glisser, drapeau, sansBulleAuto, rappelDuGeste } from '../outils/aide.mjs';
 
 test.use(rapide);
@@ -80,7 +80,7 @@ test('touchers courts répétés sur le panneau : rien n\'est noté ; un glissé
   expect(await notes(), 'un toucher court ne note rien').toBe(0);
   await expect(page.locator('#aideB'), 'la bulle repart seule').toBeHidden({ timeout: 7000 });
   await coup(page);
-  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(page.locator('#remDit')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);
   // lâché avant le bout, le bouton revient et rien n'est noté
   await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 8000 }); await page.waitForTimeout(450);
@@ -100,18 +100,17 @@ test('« Annuler » juste après un coup noté : le coup est retiré, puis on pe
   await gps(page, versLatLon('phare', marche('phare', 1, 4)[1]));
   const notes = async () => (await etatPartie(page, 'phare'))?.shots?.[1]?.length ?? 0;
   await coup(page);
-  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(page.locator('#remDit')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);
-  await expect(page.locator('#undoB')).toBeVisible();
-  await page.locator('#undoB').click();
+  await annulerCoup(page); // le bouton ramené à sa place pendant le compte à rebours (lot 164)
   await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/);
   expect(await notes(), 'coup retiré').toBe(0);
   expect((await etatPartie(page, 'phare')).strokes[1], 'plus rien dans le compte').toBeFalsy();
   await coup(page);
-  await expect(page.locator('#remN')).toHaveText('1er coup noté');
+  await expect(page.locator('#remDit')).toHaveText('1er coup noté');
   expect(await notes()).toBe(1);
-  // sans « Annuler », le coup reste et le bouton s'efface tout seul
-  await expect(page.locator('#undoB')).toBeHidden({ timeout: 8000 });
+  // sans y toucher, le compte à rebours finit, le bouton revient et le coup reste
+  await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/, { timeout: 8000 });
   expect(await notes()).toBe(1);
   sansErreur(journal);
 });
@@ -126,7 +125,7 @@ test('près du drapeau : le bouton attend au milieu ; lâché avant le bout, rie
   await auDrapeau(page);
   await glisser(page, -70); await page.waitForTimeout(500);
   expect((await etatPartie(page, 'phare')).done?.[1], 'lâché trop tôt : trou pas fini').toBeFalsy();
-  await glisser(page, 340); await expect(page.locator('#remN')).toHaveText('2e coup noté'); await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/);
+  await glisser(page, 340); await expect(page.locator('#remDit')).toHaveText('2e coup noté'); await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/);
   await dansLeTrou(page);
   const G = await etatPartie(page, 'phare');
   expect(G.done?.[1]).toBeTruthy(); expect(G.strokes[1]).toBe(3);

@@ -1,7 +1,7 @@
 // Lot 159 (25 décembre) : le tableau de score à droite de la distance, choisi par francois sur planches (« le panneau complet »).
 // Une case par coup jusqu'au par, la noire est le coup à jouer ; au bout de la ligne le score de la partie ; dessous, ce que vaut le coup à jouer.
 // Il prend la place de « N coups » et de « au drapeau » ; « coup noté », le mot du geste, le GPS et « hors du golf » reprennent la place le temps de se montrer.
-import { test, expect, rapide, CHEMIN, versLatLon, marche, drapeau, trou, gps, glisser, pointPanneau, ouvrirParcours, demarrerPartie, reprendre, dansLeTrou, espionGps, sansBulleAuto, sansErreur } from '../outils/aide.mjs';
+import { test, expect, annulerCoup, rapide, CHEMIN, versLatLon, marche, drapeau, trou, gps, glisser, pointPanneau, ouvrirParcours, demarrerPartie, reprendre, dansLeTrou, espionGps, sansBulleAuto, sansErreur } from '../outils/aide.mjs';
 test.use(rapide);
 const SORTIE = process.env.TEE_PHOTOS, photo = (page, n) => SORTIE ? page.screenshot({ path: `${SORTIE}/${n}.png` }) : null;
 const P = marche('phare', 1, 9), PIN = drapeau('phare', 1);
@@ -40,7 +40,7 @@ for (const [l, h] of [[393, 852], [320, 568]]) test.describe(`${l} × ${h}`, () 
   test.use({ viewport: { width: l, height: h } });
   const serre = l < 350; // écran étroit : le mot seul (« Albatros »), le score de la partie sur la ligne du bas
 
-  test('le tableau prend la place de « au drapeau » ; « coup noté » et « Annuler » le remplacent cinq secondes', async ({ page, journal }) => {
+  test('le tableau prend la place de « au drapeau » et reste à l\'écran quand un coup se marque ou s\'annule', async ({ page, journal }) => {
     await ouvrirParcours(page, 'phare'); await sansBulleAuto(page); await demarrerPartie(page);
     // le banc démarre au club-house : « hors du golf » reste écrit, le tableau attend
     await expect.poll(() => lu(page, '#remS')).toBe('hors du golf'); expect((await tab(page)).vu, 'hors du golf : pas de tableau').toBe(false);
@@ -50,14 +50,12 @@ for (const [l, h] of [[393, 852], [320, 568]]) test.describe(`${l} × ${h}`, () 
     expect(t.mot).toBe('Départ'); expect(t.partie, 'aucun trou fini : un tiret').toBe('—'); expect(t.dit).toBe('Départ');
     expect(await lu(page, '#remS'), '« au drapeau » laisse la place').toBe(''); expect(await lu(page, '#remC')).toBe('');
     expect(t.forme, serre ? 'écran étroit : forme serrée' : 'grand écran : la grande forme').toBe(serre ? 't3 m1 s1' : '');
-    // un coup : « 1er coup noté » et le rond « Annuler » prennent la place
+    // un coup : le tableau reste, et passe tout de suite au coup suivant (lot 164 : le compte à rebours est sur le gros bouton)
     await aller(page, P[3]); await glisser(page, 340); await page.waitForTimeout(600);
-    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); expect(await lu(page, '#remN')).toBe('1er coup noté'); expect((await tab(page)).vu, 'pendant « coup noté », pas de tableau').toBe(false);
-    await expect(page.locator('#undoB')).toBeVisible(); await photo(page, `39-note-${l}`);
-    // « Annuler » : le tableau revient tout de suite, la case 1 est de nouveau noire
-    await page.locator('#undoB').click(); await page.waitForTimeout(500); await expect(page.locator('#gBot')).not.toHaveClass(/\bnote\b/);
-    t = await tab(page); tient(t, l, 'après « Annuler »'); expect(t.cases[0]).toBe('1:c');
-    // le coup est noté pour de bon : cinq secondes plus tard la case 2 est noire, le mot dit ce que vaut le coup
+    await expect(page.locator('#gBot')).toHaveClass(/\bnote\b/); t = await tab(page); tient(t, l, 'pendant le compte à rebours'); expect(t.cases[1]).toBe('2:c'); await photo(page, `39-note-${l}`);
+    // le bouton ramené à sa place : le coup est annulé, la case 1 est de nouveau noire
+    await annulerCoup(page); t = await tab(page); tient(t, l, 'après l\'annulation'); expect(t.cases[0]).toBe('1:c');
+    // le coup est noté pour de bon : la case 2 est noire, le mot dit ce que vaut le coup
     await glisser(page, 340); await page.waitForTimeout(600); await sansNote(page); await page.waitForTimeout(300);
     t = await tab(page); tient(t, l, 'deuxième coup'); await photo(page, `39-coup2-${l}`);
     expect(t.cases).toEqual(['1', '2:c', '3:f', '4:f', '5:f']); expect(t.mot).toBe(serre ? 'Albatros' : 'pour l’albatros'); expect(t.dit).toBe('1 coup, pour l’albatros');

@@ -118,8 +118,9 @@ export const ombre=f=>{const g=toile();g.save();g.shadowColor='rgba(43,42,38,.16
 export const plus=(y=10,k=1)=>{if(k<=0)return;const x=W-46+(1-k)*60;rond(x+17,y+17,17,BT);for(const i of [-1,0,1])rond(x+17+i*5.5,y+17,1.35,IK);};
 // le panneau du bas : la distance, et la piste. gl : où est le bouton, de 0 (il attend) à 1 (au bout, le coup est noté) ; pres : près du drapeau,
 // il attend au milieu (0 à 1), et gl va de -1 (dans le trou) à 1 (encore un coup) : le mot du geste s'écrit alors à côté de la distance.
-// note (0 à 1) : « coup noté » et le rond « Annuler », dont l'anneau se vide (reste, de 1 à 0) ; la piste reste libre. tab : le tableau de score, à droite de la distance
-// (lot 159) ; « coup noté » et le mot du geste prennent sa place le temps de se montrer. monte : le panneau arrive par le bas ; piste : à 0, la distance seule
+// annule (0 à 1) : le coup marqué, le bouton attend au bout et la couleur se vide vers lui (reste, de 1 à 0) ; sa flèche se retourne, la piste écrit « Glisser pour annuler »
+// (lot 164). tab : le tableau de score, à droite de la distance (lot 159) ; le mot du geste prend sa place le temps de se montrer. monte : le panneau arrive par le bas ;
+// piste : à 0, la distance seule
 // le tableau de score : une case par coup jusqu'au par, la noire est le coup à jouer (au-delà du par, sa case est à l'écart), le score de la partie au bout,
 // et dessous ce que vaut le coup à jouer. xd : son bord droit, yb : son bas. k : coups déjà joués au trou
 function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,cz=k+1,ecart=cz>par,o={s:7.2,w:600,f:'sf',k:.11},M=String(m).toUpperCase(),
@@ -128,20 +129,20 @@ function tableau(xd,yb,{k=0,par=4,sc='',mot:m=''}){const C=18,H1=18,H2=15,e=.8,c
   for(let i=1;i<=par;i++){const q=X+(i-1)*C;if(i===cz)noire(q,i);else mot(q+C/2-e/2,Y+H1/2+3.4,i,{s:9.5,f:'sf',m:1,col:i<cz?IK:MU});boite(q+C-e,Y,e,H1,IK);}
   if(ecart){const q=X+par*C+5;boite(q-e,Y,e,H1,IK);noire(q,cz);boite(q+C-e,Y,e,H1,IK);}
   mot((X+lc+xd-e)/2,Y+H1/2+3.8,sc,{s:10.5,w:600,f:'sf',m:1});boite(X,Y+H1,w-2*e,e,IK);mot(X+6,yb-e-4.3,M,o);boite(x,y,w,H1+H2+2*e,null,IK,e);}
-export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,tab,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
+export function panneau(y,h,val,unite,{gl=0,pres=0,annule=0,reste=1,tab,dx=0,monte=1,piste=1,T}={}){c.save();c.translate(dx,0);cadre(0,y-14,W,h+14,()=>{const Y=y+(1-monte)*(h+14);
     c.save();c.shadowColor='rgba(43,42,38,.2)';c.shadowBlur=14;arrondi(0,Y,W,h+40,PP,null,24,0);c.restore();
     const l=compteur(18,Y+58,val,48,IK,600,'sf');mot(18+l+5,Y+58,unite,{s:15,f:'sf',col:MU});const o={s:12,f:'sf',r:1,col:IK,w:600};
-    if(note>.5)mot(W-60,Y+57,titre,o);else if(pres>.5&&Math.abs(gl)>.02)mot(W-18,Y+57,gl<0?T.dans:T.encore,{...o,col:gl<0?VERT:IK});
+    if(pres>.5&&Math.abs(gl)>.02)mot(W-18,Y+57,gl<0?T.dans:T.encore,{...o,col:gl<0?VERT:IK});
     else if(tab)tableau(W-18,Y+58,tab);
-    if(note>0){const x=W-35.5,q=Y+47;c.save();c.globalAlpha=note;rond(x,q,17.5,'rgba(43,42,38,.09)');c.strokeStyle=IK;c.lineJoin=c.lineCap='round';
-      if(reste>0){c.beginPath();c.arc(x,q,16.7,-Math.PI/2,-Math.PI/2+6.2832*reste);c.lineWidth=1.5;c.stroke();}
-      c.translate(x-7.3,q-7.9);c.scale(.61,.61);c.lineWidth=2;c.stroke(P2('annuler','M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3'));c.restore();}
     if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1);
     arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
-    const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
+    // la couleur : du bouton jusqu'à sa place, ou jusqu'où le compte à rebours l'a vidée. « Glisser pour annuler » s'écrit en gris sur la piste vide, en clair sur la couleur
+    const a=pres>.5?L/2:(L-H+4)*(1-reste),rail=(q,l)=>{c.beginPath();c.roundRect?c.roundRect(q,B,l,H,R):c.rect(q,B,l,H);c.clip();},annuler=col=>{if(annule<=0)return;c.globalAlpha=annule;mot(X+(L-H)/2+4,B+R+4.8,T.annuler,{s:15.2,f:'sf',m:1,col});c.globalAlpha=1;};
+    annuler(MU);
+    if(Math.abs(gl)>.02&&(gl<0||a<x+4)){c.save();rail(X,L);if(gl<0)arrondi(X+x,B,a-x,H,VERT,null,R,0);else{arrondi(X+a,B,x+H-a,H,AC,null,R,0);rail(X+a,L-a);annuler('#fffdf6');}c.restore();}
     if(pres<1){c.globalAlpha=(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:15.2,f:'sf',m:1,col:MU});}
     if(pres>0){c.globalAlpha=pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
-    c.globalAlpha=1;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const e=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(e+s*p,B+R-5);c.lineTo(e+s*(p+4.5),B+R);c.lineTo(e+s*p,B+R+5);c.stroke();}});c.restore();}
+    c.globalAlpha=1;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const e=X+4+b/2+x;c.translate(e,B+R);c.rotate(Math.PI*annule);for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(s*p,-5);c.lineTo(s*(p+4.5),0);c.lineTo(s*p,5);c.stroke();}});c.restore();}
 export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
   if(fleche){const X=x+w/2+l/2-24,Y=y+h/2;c.strokeStyle=col;c.lineWidth=1.1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+24,Y);c.moveTo(X+20,Y-4);c.lineTo(X+24,Y);c.lineTo(X+20,Y+4);c.stroke();}};
 export const etoile=(x,y,r,plein,col=AC)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();if(plein>0){c.save();c.clip();c.fillStyle=col;c.fillRect(x-r,y+r-2*r*plein,2*r,2*r);c.restore();}c.strokeStyle=col;c.lineWidth=1.3;c.lineJoin='round';c.stroke();};

@@ -27,7 +27,7 @@ for (const [id, c] of Object.entries(catalogue())) {
     await expect.poll(async () => Math.abs(await distanceAffichee(page) - vrai), { message: `distance au drapeau, ${Math.round(vrai)} m en vrai`, timeout: 8000 })
       .toBeLessThanOrEqual(1);
     await coup(page);
-    await expect(page.locator('#remN')).toHaveText('1er coup noté');
+    await expect(page.locator('#remDit')).toHaveText('1er coup noté');
     expect((await etatPartie(page, id))?.shots?.[1]?.length ?? 0, 'balle marquée').toBe(1);
     sansErreur(journal);
   });
