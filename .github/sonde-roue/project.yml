@@ -1,0 +1,8 @@
+name: Essai
+options: { bundleIdPrefix: fr.fls.essaiui, deploymentTarget: { iOS: "17.0" } }
+settings: { base: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGN_IDENTITY: "-", SWIFT_VERSION: "5.0" } }
+targets:
+  Hote: { type: application, platform: iOS, sources: [Hote] }
+  EssaiUI: { type: bundle.ui-testing, platform: iOS, sources: [EssaiUI], dependencies: [{ target: Hote }] }
+schemes:
+  Essai: { build: { targets: { Hote: all, EssaiUI: [test] } }, test: { targets: [EssaiUI] } }
