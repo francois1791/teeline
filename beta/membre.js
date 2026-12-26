@@ -255,7 +255,7 @@ function dessiner(ids,garde,joue){
   const cle=garde&&garde.dataset.a?`[data-a="${garde.dataset.a}"][data-v="${garde.dataset.v||''}"]`:'',av=garde?garde.getBoundingClientRect().top:0;
   if(!D.parties.length){vide(d);return;}
   if(!$('mb-sc'))d.querySelector('.mbC0').innerHTML=(D.exemple?`<p class="mbT mbX"><span>${D.exemple.parties.length?tt('Exemple'):tt('Exemple au hasard')}</span><button type="button" class="mbLk" data-a="exemple">${tt('Un autre')}</button>${D.exemple.parties.length?`<button type="button" class="mbLk" data-a="reel">${tt('Mes parties')}</button>`:''}</p>`:D.reseau?'':`<p class="mbV">${tt('Pas de réseau : des parties peuvent manquer.')}</p>`)+'<section id="mb-sc"></section>'
-    +SUJETS().map(([k,t])=>{const o=V.ouv.includes(k);return `<section class="mbSu"><button type="button" class="mbSt" data-a="sujet" data-v="${k}" aria-expanded="${o}" aria-controls="mb-${k}"><i></i><span>${t}</span>${CHB}</button><div class="mbCt${o?' o':''}"${o?' style="height:auto"':''}><div id="mb-${k}"></div></div></section>`;}).join('');
+    +SUJETS().map(([k,t])=>{const o=V.ouv.includes(k);return `<section class="mbSu"><button type="button" class="mbSt" data-a="sujet" data-v="${k}" aria-expanded="${o}" aria-controls="mb-${k}"><i></i><span>${t}</span></button><div class="mbCt${o?' o':''}"${o?' style="height:auto"':''}><div id="mb-${k}"></div></div></section>`;}).join('');
   const v=vue();for(const k of ids||Object.keys(BLOCS)){const e=$('mb-'+k);if(!e)continue;if(k!=='sc')e.closest('.mbSu').hidden=!!RIEN[k]?.(v);
     if(k!=='sc'&&!V.ouv.includes(k)){e.innerHTML='';continue;} // un sujet fermé se dessine quand on l'ouvre
     try{e.innerHTML=BLOCS[k](v);if(k==='tr')brancherLigne();if(k==='pa')brancherHeures(joue);}catch(x){e.innerHTML='';console.error(x);}}
@@ -366,7 +366,7 @@ export function ouvrir(net){
   style();let d=page();if(!d){d=document.createElement('div');d.id='pickMb';d.className='hAll hMb';d.hidden=true;$('pickAll').after(d);brancher(d);}
   net=net===true;
   ouvrirPage(motAccueil(),net,()=>{pk.classList.add('all');d.hidden=false;pk.scrollTop=0;dispatchEvent(new Event('tee:accueil'));const y=net?retrouver():0;
-    d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<button type="button" class="hAllX hTi" data-a="retour" aria-label="${tt('Statistiques')} · ${tt('Retour')}"><i class="hPt on"></i><span>${tt('Statistiques')}</span></button><div class="mbC0">${D?'':ATTENTE()}</div>`;
+    d.innerHTML=`${fleche(tt('Accueil'),' data-a="retour"')}<h1 class="hTi"><i class="hPt on"></i><span>${tt('Statistiques')}</span></h1><div class="mbC0">${D?'':ATTENTE()}</div>`;
     if(D){dessiner();if(y)pk.scrollTop=y;}relire(y);return d;},
     ms=>{arrive=performance.now()+ms;entrer(d.querySelector('.mbC0'));});}
 RENTRE.pickMb=()=>page().querySelector('.mbC0').children;
@@ -407,10 +407,13 @@ function style(){
 .mbGl{position:relative;overflow:hidden;clip-path:inset(0 0 0 1px)}.home .hMb .mbGl .mbR{position:relative;z-index:1;background:linear-gradient(90deg,transparent 1px,var(--pp) 1px);touch-action:pan-y}.home .hMb .mbGl .mbR:active{background:linear-gradient(90deg,transparent 1px,#e3dac6 1px)}
 .home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:none;color:#fff}.home .hMb .mbGl.gl .mbEf{background:var(--rg)}
 .hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
-/* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert */
+/* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert. Lot 162 (26 déc., demande de francois : « les boutons pour les catégories
+   comme tous les autres menus ») : chaque sujet est un bouton resserré sur son mot, crème avec son ombre légère, le dessin des catégories de Découvrir ; comme elles
+   il s'ouvre sur place, et son point dit s'il est ouvert : plus de flèche au bout de la ligne. Toute la ligne se touche, comme avant. */
 .mbSu{position:relative}#mb-sc+.mbSu{margin-top:30px}
-.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;font:600 24px/1.1 var(--sf)}
-.mbSt span{transition:opacity .2s}.mbSt:active span{opacity:.55}.hMb .mbSt .ch{width:18px;height:18px;stroke-width:2;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:0;padding:7px 0;align-items:center;font:600 calc(var(--tB) - 1px)/52px var(--sf)}
+.hMb .mbSt>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
+.hMb .mbSt:active>span{background:var(--ba)}.home .hMb .mbSt:focus-visible{outline:0}.hMb .mbSt:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
 .mbSt i{position:absolute;left:-25.5px;top:50%;box-sizing:border-box;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pp);border:1px solid var(--ik);transition:background .25s,border-color .25s,transform .3s}
 .mbSt[aria-expanded="true"] i{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
 .mbCt{height:0;overflow:hidden;visibility:hidden;margin:0 -24px 0 -32px;padding:0 24px 0 32px}.mbCt.o{visibility:visible}.mbCt>div{padding:2px 0 26px;opacity:0;transition:opacity .28s}.mbCt.o>div{opacity:1}

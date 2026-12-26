@@ -54,7 +54,12 @@ const lacherX=g=>{g.X.forEach(({a})=>a.cancel());g.X=[];};
 let g=null,muet=0; // g : le geste en cours ; muet : jusqu'à quand un clic ne compte pas (à la souris, lâcher en ferait un)
 function prendre(e){
   g.pris=true;g.T=trait(g.q);g.X=[];g.p=0;g.cran=false;g.net=calme();if(g.net)return;
-  corde(g.T);const H=innerHeight,L=g.q.lignes?[...g.q.lignes()].filter(x=>{const r=x&&R(x);return r&&r.height&&r.bottom>0&&r.top<H;}):[];
+  // page descendue, corde partie du rond : le titre est sous le fondu du haut de page, ou entamé par lui. Il rentre avec les lignes, son point avec lui,
+  // comme quand on touche le rond (fermerPage, « loin ») ; resté seul, il laissait son ombre sous le fondu pendant tout le geste (contrôle design, 26 déc.).
+  // Dans les réglages, la page donne parfois déjà son titre parmi ses lignes (RENTRE.acc) : on ne le prend pas deux fois
+  const ti=!g.T.pt&&g.q.page&&g.q.page.closest('.desc')&&g.q.page.querySelector('.hTi,#accTl'),li=g.q.lignes?[...g.q.lignes()]:[];
+  if(ti&&g.q.lignes&&!li.some(x=>x&&ti.contains(x)))li.push(ti);
+  corde(g.T);const H=innerHeight,L=li.filter(x=>{const r=x&&R(x);return r&&r.height&&r.bottom>0&&r.top<H;});
   g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page&&!(g.q.reste&&g.q.reste())?replier(g.q.page,0,{logo:!$('pick').hidden}):[]).map(a=>({a,e:0}))];
   g.X.forEach(({a})=>a.pause());}
 function dessiner(){if(!g||!g.pris)return;g.im=0;const dx=Math.max(0,g.dx-PRIS),c=g.cran?g.dx>CRAN-16:g.dx>=CRAN; // une marge : au bord du cran, la corde n'hésite pas
