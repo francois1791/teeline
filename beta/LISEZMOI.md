@@ -582,3 +582,10 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - VoiceOver le lit d'une phrase : « 2 coups, pour le birdie, Score +2 ».
   - « Découvrir » suit : texte de « Lire l'écran de jeu » ; dessins `ecran`, `coup`, `finir` et `penalites` (`tableau()` dans decouvrir-toile.js).
   - Cache v175. App principale pas encore basculée.
+- **Lot 160 · Le téléphone rouvert entre deux coups** (26 décembre 2026)
+  - Téléphone verrouillé, ou autre app devant : le GPS s'arrête et le joueur marche. Rouvert, l'app ne connaissait que l'ancienne place : un coup glissé tout de suite s'y marquait sans rien dire (164 m d'écart dans l'essai).
+  - Au retour (`visibilitychange`, dernier point vieux de plus de 5 secondes), `reveil` retient l'heure : la distance pâlit (classe `perdu` de `#remV`, sans écrire « GPS perdu ») et le rond du GPS se vide, jusqu'au premier bon point d'après le retour.
+  - Un coup glissé pendant cet instant attend (`piste.attend`) : le bouton reste au bout de la piste, « attente du GPS » s'écrit à côté de la distance, puis la balle se marque d'elle-même à la vraie place (`piste.reprend`). Sans point en huit secondes, ou si le téléphone est reverrouillé, le coup est compté à la dernière place connue, avec la phrase qui existait déjà (« GPS perdu : le coup est noté à ta dernière position… »).
+  - L'iPhone redonne d'abord le dernier point qu'il connaît : `ok` (startGps) écarte pendant 6 secondes un point d'avant le retour, et pendant 4 secondes un point bien moins précis que le précédent.
+  - La zone à pénalité attend aussi le GPS (`needPlayer`). Aucun texte nouveau.
+  - Cache v179 (176 à 178 sont pris par les lots 156 à 158). App principale pas encore basculée.

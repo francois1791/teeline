@@ -2799,7 +2799,7 @@ function updateDist0(){
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){tab(0);sans(tt('Trou fini'));sous(ttn(G.strokes[curHole()],'{n} coup','{n} coups'));updatePlayer();gameCam();return;}
   if(!player.visible||!h){tab(0);sans();return;}
   {rouleau(remV,TeeU.n(metres(pinOf(h),[P.x,P.z])));
-   const perdu=mode==='game'&&gpsPerdu&&!demoOn&&!REV;remV.classList.toggle('perdu',perdu);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);
+   const jeu=mode==='game'&&!demoOn&&!REV,perdu=jeu&&gpsPerdu;remV.classList.toggle('perdu',perdu||jeu&&!!reveil);sous(raison||(perdu?tt('GPS perdu'):onHole()?tt('au drapeau'):tt('hors du golf')),raison||perdu);
    tab(mode==='game'&&G&&!REV&&!raison&&!perdu&&onHole()&&tabPlace());}
   updatePlayer();if(mode==='game')gameCam();
 }
@@ -2807,7 +2807,10 @@ let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquo
 // auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
 function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
-function perdreGps(){if(gpsPerdu||demoOn)return;gpsPerdu=true;gpsAcc=null;gpsCell('');if(mode==='game')updateDist();}
+/* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
+   la distance pâlit, et un coup glissé dans cet instant attend (piste.attend) au lieu de se marquer à l'ancienne place */
+let reveil=0;
+function perdreGps(){reveil=0;if(!gpsPerdu&&!demoOn){gpsPerdu=true;gpsAcc=null;gpsCell('');if(mode==='game')updateDist();}piste.reprend();}
 /* app iPhone, GPS refusé ou coupé : un toucher court sur la raison (« GPS refusé · réglages ») ouvre les réglages de Tee Line.
    La raison ne prend les touchers que dans ce cas (#remS.gpsReg). */
 function reglagesGps(e){if(!(gpsReg&&demoOn&&mode==='game'&&!REV&&window.TeeGeo&&window.TeeGeo.reglages))return false;
@@ -2825,24 +2828,36 @@ function startGps(){
     if(accuracy>500){if(!gpsFix){demoOn=true;gpsAcc=null;gpsRaison=tt('GPS approximatif');gpsReg=false;gpsCell('demo');if(mode==='game')updateDist();}return;}
     // juste après le réveil du téléphone, un point bien moins précis que le précédent : on garde le précédent quelques secondes
     if(gpsFix&&gpsAcc!=null&&Date.now()-gpsFix<10000&&accuracy>Math.max(25,gpsAcc*3))return;
+    // au retour dans l'app, iOS redonne d'abord le dernier point qu'il connaît (d'avant la marche), puis souvent un point très large : le bon les suit de peu
+    if(reveil){const t=Date.now()-reveil;if(t<6000&&pos.timestamp<reveil-5000||t<4000&&accuracy>Math.max(25,(gpsAcc||0)*3))return;}
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
     if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
-    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();return;}
-    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);
+    reveil=0;
+    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
+    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
+    if(reveil&&err.code!==1)return; // le GPS se remet en route : on lui laisse ses huit secondes
     // signal perdu en cours de route (sous les arbres, téléphone en poche) : on garde la dernière position, sans passer en démo,
     // sinon un simple toucher sur la carte déplacerait la balle
     if(gpsFix&&err.code!==1){gpsAcc=null;gpsCell('');perdreGps();return;}
+    reveil=0;
     if(err.code===1)demo(err.coupee?tt('GPS coupé'):tt('GPS refusé'),GEO.natif);
     else demo(tt('GPS indisponible'));
+    piste.reprend();
   };
   try{GEO.suivre(ok,ko,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});}
   catch(e){demo(tt('GPS indisponible'));return;}
   // le téléphone ne prévient pas toujours qu'il a perdu le signal : sans point depuis 30 secondes, on lui en demande un ; s'il n'en a pas, on le dit
-  let demande=false;setInterval(()=>{if(demande||gpsPerdu||demoOn||!gpsFix||mode!=='game'||REV||document.hidden||Date.now()-gpsFix<30000)return;demande=true;
-    GEO.une(p=>{demande=false;ok(p);if(Date.now()-gpsFix>=30000)perdreGps();},()=>{demande=false;if(!document.hidden&&Date.now()-gpsFix>=30000)perdreGps();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});},5000);
+  let demande=false;setInterval(()=>{if(demande||gpsPerdu||demoOn||!gpsFix||mode!=='game'||REV||document.hidden||reveil||Date.now()-gpsFix<30000)return;demande=true;
+    const muet=()=>{if(!document.hidden&&!reveil&&Date.now()-gpsFix>=30000)perdreGps();};
+    GEO.une(p=>{demande=false;ok(p);muet();},()=>{demande=false;muet();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});},5000);
+  // retour dans l'app : on demande un point tout de suite ; s'il n'en vient aucun en huit secondes, « GPS perdu ». Reparti avec un coup en attente : il est compté, à la dernière place connue
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(piste.attend)perdreGps();return;}
+    if(demoOn||!gpsFix||Date.now()-gpsFix<5000)return;
+    const t=reveil=Date.now();gpsCell('');if(mode==='game')updateDist();
+    GEO.une(ok,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:8000});setTimeout(()=>{if(reveil===t)perdreGps();},8000);});
 }
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 /* carte de partie : glisser (un doigt) ou deux doigts pour déplacer et zoomer ; un appui court reste un appui */
@@ -3208,7 +3223,7 @@ addEventListener('tee:unite',()=>{const r=document.getElementById('remV');r.inne
 function aideLu(){try{return Object.assign({m:0,f:0},JSON.parse(localStorage.getItem('tee.aideCoup')||'{}'));}catch(e){return{m:0,f:0};}}
 function aidePlus(k){const a=aideLu();a[k]++;try{localStorage.setItem('tee.aideCoup',JSON.stringify(a));}catch(e){}}
 function aide(){piste.maj();const el=document.getElementById('aideB');let k='';const force=(aide.force||0)>Date.now();
-  if(mode==='game'&&G&&!REV){const n=curHole(),h=holeBy(n);
+  if(mode==='game'&&G&&!REV&&!piste.attend){const n=curHole(),h=holeBy(n);
     if(h&&!(G.done&&G.done[n])){
       if(demoOn&&!player.visible)k='d'; // GPS refusé, partie reprise : aucune balle sur la carte, on dit quoi faire jusqu'à ce qu'elle soit posée
       else if(force)k=piste.pres?'f':'m';
@@ -3218,7 +3233,7 @@ function aide(){piste.maj();const el=document.getElementById('aideB');let k='';c
   if(k)document.getElementById('aideT').textContent=k==='d'?tt('Touche la carte pour placer ta balle.'):k==='f'?tt('À gauche, la balle est dans le trou. À droite, encore un coup.'):tt('Arrivé à ta balle, glisse pour marquer le coup.');
   if(k){el.className=force?k+' v':k;el.hidden=false;}else teeEfface(el);} // v : demandée d'un toucher sur le bouton, elle se montre même pendant « coup noté »
 function noteOff(){if(noteOff.f)noteOff.f();}
-const piste={pres:false,maj(){}};
+const piste={pres:false,attend:0,maj(){},reprend(){}};
 {const $=i=>document.getElementById(i),gb=$('gBot'),undoB=$('undoB'),remN=$('remN'),remG=$('remG'),BOUT=.82;
  let x=0,x0=0,xd=0,act=false,passe=0,occupe=false,tNote=0,tGo=0,snap=null,sens='';
  const large=()=>Math.max(0,ballB.clientWidth-68),centre=()=>piste.pres?large()/2:0,part=()=>(x-centre())/((piste.pres?large()/2:large())||1);
@@ -3234,9 +3249,11 @@ const piste={pres:false,maj(){}};
  piste.maj=()=>{if(act||occupe||mode!=='game'||!G)return;const p=proche();if(p===piste.pres)return;piste.pres=p;gb.classList.toggle('pres',p);poser(centre(),true);};
  // « Annuler » n'est plus proposé (cinq secondes passées, ou autre chose a changé le trou) ; la piste, elle, ne bouge pas : un coup peut être en train de se glisser
  const finNote=()=>{clearTimeout(tNote);snap=null;gb.classList.remove('note');};
- noteOff.f=()=>{clearTimeout(tGo);finNote();occupe=act=false;piste.maj();poser(centre(),false);};
+ noteOff.f=()=>{clearTimeout(tGo);finNote();piste.attend=0;occupe=act=false;piste.maj();poser(centre(),false);};
  const revient=()=>poser(centre(),true);
- const marque=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
+ const marque=pret=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;
+  // rouvert à l'instant, le GPS n'a pas encore répondu : le bouton reste au bout de la piste, et la balle se marque d'elle-même dès qu'il répond
+  if(reveil){piste.attend=n;occupe=true;lacher();poser(large(),true);sens='a';gb.classList.add('gl');remG.classList.remove('g');remG.textContent=tt('attente du GPS');teeEfface(toastEl);aide();return;}
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
   occupe=true;lacher();poser(large(),true);teeEfface(toastEl);addShot(false); // un message d'avant ne reste pas à côté du coup noté
   if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
@@ -3245,7 +3262,8 @@ const piste={pres:false,maj(){}};
   else if(!demoOn&&gpsPerdu)toast(tt('GPS perdu : le coup est noté à ta dernière position. Touche-le sur la carte pour le déplacer.')); // plus de signal depuis 30 secondes : le joueur a sans doute marché depuis
   // « Annuler » : un rond à côté de « coup noté », son anneau se vide en cinq secondes ; le bouton de la piste revient à sa place, prêt pour le coup suivant
   undoB.innerHTML='<svg class="an" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L5 11l4 4M5.5 11H15a4 4 0 0 1 0 8h-3"/></svg>';undoB.setAttribute('aria-label',ANNULER());
-  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');revient();aide();tNote=setTimeout(()=>{finNote();aide();},5000);},220);};
+  tGo=setTimeout(()=>{occupe=false;gb.classList.add('note');revient();aide();tNote=setTimeout(()=>{finNote();aide();},5000);},pret?0:220);};
+ piste.reprend=()=>{const n=piste.attend;if(!n)return;if(mode==='game'&&G&&!REV&&!demoOn&&curHole()===n)marque(true);else noteOff();};
  const finit=()=>{noteOff();const n=curHole();if(G.done&&G.done[n])return;occupe=true;lacher();poser(0,true);
   tGo=setTimeout(()=>{occupe=false;aidePlus('f');lacher();$('holed').click();noteOff();aide();},200);};
  undoB.onclick=()=>{if(LACHE||!snap)return;const e=snap;noteOff();if(e.n!==curHole()||(G.done&&G.done[e.n]))return;
@@ -3269,7 +3287,7 @@ const piste={pres:false,maj(){}};
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;noteOff();selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)fermerFeuille(penDlg);};
-function needPlayer(){if(player.visible&&onHole())return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
+function needPlayer(){if(player.visible&&onHole()&&!reveil)return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
   const A=lastPos(n);const t=Date.now();sh.push([A[0],A[1],'x',null,t],[A[0],A[1],'p',null,t]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
