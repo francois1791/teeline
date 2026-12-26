@@ -22,6 +22,7 @@ final class Extraits {
         let numero: Int, pic: Float, retard: Double, rotation: Float, swings: Int, continu: Bool, donnees: Data
         let balles: [(t: Double, saut: Float)]   // les frappes dedans (un tapis bien touché compte aussi)
         let decalage: Double                     // heure Unix = instant de la mesure + decalage
+        let mouvement: [Mouv]                    // pour juger ces frappes (Compte.swift)
     }
     private struct Ouvert { var debut: Double, fin: Double, picT: Double, picG: Float, dernierT: Double, dernierG: Float, continu = false }
 
@@ -150,7 +151,7 @@ final class Extraits {
             if vite == Extraits.dureeSwing { swings += 1 }
         }
         return Garde(numero: numero, pic: e.picG, retard: Date().timeIntervalSince1970 - heure, rotation: rotation, swings: swings, continu: e.continu,
-                     donnees: d, balles: frappes(a, m), decalage: decalage)
+                     donnees: d, balles: frappes(a, m), decalage: decalage, mouvement: m)
     }
 
     /// Les frappes d'un extrait. Règle trouvée sur la séance du 24 décembre : 124 balles sur 125, et 2 swings à vide sur 16 (le tapis, sans doute).

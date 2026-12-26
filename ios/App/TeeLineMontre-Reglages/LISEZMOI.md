@@ -34,6 +34,12 @@ Les tests au golf (24 décembre, fiche 3) :
 - le cœur, la boussole, l'altitude et la marche (`Appoint.swift`), écrits dans le journal quand ils changent. Refusés ou absents, la séance continue sans eux.
   Lire le cœur demande une autorisation de plus, une fois, au premier départ.
 
+« Mes balles » (26 décembre au soir, règles 1, figées dans `Compte.swift`) :
+- la montre propose une frappe (la règle de `Extraits.swift`, inchangée), le son décide : balle si son niveau atteint 63 + 10·log10(rotation ÷ 1000), sinon swing d'essai.
+  De 1,5 dB sous ce seuil à 3 dB au-dessus : comptée, « à confirmer ». Sans son : comptée, et l'écran dit que le compte est moins sûr ;
+- l'écran ne montre que le nombre de balles, et −1 / +1 pour corriger. Les putts ne sont pas comptés ;
+- « Mes balles » n'écrit aucun son : il est jugé puis il s'efface. « Mes balles, test » le garde, pour nos vérifications.
+
 Le journal (`journal.csv` : heure, genre, valeurs), ce qui est nouveau :
 
 | Genre | Valeurs |
@@ -42,6 +48,8 @@ Le journal (`journal.csv` : heure, genre, valeurs), ce qui est nouveau :
 | `note` | bloc, numéro de la balle, rang de la réponse (à partir de 1 ; 0 : la dernière réponse est effacée), la réponse, 1 si la fiche demandait un essai avant |
 | `frappe` | numéro de l'extrait, instant, saut entre deux mesures (g) |
 | `son` | rang de la première valeur dans `sons.wav`, nombre de valeurs, instant de la première, valeurs par seconde, la plus forte (32 767 : saturé), instant du premier choc |
+| `compte` | numéro de l'extrait, instant, avis (balle, confirmer, essai, muet), force du bruit (dB), écart au seuil (dB), rotation (°/s) |
+| `correction` | 1 ou -1, le nouveau compte, `ajoutee` ou l'instant de la balle retirée |
 | `coeur` | battements par minute, âge de la mesure (s) |
 | `cap` | la boussole : cap magnétique, cap vrai (négatif : inconnu), précision (degrés), champ x, y, z. Quatre lignes par seconde au plus |
 | `alt` | mètres depuis le départ, pression (kPa) |

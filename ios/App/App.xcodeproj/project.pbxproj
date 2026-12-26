@@ -30,6 +30,7 @@
 		7E11C0082F00000100000001 /* Sons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C01B2F00000100000001 /* Sons.swift */; };
 		7E11C0092F00000100000001 /* Micro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C01C2F00000100000001 /* Micro.swift */; };
 		7E11C00B2F00000100000001 /* Appoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C01E2F00000100000001 /* Appoint.swift */; };
+		7E11C0FB2F00000100000001 /* Compte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0FE2F00000100000001 /* Compte.swift */; };
 		7E11C00A2F00000100000001 /* Faux.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C01D2F00000100000001 /* Faux.swift */; };
 		7E11C0032F00000100000001 /* TeeLineMontreApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E11C0132F00000100000001 /* TeeLineMontreApp.swift */; };
 		7E11C0042F00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7E11C0142F00000100000001 /* Assets.xcassets */; };
@@ -92,6 +93,7 @@
 		7E11C01B2F00000100000001 /* Sons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sons.swift; sourceTree = "<group>"; };
 		7E11C01C2F00000100000001 /* Micro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Micro.swift; sourceTree = "<group>"; };
 		7E11C01E2F00000100000001 /* Appoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Appoint.swift; sourceTree = "<group>"; };
+		7E11C0FE2F00000100000001 /* Compte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compte.swift; sourceTree = "<group>"; };
 		7E11C01D2F00000100000001 /* Faux.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Faux.swift; sourceTree = "<group>"; };
 		7E11C0132F00000100000001 /* TeeLineMontreApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeeLineMontreApp.swift; sourceTree = "<group>"; };
 		7E11C0142F00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -173,6 +175,7 @@
 				7E11C01B2F00000100000001 /* Sons.swift */,
 				7E11C01C2F00000100000001 /* Micro.swift */,
 				7E11C01E2F00000100000001 /* Appoint.swift */,
+				7E11C0FE2F00000100000001 /* Compte.swift */,
 				7E11C01D2F00000100000001 /* Faux.swift */,
 				7E11C0142F00000100000001 /* Assets.xcassets */,
 			);
@@ -329,6 +332,7 @@
 				7E11C0082F00000100000001 /* Sons.swift in Sources */,
 				7E11C0092F00000100000001 /* Micro.swift in Sources */,
 				7E11C00B2F00000100000001 /* Appoint.swift in Sources */,
+				7E11C0FB2F00000100000001 /* Compte.swift in Sources */,
 				7E11C00A2F00000100000001 /* Faux.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -130,6 +130,12 @@ final class Sons {
         return prets
     }
 
+    /// Le son entre deux instants, sans rien garder dans un fichier. « complet » : le micro a fini de le donner.
+    func entre(_ debut: Double, _ fin: Double) -> (son: Morceau?, complet: Bool) {
+        verrou.lock(); defer { verrou.unlock() }
+        return (couper(debut, fin), (recents.last?.fin ?? 0) >= fin)
+    }
+
     private func couper(_ debut: Double, _ fin: Double) -> Morceau? {
         var depart = 0.0, cadence = 0.0, valeurs: [Int16] = []
         for m in recents where m.fin > debut && m.debut < fin {

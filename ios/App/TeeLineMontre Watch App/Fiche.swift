@@ -21,20 +21,29 @@ struct Bloc {
 
     /// « 30 balles » : les clubs proposés, et la série jouée avec l'un d'eux.
     static let clubs = ["Wedge", "Fer 9", "Fer 7", "Hybride", "Driver", "Autre"]
+    static func compte(_ club: String) -> Bloc { Bloc(club: club, quoi: "", combien: "") }
     static func serie(_ club: String) -> Bloc {
         Bloc(club: club, quoi: "", combien: "30 balles", question: "Comment tu l'as touchée ?", reponses: ["Bonne", "Moyenne", "Grattée", "Topée"], but: 30)
     }
 }
 
 enum Seance: String, CaseIterable {
+    case balles, test                         // compter les balles ; « test » garde aussi le son, pour vérifier après
     case serie                                // un seul club, une réponse par balle
     case green, approches, contact, face      // les tests au golf
     case practice, putt, libre                // les trois d'avant
 
-    static let auGolf: [Seance] = [.serie, .approches, .contact, .face, .green, .practice]
+    /// Le joueur choisit un club, puis en change quand il veut : une série par club.
+    var auClub: Bool { self == .serie || compteur }
+    /// On compte les balles, rien d'autre à l'écran.
+    var compteur: Bool { self == .balles || self == .test }
+
+    static let auGolf: [Seance] = [.balles, .test, .serie, .approches, .contact, .face, .green, .practice]
 
     var titre: String {
         switch self {
+        case .balles: return "Mes balles"
+        case .test: return "Mes balles, test"
         case .serie: return "30 balles"
         case .green: return "Putt au golf"
         case .approches: return "Approches"
@@ -54,7 +63,7 @@ enum Seance: String, CaseIterable {
         case .approches, .contact: return 20
         case .face: return 15
         case .putt: return 10
-        case .libre: return 0
+        case .libre, .balles, .test: return 0
         }
     }
 
@@ -141,7 +150,7 @@ enum Seance: String, CaseIterable {
                 maison("Putt de 1 m"), maison("Putt de 2 m"), maison("Le plus long possible chez toi"),
                 Bloc(club: "Pas de putt", quoi: "Marche, ramasse les balles, tape 3 fois dans tes mains", combien: "1 minute")
             ]
-        case .serie, .libre: return []
+        case .serie, .libre, .balles, .test: return []
         }
     }
 

@@ -1,6 +1,6 @@
 // Rejoue des mesures dans Extraits.swift, sur un Mac, sans la montre :
 //   D="ios/App/TeeLineMontre Watch App"
-//   swiftc -O -swift-version 5 "$D/Extraits.swift" "$D/Fiche.swift" "$D/Sons.swift" ios/App/TeeLineMontre-Reglages/essai/main.swift -o /tmp/essai-extraits
+//   swiftc -O -swift-version 5 "$D/Extraits.swift" "$D/Fiche.swift" "$D/Sons.swift" "$D/Compte.swift" ios/App/TeeLineMontre-Reglages/essai/main.swift -o /tmp/essai-extraits
 //   /tmp/essai-extraits [capteurs.bin …]
 // 1. Séances inventées : chaque choc doit se retrouver entier (2,5 s avant, 1,5 s après, sans trou) dans un extrait, quoi qu'il se passe autour,
 //    et quand tout est gardé, aucune mesure ne doit manquer. Un son inventé, dont chaque valeur dit son instant, doit ressortir à la bonne place.
@@ -263,6 +263,32 @@ let ecrit = try Data(contentsOf: wav)
 func n32(_ o: Int) -> UInt32 { ecrit.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: o, as: UInt32.self) } }
 verifier("sons.wav", premierRang == 0 && deuxiemeRang == 3 && ecrit.count == 54 && n32(4) == 46 && n32(24) == 48_000 && n32(40) == 10
     && Array(ecrit[44...]) == [1, 0, 2, 0, 3, 0, 4, 0, 5, 0])
+
+// Compter les balles : le même geste, avec le bruit d'une balle, un bruit qui fait hésiter, celui d'un essai, ou sans micro
+func juger(_ force: Double?, trou: Bool = false) -> Frappe {
+    let t = 100.0, mv: [Extraits.Mouv] = (0..<200).map { (t - 0.8 + Double($0) / 200, [0, 0, 0, 1000 / 57.2958, 0, 0, 1, 0, 0]) }
+    let son = force.map { f in
+        Sons.Morceau(debut: t - 0.3, cadence: cadence, valeurs: (0..<17_280).map { i in
+            let d = Double(i) / cadence - 0.3
+            return trou && d > -0.02 && d < -0.01 ? 0 : Int16((d >= -0.2 ? f * sin(d * 2 * .pi * 1100) : 0) + (i % 2 == 0 ? 3 : -3))
+        })
+    }
+    return Frappe(instant: t, mouvement: mv, son: son)
+}
+func amplitude(_ dB: Double) -> Double { pow(10, (63 + dB) / 20) }
+verifier("compte : le son décide", [10, 1, -1, -5].map { juger(amplitude($0)).avis } == [.balle, .confirmer, .confirmer, .essai]
+    && abs(juger(amplitude(10)).marge! - 10) < 0.3, "· marge \(juger(amplitude(10)).marge!)")
+verifier("compte : la marge figée", Frappe.version == 1 && [-1.51, -1.49, 2.99, 3.01].map { Frappe.avis(niveau: 63 + $0, rotation: 1000) } == [.essai, .confirmer, .confirmer, .balle])
+verifier("compte : sans micro, ou micro troué", juger(nil).avis == .muet && juger(amplitude(10), trou: true).avis == .muet)
+var c = Compte()
+for (t, a) in [(1.0, Frappe.Avis.balle), (2, .essai), (3, .confirmer), (4, .muet)] { c.ajouter(t, a) }
+let avant = (c.total, c.aConfirmer, c.sansSon)
+if case .balle(let t) = c.moins() { verifier("compte : -1 retire celle à confirmer", t == 3 && c.total == 2 && avant == (3, 1, 1)) } else { verifier("compte : -1", false) }
+c.plus(); _ = c.moins(); _ = c.moins(); _ = c.moins(); _ = c.moins()
+verifier("compte : jamais sous zéro", c.total == 0)
+let lignes = ["h,compte,4,1.0,balle,80.1,17.1,1000", "h,compte,5,2.0,essai,50.0,-13.0,1000", "h,compte,6,3.0,confirmer,64.0,1.0,1000", "h,compte,7,4.0,muet,,,1000", "h,correction,1,4,ajoutee", "h,correction,-1,3,ajoutee", "h,correction,-1,2,3.00000"]
+let relu = Compte(journal: lignes.map { $0.split(separator: ",", omittingEmptySubsequences: false) })
+verifier("compte : repris d'après le journal", relu.total == 2 && relu.aConfirmer == 0 && relu.sansSon == 1)
 
 // 2. Vrais fichiers
 for chemin in CommandLine.arguments.dropFirst() {

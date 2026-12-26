@@ -82,7 +82,7 @@ struct EcranEnregistreur: View {
         let nombre = enr.seance.fiche.count, but = enr.ici?.but ?? 0, faites = enr.rangs[enr.bloc]?.count ?? 0
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(enr.seance == .serie ? (enr.ici?.club ?? "Série \(enr.bloc)").uppercased() : nombre == 0 ? "EN MARCHE" : enr.bloc > nombre ? "FINI" : "BLOC \(enr.bloc)/\(nombre)")
+                Text(enr.seance.auClub ? (enr.ici?.club ?? (enr.seance.compteur ? "" : "Série \(enr.bloc)")).uppercased() : nombre == 0 ? "EN MARCHE" : enr.bloc > nombre ? "FINI" : "BLOC \(enr.bloc)/\(nombre)")
                 Spacer()
                 if but > 0 { Text("\(faites)/\(but)").foregroundStyle(.primary) }
                 else if let d = enr.debut { Text(d, style: .timer).multilineTextAlignment(.trailing).frame(width: 78, alignment: .trailing) }
@@ -97,7 +97,9 @@ struct EcranEnregistreur: View {
             }
             if case .coupe = enr.son { Button("Micro coupé, relance-le") { enr.relancerLeSon() }.buttonStyle(Plein(fond: .stop, hauteur: 32, taille: 13)) }
 
-            if enr.seance == .serie {
+            if enr.seance.compteur {
+                balles
+            } else if enr.seance == .serie {
                 serie
             } else if let b = enr.ici {
                 consigne(b)
@@ -110,13 +112,38 @@ struct EcranEnregistreur: View {
             }
         }
 
-        if enr.seance == .serie, faites < but { Button("Changer de club") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)) }
-        etat
-        if enr.bloc > 1 {
+        if enr.seance.compteur ? enr.ici != nil : enr.seance == .serie && faites < but { Button("Changer de club") { enr.changerDeBloc(1) }.buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14)) }
+        if !enr.seance.compteur { etat }
+        if enr.bloc > 1, !enr.seance.compteur {
             Button(enr.seance == .serie ? "Revenir à la série \(enr.bloc - 1)" : "Revenir au bloc \(enr.bloc - 1)") { enr.changerDeBloc(-1) }
                 .buttonStyle(Plein(fond: .discret, hauteur: 36, taille: 14))
         }
         Button("Arrêter") { confirmer = true }.buttonStyle(Plein(fond: .stop))
+    }
+
+    /// « Mes balles » : le nombre de balles, en grand, et de quoi le corriger.
+    @ViewBuilder private var balles: some View {
+        if enr.ici != nil {
+            Text("\(enr.compte.total)").font(.system(size: 76, weight: .semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity).frame(height: 74).accessibilityLabel(compte(enr.compte.total, "balle"))
+            Text(doute).font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
+            HStack(spacing: 4) {
+                Button("−1") { enr.corriger(-1) }.disabled(enr.compte.total == 0).opacity(enr.compte.total == 0 ? 0.4 : 1)
+                Button("+1") { enr.corriger(1) }
+            }
+            .buttonStyle(Plein(fond: .gris, hauteur: 44, taille: 19))
+        } else {
+            Text("Quel club ?").font(.system(size: 18, weight: .semibold))
+            grille(Bloc.clubs, hauteur: 38) { enr.choisir(Bloc.clubs[$0]) }
+        }
+    }
+
+    /// Une seule ligne sous le nombre : le micro manque, ou des balles sont à confirmer. Rien quand tout est sûr.
+    private var doute: String {
+        if case .refuse = enr.son { return "Sans micro, compte moins sûr" }
+        if case .coupe = enr.son { return "Compte moins sûr" }
+        if enr.compte.aConfirmer > 0 { return "\(enr.compte.aConfirmer) à confirmer" }
+        return enr.compte.sansSon > 0 ? "\(enr.compte.sansSon) sans le son, moins sûr" : " "
     }
 
     /// « 30 balles » : d'abord le club, puis un toucher par balle, et le compte à la fin. Tout tient sans faire défiler, avec de grands boutons.
