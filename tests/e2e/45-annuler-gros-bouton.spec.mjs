@@ -66,6 +66,7 @@ for (const [l, h] of [[393, 852], [320, 568]]) test.describe(`${l} × ${h}`, () 
     const [, y] = await pointPanneau(page), piste = await page.locator('#ball').boundingBox(), mil = piste.x + piste.width / 2, L = piste.width - 68;
     const tirer = async (dx, lache = true) => { await page.mouse.move(mil, y); await page.mouse.down(); await page.mouse.move(mil + dx, y, { steps: 8 }); if (lache) await page.mouse.up(); };
     await marquer(page); await tirer(0); await page.waitForTimeout(300); expect((await lu(page)).note, 'un simple toucher à côté ne change rien').toBe(true); expect(await balles(page)).toBe(1);
+    await page.waitForTimeout(1000); // voulu : l'app ignore un second coup marqué moins d'une seconde après le premier (addShot)
     await tirer(L / 2 + 10); await page.waitForTimeout(500); expect(await balles(page), 'à droite : encore un coup').toBe(2); await noteOn(page);
     await tirer(-L / 4, false); await page.waitForTimeout(400); const e = await lu(page); expect(e.mot).toBe('dans le trou'); expect(e.x, 'le bouton a rejoint le doigt').toBeCloseTo(.25, 1); expect(e.note).toBe(false);
     await page.mouse.move(mil - L / 2 - 10, y, { steps: 5 }); await page.mouse.up(); await expect(page.locator('#nextTee')).toBeVisible(); expect((await etatPartie(page, ID)).strokes[1]).toBe(3); sansErreur(journal);
