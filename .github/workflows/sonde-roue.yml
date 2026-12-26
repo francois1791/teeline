@@ -12,8 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   simulateur:
-    runs-on: macos-26
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15, macos-latest] } }
     steps:
       - uses: actions/checkout@v4
         with: # sans les cartes des autres golfs : elles viennent de teeline.eu, comme sur un vrai iPhone
