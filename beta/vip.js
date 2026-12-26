@@ -273,7 +273,7 @@ body:not(.vipEd) #vipOv{display:none}
 .hVip .vBand b{font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em;text-transform:uppercase}
 .hVip .vBand em{background:none!important;color:var(--ac)!important;padding:0!important;font:500 11px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em;text-transform:uppercase;margin-left:auto;flex:none}
 /* 24 déc. · ces pages prennent le style du reste de l'app : blocs arrondis, un point et un mot pour l'état, initiales sur papier */
-html:root body .hVip .vBand{width:auto;height:44px;padding:0 14px 0 18px!important;border:0!important;border-radius:22px!important;background:var(--cl)!important;box-shadow:var(--om)!important;-webkit-tap-highlight-color:transparent}
+html:root body .hVip .vBand{width:auto;height:44px;padding:0 14px 0 18px!important;border:0!important;border-radius:22px!important;background:var(--bt)!important;box-shadow:var(--ob)!important;-webkit-tap-highlight-color:transparent}
 html:root body .hVip .vBand b{font:500 15px var(--sf)!important;letter-spacing:0;text-transform:none}html:root body .hVip .vBand svg{display:block!important;color:var(--mu)}
 #vipA h2{margin:10px 0 0!important;font:600 clamp(34px,10vw,40px)/1.05 Newsreader,Georgia,serif!important}#vipA p{margin:14px 0 0!important;font:400 16px/1.45 var(--sf)!important}
 #vipA .vLater{font:500 17px var(--sf)!important;letter-spacing:0;text-transform:none;color:var(--ik)!important}
