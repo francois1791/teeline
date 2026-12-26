@@ -3963,13 +3963,19 @@ rpTab.onclick=e=>{const b=e.target.closest('.rpCol');if(b)rpDive(+b.dataset.n);}
 function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=TeeU.n(rpLen(holeBy(+s.dataset.m)));});rpTab.querySelectorAll('.rpU').forEach(s=>{s.textContent=TeeU.u;});
   const ci=D.holes.findIndex(h=>h.n===rpCur);rpTab.querySelectorAll('.rpBlk').forEach((blk,k)=>{const fr=blk.querySelector('.rpFr'),i=ci-k*9;fr.classList.toggle('on',!!rpCur&&i>=0&&i<9);fr.style.setProperty('--i',Math.max(0,i));});}
 rpStrip.innerHTML='<i class="fr" aria-hidden="true"></i><div class="li">'+D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="${tt('Trou')} ${h.n}">${h.n}</button>`).join('')+'</div>';
-const rpLi=rpStrip.querySelector('.li'),RPC=54;let rpAu=-1,rpSeul=false,rpFin=0; // rpAu : le numéro au centre ; rpSeul : c'est l'app qui fait défiler, pas le doigt
+const rpLi=rpStrip.querySelector('.li'),RPC=54;let rpAu=-1,rpSeul=false,rpFin=0,rpTard=0; // rpAu : le numéro au centre ; rpSeul : c'est l'app qui fait défiler, pas le doigt
 rpStrip.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!==sel)rpDive(+b.dataset.n,'glide');};
 function rpCentre(i){if(i===rpAu)return;rpAu=i;rpLi.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
-// pendant que la ligne passe, le numéro du centre s'allume, avec une petite vibration sous le doigt ; arrêtée, la carte glisse à ce trou
+// pendant que la ligne passe, le numéro du centre s'allume, avec une petite vibration sous le doigt ; posée sur un numéro, la carte glisse à ce trou
 rpLi.addEventListener('scroll',()=>{if(mode!=='explore'||!sel)return;const i=Math.max(0,Math.min(NH-1,Math.round(rpLi.scrollLeft/RPC)));
   if(i!==rpAu){rpCentre(i);if(!rpSeul)teeVibre(8);}
-  clearTimeout(rpFin);rpFin=setTimeout(()=>{const n=D.holes[rpAu]?.n;if(!rpSeul&&!rpDoigt&&n&&n!==sel)rpDive(n,'glide');rpSeul=false;},130);},{passive:true});
+  clearTimeout(rpFin);rpTard=0;rpFin=setTimeout(rpPose,130);},{passive:true});
+/* plus rien depuis 130 ms : la ligne est-elle posée ? Après un coup de doigt vif, l'iPhone peut rester un tiers de seconde sans rien dire alors qu'elle
+   roule encore : décider là ouvrait un trou qu'elle ne faisait que traverser, puis la ramenait en arrière (vu dans un simulateur, 26 déc.).
+   Tant qu'elle n'est pas sur un numéro, on attend ; au bout d'une seconde et demie sans nouvelle, on prend le plus proche. */
+function rpPose(){if(rpDoigt){rpSeul=false;return;} // tenue sous le doigt : rien ne s'ouvre avant qu'il la lâche
+  if(Math.abs(rpLi.scrollLeft-rpAu*RPC)>=2&&++rpTard<12){rpFin=setTimeout(rpPose,130);return;}
+  const seul=rpSeul,n=D.holes[rpAu]?.n;rpSeul=false;rpTard=0;if(!seul&&n&&n!==sel)rpDive(n,'glide');} // rpSeul d'abord : rpDive peut le remettre, pour recaler la ligne sans vibrer
 let rpDoigt=false;rpLi.addEventListener('touchstart',()=>{rpDoigt=true;rpSeul=false;},{passive:true});
 ['touchend','touchcancel'].forEach(k=>rpLi.addEventListener(k,e=>{if(e.touches.length)return;rpDoigt=false;rpLi.dispatchEvent(new Event('scroll'));},{passive:true}));
 rpLi.addEventListener('wheel',()=>{rpSeul=false;},{passive:true});
@@ -4010,7 +4016,7 @@ $i('rpX').onclick=()=>{if(MES.on){mesClose();return;}
 {let sw=null;const cv=renderer.domElement;
  const dn=e=>{if(mode!=='explore'||!sel||MES.on||CT.on)return;if(sw&&e.pointerId!==sw.id){sw.multi=true;return;}if(!e.isPrimary)return;sw={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};};
  const up=e=>{if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;if(s.multi||mode!=='explore'||!sel||MES.on)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
-   if(Math.abs(dx)<50||Math.abs(dx)<1.4*Math.abs(dy))return;const i=D.holes.findIndex(h=>h.n===sel);rpDive(D.holes[(i+(dx<0?1:-1)+NH)%NH].n,'glide');};
+   if(Math.abs(dx)<50||Math.abs(dx)<1.4*Math.abs(dy))return;const i=D.holes.findIndex(h=>h.n===sel);teeVibre(8);rpDive(D.holes[(i+(dx<0?1:-1)+NH)%NH].n,'glide');}; // la ligne des numéros tourne d'un cran : la même petite vibration que sous le doigt
  for(const el of [cv,rpHole]){el.addEventListener('pointerdown',dn);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{sw=null;});}}
 
 /* ---------- 2A · Prendre de la hauteur : depuis la partie, la caméra monte jusqu'au parcours entier ---------- */
