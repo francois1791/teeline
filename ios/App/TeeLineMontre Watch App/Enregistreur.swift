@@ -429,7 +429,7 @@ final class Enregistreur: NSObject, ObservableObject {
         let nouveau = !FileManager.default.fileExists(atPath: j.path)
         if nouveau {
             let app = WKInterfaceDevice.current()
-            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 4 ; fiche 4\n"
+            let tete = "# Tee Line S2 ; \(app.model) ; \(app.systemName) \(app.systemVersion) ; seuil \(Extraits.seuilG) g ; capture 4 ; fiche 4 ; poignet \(app.wristLocation == .left ? "gauche" : "droit") ; couronne \(app.crownOrientation == .left ? "gauche" : "droite")\n"
                 + "heure,genre,a,b,c,d,e,f\n"
             FileManager.default.createFile(atPath: j.path, contents: tete.data(using: .utf8))
             FileManager.default.createFile(atPath: b.path, contents: nil)
