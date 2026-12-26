@@ -31,6 +31,7 @@ for (const [l, h] of [[393, 852], [320, 568]]) test.describe(`${l} × ${h}`, () 
     const d = await lu(page); expect(d.noire, 'le tableau revient en arrière').toBe('1'); expect(d.mots).toBe('Glisser pour marquer'); expect(d.x).toBe(0); expect(await balles(page), 'coup retiré').toBe(0);
     expect((await etatPartie(page, ID)).strokes[1], 'plus rien dans le compte').toBeFalsy();
     // ramené à moitié, ou poussé vers la droite : rien n'est annulé, il repart au bout ; puis on annule pour de bon
+    await page.waitForTimeout(1000); // voulu : l'app ignore un coup marqué moins d'une seconde après un autre (addShot)
     await marquer(page); await ramener(page, .5); await page.waitForTimeout(450); const c = await lu(page); expect(c.x).toBe(1); expect(c.note).toBe(true); expect(await balles(page)).toBe(1);
     await glisser(page, 80); expect(await balles(page)).toBe(1); await ramener(page, 1); await noteOff(page, 1000); expect(await balles(page)).toBe(0); sansErreur(journal);
   });
