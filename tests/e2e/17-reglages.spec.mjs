@@ -16,10 +16,11 @@ async function ouvrirCoup(page, titre) {
   throw new Error(`« ${titre} » introuvable sur la carte`);
 }
 
-test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club choisi arrive dans la base', async ({ page, journal }) => {
+test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club choisi arrive dans la base', async ({ page: reglages, context, journal }) => {
   const faux = await fauxSupabase();
   const { user } = await faux.compte('sac@test.invalid', { pseudo: 'Sac' });
-  await faux.brancher(page);
+  await faux.brancher(context);
+  let page = reglages;
   await connecter(page, user);
   await page.goto(CHEMIN);
   await page.locator('#pick .acctBtn').first().click();
@@ -28,6 +29,8 @@ test('mon sac et le club d\'un coup : seuls mes clubs sont proposés, le club ch
   const club = k => page.locator(`#accBody [data-k="${k}"]`), avant = await page.locator('#accBody [data-k][aria-checked="true"]').count();
   for (const k of ['B5', 'H4', 'F4']) { await club(k).click(); await expect(club(k)).toHaveAttribute('aria-checked', 'false'); }
   await expect(page.locator('#accSacN')).toContainText(String(avant - 3));
+  // la partie se joue dans une page neuve du même téléphone : le Safari d'essai ne suit plus le GPS simulé dans une page qui en a déjà ouvert une autre
+  await page.close(); page = await context.newPage(); await connecter(page, user);
   await ouvrirParcours(page, 'phare');
   await demarrerPartie(page);
   await gps(page, versLatLon('phare', marche('phare', 1, 7)[2]));
