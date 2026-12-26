@@ -5,7 +5,6 @@
 // Le parcours est dessiné en traits depuis nos cartes (decouvrir-carte.js), en mètres : la vue va de l'Europe au trou sans perdre en finesse.
 import {SOL,ARBRES,ARBRES15,RELIEF,TROUS,COTES} from './decouvrir-carte.js';
 export const W=317,HAUT=428,PETIT=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',GRIS='#aaa392',VERT='#3f6b3a',BLEU='#2b64b0',LN='rgba(43,42,38,.28)';
-const SERRE='Newsreader,Georgia,serif',MONO='"IBM Plex Sans Condensed",sans-serif';
 let c=null; // la toile en cours
 
 /* ---------- le temps ---------- */
@@ -46,7 +45,9 @@ export const trait=(a,b,k=1,{e=1.5,col=IK,tirets}={})=>{if(k<=0)return;c.beginPa
 export const filet=(x,y,w,k=1,col=IK,e=1)=>{c.fillStyle=col;c.fillRect(x,Math.round(y),w*k,e);};
 export const double=(x,y,w,k=1)=>{filet(x,y,w,k);filet(x,y+3,w,k);};
 // f : 1 = les titres (Barlow), 'sf' = ce qui se touche, l'écriture de l'iPhone
-const SYS='-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif',police=(s,w,f)=>f==='sf'?`${w} ${s}px ${SYS}`:`${f?600:w} ${s}px ${f?SERRE:MONO}`;
+const police=(s,w,f)=>`${f&&f!=='sf'?600:w} ${s}px ${TEE_SF}`;
+// la place d'un chiffre du compteur : le plus large des dix, dans l'écriture de cet appareil
+const roue=(s,w,f)=>{c.font=police(s,w,f);return .96*Math.max(...[...'0123456789'].map(d=>c.measureText(d).width));};
 export function mot(x,y,txt,{s=13,col=IK,w=500,f,k=0,r,m}={}){ // y : la ligne d'écriture ; r calé à droite, m centré, k interlettrage
   c.font=police(s,w,f);c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign='left';txt=String(txt);
   if(!k){const l=c.measureText(txt).width;c.fillText(txt,r?x-l:m?x-l/2:x,y);return l;}
@@ -57,7 +58,7 @@ export const large=(txt,{s=13,w=500,f,k=0}={})=>{c.font=police(s,w,f);txt=String
 export function roule(t,E,x,y,o={},d=.42){const s=o.s||13,h=s*1.5;let i=0;while(i+1<E.length&&t>=E[i+1][0])i++;const k=i?va(t,E[i][0],E[i][0]+d):1,g=o.ecrire||mot;
   cadre(o.r?x-W:o.m?x-W/2:x-2,y-s*1.12,W,h,()=>{if(k<1)g(x,y-h*k,E[i-1][1],{...o,...E[i-1][2]});g(x,y+h*(1-k),E[i][1],{...o,...E[i][2]});});}
 // un nombre dont chaque chiffre est une roue, comme un compteur : il s'arrête toujours droit sur un entier, et la retenue entraîne la roue d'à côté
-export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=s*(f?.62:.573),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign=f?'center':'left';c.textBaseline='alphabetic';c.fillStyle=col;const o=f?l/2:0;
+export function compteur(x,y,v,s=58,col=PP,w=500,f){v=Math.max(0,v);const l=roue(s,w,f),h=s*1.02,n=Math.floor(v),k=entre1(borne((v-n-.3)/.4)),N=String(k>.5?n+1:n).length;c.font=police(s,w,f);c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=col;const o=l/2;
   cadre(x-2,y-s*.86,l*(N+.3)+4,s*1.02,()=>{for(let i=0;i<N;i++){const u=10**(N-1-i),d=Math.floor(n/u)%10,r=n%u===u-1?k:0,vide=u>1&&n<u; // un zéro devant ne s'écrit pas
     if(r<1&&!vide)c.fillText(d,x+o+i*l,y-r*h);if(r>0)c.fillText((d+1)%10,x+o+i*l,y+(1-r)*h);}});return l*N;}
 
@@ -138,7 +139,7 @@ export function panneau(y,h,val,unite,{gl=0,pres=0,note=0,titre='',reste=1,tab,d
     if(!piste)return;const X=18,L=W-36,H=50,B=Y+76,R=H/2,b=42,m=(L-H)/2,x=mix(gl,m+gl*m,pres)+(1-pres)*gl*(L-H-1);
     arrondi(X,B,L,H,'rgba(43,42,38,.09)',null,R,0);
     const a=pres>.5?L/2:0;if(Math.abs(gl)>.02){c.save();arrondi(X,B,L,H,null,null,R,0);c.beginPath();c.roundRect?c.roundRect(X,B,L,H,R):c.rect(X,B,L,H);c.clip();gl<0?arrondi(X+x,B,a-x,H,VERT,null,R,0):arrondi(X+a,B,x+H-a,H,AC,null,R,0);c.restore();}
-    if(pres<1){c.globalAlpha=(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:13.5,f:'sf',m:1,col:MU});}
+    if(pres<1){c.globalAlpha=(1-pres)*(1-borne(Math.abs(gl)*2.2));mot(X+H+(L-H)/2-4,B+R+4.8,T.glisser,{s:15.2,f:'sf',m:1,col:MU});}
     if(pres>0){c.globalAlpha=pres;const q=Math.abs(gl)>.2,g=q&&gl<0?PP:VERT,d=q&&gl>0?PP:MU;c.lineWidth=1.8;c.lineJoin=c.lineCap='round';c.strokeStyle=g;c.beginPath();c.moveTo(X+20,B+34);c.lineTo(X+20,B+16);c.lineTo(X+31,B+20.5);c.lineTo(X+20,B+25);c.stroke();rond(X+L-25,B+R,6.5,null,d,1.8);rond(X+L-25,B+R,1.4,d);}
     c.globalAlpha=1;rond(X+4+b/2+x,B+R,b/2,IK);c.strokeStyle='#fffdf6';c.lineWidth=2;c.lineJoin=c.lineCap='round';const e=X+4+b/2+x;for(const [s,p] of pres>.5?[[-1,5],[1,5]]:[[1,-1.5]]){c.beginPath();c.moveTo(e+s*p,B+R-5);c.lineTo(e+s*(p+4.5),B+R);c.lineTo(e+s*p,B+R+5);c.stroke();}});c.restore();}
 export const bouton=(x,y,w,h,txt,{noir=1,appui=0,fleche}={})=>{const e=appui*1.6;arrondi(x+e,y+e,w-2*e,h-2*e,noir?IK:'rgba(43,42,38,.09)',null,h/2,0);const col=noir?PP:IK,o={s:15,w:600,f:'sf'},l=large(txt,o)+(fleche?34:0);mot(x+w/2-l/2,y+h/2+5.3,txt,{...o,col});
@@ -156,7 +157,6 @@ export function projeter(ou,s,calme){
   // une image sautée ne fait pas sauter la scène : le temps n'avance jamais de plus de 50 ms
   const tour=n=>{if(!vit)return;t=(t+Math.min(.05,Math.max(0,(n-avant)/1000)))%s.T;avant=n;image();id=requestAnimationFrame(tour);};
   taille();const ro=window.ResizeObserver?new ResizeObserver(taille):null;if(ro)ro.observe(ou);
-  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('600 19px Newsreader,Georgia,serif'),document.fonts.load('500 13px "IBM Plex Sans Condensed"'),document.fonts.load('600 13px "IBM Plex Sans Condensed"')]).then(image,()=>{});
   return {duree:s.T,aller(v){t=v;image();},jouer(){if(calme||vit)return;vit=true;avant=performance.now();id=requestAnimationFrame(tour);},arreter(){vit=false;cancelAnimationFrame(id);},enlever(){vit=false;cancelAnimationFrame(id);ro&&ro.disconnect();ou.innerHTML='';}};}
 
 // le cadre d'une scène

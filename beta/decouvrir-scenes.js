@@ -148,7 +148,8 @@ SCENES.carte=()=>{const PA=TROUS.slice(0,9).map(q=>q[0]),EC=[0,0,1,0,-1,0,1,0,0]
     roule(t,[[0,hh(fin0)],[tq(2)+.4,hh(fin0+6)],[tq(4)+.4,hh(fin0+2)],[tq(6)+.4,hh(fin0+9)],[11.7,hh(fin0)]],236,70,{s:15});
     filet(18,102,W-36);filet(18,130,W-36,1,LN);filet(18,167,W-36);filet(158,102,1,1,IK,66);cap(18,120,tt('Vent · dans le dos'),{s:9,k:.1});cap(168,120,tt('Nuit dans {0}','2 h 20'),{s:9,k:.1});
     const g=toile();g.save();g.translate(25,149);g.rotate(ve);g.strokeStyle=AC;g.lineWidth=1.8;g.beginPath();g.moveTo(0,8);g.lineTo(0,-8);g.moveTo(-5,-3);g.lineTo(0,-8);g.lineTo(5,-3);g.stroke();g.restore();mot(42,154,`${TeeU.v(19)} ${TeeU.uv}`);mot(168,154,'18:42');
-    double(18,190,W-36);filet(18,228,W-36,1,LN);filet(18,264,W-36,1,LN);double(18,302,W-36);cap(18,214,tt('Trou'),{s:9,k:.1});cap(18,250,tt('Par'),{s:9,k:.1});cap(18,287,tt('Coups'),{s:9,k:.1});
+    double(18,190,W-36);filet(18,228,W-36,1,LN);filet(18,264,W-36,1,LN);double(18,302,W-36);[[214,tt('Trou')],[250,tt('Par')],[287,tt('Coups')]].forEach(([y,m])=>{m=String(m).toUpperCase();cap(18,y,m,{s:9,k:Math.max(0,Math.min(.1,(43-large(m,{s:9}))/(9*Math.max(1,[...m].length-1))))});}); // « SCHLÄGE », « STROKES » : les lettres se resserrent pour ne pas toucher le premier trait (lot 158, écriture plus large)
+    
     const cu=suite(t,[[0,0],...PA.flatMap((_,i)=>i?[[tq(i)-.42,i-1],[tq(i)-.08,i]]:[]),[8.6,8],[8.9,4],[11.7,4],[12.5,0]]);toile().fillStyle='rgba(43,42,38,.07)';toile().fillRect(x0+cw*cu,194,cw,108);
     PA.forEach((p,i)=>{filet(x0+cw*i,194,1,1,LN,108);mot(cx(i),215,i+1,{m:1,col:MU});mot(cx(i),251,p,{m:1});const k=ressort(t,tq(i),.45),o=va(t,11.7+i*.06,12+i*.06),e=EC[i];if(k<=0){mot(cx(i),287,'·',{m:1,col:GRIS});return;}
       const y=282-(1-Math.min(1,k))*30+o*30;cadre(x0+cw*i,250,cw,51,()=>{mot(cx(i),y+4.8,CO[i],{m:1,w:600,s:13,col:e<0?V:IK});});});
