@@ -31,4 +31,6 @@
     }
   };
   setInterval(brancher, 250);
+  // le trou ouvert (l'étiquette du haut) : on note chaque changement
+  let tag = ''; setInterval(() => { const e = document.getElementById('rpTag'), t = e ? e.textContent.trim() : ''; if (t !== tag) { tag = t; dire(`OUVRE « ${t} »`); } }, 60);
 })();

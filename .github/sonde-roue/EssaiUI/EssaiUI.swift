@@ -33,13 +33,24 @@ final class EssaiUI: XCTestCase {
         dire("FIN roue \(nom)")
     }
 
+    /// Le doigt glisse sur la carte, vers la gauche puis vers la droite : trou suivant, puis retour.
+    func carte(_ nom: String) {
+        let o = app.coordinate(withNormalizedOffset: .zero), a = o.withOffset(CGVector(dx: 310, dy: 330)), b = o.withOffset(CGVector(dx: 90, dy: 330))
+        dire("ROUE carte \(nom)")
+        dire("TOUCHE carte vers la gauche \(nom)")
+        a.press(forDuration: 0.05, thenDragTo: b, withVelocity: .fast, thenHoldForDuration: 0); Thread.sleep(forTimeInterval: 3)
+        dire("TOUCHE carte vers la droite \(nom)")
+        b.press(forDuration: 0.05, thenDragTo: a, withVelocity: .fast, thenHoldForDuration: 0); Thread.sleep(forTimeInterval: 3)
+        dire("FIN roue carte \(nom)")
+    }
+
     func test5Roue() {
         ouvrir(); t("Parcours", 4); t("Le Phare", 20)
         dire("PHASE hors partie")
-        t("Repérage", 8); t("Trou 4", 7); photo("hors-1"); roue("hors partie", 4); photo("hors-2")
+        t("Repérage", 8); t("Trou 4", 7); photo("hors-1"); roue("hors partie", 4); photo("hors-2"); carte("hors partie")
         t("Fermer", 5)
         dire("PHASE en partie")
-        t("Départ", 7); photo("partie"); t("Menu de la partie", 1.6); t("Repérage", 8); t("Trou 4", 7); photo("jeu-1"); roue("en partie", 4); photo("jeu-2")
+        t("Départ", 7); photo("partie"); t("Menu de la partie", 1.6); t("Repérage", 8); t("Trou 4", 7); photo("jeu-1"); roue("en partie", 4); photo("jeu-2"); carte("en partie")
         Thread.sleep(forTimeInterval: 2)
     }
 }
