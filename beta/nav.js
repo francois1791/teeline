@@ -36,7 +36,7 @@ function urlFor(d){
   return d.g&&q.get('golf')!==d.g?location.pathname+'?golf='+encodeURIComponent(d.g):here;}
 const replace=d=>{stack[idx]=d;history.replaceState({tee:2,i:idx,d},'',urlFor(d));store();};
 const push=d=>{idx++;stack.length=idx;stack[idx]=d;history.pushState({tee:2,i:idx,d},'',urlFor(d));store();};
-const reload=()=>window.teeVeil?teeVeil(()=>location.reload()):location.reload(); // en fondu papier
+const reload=()=>{const f=()=>{window.teeSuite?.();location.reload();};window.teeVeil?teeVeil(f):f();}; // en fondu papier ; teeSuite : c'est l'app qui se recharge, pas le joueur qui la rouvre (ouverture.js)
 const hold=ms=>{busy=1;clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;quiet=0;},ms);};
 
 /* l'écran affiché, décrit en quelques champs */

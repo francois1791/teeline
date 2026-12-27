@@ -141,6 +141,7 @@ window.TeeL={
     try{localStorage.setItem(CLE,code);}catch(e){}             // le français se garde aussi : c'est un choix, il passe avant le téléphone
     if(code===lg&&code===voulue)return;
     const u=new URL(location.href);u.searchParams.delete('langue');
+    if(window.teeSuite)teeSuite();                             // c'est l'app qui se recharge (ouverture.js)
     if(u.href!==location.href)location.replace(u.href);else location.reload();},
   // Réglages, page « Langue » (compte.js) : le nom de chaque langue, et leurs fichiers mis en mémoire dès que la page s'ouvre (elles marcheront aussi sans réseau)
   nomLangue:c=>NOMS[c]||c,
