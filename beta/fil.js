@@ -29,7 +29,7 @@ export const RENTRE={},RESTE={},tenir=f=>{tenue=true;try{f();}finally{tenue=fals
 
 /* La petite carte de l'accueil (petitecarte.js, qui remplit ces gestes) est le haut du fil : elle y rentre quand une page s'ouvre, et elle en
    ressort quand la page se referme. coupe : de combien le fil de l'accueil est raccourci sous elle (0 : pas de carte, le fil est entier). */
-export const PETITE={poser(){},patienter(){},oublier:()=>Promise.resolve(),entrer:()=>Promise.resolve(),rentrer:()=>Promise.resolve(),ressortir:()=>Promise.resolve(),coupe:()=>0};
+export const PETITE={poser(){},entrer:()=>Promise.resolve(),rentrer:()=>Promise.resolve(),ressortir:()=>Promise.resolve(),coupe:()=>0};
 
 // une page descendue : son titre est passé sous l'en-tête, ou plus haut ; il ne peut plus redescendre, c'est le point seul qui descend, et le mot en sort.
 // « Sous l'en-tête » va jusqu'au bas du fondu du haut de page (14 points sous l'en-tête, index.html) : un titre que le fondu entame rentre avec les lignes,
