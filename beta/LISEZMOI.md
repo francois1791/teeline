@@ -744,4 +744,4 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Un défaut déjà en ligne, corrigé au passage** : avec « réduire les animations », replier la catégorie d'un sujet ouvert laissait la balle orange tout en haut de l'écran.
   - Aucun texte nouveau, un de moins (la description du trou pour VoiceOver). Aucune scène ne montre cette page : la doc ne change pas.
   - Essais (Chromium) : nouveau `tests/e2e/54-lot-173-decouvrir-ouverte.spec.mjs`, 22 essais (l'arrivée, replier, rouvrir, un sujet ouvert pendant ce temps, les mouvements image par image, « Cacher », un membre, 320 points en cinq langues, animations réduites) ; 01, 23, 38, 44 et 50 adaptés. Pas essayé : un vrai iPhone, Safari, VoiceOver réel.
-  - Cache v194. App principale pas encore basculée.
+  - Cache v194 (bêta), v156 (racine : seuls les outils de traduction changent). App principale pas encore basculée.
