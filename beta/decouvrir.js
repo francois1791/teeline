@@ -20,7 +20,7 @@ import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './f
 const lie=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1');
 const DOC=()=>[
  {mot:tt('Jouer'),sujets:[
-  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.'),tt('Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.')]},
+  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Près d’un golf, « Jouer » l’ouvre depuis l’accueil. Dans « Parcours », les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.'),tt('Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.')]},
   {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.')]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau. À côté, les cases comptent tes coups du trou : la noire est celui que tu vas jouer. Au bout, le score de ta partie. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touche « GPS » pour recentrer la carte sur toi.')]},
@@ -183,11 +183,11 @@ function ranger(){
   pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
   const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
   const L=[...d.querySelectorAll('.dOuv,.dC,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
-  replier(d);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
+  const X=replier(d);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
   const t1=260+Math.max(0,L.length-1)*50;
   if(haut)mot.animate([{clipPath:'inset(0 0 0 0)',transform:'none'},{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'}],{duration:340,delay:t1,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{const y=haut?pt.getBoundingClientRect().top:0; // page descendue : le point part du haut du trait
-    fermer(true);const p=el.querySelector('.hPt.on');if(!p){pk.classList.remove('busy');return;}
+    X.forEach(a=>a.cancel());fermer(true);const p=el.querySelector('.hPt.on');if(!p){pk.classList.remove('busy');return;}
     const b=p.closest('.hL'),dep=y||pk.querySelector('.hLn').getBoundingClientRect().top,T=760;
     p.animate([{transform:`translateY(${dep-p.getBoundingClientRect().top}px)`,opacity:haut?1:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:T,easing:DOUX,fill:'backwards'});
     b.querySelectorAll('.hT,s').forEach(e=>e.animate(sort,{duration:420,delay:T-40,easing:'ease-out',fill:'backwards'}));

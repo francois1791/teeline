@@ -49,3 +49,4 @@ Chaque fichier `data*.json` rappelle ses propres sources dans son champ `src`. D
 4. Ne pas copier de carte de score depuis un annuaire (GolfPass, 1golf.eu et autres) : demander la carte au club ou la relever sur son site.
 5. Ne pas télécharger d'images Esri par script : regarder la photo et tracer à la main est permis, l'extraction en masse ne l'est pas.
 6. Ajouter le parcours à la table du vent : `python3 outils/parcours/vent_sql.py` écrit la liste à coller dans une nouvelle migration (voir `supabase/LISEZMOI.md`).
+7. Faire sa petite carte, celle que l'accueil trace : `python3 outils/parcours/petite_carte.py <id>` écrit `lidar/<id>/trace.json`. À refaire quand ses fairways, ses greens, son eau ou ses lignes de jeu changent.

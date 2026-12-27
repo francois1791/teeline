@@ -143,6 +143,8 @@ TeeL.dico('en', {
 'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?|Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?': ['A round is in progress (hole {0}, {n} shot). Replace it with a new round?', 'A round is in progress (hole {0}, {n} shots). Replace it with a new round?'],
 'Oui, recommencer': 'Yes, start again',
 'Oui, effacer et recommencer': 'Yes, delete and start again',
+'Une partie est en cours : {0}, trou {1}, {n} coup. La terminer ?|Une partie est en cours : {0}, trou {1}, {n} coups. La terminer ?': ['A round is in progress: {0}, hole {1}, {n} shot. End it?', 'A round is in progress: {0}, hole {1}, {n} shots. End it?'],
+'Oui, la terminer': 'Yes, end it',
 'Départ {0}': '{0^} tee',
 'blanc': 'white',
 'jaune': 'yellow',
@@ -243,6 +245,7 @@ TeeL.dico('en', {
 'Repères': 'Tees',
 '{0}s|repères': '{0}',
 'Reprendre': 'Resume',
+'Jouer|accueil': 'Play',
 
 /* ---------- clubs.js · les clubs ---------- */
 'Bois 3': '3 wood',
@@ -782,7 +785,7 @@ TeeL.dico('en', {
 'Le téléphone relève sa place': 'The phone records its position',
 'Le drapeau bouge pour tous': 'The pin moves for everyone',
 'Le contributeur va au drapeau du jour. Le téléphone relève sa place en vingt secondes, puis le drapeau se déplace sur la carte.': 'The contributor walks to today’s pin. The phone records its position in twenty seconds, then the pin moves on the map.',
-'Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.': 'The nearest golf clubs come first, then everything is sorted by country and region.',
+'Près d’un golf, « Jouer » l’ouvre depuis l’accueil. Dans « Parcours », les plus proches sont en tête, puis tout est rangé par pays et par région.': 'Near a golf course, “Play” opens it from the home screen. In “Courses”, the nearest ones come first, then everything is sorted by country and region.',
 'Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.': 'To keep a course as a favourite, tap the star on its start screen, or slide its row to the left.',
 'Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.': 'To go back, pull the line to the right, or tap the arrow.',
 'Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.': 'The number of holes, the first hole, and the colour of the tees you play from. Distances follow that colour.',
