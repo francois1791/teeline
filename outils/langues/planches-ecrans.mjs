@@ -185,9 +185,8 @@ export const ECRANS = [
   } },
 
   { id: 'reglages', titre: 'Réglages', gps: false, async jouer(S) {
-    await S.accueil(); await S.compte();
-    await S.photo('reglages', 'Réglages, sans compte');
-    await S.$('#accAff').click(); await S.$('#accLoc').waitFor(); await S.attendre(700); await S.photo('reglages-affichage', 'Réglages : l’affichage');
+    await S.accueil(); await S.reglages(); await S.$('#accLoc').waitFor(); await S.attendre(700);
+    await S.photos('reglages', 'Réglages', '#acc'); await S.defiler('#acc', 'haut');
     await S.$('#accLg').click(); await S.$('#accBody [data-q="lg"]').first().waitFor(); await S.attendre(700); await S.photo('reglages-langue', 'Réglages : la langue');
     await S.$('#accTl').click(); await S.$('#accBody .accMn').waitFor({ state: 'hidden' }); // un toucher ailleurs referme le menu
     await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
@@ -198,8 +197,8 @@ export const ECRANS = [
   } },
 
   { id: 'connexion', titre: 'Se connecter', gps: false, async jouer(S) {
-    await S.accueil(); await S.compte(); await S.$('#accIn').click(); await S.$('#accMl').waitFor(); await S.attendre(500);
-    await S.photo('devenir-membre', 'Devenir membre');
+    await S.accueil(); await S.profil(); await S.$('#accMl').waitFor(); await S.attendre(500);
+    await S.photo('se-connecter', 'Profil, sans compte : se connecter');
     await S.$('#accMl').click(); await S.$('#accMail').waitFor(); await S.attendre(300);
     await S.photo('connexion', 'Ton e-mail');
     await S.$('#accMail').fill('nora'); await S.$('#accSend').click(); await S.$('#accBody .accMsg').waitFor();
@@ -214,9 +213,9 @@ export const ECRANS = [
     await S.photo('connexion-face-id', 'Activer Face ID');
     await S.$('#accAddPk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('connexion-face-id-annule', 'Face ID : opération annulée');
-    // connecté : le compte arrive sur la ligne des réglages ; on ferme, « Statistiques » arrive sur l'accueil
-    await S.$('#accLater').click(); await S.$('#accMoi').waitFor(); await S.attendre(3000);
-    await S.photo('reglages-connecte', 'Réglages, on vient de se connecter');
+    // connecté : la page devient celle du compte ; on ferme, « Statistiques » arrive sur l'accueil et le rond Profil porte l'initiale
+    await S.$('#accLater').click(); await S.$('#accPs').waitFor(); await S.attendre(1500);
+    await S.photo('profil-connecte', 'Profil, on vient de se connecter');
     await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
     await S.photo('accueil-nouveau-membre', 'Accueil, nouveau membre');
     await membre(S, '#pickMb .mbV');
@@ -226,15 +225,13 @@ export const ECRANS = [
   { id: 'compte', titre: 'Réglages d’un membre', gps: false, compte: 'camille', async jouer(S) {
     await S.accueil(); await dernierePartie(S);
     await S.photo('accueil-membre', 'Accueil, membre connecté');
-    await S.compte();
-    await S.photos('reglages-membre', 'Réglages d’un membre', '#acc');
-    await S.$('#accMoi').click(); await S.$('#accPs').waitFor(); await S.attendre(700);
-    await S.photo('compte', 'Le compte d’un membre');
+    await S.profil(); await S.$('#accPs').waitFor(); await S.attendre(700);
+    await S.photo('compte', 'Profil : le compte d’un membre');
     await S.$('#accPs').click(); await S.$('#accPseudo').waitFor(); await S.attendre(500);
     await S.photo('reglages-pseudo', 'Pseudo');
     await S.$('#accPseudo').fill(''); await S.$('#accPsOk').click(); await S.$('#accBody .accMsg').waitFor();
     await S.photo('reglages-pseudo-vide', 'Pseudo : champ vide');
-    await S.$('#accFil').click(); await S.$('#accFil').click(); await S.$('#accBug').click(); await S.$('#accBugS').waitFor(); await S.attendre(500);
+    await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.reglages(); await S.$('#accBug').click(); await S.$('#accBugS').waitFor(); await S.attendre(500);
     await S.photo('signaler', 'Signaler un problème : les sujets');
     await S.$('[data-sj="bug"]').click(); await S.$('#accBugT').waitFor(); await S.attendre(500);
     await S.photo('signaler-bug', 'Signaler un problème : le message');
@@ -251,7 +248,7 @@ export const ECRANS = [
     await S.$('#accFil').click(); await S.$('#accBugT').waitFor();
     await S.$('#accBugT').fill('Le chiffre du trou 7 est trop petit au soleil.'); await S.$('#accBugOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('signaler-merci', 'Signalement envoyé');
-    await S.$('#accMoi').click(); await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
+    await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.profil(); await S.$('#accDel').click(); await S.$('#accDelTx').waitFor(); await S.attendre(500);
     await S.photo('supprimer-compte', 'Supprimer le compte');
     await S.$('#accDelNo').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' });
     await membre(S, '#pickMb .mbSt');
@@ -272,7 +269,7 @@ export const ECRANS = [
     await S.$('#mpDelNo').click(); await S.$('#mpX').click();
     await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
     // le mot à taper pour confirmer est lu dans la page : il change avec la langue
-    await S.compte(); await S.$('#accMoi').click(); await S.$('#accDel').click();
+    await S.profil(); await S.$('#accDel').click();
     await S.$('#accDelTx').fill((await S.$('#accBody p b').last().textContent()).trim()); await S.$('#accDelOk').click(); await S.$('#accBody .accMsg.ok').waitFor();
     await S.photo('compte-supprime', 'Compte supprimé');
   } },
@@ -303,7 +300,7 @@ export const ECRANS = [
     await S.$('#mpX').click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(600);
     await S.photo('membre-retour', 'Statistiques, au retour de la carte');
     await S.defiler('#pick', 'haut'); await S.$('#pickMb .hTi').click(); await S.attendre(900);
-    await S.compte(); await S.$('#accMoi').click(); await S.$('#accSac').click(); await S.$('#accSacN').waitFor(); await S.attendre(700);
+    await S.profil(); await S.$('#accSac').click(); await S.$('#accSacN').waitFor(); await S.attendre(700);
     for (const k of ['B7', 'H3', 'H5', 'LW']) await S.$(`#accBody [data-k="${k}"]`).click();
     await S.photo('mon-sac', 'Mon sac : les clubs du joueur');
   } },
@@ -326,8 +323,8 @@ export const ECRANS = [
     await S.photo('vip-accueil', 'Accueil : des relevés ont reçu une réponse');
     await S.$('#pickVip .vBand').click(); await S.$('#vipM .vRow').first().waitFor(); await S.attendre(400);
     await S.photos('vip-releves', 'Mes relevés', '#vipM');
-    await S.$('#vMX').click(); await S.compte();
-    await S.photo('vip-compte', 'Réglages d’un contributeur');
+    await S.$('#vMX').click(); await S.profil(); await S.$('#accVR').waitFor(); await S.attendre(500);
+    await S.photo('vip-compte', 'Profil d’un contributeur');
     await S.$('#accX').click();
     await S.parcours('phare'); await S.partie(); await S.attendre(1200);
     await S.gps('phare', 1, -4, 2, 3);
@@ -356,9 +353,9 @@ export const ECRANS = [
     await S.gps('phare', 1, 0);
     await S.accueil(); await S.$('#pickVip .vBand').waitFor({ timeout: 15000 });
     await S.photo('master-accueil', 'Accueil du master : relevés à valider');
-    await S.compte();
-    await S.photo('master-compte', 'Réglages du master');
-    await S.$('#accMoi').click(); await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
+    await S.profil(); await S.$('#accVM').waitFor(); await S.attendre(500);
+    await S.photo('master-compte', 'Profil du master');
+    await S.$('#accVM').click(); await S.$('#vipM [data-r]').first().waitFor(); await S.attendre(1800);
     await S.photos('master-demandes', 'Demandes de relevés', '#vipM');
     await S.defiler('#vipM', 'haut'); await S.$('#vipM [data-r]').first().click(); await S.$('#vVal').waitFor(); await S.attendre(1500);
     await S.photo('master-demande', 'Une demande de relevé');

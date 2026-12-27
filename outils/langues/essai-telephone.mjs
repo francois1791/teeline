@@ -106,14 +106,13 @@ for (const code of ['de', 'es', 'it']) { const t = await telephone({ langues: ['
 { const t = await telephone({ langues: ['en-GB'] });
   await t.ouvrir('?langue=fr'); verifier('téléphone britannique, ?langue=fr', await t.lire(), { langue: 'fr', gardee: 'fr' });
   await t.fermer(); }
-// les Réglages (le carré en haut à droite) : Affichage, puis la ligne « Langue » ouvre la page des langues ; le choix y est gardé, le français aussi
+// les Réglages (le rond en haut à droite) : la ligne « Langue » ouvre le menu des langues ; le choix y est gardé, le français aussi
 { const t = await telephone({ langues: ['en-GB'] }); await t.ouvrir();
   const carre = t.page.locator('#pick .acctBtn');
-  // après le choix la page se recharge et les Réglages s'y rouvrent seuls, sur la page des langues : on n'ouvre que ce qui est fermé
+  // après le choix la page se recharge et les Réglages s'y rouvrent seuls : on n'ouvre que ce qui est fermé
   const choisir = async code => { if (!await t.page.locator('#acc').isVisible()) await carre.click();
     const langues = t.page.locator('#accBody [data-q="lg"]').first(), ligne = t.page.locator('#accLg');
     if (!await langues.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) {
-      if (!await ligne.isVisible()) await t.page.locator('#accAff').click();
       await ligne.click(); await langues.waitFor({ state: 'visible', timeout: 15000 }); }
     await Promise.all([t.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }), t.page.locator(`#accBody [data-q="lg"][data-v="${code}"]`).click()]); await t.page.waitForFunction(() => window.TeeL && window.TeeU); };
   try {

@@ -1,6 +1,7 @@
-// Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
-// Une fois connecté, « Profil » ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
-// On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
+// Tee Line : les pages « Réglages » et « Profil », les deux ronds en haut à droite de l'accueil, posées sur la même ligne que lui (lot 174).
+// Réglages : langue, distances, survol, page Découvrir, position, signaler un problème, informations ; tout se change là, sans page de plus.
+// Profil : se connecter ; une fois connecté, son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
+// On se connecte (facultatif) avec Apple ou par un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 // La bienvenue (bienvenue), montrée à chaque lancement tant que personne n'est connecté, est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
 // On passe d'une page à l'autre sans quitter ce trait (changer) ; les gestes sont dans fil.js.
 // Les parties et les statistiques sont ailleurs : « Statistiques », sur l'accueil (membre.js).
@@ -20,12 +21,13 @@ const PASSKEY=!!window.PublicKeyCredential&&!window.Capacitor?.isNativePlatform?
 const POM=APPLE||!!window.TeeTel?.apple;
 const CONTACT='mailto:contact@teeline.eu?subject=';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
-// la vue affichée : '' les réglages, aff (l'affichage), lg (la langue), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
-// direct : « Devenir membre » ouverte sans passer par les réglages ; bv : la bienvenue du lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
-let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
+// la vue affichée : '' les réglages, bug, ctb ; Profil : moi (le compte), mbr (se connecter), login (l'e-mail), code, face, del, ps, sac ; bv (la bienvenue)
+// direct : une page ouverte d'ailleurs que de son bouton (« Devenir membre » depuis Découvrir ou une partie finie, « Demander l'ajout d'un parcours » depuis la liste) ; bv : la bienvenue du lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
+let view='',direct=false,bv=false,rejeu=false,html='',loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
-const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
-const MOT={moi:'accMoi',aff:'accAff',mbr:'accIn',bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
+const PARENT={login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
+const MOT={bug:'accBug',ctb:'accCtb',ps:'accPs',sac:'accSac',del:'accDel'};
+const profil=()=>/^(moi|mbr|login|code|face|ps|sac|del)$/.test(view); // les pages du bouton Profil ; les autres sont à celui des réglages
 let garde=null; // « La garder » d'une partie sans compte : {coups, ecart, golf, cle} finie, {golf, cle, cours:1} en cours (cle : où elle est rangée dans le téléphone)
 // La page rechargée perdait cette phrase (26 déc.) : elle est notée pour la durée de l'onglet, et ne revient que si la partie attend toujours un compte.
 const GARDE='tee.garde';
@@ -144,12 +146,13 @@ const faceId=()=>PASSKEY?B('accPk',tt('Entrer avec Face ID'),' t'):'';
 const infos=()=>`<p class="accNote accLeg"><a href="conditions.html" target="_blank">${tt('Conditions')}</a> · <a href="confidentialite.html" target="_blank">${tt('Confidentialité')}</a></p>`;
 // ce que le téléphone retient : tee.bienvenue (1 : la bienvenue est passée, 2 : une page de l'accueil a été ouverte), tee.membre (1 : un compte s'est déjà connecté ici)
 const retenu=k=>{try{return localStorage.getItem(k);}catch(e){return '';}},retenir=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-const nomMbr=()=>retenu('tee.membre')?tt('Se connecter'):tt('Devenir membre');
+// le bouton Profil ouvre « Se connecter » ; « Devenir membre », touché dans Découvrir ou à la fin d'une partie, garde son nom, sauf si un compte s'est déjà connecté ici
+const nomMbr=()=>direct&&!retenu('tee.membre')?tt('Devenir membre'):tt('Se connecter');
 const PAGES={
   // la bienvenue : le titre, les façons d'entrer, et jouer tout de suite ; ou continuer, si une partie attend sur l'accueil dessous
   bv:()=>[tt('Ton golf,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',$('pickList').querySelector('.hAb')?tt('Continuer sans compte'):tt('Jouer sans compte'),' t')}${infos()}`],
   mbr:()=>{const g=garde||(garde=relireGarde()); // en cours : le score n'est pas encore celui de la partie, la phrase ne dit que le golf
-    return [nomMbr(),`<p>${g?tt('Ta partie sera gardée : {0}.',g.cours?`<b>${esc(g.golf||'')}</b>`:`<b>${esc(g.coups)}</b>${g.ecart?` (${esc(g.ecart)})`:''}, ${esc(g.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
+    return [nomMbr(),`${msg&&good?'':`<p>${g?tt('Ta partie sera gardée : {0}.',g.cours?`<b>${esc(g.golf||'')}</b>`:`<b>${esc(g.coups)}</b>${g.ecart?` (${esc(g.ecart)})`:''}, ${esc(g.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>`}
     ${entrees()}${faceId()}${infos()}`];},
   login:()=>[tt('Ton e-mail'),`<input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="${tt('prenom@exemple.fr')}" value="${esc(mail)}" aria-label="${tt('Adresse e-mail')}"><p class="accMsg accPsM${good?' ok':''}" role="status">${esc(msg)}</p>
     ${B('accSend',tt('Recevoir le code'))}${bv?faceId():''}`],
@@ -192,7 +195,7 @@ function sujetBug(x){if(busy)return;const c=$('accBugS'),h=c.offsetHeight,choisi
   n.style.overflow='hidden';n.animate([{height:h+'px'},{height:n.offsetHeight+'px'}],o).onfinish=()=>{n.style.overflow='';};l.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],o);
   const v=[...n.children].filter(e=>e!==l);for(let e=n.nextElementSibling;e;e=e.nextElementSibling)v.push(e);v.forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{...o,duration:420}));}
 
-/* ---------- les réglages : des mots posés sur la ligne, chacun ouvre sa page ---------- */
+/* ---------- les réglages : tout est là, une ligne se change sur place ; « Signaler un problème » ouvre sa page ---------- */
 // une ligne : son nom, sa valeur en gris ; classe v : un chevron, elle ouvre une page
 const ligne=(id,l,v='',cl='',at='')=>`<button id="${id}" type="button" class="accL${cl}"${at}><span>${l}</span>${v===''?'':`<em>${v}</em>`}</button>`;
 // un choix à deux réponses : une capsule, la case claire glisse sous celle qu'on touche. L : [valeur, texte, choisie]
@@ -202,8 +205,6 @@ const nomLg=c=>`<span lang="${c}" translate="no">${TeeL.nomLangue(c)}</span>`;
 // oui ou non : un interrupteur ; data-v est ce que le toucher donnera
 const ouiNon=(q,l,on)=>`<div class="accC"><span>${l}</span><button type="button" class="accSw" role="switch" data-q="${q}" data-v="${on?0:1}" aria-checked="${!!on}" aria-label="${l}"></button></div>`;
 const DEUX='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5 12 5.500l4 4M8 14.500l4 4 4-4"/></svg>';
-// un grand mot sur la ligne, avec son petit rond : il ouvre une page
-const motL=(t,s,cl='',at='')=>`<${at.startsWith('href')?'a':'button type="button"'} class="accM${cl}" ${at}><i class="hPt"></i><span>${t}</span><em>${s}</em></${at.startsWith('href')?'a':'button'}>`;
 const lu0=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
 const statut=m=>m.type_compte==='master'?'Master':m.contributeur?tt('Contributeur'):tt('Membre');
 // ce qui attend : les demandes (master), ses relevés tranchés (contributeur)
@@ -211,24 +212,17 @@ const nouveau=m=>m.type_compte==='master'?(rel||[]).length+nRet+nCand:m.contribu
 const SAC=[[tt('Bois'),['DR','B3','B5','B7']],[tt('Hybrides'),['H3','H4','H5']],[tt('Fers'),['F4','F5','F6','F7','F8','F9']],[tt('Wedges'),['PW','GW','SW','LW']],[tt('Putter'),['PT']]];
 const nSac=()=>ttn(monSac().length,'{n} club','{n} clubs');
 const LOC={granted:()=>tt('Autorisée'),denied:()=>tt('Refusée'),prompt:()=>tt('À autoriser')};
-function reglages(){
-  const m=moi(),n=m?nouveau(m):0,wait=m?Object.keys(enAttenteMoi()).length:0;
-  return [tt('Réglages'),
-    (!ON?'':m?motL(tt('Profil'),n||'',n?' g n':' g','id="accMoi"'):motL(nomMbr(),'',' g','id="accIn"'))
-    +motL(tt('Affichage'),'','','id="accAff"')
-    +motL(tt('Signaler un problème'),'','','id="accBug"')
-    +(wait?`<p class="accNote">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
-    +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
-}
-// l'affichage : langue, distances, survol, page Découvrir, position ; la langue s'ouvre en menu sous sa ligne, chacune écrite dans sa langue
 const bloc=(...L)=>{const x=L.filter(Boolean).join('');return x?`<div class="accT">${x}</div>`:'';};
-PAGES.aff=()=>[tt('Affichage'),
+// langue, distances, survol, page Découvrir, position (lot 174 : avant, une page « Affichage » de plus) ; la langue s'ouvre en menu sous sa ligne, chacune écrite dans sa langue
+const reglages=()=>[tt('Réglages'),
     bloc(`<div class="accLgW"><button id="accLg" type="button" class="accL m" aria-haspopup="true" aria-expanded="${lgOuv}"><span>${tt('Langue')}</span><em>${nomLg(TeeL.langue)}</em>${DEUX}</button>
       <div class="accMn" role="radiogroup" aria-label="${tt('Langue')}"${lgOuv?'':' hidden'}>${TeeL.langues.map(c=>`<button type="button" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}">${nomLg(c)}</button>`).join('')}</div></div>`,
       choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]]))
     +bloc(ouiNon('sv',tt('Survol des trous'),survolActif()),ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir')))
     +(window.TeeGeo?bloc(ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v')):'')
-    +(locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:'')];
+    +(locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:'')
+    +`<button id="accBug" type="button" class="accM"><i class="hPt"></i><span>${tt('Signaler un problème')}</span></button>`
+    +`<div class="accPied bas">${[['credits',tt('Crédits')],['mentions-legales',tt('Mentions')],['conditions',tt('Conditions')],['confidentialite',tt('Confidentialité')]].map(([h,t])=>`<a href="${h}.html" target="_blank">${t}</a>`).join('')}</div>`];
 let lgOuv=false; // le menu des langues est ouvert ; un toucher ailleurs le referme, sans rien faire d'autre
 function menuLg(o){if(o===lgOuv)return;lgOuv=o;const b=$('accLg'),m=b&&b.nextElementSibling;if(!m)return;b.setAttribute('aria-expanded',o);clearTimeout(m._t);
   if(o){TeeL.preparer();m.classList.remove('out');m.hidden=false;}else if(calme())m.hidden=true;else{m.classList.add('out');m._t=setTimeout(()=>{m.hidden=true;m.classList.remove('out');},140);}}
@@ -236,24 +230,25 @@ let lgAvale=false;
 addEventListener('pointerdown',e=>{lgAvale=lgOuv&&!e.target.closest('.accLgW');if(!lgAvale)return;menuLg(false);e.preventDefault();e.stopPropagation();},true);
 addEventListener('click',e=>{if(!lgAvale)return;lgAvale=false;e.preventDefault();e.stopPropagation();},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')menuLg(false);});
-// le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir
-PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m);
+// le compte : ce qui est à soi, ce qu'on y fait, et tout en bas partir. Des parties pas encore envoyées (pas de réseau) se disent sous le premier bloc
+PAGES.moi=()=>{const m=moi(),mst=m.type_compte==='master',n=nouveau(m),wait=Object.keys(enAttenteMoi()).length;
   return [tt('Profil'),
     bloc(ligne('accPs',tt('Pseudo'),esc(m.pseudo||tt('À choisir')),' v'),user?.email?`<div class="accL"><span>${tt('E-mail')}</span><em>${esc(user.email)}</em></div>`:'',
       `<div class="accL"><span>${tt('Statut')}</span><em>${statut(m)}</em></div>`,PASSKEY&&user?ligne(keys.length?'accPkOn':'accAddPk','Face ID',keys.length?tt('Activé'):tt('Activer'),' v'):'')
     +(pkInfo&&keys.length?`<p class="accNote accSous" role="status">${tt('Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l’app.')}</p>`:'')
+    +(wait?`<p class="accNote accSous">${ttn(wait,"{n} partie en attente d'envoi : elle partira dès que le réseau revient.","{n} parties en attente d'envoi : elles partiront dès que le réseau revient.")}</p>`:'')
     +bloc(peutChoisirClub(profilLocal())?ligne('accSac',tt('Mon sac'),nSac(),' v'):'',mst?ligne('accVM',tt('Espace master'),n||'',n?' v n':' v'):m.contributeur?ligne('accVR',tt('Mes relevés'),n?ttn(n,'{n} nouveau','{n} nouveaux'):(rel||[]).length||'',n?' v n':' v'):'')
     +(user?bloc(ligne('accOut',tt('Se déconnecter')),ligne('accDel',tt('Supprimer le compte'),'',' r v')):'')];};
 
 // la page d'avant : null = l'écran d'où l'on est entré (l'accueil, Découvrir, la partie finie), undefined = on ne revient pas (la bienvenue, Face ID)
-const avant=v=>v===''||direct&&(v==='mbr'||v==='bug')?null:v==='login'&&bv?'bv':PARENT[v];
+const avant=v=>v===''||v==='moi'||v==='mbr'||direct&&v==='bug'?null:v==='login'&&bv?'bv':PARENT[v];
 const dessous=()=>{const t=document.querySelector('#pick .hAll:not([hidden]) .hTi span');return $('pick').hidden?tt('Retour'):t?t.textContent:tt('Accueil');};
 const nomPage=v=>v===null?dessous():v==='bv'?tt('Retour'):v?PAGES[v]()[0]:tt('Réglages');
 let finA=0,tD=0; // finA : l'heure où le mouvement en cours sera fini
 // « si » : redessiner seulement si quelque chose a changé (le serveur a répondu pendant qu'on lit ou qu'on écrit), et jamais pendant un mouvement
 function draw(si){
   if(si&&performance.now()<finA){clearTimeout(tD);tD=setTimeout(()=>{if(!$('acc').hidden&&!busy)draw(true);},finA-performance.now()+20);return;}
-  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view='';direct=false;} // le compte a changé entre-temps
+  if(moi()?/^(bv|mbr|login|code)$/.test(view):/^(face|del|ctb|ps|moi|sac)$/.test(view)){if(bv){accueillir();return;}view=moi()?'moi':view==='ctb'?'':'mbr';direct=false;} // le compte a changé entre-temps
   const b=$('accBody'),[t,c]=view?PAGES[view]():reglages(),h=(msg&&!/^(ps|login|code)$/.test(view)?`<p class="accMsg${good?' ok':''}" role="status">${esc(msg)}</p>`:'')+c;
   b.classList.toggle('busy',busy);if(si&&h===html)return;
   clearInterval(tick);clearInterval(demoT);html=h;
@@ -278,7 +273,7 @@ let pas=0;const hauteur={};
    - les étapes de la connexion : le titre et les lignes rentrent, les suivants sortent. Depuis la bienvenue, le point, le logo et le bout du trait vont à leur place. */
 async function changer(de){
   const a=$('acc'),n=++pas,v=view,m=$('accFm'),pg=a.firstElementChild;a.querySelectorAll('.filV,.filE').forEach(e=>e.remove());a.classList.remove('bouge');
-  const mot=PARENT[v]===de&&MOT[v]&&$(MOT[v]),revient=PARENT[de]===v&&!!MOT[de]&&(de!=='moi'||!!moi()),vers=arrive&&!v;if(!v)arrive=false;
+  const mot=PARENT[v]===de&&MOT[v]&&$(MOT[v]),revient=PARENT[de]===v&&!!MOT[de];
   if(calme()||a.hidden){draw();a.scrollTop=revient&&hauteur[v]||0;return;}
   const logo=a.querySelector('.tlLogo'),trait=a.querySelector('.hLn'),R=e=>e.getBoundingClientRect(),bienv=de==='bv'||v==='bv';
   const gr=()=>getComputedStyle(logo.firstElementChild).scale,g0=gr(),L0=R(logo),G0=R(trait),P0=R(point()),T0=place(titre()),hd=a.querySelector('.hHd'),y0=a.scrollTop,loin=passe(T0,hd),dit=t=>{finA=performance.now()+t;};
@@ -288,14 +283,14 @@ async function changer(de){
     x.style.visibility='hidden';}
   // 1 · la page rentre dans le trait
   a.classList.add('bouge');const L=lignes(),pied=bienv?35:0,t1=premier(170+pied*Math.max(0,L.length-1));dit(3000);
-  const X=[...rentrer(bienv?L.reverse():L,pied),...rentrer(revient&&!vers&&!loin?[]:[titre()],0,170,t1-170),...(v==='bv'?replier(pg,0,{monte:false}):rentrer([m]))];
+  const X=[...rentrer(bienv?L.reverse():L,pied),...rentrer(revient&&!loin?[]:[titre()],0,170,t1-170),...(v==='bv'?replier(pg,0,{monte:false}):rentrer([m]))];
   await attends(t1);if(n!==pas)return;
   // 2 · la page suivante est écrite, chaque chose repart de l'endroit où elle était
   draw();if(n!==pas)return;X.forEach(x=>x.cancel());a.scrollTop=revient&&hauteur[v]||0;a.classList.remove('bouge');entete(hd,y0-a.scrollTop);
   if(mot){const T=place(titre()),ms=mener(vole,dep,T,duree(T.top-dep.top),0,titre());tic(ms);sortir(lignes(),ms);dit(ms+700); // il monte à la place du titre, s'élargit, et y reste
     if(rond){const r=R(rond),p=R(point());rond.animate([{transform:'none'},{transform:`translateY(${p.top+p.height/2-r.top-r.height/2}px)`}],{duration:ms,easing:DOUX,fill:'forwards'}).onfinish=()=>rond.remove();}
     return;}
-  const w=revient&&!vers&&$(MOT[de]);
+  const w=revient&&$(MOT[de]);
   if(w){const x=w.querySelector('span'),p=w.querySelector('.hPt'),ici=w.closest('.accT')||w,X1=place(x),ms=loin?p?500:0:porter(a,T0,X1,duree(T0.top-X1.top,640),0,x);tic(ms);dit(ms+700);if(loin)sortir([x],ms); // le titre redescend à la place de son bouton
     if(p){const r=R(p),h=R(point());p.animate([{transform:`translateY(${h.top+h.height/2-r.top-r.height/2}px)`},{transform:'none'}],{duration:ms,easing:DOUX,fill:'backwards'});}
     sortir(w.querySelectorAll('em'),ms);chevron(w,ms);
@@ -307,13 +302,8 @@ async function changer(de){
     trait.animate([{transformOrigin:'0 100%',transform:`scaleY(${G0.height/G.height})`},{transformOrigin:'0 100%',transform:'none'}],O);if(v!=='bv')pousser(pg,va,{monte:false});} // le trait de la bienvenue part du bord de l'écran : il raccourcit jusqu'au rond, d'un seul mouvement
   else sortir([m],80);
   const T=titre(),lg=T.querySelectorAll('i');sortir(lg.length?lg:[T],va,70);
-  if(vers&&$('accMoi')){arriver(260);sortir(lignes().filter(e=>e.id!=='accMoi'),90);dit(2000);}else sortir(lignes(),va+(lg.length?150:80));
+  sortir(lignes(),va+(lg.length?150:80));
 }
-/* On vient de se connecter : un point descend le trait depuis le titre, puis « Profil » sort du point (le geste de « Reprendre » sur l'accueil) */
-function arriver(delai){const x=$('accMoi'),p=x.querySelector('.hPt'),d=point().getBoundingClientRect().top-p.getBoundingClientRect().top;
-  p.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:760,delay:delai,easing:DOUX,fill:'backwards'});tic(delai+760);
-  sortir(x.querySelectorAll(':scope>span,em'),delai+720,60,520);
-  chevron(x,delai+780);}
 const chevron=(x,delai)=>{try{x.animate([{opacity:0,transform:'translateX(-10px) rotate(45deg)'},{opacity:1,transform:'rotate(45deg)'}],{duration:420,delay:delai,easing:'ease-out',fill:'backwards',pseudoElement:'::after'});}catch(e){}};
 
 /* ---------- la bienvenue, à chaque lancement sans compte ---------- */
@@ -354,14 +344,14 @@ async function accueillir(){
   fin();tic(0);PETITE.entrer('trace',260); // les mots sortent du trait, puis son haut se détache et trace le golf
   if(nu&&!g)sortir([pk.querySelector('.hLg')]);sortir(pk.querySelectorAll('.hLi .hNo'));
   [...pk.querySelectorAll('.hLi .hL,.hLi .hAb')].forEach((e,k)=>k?sortir([e],k*110):sortir(e.querySelectorAll('.hT,s'),0,60));
-  pk.querySelector('.memB').animate([{opacity:0},{opacity:1}],{duration:420,delay:160,easing:'ease-out',fill:'backwards'});
+  pk.querySelectorAll('.hHd .memB').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:420,delay:160,easing:'ease-out',fill:'backwards'}));
 }
 
 /* Ouvrir, fermer : l'accueil et les réglages glissent ensemble le long du trait, comme un seul ruban ; le trait et l'en-tête ne bougent pas.
    entre : les réglages arrivent (l'accueil sort par le bas), puis la flèche pousse au bout du trait ; sinon la flèche rentre et l'accueil remonte. */
 let gl=0,ruban=[];
 function glisser(entre,fin){
-  const a=$('acc'),pk=$('pick'),pg=a.firstElementChild,f=$('accFen'),n=++gl;ruban.forEach(x=>x.cancel());ruban=[];while($('accX').children.length>1)$('accX').firstElementChild.remove();
+  const a=$('acc'),pk=$('pick'),pg=a.firstElementChild,f=$('accFen'),n=++gl;ruban.forEach(x=>x.cancel());ruban=[];while($('accX').children.length>1)$('accX').firstElementChild.remove();a.querySelectorAll('.jum').forEach(e=>e.remove());
   const D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!/hLn|hMap/.test(e.className));
   const O={duration:1000,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},de=y=>`translateY(${y}px)`,va=(e,y0,y1)=>ruban.push(e.animate([{transform:de(y0)},{transform:de(y1)}],O));
   // Y, y : de combien la page du dessous (Découvrir, la liste) et celle des réglages étaient descendues. Ce qui dépasse de la première, plus haut que l'écran, reste caché ;
@@ -370,9 +360,15 @@ function glisser(entre,fin){
   a.classList.add('glis');pk.classList.add('glis');finA=performance.now()+1020;
   L.forEach(e=>va(e,0,D));[...f.children].forEach(e=>va(e,-D,0));if(Y>0&&!seul)va(H,bas?-D:-Y,0);
   if(!entre)ruban.forEach(x=>x.effect.updateTiming({direction:'reverse',easing:'cubic-bezier(.8,0,.5,1)'}));
-  // dans le carré, l'icône des réglages tourne et laisse la place à la croix, ou l'inverse
-  const X=$('accX'),croix=X.lastElementChild,ico=X.insertBefore(hd.querySelector('.memB svg').cloneNode(true),croix),T=[{transform:'none'},{transform:'rotate(90deg) scale(0)'}],o={easing:DOUX,fill:'both'},[part,vient]=entre?[ico,croix]:[croix,ico];
+  // en haut à droite, les deux ronds de l'accueil se rejoignent et n'en font plus qu'un, la croix : dans le rond touché, le dessin tourne et lui laisse la place ;
+  // l'autre passe dessous (jum, sa copie). Au retour ils se séparent, et chacun retrouve sa place et son dessin
+  const X=$('accX'),croix=X.lastElementChild,P=hd.querySelector('.profB'),G=hd.querySelector('.acctBtn'),pr=profil(),ecart=G.getBoundingClientRect().left-P.getBoundingClientRect().left;
+  const ico=X.insertBefore((pr?P:G).firstElementChild.cloneNode(true),croix),jum=(pr?G:P).cloneNode(true),T=[{transform:'none'},{transform:'rotate(90deg) scale(0)'}],o={easing:DOUX,fill:'both'},[part,vient]=entre?[ico,croix]:[croix,ico];
   ruban.push(part.animate(T,{...o,duration:260}),vient.animate([{transform:'rotate(-90deg) scale(0)'},{transform:'none'}],{...o,duration:420,delay:260}));
+  if(!P.hidden){jum.className='memB jum';jum.setAttribute('aria-hidden','true');jum.style.right=(pr?0:ecart)+'px';X.before(jum);
+    // celui de droite reste en place : c'est toujours celui de gauche (Profil) qui va sur lui, ou dessous, et qui en revient
+    const O2={easing:DOUX,fill:'both',duration:460,delay:entre?0:120},K=(pr?[-ecart,0]:[0,ecart]).map(x=>({transform:`translateX(${x}px)`}));
+    ruban.push((pr?X:jum).animate(entre?K:K.reverse(),O2),jum.animate(entre?[{opacity:1},{opacity:1,offset:.85},{opacity:0}]:[{opacity:0},{opacity:1,offset:.15},{opacity:1}],O2));} // l'un sur l'autre, leurs deux ombres n'en font qu'une
   // les réglages étaient descendus : l'en-tête et le bout du trait reviennent en haut pendant le glissement
   if(seul){va(H,0,y-Y);ruban.push(a.querySelector('.hLn').animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y-Y)}px 0 0 0)`}],O));}
   // Crédits, Mentions… restent en bas de l'écran pendant que le ruban passe : ils montent du bord, l'un après l'autre, et y redescendent les premiers
@@ -381,25 +377,25 @@ function glisser(entre,fin){
   const C=PETITE.coupe();let k=null;
   if(entre){ruban.push(...pousser(pg,900));tic(960);if(C){k=couper(pg,C);PETITE.rentrer().then(()=>k.cancel());}}else PETITE.ressortir({delai:560,si:()=>n===gl,debut:C=>{k=couper(pg,C);}}).then(()=>k&&k.cancel());
   if(!entre)ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
-  setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
-// connecté : « Profil » arrive sur le trait des réglages ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
-function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
+  setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();jum.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
+// connecté : « Se connecter » devient la page du compte ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
+function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='moi';direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
-function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);arrive=false;clearInterval(tick);clearInterval(demoT);
+function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);clearInterval(tick);clearInterval(demoT);
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
   if(net===true||calme()){fin();if(!$('pick').hidden)PETITE.ressortir({net:true});return;}
   if(!$('pick').hidden){dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // l'accueil qui revient est déjà le bon : connecté, « Statistiques » y est, à sa place ; déconnecté, elle n'y est plus
   const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild,0,{logo:false})];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},premier(170));} // par-dessus une partie finie
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
 async function lirePos(){let v='';try{const G=window.TeeGeo;if(!G)return;if(G.natif)v=await G.permise()?'granted':'prompt';else if(navigator.permissions)v=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
-  if(v===loc)return;loc=v;if(!$('acc').hidden&&view==='aff'&&!busy)draw(true);}
+  if(v===loc)return;loc=v;if(!$('acc').hidden&&view===''&&!busy)draw(true);}
 
 const dire=()=>{if(!calme())sortir($('accBody').querySelectorAll('.accSous'));}; // une explication sort sous sa ligne
 function brancher(b){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   /* réglages */
   b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=x.dataset.q,v=x.dataset.v;const inter=x.classList.contains('accSw');if(!inter&&x.getAttribute('aria-checked')==='true'){if(q==='lg')menuLg(false);return;}
-    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre l'affichage
+    if(q==='lg'){TeeL.choisir(v);return;} // la page se recharge, puis nav.js rouvre les réglages
     if(q==='un'){if(!window.TeeU)return;TeeU.set(v);}
     else if(q==='sv')choisirSurvol(v==='1');
     else{try{v==='1'?localStorage.removeItem('tee.decouvrir'):localStorage.setItem('tee.decouvrir','0');}catch(e){} // remise : Découvrir repose sa question à la fin
@@ -407,14 +403,14 @@ function brancher(b){
     if(inter){x.setAttribute('aria-checked',v==='1');x.dataset.v=v==='1'?0:1;return;}
     [...x.parentNode.children].forEach((y,k)=>{y.setAttribute('aria-checked',y===x);if(y===x)x.parentNode.style.setProperty('--k',k);});});
   on('accLoc',()=>{const G=window.TeeGeo;if(loc==='granted'||loc==='denied'){if(G.natif&&G.reglages){G.reglages();return;}locInfo=!locInfo;draw();dire();return;}
-    G.une(()=>{loc='granted';if(view==='aff')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view==='aff'){draw(true);dire();}},{timeout:20000,maximumAge:300000});});
+    G.une(()=>{loc='granted';if(view==='')draw(true);},e=>{if(e&&e.code===1){loc='denied';locInfo=true;}if(view===''){draw(true);dire();}},{timeout:20000,maximumAge:300000});});
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const S=monSac(),k=x.dataset.k,o=S.includes(k);if(o&&S.length===1)return; // au moins un club
     choisirSac(o?S.filter(y=>y!==k):[...S,k]);x.setAttribute('aria-checked',!o);$('accSacN').textContent=nSac();});
-  on('accMoi',()=>aller('moi'));on('accAff',()=>aller('aff'));on('accLg',()=>menuLg(!lgOuv));on('accSac',()=>aller('sac'));on('accIn',()=>aller('mbr'));on('accSans',accueillir);
+  on('accLg',()=>menuLg(!lgOuv));on('accSac',()=>aller('sac'));on('accSans',accueillir);
   on('accMl',()=>aller(mail&&Date.now()-sentAt<600000?'code':'login')); // un code demandé il y a moins de dix minutes : on revient l'écrire
   on('accPs',()=>aller('ps'));on('accBug',()=>{if(!bugTxt)bugS='';aller('bug');});b.querySelectorAll('[data-sj]').forEach(x=>x.onclick=()=>sujetBug(x));on('accCtb',()=>{demoI=0;aller('ctb');});on('accDel',()=>aller('del'));on('accDelNo',()=>aller('moi'));
   on('accPkOn',()=>{pkInfo=!pkInfo;draw();dire();}); // Face ID déjà activé : on explique qu'il reste activé
-  on('accOut',()=>act(async()=>{const c=await client(),id=user?.id,{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});oublierFinies(id);view='';await refresh(true);}));
+  on('accOut',()=>act(async()=>{const c=await client(),id=user?.id,{error}=await c.auth.signOut();if(error)await c.auth.signOut({scope:'local'});oublierFinies(id);view='mbr';await refresh(true);}));
   // la fenêtre suivante s'ouvre avant que les réglages se ferment : Précédent y ramène (nav.js)
   on('accVM',()=>import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({retour:auProfil,joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});fermer(true);}));
   on('accVR',()=>import('./vip.js').then(m=>{m.ouvrirMesReleves(auProfil);fermer(true);}));
@@ -465,7 +461,7 @@ function brancher(b){
     if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const dt=$('accDelTx'),ok=()=>(dt.value||'').trim().toUpperCase()===tt('SUPPRIMER');if(dt)dt.oninput=()=>{$('accDelOk').disabled=!ok();};
   on('accDelOk',()=>act(async()=>{if(!ok())return;const c=await client(),pomme=user?.app_metadata?.providers?.includes('apple');const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
-    const id=user?.id;await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='';await refresh(true);rendreParties(id);good=true;
+    const id=user?.id;await c.auth.signOut({scope:'local'});try{localStorage.removeItem('tee.membre');}catch(e){}view='mbr';await refresh(true);rendreParties(id);good=true;
     // Apple garde le lien de son côté : c'est au joueur de l'effacer dans son iPhone (note technique TN3194 d'Apple)
     msg=pomme?tt('Ton compte a été supprimé. Pour qu’Apple l’oublie aussi : Réglages de l’iPhone, ton nom, « Se connecter avec Apple », Tee Line, « Supprimer ».'):tt('Ton compte a été supprimé.');}));
 }
@@ -510,10 +506,13 @@ function auProfil(){const a=$('acc');gl++;pas++;a.classList.remove('part','glis'
 function plusTard(){const de=view;entre();if(!$('acc').classList.contains('part'))changer(de);} // Face ID : pas maintenant
 $('accX').onclick=()=>view==='face'?plusTard():fermer();
 $('accFil').onclick=$('accFm').onclick=retour; // le titre ne se touche plus (lot 162)
-// Précédent du navigateur : la page affichée (nav.js). Lire, ou y aller ; les étapes de la connexion ne laissent pas de trace.
-window.TEE_ACC=v=>{if(v===undefined)return /^(login|code|face)$/.test(view)?'mbr':view;if(!busy)aller(v,!$('acc').classList.contains('glis'));};
-document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=()=>open());
+// Précédent du navigateur : la page affichée (nav.js). Lire, ou y aller. « Se connecter », ses étapes et le compte sont une seule page, le Profil (moi) : se connecter ne laisse pas de trace.
+// Une page qui n'existe plus (« Affichage », gardée dans l'onglet par une version d'avant) : les réglages.
+window.TEE_ACC=v=>{if(v===undefined)return /^(mbr|login|code|face)$/.test(view)?'moi':view;if(!busy)aller(v==='moi'?racine():PAGES[v]?v:'',!$('acc').classList.contains('glis'));};
+const racine=()=>moi()?'moi':'mbr'; // ce que le bouton Profil ouvre
+document.querySelector('.acctBtn').onclick=()=>open();document.querySelector('.profB').onclick=()=>open(racine());
+lirePos(); // dès maintenant : la ligne « Position » a sa valeur quand les réglages s'ouvrent
 // retour depuis le lien de l'e-mail : la session arrive dans l'adresse de la page
 const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);
 addEventListener('online',()=>{if(ON&&!lu&&hasSession())refresh().catch(()=>{});}); // la connexion n'avait pas pu être renouvelée
-if(ON&&(hasSession()||fromLink||window.__teeMock))refresh().then(()=>{if(fromLink&&user&&retenu('tee.bienvenue')!=='1')open();}).catch(()=>{}); // Apple, depuis la bienvenue : on arrive sur l'accueil
+if(ON&&(hasSession()||fromLink||window.__teeMock))refresh().then(()=>{if(fromLink&&user&&retenu('tee.bienvenue')!=='1')open(racine());}).catch(()=>{}); // Apple, depuis la bienvenue : on arrive sur l'accueil

@@ -182,8 +182,9 @@ for (const lg of LANGUES) {
       // les messages du haut de l'écran s'effacent seuls : on attend qu'il n'y en ait plus avant l'écran suivant
       async sansMessage() { await page.waitForFunction(() => document.getElementById('toast').hidden, null, { timeout: 12000 }).catch(() => {}); await page.waitForTimeout(150); },
       async menu(action) { await page.locator('#bOpt').click(); await page.waitForTimeout(150); await page.locator(`#gMenu [data-m="${action}"]`).click(); await page.waitForTimeout(300); },
-      // depuis l'accueil : ouvrir les Réglages (le carré en haut à droite), et attendre que le compte soit relu
-      async compte() { await page.locator('#pick .acctBtn').first().click(); await page.locator('#acc').waitFor({ state: 'visible' });
+      // depuis l'accueil : ouvrir les Réglages ou le Profil (les deux ronds en haut à droite), et attendre que le compte soit relu
+      reglages: () => S.rond('.acctBtn'), profil: () => S.rond('.profB'),
+      async rond(bouton) { await page.locator('#pick ' + bouton).first().click(); await page.locator('#acc').waitFor({ state: 'visible' });
         await page.waitForFunction(() => !document.getElementById('accBody').classList.contains('busy') && !document.getElementById('acc').classList.contains('glis'), null, { timeout: 15000 }); await page.waitForTimeout(300); },
       // la partie de « racine » qui défile (elle-même ou ce qu'elle contient) : 'haut', 'bas', 'suite' (un écran plus bas) ou 'reste' (ne bouge pas).
       // Répond ce qu'il reste à faire défiler, en pixels.
