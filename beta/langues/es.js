@@ -707,7 +707,6 @@ TeeL.dico('es', {
 'Les départs gris, les plus longs, ne sont pas repris.': 'Las barras grises, las más largas, no se incluyen.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'Se juega un hoyo y luego los golpes de todas tus vueltas se posan en él.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La pantalla de juego se compone: el mapa, el hoyo y su par, la bandera, tú y tu primer golpe, la distancia y el marcador. Luego caminas y la distancia baja.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Los golpes llegan uno a uno a la línea de su palo. Las barras crecen y las distancias se afinan.',
 'Statistiques': 'Estadísticas',

@@ -706,7 +706,6 @@ TeeL.dico('de', {
 'Les départs gris, les plus longs, ne sont pas repris.': 'Die grauen Abschläge, die längsten, sind nicht übernommen.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'Ein Loch wird gespielt, dann landen die Schläge all deiner Runden darauf.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'Der Spielbildschirm baut sich auf: die Karte, das Loch und sein Par, die Fahne, du und dein erster Schlag, die Entfernung und die Scoretafel. Dann gehst du los und die Entfernung sinkt.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Die Schläge kommen einer nach dem anderen auf der Linie ihres Schlägers an. Die Balken wachsen und die Weiten werden genauer.',
 'Statistiques': 'Statistiken',

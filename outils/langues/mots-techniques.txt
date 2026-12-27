@@ -227,7 +227,6 @@ open
 or
 originale
 out
-ouverture
 pa
 par
 parcours
