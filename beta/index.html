@@ -240,6 +240,15 @@ button.ghost{border-color:transparent}
 /* Accueil « La ligne » : un seul trait vertical, les mots posés dessus comme des coups, le premier marqué du point vermillon */
 .hLn{position:absolute;left:30px;top:calc(max(16px,env(safe-area-inset-top)) + 62px);bottom:0;width:1px;background:var(--ik)}
 .home.all .hLn{display:none}
+/* L'accueil « Jouer » (lot 171, choix de francois du 27 déc.) : le golf proposé, et sa petite carte au bout du fil (petitecarte.js). La carte est le haut du fil : il s'arrête sous elle.
+   Rien à proposer (loin de tout golf, position inconnue et rien de joué) : pas de « Jouer », le logo en grand sur les boutons, et le fil monte jusqu'en haut */
+.hMap{position:absolute;left:0;pointer-events:none}.hMap[hidden]{display:none}
+.home.all .hMap:not(.pli){visibility:hidden}
+.hJo{position:relative}
+.hNo{position:absolute;left:29px;right:0;top:-23px;height:18px;display:flex;gap:8px;font:500 15px/18px var(--sf);color:var(--mu);white-space:nowrap}
+.hNo b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ik)}
+.hLg{height:104px;margin:0 0 17px 24px}.hLg svg{display:block;width:104px;height:104px;color:var(--ik)}
+.home.nu .hLn{top:0}.home.all.nu .hLn{display:block;clip-path:inset(0 0 100% 0)} /* une page est ouverte : il attend, au-dessus du rond, de remonter (bout, fil.js) */
 .hAll::before{content:"";position:absolute;left:30px;top:calc(var(--tS) + 22px);bottom:0;width:1px;background:var(--ik)} /* le trait d'une page monte jusqu'à son bouton retour */
 /* Le titre d'une page a la forme du bouton qui l'a ouverte (25 déc., choix de francois : « le bouton entier ») : il est monté de l'accueil et reste en haut, sur toute
    la largeur. --tB : la taille de son écriture, celle des boutons de l'accueil ; un bouton resserré, dans une page, fait un point de moins.
@@ -272,7 +281,7 @@ button.ghost{border-color:transparent}
 .filF svg{display:block}
 .filM{display:none!important} /* le nom de la page d'avant ne s'écrit plus : le bouton retour le dit à VoiceOver */
 .home .hAll .filF:focus-visible,#acc .filF:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.home.all .hHd .tlLogo,#acc.bt .hHd .tlLogo{opacity:0;visibility:hidden;pointer-events:none} /* une page n'a pas de logo : le bouton retour est à sa place. Caché aussi pour VoiceOver, qui le lisait sous le rond */
+.home:is(.all,.nu) .hHd .tlLogo,#acc.bt .hHd .tlLogo{opacity:0;visibility:hidden;pointer-events:none} /* une page n'a pas de logo : le bouton retour est à sa place. Caché aussi pour VoiceOver, qui le lisait sous le rond */
 #acc.bt .hLn{top:calc(var(--tS) + 22px)}
 /* Le retour du pouce (pouce.js) : le temps du geste, la corde tirée remplace le trait */
 .corde{position:fixed;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -295,9 +304,10 @@ body>.corde{z-index:70}
 .hLi .hL.hW b{position:relative;height:52px;margin-top:0;overflow:visible}
 .hLi .hT{display:block;box-sizing:border-box;height:52px;padding:0 20px;font:600 var(--tB)/52px var(--sf);letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hLi .hT{position:relative;border-radius:26px;background:var(--bt);box-shadow:var(--ob);color:var(--ik)}
-.hLi .hRp .hT{background:var(--ik);box-shadow:none;color:var(--cp)} /* seul le bouton de la partie (Reprendre, Revoir) est à l'encre ; « Parcours » et les autres sont clairs, toujours (francois, 25 déc.) */
+.hLi :is(.hRp,.hJo) .hT{background:var(--ik);box-shadow:none;color:var(--cp)} /* seul le bouton de la partie (Jouer, Reprendre, Revoir) est à l'encre ; « Parcours » et les autres sont clairs, toujours (francois, 25 déc.) */
+.hLi .hRp.cl .hT{background:var(--bt);box-shadow:var(--ob);color:var(--ik)} /* « Revoir » sous « Jouer » : un seul bouton à l'encre */
 .hLi .hL.hW:active .hT,.hLi .hL.hW.on .hT{background:var(--ba)}
-.hLi .hRp .hL.hW:active .hT,.hLi .hRp .hL.hW.on .hT{background:var(--ik);opacity:.82}
+.hLi :is(.hRp:not(.cl),.hJo) .hL.hW:is(:active,.on) .hT{background:var(--ik);opacity:.82}
 .hLi .hL.hW:focus-visible{outline:0}.hLi .hL.hW:focus-visible .hT{outline:2px solid var(--ac);outline-offset:2px}
 .hLi .hL.hW s{margin-top:12px}
 .hLi .hRp .hL.hW{padding-bottom:34px!important}
@@ -1476,6 +1486,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="pick" class="home" hidden><div class="hIn">
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div>
  <i class="hLn" aria-hidden="true"></i>
+ <canvas id="pickMap" class="hMap" aria-hidden="true" hidden></canvas>
  <div id="pickVip" class="hVip"></div>
  <div id="pickList" class="hTab"></div>
  <div id="pickAll" class="hAll" hidden></div>
@@ -1576,9 +1587,10 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
-import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite,oublierInvite} from './parties.js';
-import {ON as COMPTES,aAccueillir,bienvenue,lance} from './compte.js';
-import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
+import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite} from './parties.js';
+import {ON as COMPTES,aAccueillir,bienvenue,lance,lancement} from './compte.js';
+import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO,PETITE,RENTRE} from './fil.js'; // les gestes le long du trait
+import './petitecarte.js'; // la petite carte de l'accueil
 import './pouce.js'; // le retour du pouce : tirer le trait
 import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
@@ -2273,38 +2285,54 @@ function pickCourse(){return new Promise(res=>{
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
   const parDistance=()=>ids.filter(i=>dist(i)!=null).sort((x,y)=>dist(x)-dist(y));
-  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil) */
-  (async()=>{try{const GEO=window.TeeGeo;if(!GEO)return;
-    if(GEO.natif){if(!await GEO.permise())return;}
-    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
-    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
-      if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
+  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil). gps : on la cherche encore (1), elle n'est pas permise (0), elle n'est pas venue (-1) */
+  let gps=1,dite;const connue=new Promise(ok=>dite=ok),sansPos=v=>{gps=v;if(!v)try{localStorage.removeItem(PROPOSE);}catch(_){}refaire();};
+  const droit=(async()=>{await null;try{const GEO=window.TeeGeo;if(!GEO){sansPos(0);return;}
+    if(GEO.natif){if(!await GEO.permise()){sansPos(0);return;}}
+    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted'){sansPos(0);return;}}
+    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}refaire();},
+      ()=>sansPos(-1),{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){sansPos(0);}})();
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
+  const PROPOSE='tee.propose',AUCUN='-';let entre=0; // PROPOSE : le dernier golf proposé (AUCUN : aucun à moins de 30 km) ; entre : l'heure où l'accueil a fini d'arriver, 0 avant
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
   const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
+  /* Le golf de « Jouer » (27 déc.) : le plus proche, à moins de 30 km. À 1,5 km près, on ne sait pas sur lequel on est : le dernier joué passe devant, puis un favori.
+     Position pas encore lue : celui de la dernière fois ; pas permise : le dernier joué. Tout se décide ici : le téléphone ne garde que le nom du golf, et n'envoie rien. */
+  const joues=()=>{try{return (JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
+  const avant=()=>{try{return gps&&localStorage.getItem(PROPOSE);}catch(_){return null;}};
+  function propose(){const J=joues();
+    if(!POS){const d=avant();return d===AUCUN?null:COURSES[d]?d:J[0]||null;}
+    const D=parDistance(),d0=D.length?dist(D[0]):Infinity,V=D.filter(i=>dist(i)<=d0+1.5),F=favoris(),id=d0>30?null:J.find(i=>V.includes(i))||V.find(i=>F.includes(i))||D[0];
+    try{localStorage.setItem(PROPOSE,id||AUCUN);}catch(_){}return id;}
+  const loin=id=>{const d=dist(id);return d==null?'':d<1&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1,2 km
   /* partie finie sans compte : elle reste 24 heures dans le téléphone, « Revoir » en rouvre le résumé (fermé, plus rien n'y menait) */
   function partieFinie(){if(membre())return null;const F=ids.map(id=>[id,saved(id)]).filter(([,g])=>g&&g.fin&&!g.owner&&!g.mj).sort((a,b)=>b[1].fin-a[1].fin)[0];
     return F?{id:F[0],n:Object.values(F[1].strokes||{}).reduce((a,b)=>a+b,0)}:null;}
-  const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
+  const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}"${o.neuf?'':' data-r="1"'}`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
     +`<span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
   let drawH='',drawT=0;
   const draw=()=>{
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours(),fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
+    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p&&(!!POS||gps<1||avant()===AUCUN),fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
-     +(fini?`<div class="hRp">${mot({g:fini.id,b:tt('Revoir'),s:`${COURSES[fini.id].short} · ${ttn(fini.n,'{n} coup','{n} coups')}`,aria:tt('Revoir la partie terminée, {0}',COURSES[fini.id].short)},n++)}</div>`:'')
+     +(p?`<div class="hJo"><div class="hNo hG" style="--d:0ms" aria-hidden="true"></div>${mot({g:p,neuf:1,b:ttc('accueil','Jouer'),aria:`${ttc('accueil','Jouer')}, ${COURSES[p].short}`},n++)}</div>`:'')
+     +(nu?`<div class="hLg hG" style="--d:0ms"><svg role="img" aria-label="Tee Line"><use href="#tlSym"/></svg></div>`:'') // rien à proposer : le logo en grand, sur les boutons
+     +(fini?`<div class="hRp${p?' cl':''}">${mot({g:fini.id,b:tt('Revoir'),s:`${COURSES[fini.id].short} · ${ttn(fini.n,'{n} coup','{n} coups')}`,aria:tt('Revoir la partie terminée, {0}',COURSES[fini.id].short)},n++)}</div>`:'')
      +(d1?motDec():'')
      +mot({act:'all',b:tt('Parcours'),aria:tt('Parcours')},n++)
      +(membre()?mot({act:'membre',b:tt('Statistiques'),aria:tt('Statistiques')},n++):'')
      +(dec&&!d1?motDec():'');
-    if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
-    caler();brancher(el);armAb();};
+    if(H!==drawH||!el.firstChild){drawH=H;el.innerHTML=H;pk.classList.toggle('nu',nu);caler();brancher(el);armAb();}
+    const id=r?r.id:p;if(p)nommer(p);PETITE.poser(id?{id,url:RACINE+COURSES[id].lidar+'trace.json',trou:r?r.t:0,nom:!!p}:null);};
+  /* le nom du golf et à combien il est, au-dessus de « Jouer ». La distance arrive après, avec la position : elle sort du trait à son tour, sans que le reste bouge */
+  function nommer(id){const e=el.querySelector('.hNo'),d=loin(id),nom=`<b>${COURSES[id].short}</b>`;if(!e||e.dataset.t===id+d)return;const seule=e.dataset.t===id&&!!d;e.dataset.t=id+d;
+    if(seule){e.insertAdjacentHTML('beforeend',`<span>${d}</span>`);if(entre&&!calme())sortir([e.lastChild],0,0,320);}else e.innerHTML=nom+(d?`<span>${d}</span>`:'');}
   /* sous « Reprendre », la note s'arrête avant « Abandonner », quelle que soit la langue (« Runde abbrechen » est plus long). À 320 points il passe dessous : la feuille de style l'emporte.
      Un accueil caché ne se mesure pas : on recale quand il se montre. */
   const caler=()=>{const ab=el.querySelector('.hAb'),no=ab&&el.querySelector('.hRp s'),w=ab?ab.offsetWidth:0;if(no&&w)no.style.maxWidth=`calc(100% - ${Math.ceil(w)+8}px)`;};
@@ -2462,26 +2490,46 @@ function pickCourse(){return new Promise(res=>{
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher demande si on abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{x.onclick=()=>{const g=saved(x.dataset.x); // la même question que partout : deux appuis au même endroit effaçaient la partie
       teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()&&!g.av?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{ // av : lancée sans compte, passée au compte et pas encore versée au serveur (parties.js)
-        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);},calme()?0:180);});};});}
+        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');PETITE.oublier();
+        setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);const j=el.querySelector('.hJo');if(j&&!calme())sortir([j],160,0,420);},calme()?0:190);});};});}
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
   const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
   function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
   /* un mot arrive sur la ligne : « Reprendre » en haut pendant une partie (le point vermillon descend le trait), « Statistiques » après la connexion (son point descend depuis celui du mot d'au-dessus) ; le mot sort du point, les autres s'écartent */
-  function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
+  function arrivee(x){if(!x||calme())return;const rp=/hRp|hJo/.test(x.className),L=libres().filter(b=>b!==x);
     x.style.setProperty('display','none','important');const av=hauts(L);x.style.display='';glisser(av,200,1300,L);
     const pt=x.querySelector('.hPt'),i=L.findIndex(b=>b.compareDocumentPosition(x)&2)<0?L.length-1:L.findIndex(b=>b.compareDocumentPosition(x)&2)-1; // i : le mot d'au-dessus, s'il y en a un
-    const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top:av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
-    pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
-    x.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:1800,easing:'ease-out',fill:'backwards'}));
+    const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top+PETITE.coupe():av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
+    const ms=Math.abs(d)<90?700:1700; // la carte est déjà là : le fil commence juste au-dessus de lui
+    pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:ms,delay:200,easing:DOUX,fill:'backwards'});
+    x.querySelectorAll('.hT,s,.hAb,.hNo').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:ms+100,easing:'ease-out',fill:'backwards'}));
     const p2=(rp||i<0)&&L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
+
+  /* La position est venue, ou ne viendra pas : l'accueil se refait, sous les yeux du joueur s'il est devant. Ce qui n'a plus lieu d'être rentre dans le trait (« Jouer » et la carte loin de tout golf,
+     le grand logo près d'un golf), puis le reste glisse et ce qui vient en sort. Ensuite seulement (dite) la carte se trace : elle ne commence pas un golf pour un autre. */
+  async function refaire(){if(pk.hidden)return;const c=pk.classList;
+    if(entre&&(c.contains('busy')||acc.classList.contains('part'))){setTimeout(refaire,200);return;}
+    const p=partieEnCours()?null:propose(),n0=c.contains('nu'),n1=!p&&!partieEnCours(),J=()=>el.querySelector('.hJo'),j0=J(),g0=j0&&j0.querySelector('[data-g]').dataset.g;
+    if(!entre||calme()||c.contains('all')||!acc.hidden||n0===n1&&g0===p){draw();if(!all.hidden)liste();dite();return;}
+    const att=entre-performance.now();if(att>0){setTimeout(refaire,att);return;}
+    const y=pk.querySelector('.hHd').offsetTop+62,part=p?el.querySelector('.hLg'):j0,lo=pk.querySelector('.hHd .tlLogo'),X=part?rentrer([part]):[];
+    if(n1&&!n0)X.push(lo.animate(LOGO,{duration:170,easing:'ease-in',fill:'forwards'}));
+    if(n0&&!n1)X.push(bout(1,{duration:300,fill:'forwards'},y)); // le fil redescend sous le petit logo
+    await Promise.all([n1?PETITE.rentrer():0,X.length?attends(n0?300:170):0]);
+    if(pk.hidden||c.contains('busy')||c.contains('all')||!acc.hidden){X.forEach(a=>a.cancel());refaire();return;} // une page s'est ouverte entre-temps
+    const av=hauts();draw();X.forEach(a=>a.cancel());const j=J();
+    if(n0&&!n1)lo.animate([...LOGO].reverse(),{duration:260,easing:'ease-out',fill:'backwards'});
+    if(n1&&!n0){bout(-1,{duration:520,fill:'backwards'},y);sortir([el.querySelector('.hLg')],200);}
+    if(j&&!j0){PETITE.patienter(1100);arrivee(j);}else{glisser(av,0,520);if(j&&g0!==p)sortir([j.querySelector('.hNo')]);}
+    dite();}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
   const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
     const copie=clip=>{const c=pk.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
       c.classList.remove('casc','busy');c.classList.add('hCut');c.setAttribute('aria-hidden','true');c.style.clipPath=c.style.webkitClipPath=clip;
-      document.body.appendChild(c);c.scrollTop=pk.scrollTop;return c;};
+      document.body.appendChild(c);c.scrollTop=pk.scrollTop;const m=c.querySelector('.hMap'),de=document.getElementById('pickMap');if(m&&!de.hidden)m.getContext('2d').drawImage(de,0,0);return c;};
     return {t,b,H,haut:copie(`inset(0 0 ${H-t}px 0)`),ligne:copie(`inset(${t}px 0 ${H-b}px 0)`),bas:copie(`inset(${b}px 0 0 0)`)};};
   const enlever=m=>{m.haut.remove();m.ligne.remove();m.bas.remove();};
   /* 4A · La table attend : la ligne reste grise et un filet vermillon s'y remplit pendant que le parcours se charge derrière.
@@ -2527,16 +2575,19 @@ function pickCourse(){return new Promise(res=>{
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  const e0=history.state&&history.state.d,entree=()=>{
+  const e0=history.state&&history.state.d,entree=()=>{const t0=performance.now();entre=t0+900;pk.classList.remove('attend');
+    const f=lancement()&&!venu?'trace':'pose',carte=d=>f==='pose'?PETITE.entrer(f,d):Promise.race([connue,attends(1400)]).then(()=>PETITE.entrer(f,t0+d-performance.now())); // la carte se trace une fois par lancement ; ensuite elle est là
     const bv=aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L));if(!bv)lance(); // ce lancement a eu sa réponse : sans bienvenue (compte connecté, partie en cours), elle ne viendra plus avant le prochain
-    if(bv)bienvenue(); // à chaque lancement sans compte (compte.js) ; l'accueil est déjà prêt dessous
-    else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`))el.querySelector(`[data-act="${rouvre}"]`).click();
-    else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
-    else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
-    else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
+    if(bv)bienvenue(); // à chaque lancement sans compte (compte.js) ; l'accueil est déjà prêt dessous, et la carte se trace quand on y arrive
+    else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`)){PETITE.entrer('pose');el.querySelector(`[data-act="${rouvre}"]`).click();}
+    else if(partieEnCours()&&!calme()){const rp=el.querySelector('.hRp');if(f==='trace'){PETITE.entrer(f,1100);arrivee(rp);}else PETITE.entrer(f).then(()=>arrivee(rp));} // au lancement, le point descend d'abord tout le fil ; la carte part derrière lui
+    else if(window.TeeTel&&!venu&&!calme()){carte(420);if(pk.classList.contains('nu'))bout(-1,{duration:700,fill:'backwards'},pk.querySelector('.hHd').offsetTop+62);pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
+    else{carte(420);if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}}
   };
-  if(window.TeeTel)TeeTel.bords().then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
-  else entree();
+  // on attend de savoir si la position est permise (quelques millièmes de seconde) : c'est elle qui dit s'il faut « Jouer » ou le grand logo
+  pk.classList.add('attend');const su=Promise.race([droit,new Promise(ok=>setTimeout(ok,300))]);
+  if(window.TeeTel)Promise.all([TeeTel.bords(),su]).then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
+  else su.then(entree);
   });}
 if(!CID)CID=await pickCourse();else lance(); // l'app s'est rouverte droit sur un parcours : ce lancement-là se passe de bienvenue (compte.js)
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
@@ -2614,6 +2665,7 @@ function drawContours(g,cx,cz,sx,col,al){g.save();g.strokeStyle=col;g.lineCap='r
 let CARTE=null;
 if(CO.lidar){try{const [m,s]=await Promise.all([import('./carte.js'),import('./styles.js')]);CARTE=await m.init({D,dem,x0,z0,WM,HM,THREE,base:RACINE+CO.lidar,style:s.styleChoisi()});}catch(e){console.warn('carte LiDAR indisponible',e);teeMelange(e);CARTE=null;}}
 document.documentElement.classList.toggle('carteL',!!CARTE); // sur <html> : setMode() remplace les classes de <body>
+if(CO.lidar)setTimeout(()=>lire(RACINE+CO.lidar+'trace.json').catch(()=>{}),4000); // la petite carte de l'accueil (petitecarte.js) est gardée avec le parcours : elle sera là sans réseau
 const FU={uFull:{value:null},uRO:{value:new THREE.Vector4(1,1,0,0)},uHasFull:{value:0},uBg:{value:new THREE.Vector3(...K.fade)},uFocus:{value:0},uP:{value:[0,1,2,3].map(()=>new THREE.Vector2())},uR:{value:40},uX:{value:new THREE.Vector2()},uXo:{value:0}};
 /* trou joué net et en couleur ; autour, le parcours reste visible en couleurs éteintes (on voit le trou d'à côté où l'on peut déborder).
    cut = terrain : hors de la boîte de la texture fine du trou, on lit la texture complète (uFull) */
@@ -3105,7 +3157,11 @@ let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
-  const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);if(G){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
+  // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
+  const oui=commencee(G),c=oui?cloudPrep():null;if(c)G.parti=1;else if(G&&!oui&&G.parti){delete G.parti;retirer(G.id);}
+  try{oui?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);G&&!oui?sessionStorage.setItem(KEY,JSON.stringify(G)):sessionStorage.removeItem(KEY);
+    if(oui){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
+const reprise=()=>{const g=load();if(g)return g;try{const s=JSON.parse(sessionStorage.getItem(KEY));return s&&!finieSeule(s)&&(s.owner||null)===joueurConnecte()?s:null;}catch(e){return null;}}; // la page s'est rechargée entre « Départ » et le premier coup
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 /* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
@@ -3132,21 +3188,23 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 /* Tee Line ouvert deux fois sur le même téléphone (l'app installée et un onglet, deux onglets) : les deux fenêtres partagent la partie gardée.
    Celle qui a joué en dernier a raison ; l'autre reprend sa partie, au lieu d'écrire l'ancienne par-dessus et de perdre des coups. */
-function suivre(){if(REV||!G)return;const g=load();if(!g||!(g.vu>(G.vu||0)))return;
+function suivre(){if(REV||!G)return;if(mode==='game'&&finieSeule(G)){load();G=null;sheet.hidden=sortieEl.hidden=true;showMenu();return;} // l'app est restée ouverte dessus : 24 heures sans geste, elle s'est terminée seule
+  const g=load();if(!g||!(g.vu>(G.vu||0)))return;
   G=g;G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(mode==='game'){if(MES.on)mesCloseNow();showHole();}}
 /* Le serveur ne veut plus de la connexion du membre (compte.js, « perdue ») : sa partie quitte l'écran, mais reste dans le téléphone et revient quand il se reconnecte.
    On le lui dit, au lieu de revenir à l'écran de départ sans un mot (25 déc.). Le refus peut arriver pendant le chargement, ou sous l'accueil :
    on s'en souvient (perdu) et on le dit dès que l'écran de départ d'un parcours qui garde une telle partie est découvert. */
 /* Une connexion perdue (le serveur l'a refusée) : compte.js la note dans le téléphone (« tee.perdue »), car son signal peut partir avant que cette page n'écoute.
    On le dit une fois, quand l'écran de départ est vraiment sous les yeux du joueur et que sa partie y est cachée. */
-const gardee=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.owner&&!g.fin&&!partieVisible(g)?g:null;}catch(e){return null;}}; // la partie d'un compte, cachée tant qu'il n'est pas reconnecté
+const gardee=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.owner&&!g.fin&&!finieSeule(g)&&!partieVisible(g)?g:null;}catch(e){return null;}}; // la partie d'un compte, cachée tant qu'il n'est pas reconnecté
 const cachee=()=>!!gardee();
 function direPerdu(){const r=document.getElementById('acc');
   try{if(mode!=='menu'||mCache()||(r&&!r.hidden)||!localStorage.getItem('tee.perdue')||!cachee())return;localStorage.removeItem('tee.perdue');}catch(e){return;}
   toast(tt('Connexion perdue. Ta partie est gardée.'),tt('Me reconnecter'),()=>import('./compte.js').then(m=>m.devenirMembre()));} // le bouton ouvre « Se connecter » ; reconnecté, la partie revient sur l'écran de départ (majReprendre)
 {const r=document.getElementById('acc');if(r)new MutationObserver(direPerdu).observe(r,{attributes:true,attributeFilter:['hidden']});} // les réglages ouverts par-dessus : la phrase attend qu'ils se ferment
 function majReprendre(){if(REV)return;suivre();
-  if(mode==='game'&&G){if(partieVisible(G))save();
+  if(mode==='game'&&G){if(!G.owner&&!commencee(G))G.owner=joueurConnecte(); // connecté entre « Départ » et le premier coup : elle est à lui
+    if(partieVisible(G))save();
     else{const g=load(); // lancée sans compte, et le joueur vient d'entrer dans son compte au milieu du trou : la partie est à lui (parties.js), il y reste
       if(g&&g.id===G.id&&!g.fin){G=g;G.shots=G.shots||{};save();if(!sheet.hidden)renderScore();}
       else{G=null;sheet.hidden=true;showMenu();}}
@@ -3157,7 +3215,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(m
 addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
   else if(e.newValue===null){if(mode==='game'&&G){G=null;showMenu();}}else suivre();}); // null : la partie a été quittée dans l'autre fenêtre
 // message quand une partie en cours va être remplacée
-const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
+const reste=g=>!!g&&!!g.owner&&g.owner===joueurConnecte()&&!g.av; // av : passée au compte et pas encore versée au serveur (parties.js)
+const lostTxt=g=>reste(g)?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
 const GL=()=>(G&&G.nb)||NH; // trous à jouer
 const order=()=>Array.from({length:GL()},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
@@ -3181,13 +3240,19 @@ function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow(
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
 const fermerFeuille=teeFermer,confirmBox=teeConfirme;
-function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
+function gameInfo(g,nh=NH){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||nh},(_,i)=>(g.start-1+i)%nh+1);return [o[g.i||0],n];}
 function newGame(){auDoigt=false;G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
+/* Une seule partie à la fois (27 déc., francois) : avant d'en commencer une, on termine celle qui attend sur un autre golf. S'il en reste d'une version d'avant, la question revient pour chacune. */
+function seule(go){const a=Object.entries(COURSES).map(([id,c])=>[c,id===CID?null:lirePartie(c.key+'.partie.v1')]).find(([,g])=>g&&!g.fin);if(!a){go();return;}
+  const [c,g]=a,[h,n]=gameInfo(g,c.nh);
+  confirmBox(tt('Nouvelle partie'),`${ttn(n,'Une partie est en cours : {0}, trou {1}, {n} coup. La terminer ?','Une partie est en cours : {0}, trou {1}, {n} coups. La terminer ?',c.short,h)} ${lostTxt(g)}`,tt('Oui, la terminer'),
+    ()=>{try{localStorage.removeItem(c.key+'.partie.v1');}catch(e){}seule(go);},reste(g));}
 /* Une partie gardée d'un compte déconnecté (connexion perdue, ou « Se déconnecter ») est cachée : load() ne la voit pas, et « Départ » la remplaçait sans rien dire.
    La même question « Nouvelle partie » se pose donc pour elle aussi, en disant ce qui attend et ce qu'on perd (francois, 25 déc. : « Question et « Me reconnecter » »). */
-startB.onclick=()=>{const old=load(),att=old?null:gardee(),g=old||att;if(g&&!g.fin&&Object.keys(g.strokes||{}).length){const [h,n]=gameInfo(g);
+const partir=()=>{const old=load(),att=old?null:gardee(),g=old||att;if(g&&!g.fin&&Object.keys(g.strokes||{}).length){const [h,n]=gameInfo(g);
   confirmBox(tt('Nouvelle partie'),att?ttn(n,'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.','Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.',h)
     :`${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?','Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?',h)} ${lostTxt(old)}`,g.owner?tt('Oui, recommencer'):tt('Oui, effacer et recommencer'),newGame);}else newGame();};
+startB.onclick=()=>seule(partir);
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
 for(const b of [startB,resumeB]){const f=b.onclick;b.onclick=e=>{if(b.classList.contains('go'))return;b.classList.add('go');
   setTimeout(()=>{try{f.call(b,e);}finally{setTimeout(()=>b.classList.remove('go'),450);}},reduce?0:300);};}
@@ -3697,7 +3762,7 @@ addEventListener('tee:mode',fermerStyles);
 /* 4F · Sortir (case du menu « ··· ») : REPRENDRE PLUS TARD (25 déc., avant « Menu principal ») ramène à l'accueil, la partie reste en cours et « Reprendre » l'y attend ;
    ABANDONNER, doigt appuyé 1,2 s ; RETOUR À LA PARTIE */
 const sortieEl=document.getElementById('sortie'),sxAb=document.getElementById('sxAb');
-function ouvrirSortie(){if(!G)return;selectShot(-1);sortieEl.hidden=false;}
+function ouvrirSortie(){if(!G)return;selectShot(-1);if(!commencee(G)){abandonner();return;}sortieEl.hidden=false;} // sans aucun coup, rien à garder ni à abandonner : retour à l'écran de départ
 function fermerSortie(){fermerFeuille(sortieEl);clearTimeout(sxAb._t);sxAb._t=0;sxAb.classList.remove('hold');}
 // on quitte : la feuille reste sous le voile de papier et disparaît avec la partie, elle ne redescend pas par-dessus
 function abandonner(){sheet.hidden=true;G=null;save();teeSoft(()=>{sortieEl.hidden=true;sxAb.classList.remove('hold');showMenu();});}
@@ -4241,10 +4306,10 @@ window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
   go(d){
     if(MES.on&&d.t!=='mes')mesCloseNow();
     if(REP&&d.s!=='rep')repLeave(); // Repérage pendant la partie : on revient d'abord à la partie
-    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}repEnter(d.h);}
+    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=reprise();if(g){G=g;enterGame();}}repEnter(d.h);}
       else if(mode==='explore'){if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}}
     else if(d.s==='rev'){if(REV&&d.h&&d.h!==curHole()){const i=order().indexOf(d.h);if(i>=0){G.i=i;showHole();}}}
-    else if(d.s==='game'){if(mode!=='game'&&!RPQ){const g=load();if(g){G=g;enterGame();}}}
+    else if(d.s==='game'){if(mode!=='game'&&!RPQ){const g=reprise();if(g){G=g;enterGame();}}}
     else if(d.s==='explore'){if(mode!=='explore')rpOpen(d.h);
       else if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}
     else if(mode!=='menu'){if(mode==='explore')rpToMenu();else showMenu();}

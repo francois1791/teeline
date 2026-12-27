@@ -145,6 +145,8 @@ TeeL.dico('de', {
 'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?|Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?': ['Eine Runde läuft (Loch {0}, {n} Schlag). Durch eine neue Runde ersetzen?', 'Eine Runde läuft (Loch {0}, {n} Schläge). Durch eine neue Runde ersetzen?'],
 'Oui, recommencer': 'Ja, neu beginnen',
 'Oui, effacer et recommencer': 'Ja, löschen und neu beginnen',
+'Une partie est en cours : {0}, trou {1}, {n} coup. La terminer ?|Une partie est en cours : {0}, trou {1}, {n} coups. La terminer ?': ['Eine Runde läuft: {0}, Loch {1}, {n} Schlag. Beenden?', 'Eine Runde läuft: {0}, Loch {1}, {n} Schläge. Beenden?'],
+'Oui, la terminer': 'Ja, beenden',
 'Départ {0}': 'Abschlag {0}',
 'blanc': 'Weiß',
 'jaune': 'Gelb',
@@ -245,6 +247,7 @@ TeeL.dico('de', {
 'Repères': 'Abschläge',
 '{0}s|repères': '{0}',
 'Reprendre': 'Fortsetzen',
+'Jouer|accueil': 'Spielen',
 
 /* ---------- clubs.js · les clubs ---------- */
 'Bois 3': 'Holz 3',
@@ -729,7 +732,7 @@ TeeL.dico('de', {
 'Le téléphone relève sa place': 'Das Smartphone misst seine Position',
 'Le drapeau bouge pour tous': 'Die Fahne wird für alle versetzt',
 'Le contributeur va au drapeau du jour. Le téléphone relève sa place en vingt secondes, puis le drapeau se déplace sur la carte.': 'Der Mitwirkende geht zur heutigen Fahne. Das Smartphone misst seine Position in zwanzig Sekunden, dann bewegt sich die Fahne auf der Karte.',
-'Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.': 'Die nächsten Golfclubs stehen oben, danach ist alles nach Land und Region geordnet.',
+'Près d’un golf, « Jouer » l’ouvre depuis l’accueil. Dans « Parcours », les plus proches sont en tête, puis tout est rangé par pays et par région.': 'In der Nähe eines Golfplatzes öffnet „Spielen“ ihn von der Startseite aus. Unter „Golfplätze“ stehen die nächsten oben, danach ist alles nach Land und Region geordnet.',
 'Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.': 'Um einen Platz als Favoriten zu behalten, tippe auf den Stern auf seinem Startbildschirm oder wische seine Zeile nach links.',
 'Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.': 'Um zum vorherigen Bildschirm zurückzukehren, zieh die Linie nach rechts oder tippe auf den Pfeil.',
 'Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.': 'Die Zahl der Löcher, das erste Loch und die Farbe der Abschläge, von denen du spielst. Die Entfernungen richten sich nach dieser Farbe.',

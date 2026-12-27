@@ -146,6 +146,8 @@ TeeL.dico('es', {
 'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?|Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?': ['Hay una vuelta en curso (hoyo {0}, {n} golpe). ¿Sustituirla por una nueva vuelta?', 'Hay una vuelta en curso (hoyo {0}, {n} golpes). ¿Sustituirla por una nueva vuelta?'],
 'Oui, recommencer': 'Sí, empezar de nuevo',
 'Oui, effacer et recommencer': 'Sí, borrar y empezar de nuevo',
+'Une partie est en cours : {0}, trou {1}, {n} coup. La terminer ?|Une partie est en cours : {0}, trou {1}, {n} coups. La terminer ?': ['Hay una vuelta en curso: {0}, hoyo {1}, {n} golpe. ¿Terminarla?', 'Hay una vuelta en curso: {0}, hoyo {1}, {n} golpes. ¿Terminarla?'],
+'Oui, la terminer': 'Sí, terminarla',
 'Départ {0}': 'Salida {0}',
 'blanc': 'blanca',
 'jaune': 'amarilla',
@@ -246,6 +248,7 @@ TeeL.dico('es', {
 'Repères': 'Barras',
 '{0}s|repères': '{0}',
 'Reprendre': 'Reanudar',
+'Jouer|accueil': 'Jugar',
 
 /* ---------- clubs.js · les clubs ---------- */
 'Bois 3': 'Madera 3',
@@ -730,7 +733,7 @@ TeeL.dico('es', {
 'Le téléphone relève sa place': 'El teléfono mide su posición',
 'Le drapeau bouge pour tous': 'La bandera se mueve para todos',
 'Le contributeur va au drapeau du jour. Le téléphone relève sa place en vingt secondes, puis le drapeau se déplace sur la carte.': 'El colaborador va a la bandera del día. El teléfono mide su posición en veinte segundos y luego la bandera se mueve en el mapa.',
-'Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.': 'Los clubes más cercanos van primero; después, todo está ordenado por país y por región.',
+'Près d’un golf, « Jouer » l’ouvre depuis l’accueil. Dans « Parcours », les plus proches sont en tête, puis tout est rangé par pays et par région.': 'Cerca de un campo, «Jugar» lo abre desde la pantalla de inicio. En «Campos», los más cercanos van primero; después, todo está ordenado por país y por región.',
 'Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.': 'Para guardar un campo en favoritos, toca la estrella de su pantalla de inicio o desliza su fila hacia la izquierda.',
 'Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.': 'Para volver a la pantalla anterior, tira de la línea hacia la derecha o toca la flecha.',
 'Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.': 'El número de hoyos, el primer hoyo y el color de las barras desde las que juegas. Las distancias siguen ese color.',

@@ -40,7 +40,7 @@ function tendre(T,d,y){
 function vibrer(T){
   const a=T.clou??T.haut,b=T.bas,d=T.d||0,k=(T.y-a)/(b-a),t0=performance.now();
   const pas=t=>{const s=Math.max(0,t-t0),A=d*Math.exp(-s/70)*Math.cos(s*Math.PI*2/128),m=Math.min(1,s/70);if(s>400||!svg){ranger();return;}
-    const r=T.ou&&R(T.ou),h=r&&r.height?Math.min(T.haut,Math.max(-2,r.top)):T.haut; // vers la bienvenue, le trait s'allonge en même temps vers le haut
+    const r=T.ou&&!T.ou.closest('.home.all')&&R(T.ou),h=!r||!r.height?T.haut:r.top>T.haut?T.haut+(r.top-T.haut)*Math.min(1,s/200):Math.max(-2,r.top); // vers la bienvenue, le trait s'allonge en même temps vers le haut ; vers l'accueil, son bout redescend sous le logo qui revient
     let c=`M${n(T.x)} ${n(h)}V${n(a)}`;for(let i=1;i<=30;i++){const u=i/30,v=(1-m)*(u<k?u/k:(1-u)/(1-k))+m*Math.sin(Math.PI*u);c+=`L${n(T.x+A*v)} ${n(a+(b-a)*u)}`;}
     ch.setAttribute('d',c);boucle=requestAnimationFrame(pas);};
   boucle=requestAnimationFrame(pas);}
@@ -60,7 +60,7 @@ function prendre(e){
   const ti=!g.T.pt&&g.q.page&&g.q.page.closest('.desc')&&g.q.page.querySelector('.hTi,#accTl'),li=g.q.lignes?[...g.q.lignes()]:[];
   if(ti&&g.q.lignes&&!li.some(x=>x&&ti.contains(x)))li.push(ti);
   corde(g.T);const H=innerHeight,L=li.filter(x=>{const r=x&&R(x);return r&&r.height&&r.bottom>0&&r.top<H;});
-  g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page&&!(g.q.reste&&g.q.reste())?replier(g.q.page,0,{logo:!$('pick').hidden}):[]).map(a=>({a,e:0}))];
+  g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page&&!(g.q.reste&&g.q.reste())?replier(g.q.page,0,$('pick').hidden?{logo:false}:{}):[]).map(a=>({a,e:0}))];
   g.X.forEach(({a})=>a.pause());}
 function dessiner(){if(!g||!g.pris)return;g.im=0;const dx=Math.max(0,g.dx-PRIS),c=g.cran?g.dx>CRAN-16:g.dx>=CRAN; // une marge : au bord du cran, la corde n'hésite pas
   if(c!==g.cran){g.cran=c;tic();}if(g.net)return;

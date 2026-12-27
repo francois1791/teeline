@@ -7,7 +7,7 @@
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
-import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,RENTRE,RESTE,enMain,premier} from './fil.js';
+import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,couper,bout,PETITE,RENTRE,RESTE,enMain,premier} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -321,7 +321,7 @@ const chevron=(x,delai)=>{try{x.animate([{opacity:0,transform:'translateX(-10px)
 // (on est entré, ou l'accueil s'est montré sans elle : compte connecté, partie en cours) ; après, la page peut se recharger sans la remontrer.
 // Sans mémoire d'onglet, on retombe sur l'ancienne règle : une seule fois. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
 const rejouer=()=>/[?&]bienvenue/.test(location.search);
-const LANCE='tee.lance',lancement=()=>{try{return !sessionStorage.getItem(LANCE);}catch(e){return !retenu('tee.bienvenue');}};
+export const LANCE='tee.lance',lancement=()=>{try{return !sessionStorage.getItem(LANCE);}catch(e){return !retenu('tee.bienvenue');}};
 export const lance=()=>{try{sessionStorage.setItem(LANCE,'1');}catch(e){}};
 export const aAccueillir=()=>ON&&(rejouer()||lancement()&&!fromLink&&!hasSession()&&!profilLocal());
 /* Elle s'ouvre par-dessus l'accueil déjà dessiné : le trait se tire, le point le descend, le titre sort du point, puis les boutons */
@@ -341,17 +341,20 @@ async function accueillir(){
   if(rejouer()){retenir('tee.bienvenue','1');history.replaceState(history.state,'',location.pathname);}
   rejeu=false;dispatchEvent(new Event('tee:accueil')); // dessous, l'accueil se redessine : Découvrir d'abord, et Statistiques si on vient de se connecter
   const fin=()=>{a.hidden=true;a.classList.remove('part','bv','glis');bv=false;view='';pk.classList.remove('attend');X.forEach(x=>x.cancel());},X=[],but=pk.querySelector('.hLi .hPt.on');
-  if(calme()||pk.hidden||pk.classList.contains('all')||!but){fin();return;}
+  if(calme()||pk.hidden||pk.classList.contains('all')||!but){fin();PETITE.entrer('trace');return;}
   const logo=a.querySelector('.tlLogo'),trait=a.querySelector('.hLn'),R=e=>e.getBoundingClientRect(),L=lignes().reverse(),t1=170+35*L.length;
-  X.push(...rentrer(L,35),...rentrer([titre()],0,170,t1-170));if(!$('accFil').hidden)X.push(...replier(a.firstElementChild));
+  X.push(...rentrer(L,35),...rentrer([titre()],0,170,t1-170));const nu=pk.classList.contains('nu');if(!$('accFil').hidden)X.push(...replier(a.firstElementChild,0,{monte:!nu,logo:!nu}));
   await attends(t1);if(n!==pas)return;
   pk.classList.add('attend');pk.classList.remove('casc');a.classList.add('glis');
   const O={duration:720,easing:DOUX,fill:'forwards'},P=point(),t=getComputedStyle(logo).transform,y=R(pk.querySelector('.hLn')).top-R(trait).top;
   X.push(P.animate([{transform:'none'},{transform:`translateY(${R(but).top-R(P).top}px)`}],O),trait.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y)}px 0 0 0)`}],{...O,duration:600}));
-  if(t!=='none')X.push(logo.animate([{transform:t},{transform:'none'}],O),logo.firstElementChild.animate([{scale:getComputedStyle(logo.firstElementChild).scale},{scale:'1'}],O)); // il rapetisse jusqu'à l'en-tête
-  X.push(logo.lastElementChild.animate([{opacity:0},{opacity:1}],{...O,duration:300,delay:410})); // et son nom revient
+  const s=logo.firstElementChild,g=nu&&t!=='none'&&pk.querySelector('.hLg svg'),q=g&&R(g),r=R(s),m=new DOMMatrix(t==='none'?'':t); // g : l'accueil n'a pas de golf à proposer, le logo reste grand et descend au-dessus de ses boutons
+  if(t!=='none')X.push(logo.animate([{transform:t},{transform:g?`translate(${m.e+q.left-r.left}px,${m.f+q.top-r.top}px)`:'none'}],O),s.animate([{scale:getComputedStyle(s).scale},{scale:g?String(q.width/26):'1'}],O)); // sinon il rapetisse jusqu'à l'en-tête
+  if(nu){if(!g)X.push(bout(-1,{duration:600,fill:'both'}));} // venu d'une étape de la connexion : le fil remonte jusqu'au bord de l'écran
+  else X.push(logo.lastElementChild.animate([{opacity:0},{opacity:1}],{...O,duration:300,delay:410})); // et son nom revient
   await attends(710);if(n!==pas)return;
-  fin();tic(0);
+  fin();tic(0);PETITE.entrer('trace',260); // les mots sortent du trait, puis son haut se détache et trace le golf
+  if(nu&&!g)sortir([pk.querySelector('.hLg')]);sortir(pk.querySelectorAll('.hLi .hNo'));
   [...pk.querySelectorAll('.hLi .hL,.hLi .hAb')].forEach((e,k)=>k?sortir([e],k*110):sortir(e.querySelectorAll('.hT,s'),0,60));
   pk.querySelector('.memB').animate([{opacity:0},{opacity:1}],{duration:420,delay:160,easing:'ease-out',fill:'backwards'});
 }
@@ -361,7 +364,7 @@ async function accueillir(){
 let gl=0,ruban=[];
 function glisser(entre,fin){
   const a=$('acc'),pk=$('pick'),pg=a.firstElementChild,f=$('accFen'),n=++gl;ruban.forEach(x=>x.cancel());ruban=[];while($('accX').children.length>1)$('accX').firstElementChild.remove();
-  const D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!e.classList.contains('hLn'));
+  const D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!/hLn|hMap/.test(e.className));
   const O={duration:1000,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},de=y=>`translateY(${y}px)`,va=(e,y0,y1)=>ruban.push(e.animate([{transform:de(y0)},{transform:de(y1)}],O));
   // Y, y : de combien la page du dessous (Découvrir, la liste) et celle des réglages étaient descendues. Ce qui dépasse de la première, plus haut que l'écran, reste caché ;
   // son en-tête n'était plus à l'écran (bas) : celui des réglages arrive et s'en va avec eux ; sinon il revient seulement à sa hauteur
@@ -377,14 +380,16 @@ function glisser(entre,fin){
   // Crédits, Mentions… restent en bas de l'écran pendant que le ruban passe : ils montent du bord, l'un après l'autre, et y redescendent les premiers
   const pied=f.querySelector('.accPied.bas');if(pied){ruban.push(pied.animate([{transform:de(D)},{transform:de(0)}],entre?O:{...O,direction:'reverse',easing:'cubic-bezier(.8,0,.5,1)'}));
     const B=[{opacity:0,transform:de(48)},{opacity:1,transform:'none'}];if(entre||!enMain())[...pied.children].forEach((e,k)=>ruban.push(entre?e.animate(B,{duration:560,delay:520+k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}):e.animate([...B].reverse(),{duration:240,delay:k*25,easing:'ease-in',fill:'forwards'})));}
-  if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
+  const C=PETITE.coupe();let k=null;
+  if(entre){ruban.push(...pousser(pg,900));tic(960);if(C){k=couper(pg,C);PETITE.rentrer().then(()=>k.cancel());}}else PETITE.ressortir({delai:560,si:()=>n===gl,debut:C=>{k=couper(pg,C);}}).then(()=>k&&k.cancel());
+  if(!entre)ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
 // connecté : « Profil » arrive sur le trait des réglages ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
 function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);arrive=false;clearInterval(tick);clearInterval(demoT);
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
-  if(net===true||calme()){fin();return;}
+  if(net===true||calme()){fin();if(!$('pick').hidden)PETITE.ressortir({net:true});return;}
   if(!$('pick').hidden){dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // l'accueil qui revient est déjà le bon : connecté, « Statistiques » y est, à sa place ; déconnecté, elle n'y est plus
   const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild,0,{logo:false})];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},premier(170));} // par-dessus une partie finie
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
