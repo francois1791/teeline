@@ -2760,7 +2760,7 @@ function inPoly(x,z,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){co
 const COURSE=D.areas.filter(a=>a.k==='course');
 function inCourse(x,z){return !COURSE.length||COURSE.some(a=>inPoly(x,z,a.p)&&!(Array.isArray(a.h)&&a.h.some(r=>inPoly(x,z,r))));}
 /* 26 déc. : le contour colle parfois au fairway (six golfs, dont Le Phare), et un GPS à 5 m près suffit à en sortir. En partie, on est donc encore sur le golf jusqu'à
-   MARGE mètres au-delà du contour ; la carte, elle, s'arrête toujours au contour. LOIN : au-delà de ce reste autour de la carte, le GPS ne place plus le joueur. */
+   MARGE mètres au-delà du contour ; la carte, elle, s'arrête toujours au contour. LOIN : au-delà de ce reste autour de la carte, le joueur est ailleurs, et l'app dit à combien de kilomètres. */
 const MARGE=50,LOIN=200;
 function surGolf(x,z){if(inCourse(x,z))return true;
   const pres=r=>r.some((b,i)=>{const a=r[i?i-1:r.length-1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return metres([a[0]+dx*t,a[1]+dz*t],[x,z])<=MARGE;});
@@ -2953,7 +2953,15 @@ function updateDist0(){
 }
 let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
 // auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
-function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
+function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode!=='game')return;
+  if(G&&!REV&&player.visible&&!surGolf(P.x,P.z))placePlayer(...attendue(curHole()),0);else updateDist();} // la balle était à la vraie place du joueur, hors du golf : elle revient sur le trou
+/* 27 déc., francois : chez soi, à côté du golf, la partie se joue à la main, comme à cent kilomètres. Avant, le GPS y plaçait le joueur : la balle ne se posait plus au doigt, et le bouton
+   du bas proposait le drapeau, comme au bord du green. Hors du golf, le GPS ne garde la main que pour qui en vient (une balle dans le bois, le club-house), pendant dix minutes.
+   ici : depuis quand le GPS voit le joueur sur le golf, sans interruption ; venu : la dernière fois qu'il l'y a vu, une fois resté TENU. Un voisin du golf y tombe par moments, quand
+   son GPS saute : cela ne suffit ni à passer pour un joueur sur place, ni à reprendre la balle qu'il a posée au doigt.
+   absent : la partie se joue à la main parce que le GPS voit le joueur ailleurs (et non parce qu'il est refusé ou muet). */
+const TENU=30000;let ici=0,venu=0,absent=false;
+const chezSoi=(x,z)=>!surGolf(x,z)&&Date.now()-venu>600000,aLaMain=r=>{absent=true;reveil=0;demo(r);};
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
 /* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
    la distance pâlit, et un coup glissé dans cet instant attend (piste.attend) au lieu de se marquer à l'ancienne place */
@@ -2980,11 +2988,15 @@ function startGps(){
     if(reveil){const t=Date.now()-reveil;if(t<6000&&pos.timestamp<reveil-5000||t<4000&&accuracy>Math.max(25,(gpsAcc||0)*3))return;}
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
-    const dehors=x<x0-LOIN||x>x1+LOIN||z<z0-LOIN||z>z1+LOIN;
-    if(dehors&&gpsFix&&Date.now()-gpsFix<30000)return;
+    const dehors=x<x0-LOIN||x>x1+LOIN||z<z0-LOIN||z>z1+LOIN,t=Date.now(),enJeu=mode==='game'||REP;
+    if(dehors&&gpsFix&&t-gpsFix<30000)return;
+    const sur=surGolf(x,z),net=accuracy<=MARGE;
+    if(!sur)ici=0;else if(net){ici=ici||t;if(t-ici>=TENU)venu=t;}
+    if(sur&&enJeu&&absent&&auDoigt&&!(net&&venu===t))return;
     reveil=0;
-    if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
-    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
+    if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);aLaMain(tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1'));piste.reprend();return;}
+    if(enJeu&&(absent&&auDoigt&&!sur||chezSoi(x,z))){if(!demoOn){P.x=x;P.z=z;}aLaMain(tt('hors du golf'));piste.reprend();return;} // demo() ramène alors la balle sur le trou
+    gpsFix=t;gpsPerdu=demoOn=auDoigt=absent=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
     if(reveil&&err.code!==1)return; // le GPS se remet en route : on lui laisse ses huit secondes
@@ -3038,10 +3050,10 @@ renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(
   const r=renderer.domElement.getBoundingClientRect();const hh=mode==='game'&&MAINH?hautCarte():r.height;if(e.clientY-r.top>hh)return;ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/hh*2+1);
   ray.setFromCamera(ndc,camera);tapXY=[e.clientX,e.clientY];
   if(onMapTap())return;
-  if(!demoOn){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
+  if(!demoOn&&!(mode==='game'&&player.visible&&!surGolf(P.x,P.z))){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
 });
 let tapXY=null;
-function tryPlace(x,z){if(mode==='game'&&!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);}placePlayer(x,z,0);return true;}
+function tryPlace(x,z){if(mode==='game'&&!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);if(!demoOn){P.x=x;P.z=z;aLaMain(tt('hors du golf'));}}placePlayer(x,z,0);return true;}
 
 function setAll(){setTerrain();uE.value=E;setHoles();updatePlayer();}
 setAll();
@@ -3329,7 +3341,7 @@ const KIND=e=>e[2]||'';
 const shotsOf=n=>G.shots[n]||[];
 const strokeCount=n=>shotsOf(n).filter(e=>KIND(e)!=='d').length;
 const penCount=n=>shotsOf(n).filter(e=>KIND(e)==='p').length;
-const lastPos=n=>shotsOf(n).at(-1)||teeOf(holeBy(n));
+const lastPos=n=>shotsOf(n).at(-1)||teeOf(holeBy(n)),attendue=n=>G.done&&G.done[n]?teeOf(holeBy(n)):lastPos(n); // attendue : où la balle attend quand on joue à la main
 const rnd1=v=>Math.round(v*10)/10;
 const toastEl=document.getElementById('toast'),toastT=document.getElementById('toastT'),toastB=document.getElementById('toastB');let toastTimer=0;
 function toast(t,btn,fn){toastT.textContent=t;toastEl.classList.toggle('ligne',!!btn&&t.length<32&&t.length+btn.length<=40); // message et bouton courts : le bouton tient à droite, sur la même ligne, sans cacher le trou
@@ -3343,6 +3355,7 @@ function rouvert(){nextTee.hidden=true;document.getElementById('nextH').classLis
 const ANNULER=()=>ttc('défaire','Annuler');
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
 function enterGame(){setTimeout(()=>import('./regles.js').catch(()=>{}),3000);G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
+  if(!demoOn&&!REV&&player.visible&&chezSoi(P.x,P.z))aLaMain(tt('hors du golf'));
   ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
@@ -3351,7 +3364,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
   const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
   const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
 function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('regDlg').hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
-  if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
+  if(demoOn&&!REV){[P.x,P.z]=attendue(n);P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();else if(REV)boutonSuivant();}
@@ -3444,9 +3457,9 @@ const piste={pres:false,attend:0,note:false,maj(){},reprend(){},mots(){}};
   if(piste.note||ecart)lance();};
  const lance=()=>{if(!boucle)boucle=requestAnimationFrame(tour);};
  const rejoint=v=>{vise=v;ecart=x-v;tE=performance.now();lance();};
- // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, pour pouvoir finir le trou
+ // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, s'il y a un trou commencé à finir
  const proche=()=>{const n=curHole(),h=holeBy(n);if(REV||!h||G.done&&G.done[n]||G.drop===n||!player.visible)return false;
-  if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
+  if(!onHole())return !!shotsOf(n).length;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
  const regarde=()=>{const p=proche();if(p===piste.pres)return false;piste.pres=p;gb.classList.toggle('pres',p);return true;};
  piste.maj=()=>{if(act||occupe||piste.note||mode!=='game'||!G)return;if(regarde())poser(centre(),true);};
  piste.mots=()=>{if(!G)return;const n=curHole();mTx.textContent=gb.classList.contains('an')?tt('Glisser pour annuler'):G.drop===n&&!(G.done&&G.done[n])?tt('Glisser pour dropper'):tt('Glisser pour marquer');};
