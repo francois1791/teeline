@@ -291,7 +291,6 @@ TeeL.dico('it', {
 'Autorisée': 'Consentita',
 'Refusée': 'Negata',
 'À autoriser': 'Da consentire',
-'Affichage': 'Schermo',
 'Page Découvrir': 'Pagina Scopri',
 'Position': 'Posizione',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'L’app vede dove sei. Per impedirlo, vai nelle impostazioni del telefono.',
@@ -306,6 +305,7 @@ TeeL.dico('it', {
 'Continuer avec Apple': 'Continua con Apple',
 'Continuer avec un e-mail': 'Continua con l’e-mail',
 'Jouer sans compte': 'Gioca senza account',
+'Continuer sans compte': 'Continua senza account',
 'Ton e-mail': 'La tua e-mail',
 'Pour garder tes parties et suivre ton jeu.': 'Per conservare i tuoi giri e seguire il tuo gioco.',
 'Ta partie sera gardée : {0}.': 'Il tuo giro sarà conservato: {0}.',
@@ -708,7 +708,6 @@ TeeL.dico('it', {
 'Les départs gris, les plus longs, ne sont pas repris.': 'I tee grigi, i più lunghi, non sono inclusi.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'Si gioca una buca, poi vi si posano i colpi di tutti i tuoi giri.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La schermata di gioco si compone: la mappa, la buca e il suo par, la bandiera, tu e il tuo primo colpo, la distanza e il tabellone. Poi cammini e la distanza scende.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'I colpi arrivano uno a uno sulla riga del loro bastone. Le barre crescono e le distanze si fanno più precise.',
 'Statistiques': 'Statistiche',

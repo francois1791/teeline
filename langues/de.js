@@ -289,7 +289,6 @@ TeeL.dico('de', {
 'Autorisée': 'Erlaubt',
 'Refusée': 'Nicht erlaubt',
 'À autoriser': 'Erlauben',
-'Affichage': 'Anzeige',
 'Page Découvrir': 'Seite Entdecken',
 'Position': 'Standort',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'Die App sieht, wo du bist. Zum Abschalten geh in die Einstellungen des Smartphones.',
@@ -304,6 +303,7 @@ TeeL.dico('de', {
 'Continuer avec Apple': 'Mit Apple fortfahren',
 'Continuer avec un e-mail': 'Mit E-Mail fortfahren',
 'Jouer sans compte': 'Ohne Konto spielen',
+'Continuer sans compte': 'Ohne Konto fortfahren',
 'Ton e-mail': 'Deine E-Mail',
 'Pour garder tes parties et suivre ton jeu.': 'Um deine Runden zu behalten und dein Spiel zu verfolgen.',
 'Ta partie sera gardée : {0}.': 'Deine Runde bleibt erhalten: {0}.',
@@ -706,7 +706,6 @@ TeeL.dico('de', {
 'Les départs gris, les plus longs, ne sont pas repris.': 'Die grauen Abschläge, die längsten, sind nicht übernommen.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'Ein Loch wird gespielt, dann landen die Schläge all deiner Runden darauf.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'Der Spielbildschirm baut sich auf: die Karte, das Loch und sein Par, die Fahne, du und dein erster Schlag, die Entfernung und die Scoretafel. Dann gehst du los und die Entfernung sinkt.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Die Schläge kommen einer nach dem anderen auf der Linie ihres Schlägers an. Die Balken wachsen und die Weiten werden genauer.',
 'Statistiques': 'Statistiken',

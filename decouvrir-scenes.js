@@ -323,17 +323,5 @@ SCENES.clubs=()=>{const C=[['Driver',223,262],[tt('Bois 3'),195,221],[tt('Hybrid
       const p=va(t,Q[0].t+V-.05,Q[0].t+V+.35)*(1-va(t,fin(r),fin(r)+.5));cadre(W-80,y+3,64,24,()=>{const Y=y+19.5,o=7.1625;if(p<1)mot(W-18,Y-24*p,'–',{s:12.5,w:600,r:1});if(p>0){const w=mot(W-18,Y+24*(1-p),u(),{s:12.5,w:600,r:1});compteur(W-18-w-o-o*String(Math.round(v)).length,Y+24*(1-p),v,12.5,IK,600);}});});
     filet(x0,y0,1,1,IK,N*R-1);double(18,y0+N*R,W-36);}};};
 
-/* l'ouverture de la page, sans cadre, à droite des mots : un trou se joue deux fois, puis les coups de toutes les parties s'y posent. h = la place qu'il y a */
-SCENES.ouverture=(h=600)=>{const k=Math.min(1.45,(h-52)/400),o=[W-3-21.2*k,h-12-15*k],V=vue(m15(0,0),k,...o),P=ecran(V,m15(0,386)),N=DEP15.length,e=q=>ecran(V,m15(q[0],q[1])),J=[[.9,1.5],[5.6,1.2]],T=17,
-    // quand chaque coup se pose : ceux des deux parties jouées d'abord, puis les autres
-    td=DEP15.map((_,i)=>{const j=J.findIndex((q,n)=>n*3===i);return j<0?9.8+3.6*(i/N)**.75:J[j][0]+J[j][1];}),ta=APP15.map((_,i)=>{const j=J.findIndex((q,n)=>3+n*2===i);return j<0?9.95+3.6*(i/N)**.75:J[j][0]+J[j][1]*1.8+.55;});
-  return {h,T,fixe:14.6,alt:tt('Un trou se joue, puis les coups de toutes tes parties s’y posent.'),
-  dessin(t){carte(V,{arbres:0,relief:0});const O=ecran(V,m15(0,0));
-    J.forEach(([a,d],i)=>{const D=e(DEP15[i*3]),A=e(APP15[3+i*2]),t2=a+d+.55,t3=t2+d*.8,fin=1-va(t,t3+1,t3+1.7);trait(O,D,va(t,a+d,a+d+.5)*fin,{e:1.3});trait(D,A,va(t,t3,t3+.4)*fin,{e:1.3});});
-    const pt=(q,i,t0,carre)=>{const s=ressort(t,t0,.5)*(1-va(t,T-1.3+i*.035,T-.95+i*.035));if(s<=0)return;const [x,y]=e(q),Y=y-(1-Math.min(1,s))*24,c=q[2]?IK:AC;if(carre){const r=3.6*s;boite(x-r,Y-r,2*r,2*r,c,PP,.9);}else rond(x,Y,5.6*s,c,PP,1.5);};
-    DEP15.forEach((q,i)=>pt(q,i,td[i]));APP15.forEach((q,i)=>pt(q,i,ta[i],1));drapeau(P,t);
-    J.forEach(([a,d],i)=>{const D=e(DEP15[i*3]),A=e(APP15[3+i*2]),t2=a+d+.55,t3=t2+d*.8,h1=60*k;if(t>=a-.4&&t<=a)balle(O,ressort(t,a-.4,.35));vol(O,D,va(t,a,a+d,q=>1-(1-q)**1.5),{h:h1,dev:14*k});if(t>=a+d&&t<=t2)balle(D);vol(D,A,va(t,t2,t3,q=>1-(1-q)**1.4),{h:h1*.8,dev:-9*k});
-      if(t>=t3&&t<t3+1){const r=va(t,t3+.25,t3+.85),b=mix(A,P,r);balle(b,1-va(t,t3+.82,t3+1));}});}};};
-
-// pose une scène dans « ou » (val : ce que la scène attend, la hauteur pour l'ouverture) ; rend de quoi la lancer, l'arrêter et l'enlever
-export function poser(ou,nom,calme,val){const s=SCENES[nom]&&SCENES[nom](val);return s?projeter(ou,s,calme):null;}
+// pose une scène dans « ou » ; rend de quoi la lancer, l'arrêter et l'enlever
+export function poser(ou,nom,calme){const s=SCENES[nom]&&SCENES[nom]();return s?projeter(ou,s,calme):null;}
