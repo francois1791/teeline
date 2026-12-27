@@ -14,6 +14,8 @@ const EFFACEES='tee.effacees';
 export function effacees(){try{return JSON.parse(localStorage.getItem(EFFACEES))||{};}catch(e){return {};}}
 const setEffacees=o=>{try{Object.keys(o).length?localStorage.setItem(EFFACEES,JSON.stringify(o)):localStorage.removeItem(EFFACEES);}catch(e){}};
 export function effacerPlusTard(id){const me=joueurConnecte();if(me)setEffacees({...effacees(),[id]:me});}
+// son seul coup annulé, une partie n'existe plus (27 déc.) : elle quitte la file et, si le serveur l'a déjà reçue, elle s'y efface aussi
+export function retirer(id){const o=enAttente();if(o[id]){delete o[id];setEnAttente(o);}effacerPlusTard(id);clearTimeout(timer);timer=setTimeout(envoyer,2500);}
 // ce qui reste à dire au serveur pour ce joueur : les parties à envoyer, celles à effacer
 const aEnvoyer=me=>Object.entries(enAttente()).filter(([,e])=>e.owner===me);
 const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=>id);
@@ -21,14 +23,20 @@ const aEffacer=me=>Object.entries(effacees()).filter(([,q])=>q===me).map(([id])=
 const refus=e=>/^(2|4|P0)/.test(e.code||'');
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
-// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause).
+// Trois règles (27 déc., francois : les parties laissées en plan s'accumulaient sur l'accueil).
+// 1. Sans aucun coup, elle n'est pas gardée (commencee ; index.html, save).
+// 2. Une seule à la fois : au « Départ » d'un autre golf, l'app demande de terminer celle qui attend (index.html, seule).
+// 3. Elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), puis se termine seule, avec ou sans compte (finieSeule). Celle d'un membre
+//    reste dans ses statistiques : ses coups sont au serveur, ou dans la file. av : lancée sans compte, pas encore versée ; elle attend que son parcours s'ouvre.
 // Quand le joueur devient membre ou se connecte : finie, sa copie part dans « Mes parties » (adopter) ; en cours, elle passe à son compte
 // et continue (lirePartie ; jusqu'au 26 déc. elle s'effaçait sans un mot). Une partie de compte reste cachée quand on est déconnecté.
-export const INVITE_MS=24*3600e3,INVITE_FIN_MS=24*3600e3;
-const fraiche=g=>Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
+const VIE_MS=24*3600e3,INVITE_FIN_MS=24*3600e3;
+const fraiche=g=>Date.now()-(g.fin?Math.max(g.fin,g.rendu||0):g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:VIE_MS); // g.rendu : partie finie rendue par un compte supprimé (compte.js)
+export const commencee=g=>!!g&&(!!g.mj||Object.keys(g.strokes||{}).length>0||Object.values(g.shots||{}).some(s=>s&&s.length));
+export const finieSeule=g=>!!g&&!g.fin&&!g.av&&!g.mj&&!fraiche(g);
 export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
-  if(g.owner)return g.owner===me;
+  if(g.owner)return g.owner===me&&!finieSeule(g);
   if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
   return !me&&fraiche(g);
 }
@@ -57,7 +65,9 @@ export function adopter(){
 }
 export function lirePartie(key){
   let g=null;try{g=JSON.parse(localStorage.getItem(key));}catch(e){}
-  if(!g)return null;if(partieVisible(g))return g;
+  if(!g)return null;
+  if(!g.fin&&!commencee(g)||g.owner&&finieSeule(g)){try{localStorage.removeItem(key);}catch(e){}return null;} // gardée sans aucun coup par une version d'avant ; ou finie seule, et déjà dans les statistiques de son compte
+  if(partieVisible(g))return g;
   if(!g.owner&&!g.mj){
     // lancée sans compte, encore en cours, et un membre vient d'entrer (pas la connexion anonyme d'une partie à plusieurs) : elle est à lui.
     // C'est fait ici, là où elle s'effaçait : le profil du membre est connu avant le signal « tee:compte », et tout ce qui lit la partie passe par cette fonction.

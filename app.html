@@ -241,6 +241,15 @@ button.ghost{border-color:transparent}
 /* Accueil « La ligne » : un seul trait vertical, les mots posés dessus comme des coups, le premier marqué du point vermillon */
 .hLn{position:absolute;left:30px;top:calc(max(16px,env(safe-area-inset-top)) + 62px);bottom:0;width:1px;background:var(--ik)}
 .home.all .hLn{display:none}
+/* L'accueil « Jouer » (lot 171, choix de francois du 27 déc.) : le golf proposé, et sa petite carte au bout du fil (petitecarte.js). La carte est le haut du fil : il s'arrête sous elle.
+   Rien à proposer (loin de tout golf, position inconnue et rien de joué) : pas de « Jouer », le logo en grand sur les boutons, et le fil monte jusqu'en haut */
+.hMap{position:absolute;left:0;pointer-events:none}.hMap[hidden]{display:none}
+.home.all .hMap:not(.pli){visibility:hidden}
+.hJo{position:relative}
+.hNo{position:absolute;left:29px;right:0;top:-23px;height:18px;display:flex;gap:8px;font:500 15px/18px var(--sf);color:var(--mu);white-space:nowrap}
+.hNo b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ik)}
+.hLg{height:104px;margin:0 0 17px 24px}.hLg svg{display:block;width:104px;height:104px;color:var(--ik)}
+.home.nu .hLn{top:0}.home.all.nu .hLn{display:block;clip-path:inset(0 0 100% 0)} /* une page est ouverte : il attend, au-dessus du rond, de remonter (bout, fil.js) */
 .hAll::before{content:"";position:absolute;left:30px;top:calc(var(--tS) + 22px);bottom:0;width:1px;background:var(--ik)} /* le trait d'une page monte jusqu'à son bouton retour */
 /* Le titre d'une page a la forme du bouton qui l'a ouverte (25 déc., choix de francois : « le bouton entier ») : il est monté de l'accueil et reste en haut, sur toute
    la largeur. --tB : la taille de son écriture, celle des boutons de l'accueil ; un bouton resserré, dans une page, fait un point de moins.
@@ -273,7 +282,7 @@ button.ghost{border-color:transparent}
 .filF svg{display:block}
 .filM{display:none!important} /* le nom de la page d'avant ne s'écrit plus : le bouton retour le dit à VoiceOver */
 .home .hAll .filF:focus-visible,#acc .filF:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.home.all .hHd .tlLogo,#acc.bt .hHd .tlLogo{opacity:0;visibility:hidden;pointer-events:none} /* une page n'a pas de logo : le bouton retour est à sa place. Caché aussi pour VoiceOver, qui le lisait sous le rond */
+.home:is(.all,.nu) .hHd .tlLogo,#acc.bt .hHd .tlLogo{opacity:0;visibility:hidden;pointer-events:none} /* une page n'a pas de logo : le bouton retour est à sa place. Caché aussi pour VoiceOver, qui le lisait sous le rond */
 #acc.bt .hLn{top:calc(var(--tS) + 22px)}
 /* Le retour du pouce (pouce.js) : le temps du geste, la corde tirée remplace le trait */
 .corde{position:fixed;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -296,9 +305,10 @@ body>.corde{z-index:70}
 .hLi .hL.hW b{position:relative;height:52px;margin-top:0;overflow:visible}
 .hLi .hT{display:block;box-sizing:border-box;height:52px;padding:0 20px;font:600 var(--tB)/52px var(--sf);letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hLi .hT{position:relative;border-radius:26px;background:var(--bt);box-shadow:var(--ob);color:var(--ik)}
-.hLi .hRp .hT{background:var(--ik);box-shadow:none;color:var(--cp)} /* seul le bouton de la partie (Reprendre, Revoir) est à l'encre ; « Parcours » et les autres sont clairs, toujours (francois, 25 déc.) */
+.hLi :is(.hRp,.hJo) .hT{background:var(--ik);box-shadow:none;color:var(--cp)} /* seul le bouton de la partie (Jouer, Reprendre, Revoir) est à l'encre ; « Parcours » et les autres sont clairs, toujours (francois, 25 déc.) */
+.hLi .hRp.cl .hT{background:var(--bt);box-shadow:var(--ob);color:var(--ik)} /* « Revoir » sous « Jouer » : un seul bouton à l'encre */
 .hLi .hL.hW:active .hT,.hLi .hL.hW.on .hT{background:var(--ba)}
-.hLi .hRp .hL.hW:active .hT,.hLi .hRp .hL.hW.on .hT{background:var(--ik);opacity:.82}
+.hLi :is(.hRp:not(.cl),.hJo) .hL.hW:is(:active,.on) .hT{background:var(--ik);opacity:.82}
 .hLi .hL.hW:focus-visible{outline:0}.hLi .hL.hW:focus-visible .hT{outline:2px solid var(--ac);outline-offset:2px}
 .hLi .hL.hW s{margin-top:12px}
 .hLi .hRp .hL.hW{padding-bottom:34px!important}
@@ -565,7 +575,7 @@ body.game #toast{top:calc(max(16px,env(safe-area-inset-top)) + 52px)!important}
 #aideB{display:none}
 body.game:not(.review) #aideB:not([hidden]){display:block;position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + 52px);z-index:4;pointer-events:none}
 @keyframes aideC{0%,100%{opacity:1}50%{opacity:.15}}
-body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB:not(.v),body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(#penDlg:not([hidden])) #aideB{display:none!important}
+body:has(#gBot.done) #aideB,body:has(#gBot.note) #aideB:not(.v),body:has(#sheet:not([hidden])) #aideB,body:has(#shotBar:not([hidden])) #aideB,body:has(#toast:not([hidden])) #aideB,body:has(:is(#penDlg,#regDlg):not([hidden])) #aideB{display:none!important}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot #nextTee[hidden]{display:none!important}
@@ -602,11 +612,11 @@ body.game #shotMove[hidden]{display:none!important}
 body.game #shotMove[hidden]+#shotAdd[hidden]+#shotDel{grid-column:1/3;border-left:1px solid var(--ik)!important}
 body.game #shotMove svg,body.game #shotDel svg{width:16px;height:16px}
 /* 2D · pénalité : une feuille en bas, deux lignes (plus de balle provisoire) */
-#penDlg{background:color-mix(in srgb,var(--pp) 55%,transparent)!important}
-#penDlg .sh{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;
+:is(#penDlg,#regDlg){background:color-mix(in srgb,var(--pp) 55%,transparent)!important}
+:is(#penDlg,#regDlg) .sh{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;
   padding:16px 24px max(28px,calc(env(safe-area-inset-bottom) + 16px))!important;background:var(--pp)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important}
-#penDlg .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0 0 4px!important;border-bottom:1px solid var(--ik);box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)}
-#penDlg .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
+:is(#penDlg,#regDlg) .shh{height:44px;display:flex!important;align-items:center;justify-content:space-between;margin:0 0 4px!important;border-bottom:1px solid var(--ik);box-shadow:0 3px 0 var(--pp),0 4px 0 var(--ik)}
+:is(#penDlg,#regDlg) .shh h2{font:500 13px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important;margin:0}
 #penDlg #penX{border:0!important;background:none!important;padding:0!important;min-height:44px!important;font:500 11px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pbtn{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 32px;align-items:stretch;width:100%;height:64px;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;
   border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:none!important;color:var(--mu)!important;text-align:left;box-shadow:none!important}
@@ -906,14 +916,18 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac)}
 #acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
 .accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
-/* La bienvenue (22 déc.), au premier lancement : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
+/* La bienvenue (22 déc.), à chaque lancement sans compte (26 déc. ; avant, au premier seulement) : le trait du haut en bas, le titre à la section d'or, le logo seul, en grand, juste au-dessus (27 déc., dessin 4 choisi par François), les façons d'entrer en bas.
    C'est une page des réglages (v-bv) : la connexion s'écrit ensuite au même endroit. bv : tant qu'on n'est pas entré, pas de croix. */
 #acc.bv #accX,#acc.v-bv .filR,#acc.v-bv .filM{display:none}
 #acc.v-bv .hLn{top:0}
 #acc.v-bv .accPg{height:100%;min-height:520px}
-#acc.v-bv .tlLogo{transform:translate(28px,calc(17.3vh - var(--tS) - 9px))}
+/* --lg : la taille du logo ; --lt : le haut du titre. Le logo est celui de l'en-tête, agrandi : il y retourne quand on entre, et son nom y revient (compte.js) */
+#acc{--lg:104;--lt:38.2vh}
+#acc.v-bv .tlLogo{transform:translate(24px,calc(var(--lt) - var(--tS) - 9px - var(--lg)*1px - 24px))}
+#acc .tlLogo svg{transform-origin:0 0}#acc.v-bv .tlLogo svg{scale:calc(var(--lg)/26)}
+#acc.bv .tlNm{opacity:0}
 #acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
-@media (max-height:600px){#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */
+@media (max-height:600px){#acc{--lg:78;--lt:calc(29vh + 6px)}#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */
 html:root:is([lang=de],[lang=it]) #acc.v-bv #accTl{font-size:clamp(32px,calc((100vw - 76px)/7.36),48px)!important} /* « Loch für Loch. » et « buca per buca. » sont plus longs : la taille suit la largeur pour qu'ils tiennent sur leur ligne (lot 158) */ /* un message garde sa place entre le titre et les boutons */
 #acc.v-bv #accTl>span{display:block}#acc.v-bv #accTl>span>i{display:block;font-style:normal}
 #acc.v-bv #accTl .hPt{top:calc(8px + .525em)}
@@ -943,7 +957,7 @@ html:root:is([lang=de],[lang=it]) #acc.v-bv #accTl{font-size:clamp(32px,calc((10
 .accCtbW>i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac)}
 .accCtbW b{display:block;font-weight:600}.accCtbW small{display:block;font-size:12.5px;color:var(--mu)}
 /* ===== Lot 6 · panneaux posés sur la carte de partie : le même papier à 99,6 % (sinon Chrome laisse le haut de la carte vide) ===== */
-body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!important}
+body.game #shotBar,body.game :is(#penDlg,#regDlg) .sh{background:rgba(236,228,210,.996)!important}
 /* ===== Lot 7 (17 déc.) · partie A : carte de score, sortir (4F), menu (10B, 5A, 9A), pénalités (10C) ===== */
 /* menu « ··· » : les piquets en haut, la sortie à part sous la colonne, l'édition (VIP) en vermillon */
 #gMenu [data-m="edit"]{color:var(--ac)!important}
@@ -952,7 +966,7 @@ body.game #shotBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!impor
 #sheet .shh button#closeSheet{position:relative;border:0!important;background:none!important;color:var(--mu)!important}
 #sheet .shh button#closeSheet::after{content:""!important;color:inherit;position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 /* 10C · la feuille aux piquets */
-#penDlg .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
+:is(#penDlg,#regDlg) .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
 #penDlg #penX{width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;color:var(--mu)!important}
 #penDlg .pTiles{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--ik)}
 #penDlg .pTiles .pTile,#penDlg .pTiles #penOB,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:auto!important;min-height:150px!important;
@@ -1112,7 +1126,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
   body.menu #menu .mc{transform:none!important;padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   body.game #gBot{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   body.menu #menu .mAct button.big{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
-  .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
+  .tlPan,#sheet .sh,:is(#penDlg,#regDlg) .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
   #mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
 }
 /* ===== 20 déc. · crédits des sources =====
@@ -1145,7 +1159,7 @@ body.game #gBot .cred{animation:credOut .8s ease 6s forwards}
 /* 23 déc. : petits écrans. 375 points = iPhone SE ; 320 = son affichage agrandi (Réglages › Luminosité et affichage › Zoom), et le tout premier SE */
 body.vipEd #aideB{display:none!important} /* en Édition, la bulle « Maintenir pour marquer votre balle » cachait le drapeau à placer */
 body.game:has(#gMenu:not([hidden])) #gTop{z-index:7} /* le bas du menu passe devant le panneau, au lieu de disparaître derrière */
-body.game:has(:is(#sortie,#penDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5} /* mais une feuille qui s'ouvre passe devant l'en-tête, tout de suite */
+body.game:has(:is(#sortie,#penDlg,#regDlg,#stySh,#srcSh):not([hidden])) #gTop{z-index:5} /* mais une feuille qui s'ouvre passe devant l'en-tête, tout de suite */
 @media (max-width:430px){.vBtns .vB{letter-spacing:.04em!important;padding-left:6px!important;padding-right:6px!important}} /* « Délivrer le statut » touchait les bords de son bouton */
 @media (max-width:389px),(min-width:441px) and (max-width:520px){ /* 466 : l'iPhone pliant fermé, l'heure prend 84 points à droite */
 .home .hRow{grid-template-columns:minmax(0,1fr) 60px 32px}
@@ -1211,17 +1225,17 @@ html:root body #mesSeg .fr{left:3px;top:3px;height:38px;width:calc((100% - 6px)/
 html:root body #mesSeg button::after,html:root body #vipSh .vSegM button::after,html:root body #vipSh .vSeg2 button::after,html:root body #vipM .vTabs button::after{content:"";position:absolute;inset:-3px 0} /* toute la capsule se touche : 44 points */
 html:root body #mesSeg button{z-index:1}html:root body #mesSeg button.sel{color:var(--ik)!important;font-weight:600!important}html:root body .vSegM i{border-radius:50%!important}
 /* les feuilles : elles montent, et redescendent quand on les ferme */
-html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
-html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body #penDlg .sh,html:root body #stySh .styIn,html:root body #srcSh .srcIn{animation:iFe .3s cubic-bezier(.2,.8,.2,1)}
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body :is(#penDlg,#regDlg) .sh,html:root body .vSheet,html:root body #stySh .styIn,html:root body #srcSh .srcIn,html:root body.menu #menu .mc,html:root body #vipSh,html:root body.game #shotBar{border:0!important;border-radius:32px 32px 0 0!important;box-shadow:var(--omF)!important}
+html:root body #cfm .sh,html:root body #sortie .sxIn,html:root body :is(#penDlg,#regDlg) .sh,html:root body #stySh .styIn,html:root body #srcSh .srcIn{animation:iFe .3s cubic-bezier(.2,.8,.2,1)}
 html:root body #cfm{z-index:45}html:root body:has(#acc:not([hidden])) #cfm{z-index:55}html:root body #cfm.doux #cfmOk{background:var(--ik)!important;color:var(--cp)!important} /* posée par les réglages, la question passe devant eux */
 /* le gris derrière une feuille arrive et s'en va seul : la feuille, elle, reste pleine et glisse, on ne lit jamais deux écrans l'un sur l'autre */
-html:root body #cfm,html:root body #sortie,html:root body #penDlg,html:root body #stySh,html:root body #srcSh{background:none!important}
-#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(43,42,38,.34)}
-#cfm:not([hidden])::before,#sortie:not([hidden])::before,#penDlg:not([hidden])::before,#stySh:not([hidden])::before,#srcSh:not([hidden])::before{animation:iVo .2s linear}
-.out#cfm,.out#sortie,.out#penDlg,.out#stySh,.out#srcSh{pointer-events:none}.out#cfm::before,.out#sortie::before,.out#penDlg::before,.out#stySh::before,.out#srcSh::before{animation:iVoO .2s linear forwards!important}.out#cfm .sh,.out#sortie .sxIn,.out#penDlg .sh,.out#stySh .styIn,.out#srcSh .srcIn{animation:iFeO .2s ease-in forwards!important}
+html:root body #cfm,html:root body #sortie,html:root body :is(#penDlg,#regDlg),html:root body #stySh,html:root body #srcSh{background:none!important}
+#cfm::before,#sortie::before,:is(#penDlg,#regDlg)::before,#stySh::before,#srcSh::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(43,42,38,.34)}
+#cfm:not([hidden])::before,#sortie:not([hidden])::before,:is(#penDlg,#regDlg):not([hidden])::before,#stySh:not([hidden])::before,#srcSh:not([hidden])::before{animation:iVo .2s linear}
+.out#cfm,.out#sortie,.out:is(#penDlg,#regDlg),.out#stySh,.out#srcSh{pointer-events:none}.out#cfm::before,.out#sortie::before,.out:is(#penDlg,#regDlg)::before,.out#stySh::before,.out#srcSh::before{animation:iVoO .2s linear forwards!important}.out#cfm .sh,.out#sortie .sxIn,.out:is(#penDlg,#regDlg) .sh,.out#stySh .styIn,.out#srcSh .srcIn{animation:iFeO .2s ease-in forwards!important}
 @keyframes iFe{from{transform:translateY(100%)}}@keyframes iFeO{to{transform:translateY(100%)}}@keyframes iVo{from{opacity:0}}@keyframes iVoO{to{opacity:0}}
 @keyframes iMn{from{opacity:0;transform:scale(.7)}}@keyframes iMnO{to{opacity:0;transform:scale(.85)}}
-html:root body #penDlg .shh h2,html:root body #styT,html:root body #srcT{font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
+html:root body :is(#penDlg,#regDlg) .shh h2,html:root body #styT,html:root body #srcT{font:600 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ik)!important}
 /* une question (Nouvelle partie, Supprimer) et « Quitter la partie » : la même feuille */
 html:root body #cfm .sh,html:root body #sortie .sxIn{width:100%;max-width:560px;box-sizing:border-box;padding:26px 24px max(24px,calc(env(safe-area-inset-bottom) + 10px))!important;background:var(--pp)!important}
 html:root body #cfm .shh{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
@@ -1309,7 +1323,7 @@ html:root body .home .hRp .hL.hW s{letter-spacing:.06em;max-width:calc(100% - 10
  .accC.s{flex-wrap:wrap;padding:9px 8px 9px 14px}.accC.s .accSac{margin-left:auto}
  #acc .accPied.bas a{font-size:10px;letter-spacing:-.01em} #acc .accPied.bas{gap:0 12px;justify-content:flex-start;padding-top:16px}#acc .accPied.bas a{margin:0;padding:13px 0 14px}
  .mpChain{gap:6px 3px}.mpP{width:31px;height:31px}}
-@media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,#penDlg,#penDlg .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,#penDlg::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.iSeg::before,#mesSeg .fr,.accSw::after{transition:none!important}.accMn,#gMenu.in,#gMenu.out,#cfm,#cfm .sh,#sortie,#sortie .sxIn,:is(#penDlg,#regDlg),:is(#penDlg,#regDlg) .sh,#stySh,#stySh .styIn,#srcSh,#srcSh .srcIn,#cfm::before,#sortie::before,:is(#penDlg,#regDlg)::before,#stySh::before,#srcSh::before,#toast,#aideB,#vipToast,#vipMsg,body.game #shotBar{animation:none!important}}
 /* ===== 23 déc. · « Glisser pour marquer » : le panneau clair du bas, la distance, et la piste =====
    Le bouton rond part de la gauche : au bout, le coup est marqué là où est le joueur. Près du drapeau (.pres), il se met au milieu :
    à droite un coup de plus, à gauche la balle est dans le trou. Lâché avant le bout, il revient et rien n'est noté.
@@ -1430,10 +1444,11 @@ body.game #gBot .cred{top:4px}
  // un message, la feuille d'un coup : pareil, sauf si on les rappelle avant la fin (ils perdent « out » et restent)
  window.teeEfface=(e,ms=160)=>{if(e.hidden||e.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.hidden=true;return;}
   e.classList.add('out');setTimeout(()=>{if(e.classList.contains('out')){e.hidden=true;e.classList.remove('out');}},ms);};
- window.teeConfirme=(titre,texte,oui,fn,doux)=>{const $=i=>document.getElementById(i),d=$('cfm');d.classList.toggle('doux',!!doux); // doux : rien n'est effacé, le bouton n'est pas rouge
+ // autre : un vrai deuxième choix, [son mot, ce qu'il fait], à la place d'« Annuler » ; toucher à côté ne fait toujours rien
+ window.teeConfirme=(titre,texte,oui,fn,doux,autre)=>{const $=i=>document.getElementById(i),d=$('cfm');d.classList.toggle('doux',!!doux); // doux : rien n'est effacé, le bouton n'est pas rouge
   $('cfmH').textContent=titre;$('cfmT').textContent=texte;$('cfmOk').textContent=oui;d.classList.remove('out');d.hidden=false;d.firstElementChild.focus({preventScroll:true}); // VoiceOver lit la question, pas l'écran dessous
   d.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();teeFermer(d);}};
-  $('cfmOk').onclick=()=>{d.hidden=true;fn();};$('cfmNo').onclick=()=>teeFermer(d);d.onclick=e=>{if(e.target===d)teeFermer(d);};};
+  $('cfmOk').onclick=()=>{d.hidden=true;fn();};$('cfmNo').textContent=autre?autre[0]:ttc('refuser','Annuler');$('cfmNo').onclick=()=>{teeFermer(d);if(autre)autre[1]();};d.onclick=e=>{if(e.target===d)teeFermer(d);};};
  window.teeTic=()=>{try{const H=module();if(H)H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}catch(e){}};
  /* la balle tombe dans le trou : elle touche le bord, tombe, se cale au fond (VibrationDuTrou.swift dans l'app iPhone ; le même dessin sur Android) */
  window.teeTrou=()=>{try{if(window.TeeTel)TeeTel.trou();else if(navigator.vibrate)navigator.vibrate([24,56,20,80,200,70,60,50,40,40,25]);else teeVibre(15);}catch(e){}};
@@ -1472,6 +1487,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="pick" class="home" hidden><div class="hIn">
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div>
  <i class="hLn" aria-hidden="true"></i>
+ <canvas id="pickMap" class="hMap" aria-hidden="true" hidden></canvas>
  <div id="pickVip" class="hVip"></div>
  <div id="pickList" class="hTab"></div>
  <div id="pickAll" class="hAll" hidden></div>
@@ -1493,7 +1509,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
  <button id="bOpt" class="opt" aria-label="Menu de la partie" aria-expanded="false" aria-controls="gMenu"><svg class="dots" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><svg class="cross" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
- <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Quitter la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
+ <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="pen" aria-label="Pénalité"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M6.5 30h27" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11.5 5.5h7v22l-3.5 5-3.5-5z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.5 5.5h7v22l-3.5 5-3.5-5z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button data-m="fini" aria-label="Finir le trou"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18V3.5l8 3-8 3"/><path d="M7 16.6c-2 .4-3.2 1-3.2 1.8 0 1.3 2.9 2.3 6.2 2.3s6.2-1 6.2-2.3c0-.8-1.2-1.4-3.2-1.8"/></svg></button><button data-m="regles" aria-label="Règles"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5c-2.6-1.9-6-2.5-10.5-2v17.5c4.5-.5 7.9.1 10.5 2 2.6-1.9 6-2.5 10.5-2V10.5c-4.5-.5-7.9.1-10.5 2z"/><path d="M20 12.5V30"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="style" aria-label="Style de la carte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 9 12 14 3 9z"/><path d="M3 13.5 12 18.5 21 13.5"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button><button data-m="exit" class="gmX" aria-label="Quitter la partie"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg></button></nav>
 </div>
 <div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div></div>
 <div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div></div>
@@ -1540,6 +1556,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  <div class="shh"><h2 id="penH">Pénalité</h2><button id="penX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
 </div></div>
+<div id="regDlg" class="dlg" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="regH"><div class="shh"><button id="rgX" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div></div>
 <div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
  <button id="sxMenu" type="button"><span>Reprendre plus tard</span></button>
  <button id="sxAb" type="button" aria-label="Abandonner la partie : garder le doigt appuyé"><span>Abandonner</span><b class="sxF" aria-hidden="true"></b></button></div></div>
@@ -1571,9 +1588,10 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
-import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite,oublierInvite} from './parties.js';
-import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
-import {DOUX,calme,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js'; // les gestes le long du trait
+import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite} from './parties.js';
+import {ON as COMPTES,aAccueillir,bienvenue,lance,lancement} from './compte.js';
+import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO,PETITE,RENTRE} from './fil.js'; // les gestes le long du trait
+import './petitecarte.js'; // la petite carte de l'accueil
 import './pouce.js'; // le retour du pouce : tirer le trait
 import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
@@ -2268,38 +2286,54 @@ function pickCourse(){return new Promise(res=>{
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
   const parDistance=()=>ids.filter(i=>dist(i)!=null).sort((x,y)=>dist(x)-dist(y));
-  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil) */
-  (async()=>{try{const GEO=window.TeeGeo;if(!GEO)return;
-    if(GEO.natif){if(!await GEO.permise())return;}
-    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
-    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
-      if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
+  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil). gps : on la cherche encore (1), elle n'est pas permise (0), elle n'est pas venue (-1) */
+  let gps=1,dite;const connue=new Promise(ok=>dite=ok),sansPos=v=>{gps=v;if(!v)try{localStorage.removeItem(PROPOSE);}catch(_){}refaire();};
+  const droit=(async()=>{await null;try{const GEO=window.TeeGeo;if(!GEO){sansPos(0);return;}
+    if(GEO.natif){if(!await GEO.permise()){sansPos(0);return;}}
+    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted'){sansPos(0);return;}}
+    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}refaire();},
+      ()=>sansPos(-1),{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){sansPos(0);}})();
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
+  const PROPOSE='tee.propose',AUCUN='-';let entre=0; // PROPOSE : le dernier golf proposé (AUCUN : aucun à moins de 30 km) ; entre : l'heure où l'accueil a fini d'arriver, 0 avant
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
   const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
+  /* Le golf de « Jouer » (27 déc.) : le plus proche, à moins de 30 km. À 1,5 km près, on ne sait pas sur lequel on est : le dernier joué passe devant, puis un favori.
+     Position pas encore lue : celui de la dernière fois ; pas permise : le dernier joué. Tout se décide ici : le téléphone ne garde que le nom du golf, et n'envoie rien. */
+  const joues=()=>{try{return (JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
+  const avant=()=>{try{return gps&&localStorage.getItem(PROPOSE);}catch(_){return null;}};
+  function propose(){const J=joues();
+    if(!POS){const d=avant();return d===AUCUN?null:COURSES[d]?d:J[0]||null;}
+    const D=parDistance(),d0=D.length?dist(D[0]):Infinity,V=D.filter(i=>dist(i)<=d0+1.5),F=favoris(),id=d0>30?null:J.find(i=>V.includes(i))||V.find(i=>F.includes(i))||D[0];
+    try{localStorage.setItem(PROPOSE,id||AUCUN);}catch(_){}return id;}
+  const loin=id=>{const d=dist(id);return d==null?'':d<1&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1,2 km
   /* partie finie sans compte : elle reste 24 heures dans le téléphone, « Revoir » en rouvre le résumé (fermé, plus rien n'y menait) */
   function partieFinie(){if(membre())return null;const F=ids.map(id=>[id,saved(id)]).filter(([,g])=>g&&g.fin&&!g.owner&&!g.mj).sort((a,b)=>b[1].fin-a[1].fin)[0];
     return F?{id:F[0],n:Object.values(F[1].strokes||{}).reduce((a,b)=>a+b,0)}:null;}
-  const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}" data-r="1"`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
+  const mot=(o,i)=>`<button type="button" class="hL hW hG" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}"${o.neuf?'':' data-r="1"'}`:''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
     +`<span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
   let drawH='',drawT=0;
   const draw=()=>{
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours(),fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
+    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p&&(!!POS||gps<1||avant()===AUCUN),fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
-     +(fini?`<div class="hRp">${mot({g:fini.id,b:tt('Revoir'),s:`${COURSES[fini.id].short} · ${ttn(fini.n,'{n} coup','{n} coups')}`,aria:tt('Revoir la partie terminée, {0}',COURSES[fini.id].short)},n++)}</div>`:'')
+     +(p?`<div class="hJo"><div class="hNo hG" style="--d:0ms" aria-hidden="true"></div>${mot({g:p,neuf:1,b:ttc('accueil','Jouer'),aria:`${ttc('accueil','Jouer')}, ${COURSES[p].short}`},n++)}</div>`:'')
+     +(nu?`<div class="hLg hG" style="--d:0ms"><svg role="img" aria-label="Tee Line"><use href="#tlSym"/></svg></div>`:'') // rien à proposer : le logo en grand, sur les boutons
+     +(fini?`<div class="hRp${p?' cl':''}">${mot({g:fini.id,b:tt('Revoir'),s:`${COURSES[fini.id].short} · ${ttn(fini.n,'{n} coup','{n} coups')}`,aria:tt('Revoir la partie terminée, {0}',COURSES[fini.id].short)},n++)}</div>`:'')
      +(d1?motDec():'')
      +mot({act:'all',b:tt('Parcours'),aria:tt('Parcours')},n++)
      +(membre()?mot({act:'membre',b:tt('Statistiques'),aria:tt('Statistiques')},n++):'')
      +(dec&&!d1?motDec():'');
-    if(H===drawH&&el.firstChild)return;drawH=H;el.innerHTML=H;
-    caler();brancher(el);armAb();};
+    if(H!==drawH||!el.firstChild){drawH=H;el.innerHTML=H;pk.classList.toggle('nu',nu);caler();brancher(el);armAb();}
+    const id=r?r.id:p;if(p)nommer(p);PETITE.poser(id?{id,url:RACINE+COURSES[id].lidar+'trace.json',trou:r?r.t:0,nom:!!p}:null);};
+  /* le nom du golf et à combien il est, au-dessus de « Jouer ». La distance arrive après, avec la position : elle sort du trait à son tour, sans que le reste bouge */
+  function nommer(id){const e=el.querySelector('.hNo'),d=loin(id),nom=`<b>${COURSES[id].short}</b>`;if(!e||e.dataset.t===id+d)return;const seule=e.dataset.t===id&&!!d;e.dataset.t=id+d;
+    if(seule){e.insertAdjacentHTML('beforeend',`<span>${d}</span>`);if(entre&&!calme())sortir([e.lastChild],0,0,320);}else e.innerHTML=nom+(d?`<span>${d}</span>`:'');}
   /* sous « Reprendre », la note s'arrête avant « Abandonner », quelle que soit la langue (« Runde abbrechen » est plus long). À 320 points il passe dessous : la feuille de style l'emporte.
      Un accueil caché ne se mesure pas : on recale quand il se montre. */
   const caler=()=>{const ab=el.querySelector('.hAb'),no=ab&&el.querySelector('.hRp s'),w=ab?ab.offsetWidth:0;if(no&&w)no.style.maxWidth=`calc(100% - ${Math.ceil(w)+8}px)`;};
@@ -2457,26 +2491,46 @@ function pickCourse(){return new Promise(res=>{
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher demande si on abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{x.onclick=()=>{const g=saved(x.dataset.x); // la même question que partout : deux appuis au même endroit effaçaient la partie
       teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()&&!g.av?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{ // av : lancée sans compte, passée au compte et pas encore versée au serveur (parties.js)
-        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);},calme()?0:180);});};});}
+        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');PETITE.oublier();
+        setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);const j=el.querySelector('.hJo');if(j&&!calme())sortir([j],160,0,420);},calme()?0:190);});};});}
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
   const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
   function glisser(av,delay,ms,L=libres()){if(calme())return;L.forEach((b,k)=>{const d=av[k]-b.getBoundingClientRect().top;if(av[k]!=null&&Math.abs(d)>.5)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,delay,easing:DOUX,fill:'backwards'});});}
   /* un mot arrive sur la ligne : « Reprendre » en haut pendant une partie (le point vermillon descend le trait), « Statistiques » après la connexion (son point descend depuis celui du mot d'au-dessus) ; le mot sort du point, les autres s'écartent */
-  function arrivee(x){if(!x||calme())return;const rp=x.classList.contains('hRp'),L=libres().filter(b=>b!==x);
+  function arrivee(x){if(!x||calme())return;const rp=/hRp|hJo/.test(x.className),L=libres().filter(b=>b!==x);
     x.style.setProperty('display','none','important');const av=hauts(L);x.style.display='';glisser(av,200,1300,L);
     const pt=x.querySelector('.hPt'),i=L.findIndex(b=>b.compareDocumentPosition(x)&2)<0?L.length-1:L.findIndex(b=>b.compareDocumentPosition(x)&2)-1; // i : le mot d'au-dessus, s'il y en a un
-    const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top:av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
-    pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:1700,delay:200,easing:DOUX,fill:'backwards'});
-    x.querySelectorAll('.hT,s,.hAb').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:1800,easing:'ease-out',fill:'backwards'}));
+    const d=(rp||i<0?pk.querySelector('.hLn').getBoundingClientRect().top+PETITE.coupe():av[i]+L[i].querySelector('.hPt').getBoundingClientRect().top-L[i].getBoundingClientRect().top)-pt.getBoundingClientRect().top;
+    const ms=Math.abs(d)<90?700:1700; // la carte est déjà là : le fil commence juste au-dessus de lui
+    pt.animate([{transform:`translateY(${d}px)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:ms,delay:200,easing:DOUX,fill:'backwards'});
+    x.querySelectorAll('.hT,s,.hAb,.hNo').forEach(e=>e.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:600,delay:ms+100,easing:'ease-out',fill:'backwards'}));
     const p2=(rp||i<0)&&L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
+
+  /* La position est venue, ou ne viendra pas : l'accueil se refait, sous les yeux du joueur s'il est devant. Ce qui n'a plus lieu d'être rentre dans le trait (« Jouer » et la carte loin de tout golf,
+     le grand logo près d'un golf), puis le reste glisse et ce qui vient en sort. Ensuite seulement (dite) la carte se trace : elle ne commence pas un golf pour un autre. */
+  async function refaire(){if(pk.hidden)return;const c=pk.classList;
+    if(entre&&(c.contains('busy')||acc.classList.contains('part'))){setTimeout(refaire,200);return;}
+    const p=partieEnCours()?null:propose(),n0=c.contains('nu'),n1=!p&&!partieEnCours(),J=()=>el.querySelector('.hJo'),j0=J(),g0=j0&&j0.querySelector('[data-g]').dataset.g;
+    if(!entre||calme()||c.contains('all')||!acc.hidden||n0===n1&&g0===p){draw();if(!all.hidden)liste();dite();return;}
+    const att=entre-performance.now();if(att>0){setTimeout(refaire,att);return;}
+    const y=pk.querySelector('.hHd').offsetTop+62,part=p?el.querySelector('.hLg'):j0,lo=pk.querySelector('.hHd .tlLogo'),X=part?rentrer([part]):[];
+    if(n1&&!n0)X.push(lo.animate(LOGO,{duration:170,easing:'ease-in',fill:'forwards'}));
+    if(n0&&!n1)X.push(bout(1,{duration:300,fill:'forwards'},y)); // le fil redescend sous le petit logo
+    await Promise.all([n1?PETITE.rentrer():0,X.length?attends(n0?300:170):0]);
+    if(pk.hidden||c.contains('busy')||c.contains('all')||!acc.hidden){X.forEach(a=>a.cancel());refaire();return;} // une page s'est ouverte entre-temps
+    const av=hauts();draw();X.forEach(a=>a.cancel());const j=J();
+    if(n0&&!n1)lo.animate([...LOGO].reverse(),{duration:260,easing:'ease-out',fill:'backwards'});
+    if(n1&&!n0){bout(-1,{duration:520,fill:'backwards'},y);sortir([el.querySelector('.hLg')],200);}
+    if(j&&!j0){PETITE.patienter(1100);arrivee(j);}else{glisser(av,0,520);if(j&&g0!==p)sortir([j.querySelector('.hNo')]);}
+    dite();}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
   const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
     const copie=clip=>{const c=pk.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
       c.classList.remove('casc','busy');c.classList.add('hCut');c.setAttribute('aria-hidden','true');c.style.clipPath=c.style.webkitClipPath=clip;
-      document.body.appendChild(c);c.scrollTop=pk.scrollTop;return c;};
+      document.body.appendChild(c);c.scrollTop=pk.scrollTop;const m=c.querySelector('.hMap'),de=document.getElementById('pickMap');if(m&&!de.hidden)m.getContext('2d').drawImage(de,0,0);return c;};
     return {t,b,H,haut:copie(`inset(0 0 ${H-t}px 0)`),ligne:copie(`inset(${t}px 0 ${H-b}px 0)`),bas:copie(`inset(${b}px 0 0 0)`)};};
   const enlever=m=>{m.haut.remove();m.ligne.remove();m.bas.remove();};
   /* 4A · La table attend : la ligne reste grise et un filet vermillon s'y remplit pendant que le parcours se charge derrière.
@@ -2522,17 +2576,21 @@ function pickCourse(){return new Promise(res=>{
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  const e0=history.state&&history.state.d,entree=()=>{
-    if(aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L)))bienvenue(); // premier lancement (compte.js) ; l'accueil est déjà prêt dessous
-    else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`))el.querySelector(`[data-act="${rouvre}"]`).click();
-    else if(partieEnCours()&&!calme())arrivee(el.querySelector('.hRp'));
-    else if(window.TeeTel&&!venu&&!calme()){pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
-    else if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
+  const e0=history.state&&history.state.d,entree=()=>{const t0=performance.now();entre=t0+900;pk.classList.remove('attend');
+    const f=lancement()&&!venu?'trace':'pose',carte=d=>f==='pose'?PETITE.entrer(f,d):Promise.race([connue,attends(1400)]).then(()=>PETITE.entrer(f,t0+d-performance.now())); // la carte se trace une fois par lancement ; ensuite elle est là
+    const bv=aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L));if(!bv)lance(); // ce lancement a eu sa réponse : sans bienvenue (compte connecté, partie en cours), elle ne viendra plus avant le prochain
+    if(bv)bienvenue(); // à chaque lancement sans compte (compte.js) ; l'accueil est déjà prêt dessous, et la carte se trace quand on y arrive
+    else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`)){PETITE.entrer('pose');el.querySelector(`[data-act="${rouvre}"]`).click();}
+    else if(partieEnCours()&&!calme()){const rp=el.querySelector('.hRp');if(f==='trace'){PETITE.entrer(f,1100);arrivee(rp);}else PETITE.entrer(f).then(()=>arrivee(rp));} // au lancement, le point descend d'abord tout le fil ; la carte part derrière lui
+    else if(window.TeeTel&&!venu&&!calme()){carte(420);if(pk.classList.contains('nu'))bout(-1,{duration:700,fill:'backwards'},pk.querySelector('.hHd').offsetTop+62);pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
+    else{carte(420);if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}}
   };
-  if(window.TeeTel)TeeTel.bords().then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
-  else entree();
+  // on attend de savoir si la position est permise (quelques millièmes de seconde) : c'est elle qui dit s'il faut « Jouer » ou le grand logo
+  pk.classList.add('attend');const su=Promise.race([droit,new Promise(ok=>setTimeout(ok,300))]);
+  if(window.TeeTel)Promise.all([TeeTel.bords(),su]).then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
+  else su.then(entree);
   });}
-if(!CID)CID=await pickCourse();
+if(!CID)CID=await pickCourse();else lance(); // l'app s'est rouverte droit sur un parcours : ce lancement-là se passe de bienvenue (compte.js)
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
 document.title=`${CO.short||CO.name} · Tee Line`;
@@ -2608,6 +2666,7 @@ function drawContours(g,cx,cz,sx,col,al){g.save();g.strokeStyle=col;g.lineCap='r
 let CARTE=null;
 if(CO.lidar){try{const [m,s]=await Promise.all([import('./carte.js'),import('./styles.js')]);CARTE=await m.init({D,dem,x0,z0,WM,HM,THREE,base:RACINE+CO.lidar,style:s.styleChoisi()});}catch(e){console.warn('carte LiDAR indisponible',e);teeMelange(e);CARTE=null;}}
 document.documentElement.classList.toggle('carteL',!!CARTE); // sur <html> : setMode() remplace les classes de <body>
+if(CO.lidar)setTimeout(()=>lire(RACINE+CO.lidar+'trace.json').catch(()=>{}),4000); // la petite carte de l'accueil (petitecarte.js) est gardée avec le parcours : elle sera là sans réseau
 const FU={uFull:{value:null},uRO:{value:new THREE.Vector4(1,1,0,0)},uHasFull:{value:0},uBg:{value:new THREE.Vector3(...K.fade)},uFocus:{value:0},uP:{value:[0,1,2,3].map(()=>new THREE.Vector2())},uR:{value:40},uX:{value:new THREE.Vector2()},uXo:{value:0}};
 /* trou joué net et en couleur ; autour, le parcours reste visible en couleurs éteintes (on voit le trou d'à côté où l'on peut déborder).
    cut = terrain : hors de la boîte de la texture fine du trou, on lit la texture complète (uFull) */
@@ -2701,6 +2760,12 @@ function setTerrain(){const p=tg.attributes.position;for(let i=0;i<p.count;i++)p
 function inPoly(x,z,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,zi]=r[i],[xj,zj]=r[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;}
 const COURSE=D.areas.filter(a=>a.k==='course');
 function inCourse(x,z){return !COURSE.length||COURSE.some(a=>inPoly(x,z,a.p)&&!(Array.isArray(a.h)&&a.h.some(r=>inPoly(x,z,r))));}
+/* 26 déc. : le contour colle parfois au fairway (six golfs, dont Le Phare), et un GPS à 5 m près suffit à en sortir. En partie, on est donc encore sur le golf jusqu'à
+   MARGE mètres au-delà du contour ; la carte, elle, s'arrête toujours au contour. LOIN : au-delà de ce reste autour de la carte, le GPS ne place plus le joueur. */
+const MARGE=50,LOIN=200;
+function surGolf(x,z){if(inCourse(x,z))return true;
+  const pres=r=>r.some((b,i)=>{const a=r[i?i-1:r.length-1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return metres([a[0]+dx*t,a[1]+dz*t],[x,z])<=MARGE;});
+  return COURSE.some(a=>pres(a.p)||Array.isArray(a.h)&&a.h.some(pres));}
 
 /* ---------- buildings: clubhouse and the few inside the course ---------- */
 const uE={value:1};
@@ -2854,7 +2919,7 @@ function placePlayer(x,z,accM){if(REV)return;
   updateDist();
 }
 function nearHoleAt(x,z){const h=holeBy(curHole());return distToHole({p:playLine(h)},x,z)<=FU.uR.value+12;}
-function onHole(){if(mode!=='game'||!player.visible)return mode!=='game';return inCourse(P.x,P.z);}
+function onHole(){if(mode!=='game'||!player.visible)return mode!=='game';return surGolf(P.x,P.z);}
 function updatePlayer(){redessiner();if(!player.visible)return;player.position.set(P.x,H(P.x,P.z)+0.1,P.z);const r=Math.max(P.acc,4);acc.scale.set(r,1,r);accBord(r);
   const sh=onHole();acc.visible=ring.visible=avatar.visible=sh;
   if(mode==='game'&&G){const off=sh&&!nearHoleAt(P.x,P.z);FU.uXo.value=off?1:0;FU.uX.value.set(P.x,P.z);const want=off?tex:holeTexture(holeBy(curHole()));if(terrain.material.map!==want)terrain.material.map=want;
@@ -2916,9 +2981,10 @@ function startGps(){
     if(reveil){const t=Date.now()-reveil;if(t<6000&&pos.timestamp<reveil-5000||t<4000&&accuracy>Math.max(25,(gpsAcc||0)*3))return;}
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
-    if((x<x0||x>x1||z<z0||z>z1)&&gpsFix&&Date.now()-gpsFix<30000)return;
+    const dehors=x<x0-LOIN||x>x1+LOIN||z<z0-LOIN||z>z1+LOIN;
+    if(dehors&&gpsFix&&Date.now()-gpsFix<30000)return;
     reveil=0;
-    if(x<x0||x>x1||z<z0||z>z1){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
+    if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
     gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
@@ -2976,7 +3042,7 @@ renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(
   if(!demoOn){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
 });
 let tapXY=null;
-function tryPlace(x,z){if(mode==='game'&&!inCourse(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);}placePlayer(x,z,0);return true;}
+function tryPlace(x,z){if(mode==='game'&&!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);}placePlayer(x,z,0);return true;}
 
 function setAll(){setTerrain();uE.value=E;setHoles();updatePlayer();}
 setAll();
@@ -3092,7 +3158,11 @@ let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est
 const load=()=>lirePartie(KEY);
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
-  const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);if(G){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
+  // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
+  const oui=commencee(G),c=oui?cloudPrep():null;if(c)G.parti=1;else if(G&&!oui&&G.parti){delete G.parti;retirer(G.id);}
+  try{oui?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);G&&!oui?sessionStorage.setItem(KEY,JSON.stringify(G)):sessionStorage.removeItem(KEY);
+    if(oui){const j=(JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(x=>x!==CID);j.unshift(CID);localStorage.setItem('tee.joues',JSON.stringify(j));}}catch(e){}if(c)ranger(...c);};
+const reprise=()=>{const g=load();if(g)return g;try{const s=JSON.parse(sessionStorage.getItem(KEY));return s&&!finieSeule(s)&&(s.owner||null)===joueurConnecte()?s:null;}catch(e){return null;}}; // la page s'est rechargée entre « Départ » et le premier coup
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 /* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
@@ -3119,21 +3189,23 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 /* Tee Line ouvert deux fois sur le même téléphone (l'app installée et un onglet, deux onglets) : les deux fenêtres partagent la partie gardée.
    Celle qui a joué en dernier a raison ; l'autre reprend sa partie, au lieu d'écrire l'ancienne par-dessus et de perdre des coups. */
-function suivre(){if(REV||!G)return;const g=load();if(!g||!(g.vu>(G.vu||0)))return;
+function suivre(){if(REV||!G)return;if(mode==='game'&&finieSeule(G)){load();G=null;sheet.hidden=sortieEl.hidden=true;showMenu();return;} // l'app est restée ouverte dessus : 24 heures sans geste, elle s'est terminée seule
+  const g=load();if(!g||!(g.vu>(G.vu||0)))return;
   G=g;G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(mode==='game'){if(MES.on)mesCloseNow();showHole();}}
 /* Le serveur ne veut plus de la connexion du membre (compte.js, « perdue ») : sa partie quitte l'écran, mais reste dans le téléphone et revient quand il se reconnecte.
    On le lui dit, au lieu de revenir à l'écran de départ sans un mot (25 déc.). Le refus peut arriver pendant le chargement, ou sous l'accueil :
    on s'en souvient (perdu) et on le dit dès que l'écran de départ d'un parcours qui garde une telle partie est découvert. */
 /* Une connexion perdue (le serveur l'a refusée) : compte.js la note dans le téléphone (« tee.perdue »), car son signal peut partir avant que cette page n'écoute.
    On le dit une fois, quand l'écran de départ est vraiment sous les yeux du joueur et que sa partie y est cachée. */
-const gardee=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.owner&&!g.fin&&!partieVisible(g)?g:null;}catch(e){return null;}}; // la partie d'un compte, cachée tant qu'il n'est pas reconnecté
+const gardee=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.owner&&!g.fin&&!finieSeule(g)&&!partieVisible(g)?g:null;}catch(e){return null;}}; // la partie d'un compte, cachée tant qu'il n'est pas reconnecté
 const cachee=()=>!!gardee();
 function direPerdu(){const r=document.getElementById('acc');
   try{if(mode!=='menu'||mCache()||(r&&!r.hidden)||!localStorage.getItem('tee.perdue')||!cachee())return;localStorage.removeItem('tee.perdue');}catch(e){return;}
   toast(tt('Connexion perdue. Ta partie est gardée.'),tt('Me reconnecter'),()=>import('./compte.js').then(m=>m.devenirMembre()));} // le bouton ouvre « Se connecter » ; reconnecté, la partie revient sur l'écran de départ (majReprendre)
 {const r=document.getElementById('acc');if(r)new MutationObserver(direPerdu).observe(r,{attributes:true,attributeFilter:['hidden']});} // les réglages ouverts par-dessus : la phrase attend qu'ils se ferment
 function majReprendre(){if(REV)return;suivre();
-  if(mode==='game'&&G){if(partieVisible(G))save();
+  if(mode==='game'&&G){if(!G.owner&&!commencee(G))G.owner=joueurConnecte(); // connecté entre « Départ » et le premier coup : elle est à lui
+    if(partieVisible(G))save();
     else{const g=load(); // lancée sans compte, et le joueur vient d'entrer dans son compte au milieu du trou : la partie est à lui (parties.js), il y reste
       if(g&&g.id===G.id&&!g.fin){G=g;G.shots=G.shots||{};save();if(!sheet.hidden)renderScore();}
       else{G=null;sheet.hidden=true;showMenu();}}
@@ -3144,7 +3216,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(m
 addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
   else if(e.newValue===null){if(mode==='game'&&G){G=null;showMenu();}}else suivre();}); // null : la partie a été quittée dans l'autre fenêtre
 // message quand une partie en cours va être remplacée
-const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
+const reste=g=>!!g&&!!g.owner&&g.owner===joueurConnecte()&&!g.av; // av : passée au compte et pas encore versée au serveur (parties.js)
+const lostTxt=g=>reste(g)?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.');
 const GL=()=>(G&&G.nb)||NH; // trous à jouer
 const order=()=>Array.from({length:GL()},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
@@ -3168,13 +3241,19 @@ function showMenu(){if(REV){revBack();return;}menuTrace();if(MES.on)mesCloseNow(
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
 const fermerFeuille=teeFermer,confirmBox=teeConfirme;
-function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
+function gameInfo(g,nh=NH){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||nh},(_,i)=>(g.start-1+i)%nh+1);return [o[g.i||0],n];}
 function newGame(){auDoigt=false;G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();TR.go=true;enterGame();}
+/* Une seule partie à la fois (27 déc., francois) : avant d'en commencer une, on termine celle qui attend sur un autre golf. S'il en reste d'une version d'avant, la question revient pour chacune. */
+function seule(go){const a=Object.entries(COURSES).map(([id,c])=>[c,id===CID?null:lirePartie(c.key+'.partie.v1')]).find(([,g])=>g&&!g.fin);if(!a){go();return;}
+  const [c,g]=a,[h,n]=gameInfo(g,c.nh);
+  confirmBox(tt('Nouvelle partie'),`${ttn(n,'Une partie est en cours : {0}, trou {1}, {n} coup. La terminer ?','Une partie est en cours : {0}, trou {1}, {n} coups. La terminer ?',c.short,h)} ${lostTxt(g)}`,tt('Oui, la terminer'),
+    ()=>{try{localStorage.removeItem(c.key+'.partie.v1');}catch(e){}seule(go);},reste(g));}
 /* Une partie gardée d'un compte déconnecté (connexion perdue, ou « Se déconnecter ») est cachée : load() ne la voit pas, et « Départ » la remplaçait sans rien dire.
    La même question « Nouvelle partie » se pose donc pour elle aussi, en disant ce qui attend et ce qu'on perd (francois, 25 déc. : « Question et « Me reconnecter » »). */
-startB.onclick=()=>{const old=load(),att=old?null:gardee(),g=old||att;if(g&&!g.fin&&Object.keys(g.strokes||{}).length){const [h,n]=gameInfo(g);
+const partir=()=>{const old=load(),att=old?null:gardee(),g=old||att;if(g&&!g.fin&&Object.keys(g.strokes||{}).length){const [h,n]=gameInfo(g);
   confirmBox(tt('Nouvelle partie'),att?ttn(n,'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.','Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.',h)
     :`${ttn(n,'Une partie est en cours (trou {0}, {n} coup). La remplacer par une nouvelle partie ?','Une partie est en cours (trou {0}, {n} coups). La remplacer par une nouvelle partie ?',h)} ${lostTxt(old)}`,g.owner?tt('Oui, recommencer'):tt('Oui, effacer et recommencer'),newGame);}else newGame();};
+startB.onclick=()=>seule(partir);
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
 for(const b of [startB,resumeB]){const f=b.onclick;b.onclick=e=>{if(b.classList.contains('go'))return;b.classList.add('go');
   setTimeout(()=>{try{f.call(b,e);}finally{setTimeout(()=>b.classList.remove('go'),450);}},reduce?0:300);};}
@@ -3183,7 +3262,7 @@ for(const b of [startB,resumeB]){const f=b.onclick;b.onclick=e=>{if(b.classList.
 const MES={on:false,o:'me',tc:null,n:0,A:null,B:null,T:null,arcs:0,arcT:0,raf:0};
 const mesEl={card:document.getElementById('mesCard'),ov:document.getElementById('mesOv'),svg:document.querySelector('#mesOv svg'),lb:document.getElementById('mesLb')};
 const mesD=(a,b)=>Math.round(metres(a,b));
-const mesMe=()=>player.visible&&inCourse(P.x,P.z);
+const mesMe=()=>player.visible&&surGolf(P.x,P.z);
 function mesTees(n){return TEES.map(c=>teeMs.find(m=>m.userData.hole===n&&m.userData.c===c)).filter(Boolean);}
 function mesTee(){const t=mesTees(MES.n);const m=t.find(m=>m.userData.c===MES.tc)||t[0];return m?m.userData.p:holeBy(MES.n).p[0];}
 function mesOrg(){return MES.o==='me'?[P.x,P.z]:MES.o==='tee'?mesTee():MES.A;}
@@ -3254,7 +3333,7 @@ const penCount=n=>shotsOf(n).filter(e=>KIND(e)==='p').length;
 const lastPos=n=>shotsOf(n).at(-1)||teeOf(holeBy(n));
 const rnd1=v=>Math.round(v*10)/10;
 const toastEl=document.getElementById('toast'),toastT=document.getElementById('toastT'),toastB=document.getElementById('toastB');let toastTimer=0;
-function toast(t,btn,fn){toastT.textContent=t;toastEl.classList.toggle('ligne',!!btn&&t.length<32); // message court : le bouton tient à droite, sur la même ligne, sans cacher le trou
+function toast(t,btn,fn){toastT.textContent=t;toastEl.classList.toggle('ligne',!!btn&&t.length<32&&t.length+btn.length<=40); // message et bouton courts : le bouton tient à droite, sur la même ligne, sans cacher le trou
   toastB.hidden=!btn;if(btn){toastB.textContent=btn;toastB.onclick=()=>{teeEfface(toastEl);if(fn)fn();};}
   toastEl.classList.remove('out');toastEl.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>teeEfface(toastEl),btn?8000:4500);}
 /* « Annuler » dans un message : le trou redevient ce qu'il était au moment de l'appel (coups, drop, trou fini ou non) */
@@ -3264,7 +3343,7 @@ function avant(){const n=curHole(),av=JSON.stringify(shotsOf(n)),fini=!!(G.done&
 function rouvert(){nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');updateDist();}
 const ANNULER=()=>ttc('défaire','Annuler');
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
-function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
+function enterGame(){setTimeout(()=>import('./regles.js').catch(()=>{}),3000);G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
   ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
@@ -3272,7 +3351,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
   if(!GLIDE||old===undefined||+old===+v||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=`${w} ${v}`;return;}
   const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
   const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
-function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
+function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('regDlg').hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
@@ -3309,7 +3388,8 @@ function tabPlace(){const el=document.getElementById('remB'),rem=el.parentNode.p
 let lastCoup=0;
 function afterShots(){camReset();const n=curHole();syncStrokes(n);selShot=-1;moving=false;teeEfface(shotBar,200);save();renderStrokes();renderShots();updateDist();}
 function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
-  if(!player.visible||!onHole()){toast(!player.visible?(demoOn?tt('Touche la carte pour placer ta balle.'):tt('Position GPS pas encore trouvée.')):tt('Tu es hors du golf.'));return;}
+  if(!player.visible){toast(demoOn?tt('Touche la carte pour placer ta balle.'):tt('Position GPS pas encore trouvée.'));return;}
+  if(!force&&!onHole()){toast(tt('Tu es hors du golf.'),tt('Enregistrer quand même'),()=>addShot(true));return;} // le joueur sait mieux que la carte où est sa balle
   const pos=[rnd1(P.x),rnd1(P.z)],sh=(G.shots[n]=G.shots[n]||[]);
   if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast(tt("Balle droppée. Joue, puis marque la balle là où elle s'arrête."));return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
@@ -3385,9 +3465,20 @@ const piste={pres:false,attend:0,note:false,maj(){},reprend(){},mots(){}};
   piste.note=true;x=large();gb.classList.add('note','an');piste.mots();vider();tDoux=setTimeout(()=>ballB.classList.remove('doux'),320);aide();lance();};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&piste.note)noteOff();}); // téléphone rangé : le coup reste, la piste est libre au retour
  const annule=()=>{const e=snap;finNote();revient();if(!e||e.n!==curHole()||(G.done&&G.done[e.n]))return;G.shots[e.n]=JSON.parse(e.shots);G.drop=e.drop;afterShots();aide();};
- const marque=pret=>{const n=curHole();if(G.done&&G.done[n])return noteOff();libre();regarde(); // le bouton part de sous le doigt : le remettre à sa place d'abord se voyait
+ /* le trou n'a pas été fini et le joueur est déjà au départ du suivant (26 déc.) : son glissé ajoutait un coup au trou d'avant, qu'on ne pouvait plus finir de là.
+    On le demande ; rien ne se fait sans sa réponse. 20 m autour d'un départ, parce que nos repères sont à 10 ou 15 m près ; à côté du drapeau, où un putt peut se jouer
+    tout près du départ suivant, 10 m et plus près de lui que du trou. */
+ const departSuivant=n=>{const k=suivant();if(k<0||!player.visible||G.drop===n||!shotsOf(n).length)return -1;
+  const m=order()[k],me=[P.x,P.z],d=Math.min(...[holeBy(m).p[0],...teeMs.filter(t=>t.userData.hole===m).map(t=>t.userData.p)].map(t=>metres(t,me)));
+  return d<=(piste.pres?10:20)&&d<metres(pinOf(holeBy(n)),me)?k:-1;};
+ const demandeFin=(n,k)=>{const c=strokeCount(n)+1;
+  teeConfirme(tt('Finir le trou {0} ?',n),`${tt('Tu es au départ du trou {0}.',order()[k])} ${ttn(c,'Le trou {0} sera noté {n} coup.','Le trou {0} sera noté {n} coups.',n)}`,tt('Oui, finir le trou {0}',n),
+   ()=>{if(!G||REV||mode!=='game'||curHole()!==n||G.done&&G.done[n])return;$('holed').click();G.i=k;save();GLIDE=true;showHole();},true,
+   [tt('Non, marquer le coup'),()=>{if(G&&mode==='game'&&curHole()===n)marque(false,true);}]);};
+ const marque=(pret,sur)=>{const n=curHole();if(G.done&&G.done[n])return noteOff();libre();regarde(); // le bouton part de sous le doigt : le remettre à sa place d'abord se voyait
   // rouvert à l'instant, le GPS n'a pas encore répondu : le bouton reste au bout de la piste, et la balle se marque d'elle-même dès qu'il répond
   if(reveil){piste.attend=n;occupe=true;lacher();poser(large(),true);sens='a';gb.classList.add('gl');remG.classList.remove('g');remG.textContent=tt('attente du GPS');tDit=setTimeout(()=>{$('remDit').textContent=remG.textContent;},80);teeEfface(toastEl);aide();return;}
+  {const k=sur?-1:departSuivant(n);if(k>=0){teeEfface(toastEl);revient();demandeFin(n,k);return;}}
   const av=JSON.stringify(G.shots[n]||[]),etat={n,shots:av,drop:G.drop},etaitDrop=G.drop===n;
   occupe=true;lacher();poser(large(),true);teeEfface(toastEl);addShot(false); // un message d'avant ne reste pas à côté du coup noté
   if(JSON.stringify(G.shots[n]||[])===av){tGo=setTimeout(()=>{occupe=false;revient();piste.maj();},260);return;} // refusé (GPS absent, encore au départ, balle déjà notée ici) : le message l'explique
@@ -3595,7 +3686,7 @@ function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque u
 document.getElementById('shotAdd').onclick=()=>{const n=curHole(),sh=shotsOf(n),k=sh.length-1;if(REV||!(G.done&&G.done[n])||selShot!==k)return;
   const b=sh[k],a=k?sh[k-1]:teeOf(holeBy(n)),l=Math.hypot(a[0]-b[0],a[1]-b[1]),f=l>2?1/l:.5;ajouteCoup([rnd1(b[0]+(a[0]-b[0])*f),rnd1(b[1]+(a[1]-b[1])*f)],k);};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
-function moveSel(x,z){if(!inCourse(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
+function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
@@ -3619,7 +3710,7 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   const i=pickShot();if(i>=0){selectShot(i);return true;}
   if(LONGS&&selShot<0&&presTrait(tapXY[0],tapXY[1])){LONGS=false;renderShots();return true;}
   if(selShot>=0){selectShot(-1);return true;}
-  if(!REV&&G&&G.done&&G.done[curHole()]){const h=ray.intersectObject(terrain)[0];if(h&&inCourse(h.point.x,h.point.z))oublie(h.point.x,h.point.z);return true;}
+  if(!REV&&G&&G.done&&G.done[curHole()]){const h=ray.intersectObject(terrain)[0];if(h&&surGolf(h.point.x,h.point.z))oublie(h.point.x,h.point.z);return true;}
   return false;}
 /* back to the start screen to pick another course (reload: each course has its own data file) */
 const toPick=()=>teeVeil(()=>{if(!teeBack(d=>d.s==='pick'))teeGo(location.pathname);});
@@ -3637,11 +3728,13 @@ function openSheet(){selectShot(-1);toastEl.hidden=true;sheet.hidden=false;rende
 const gMenu=document.getElementById('gMenu'),bOpt=document.getElementById('bOpt');let menuAvale=false;
 function menuPartie(open){open=open===undefined?gMenu.hidden:open;if(open===!gMenu.hidden&&!gMenu.classList.contains('out'))return;
   bOpt.classList.toggle('open',open);bOpt.setAttribute('aria-expanded',String(open));clearTimeout(gMenu._t);
-  if(open){gMenu.hidden=false;gMenu.classList.remove('out','in');void gMenu.offsetWidth;gMenu.classList.add('in');}
+  if(open){gMenu.querySelector('[data-m="fini"]').disabled=!G||!!REV||!!(G.done&&G.done[curHole()])||!shotsOf(curHole()).length;gMenu.hidden=false;gMenu.classList.remove('out','in');void gMenu.offsetWidth;gMenu.classList.add('in');}
   else{gMenu.classList.remove('in');gMenu.classList.add('out');gMenu._t=setTimeout(()=>{gMenu.hidden=true;gMenu.classList.remove('out');},reduce?0:150);}}
+// « Finir le trou », de n'importe où : la balle est dans le trou, comme le glissé à gauche près du drapeau. Sans aucun coup il n'y a rien à finir (ce serait un trou en un)
+function finirIci(){const n=curHole();if(REV||G.done&&G.done[n]||!shotsOf(n).length)return;if(piste.attend){toast(tt('Position GPS pas encore trouvée.'));return;}noteOff();selectShot(-1);document.getElementById('holed').click();aide();}
 bOpt.onclick=()=>{if(VED&&VED.on){VIP.fermer();return;}if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
 gMenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;menuPartie(false);
-  ({pen:()=>penB.click(),exit:ouvrirSortie,style:ouvrirStyles,carte:openSheet,mesure:()=>MES.on?mesClose():mesOpen(),rep:()=>repEnter(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
+  ({pen:()=>penB.click(),fini:finirIci,regles:ouvrirRegles,exit:ouvrirSortie,style:ouvrirStyles,carte:openSheet,mesure:()=>MES.on?mesClose():mesOpen(),rep:()=>repEnter(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
 // toucher ailleurs (la carte) : le menu se referme, et ce toucher ne fait rien d'autre
 addEventListener('pointerdown',e=>{if(gMenu.hidden||gMenu.classList.contains('out')||e.target.closest('#gMenu,#bOpt'))return;menuPartie(false);menuAvale=true;e.preventDefault();e.stopPropagation();},true);
 for(const ev of ['pointerup','click'])addEventListener(ev,e=>{if(!menuAvale)return;e.preventDefault();e.stopPropagation();if(ev==='click')menuAvale=false;},true);
@@ -3658,6 +3751,8 @@ document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=n
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
 /* B (19 déc.) · le style de la carte, dans le menu « ··· » : les quatre styles en vignettes ; toucher un style le met tout de suite */
 const stySh=document.getElementById('stySh');
+// les Règles de golf (regles.js) : demandées dès que la partie s'ouvre, pour être là sans réseau au milieu du parcours
+function ouvrirRegles(){noteOff();selectShot(-1);import('./regles.js').then(m=>m.ouvrir()).catch(()=>toast(tt('Les règles s’ouvriront au retour du réseau.')));}
 async function ouvrirStyles(){if(!CARTE)return;const {STYLES}=await import('./styles.js');const cur=CARTE.style;
   stySh.querySelector('.styG').innerHTML=STYLES.map(s=>`<button type="button" class="styC" data-s="${s.id}" aria-pressed="${s.id===cur}"><span class="styI"><img src="img/styles/${s.id}.jpg" alt="" width="164" height="118"></span><b>${s.nom}</b></button>`).join('');
   stySh.hidden=false;}
@@ -3668,7 +3763,7 @@ addEventListener('tee:mode',fermerStyles);
 /* 4F · Sortir (case du menu « ··· ») : REPRENDRE PLUS TARD (25 déc., avant « Menu principal ») ramène à l'accueil, la partie reste en cours et « Reprendre » l'y attend ;
    ABANDONNER, doigt appuyé 1,2 s ; RETOUR À LA PARTIE */
 const sortieEl=document.getElementById('sortie'),sxAb=document.getElementById('sxAb');
-function ouvrirSortie(){if(!G)return;selectShot(-1);sortieEl.hidden=false;}
+function ouvrirSortie(){if(!G)return;selectShot(-1);if(!commencee(G)){abandonner();return;}sortieEl.hidden=false;} // sans aucun coup, rien à garder ni à abandonner : retour à l'écran de départ
 function fermerSortie(){fermerFeuille(sortieEl);clearTimeout(sxAb._t);sxAb._t=0;sxAb.classList.remove('hold');}
 // on quitte : la feuille reste sous le voile de papier et disparaît avec la partie, elle ne redescend pas par-dessus
 function abandonner(){sheet.hidden=true;G=null;save();teeSoft(()=>{sortieEl.hidden=true;sxAb.classList.remove('hold');showMenu();});}
@@ -3914,7 +4009,7 @@ function rpFrame(){if(mode!=='explore')return;
     t=`<polyline points="${L.map(p=>p.map(f).join(',')).join(' ')}" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4"/><circle cx="${f(L[0][0])}" cy="${f(L[0][1])}" r="4.5" fill="#2b2a26" stroke="#ece4d2" stroke-width="1.6"/>`;}
   rpHoG.innerHTML=t;
   // le joueur, s'il est sur le parcours
-  let m='';if(player.visible&&inCourse(P.x,P.z)){const p=scr(P.x,P.z);m=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${sel?7.5:5.5}" fill="#2b2a26" stroke="#ece4d2" stroke-width="${sel?2.8:2.2}"/>`;}
+  let m='';if(player.visible&&surGolf(P.x,P.z)){const p=scr(P.x,P.z);m=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${sel?7.5:5.5}" fill="#2b2a26" stroke="#ece4d2" stroke-width="${sel?2.8:2.2}"/>`;}
   rpMeG.innerHTML=m;}
 
 /* ---------- l'en-tête, le tableau des trous et la fiche du trou ---------- */
@@ -4212,10 +4307,10 @@ window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
   go(d){
     if(MES.on&&d.t!=='mes')mesCloseNow();
     if(REP&&d.s!=='rep')repLeave(); // Repérage pendant la partie : on revient d'abord à la partie
-    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}repEnter(d.h);}
+    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=reprise();if(g){G=g;enterGame();}}repEnter(d.h);}
       else if(mode==='explore'){if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}}
     else if(d.s==='rev'){if(REV&&d.h&&d.h!==curHole()){const i=order().indexOf(d.h);if(i>=0){G.i=i;showHole();}}}
-    else if(d.s==='game'){if(mode!=='game'&&!RPQ){const g=load();if(g){G=g;enterGame();}}}
+    else if(d.s==='game'){if(mode!=='game'&&!RPQ){const g=reprise();if(g){G=g;enterGame();}}}
     else if(d.s==='explore'){if(mode!=='explore')rpOpen(d.h);
       else if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}
     else if(mode!=='menu'){if(mode==='explore')rpToMenu();else showMenu();}
