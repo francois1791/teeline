@@ -44,11 +44,10 @@ export const ECRANS = [
   { id: 'decouvrir', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
-    await S.photo('decouvrir', 'Découvrir : les catégories');
-    await S.$('#pickDec .dC').first().click(); await S.attendre(900);
+    await S.photo('decouvrir', 'Découvrir : les catégories, toutes ouvertes');
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
     await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
-    await S.$('#pickDec .dC').first().click(); await S.attendre(900); await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
+    await S.$('#dC0 .dU').nth(2).click(); await S.attendre(900); await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
     await S.photo('decouvrir-garder', 'Découvrir : la fin, garder ou cacher la page');
     await S.$('#pickDec [data-gar="0"]').click(); await S.$('#pickDec').waitFor({ state: 'hidden' }); await S.attendre(900);
     await S.photo('decouvrir-cache', 'Accueil, Découvrir caché');
@@ -56,7 +55,7 @@ export const ECRANS = [
   { id: 'decouvrir-membre', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
-    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
     await S.photo('decouvrir-espace-membre', 'Découvrir : le compte');
     await S.$('#dC2 .dU').nth(0).click(); await S.attendre(1300);
     await S.photo('decouvrir-statistiques', 'Découvrir : les statistiques, deux animations à la suite');
@@ -71,7 +70,7 @@ export const ECRANS = [
     await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
     await S.photo('decouvrir-connecte', 'Accueil, connecté depuis Découvrir');
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
-    await S.$('#pickDec .dC').nth(2).click(); await S.attendre(1000);
+    await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
     await S.photo('decouvrir-deja-membre', 'Découvrir : le compte, une fois connecté');
   } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
