@@ -287,7 +287,6 @@ TeeL.dico('en', {
 'Autorisée': 'Allowed',
 'Refusée': 'Denied',
 'À autoriser': 'Not set',
-'Affichage': 'Display',
 'Page Découvrir': 'Discover page',
 'Position': 'Location',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'The app can see where you are. To stop it, use your phone’s settings.',

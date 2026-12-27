@@ -332,7 +332,8 @@ body>.corde{z-index:70}
 .tlI{position:relative}
 .tlI::after{content:"";position:absolute;left:50%;top:.24em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--ac)}
 .memB{display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:1px solid var(--ik);background:none;color:var(--mu);-webkit-tap-highlight-color:transparent}
-.memB:active{background:rgba(43,42,38,.08)}
+.memB:active{background:rgba(43,42,38,.08)}.memB[hidden]{display:none}
+.hBt{display:flex;gap:10px}.memB>b{font:600 16px/1 var(--sf)} /* Profil et Réglages, côte à côte (lot 174, choix de francois) ; b : l'initiale du membre */
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
 .joinB span{flex:1;display:grid}.joinB b{font:600 16px var(--sf)}.joinB small{font:500 12.5px var(--sf);color:var(--mu)}.joinB em{font-style:normal;font:600 22px var(--sf)}
@@ -815,7 +816,7 @@ body.game.vipEd #toast,body.game.vipEd #shotBar,body.vipEd #vipToast{display:non
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
 @media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip button,#mesSeg .fr{transition:none}}
-/* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
+/* ===== Réglages et Profil (22 déc. ; deux boutons depuis le 27, lot 174) : les pages des deux ronds en haut à droite. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
    on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
 #acc{position:fixed;inset:0;z-index:50;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 var(--sf)}
 #acc[hidden]{display:none}
@@ -830,7 +831,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc a{color:inherit}
 #acc button{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:none;-webkit-tap-highlight-color:transparent}
 #acc button:focus-visible,#acc a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#accX svg{grid-area:1/1}
+#accX{position:relative}#accX>*{grid-area:1/1}.jum{position:absolute;top:0} /* jum : l'autre rond de l'accueil, le temps que les deux se rejoignent (glisser, compte.js) */
 #acc #accX:active{background:rgba(43,42,38,.08)}
 /* le ruban : la fenêtre où passent le titre et le contenu, sous l'en-tête ; pendant le glissement, la page laisse voir l'accueil */
 .accPg,#accFen,#accRub,#accBody{display:flex;flex-direction:column}#accFen,#accRub,#accBody{flex:1 0 auto}
@@ -849,11 +850,11 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
    (français à 320 points, « Demander l'ajout d'un parcours » dans « Signaler un problème » ; contrôle design, 26 déc.) */
 .accL>span:not(:has(+em)){flex:1 1 auto;min-width:0;text-align:start;text-wrap:balance}
 .accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;color:var(--mu)}
-.accL.n em,.accM.n em{color:var(--ac)}
+.accL.n em{color:var(--ac)}
 #acc .accL.r{color:var(--rg)}
 .accL.v::after{content:"";flex:none;width:8px;height:8px;margin:0 2px 0 -2px;box-sizing:border-box;border-top:1.6px solid var(--mu);border-right:1.6px solid var(--mu);transform:rotate(45deg);opacity:.75}
 .accL.m>svg{flex:none;margin:0 -2px 0 -6px;color:var(--mu)} /* deux petits chevrons : la ligne ouvre un menu sur place */
-.accT+.accSous{margin:-12px 16px 22px!important}
+.accSous{margin:-12px 16px 22px!important}
 .accC>span:first-child{flex:1 1 auto}.accC:not(.s):not(:has(.accSw)){flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.accC .iSegD{margin-left:auto}@media (max-width:340px){#acc .accL,.accC{font-size:15.5px}}.accC>span:first-child{white-space:nowrap}.accC.s>span:first-child{white-space:normal}
 .accC .iSegD{flex:none;width:166px;height:36px;border-radius:18px;overflow:visible}.accC .iSeg button::after{inset:-7px 0}#acc .accC .iSeg button{height:30px;font-size:14px;border-radius:15px}.accC .iSeg::before{border-radius:15px}
 /* l'interrupteur */
@@ -882,10 +883,8 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
    des boutons entiers, la largeur, la hauteur et l'écriture du titre. Touché, le bouton monte à la place du titre sans changer de taille ; seule sa teinte change à l'arrivée. */
 #acc .accM{position:relative;display:block;width:100%;min-height:52px;margin:0 0 14px;font:600 var(--tB)/52px var(--sf);letter-spacing:0;text-transform:none;color:var(--ik);text-decoration:none;text-align:center}
 .accM>span{display:block;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.accM>em:empty{display:none}
 #acc .accM:active>span{background:var(--ba)}
 #acc .accM:focus-visible{outline:0}#acc .accM:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
-.accM em{position:absolute;right:20px;top:0;font:600 15px/52px var(--sf);font-variant-numeric:tabular-nums;color:var(--mu);pointer-events:none} /* ce qui attend le membre : un nombre, dans le bouton, à droite */
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
 .accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
@@ -1485,7 +1484,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
  if(a&&a.protocol===location.protocol&&a.host===location.host){e.preventDefault();teeSuite();location.href=a.href;}},true); // teeSuite : en revenir n'est pas rouvrir l'app (ouverture.js)
 </script>
 <div id="pick" class="home" hidden><div class="hIn">
- <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div>
+ <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><span class="hBt"><button class="profB memB" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.900 19.600c.7-3.800 3.500-5.700 7.100-5.700s6.400 1.900 7.100 5.700"/></svg></button><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></span></div>
  <i class="hLn" aria-hidden="true"></i>
  <canvas id="pickMap" class="hMap" aria-hidden="true" hidden></canvas>
  <div id="pickVip" class="hVip"></div>
@@ -2302,6 +2301,9 @@ function pickCourse(){return new Promise(res=>{
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
   let entre=0;try{localStorage.removeItem('tee.propose');}catch(_){} // entre : l'heure où l'accueil a fini d'arriver, 0 avant ; tee.propose : le golf gardé d'une ouverture à l'autre jusqu'au lot 172
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
+  /* le rond Profil, en haut : une silhouette ; connecté, l'initiale du membre. Il mène à « Se connecter », puis au compte (compte.js) */
+  const prof=pk.querySelector('.profB'),silhouette=prof.firstElementChild;prof.hidden=!COMPTES;
+  function profil(){const i=membre()&&[...(profilLocal().pseudo||'').trim()][0],b=document.createElement('b');b.textContent=(i||'').toLocaleUpperCase();prof.replaceChildren(i?b:silhouette);prof.setAttribute('aria-label',membre()?tt('Profil'):tt('Se connecter'));}
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
   const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
@@ -2318,7 +2320,7 @@ function pickCourse(){return new Promise(res=>{
     +`<span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
   let drawH='',drawT=0;
-  const draw=()=>{
+  const draw=()=>{profil();
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
     const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p,fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
@@ -3675,7 +3677,7 @@ function montrerChoisi(){const s=shotHits.find(k=>k.i===selShot);if(!s)return;co
 document.getElementById('shotX').onclick=()=>selectShot(-1);
 /* ---------- club d'un coup : facultatif, choisi une fois le coup noté (membres connectés) ---------- */
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
-const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Réglages) : les clubs qu'on a, et celui déjà choisi
+const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Profil) : les clubs qu'on a, et celui déjà choisi
 const canClub=()=>peutChoisirClub(profilLocal());
 /* 2C : la grille des clubs du coup choisi (le sac en 3 rangées de 6) ; retoucher le club choisi l'enlève */
 function clubGrid(i,on){const box=document.getElementById('shotClubs'),g=box.querySelector('.g');box.hidden=!on;if(!on){g.innerHTML='';return;}

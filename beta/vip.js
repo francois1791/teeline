@@ -445,9 +445,9 @@ export function annonce(){const p=profilLocal();if(!p||!p.vip||document.body.cla
   a.innerHTML=`<svg class="bg" viewBox="0 130 393 340" aria-hidden="true">${[30,70,115,150].map(r=>`<ellipse cx="196" cy="300" rx="${r*1.2}" ry="${r*.85}" transform="rotate(-14 196 300)" fill="none" stroke="rgba(43,42,38,.14)" stroke-width="1"/>`).join('')}<path d="M196 276 214 308H178z" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="196" cy="298" r="3.4" fill="#e4572e"/></svg>
    <div class="vAIn"><span class="vLab">${tt('Nouveau statut')}</span><h2>${tt('Contributeur')}</h2>
    <p>${tt('Drapeaux et départs du jour : menu « ··· », Édition.')}</p>
-   <button class="vB" id="vACarte" type="button">${tt('Réglages')}</button><button class="vLater" id="vALater" type="button">${tt('Plus tard')}</button></div>`;
+   <button class="vB" id="vACarte" type="button">${tt('Profil')}</button><button class="vLater" id="vALater" type="button">${tt('Plus tard')}</button></div>`;
   const fin=()=>{try{localStorage.setItem('tee.vip.annonce',p.id);}catch(e){}a.hidden=true;};
-  $('vALater').onclick=fin;$('vACarte').onclick=()=>{fin();document.querySelector('.acctBtn')?.click();};}
+  $('vALater').onclick=fin;$('vACarte').onclick=()=>{fin();document.querySelector('.profB')?.click();};}
 addEventListener('tee:compte',()=>setTimeout(annonce,300));
 for(const ev of ['tee:compte','tee:vip'])addEventListener(ev,()=>{const b=$('pickVip'),pk=$('pick');if(b&&pk&&!pk.hidden)bandeau(b);});
 addEventListener('tee:mode',e=>{if(e.detail!=='game')setTimeout(annonce,300);});
