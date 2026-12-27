@@ -905,14 +905,18 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 .accBoxes span.cur{box-shadow:inset 0 0 0 1.5px var(--ac)}
 #acc .accBoxes input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;caret-color:transparent}
 .accFace{display:block;width:84px;height:84px;margin:6px 0 24px}
-/* La bienvenue (22 déc.), à chaque lancement sans compte (26 déc. ; avant, au premier seulement) : le trait du haut en bas, le logo sur sa colonne, le titre à la section d'or, les façons d'entrer en bas.
+/* La bienvenue (22 déc.), à chaque lancement sans compte (26 déc. ; avant, au premier seulement) : le trait du haut en bas, le titre à la section d'or, le logo seul, en grand, juste au-dessus (27 déc., dessin 4 choisi par François), les façons d'entrer en bas.
    C'est une page des réglages (v-bv) : la connexion s'écrit ensuite au même endroit. bv : tant qu'on n'est pas entré, pas de croix. */
 #acc.bv #accX,#acc.v-bv .filR,#acc.v-bv .filM{display:none}
 #acc.v-bv .hLn{top:0}
 #acc.v-bv .accPg{height:100%;min-height:520px}
-#acc.v-bv .tlLogo{transform:translate(28px,calc(17.3vh - var(--tS) - 9px))}
+/* --lg : la taille du logo ; --lt : le haut du titre. Le logo est celui de l'en-tête, agrandi : il y retourne quand on entre, et son nom y revient (compte.js) */
+#acc{--lg:104;--lt:38.2vh}
+#acc.v-bv .tlLogo{transform:translate(24px,calc(var(--lt) - var(--tS) - 9px - var(--lg)*1px - 24px))}
+#acc .tlLogo svg{transform-origin:0 0}#acc.v-bv .tlLogo svg{scale:calc(var(--lg)/26)}
+#acc.bv .tlNm{opacity:0}
 #acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
-@media (max-height:600px){#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */
+@media (max-height:600px){#acc{--lg:78;--lt:calc(29vh + 6px)}#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */
 html:root:is([lang=de],[lang=it]) #acc.v-bv #accTl{font-size:clamp(32px,calc((100vw - 76px)/7.36),48px)!important} /* « Loch für Loch. » et « buca per buca. » sont plus longs : la taille suit la largeur pour qu'ils tiennent sur leur ligne (lot 158) */ /* un message garde sa place entre le titre et les boutons */
 #acc.v-bv #accTl>span{display:block}#acc.v-bv #accTl>span>i{display:block;font-style:normal}
 #acc.v-bv #accTl .hPt{top:calc(8px + .525em)}
@@ -2534,7 +2538,7 @@ function pickCourse(){return new Promise(res=>{
   if(window.TeeTel)TeeTel.bords().then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
   else entree();
   });}
-if(!CID)CID=await pickCourse();
+if(!CID)CID=await pickCourse();else lance(); // l'app s'est rouverte droit sur un parcours : ce lancement-là se passe de bienvenue (compte.js)
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
 document.title=`${CO.short||CO.name} · Tee Line`;

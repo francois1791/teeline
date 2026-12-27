@@ -714,3 +714,10 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Aucun texte nouveau. La doc de « Découvrir » ne change pas : aucune scène ne dessine ces boutons.
   - Essais (Chromium) : `tests/e2e/50-lot-168-boutons-taille-du-titre.spec.mjs`, 27 essais (les deux pages à 320 points en cinq langues, cinq tailles d'iPhone, les mouvements image par image, les deux défauts) ; trois essais de 44 adaptés. Pas essayé : un vrai iPhone, VoiceOver réel, Safari.
   - Cache v191. App principale pas encore basculée.
+
+- **Lot 170 : la bienvenue à chaque lancement, et le logo en grand** (demande de francois, 26 décembre 2026 : « Elle devrait apparaître à chaque ouverture d'un compte non inscrit », et sept dessins du logo ; le 27 il choisit le dessin 4) :
+  - **Quand** : à chaque lancement de l'app tant que personne n'est connecté (avant : une seule fois, au tout premier). `tee.lance`, dans la mémoire de l'onglet (vide quand l'app s'ouvre), dit que ce lancement a eu sa réponse : une page rechargée ne la remontre pas. Passent avant elle : une partie en cours, un compte connecté, l'app rouverte droit sur un parcours. `tee.bienvenue` ne sert plus qu'à mettre « Découvrir » en premier, la première fois.
+  - **Le logo**, seul (sans « tee line »), en 104 points juste au-dessus de la phrase ; 78 points sous 600 points de haut. C'est celui de l'en-tête, agrandi (`--lg` sa taille, `--lt` le haut de la phrase) : quand on entre il rapetisse jusqu'à sa place, et son nom revient (`accueillir`) ; vers l'e-mail il s'efface sous le rond retour (`changer`).
+  - Aucun texte nouveau. « Découvrir » ne change pas : aucune scène ne montre la bienvenue.
+  - Essais (Chromium) : `tests/e2e/51-lot-170-bienvenue.spec.mjs` (lancements, partie en cours, 320 points en cinq langues, 375 et 402) ; 01, 17, 19, 35, 38, 41 passent. Pour un essai qui veut l'accueil sans elle : `sessionStorage` `tee.lance` = 1 en plus de `tee.bienvenue`. Pas essayé : un vrai iPhone, Safari.
+  - Cache v192. App principale pas encore basculée.

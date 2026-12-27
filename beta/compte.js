@@ -280,7 +280,7 @@ async function changer(de){
   const mot=PARENT[v]===de&&MOT[v]&&$(MOT[v]),revient=PARENT[de]===v&&!!MOT[de]&&(de!=='moi'||!!moi()),vers=arrive&&!v;if(!v)arrive=false;
   if(calme()||a.hidden){draw();a.scrollTop=revient&&hauteur[v]||0;return;}
   const logo=a.querySelector('.tlLogo'),trait=a.querySelector('.hLn'),R=e=>e.getBoundingClientRect(),bienv=de==='bv'||v==='bv';
-  const L0=R(logo),G0=R(trait),P0=R(point()),T0=place(titre()),hd=a.querySelector('.hHd'),y0=a.scrollTop,loin=passe(T0,hd),dit=t=>{finA=performance.now()+t;};
+  const gr=()=>getComputedStyle(logo.firstElementChild).scale,g0=gr(),L0=R(logo),G0=R(trait),P0=R(point()),T0=place(titre()),hd=a.querySelector('.hHd'),y0=a.scrollTop,loin=passe(T0,hd),dit=t=>{finA=performance.now()+t;};
   let dep=null,vole=null,rond=null;hauteur[de]=a.scrollTop;const vol=(x,cl)=>{x.className=cl;x.setAttribute('aria-hidden','true');return x;};
   if(mot){const x=mot.querySelector('span'),p=mot.querySelector('.hPt');dep=place(x);vole=copie(a,dep); // le bouton touché reste seul un instant (une copie, posée sur lui)
     if(p){const r=R(p);rond=vol(document.createElement('i'),'hPt filV filP');rond.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;trait.after(rond);p.style.visibility='hidden';}
@@ -302,7 +302,7 @@ async function changer(de){
     sortir([titre()],ms);sortir(lignes().filter(e=>e!==ici),ms+40);return;}
   const P=R(point()),va=Math.abs(P0.top-P.top)>1?640:0,O={duration:640,easing:DOUX,fill:'backwards'};dit(va+900);
   if(va){point().animate([{transform:`translateY(${P0.top-P.top}px)`},{transform:'none'}],O);tic(va);}
-  if(bienv){const G=R(trait),t=getComputedStyle(logo).transform,l=R(logo);logo.animate([{transform:v==='bv'?'none':`translate(${L0.left-l.left}px,${L0.top-l.top}px)`},{transform:t}],O);
+  if(bienv){const G=R(trait),t=getComputedStyle(logo).transform,l=R(logo);logo.animate([{transform:v==='bv'?'none':`translate(${L0.left-l.left}px,${L0.top-l.top}px)`},{transform:t}],O);logo.firstElementChild.animate([{scale:g0},{scale:gr()}],O);
     trait.animate([{transformOrigin:'0 100%',transform:`scaleY(${G0.height/G.height})`},{transformOrigin:'0 100%',transform:'none'}],O);if(v!=='bv')pousser(pg,va,{monte:false});} // le trait de la bienvenue part du bord de l'écran : il raccourcit jusqu'au rond, d'un seul mouvement
   else sortir([m],80);
   const T=titre(),lg=T.querySelectorAll('i');sortir(lg.length?lg:[T],va,70);
@@ -332,7 +332,8 @@ export function bienvenue(){
   const la=window.TeeTel?`inset(${$('pick').querySelector('.hLn').getBoundingClientRect().top}px 0 0 0)`:'inset(0 0 100% 0)';
   a.querySelector('.hLn').animate([{clipPath:la},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:DOUX,fill:'backwards'});
   p.animate([{transform:`translateY(${-p.getBoundingClientRect().bottom}px)`},{transform:'none'}],{duration:840,delay:100,easing:DOUX,fill:'backwards'});
-  sortir(a.querySelector('.tlLogo').children,480,60);sortir(titre().querySelectorAll('i'),920,90);sortir(lignes(),1120,70);}
+  const g=a.querySelector('.tlLogo svg');g.animate([{opacity:0,transform:`translateX(${-10/(+getComputedStyle(g).scale||1)}px)`},{}],{duration:420,delay:700,easing:'ease-out',fill:'backwards'}); // le logo sort du trait juste avant le titre
+  sortir(titre().querySelectorAll('i'),920,90);sortir(lignes(),1120,70);}
 /* Le choix est fait (compte ou pas) : la page rentre dans le trait, le logo va à sa place, en haut, le point descend jusqu'au premier mot de l'accueil, et les mots sortent du trait */
 async function accueillir(){
   const a=$('acc'),pk=$('pick'),n=++pas;if(a.classList.contains('part'))return;a.classList.add('part');$('accBody').classList.remove('busy');
@@ -347,7 +348,8 @@ async function accueillir(){
   pk.classList.add('attend');pk.classList.remove('casc');a.classList.add('glis');
   const O={duration:720,easing:DOUX,fill:'forwards'},P=point(),t=getComputedStyle(logo).transform,y=R(pk.querySelector('.hLn')).top-R(trait).top;
   X.push(P.animate([{transform:'none'},{transform:`translateY(${R(but).top-R(P).top}px)`}],O),trait.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y)}px 0 0 0)`}],{...O,duration:600}));
-  if(t!=='none')X.push(logo.animate([{transform:t},{transform:'none'}],O));
+  if(t!=='none')X.push(logo.animate([{transform:t},{transform:'none'}],O),logo.firstElementChild.animate([{scale:getComputedStyle(logo.firstElementChild).scale},{scale:'1'}],O)); // il rapetisse jusqu'à l'en-tête
+  X.push(logo.lastElementChild.animate([{opacity:0},{opacity:1}],{...O,duration:300,delay:410})); // et son nom revient
   await attends(710);if(n!==pas)return;
   fin();tic(0);
   [...pk.querySelectorAll('.hLi .hL,.hLi .hAb')].forEach((e,k)=>k?sortir([e],k*110):sortir(e.querySelectorAll('.hT,s'),0,60));
