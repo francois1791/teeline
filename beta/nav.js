@@ -8,7 +8,7 @@
    l'adresse, état dans history.state). */
 (()=>{
 const $=id=>document.getElementById(id);
-const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part')&&!e.classList.contains('bv');}; // part : les réglages sont en train de sortir ; bv : la bienvenue du premier lancement, on ne revient pas dessus
+const vis=id=>{const e=$(id);return !!e&&!e.hidden&&!e.classList.contains('part')&&!e.classList.contains('bv');}; // part : les réglages sont en train de sortir ; bv : la bienvenue du lancement, on ne revient pas dessus
 const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false;e.click();return true;};
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
