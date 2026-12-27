@@ -7,6 +7,7 @@
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
+import {lancement,lance} from './ouverture.js';
 import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,couper,bout,PETITE,RENTRE,RESTE,enMain,premier} from './fil.js';
 
 const $=id=>document.getElementById(id);
@@ -145,8 +146,8 @@ const infos=()=>`<p class="accNote accLeg"><a href="conditions.html" target="_bl
 const retenu=k=>{try{return localStorage.getItem(k);}catch(e){return '';}},retenir=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const nomMbr=()=>retenu('tee.membre')?tt('Se connecter'):tt('Devenir membre');
 const PAGES={
-  // la bienvenue : le titre, les façons d'entrer, et jouer tout de suite
-  bv:()=>[tt('Ton golf,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',tt('Jouer sans compte'),' t')}${infos()}`],
+  // la bienvenue : le titre, les façons d'entrer, et jouer tout de suite ; ou continuer, si une partie attend sur l'accueil dessous
+  bv:()=>[tt('Ton golf,<br>trou par trou.').split('<br>').map(l=>`<i>${l}</i>`).join(''),`${entrees()}${B('accSans',$('pickList').querySelector('.hAb')?tt('Continuer sans compte'):tt('Jouer sans compte'),' t')}${infos()}`],
   mbr:()=>{const g=garde||(garde=relireGarde()); // en cours : le score n'est pas encore celui de la partie, la phrase ne dit que le golf
     return [nomMbr(),`<p>${g?tt('Ta partie sera gardée : {0}.',g.cours?`<b>${esc(g.golf||'')}</b>`:`<b>${esc(g.coups)}</b>${g.ecart?` (${esc(g.ecart)})`:''}, ${esc(g.golf||'')}`).replace(' :','\u00a0:'):tt('Pour garder tes parties et suivre ton jeu.')}</p>
     ${entrees()}${faceId()}${infos()}`];},
@@ -317,12 +318,9 @@ const chevron=(x,delai)=>{try{x.animate([{opacity:0,transform:'translateX(-10px)
 
 /* ---------- la bienvenue, à chaque lancement sans compte ---------- */
 // à montrer ? à chaque lancement de l'app, tant que personne n'est connecté (demande de François, 26 déc. ; avant : une seule fois, au premier lancement).
-// Un lancement, pas un rechargement : tee.lance vit dans la mémoire de l'onglet, vide quand l'app s'ouvre. Il est posé dès que le lancement a eu sa réponse
-// (on est entré, ou l'accueil s'est montré sans elle : compte connecté, partie en cours) ; après, la page peut se recharger sans la remontrer.
-// Sans mémoire d'onglet, on retombe sur l'ancienne règle : une seule fois. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
+// Une partie en attente ne la cache plus (27 déc., francois : « je ne peux plus revenir vers la première landing page ») : « Reprendre » est sur l'accueil, juste derrière elle.
+// Ce qu'est un lancement : ouverture.js. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
 const rejouer=()=>/[?&]bienvenue/.test(location.search);
-export const LANCE='tee.lance',lancement=()=>{try{return !sessionStorage.getItem(LANCE);}catch(e){return !retenu('tee.bienvenue');}};
-export const lance=()=>{try{sessionStorage.setItem(LANCE,'1');}catch(e){}};
 export const aAccueillir=()=>ON&&(rejouer()||lancement()&&!fromLink&&!hasSession()&&!profilLocal());
 /* Elle s'ouvre par-dessus l'accueil déjà dessiné : le trait se tire, le point le descend, le titre sort du point, puis les boutons */
 export function bienvenue(){

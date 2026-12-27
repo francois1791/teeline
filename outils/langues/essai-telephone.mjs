@@ -43,7 +43,7 @@ async function telephone({ langues, memoire = {}, natif = '' }) {
   await ctx.addInitScript(([L, M, natif]) => {
     Object.defineProperty(Navigator.prototype, 'languages', { get: () => L });
     if (natif) window.Capacitor = { isNativePlatform: () => true, getPlatform: () => natif };   // l'app iPhone ou Android, vue de la page
-    try { if (!sessionStorage.getItem('essai.vu')) { sessionStorage.setItem('essai.vu', '1'); sessionStorage.setItem('tee.lance', '1'); for (const [k, v] of Object.entries(M)) localStorage.setItem(k, v); } } catch (e) {}
+    try { sessionStorage.setItem('tee.suite', '1'); if (!sessionStorage.getItem('essai.vu')) { sessionStorage.setItem('essai.vu', '1'); sessionStorage.setItem('tee.lance', '1'); for (const [k, v] of Object.entries(M)) localStorage.setItem(k, v); } } catch (e) {}
   }, [langues, { 'tee.bienvenue': '2', ...memoire }, natif]);   // la bienvenue de ce lancement est déjà passée
   const page = await ctx.newPage();
   const ouvrir = async (suite = '') => { await page.goto(APP + suite, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.TeeL && window.TeeU); };

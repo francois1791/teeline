@@ -180,6 +180,4 @@ function entrer(f,delai=0){facon=f;heure0=max(heure0,performance.now()+delai);es
 
 let tR=0;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if((etat==='trace'||etat==='la')&&!pages()){const G=mesurer();if(G&&!pareil(G,A)){const t=A.t;faire(G,t);if(t!==Infinity)A.or=undefined;peindre();}else if(!G){arreter();enlever();}}else if(etat==='rien')essayer();},60);});
 new MutationObserver(()=>{if((etat==='trace'||etat==='la')&&!pages())ajuster();}).observe($('pickVip'),{childList:true}); // le bandeau (relevés à valider) arrive : la carte lui fait de la place
-// la partie est abandonnée : la ligne orange se retire
-const oublier=()=>etat!=='la'||!A.trou||calme()?Promise.resolve():animer(ms=>{A.or=1-entre(ms/180);peindre();return ms<180;});
-Object.assign(PETITE,{poser,patienter:ms=>{heure0=max(heure0,performance.now()+ms);},oublier,entrer,rentrer,ressortir,coupe:()=>etat==='trace'||etat==='la'?A.C:0});
+Object.assign(PETITE,{poser,entrer,rentrer,ressortir,coupe:()=>etat==='trace'||etat==='la'?A.C:0});

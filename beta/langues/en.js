@@ -302,6 +302,7 @@ TeeL.dico('en', {
 'Continuer avec Apple': 'Continue with Apple',
 'Continuer avec un e-mail': 'Continue with email',
 'Jouer sans compte': 'Play without an account',
+'Continuer sans compte': 'Continue without an account',
 'Ton e-mail': 'Your email',
 'Pour garder tes parties et suivre ton jeu.': 'To keep your rounds and follow your game.',
 'Ta partie sera gardée : {0}.': 'Your round will be kept: {0}.',
