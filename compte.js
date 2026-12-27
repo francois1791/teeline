@@ -1,13 +1,13 @@
 // Tee Line : la page « Réglages » (le carré en haut à droite), posée sur la même ligne que l'accueil : affichage, position, aide, informations.
 // Une fois connecté, « Profil » ouvre la page de son compte (pseudo, Face ID, mon sac, déconnexion, suppression).
 // On s'y connecte (facultatif) : un code reçu par e-mail, puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
-// La bienvenue du premier lancement (bienvenue) est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
+// La bienvenue (bienvenue), montrée à chaque lancement tant que personne n'est connecté, est aussi une page d'ici : mêmes boutons, même connexion, puis l'accueil arrive le long du trait.
 // On passe d'une page à l'autre sans quitter ce trait (changer) ; les gestes sont dans fil.js.
 // Les parties et les statistiques sont ailleurs : « Statistiques », sur l'accueil (membre.js).
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
-import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,RENTRE,RESTE,enMain,premier} from './fil.js';
+import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,couper,bout,PETITE,RENTRE,RESTE,enMain,premier} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,7 +20,7 @@ const POM=APPLE||!!window.TeeTel?.apple;
 const CONTACT='mailto:contact@teeline.eu?subject=';
 let sb=null,lu=false,user=null,prof=null,keys=[],rel=null,nRet=0,nCand=0,cand=null,mail='',busy=false,msg='',good=false;
 // la vue affichée : '' les réglages, aff (l'affichage), lg (la langue), moi (le compte), mbr (devenir membre), login (l'e-mail), code, face, del, bug, ctb, ps, sac, bv (la bienvenue)
-// direct : « Devenir membre » ouverte sans passer par les réglages ; bv : premier lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
+// direct : « Devenir membre » ouverte sans passer par les réglages ; bv : la bienvenue du lancement, on n'est pas encore entré ; rejeu : la bienvenue remontrée pour l'essayer (?bienvenue=1), même connecté
 let view='',direct=false,bv=false,rejeu=false,html='',arrive=false,loc='';
 // d'où l'on vient : la flèche y ramène. Et le mot qui ouvre chaque page : il monte et devient le titre ; au retour il redescend à sa place
 const PARENT={moi:'',aff:'',mbr:'',login:'mbr',code:'login',bug:'',ctb:'bug',ps:'moi',sac:'moi',del:'moi'};
@@ -280,7 +280,7 @@ async function changer(de){
   const mot=PARENT[v]===de&&MOT[v]&&$(MOT[v]),revient=PARENT[de]===v&&!!MOT[de]&&(de!=='moi'||!!moi()),vers=arrive&&!v;if(!v)arrive=false;
   if(calme()||a.hidden){draw();a.scrollTop=revient&&hauteur[v]||0;return;}
   const logo=a.querySelector('.tlLogo'),trait=a.querySelector('.hLn'),R=e=>e.getBoundingClientRect(),bienv=de==='bv'||v==='bv';
-  const L0=R(logo),G0=R(trait),P0=R(point()),T0=place(titre()),hd=a.querySelector('.hHd'),y0=a.scrollTop,loin=passe(T0,hd),dit=t=>{finA=performance.now()+t;};
+  const gr=()=>getComputedStyle(logo.firstElementChild).scale,g0=gr(),L0=R(logo),G0=R(trait),P0=R(point()),T0=place(titre()),hd=a.querySelector('.hHd'),y0=a.scrollTop,loin=passe(T0,hd),dit=t=>{finA=performance.now()+t;};
   let dep=null,vole=null,rond=null;hauteur[de]=a.scrollTop;const vol=(x,cl)=>{x.className=cl;x.setAttribute('aria-hidden','true');return x;};
   if(mot){const x=mot.querySelector('span'),p=mot.querySelector('.hPt');dep=place(x);vole=copie(a,dep); // le bouton touché reste seul un instant (une copie, posée sur lui)
     if(p){const r=R(p);rond=vol(document.createElement('i'),'hPt filV filP');rond.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;trait.after(rond);p.style.visibility='hidden';}
@@ -302,7 +302,7 @@ async function changer(de){
     sortir([titre()],ms);sortir(lignes().filter(e=>e!==ici),ms+40);return;}
   const P=R(point()),va=Math.abs(P0.top-P.top)>1?640:0,O={duration:640,easing:DOUX,fill:'backwards'};dit(va+900);
   if(va){point().animate([{transform:`translateY(${P0.top-P.top}px)`},{transform:'none'}],O);tic(va);}
-  if(bienv){const G=R(trait),t=getComputedStyle(logo).transform,l=R(logo);logo.animate([{transform:v==='bv'?'none':`translate(${L0.left-l.left}px,${L0.top-l.top}px)`},{transform:t}],O);
+  if(bienv){const G=R(trait),t=getComputedStyle(logo).transform,l=R(logo);logo.animate([{transform:v==='bv'?'none':`translate(${L0.left-l.left}px,${L0.top-l.top}px)`},{transform:t}],O);logo.firstElementChild.animate([{scale:g0},{scale:gr()}],O);
     trait.animate([{transformOrigin:'0 100%',transform:`scaleY(${G0.height/G.height})`},{transformOrigin:'0 100%',transform:'none'}],O);if(v!=='bv')pousser(pg,va,{monte:false});} // le trait de la bienvenue part du bord de l'écran : il raccourcit jusqu'au rond, d'un seul mouvement
   else sortir([m],80);
   const T=titre(),lg=T.querySelectorAll('i');sortir(lg.length?lg:[T],va,70);
@@ -315,10 +315,15 @@ function arriver(delai){const x=$('accMoi'),p=x.querySelector('.hPt'),d=point().
   chevron(x,delai+780);}
 const chevron=(x,delai)=>{try{x.animate([{opacity:0,transform:'translateX(-10px) rotate(45deg)'},{opacity:1,transform:'rotate(45deg)'}],{duration:420,delay:delai,easing:'ease-out',fill:'backwards',pseudoElement:'::after'});}catch(e){}};
 
-/* ---------- la bienvenue, au premier lancement ---------- */
-// à montrer ? une seule fois, à quelqu'un qui n'est pas connecté. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
+/* ---------- la bienvenue, à chaque lancement sans compte ---------- */
+// à montrer ? à chaque lancement de l'app, tant que personne n'est connecté (demande de François, 26 déc. ; avant : une seule fois, au premier lancement).
+// Un lancement, pas un rechargement : tee.lance vit dans la mémoire de l'onglet, vide quand l'app s'ouvre. Il est posé dès que le lancement a eu sa réponse
+// (on est entré, ou l'accueil s'est montré sans elle : compte connecté, partie en cours) ; après, la page peut se recharger sans la remontrer.
+// Sans mémoire d'onglet, on retombe sur l'ancienne règle : une seule fois. ?bienvenue=1 dans l'adresse la remontre, pour l'essayer
 const rejouer=()=>/[?&]bienvenue/.test(location.search);
-export const aAccueillir=()=>ON&&(rejouer()||!retenu('tee.bienvenue')&&!retenu('tee.membre')&&!fromLink&&!hasSession()&&!profilLocal());
+export const LANCE='tee.lance',lancement=()=>{try{return !sessionStorage.getItem(LANCE);}catch(e){return !retenu('tee.bienvenue');}};
+export const lance=()=>{try{sessionStorage.setItem(LANCE,'1');}catch(e){}};
+export const aAccueillir=()=>ON&&(rejouer()||lancement()&&!fromLink&&!hasSession()&&!profilLocal());
 /* Elle s'ouvre par-dessus l'accueil déjà dessiné : le trait se tire, le point le descend, le titre sort du point, puis les boutons */
 export function bienvenue(){
   const a=$('acc');bv=true;rejeu=rejouer();direct=false;view='bv';msg='';a.classList.add('bv');draw();a.hidden=false;a.scrollTop=0;if(calme())return;
@@ -327,24 +332,29 @@ export function bienvenue(){
   const la=window.TeeTel?`inset(${$('pick').querySelector('.hLn').getBoundingClientRect().top}px 0 0 0)`:'inset(0 0 100% 0)';
   a.querySelector('.hLn').animate([{clipPath:la},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:DOUX,fill:'backwards'});
   p.animate([{transform:`translateY(${-p.getBoundingClientRect().bottom}px)`},{transform:'none'}],{duration:840,delay:100,easing:DOUX,fill:'backwards'});
-  sortir(a.querySelector('.tlLogo').children,480,60);sortir(titre().querySelectorAll('i'),920,90);sortir(lignes(),1120,70);}
+  const g=a.querySelector('.tlLogo svg');g.animate([{opacity:0,transform:`translateX(${-10/(+getComputedStyle(g).scale||1)}px)`},{}],{duration:420,delay:700,easing:'ease-out',fill:'backwards'}); // le logo sort du trait juste avant le titre
+  sortir(titre().querySelectorAll('i'),920,90);sortir(lignes(),1120,70);}
 /* Le choix est fait (compte ou pas) : la page rentre dans le trait, le logo va à sa place, en haut, le point descend jusqu'au premier mot de l'accueil, et les mots sortent du trait */
 async function accueillir(){
   const a=$('acc'),pk=$('pick'),n=++pas;if(a.classList.contains('part'))return;a.classList.add('part');$('accBody').classList.remove('busy');
-  if(!retenu('tee.bienvenue'))retenir('tee.bienvenue','1');
+  if(!retenu('tee.bienvenue'))retenir('tee.bienvenue','1');lance();
   if(rejouer()){retenir('tee.bienvenue','1');history.replaceState(history.state,'',location.pathname);}
   rejeu=false;dispatchEvent(new Event('tee:accueil')); // dessous, l'accueil se redessine : Découvrir d'abord, et Statistiques si on vient de se connecter
   const fin=()=>{a.hidden=true;a.classList.remove('part','bv','glis');bv=false;view='';pk.classList.remove('attend');X.forEach(x=>x.cancel());},X=[],but=pk.querySelector('.hLi .hPt.on');
-  if(calme()||pk.hidden||pk.classList.contains('all')||!but){fin();return;}
+  if(calme()||pk.hidden||pk.classList.contains('all')||!but){fin();PETITE.entrer('trace');return;}
   const logo=a.querySelector('.tlLogo'),trait=a.querySelector('.hLn'),R=e=>e.getBoundingClientRect(),L=lignes().reverse(),t1=170+35*L.length;
-  X.push(...rentrer(L,35),...rentrer([titre()],0,170,t1-170));if(!$('accFil').hidden)X.push(...replier(a.firstElementChild));
+  X.push(...rentrer(L,35),...rentrer([titre()],0,170,t1-170));const nu=pk.classList.contains('nu');if(!$('accFil').hidden)X.push(...replier(a.firstElementChild,0,{monte:!nu,logo:!nu}));
   await attends(t1);if(n!==pas)return;
   pk.classList.add('attend');pk.classList.remove('casc');a.classList.add('glis');
   const O={duration:720,easing:DOUX,fill:'forwards'},P=point(),t=getComputedStyle(logo).transform,y=R(pk.querySelector('.hLn')).top-R(trait).top;
   X.push(P.animate([{transform:'none'},{transform:`translateY(${R(but).top-R(P).top}px)`}],O),trait.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(${Math.max(0,y)}px 0 0 0)`}],{...O,duration:600}));
-  if(t!=='none')X.push(logo.animate([{transform:t},{transform:'none'}],O));
+  const s=logo.firstElementChild,g=nu&&t!=='none'&&pk.querySelector('.hLg svg'),q=g&&R(g),r=R(s),m=new DOMMatrix(t==='none'?'':t); // g : l'accueil n'a pas de golf à proposer, le logo reste grand et descend au-dessus de ses boutons
+  if(t!=='none')X.push(logo.animate([{transform:t},{transform:g?`translate(${m.e+q.left-r.left}px,${m.f+q.top-r.top}px)`:'none'}],O),s.animate([{scale:getComputedStyle(s).scale},{scale:g?String(q.width/26):'1'}],O)); // sinon il rapetisse jusqu'à l'en-tête
+  if(nu){if(!g)X.push(bout(-1,{duration:600,fill:'both'}));} // venu d'une étape de la connexion : le fil remonte jusqu'au bord de l'écran
+  else X.push(logo.lastElementChild.animate([{opacity:0},{opacity:1}],{...O,duration:300,delay:410})); // et son nom revient
   await attends(710);if(n!==pas)return;
-  fin();tic(0);
+  fin();tic(0);PETITE.entrer('trace',260); // les mots sortent du trait, puis son haut se détache et trace le golf
+  if(nu&&!g)sortir([pk.querySelector('.hLg')]);sortir(pk.querySelectorAll('.hLi .hNo'));
   [...pk.querySelectorAll('.hLi .hL,.hLi .hAb')].forEach((e,k)=>k?sortir([e],k*110):sortir(e.querySelectorAll('.hT,s'),0,60));
   pk.querySelector('.memB').animate([{opacity:0},{opacity:1}],{duration:420,delay:160,easing:'ease-out',fill:'backwards'});
 }
@@ -354,7 +364,7 @@ async function accueillir(){
 let gl=0,ruban=[];
 function glisser(entre,fin){
   const a=$('acc'),pk=$('pick'),pg=a.firstElementChild,f=$('accFen'),n=++gl;ruban.forEach(x=>x.cancel());ruban=[];while($('accX').children.length>1)$('accX').firstElementChild.remove();
-  const D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!e.classList.contains('hLn'));
+  const D=Math.max(innerHeight,f.offsetHeight),hd=pk.querySelector('.hHd'),L=[...pk.firstElementChild.children].filter(e=>e!==hd&&!/hLn|hMap/.test(e.className));
   const O={duration:1000,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},de=y=>`translateY(${y}px)`,va=(e,y0,y1)=>ruban.push(e.animate([{transform:de(y0)},{transform:de(y1)}],O));
   // Y, y : de combien la page du dessous (Découvrir, la liste) et celle des réglages étaient descendues. Ce qui dépasse de la première, plus haut que l'écran, reste caché ;
   // son en-tête n'était plus à l'écran (bas) : celui des réglages arrive et s'en va avec eux ; sinon il revient seulement à sa hauteur
@@ -370,14 +380,16 @@ function glisser(entre,fin){
   // Crédits, Mentions… restent en bas de l'écran pendant que le ruban passe : ils montent du bord, l'un après l'autre, et y redescendent les premiers
   const pied=f.querySelector('.accPied.bas');if(pied){ruban.push(pied.animate([{transform:de(D)},{transform:de(0)}],entre?O:{...O,direction:'reverse',easing:'cubic-bezier(.8,0,.5,1)'}));
     const B=[{opacity:0,transform:de(48)},{opacity:1,transform:'none'}];if(entre||!enMain())[...pied.children].forEach((e,k)=>ruban.push(entre?e.animate(B,{duration:560,delay:520+k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}):e.animate([...B].reverse(),{duration:240,delay:k*25,easing:'ease-in',fill:'forwards'})));}
-  if(entre){pousser(pg,900);tic(960);}else ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
+  const C=PETITE.coupe();let k=null;
+  if(entre){ruban.push(...pousser(pg,900));tic(960);if(C){k=couper(pg,C);PETITE.rentrer().then(()=>k.cancel());}}else PETITE.ressortir({delai:560,si:()=>n===gl,debut:C=>{k=couper(pg,C);}}).then(()=>k&&k.cancel());
+  if(!entre)ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
-// connecté : « Profil » arrive sur le trait des réglages ; au premier lancement, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
+// connecté : « Profil » arrive sur le trait des réglages ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='';arrive=true;direct=false;}
 // « part » : la page est en train de sortir, elle ne compte plus comme ouverte (nav.js)
 function fermer(net){const a=$('acc');if(a.hidden||a.classList.contains('part'))return;poserGarde(null);arrive=false;clearInterval(tick);clearInterval(demoT);
   const n=++pas,fin=()=>{a.hidden=true;a.classList.remove('part','bouge');a.querySelectorAll('.filV').forEach(e=>e.remove());direct=false;view='';};a.classList.add('part');
-  if(net===true||calme()){fin();return;}
+  if(net===true||calme()){fin();if(!$('pick').hidden)PETITE.ressortir({net:true});return;}
   if(!$('pick').hidden){dispatchEvent(new Event('tee:accueil'));glisser(false,fin);return;} // l'accueil qui revient est déjà le bon : connecté, « Statistiques » y est, à sa place ; déconnecté, elle n'y est plus
   const X=[...rentrer([titre(),...lignes()]),...replier(a.firstElementChild,0,{logo:false})];setTimeout(()=>{if(n===pas)fin();X.forEach(x=>x.cancel());},premier(170));} // par-dessus une partie finie
 // l'app a-t-elle le droit de lire la position ? granted, denied, prompt (pas encore demandé), '' si le téléphone ne le dit pas
@@ -437,7 +449,7 @@ function brancher(b){
     if(window.TeeTel?.apple){const r=await TeeTel.apple();if(!r)return; // la feuille a été refermée
       const {error}=await c.auth.signInWithIdToken({provider:'apple',token:r.jeton,nonce:r.grain});if(error)throw error;
       rejeu=false;await refresh();await nommer(c);entre();return;}
-    if(bv)retenir('tee.bienvenue','1');const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
+    if(bv){retenir('tee.bienvenue','1');lance();}const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
   on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;await refresh();
     if(view==='face')entre();else{msg=tt('Face ID est activé sur ce téléphone.');good=true;}}));
   on('accLater',plusTard);

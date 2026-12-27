@@ -408,12 +408,16 @@ function style(){
 .home .hMb .mbEf{position:absolute;right:0;top:0;bottom:1px;width:76px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:none;color:#fff}.home .hMb .mbGl.gl .mbEf{background:var(--rg)}
 .hMb .mbM.d{left:auto;right:0;transform-origin:80% 0}
 /* les six sujets : un point du trait chacun, qui passe à l'orange quand le sujet est ouvert. Lot 162 (26 déc., demande de francois : « les boutons pour les catégories
-   comme tous les autres menus ») : chaque sujet est un bouton resserré sur son mot, crème avec son ombre légère, le dessin des catégories de Découvrir ; comme elles
-   il s'ouvre sur place, et son point dit s'il est ouvert : plus de flèche au bout de la ligne. Toute la ligne se touche, comme avant. */
+   comme tous les autres menus ») : chaque sujet est un bouton, crème avec son ombre légère ; il s'ouvre sur place, et son point dit s'il est ouvert : plus de flèche
+   au bout de la ligne.
+   Lot 168 (26 déc. au soir, demande de francois : « tous de la même taille que le titre et qu'il devienne en trait quand ouvert ») : le bouton n'est plus resserré sur
+   son mot, il a la taille du titre de la page (toute la largeur, --tB, le mot au milieu). Ouvert, il prend le dessin du titre : la couleur de la page, cerclée d'un
+   trait d'encre, sans ombre. Ses deux ombres répondent à celles du titre (l'ombre, puis le trait) : il passe d'un dessin à l'autre d'un fondu régulier. */
 .mbSu{position:relative}#mb-sc+.mbSu{margin-top:30px}
-.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:0;padding:7px 0;align-items:center;font:600 calc(var(--tB) - 1px)/52px var(--sf)}
-.hMb .mbSt>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
-.hMb .mbSt:active>span{background:var(--ba)}.home .hMb .mbSt:focus-visible{outline:0}.hMb .mbSt:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
+.home .hMb .mbSt{position:relative;display:flex;width:100%;min-height:0;padding:7px 0;align-items:center;font:600 var(--tB)/52px var(--sf)}
+.hMb .mbSt>span{display:block;flex:1;min-width:0;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob),inset 0 0 0 1px rgba(43,42,38,0);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .25s,box-shadow .25s}
+.hMb .mbSt[aria-expanded="true"]>span{background:var(--pp);box-shadow:0 1px 8px rgba(43,42,38,0),inset 0 0 0 1px var(--ik)}
+.hMb .mbSt:active>span{background:var(--ba);transition:none}.home .hMb .mbSt:focus-visible{outline:0}.hMb .mbSt:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
 .mbSt i{position:absolute;left:-25.5px;top:50%;box-sizing:border-box;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pp);border:1px solid var(--ik);transition:background .25s,border-color .25s,transform .3s}
 .mbSt[aria-expanded="true"] i{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
 .mbCt{height:0;overflow:hidden;visibility:hidden;margin:0 -24px 0 -32px;padding:0 24px 0 32px}.mbCt.o{visibility:visible}.mbCt>div{padding:2px 0 26px;opacity:0;transition:opacity .28s}.mbCt.o>div{opacity:1}
@@ -486,6 +490,6 @@ function style(){
 .mbV{margin:22px 0;line-height:1.6;color:var(--mu)}.mbX{margin:14px 0 18px}.home .hMb .mbX .mbLk{letter-spacing:.08em;color:var(--mu)}.mbAt{margin:80px 0}.mbAt .teeFil{margin:0}
 .home .hMb .mbBt{display:block;width:100%;height:52px;margin:0 0 12px;background:var(--ik);color:var(--pp);font-size:12px;letter-spacing:.2em;text-align:center;text-transform:uppercase}.home .hMb .mbBt.g{border:1px solid var(--ik);background:none;color:var(--ik)}
 /* écrans de 320 points : petit iPhone, ou iPhone réglé sur « Texte agrandi » */
-@media (max-width:350px){.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s{font-size:8.5px}.mbH{font-size:8px}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
+@media (max-width:350px){.hMb .mbSt>span{padding:0 12px}.hMb svg text.m{font-size:9px;letter-spacing:0}.hMb svg text.s{font-size:8.5px}.mbH{font-size:8px}.mbT{gap:8px;font-size:10px;letter-spacing:.02em}.mbT [data-ct].on{font-size:11px}
 .mbN b{font-size:92px}.mbG b{font-size:18px;letter-spacing:-.02em}.mbG span{letter-spacing:.02em}.home .hMb .mbF>*{gap:6px;padding:0 12px;font-size:14px}.mbLg{gap:6px 12px;font-size:10px;letter-spacing:.02em}}`;
   document.head.appendChild(s);}

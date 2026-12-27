@@ -5,6 +5,7 @@
 import {W,HAUT,PETIT,IK,PP,AC,MU,GRIS,VERT,LN,borne,sort,entre1,droit,va,la,ressort,mix,suite,dist,des,DROIT,m15,vue,vues,ecran,cadre,boite,rond,trait,filet,double,mot,cap,large,roule,compteur,
   CSS,carte,cotes,TROU,drapeau,joueur,vol,balle,marque,piquet,doigt,etiquette,plus,BT,ombre,panneau,bouton,arrondi,capsule,toile,projeter} from './decouvrir-toile.js';
 import {TROUS,DEPARTS1,LONG1,COS,ICI} from './decouvrir-carte.js';
+import {LIEUX,DESSINS,dessin} from './regles.js';
 const u=()=>TeeU.u,IMG='img/decouvrir/';
 export {CSS};
 export const SCENES={};
@@ -182,6 +183,22 @@ SCENES.reperage=()=>{const h=292,L=TROUS.slice(9),cw=(W-36-44)/9,x0=62,cx=i=>x0+
       const Y=y+135,l=compteur(18,Y+66,lo*va(t,2.4,3.6),58,IK);mot(18+l+9,Y+66,u(),{s:18,col:MU});cap(19,Y+96,tt('Longueur'));cap(W-18,Y+40,tt('Trou {0}',15),{r:1,col:IK});cap(W-18,Y+60,tt('Par {0}',4),{r:1});});
     doigt(t,[{t:1.3,x:cx(5),y:h+33}]);}};};
 
+// la feuille « Règles » : huit lieux, les situations du bunker, la fiche. Les mots et les dessins sont ceux de l'app (regles.js)
+SCENES.regles=()=>{const L=LIEUX(),B=L[3],F=B.s[0],V=vue(m15(-8,292),1.62,W/2,120),T=12.4,w2=(W-42)/2,IM=L.map(q=>{const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(dessin(DESSINS[q.id]));return i;});
+  // un texte sur plusieurs lignes, coupé aux espaces ; rend le nombre de lignes
+  const para=(x,y,w,txt,o)=>{const R=[''];for(const m of txt.split(' ')){const e=(R.at(-1)+' '+m).trim();if(large(e,o)>w&&R.at(-1))R.push(m);else R[R.length-1]=e;}R.forEach((r,i)=>mot(x,y+i*16,r,o));return R.length;};
+  const tuiles=(H,s)=>L.forEach((q,i)=>{const x=16+(i%2)*(w2+10),y=H+52+(i>>1)*56,on=i===3&&s;arrondi(x,y,w2,48,on?'rgba(43,42,38,.14)':BT,null,17,0);if(IM[i].naturalWidth)toile().drawImage(IM[i],x+7,y+8,32,32);
+    const o={s:12,w:600,f:'sf'},M=q.mot.split(' ');let a=q.mot,b='';if(large(a,o)>w2-50&&M.length>1){b=M.pop();a=M.join(' ');}mot(x+44,y+(b?22:28),a,o);if(b)mot(x+44,y+36,b,o);});
+  const liste=(H,s)=>B.s.forEach((q,i)=>{const y=H+48+i*42;if(!i&&s)boite(16,y,W-32,42,'rgba(43,42,38,.1)');filet(16,y,W-32,1,i?LN:IK);mot(16,y+26,q.mot,{s:14.5,w:600,f:'sf'});});
+  const fiche=H=>{let y=H+50;filet(16,y,W-32);for(const [c,x] of F.l){const p=c!=='0';boite(16,y+11,34,23,p?IK:null,IK);mot(33,y+27,c,{s:12.5,w:600,f:'sf',m:1,col:p?PP:IK});y+=Math.max(46,para(62,y+26,W-80,x,{s:12,f:'sf'})*16+18);filet(16,y,W-32,1,LN);}};
+  return {h:HAUT,T,fixe:9.5,alt:tt('La feuille « Règles » s’ouvre : la tuile « Bunker » est touchée, puis « Toucher le sable », et la fiche s’affiche.'),
+  dessin(t){const o=va(t,1.5,2.1,sort)*(1-va(t,11.4,12)),k=va(t,4.4,4.8),k2=va(t,7.1,7.5),H=mix(mix(HAUT-290,HAUT-232,k),HAUT-236,k2)+(1-o)*300,g=toile();
+    cadre(0,0,W,HAUT,()=>{carte(V);drapeau(ecran(V,m15(...PIN)),t);});etiquette(12,12,TI(15,4,GP));plus();
+    if(o>0)cadre(0,0,W,HAUT,()=>{g.globalAlpha=.3*o;boite(0,0,W,HAUT,IK);g.globalAlpha=1;arrondi(0,H,W,320,PP,null,22,0);
+      const n=k2>.5?2:k>.5?1:0,al=n===2?k2*2-1:n?(k*2-1)*(1-k2*2):1-k*2;
+      const x=n?52:16;if(n){rond(30,H+27,15,BT);trait([32.5,H+21.5],[27.5,H+27],1);trait([27.5,H+27],[32.5,H+32.5],1);}
+      g.globalAlpha=borne(al);mot(x,H+32,[tt('Règles'),B.mot,F.mot][n],{s:15,w:600,f:'sf'});[tuiles,liste,fiche][n](H,n?t>6.7:t>4);g.globalAlpha=1;});
+    doigt(t,[{t:1.1,x:W-29,y:27},{t:4,x:16+w2+10+w2/2,y:HAUT-290+52+56+24},{t:6.7,x:110,y:HAUT-232+69}]);}};};
 // le même endroit dessiné des quatre façons : un trait passe, et le dessin change derrière lui
 SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
   return {h:PETIT,T,fixe:P+1.2,alt:tt('Le même trou dessiné dans les quatre styles, l’un après l’autre.'),
@@ -195,11 +212,11 @@ SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
     vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,BT,AC,18,1.5);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
     vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,BT,ici?AC:null,12,ici?1.5:0);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
-    // l'accueil : les boutons sur le fil, tous clairs (seul le bouton d'une partie, « Reprendre » ou « Revoir », est à l'encre) ; « Statistiques » sort du trait entre les deux
-    vu(2,()=>{const k=va(t,8,9.1),Y=[92,152,212],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
+    // l'accueil : les boutons sur le fil, « Jouer » à l'encre, les autres clairs ; « Statistiques » sort du trait entre « Parcours » et « Découvrir »
+    vu(2,()=>{const k=va(t,8,9.1),Y=[68,128,188,248],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
         bouton=(y,n0,un)=>{if(un)arrondi(X,y-H/2,L,H,IK,null,H/2,0);else ombre(()=>arrondi(X,y-H/2,L,H,BT,null,H/2,0));mot(X+L/2,y+5.5,n0,{s:16,w:600,f:'sf',col:un?'#fffdf6':IK,m:1});};
-      filet(30,0,1,1,IK,PETIT);[[Y[0],tt('Parcours'),1],[mix(Y[1],Y[2],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,0);});
-      if(w>0&&t<12.6){rond(30.5,Y[1],3.6*w,PP,IK,1.1);cadre(X-10,Y[1]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[1],tt('Statistiques'),0));}});
+      filet(30,0,1,1,IK,PETIT);[[Y[0],ttc('accueil','Jouer'),1],[Y[1],tt('Parcours'),0],[mix(Y[2],Y[3],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,un);});
+      if(w>0&&t<12.6){rond(30.5,Y[2],3.6*w,PP,IK,1.1);cadre(X-10,Y[2]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[2],tt('Statistiques'),0));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
 // le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres. Le champ et les cases du code sont crème, celui où l'on écrit cerclé de vermillon (lot 162) : à côté du titre cerclé d'encre, un champ au trait d'encre passait pour un second titre
 // le titre d'une page (lot 162) : la forme du bouton entier, couleur de la page, cerclée d'un trait d'encre, sans ombre ; y : son milieu

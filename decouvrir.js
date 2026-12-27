@@ -8,6 +8,9 @@
 //
 // PROPORTION : un seul rapport, 1,35. Les mots : 34 (titre), 26 (catégorie), 19 (sujet), 14 (texte). Les cadres : 428 et 317 de haut pour 317 de large.
 // Page fermée, les catégories respirent comme les mots de l'accueil et un trou se joue à leur droite ; un point s'ouvre, elles se resserrent.
+// Lot 168 (26 déc. au soir, demande de francois : « pareil pour Découvrir, fais-les grands juste avant l'animation ») : les trois catégories ont l'écriture du titre et
+// la même largeur. Tant que le trou se joue, elles s'arrêtent juste avant son dessin ; touchées, elles prennent toute la largeur du titre juste avant que la page
+// s'ouvre (basculer), et celle qui est ouverte prend son dessin : la couleur de la page, cerclée d'un trait d'encre.
 //
 // La table DOC : {mot, sujets:[{id = nom de la scène, scenes? = plusieurs scènes, mot, texte:[phrases], defs?:[[terme, sens]], compte? = bouton « Devenir membre »}]}
 import {SCENES,CSS,poser as poserScene} from './decouvrir-scenes.js';
@@ -17,17 +20,18 @@ import {DOUX,calme,sortir,fleche,replier,ouvrirPage,fermerPage,RENTRE} from './f
 const lie=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1');
 const DOC=()=>[
  {mot:tt('Jouer'),sujets:[
-  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Les golfs les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.'),tt('Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.')]},
+  {id:'parcours',mot:tt('Choisir un parcours'),texte:[tt('Près d’un golf, « Jouer » l’ouvre depuis l’accueil. Dans « Parcours », les plus proches sont en tête, puis tout est rangé par pays et par région.'),tt('Pour garder un parcours en favori, touche l’étoile de son écran de départ, ou glisse sa ligne vers la gauche.'),tt('Pour revenir à l’écran d’avant, tire le trait vers la droite, ou touche la flèche.')]},
   {id:'preparer',mot:tt('Préparer la partie'),texte:[tt('Le nombre de trous, le premier trou, et la couleur des repères d’où tu joues. Les distances suivent cette couleur.')]},
   {id:'ecran',mot:tt('Lire l’écran de jeu'),texte:[tt('Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau. À côté, les cases comptent tes coups du trou : la noire est celui que tu vas jouer. Au bout, le score de ta partie. « ··· » ouvre tout le reste.')]},
   {id:'gps',mot:tt('Le GPS et ses couleurs'),texte:[tt('Plus la position est précise, plus la distance est juste. Touche « GPS » pour recentrer la carte sur toi.')]},
   {id:'coup',mot:tt('Marquer un coup'),texte:[tt('Marche jusqu’à ta balle, puis glisse le bouton vers la droite : le coup est noté là où tu es.'),tt('Pendant cinq secondes, glisse le bouton dans l’autre sens pour annuler le coup. Ensuite, touche un coup sur la carte pour le déplacer ou le supprimer.'),tt('Trou fini, un coup oublié ? Touche la carte là où était ta balle.')]},
-  {id:'finir',mot:tt('Finir le trou'),texte:[tt('Près du drapeau, le bouton se place au milieu. Vers la droite, un coup de plus. Vers la gauche, la balle est dans le trou.')]},
+  {id:'finir',mot:tt('Finir le trou'),texte:[tt('Près du drapeau, le bouton se place au milieu. Vers la droite, un coup de plus. Vers la gauche, la balle est dans le trou.'),tt('Si tu as oublié de le finir, « ··· », puis « Finir le trou », marche de partout.')]},
   {id:'penalites',mot:tt('Pénalités'),texte:[tt('« ··· », puis « Pénalité ». Le coup joué compte, et un coup s’ajoute.')],defs:[[tt('Zone à pénalité, injouable'),tt('Touche le bouton là où est la balle, va au point de drop, puis glisse pour dropper.')],[tt('Hors limites, balle perdue'),tt('Retourne à l’endroit du coup précédent et rejoue.')]]}]},
  {mot:tt('En jeu'),sujets:[
   {id:'carte',mot:tt('La carte de score'),texte:[tt('Le score, les coups, l’heure de fin prévue, le vent, et le temps qu’il reste avant la nuit.'),tt('Dans le tableau, touche un trou pour y aller et le corriger.'),tt('À la fin, chaque trou est dessiné avec tes coups.')]},
   {id:'mesurer',mot:tt('Mesurer'),texte:[tt('Déplace le point au doigt : la distance jusqu’à lui, puis de lui au drapeau.'),tt('Tu peux aussi mesurer depuis le départ, ou entre deux points de ton choix.')]},
   {id:'reperage',mot:tt('Le Repérage'),texte:[tt('Le parcours vu de dessus. Touche un numéro pour descendre sur le trou, avant la partie, pendant, ou depuis chez toi.')]},
+  {id:'regles',mot:tt('Les règles du golf'),texte:[tt('« ··· », puis « Règles ». Choisis où tu es, puis ta situation : la fiche dit quoi faire, et combien de coups ça coûte.'),tt('Ce sont nos résumés. Chaque fiche donne le numéro de la règle et mène au texte officiel.')]},
   {id:'style',mot:tt('Le style de la carte'),texte:[tt('Quatre dessins du même terrain. Le choix se change à tout moment.')]}]},
  {mot:tt('Compte'),sujets:[
   {id:'stats',scenes:['impacts','heures','clubs'],mot:tt('Statistiques'),texte:[tt('Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.'),tt('Dans « Parties », touche une partie, puis garde le doigt sur l’heure : elle avance ou recule. Plus la courbe descend, plus tes coups s’écartent de la ligne.'),tt('Touche un coup pour choisir son club : tes distances se précisent à chaque partie. Plus tu joues, plus les statistiques en disent.'),tt('Pas encore de partie ? « Voir un exemple » remplit la page au hasard.')]},
@@ -50,9 +54,16 @@ function style(){
   s.textContent=CSS+`#pick.home{overflow-anchor:none}
 #pick.home:has(#pickDec:not([hidden])){scrollbar-width:none}#pick.home:has(#pickDec:not([hidden]))::-webkit-scrollbar{display:none}
 .home .hDec .dC,.home .hDec .dU{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
-.home .hDec .dC{padding:7px 0!important;font:600 calc(var(--tB) - 1px)/52px var(--sf)!important}
-.hDec .dC>span{display:block;box-sizing:border-box;height:52px;padding:0 22px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);white-space:nowrap}
-.hDec .dC:active>span{background:var(--ba)}
+.home .hDec .dC{padding:7px 0!important;font:600 var(--tB)/52px var(--sf)!important}
+/* Les catégories ont la taille et l'écriture du titre (toute la largeur, --tB, le mot au milieu). Page fermée, le trou se joue à leur droite : elles s'arrêtent avant lui,
+   toutes à la même largeur. Son dessin commence au plus près à 72 % de la colonne (mesuré du 320 × 568 au 440 × 956, tous les coups posés) : 64 % laisse 24 points au moins.
+   Celle qui est ouverte a le dessin du titre ; ses deux ombres répondent à celles du bouton (l'ombre, puis le trait) : elle passe d'un dessin à l'autre d'un fondu
+   régulier. Le passage d'une largeur à l'autre est dans basculer */
+.hDec .dC>span{display:block;flex:none;box-sizing:border-box;width:100%;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob),inset 0 0 0 1px rgba(43,42,38,0);text-align:center;white-space:nowrap;transition:background-color .25s,box-shadow .25s}
+.hDec.clos .dC>span{width:64%}
+.hDec .dC[aria-expanded="true"]>span{background:var(--pp);box-shadow:0 1px 8px rgba(43,42,38,0),inset 0 0 0 1px var(--ik)}
+.hDec .dC:active>span{background:var(--ba);transition:none} /* sous le doigt, tout de suite ; le fondu est pour le lâcher */
+@media(max-width:350px){.hDec .dC>span{padding:0 12px}}
 .home .hDec .dU{padding:13px 0!important;font:600 calc(var(--tB) - 1px)/1.2 var(--sf)!important;border-top:1px solid var(--ln)!important}
 .hDec .dBi{position:absolute;z-index:1;left:30.5px;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ac);pointer-events:none}
 .hDec.loin .hTi .hPt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--pp);border:1px solid var(--ik)}.hDec:not(.loin) .dBi{visibility:hidden}
@@ -104,13 +115,18 @@ const zone=b=>document.getElementById(b.getAttribute('aria-controls'));
 function plier(b,ouvert){zone(b).classList.toggle('op',ouvert);b.setAttribute('aria-expanded',String(ouvert));}
 /* Ouvrir ou fermer un point : tout bouge en UN mouvement, sans fondu. On note où est chaque ligne, on change la page et sa hauteur de défilement
    d'un coup, puis chaque ligne glisse de son ancienne place à la nouvelle. Ce qui s'ouvre se découvre derrière la ligne du dessous à mesure qu'elle
-   descend, ce qui se ferme se range de la même façon. La balle orange roule le long du trait jusqu'au mot ouvert. */
-const DUREE=520;let vols=[],finir=null;
+   descend, ce qui se ferme se range de la même façon. La balle orange roule le long du trait jusqu'au mot ouvert.
+   Les tailles (lot 168, demande de francois : « fais-les grands juste avant l'animation ») : page fermée, les trois catégories s'arrêtent avant le dessin du trou, qui
+   se joue à leur droite. Quand l'une s'ouvre, les trois prennent d'abord toute la largeur du titre (TAILLE) et le trou s'efface devant elles, poussé par leur bord ;
+   le mouvement de la page attend (il part AVANCE avant la fin, pour que les deux temps s'enchaînent sans arrêt). Quand la dernière se referme, c'est l'inverse :
+   la page se range, puis les boutons reprennent leur largeur et le trou revient derrière eux. */
+const DUREE=520,TAILLE=260,AVANCE=80;let vols=[],finir=null;
 // où est la balle : devant le sujet ouvert, sinon la catégorie, sinon le titre
 const place=d=>{const b=[...d.querySelectorAll('.dU[aria-expanded="true"]')].find(e=>!e.closest('.part'))||d.querySelector('.dC[aria-expanded="true"]')||d.querySelector('.hTi'),r=b.getBoundingClientRect();return r.top+r.height/2;};
 function basculer(b){
   if(finir)finir();
   const pk=$('pick'),d=$('pickDec'),bi=d.querySelector('.dBi'),cat=b.classList.contains('dC'),etait=d.classList.contains('clos'),ouvrirB=b.getAttribute('aria-expanded')!=='true',net=calme();
+  const S=[...d.querySelectorAll('.dC>span')],taille=e=>({width:e.getBoundingClientRect().width+'px',fontSize:getComputedStyle(e).fontSize}),t0=S.map(taille); // les trois boutons, avant : leur largeur (et leur écriture, si elle change avec la page)
   const lignes=()=>[pk.querySelector('.hHd'),...d.querySelectorAll('.hTi,.dC,.dU,.dGar')].filter(e=>e&&e.offsetHeight&&!e.closest('.part')),haut=e=>e.getBoundingClientRect().top,mot=e=>haut(e.classList.contains('dC')?e.firstElementChild:e),avant=new Map(lignes().map(e=>[e,mot(e)])),b0=place(d); // une catégorie est plus haute quand tout est fermé : c'est son mot qui glisse, pas son cadre
   // ce qui se ferme : la catégorie ouverte avec tout ce qu'elle contient, ou le sujet ouvert
   const ferme=[...d.querySelectorAll(cat?'.dC[aria-expanded="true"]':'.dU[aria-expanded="true"]')].map(v=>{const z=zone(v),q=z.getBoundingClientRect();return {v,z,y:q.top,h:q.height};}),vieilles=scenes;scenes=[];
@@ -118,6 +134,8 @@ function basculer(b){
   ferme.forEach(({v,z,h})=>{plier(v,false);if(!net){z.classList.add('part');z.style.cssText=`top:${v.offsetTop+v.offsetHeight}px;left:${v.offsetLeft}px;width:${v.offsetWidth}px;height:${h}px`;}});
   if(ouvrirB){plier(b,true);if(!cat)lancerScene(zone(b),net?0:DUREE-60);}
   const clos=!d.querySelector('.dC[aria-expanded="true"]');d.classList.toggle('clos',clos);jouerOuv();
+  // ce qui se ferme reste sous son mot, là où le mot va : posé à son ancienne place, il restait en travers du bouton qui s'écarte (page refermée), ou du texte qui s'ouvre plus haut
+  if(!net)ferme.forEach(({v,z})=>{z.style.top=v.offsetTop+v.offsetHeight+'px';});
   // où s'arrêter : la page tient entière, on reste en haut ; sinon le mot touché vient près du haut ; en fermant, il ne bouge que s'il le faut.
   // « Près du haut » se compte depuis le rond retour, qui reste à l'écran (tS : son haut, sous l'heure et la batterie de l'iPhone) : le mot touché se pose
   // juste sous le fondu du haut de page, et ce qui est au-dessus de lui est tout entier caché derrière. Le premier sujet d'une catégorie garde son bouton au-dessus de lui
@@ -127,10 +145,17 @@ function basculer(b){
   const b1=place(d);d.classList.add('loin');bi.style.top=b1-haut(d)+'px';const range=()=>{d.classList.remove('gl');d.classList.toggle('loin',!clos);ferme.forEach(({z})=>{z.classList.remove('part');z.style.cssText='';z.querySelectorAll('.dU[aria-expanded="true"]').forEach(v=>plier(v,false));});if(!net)jeter();};
   if(net){range();return;}
   d.classList.toggle('gl',!cat);
-  const H=innerHeight,dyB=(avant.get(b)??mot(b))-mot(b),L=lignes().map(e=>[e,avant.get(e),mot(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
+  const att=etait?TAILLE-AVANCE:0; // la page s'ouvre : ses lignes attendent que les boutons aient grandi
+  const H=innerHeight,dyB=(avant.get(b)??mot(b))-mot(b),L=lignes().map(e=>[e,avant.get(e),mot(e)]),va=(e,dy,A={},Z={})=>vols.push(e.animate([{transform:`translateY(${dy}px)`,...A},{transform:'none',...Z}],{duration:DUREE,delay:att,easing:DOUX,fill:'both'})),plein={clipPath:'inset(0 -30px 0 -60px)'},vide={clipPath:'inset(0 -30px 100% -60px)'};
   for(const [e,de,t] of L)if(de!=null&&Math.abs(de-t)>.5&&(t>-60&&t<H||de>-60&&de<H))va(e,de-t);
-  ferme.forEach(({z,y:de})=>va(z,de-haut(z),plein,vide));if(ouvrirB)va(zone(b),dyB,vide,plein);if(clos!==etait)vols.push(d.querySelector('.dOuv').animate([{clipPath:etait?'inset(0 0 0 0)':'inset(0 0 0 100%)'},{clipPath:clos?'inset(0 0 0 0)':'inset(0 0 0 100%)'}],{duration:DUREE,easing:DOUX,fill:'both'}));va(bi,b0-b1);
-  const mes=vols,tm=setTimeout(()=>finir&&finir(),DUREE+30);finir=()=>{finir=null;clearTimeout(tm);mes.forEach(a=>a.cancel());vols=[];if(d.isConnected&&!d.hidden)range();};}
+  ferme.forEach(({z,y:de})=>va(z,de-haut(z),plein,vide));if(ouvrirB)va(zone(b),dyB,vide,plein);va(bi,b0-b1);
+  const apres=clos&&!etait?DUREE-AVANCE:0; // la page se referme : les boutons attendent qu'elle soit rangée
+  if(clos!==etait){const t1=S.map(taille),l=M=>Math.max(...M.map(q=>parseFloat(q.width))),p=Math.min(100,100*l(clos?t1:t0)/(l(clos?t0:t1)||1)),O={duration:TAILLE,delay:apres,easing:DOUX,fill:'backwards'};
+    // touchée dès qu'elle sort du trait, le trou se découvrait encore de bas en haut (ouvrir) : ce mouvement s'arrête ici et le trou garde son bord du haut. Laissé, il reprenait
+    // la main une fois celui-ci fini, et le trou revenait sur la page ouverte
+    const ou=d.querySelector('.dOuv'),h0=(getComputedStyle(ou).clipPath.match(/^inset\(([\d.]+%)/)||[])[1]||0;ou.getAnimations().forEach(a=>a.cancel());
+    S.forEach((e,i)=>vols.push(e.animate([t0[i],t1[i]],O)));vols.push(ou.animate([clos?100:p,clos?p:100].map(x=>({clipPath:`inset(${h0} 0 0 ${x}%)`})),O));}
+  const mes=vols,tm=setTimeout(()=>finir&&finir(),att+DUREE+(apres?TAILLE-AVANCE:0)+30);finir=()=>{finir=null;clearTimeout(tm);mes.forEach(a=>a.cancel());vols=[];if(d.isConnected&&!d.hidden)range();};}
 
 export function ouvrir(net){ // net : tout de suite, sans faire monter le mot (nav.js)
   const pk=$('pick');if(!pk||pk.hidden||pk.classList.contains('all')||pk.classList.contains('busy'))return;
@@ -158,11 +183,11 @@ function ranger(){
   pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
   const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
   const L=[...d.querySelectorAll('.dOuv,.dC,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
-  replier(d);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
+  const X=replier(d);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*50,easing:'ease-in',fill:'forwards'}));
   const t1=260+Math.max(0,L.length-1)*50;
   if(haut)mot.animate([{clipPath:'inset(0 0 0 0)',transform:'none'},{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'}],{duration:340,delay:t1,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{const y=haut?pt.getBoundingClientRect().top:0; // page descendue : le point part du haut du trait
-    fermer(true);const p=el.querySelector('.hPt.on');if(!p){pk.classList.remove('busy');return;}
+    X.forEach(a=>a.cancel());fermer(true);const p=el.querySelector('.hPt.on');if(!p){pk.classList.remove('busy');return;}
     const b=p.closest('.hL'),dep=y||pk.querySelector('.hLn').getBoundingClientRect().top,T=760;
     p.animate([{transform:`translateY(${dep-p.getBoundingClientRect().top}px)`,opacity:haut?1:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:T,easing:DOUX,fill:'backwards'});
     b.querySelectorAll('.hT,s').forEach(e=>e.animate(sort,{duration:420,delay:T-40,easing:'ease-out',fill:'backwards'}));
