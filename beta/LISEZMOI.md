@@ -783,3 +783,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Aucun texte nouveau. « Découvrir » ne change pas : aucune scène ne montre une partie jouée de loin.
   - Essais (Chromium) : nouveau `tests/e2e/56-lot-175-jouer-de-chez-soi.spec.mjs`, 14 essais (de l'accueil à un trou fini, 18 trous joués à la main de chez soi, à côté de la carte et à 4 km, les points égarés sur le golf, l'arrivée au golf, la sortie en pleine partie, le Repérage, un rechargement) ; 43 et 48 adaptés (l'essai reste d'abord trente secondes sur le golf). 03, 10, 13, 28, 39 et 42 passent sans rien y changer. Pas essayé : un vrai iPhone, Safari.
   - Cache v196 (arrivé après le lot 172). App principale pas encore basculée.
+
+- **Lot 176 : « 1 km », plus « 1000 m », sur l'accueil** (vu en relisant le lot 172, 27 décembre 2026) : entre 950 m et 1 km du golf, la distance écrite à côté de son nom s'arrondissait à « 1000 m ». Elle passe en kilomètres dès 950 m (`loin`, index.html). Aucun texte nouveau. Un essai de plus dans `tests/e2e/53-lot-172-accueil-corrige.spec.mjs`. Cache v198.
+
+- **Bascule des corrections de la v1** : la bêta v198 (lots 172 à 176) devient l'app principale, `app.html`, racine v159. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.

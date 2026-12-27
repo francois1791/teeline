@@ -290,7 +290,6 @@ TeeL.dico('es', {
 'Autorisée': 'Permitida',
 'Refusée': 'Denegada',
 'À autoriser': 'Por autorizar',
-'Affichage': 'Pantalla',
 'Page Découvrir': 'Página Descubrir',
 'Position': 'Localización',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'La app ve dónde estás. Para impedirlo, ve a los ajustes del teléfono.',
@@ -305,6 +304,7 @@ TeeL.dico('es', {
 'Continuer avec Apple': 'Continuar con Apple',
 'Continuer avec un e-mail': 'Continuar con el correo',
 'Jouer sans compte': 'Jugar sin cuenta',
+'Continuer sans compte': 'Continuar sin cuenta',
 'Ton e-mail': 'Tu correo',
 'Pour garder tes parties et suivre ton jeu.': 'Para guardar tus vueltas y seguir tu juego.',
 'Ta partie sera gardée : {0}.': 'Tu vuelta se guardará: {0}.',
@@ -707,7 +707,6 @@ TeeL.dico('es', {
 'Les départs gris, les plus longs, ne sont pas repris.': 'Las barras grises, las más largas, no se incluyen.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'Se juega un hoyo y luego los golpes de todas tus vueltas se posan en él.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La pantalla de juego se compone: el mapa, el hoyo y su par, la bandera, tú y tu primer golpe, la distancia y el marcador. Luego caminas y la distancia baja.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Los golpes llegan uno a uno a la línea de su palo. Las barras crecen y las distancias se afinan.',
 'Statistiques': 'Estadísticas',

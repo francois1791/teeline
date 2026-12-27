@@ -14,10 +14,11 @@
 /* Juste après une mise en ligne, le navigateur peut mélanger deux versions de l'app (il garde chaque fichier 10 minutes) : un module réclame alors
    à un autre une fonction qu'il n'a pas, et rien ne s'ouvre. On redemande les modules au site, puis on recharge la page, une fois. */
 window.TEE_SF='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",sans-serif'; // la police de l'app (--sf), pour ce qui se dessine : une seule écriture partout (lot 158)
+window.teeSuite=()=>{try{sessionStorage.setItem('tee.suite','1');}catch(e){}}; // l'app va se recharger elle-même : ce ne sera pas une ouverture (ouverture.js)
 window.teeMelange=x=>{if(!(x instanceof SyntaxError)||!/module|export|import|binding/i.test(x.message))return;
   try{if(Date.now()-sessionStorage.getItem('tee.melange')<6e4)return;sessionStorage.setItem('tee.melange',Date.now());}catch(e){return;}
   const L=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&/\.js$/.test(u));
-  Promise.all(L.map(u=>fetch(u,{cache:'reload'}))).then(()=>location.reload(),()=>{});};
+  Promise.all(L.map(u=>fetch(u,{cache:'reload'}))).then(()=>{teeSuite();location.reload();},()=>{});};
 addEventListener('error',e=>teeMelange(e.error));addEventListener('unhandledrejection',e=>teeMelange(e.reason));
 </script>
 <script src="langue.js"></script>
@@ -242,7 +243,7 @@ button.ghost{border-color:transparent}
 .hLn{position:absolute;left:30px;top:calc(max(16px,env(safe-area-inset-top)) + 62px);bottom:0;width:1px;background:var(--ik)}
 .home.all .hLn{display:none}
 /* L'accueil « Jouer » (lot 171, choix de francois du 27 déc.) : le golf proposé, et sa petite carte au bout du fil (petitecarte.js). La carte est le haut du fil : il s'arrête sous elle.
-   Rien à proposer (loin de tout golf, position inconnue et rien de joué) : pas de « Jouer », le logo en grand sur les boutons, et le fil monte jusqu'en haut */
+   Rien à proposer (loin de tout golf, position inconnue, partie abandonnée ou terminée) : pas de « Jouer », le logo en grand sur les boutons, et le fil monte jusqu'en haut */
 .hMap{position:absolute;left:0;pointer-events:none}.hMap[hidden]{display:none}
 .home.all .hMap:not(.pli){visibility:hidden}
 .hJo{position:relative}
@@ -317,7 +318,7 @@ body>.corde{z-index:70}
 .hPt{position:absolute;left:-21.5px;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;box-sizing:border-box;border-radius:50%;background:var(--pp);border:1px solid var(--ik)}
 .hPt.on{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ac);border:0}
 .hPt.filP{position:fixed;z-index:0}
-.hRp{position:relative}.hRp.gone{opacity:0;transition:opacity .18s linear}
+.hRp{position:relative}
 .home .hAb{position:absolute;right:0;bottom:22px;min-height:0!important;margin:0!important;padding:16px 0 10px 12px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   font:500 11px/14px var(--sf)!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important;z-index:2;-webkit-tap-highlight-color:transparent}
 .home .hVip{left:52px}
@@ -332,7 +333,8 @@ body>.corde{z-index:70}
 .tlI{position:relative}
 .tlI::after{content:"";position:absolute;left:50%;top:.24em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--ac)}
 .memB{display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:1px solid var(--ik);background:none;color:var(--mu);-webkit-tap-highlight-color:transparent}
-.memB:active{background:rgba(43,42,38,.08)}
+.memB:active{background:rgba(43,42,38,.08)}.memB[hidden]{display:none}
+.hBt{display:flex;gap:10px}.memB>b{font:600 16px/1 var(--sf)} /* Profil et Réglages, côte à côte (lot 174, choix de francois) ; b : l'initiale du membre */
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
 .joinB span{flex:1;display:grid}.joinB b{font:600 16px var(--sf)}.joinB small{font:500 12.5px var(--sf);color:var(--mu)}.joinB em{font-style:normal;font:600 22px var(--sf)}
@@ -815,7 +817,7 @@ body.game.vipEd #toast,body.game.vipEd #shotBar,body.vipEd #vipToast{display:non
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
 @media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip button,#mesSeg .fr{transition:none}}
-/* ===== Réglages (22 déc.) : la page du carré en haut à droite, la même pour tous. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
+/* ===== Réglages et Profil (22 déc. ; deux boutons depuis le 27, lot 174) : les pages des deux ronds en haut à droite. L'en-tête, le trait et le titre de l'accueil, puis des lignes :
    on touche une ligne, elle change ou elle s'ouvre. La connexion et les pages du compte s'écrivent au même endroit (compte.js). ===== */
 #acc{position:fixed;inset:0;z-index:50;padding:0 var(--md) 0 var(--mg);background:var(--pp);color:var(--ik);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 14px/1.5 var(--sf)}
 #acc[hidden]{display:none}
@@ -830,7 +832,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #acc a{color:inherit}
 #acc button{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-transform:none;-webkit-tap-highlight-color:transparent}
 #acc button:focus-visible,#acc a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#accX svg{grid-area:1/1}
+#accX{position:relative}#accX>*{grid-area:1/1}.jum{position:absolute;top:0} /* jum : l'autre rond de l'accueil, le temps que les deux se rejoignent (glisser, compte.js) */
 #acc #accX:active{background:rgba(43,42,38,.08)}
 /* le ruban : la fenêtre où passent le titre et le contenu, sous l'en-tête ; pendant le glissement, la page laisse voir l'accueil */
 .accPg,#accFen,#accRub,#accBody{display:flex;flex-direction:column}#accFen,#accRub,#accBody{flex:1 0 auto}
@@ -849,11 +851,11 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
    (français à 320 points, « Demander l'ajout d'un parcours » dans « Signaler un problème » ; contrôle design, 26 déc.) */
 .accL>span:not(:has(+em)){flex:1 1 auto;min-width:0;text-align:start;text-wrap:balance}
 .accL em{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;color:var(--mu)}
-.accL.n em,.accM.n em{color:var(--ac)}
+.accL.n em{color:var(--ac)}
 #acc .accL.r{color:var(--rg)}
 .accL.v::after{content:"";flex:none;width:8px;height:8px;margin:0 2px 0 -2px;box-sizing:border-box;border-top:1.6px solid var(--mu);border-right:1.6px solid var(--mu);transform:rotate(45deg);opacity:.75}
 .accL.m>svg{flex:none;margin:0 -2px 0 -6px;color:var(--mu)} /* deux petits chevrons : la ligne ouvre un menu sur place */
-.accT+.accSous{margin:-12px 16px 22px!important}
+.accSous{margin:-12px 16px 22px!important}
 .accC>span:first-child{flex:1 1 auto}.accC:not(.s):not(:has(.accSw)){flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.accC .iSegD{margin-left:auto}@media (max-width:340px){#acc .accL,.accC{font-size:15.5px}}.accC>span:first-child{white-space:nowrap}.accC.s>span:first-child{white-space:normal}
 .accC .iSegD{flex:none;width:166px;height:36px;border-radius:18px;overflow:visible}.accC .iSeg button::after{inset:-7px 0}#acc .accC .iSeg button{height:30px;font-size:14px;border-radius:15px}.accC .iSeg::before{border-radius:15px}
 /* l'interrupteur */
@@ -882,10 +884,8 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
    des boutons entiers, la largeur, la hauteur et l'écriture du titre. Touché, le bouton monte à la place du titre sans changer de taille ; seule sa teinte change à l'arrivée. */
 #acc .accM{position:relative;display:block;width:100%;min-height:52px;margin:0 0 14px;font:600 var(--tB)/52px var(--sf);letter-spacing:0;text-transform:none;color:var(--ik);text-decoration:none;text-align:center}
 .accM>span{display:block;box-sizing:border-box;height:52px;padding:0 20px;border-radius:26px;background:var(--bt);box-shadow:var(--ob);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.accM>em:empty{display:none}
 #acc .accM:active>span{background:var(--ba)}
 #acc .accM:focus-visible{outline:0}#acc .accM:focus-visible>span{outline:2px solid var(--ac);outline-offset:2px}
-.accM em{position:absolute;right:20px;top:0;font:600 15px/52px var(--sf);font-variant-numeric:tabular-nums;color:var(--mu);pointer-events:none} /* ce qui attend le membre : un nombre, dans le bouton, à droite */
 .accPied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:34px 0 0}
 .accPied.bas{gap:24px 6px;margin:auto 0 -10px;padding:30px 0 0}
 #acc .accPied a{padding:10px 0;font-size:11px;color:var(--mu);text-decoration:none}
@@ -1473,8 +1473,8 @@ window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.
    const attente=()=>{h.t=setTimeout(async()=>{if(h.fin||h.vu)return;if(!(await permise())){attente();return;}if(!h.fin&&!h.vu)ko({code:3});},o.timeout);};
    lance();if(o&&o.timeout)attente();return h;},
   arreter:h=>{if(!h)return;h.fin=true;clearTimeout(h.t);if(h.id!=null)Promise.resolve().then(()=>N.clearWatch({id:h.id})).catch(()=>{});},
-  une:(ok,ko,o)=>{let fini=false;const fin=f=>v=>{clearTimeout(t);if(!fini){fini=true;f(v);}};
-   const t=o&&o.timeout?setTimeout(()=>fin(ko)({code:3}),o.timeout):0;
+  une:(ok,ko,o)=>{let fini=false,t=0;const fin=f=>v=>{clearTimeout(t);if(!fini){fini=true;f(v);}};
+   const attente=()=>{t=setTimeout(async()=>{if(fini)return;if(await permise())fin(ko)({code:3});else attente();},o.timeout);};if(o&&o.timeout)attente(); // comme dans le navigateur, le temps de répondre à la question ne compte pas
    Promise.resolve().then(()=>N.getCurrentPosition(opt(o))).then(fin(ok),x=>fin(ko)(err(x)));},
   reglages:()=>{location.href='app-settings:';}};
 })();
@@ -1482,10 +1482,10 @@ window.TeeGeo=(()=>{const cap=window.Capacitor,N=cap&&cap.isNativePlatform&&cap.
    car iOS ne sait pas ouvrir une adresse capacitor:// (test complet, P-03). On ouvre la page dans l'app ; son bouton ‹ ramène à Tee Line.
    Les liens vers un site (https) s'ouvrent toujours dans Safari. */
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');
- if(a&&a.protocol===location.protocol&&a.host===location.host){e.preventDefault();location.href=a.href;}},true);
+ if(a&&a.protocol===location.protocol&&a.host===location.host){e.preventDefault();teeSuite();location.href=a.href;}},true); // teeSuite : en revenir n'est pas rouvrir l'app (ouverture.js)
 </script>
 <div id="pick" class="home" hidden><div class="hIn">
- <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div>
+ <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true" translate="no">tee l<span class="tlI">ı</span>ne</span></span><span class="hBt"><button class="profB memB" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.900 19.600c.7-3.800 3.500-5.700 7.100-5.700s6.400 1.900 7.100 5.700"/></svg></button><button class="acctBtn memB" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></span></div>
  <i class="hLn" aria-hidden="true"></i>
  <canvas id="pickMap" class="hMap" aria-hidden="true" hidden></canvas>
  <div id="pickVip" class="hVip"></div>
@@ -1589,7 +1589,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
 import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite} from './parties.js';
-import {ON as COMPTES,aAccueillir,bienvenue,lance,lancement} from './compte.js';
+import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
+import {lance,lancement,quitter,quittee,position,garderPosition,demandee} from './ouverture.js'; // ce qui ne vaut que le temps d'une ouverture
 import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO,PETITE,RENTRE} from './fil.js'; // les gestes le long du trait
 import './petitecarte.js'; // la petite carte de l'accueil
 import './pouce.js'; // le retour du pouce : tirer le trait
@@ -2282,34 +2283,37 @@ function pickCourse(){return new Promise(res=>{
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   window.TEE_COURSES=COURSES; // la page Découvrir dessine la carte de tous les parcours (decouvrir-scenes.js)
   const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));};
-  let POS=null;try{POS=JSON.parse(sessionStorage.getItem('tee.pos'))||null;}catch(_){}
+  let POS=position(); // où est le joueur : [latitude, longitude, heure], ou null
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
     const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
   const parDistance=()=>ids.filter(i=>dist(i)!=null).sort((x,y)=>dist(x)-dist(y));
-  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil). gps : on la cherche encore (1), elle n'est pas permise (0), elle n'est pas venue (-1) */
-  let gps=1,dite;const connue=new Promise(ok=>dite=ok),sansPos=v=>{gps=v;if(!v)try{localStorage.removeItem(PROPOSE);}catch(_){}refaire();};
-  const droit=(async()=>{await null;try{const GEO=window.TeeGeo;if(!GEO){sansPos(0);return;}
-    if(GEO.natif){if(!await GEO.permise()){sansPos(0);return;}}
-    else if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted'){sansPos(0);return;}}
-    GEO.une(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}refaire();},
-      ()=>sansPos(-1),{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){sansPos(0);}})();
+  /* La position (lot 172, 27 déc., francois : « le gps demande la localisation trop tard et le parcours le plus proche est pris au hasard »). Déjà permise, elle se lit dès
+     l'ouverture ; sinon le téléphone pose sa question ici, sur l'accueil, et plus seulement une fois un parcours ouvert. Elle reste dans le téléphone. */
+  const GEO=window.TeeGeo,permise=async()=>{try{return !!GEO&&(GEO.natif?await GEO.permise():!!navigator.permissions&&(await navigator.permissions.query({name:'geolocation'})).state==='granted');}catch(_){return false;}};
+  let lit=false,ici=false; // lit : on l'attend ; ici : le téléphone l'a donnée à cette page
+  // la position rapide d'abord ; si elle ne vient pas, ou à plus de 300 mètres près, celle du GPS lui-même (fin : golf hors réseau, mode avion). À plus de 10 km près, elle ne dit pas où est le joueur
+  const lire=fin=>new Promise(ok=>{if(!GEO||lit&&!fin)return ok();lit=true;const pose=p=>{POS=p;garderPosition(p);refaire();};
+    GEO.une(p=>{const c=p.coords,encore=!fin&&c.accuracy>300;lit=encore;ici=true;if(!(c.accuracy>1e4))pose([c.latitude,c.longitude,Date.now()]);ok();if(encore)lire(1);},
+      e=>{if(e.code!==1&&!fin)return lire(1).then(ok);lit=false;if(e.code===1&&POS)pose(null);ok();},fin?{maximumAge:0,timeout:30000,enableHighAccuracy:true}:{maximumAge:300000,timeout:10000,enableHighAccuracy:false});});
+  const sue=permise().then(oui=>oui&&lire());
+  // la question : une fois l'accueil arrivé, jamais par-dessus la bienvenue, et une seule fois par ouverture
+  const demander=()=>{if(!POS&&!lit&&!pk.hidden&&acc.hidden&&!demandee())lire();};
   /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
-  const PROPOSE='tee.propose',AUCUN='-';let entre=0; // PROPOSE : le dernier golf proposé (AUCUN : aucun à moins de 30 km) ; entre : l'heure où l'accueil a fini d'arriver, 0 avant
+  let entre=0;try{localStorage.removeItem('tee.propose');}catch(_){} // entre : l'heure où l'accueil a fini d'arriver, 0 avant ; tee.propose : le golf gardé d'une ouverture à l'autre jusqu'au lot 172
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
+  /* le rond Profil, en haut : une silhouette ; connecté, l'initiale du membre. Il mène à « Se connecter », puis au compte (compte.js) */
+  const prof=pk.querySelector('.profB'),silhouette=prof.firstElementChild;prof.hidden=!COMPTES;
+  function profil(){const i=membre()&&[...(profilLocal().pseudo||'').trim()][0],b=document.createElement('b');b.textContent=(i||'').toLocaleUpperCase();prof.replaceChildren(i?b:silhouette);prof.setAttribute('aria-label',membre()?tt('Profil'):tt('Se connecter'));}
   const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
   const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
   const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
-  /* Le golf de « Jouer » (27 déc.) : le plus proche, à moins de 30 km. À 1,5 km près, on ne sait pas sur lequel on est : le dernier joué passe devant, puis un favori.
-     Position pas encore lue : celui de la dernière fois ; pas permise : le dernier joué. Tout se décide ici : le téléphone ne garde que le nom du golf, et n'envoie rien. */
+  /* Le golf de « Jouer » (27 déc.) : le plus proche, à moins de 30 km, avec sa distance. À 1,5 km près, on ne sait pas sur lequel on est : le dernier joué passe devant, puis un favori.
+     Position inconnue : aucun, jamais un golf choisi à l'aveugle (lot 172). Une partie abandonnée ou terminée : aucun non plus, jusqu'à la prochaine ouverture (quittee). Tout se décide dans le téléphone. */
   const joues=()=>{try{return (JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
-  const avant=()=>{try{return gps&&localStorage.getItem(PROPOSE);}catch(_){return null;}};
-  function propose(){const J=joues();
-    if(!POS){const d=avant();return d===AUCUN?null:COURSES[d]?d:J[0]||null;}
-    const D=parDistance(),d0=D.length?dist(D[0]):Infinity,V=D.filter(i=>dist(i)<=d0+1.5),F=favoris(),id=d0>30?null:J.find(i=>V.includes(i))||V.find(i=>F.includes(i))||D[0];
-    try{localStorage.setItem(PROPOSE,id||AUCUN);}catch(_){}return id;}
-  const loin=id=>{const d=dist(id);return d==null?'':d<1&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1,2 km
+  function propose(){if(!POS||quittee())return null;const D=parDistance(),d0=dist(D[0]),V=D.filter(i=>dist(i)<=d0+1.5),F=favoris();return d0>30?null:joues().find(i=>V.includes(i))||V.find(i=>F.includes(i))||D[0];}
+  const loin=id=>{const d=dist(id);return d==null?'':d<.95&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1 km, puis 1,2 km
   /* partie finie sans compte : elle reste 24 heures dans le téléphone, « Revoir » en rouvre le résumé (fermé, plus rien n'y menait) */
   function partieFinie(){if(membre())return null;const F=ids.map(id=>[id,saved(id)]).filter(([,g])=>g&&g.fin&&!g.owner&&!g.mj).sort((a,b)=>b[1].fin-a[1].fin)[0];
     return F?{id:F[0],n:Object.values(F[1].strokes||{}).reduce((a,b)=>a+b,0)}:null;}
@@ -2317,9 +2321,9 @@ function pickCourse(){return new Promise(res=>{
     +`<span aria-hidden="true"><b><i class="hPt${i?'':' on'}"></i><span class="hT">${o.b}</span></b>${o.s?`<s>${o.s}</s>`:''}</span></button>`;
   /* l'accueil ne se redessine que si son contenu change, et jamais pendant sa cascade d'entrée (sinon elle rejoue : l'écran clignote au lancement) */
   let drawH='',drawT=0;
-  const draw=()=>{
+  const draw=()=>{profil();
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p&&(!!POS||gps<1||avant()===AUCUN),fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
+    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p,fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
      +(p?`<div class="hJo"><div class="hNo hG" style="--d:0ms" aria-hidden="true"></div>${mot({g:p,neuf:1,b:ttc('accueil','Jouer'),aria:`${ttc('accueil','Jouer')}, ${COURSES[p].short}`},n++)}</div>`:'')
@@ -2331,19 +2335,18 @@ function pickCourse(){return new Promise(res=>{
      +(dec&&!d1?motDec():'');
     if(H!==drawH||!el.firstChild){drawH=H;el.innerHTML=H;pk.classList.toggle('nu',nu);caler();brancher(el);armAb();}
     const id=r?r.id:p;if(p)nommer(p);PETITE.poser(id?{id,url:RACINE+COURSES[id].lidar+'trace.json',trou:r?r.t:0,nom:!!p}:null);};
-  /* le nom du golf et à combien il est, au-dessus de « Jouer ». La distance arrive après, avec la position : elle sort du trait à son tour, sans que le reste bouge */
-  function nommer(id){const e=el.querySelector('.hNo'),d=loin(id),nom=`<b>${COURSES[id].short}</b>`;if(!e||e.dataset.t===id+d)return;const seule=e.dataset.t===id&&!!d;e.dataset.t=id+d;
-    if(seule){e.insertAdjacentHTML('beforeend',`<span>${d}</span>`);if(entre&&!calme())sortir([e.lastChild],0,0,320);}else e.innerHTML=nom+(d?`<span>${d}</span>`:'');}
+  // le nom du golf et à combien il est, au-dessus de « Jouer »
+  function nommer(id){const e=el.querySelector('.hNo'),t=`<b>${COURSES[id].short}</b><span>${loin(id)}</span>`;if(e&&e.dataset.t!==t){e.dataset.t=t;e.innerHTML=t;}}
   /* sous « Reprendre », la note s'arrête avant « Abandonner », quelle que soit la langue (« Runde abbrechen » est plus long). À 320 points il passe dessous : la feuille de style l'emporte.
      Un accueil caché ne se mesure pas : on recale quand il se montre. */
   const caler=()=>{const ab=el.querySelector('.hAb'),no=ab&&el.querySelector('.hRp s'),w=ab?ab.offsetWidth:0;if(no&&w)no.style.maxWidth=`calc(100% - ${Math.ceil(w)+8}px)`;};
   const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;noter();
-      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);
+      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',compte);veille.disconnect();removeEventListener('tee:unite',draw);removeEventListener('tee:retour',retour);
       attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
   /* le fichier d'une page qui n'arrive pas (réseau coupé au mauvais moment, app ouverte pendant une mise en ligne) : le mot restait sans effet, et Safari n'essaie
      plus ce fichier avant un rechargement. L'app se recharge donc une fois et ouvre la page ; si le fichier manque encore, elle le dit. */
   let rouvre=null;try{rouvre=sessionStorage.getItem('tee.rouvre');sessionStorage.removeItem('tee.rouvre');}catch(_){}
-  function ouvrirMot(a,p){p.then(m=>m.ouvrir(),e=>{console.warn('page',a,e);const encore=()=>{try{sessionStorage.setItem('tee.rouvre',a);}catch(_){}location.reload();};
+  function ouvrirMot(a,p){p.then(m=>m.ouvrir(),e=>{console.warn('page',a,e);const encore=()=>{try{sessionStorage.setItem('tee.rouvre',a);}catch(_){}teeSuite();location.reload();};
     if(rouvre||navigator.onLine===false)teeConfirme(tt('Pas de réseau'),tt('Ça n’a pas marché. Vérifie la connexion internet et réessaie.'),tt('Réessayer'),encore);else encore();});}
   function brancher(root){
     root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
@@ -2491,8 +2494,7 @@ function pickCourse(){return new Promise(res=>{
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher demande si on abandonne la partie */
   function armAb(){el.querySelectorAll('.hAb').forEach(x=>{x.onclick=()=>{const g=saved(x.dataset.x); // la même question que partout : deux appuis au même endroit effaçaient la partie
       teeConfirme(tt('Abandonner ?'),`${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[x.dataset.x].short,trouEnCours(x.dataset.x))}. ${g&&g.owner&&g.owner===joueurConnecte()&&!g.av?tt('Elle restera dans tes statistiques.'):tt('Elle sera effacée.')}`,tt('Oui, abandonner'),()=>{ // av : lancée sans compte, passée au compte et pas encore versée au serveur (parties.js)
-        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}x.parentNode.classList.add('gone');PETITE.oublier();
-        setTimeout(()=>{const av=hauts();draw();glisser(av,0,520);const j=el.querySelector('.hJo');if(j&&!calme())sortir([j],160,0,420);},calme()?0:190);});};});}
+        try{localStorage.removeItem(COURSES[x.dataset.x].key+'.partie.v1');}catch(_){}quitter();refaire();});};});}
   /* les mots glissent de leur ancienne place à la nouvelle (les proportions changent avec « Reprendre ») */
   const libres=()=>[...el.querySelectorAll('.hL.hW:not([data-g])')];
   const hauts=(L=libres())=>L.map(b=>b.getBoundingClientRect().top);
@@ -2508,14 +2510,15 @@ function pickCourse(){return new Promise(res=>{
     const p2=(rp||i<0)&&L[0]&&L[0].querySelector('.hPt'),on=getComputedStyle(pt).backgroundColor;
     if(p2){const c=getComputedStyle(p2);p2.animate([{backgroundColor:on,borderColor:on,transform:'scale(1.28)'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor,transform:'none'}],{duration:600,delay:400,easing:'ease-out',fill:'backwards'});}}
 
-  /* La position est venue, ou ne viendra pas : l'accueil se refait, sous les yeux du joueur s'il est devant. Ce qui n'a plus lieu d'être rentre dans le trait (« Jouer » et la carte loin de tout golf,
-     le grand logo près d'un golf), puis le reste glisse et ce qui vient en sort. Ensuite seulement (dite) la carte se trace : elle ne commence pas un golf pour un autre. */
-  async function refaire(){if(pk.hidden)return;const c=pk.classList;
+  /* La position est venue, une partie est abandonnée, le joueur revient dans l'app : l'accueil se refait, sous ses yeux s'il est devant. Ce qui n'a plus lieu d'être rentre dans le trait
+     (« Jouer » ou « Reprendre » avec la carte, le grand logo près d'un golf), puis le reste glisse et ce qui vient en sort. Une fois à la fois : ce qui arrive entre-temps attend la fin. */
+  let refait=0;async function refaire(){if(refait){refait=2;return;}refait=1;try{await changer();}finally{const encore=refait>1;refait=0;if(encore)refaire();}}
+  async function changer(){if(pk.hidden)return;const c=pk.classList;
     if(entre&&(c.contains('busy')||acc.classList.contains('part'))){setTimeout(refaire,200);return;}
-    const p=partieEnCours()?null:propose(),n0=c.contains('nu'),n1=!p&&!partieEnCours(),J=()=>el.querySelector('.hJo'),j0=J(),g0=j0&&j0.querySelector('[data-g]').dataset.g;
-    if(!entre||calme()||c.contains('all')||!acc.hidden||n0===n1&&g0===p){draw();if(!all.hidden)liste();dite();return;}
+    const r=partieEnCours(),p=r?null:propose(),n0=c.contains('nu'),n1=!p&&!r,J=()=>el.querySelector('.hJo'),j0=J(),g0=j0&&j0.querySelector('[data-g]').dataset.g;
+    if(!entre||calme()||c.contains('all')||!acc.hidden||n0===n1&&g0===p){draw();if(!all.hidden)liste();return;}
     const att=entre-performance.now();if(att>0){setTimeout(refaire,att);return;}
-    const y=pk.querySelector('.hHd').offsetTop+62,part=p?el.querySelector('.hLg'):j0,lo=pk.querySelector('.hHd .tlLogo'),X=part?rentrer([part]):[];
+    const y=pk.querySelector('.hHd').offsetTop+62,part=n0?el.querySelector('.hLg'):n1?j0||el.querySelector('.hRp'):null,lo=pk.querySelector('.hHd .tlLogo'),X=part?rentrer([part]):[];
     if(n1&&!n0)X.push(lo.animate(LOGO,{duration:170,easing:'ease-in',fill:'forwards'}));
     if(n0&&!n1)X.push(bout(1,{duration:300,fill:'forwards'},y)); // le fil redescend sous le petit logo
     await Promise.all([n1?PETITE.rentrer():0,X.length?attends(n0?300:170):0]);
@@ -2523,8 +2526,7 @@ function pickCourse(){return new Promise(res=>{
     const av=hauts();draw();X.forEach(a=>a.cancel());const j=J();
     if(n0&&!n1)lo.animate([...LOGO].reverse(),{duration:260,easing:'ease-out',fill:'backwards'});
     if(n1&&!n0){bout(-1,{duration:520,fill:'backwards'},y);sortir([el.querySelector('.hLg')],200);}
-    if(j&&!j0){PETITE.patienter(1100);arrivee(j);}else{glisser(av,0,520);if(j&&g0!==p)sortir([j.querySelector('.hNo')]);}
-    dite();}
+    if(j&&!j0){PETITE.entrer('trace',1100);arrivee(j);}else{glisser(av,0,520);if(j&&g0!==p)sortir([j.querySelector('.hNo')]);}}
 
   /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
   const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
@@ -2566,27 +2568,30 @@ function pickCourse(){return new Promise(res=>{
   /* connexion, déconnexion : la partie en cours et « Statistiques » suivent le compte. Tout se passe dans les réglages, par-dessus l'accueil :
      il se redessine à leur fermeture, et « Statistiques » arrive alors sous les yeux du joueur */
   const acc=document.getElementById('acc');
-  function compte(){if(!acc.hidden)return;const avait=el.querySelector('[data-act="membre"]');draw();const m=el.querySelector('[data-act="membre"]');
+  function compte(){if(!acc.hidden)return;setTimeout(demander,700);const avait=el.querySelector('[data-act="membre"]');draw();const m=el.querySelector('[data-act="membre"]');
     if(m&&!avait&&!pk.classList.contains('all')&&!pk.classList.contains('casc'))arrivee(m);}
   const veille=new MutationObserver(compte);veille.observe(acc,{attributes:true,attributeFilter:['hidden']});
   addEventListener('tee:compte',compte);
   addEventListener('tee:accueil',draw);       // Découvrir caché ou montré dans Réglages
   addEventListener('tee:unite',draw);         // mètres ou yards changés dans Réglages : les distances de l'accueil suivent
+  // de retour dans l'app (ouverture.js) : « Jouer » a pu revenir ; le joueur a bougé, ou vient de permettre la position dans les réglages de son téléphone
+  const retour=async()=>{refaire();if(!(POS&&Date.now()-POS[2]<12e4)&&(ici||await permise()))lire();};
+  addEventListener('tee:retour',retour);
   pk.classList.remove('busy');pk.hidden=false;caler();VIP.bandeau(document.getElementById('pickVip'));
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');
   if(venu&&window.teeVeilBas)window.teeVeilBas();
-  const e0=history.state&&history.state.d,entree=()=>{const t0=performance.now();entre=t0+900;pk.classList.remove('attend');
-    const f=lancement()&&!venu?'trace':'pose',carte=d=>f==='pose'?PETITE.entrer(f,d):Promise.race([connue,attends(1400)]).then(()=>PETITE.entrer(f,t0+d-performance.now())); // la carte se trace une fois par lancement ; ensuite elle est là
-    const bv=aAccueillir()&&!venu&&!partieEnCours()&&!(e0&&(e0.b||e0.L));if(!bv)lance(); // ce lancement a eu sa réponse : sans bienvenue (compte connecté, partie en cours), elle ne viendra plus avant le prochain
+  const e0=history.state&&history.state.d,entree=()=>{entre=performance.now()+900;pk.classList.remove('attend');
+    const f=lancement()&&!venu?'trace':'pose',carte=d=>PETITE.entrer(f,d); // la carte se trace une fois par lancement ; ensuite elle est là
+    const bv=aAccueillir()&&!venu&&!(e0&&(e0.b||e0.L));if(!bv){lance();setTimeout(demander,1000);} // ce lancement a eu sa réponse : sans bienvenue (compte connecté), elle ne viendra plus avant le prochain
     if(bv)bienvenue(); // à chaque lancement sans compte (compte.js) ; l'accueil est déjà prêt dessous, et la carte se trace quand on y arrive
     else if(rouvre&&el.querySelector(`[data-act="${rouvre}"]`)){PETITE.entrer('pose');el.querySelector(`[data-act="${rouvre}"]`).click();}
     else if(partieEnCours()&&!calme()){const rp=el.querySelector('.hRp');if(f==='trace'){PETITE.entrer(f,1100);arrivee(rp);}else PETITE.entrer(f).then(()=>arrivee(rp));} // au lancement, le point descend d'abord tout le fil ; la carte part derrière lui
     else if(window.TeeTel&&!venu&&!calme()){carte(420);if(pk.classList.contains('nu'))bout(-1,{duration:700,fill:'backwards'},pk.querySelector('.hHd').offsetTop+62);pk.querySelector('.hHd').animate([{opacity:0},{opacity:1}],{duration:340,delay:80,easing:'ease-out',fill:'backwards'});sortir([...el.children],80,70);} // app iPhone : l'écran de lancement a posé le trait, les mots en sortent
     else{carte(420);if(!venu){pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}}
   };
-  // on attend de savoir si la position est permise (quelques millièmes de seconde) : c'est elle qui dit s'il faut « Jouer » ou le grand logo
-  pk.classList.add('attend');const su=Promise.race([droit,new Promise(ok=>setTimeout(ok,300))]);
+  // la position dit s'il faut « Jouer » ou le grand logo : permise, on l'attend sept dixièmes de seconde au plus (plus tard, l'accueil se refait) ; pas permise, déjà connue ou derrière la bienvenue, pas du tout
+  pk.classList.add('attend');const su=Promise.race([sue,attends(POS||aAccueillir()?0:700)]);
   if(window.TeeTel)Promise.all([TeeTel.bords(),su]).then(()=>{entree();TeeTel.pret();}); // app iPhone : la place de l'heure est connue, l'écran de lancement (le même trait) peut partir
   else su.then(entree);
   });}
@@ -2610,7 +2615,7 @@ document.title=`${CO.short||CO.name} · Tee Line`;
 /* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
 function pasDeReseau(){if(window.teeAttente)window.teeAttente.annule();const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label',tt('Pas de réseau'));
   l.innerHTML=`<b style="margin:0">${tt('Pas de réseau')}</b><button id="lRetry" style="font:600 15px var(--sf);padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">${tt('Réessayer')}</button><button id="lHome" style="font:500 14px var(--sf);background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">${tt('Accueil')}</button>`;
-  document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{location.href=location.pathname;};}
+  document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{teeSuite();location.href=location.pathname;};}
 let D;try{D=await getJSON(CO.file,{'data.json':928056,'data-ilbarritz.json':591044,'data-chiberta.json':1475889,'data-imperatrice.json':544074,'data-arcangues.json':1136076,'data-hossegor.json':718335,'data-seignosse.json':1049433,'data-airial.json':461103,'data-chantaco.json':1425847,'data-makila.json':1567562,'data-souraide.json':579447,'data-pinsolle.json':611720,'data-ileauxcerfs.json':1270297,'data-heritage.json':1052409,'data-montchoisy.json':886652,'data-anahita.json':590286,'data-moliets.json':1373191,'data-vieilletoulouse.json':1148105,'data-medocchateaux.json':1139328,'data-medocvignes.json':1150316,'data-pau.json':533418,'data-artiguelouve.json':1278723,'data-lourdes.json':850138,'data-planchetorte.json':785626,'data-arcachon.json':1434208,'data-saintes.json':854993,'data-ariege.json':1159138,'data-montauban.json':1326305,'data-albi.json':1140157,'data-touquetmer.json':1545729,'data-touquetforet.json':1302447,'data-albatros.json':1421750,'data-bordeauxjalle.json':810127,'data-bordeauxetangs.json':842439,'data-saintcloudvert.json':1167552,'data-saintcloudjaune.json':1193722,'data-hardelotpins.json':1047902,'data-hardelotdunes.json':1129882,'data-bonduestj.json':995685,'data-bondueshawtree.json':1121264,'data-fontainebleau.json':1042996,'data-nantes.json':1068945,'data-aixmarseille.json':1132448,'data-terreblanchechateau.json':1584835,'data-terreblancheriou.json':1530717,'data-aigle.json':647616,'data-boulievallee.json':847075,'data-bouliefore.json':1099181,'data-saintgermain.json':1205777,'data-touquetmanoir.json':582775,'data-coursonlilas.json':1007562,'data-coursonorange.json':934573,'data-coursonvert.json':1179991,'data-coursonnoir.json':1048951,'data-chantilly.json':1322513,'data-saintnomrouge.json':1076432,'data-saintnombleu.json':1275685,'data-joyenvalretz.json':1121262,'data-joyenvalmarly.json':1276679,'data-saintquentinrouge.json':1520769,'data-saintquentinbleu.json':1262948,'data-cannesoldcourse.json':1495870,'data-saintgermaingenets.json':480152,'data-gutlarchenhof.json':1239166,'data-koln.json':1028229,'data-badmunstereifel.json':991255,'data-beuerberg.json':1268678,'data-wurzburg.json':921893,'data-klingenburg.json':1463818,'data-wilkendorf.json':1263039,'data-badsaarowfaldo.json':846074,'data-badsaarowpalmer.json':1327021,'data-seddinersud.json':1052676,'data-motzenersee.json':1157373,'data-stleonrot.json':1689018,'data-winstonlinks.json':685373,'data-winstonopen.json':1082490,'data-budersand.json':756354,'data-altenhof.json':1499054,'data-stdionys.json':1218737,'data-greeneaglenord.json':1348052,'data-hardenbergniedersachsen.json':1327618,'data-elbflorenz.json':1012032,'data-jakobsberg.json':1146472,'data-rheinwied.json':822531,'data-badneuenahr.json':971349,'data-timmendorfnord.json':1049725,'data-travemundebc.json':1302816,'data-fohr.json':1009784,'data-rohrenfeld.json':1194201,'data-sainteurach.json':1466279,'data-wittenbeck.json':794568,'data-semlin.json':1588346,'data-hubbelrathost.json':938779,'data-hittfeld.json':834775,'data-langenstein.json':1621118,'data-camiralstadium.json':1110967,'data-lascolinas.json':1467971,'data-songual.json':988589,'data-losnaranjos.json':1353962,'data-fincacortesin.json':1545079,'data-lacalaasia.json':1053999,'data-lacalaamerica.json':1239792,'data-lacalaeuropa.json':633462,'data-elsaler.json':1000354,'data-golfdelsur.json':1023982,'data-valderrama.json':949639,'data-lareservasotogrande.json':1161183,'data-oldcoursevilamoura.json':1129167,'data-quintadolagosouth.json':1117981,'data-comportadunas.json':1056940,'data-westcliffs.json':1588024,'data-monterei.json':1555969,'data-oitavosdunes.json':672211,'data-valedoloboocean.json':1074939,'data-valedoloboroyal.json':1375572,'data-praiadelrey.json':829416,'data-sunningdaleold.json':1655339,'data-sunningdalenew.json':1449328,'data-wentworthwest.json':1631707,'data-westerham.json':888962,'data-chelsfieldlakes.json':1076868,'data-cobtree.json':735260,'data-royalstgeorges.json':1394812,'data-royalcinqueports.json':895365,'data-silvermere.json':1229223,'data-pyrfordlakes.json':1016021,'data-waltonheathold.json':1016953,'data-abbeyhill.json':885100,'data-richingspark.json':944739,'data-hamptoncourt.json':931441,'data-shirelondon.json':1183472,'data-thegrove.json':1531684,'data-heron.json':1168597,'data-manorhouse.json':1297831,'data-stenodoc.json':878548,'data-sauntoneast.json':1365732,'data-belfrybrabazon.json':1008154,'data-formby.json':1521500,'data-ganton.json':962611,'data-woodhallspa.json':1403633,'data-barsebackocean.json':1525870,'data-barsebackpine.json':1533366,'data-bastadgamla.json':738754,'data-brohofstadium.json':1536266,'data-falsterbo.json':1039514,'data-halmstadnorra.json':1124945,'data-haverdal.json':1227200,'data-hills.json':1361637,'data-hookspark.json':588401,'data-kristianstadostra.json':819743,'data-linkoping.json':913492,'data-ljunghusen.json':878385,'data-nationallakes.json':1342212,'data-osterakeroster.json':1229665,'data-sollentuna.json':866711,'data-torekov.json':920560,'data-ullna.json':1067825,'data-vallda.json':1092218,'data-vasatorpclassic.json':1108501,'data-vasatorptournament.json':1321726,'data-depan.json':122629,'data-haagsche.json':80160,'data-kennemer.json':83433,'data-noordwijkse.json':100452,'data-bernardus.json':189489,'data-thedutch.json':166689,'data-hilversumsche.json':49201,'data-rosendaelsche.json':50832,'data-nationalbrussels.json':284654,'data-cleydael.json':117777,'data-damme.json':139747,'data-anderlecht.json':39604,'data-tournetteamericain.json':73855,'data-naxhelet.json':68749,'data-cabotcliffs.json':113475,'data-cabotlinks.json':164050,'data-highlandslinks.json':89672,'data-stgeorges.json':144530,'data-jasper.json':103638,'data-banffsprings.json':234403,'data-capilano.json':175749,'data-greywolf.json':126558,'data-royalcountydown.json':75891,'data-ballybunionold.json':115114,'data-lahinchold.json':138728,'data-waterville.json':134463,'data-tralee.json':121740,'data-oldhead.json':193460,'data-portmarnock.json':104595,'data-europeanclub.json':216105,'data-marcosimone.json':164592,'data-yaslinks.json':446564,'data-majlis.json':83580,'data-jumeirahearth.json':249660,'data-dubaicreek.json':99640,'data-lykialinks.json':121587,'data-gloriaold.json':79806,'data-durban.json':88431,'data-abudhabi.json':155012,'data-rinkvennorth.json':88266,'data-rinkvensouth.json':110351,'data-tournetteanglais.json':61566,'data-standrewsold.json':96398,'data-kingsbarns.json':155740,'data-carnoustie.json':130970,'data-gleneaglesking.json':123793,'data-muirfield.json':103354,'data-northberwick.json':122743,'data-gullane.json':103991,'data-turnberryailsa.json':177551,'data-royaltroon.json':97342,'data-prestwick.json':118621,'data-westerngailes.json':210073,'data-royaldornoch.json':80556,'data-castlestuart.json':163552,'data-nairn.json':116138,'data-crudenbay.json':156351,'data-royalaberdeen.json':247702,'data-royalporthcawl.json':136136,'data-pennard.json':93665,'data-royalstdavids.json':181123,'data-aberdovey.json':118396,'data-llavaneras.json':73620,'data-realsevilla.json':98813,'data-morfontaine.json':109242,'data-ozoir.json':48334,'data-bethemont.json':31288,'data-gouverneurbreuil.json':81336,'data-gouverneurmontaplan.json':59933,'data-fregate.json':117654,'data-wantzenau.json':100876,'data-royalwimbledon.json':71812,'data-midsurreytaylor.json':126974,'data-midsurreybarton.json':104701,'data-coombehill.json':106449,'data-berlinwannsee.json':42865,'data-stolperheidewest.json':128122,'data-stolperheideost.json':105806,'data-hanau.json':73810,'data-hofhausen.json':58683,'data-falkenstein.json':67334,'data-nippenburg.json':188978,'data-royaldublin.json':89399,'data-portmarnocklinks.json':116030,'data-theisland.json':131915,'data-baltray.json':119621,'data-druidsglen.json':132399,'data-tolcinasco.json':88023,'data-lerobinie.json':228673,'data-bogognobonora.json':67226,'data-parcomedici.json':81103,'data-castelgandolfo.json':135978,'data-golfvenezia.json':93569,'data-kobenhavn.json':54506,'data-rungsted.json':62708,'data-scandinavianold.json':238123,'data-scandinaviannew.json':176432,'data-greatnorthern.json':105459,'data-himmerland.json':155831,'data-lubker.json':255153,'data-geneve.json':143279,'data-domaineimperial.json':110221,'data-lausanne.json':63251,'data-zurichzumikon.json':98960,'data-cransballesteros.json':86779,'data-andermatt.json':99779,'data-luzern.json':53854,'data-sempachwoodside.json':86159,'data-sempachlakeside.json':77505,'data-badragaz.json':65459,'data-wienfreudenau.json':47446,'data-fontana.json':160297,'data-diamondatzenbrugg.json':283931,'data-gutenhofwest.json':71365,'data-gutenhofost.json':69441,'data-eugendorf.json':55887,'data-schmittenhohe.json':54315,'data-innsbruckrinn.json':65967,'data-schwarzsee.json':65005,'data-oslo.json':81305,'data-losby.json':126861,'data-miklagard.json':104030,'data-byneset.json':98457,'data-baerum.json':58399,'data-linna.json':124717,'data-vuosaari.json':78481,'data-tapiola.json':105038,'data-espoo.json':106939,'data-kytajase.json':117440,'data-hirsala.json':73618,'data-albatross.json':172933,'data-karlovyvary.json':76894,'data-celadnaold.json':172552,'data-celadnanew.json':195874,'data-firstwarsaw.json':135789,'data-modrylas.json':91605,'data-krakowvalley.json':70697,'data-tokary.json':50123,'data-penatilegend.json':156539,'data-penatiheritage.json':138263,'data-hrubaborsa.json':91047,'data-royalbled.json':90041,'data-grandducal.json':107081,'data-egccsea.json':80098,'data-parnubay.json':107161,'data-niitvalja.json':52429,'data-aphrodite.json':223825,'data-eleafaldo.json':138396,'data-seilhjaune.json':57364,'data-seilhrouge.json':79926,'data-donnery.json':56176,'data-barbaroux.json':135487,'data-saintemaxime.json':58598,'data-sperone.json':120418,'data-bentham.json':57738,'data-alwoodley.json':84164,'data-stgeorgeshill.json':143221,'data-wallasey.json':108358,'data-dunstanburgh.json':57000,'data-closehousecolt.json':136411,'data-broomemanor.json':63374,'data-richmondprinces.json':95851,'data-richmonddukes.json':112999,'data-braidhills.json':38815,'data-landerydclassic.json':94295,'data-thraciancliffs.json':133310,'data-koelnerchampionship.json':181480}[CO.file]);}
 catch(e){console.warn('chargement du parcours',e);pasDeReseau();await new Promise(()=>{});} // on s'arrête là : le bouton recharge la page
 VIP.surcharger(D,CID); // départs et drapeaux validés par le master (VIP contributeur), par-dessus le fichier
@@ -2761,7 +2766,7 @@ function inPoly(x,z,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){co
 const COURSE=D.areas.filter(a=>a.k==='course');
 function inCourse(x,z){return !COURSE.length||COURSE.some(a=>inPoly(x,z,a.p)&&!(Array.isArray(a.h)&&a.h.some(r=>inPoly(x,z,r))));}
 /* 26 déc. : le contour colle parfois au fairway (six golfs, dont Le Phare), et un GPS à 5 m près suffit à en sortir. En partie, on est donc encore sur le golf jusqu'à
-   MARGE mètres au-delà du contour ; la carte, elle, s'arrête toujours au contour. LOIN : au-delà de ce reste autour de la carte, le GPS ne place plus le joueur. */
+   MARGE mètres au-delà du contour ; la carte, elle, s'arrête toujours au contour. LOIN : au-delà de ce reste autour de la carte, le joueur est ailleurs, et l'app dit à combien de kilomètres. */
 const MARGE=50,LOIN=200;
 function surGolf(x,z){if(inCourse(x,z))return true;
   const pres=r=>r.some((b,i)=>{const a=r[i?i-1:r.length-1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return metres([a[0]+dx*t,a[1]+dz*t],[x,z])<=MARGE;});
@@ -2954,7 +2959,15 @@ function updateDist0(){
 }
 let demoOn=false,gpsRaison='',gpsReg=false,auDoigt=false; // gpsRaison : pourquoi la balle n'est pas au GPS, écrit sous la distance ; gpsReg : les réglages de l'iPhone peuvent y remédier
 // auDoigt : dans cette partie, le joueur a déjà posé sa balle sur la carte ; la raison ne s'écrit plus d'elle-même, toucher « GPS » en haut la redit
-function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode==='game')updateDist();}
+function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;gpsCell('demo');if(mode!=='game')return;
+  if(G&&!REV&&player.visible&&!surGolf(P.x,P.z))placePlayer(...attendue(curHole()),0);else updateDist();} // la balle était à la vraie place du joueur, hors du golf : elle revient sur le trou
+/* 27 déc., francois : chez soi, à côté du golf, la partie se joue à la main, comme à cent kilomètres. Avant, le GPS y plaçait le joueur : la balle ne se posait plus au doigt, et le bouton
+   du bas proposait le drapeau, comme au bord du green. Hors du golf, le GPS ne garde la main que pour qui en vient (une balle dans le bois, le club-house), pendant dix minutes.
+   ici : depuis quand le GPS voit le joueur sur le golf, sans interruption ; venu : la dernière fois qu'il l'y a vu, une fois resté TENU. Un voisin du golf y tombe par moments, quand
+   son GPS saute : cela ne suffit ni à passer pour un joueur sur place, ni à reprendre la balle qu'il a posée au doigt.
+   absent : la partie se joue à la main parce que le GPS voit le joueur ailleurs (et non parce qu'il est refusé ou muet). */
+const TENU=30000;let ici=0,venu=0,absent=false;
+const chezSoi=(x,z)=>!surGolf(x,z)&&Date.now()-venu>600000,aLaMain=r=>{absent=true;reveil=0;demo(r);};
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
 /* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
    la distance pâlit, et un coup glissé dans cet instant attend (piste.attend) au lieu de se marquer à l'ancienne place */
@@ -2981,11 +2994,15 @@ function startGps(){
     if(reveil){const t=Date.now()-reveil;if(t<6000&&pos.timestamp<reveil-5000||t<4000&&accuracy>Math.max(25,(gpsAcc||0)*3))return;}
     const [x,z]=toLocal(lon,lat);
     // un point isolé hors du golf (reflet, réveil du téléphone) : la dernière bonne position reste ; on ne se dit « hors du golf » que si ça dure 30 secondes
-    const dehors=x<x0-LOIN||x>x1+LOIN||z<z0-LOIN||z>z1+LOIN;
-    if(dehors&&gpsFix&&Date.now()-gpsFix<30000)return;
+    const dehors=x<x0-LOIN||x>x1+LOIN||z<z0-LOIN||z>z1+LOIN,t=Date.now(),enJeu=mode==='game'||REP;
+    if(dehors&&gpsFix&&t-gpsFix<30000)return;
+    const sur=surGolf(x,z),net=accuracy<=MARGE;
+    if(!sur)ici=0;else if(net){ici=ici||t;if(t-ici>=TENU)venu=t;}
+    if(sur&&enJeu&&absent&&auDoigt&&!(net&&venu===t))return;
     reveil=0;
-    if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);demoOn=true;gpsAcc=null;gpsRaison=tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1');gpsReg=false;gpsCell('live');if(mode==='game')updateDist();piste.reprend();return;}
-    gpsFix=Date.now();gpsPerdu=demoOn=auDoigt=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
+    if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);aLaMain(tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1'));piste.reprend();return;}
+    if(enJeu&&(absent&&auDoigt&&!sur||chezSoi(x,z))){if(!demoOn){P.x=x;P.z=z;}aLaMain(tt('hors du golf'));piste.reprend();return;} // demo() ramène alors la balle sur le trou
+    gpsFix=t;gpsPerdu=demoOn=auDoigt=absent=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
     if(reveil&&err.code!==1)return; // le GPS se remet en route : on lui laisse ses huit secondes
@@ -3039,10 +3056,10 @@ renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(
   const r=renderer.domElement.getBoundingClientRect();const hh=mode==='game'&&MAINH?hautCarte():r.height;if(e.clientY-r.top>hh)return;ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/hh*2+1);
   ray.setFromCamera(ndc,camera);tapXY=[e.clientX,e.clientY];
   if(onMapTap())return;
-  if(!demoOn){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
+  if(!demoOn&&!(mode==='game'&&player.visible&&!surGolf(P.x,P.z))){if(GC.serre){serreFin();gameCam();}return;}const hit=ray.intersectObject(terrain)[0];if(hit)tryPlace(hit.point.x,hit.point.z);
 });
 let tapXY=null;
-function tryPlace(x,z){if(mode==='game'&&!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);}placePlayer(x,z,0);return true;}
+function tryPlace(x,z){if(mode==='game'&&!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return false;}if(mode==='game'){auDoigt=true;teeEfface(toastEl);if(!demoOn){P.x=x;P.z=z;aLaMain(tt('hors du golf'));}}placePlayer(x,z,0);return true;}
 
 function setAll(){setTerrain();uE.value=E;setHoles();updatePlayer();}
 setAll();
@@ -3156,7 +3173,7 @@ const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
 const load=()=>lirePartie(KEY);
-const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
+const save=()=>{if(REV)return;if(G){G.vu=Date.now();const f=G.fin;G.fin=allDone()?(f||Date.now()):null;if(G.fin&&!f)quitter(); // terminée : l'accueil ne propose plus « Jouer » avant la prochaine ouverture (ouverture.js)
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
   // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
   const oui=commencee(G),c=oui?cloudPrep():null;if(c)G.parti=1;else if(G&&!oui&&G.parti){delete G.parti;retirer(G.id);}
@@ -3330,7 +3347,7 @@ const KIND=e=>e[2]||'';
 const shotsOf=n=>G.shots[n]||[];
 const strokeCount=n=>shotsOf(n).filter(e=>KIND(e)!=='d').length;
 const penCount=n=>shotsOf(n).filter(e=>KIND(e)==='p').length;
-const lastPos=n=>shotsOf(n).at(-1)||teeOf(holeBy(n));
+const lastPos=n=>shotsOf(n).at(-1)||teeOf(holeBy(n)),attendue=n=>G.done&&G.done[n]?teeOf(holeBy(n)):lastPos(n); // attendue : où la balle attend quand on joue à la main
 const rnd1=v=>Math.round(v*10)/10;
 const toastEl=document.getElementById('toast'),toastT=document.getElementById('toastT'),toastB=document.getElementById('toastB');let toastTimer=0;
 function toast(t,btn,fn){toastT.textContent=t;toastEl.classList.toggle('ligne',!!btn&&t.length<32&&t.length+btn.length<=40); // message et bouton courts : le bouton tient à droite, sur la même ligne, sans cacher le trou
@@ -3344,6 +3361,7 @@ function rouvert(){nextTee.hidden=true;document.getElementById('nextH').classLis
 const ANNULER=()=>ttc('défaire','Annuler');
 const penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
 function enterGame(){setTimeout(()=>import('./regles.js').catch(()=>{}),3000);G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}verser();
+  if(!demoOn&&!REV&&player.visible&&chezSoi(P.x,P.z))aLaMain(tt('hors du golf'));
   ring.material.color.set(BLEU);setMode('game');showHole();clubUI();
   }
 /* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
@@ -3352,7 +3370,7 @@ function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
   const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
   const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
 function showHole(){noteOff();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('regDlg').hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
-  if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
+  if(demoOn&&!REV){[P.x,P.z]=attendue(n);P.acc=0;player.visible=true;}
   rollTag(document.getElementById('gTagT'),tt('Trou'),n);rollTag(document.getElementById('gTagP'),tt('Par'),h.par);
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;markDone();if(G.done&&G.done[n])showDone();else if(REV)boutonSuivant();}
@@ -3445,9 +3463,9 @@ const piste={pres:false,attend:0,note:false,maj(){},reprend(){},mots(){}};
   if(piste.note||ecart)lance();};
  const lance=()=>{if(!boucle)boucle=requestAnimationFrame(tour);};
  const rejoint=v=>{vise=v;ecart=x-v;tE=performance.now();lance();};
- // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, pour pouvoir finir le trou
+ // près du drapeau, à 35 m (et jusqu'à 45 m une fois passé, pour que le bouton n'hésite pas) ; hors du golf aussi, s'il y a un trou commencé à finir
  const proche=()=>{const n=curHole(),h=holeBy(n);if(REV||!h||G.done&&G.done[n]||G.drop===n||!player.visible)return false;
-  if(!onHole())return true;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
+  if(!onHole())return !!shotsOf(n).length;const [px,pz]=pinOf(h);return Math.hypot(px-P.x,pz-P.z)<=(piste.pres?45:35);};
  const regarde=()=>{const p=proche();if(p===piste.pres)return false;piste.pres=p;gb.classList.toggle('pres',p);return true;};
  piste.maj=()=>{if(act||occupe||piste.note||mode!=='game'||!G)return;if(regarde())poser(centre(),true);};
  piste.mots=()=>{if(!G)return;const n=curHole();mTx.textContent=gb.classList.contains('an')?tt('Glisser pour annuler'):G.drop===n&&!(G.done&&G.done[n])?tt('Glisser pour dropper'):tt('Glisser pour marquer');};
@@ -3660,7 +3678,7 @@ function montrerChoisi(){const s=shotHits.find(k=>k.i===selShot);if(!s)return;co
 document.getElementById('shotX').onclick=()=>selectShot(-1);
 /* ---------- club d'un coup : facultatif, choisi une fois le coup noté (membres connectés) ---------- */
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
-const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Réglages) : les clubs qu'on a, et celui déjà choisi
+const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Profil) : les clubs qu'on a, et celui déjà choisi
 const canClub=()=>peutChoisirClub(profilLocal());
 /* 2C : la grille des clubs du coup choisi (le sac en 3 rangées de 6) ; retoucher le club choisi l'enlève */
 function clubGrid(i,on){const box=document.getElementById('shotClubs'),g=box.querySelector('.g');box.hidden=!on;if(!on){g.innerHTML='';return;}
@@ -3746,7 +3764,7 @@ scoreEl.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c|
   const n=+c.dataset.n,i=order().indexOf(n);if(i<0)return;document.getElementById(sheet.classList.contains('end')&&!REV?'shBack':'closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}
   if(!REV&&G.done&&G.done[n])toast(tt('Il manque un coup ? Touche la carte là où était ta balle.'));});
 scoreEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sc9 [role="button"]')){e.preventDefault();e.target.click();}}); // clavier et lecteurs d'écran : le bouton du trou
-document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
+document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();quitter();softMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox(tt('Nouvelle partie'),`${ttn(n,'Abandonner la partie en cours (trou {0}, {n} coup) ?','Abandonner la partie en cours (trou {0}, {n} coups) ?',h)} ${lostTxt(G)}`,tt('Oui, abandonner'),go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
 /* B (19 déc.) · le style de la carte, dans le menu « ··· » : les quatre styles en vignettes ; toucher un style le met tout de suite */
@@ -3766,7 +3784,7 @@ const sortieEl=document.getElementById('sortie'),sxAb=document.getElementById('s
 function ouvrirSortie(){if(!G)return;selectShot(-1);if(!commencee(G)){abandonner();return;}sortieEl.hidden=false;} // sans aucun coup, rien à garder ni à abandonner : retour à l'écran de départ
 function fermerSortie(){fermerFeuille(sortieEl);clearTimeout(sxAb._t);sxAb._t=0;sxAb.classList.remove('hold');}
 // on quitte : la feuille reste sous le voile de papier et disparaît avec la partie, elle ne redescend pas par-dessus
-function abandonner(){sheet.hidden=true;G=null;save();teeSoft(()=>{sortieEl.hidden=true;sxAb.classList.remove('hold');showMenu();});}
+function abandonner(){sheet.hidden=true;G=null;save();quitter();teeSoft(()=>{sortieEl.hidden=true;sxAb.classList.remove('hold');showMenu();});}
 document.getElementById('sxMenu').onclick=()=>{toPick();setTimeout(()=>{sortieEl.hidden=true;},400);};
 document.getElementById('sxRet').onclick=fermerSortie;
 sortieEl.onclick=e=>{if(e.target===sortieEl)fermerSortie();};

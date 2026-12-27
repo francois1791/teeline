@@ -2312,7 +2312,7 @@ function pickCourse(){return new Promise(res=>{
      Position inconnue : aucun, jamais un golf choisi à l'aveugle (lot 172). Une partie abandonnée ou terminée : aucun non plus, jusqu'à la prochaine ouverture (quittee). Tout se décide dans le téléphone. */
   const joues=()=>{try{return (JSON.parse(localStorage.getItem('tee.joues'))||[]).filter(i=>COURSES[i]);}catch(_){return [];}};
   function propose(){if(!POS||quittee())return null;const D=parDistance(),d0=dist(D[0]),V=D.filter(i=>dist(i)<=d0+1.5),F=favoris();return d0>30?null:joues().find(i=>V.includes(i))||V.find(i=>F.includes(i))||D[0];}
-  const loin=id=>{const d=dist(id);return d==null?'':d<1&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1,2 km
+  const loin=id=>{const d=dist(id);return d==null?'':d<.95&&!TeeU.yd?`${Math.max(1,Math.round(d*10))*100} m`:`${KM(d)} ${TeeU.uk}`;}; // 400 m, puis 1 km, puis 1,2 km
   /* partie finie sans compte : elle reste 24 heures dans le téléphone, « Revoir » en rouvre le résumé (fermé, plus rien n'y menait) */
   function partieFinie(){if(membre())return null;const F=ids.map(id=>[id,saved(id)]).filter(([,g])=>g&&g.fin&&!g.owner&&!g.mj).sort((a,b)=>b[1].fin-a[1].fin)[0];
     return F?{id:F[0],n:Object.values(F[1].strokes||{}).reduce((a,b)=>a+b,0)}:null;}

@@ -287,7 +287,6 @@ TeeL.dico('en', {
 'Autorisée': 'Allowed',
 'Refusée': 'Denied',
 'À autoriser': 'Not set',
-'Affichage': 'Display',
 'Page Découvrir': 'Discover page',
 'Position': 'Location',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'The app can see where you are. To stop it, use your phone’s settings.',
@@ -302,6 +301,7 @@ TeeL.dico('en', {
 'Continuer avec Apple': 'Continue with Apple',
 'Continuer avec un e-mail': 'Continue with email',
 'Jouer sans compte': 'Play without an account',
+'Continuer sans compte': 'Continue without an account',
 'Ton e-mail': 'Your email',
 'Pour garder tes parties et suivre ton jeu.': 'To keep your rounds and follow your game.',
 'Ta partie sera gardée : {0}.': 'Your round will be kept: {0}.',
@@ -759,7 +759,6 @@ TeeL.dico('en', {
 'Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.': 'The club numbers its tees 64, 59, 57 and 52: they are filed under white, yellow, blue and red.',
 
 /* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
-'Un trou se joue, puis les coups de toutes tes parties s’y posent.': 'A hole is played, then the shots from all your rounds land on it.',
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'The playing screen comes together: the map, the hole and its par, the pin, you and your first shot, the distance and the scoreboard. Then you walk and the distance goes down.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Shots arrive one by one on the line of their club. The bars grow and the distances get more precise.',
 'Statistiques': 'Statistics',

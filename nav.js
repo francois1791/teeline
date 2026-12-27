@@ -16,7 +16,7 @@ const LAYERS=[
   ['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
 // celles qu'on sait rouvrir quand on revient dessus avec Suivant (les autres sont sautées)
 const OPEN={
-  acc:()=>clk('.acctBtn'),
+  acc:d=>clk(/^(moi|ps|sac|del)$/.test(d.a)?'.profB':'.acctBtn'), // Profil ou Réglages
   mp:d=>import('./mesparties.js').then(m=>m.ouvrir(d.m)),
   sheet:()=>$('bOpt')?.click(),
   penDlg:()=>$('pen')?.click(),
@@ -36,7 +36,7 @@ function urlFor(d){
   return d.g&&q.get('golf')!==d.g?location.pathname+'?golf='+encodeURIComponent(d.g):here;}
 const replace=d=>{stack[idx]=d;history.replaceState({tee:2,i:idx,d},'',urlFor(d));store();};
 const push=d=>{idx++;stack.length=idx;stack[idx]=d;history.pushState({tee:2,i:idx,d},'',urlFor(d));store();};
-const reload=()=>window.teeVeil?teeVeil(()=>location.reload()):location.reload(); // en fondu papier
+const reload=()=>{const f=()=>{window.teeSuite?.();location.reload();};window.teeVeil?teeVeil(f):f();}; // en fondu papier ; teeSuite : c'est l'app qui se recharge, pas le joueur qui la rouvre (ouverture.js)
 const hold=ms=>{busy=1;clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;quiet=0;},ms);};
 
 /* l'écran affiché, décrit en quelques champs */
@@ -46,7 +46,7 @@ function snap(){
   else if(N)d=N.snap();
   else if(window.TEE_CID)d={s:'menu',g:window.TEE_CID,r:'',h:0,t:''}; // parcours choisi, en chargement
   else return null;
-  for(const [id] of LAYERS)if(vis(id)){d.L=id;if(id==='mp'&&window.TEE_MP)d.m=window.TEE_MP();if(id==='acc'&&window.TEE_ACC&&window.TEE_ACC())d.a=window.TEE_ACC();break;} // a : la page des réglages
+  for(const [id] of LAYERS)if(vis(id)){d.L=id;if(id==='mp'&&window.TEE_MP)d.m=window.TEE_MP();if(id==='acc'&&window.TEE_ACC&&window.TEE_ACC())d.a=window.TEE_ACC();break;} // a : la page des réglages ou du profil
   return d;}
 
 /* après chaque changement visible : nouvelle entrée, ou retour si on vient de refermer */
