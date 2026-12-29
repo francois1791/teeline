@@ -1,0 +1,50 @@
+# App d'essai « Practice » (dossier practice-iphone) : la règle, puis la construction et trois photos dans un simulateur. Branche de travail seulement, pas main.
+name: Practice iPhone
+on:
+  push:
+    branches: [claude/project-thread-f222y5]
+    paths: ['practice-iphone/**', '.github/workflows/practice-iphone.yml']
+permissions:
+  contents: read
+concurrency:
+  group: practice-iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: practice-iphone } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: practice-iphone }
+      - run: swiftc -O Practice/Regle.swift Practice/Faux.swift outils/essai/main.swift -o /tmp/essai && /tmp/essai /tmp/poche-essai
+      - if: always()
+        run: pip install -q numpy --break-system-packages && python3 outils/comparer.py /tmp/poche-essai && tar -C /tmp -czf - poche-essai | wc -c
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: poche-essai, path: /tmp/poche-essai, retention-days: 3 }
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults: { run: { working-directory: practice-iphone } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: practice-iphone }
+      - name: Construire pour un vrai iPhone, sans signature, et pour le simulateur
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X/Contents/Developer; echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> $GITHUB_ENV
+          plutil -lint Practice.xcodeproj/project.pbxproj Info.plist
+          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/ddi CODE_SIGNING_ALLOWED=NO build > /tmp/i.txt 2>&1 & A=$!
+          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dds ARCHS=$(uname -m) build > /tmp/s.txt 2>&1 & B=$!
+          wait $A; a=$?; wait $B; b=$?; grep -hE "error:|warning: |BUILD" /tmp/i.txt /tmp/s.txt | sort -u | head -40; [ $a = 0 ] && [ $b = 0 ] || { tail -30 /tmp/i.txt; exit 1; }
+          plutil -p /tmp/ddi/Build/Products/Release-iphoneos/Practice.app/Info.plist | grep -E "Identifier|Background|location|Motion|MinimumOS|FileSharing|DisplayName"
+      - name: Trois écrans
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c 'import json,sys,re;d=json.load(sys.stdin)["devices"];l=[(r,x["name"],x["udid"]) for r,v in d.items() if "iOS-26" in r for x in v if re.fullmatch(r"iPhone \d+ Pro",x["name"])];l.sort();print(l[-1][2])')
+          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1; xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$D" /tmp/dds/Build/Products/Debug-iphonesimulator/Practice.app; mkdir -p /tmp/ph
+          for e in repos enCours fin liste; do SIMCTL_CHILD_ESSAI=$e xcrun simctl launch --terminate-running-process "$D" fr.fls.practice.essai; sleep 7; xcrun simctl io "$D" screenshot /tmp/ph/$e.png; done
+          C=$(xcrun simctl get_app_container "$D" fr.fls.practice.essai data); find "$C/Documents" -type f | xargs ls -l; cat "$C"/Documents/poche-*/journal.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ecrans, path: /tmp/ph, retention-days: 3 }
