@@ -808,4 +808,4 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Le trou** : `decouvrir-trou.js` (75 Ko, 30 à l'envoi), écrit par `python3 outils/decouvrir/trou.py trou.json`.
   - « Réduire les animations » : la page est déjà en place, et chaque étape se pose sans glisser. Sur un écran large, la page reste une colonne.
   - Essais (Chromium) : nouveau 58 (`58-lot-178-mode-d-emploi.spec.mjs`, il remplace 54), et 01, 05, 19, 22, 23, 38, 41, 44, 52, 55, 57 adaptés, dans les fichiers du projet (`maquette-3d/decouvrir/lot-178/`). Pas essayé : un vrai iPhone, Safari.
-  - Cache v201 (bêta). App principale pas encore basculée.
+  - Cache v201 (bêta), v161 (racine : seuls des outils changent). App principale pas encore basculée.
