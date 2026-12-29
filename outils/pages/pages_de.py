@@ -180,8 +180,8 @@ TEXTES={
    'Vertreten durch den Präsidenten: {0}. Verantwortlich für den Inhalt: {0}.',
  'Hébergement':
    'Hosting',
- "<b>Le site et l'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. {0}.":
-   '<b>Die Website und die App</b> (teeline.eu) werden von GitHub Pages gehostet: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. {0}.',
+ "<b>Le site et l'app</b> (teeline.eu) sont hébergés par OVHcloud : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 en France, ou +33 9 72 10 10 07 depuis l'étranger. {0}.":
+   '<b>Die Website und die App</b> (teeline.eu) werden von OVHcloud gehostet: OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich. Telefon: 1007 in Frankreich oder +33 9 72 10 10 07 aus dem Ausland. {0}.',
  '<b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. {0}.':
    '<b>Die Konten und Runden</b> werden von Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513, auf Servern in Paris gehostet. {0}.',
  'Propriété intellectuelle':
@@ -225,8 +225,8 @@ TEXTES={
    'Wenn Sie „Mit Apple fortfahren“ wählen, weiß Apple, dass Sie Tee Line verwenden. Wenn Sie Ihre Adresse verbergen, leitet Apple außerdem die E-Mails weiter, die wir Ihnen schicken. Apple wendet dann seine eigene Datenschutzrichtlinie an. Ihre Runden und Ihr Standort werden nicht an Apple gesendet.',
  '<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.':
    '<b>Ihr Spielername</b>: zunächst der Anfang Ihrer E-Mail-Adresse oder „Spieler“, wenn Apple Ihre Adresse verbirgt. Sie können ihn jederzeit ändern.',
- '<b>Le type de compte</b> (membre ou contributeur VIP).':
-   '<b>Die Art des Kontos</b> (Mitglied oder VIP-Mitwirkender).',
+ '<b>Le type de compte</b> (membre ou contributeur).':
+   '<b>Die Art des Kontos</b> (Mitglied oder Mitwirkender).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
    '<b>Ein Passkey für Face ID / Touch ID</b>, wenn Sie ihn in der Webversion aktivieren. Ihr Gesicht oder Ihr Fingerabdruck verlassen nie Ihr Smartphone: Der Server speichert nur einen öffentlichen Schlüssel, der allein nutzlos ist.',
  "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
@@ -235,8 +235,8 @@ TEXTES={
    '<b>Ihre Nachrichten über „Problem melden“</b>, mit dem geöffneten Platz, der Version der App und der Systemversion des Smartphones. Sie werden nur vom Herausgeber der App gelesen.',
  '<b>Votre demande pour devenir contributeur</b>, si vous en faites une.':
    '<b>Ihre Anfrage, Mitwirkender zu werden</b>, falls Sie eine stellen.',
- '<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.':
-   '<b>Ihre Messungen von Abschlägen und Fahnen</b>, wenn Sie VIP-Mitwirkender sind: die GPS-Position jeder Messung, ihre Genauigkeit und Ihre Notiz.',
+ '<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur : la position GPS de chaque relevé, sa précision et votre note.':
+   '<b>Ihre Messungen von Abschlägen und Fahnen</b>, wenn Sie Mitwirkender sind: die GPS-Position jeder Messung, ihre Genauigkeit und Ihre Notiz.',
  'Pourquoi, et de quel droit':
    'Wozu, und auf welcher Rechtsgrundlage',
  '<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.':
@@ -249,28 +249,30 @@ TEXTES={
    'Ihre Daten dienen keinem anderen Zweck: keine Werbung, kein Profiling, keine automatisierte Entscheidung.',
  "Ce que Tee Line n'enregistre pas":
    'Was Tee Line nicht speichert',
- "Pas de suivi de votre position en continu : la position sert à l'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.":
-   'Keine laufende Verfolgung Ihres Standorts: Der Standort dient auf dem Bildschirm zur Berechnung der Entfernungen, und gespeichert wird nur die Position jedes Schlags, den Sie selbst aufzeichnen.',
+ "Pas de suivi de votre position en continu : la position sert à l'écran pour trouver les golfs proches et calculer les distances. Elle reste dans le téléphone, sauf pour les coups que vous enregistrez avec un compte et, si vous êtes contributeur, pour vos relevés.":
+   'Keine laufende Verfolgung Ihres Standorts: Der Standort dient auf dem Bildschirm dazu, Golfplätze in der Nähe zu finden und Entfernungen zu berechnen. Er bleibt auf dem Smartphone, außer bei den Schlägen, die Sie mit einem Konto aufzeichnen, und, wenn Sie Mitwirkender sind, bei Ihren Messungen.',
  'Pas de mot de passe.':
    'Kein Passwort.',
  "Pas de publicité, pas d'outil de mesure d'audience, pas de revente de données.":
    'Keine Werbung, kein Analysewerkzeug, kein Weiterverkauf von Daten.',
- "Pas de cookies de suivi. L'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n'est donc nécessaire.":
-   'Keine Tracking-Cookies. Die App nutzt nur den Speicher des Smartphones, um zu funktionieren (laufende Runde, Einstellungen, Anmeldesitzung): Ein Einwilligungsbanner ist deshalb nicht nötig.',
+ "Pas de cookies de suivi. L'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, dernière position, session de connexion) : aucun bandeau de consentement n'est donc nécessaire.":
+   'Keine Tracking-Cookies. Die App nutzt nur den Speicher des Smartphones, um zu funktionieren (laufende Runde, Einstellungen, letzter Standort, Anmeldesitzung): Ein Einwilligungsbanner ist deshalb nicht nötig.',
  'Qui reçoit les données':
    'Wer die Daten erhält',
  '<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.':
    '<b>Supabase</b> (Supabase Pte. Ltd.) hostet die Konten und Runden auf Servern in <b>Paris</b>.',
- '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.':
-   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich) stellt die Anmelde-E-Mails und Ihre Nachrichten über „Problem melden“ zu und hostet das Kontaktpostfach. Es sieht Ihre E-Mail-Adresse und den Inhalt dieser Nachrichten.',
- "<b>GitHub</b> (GitHub, Inc.) héberge le site et l'app. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui charge l'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
-   '<b>GitHub</b> (GitHub, Inc.) hostet die Website und die App. Wie jeder Hoster sieht es die IP-Adresse des Geräts, das die App lädt. Außerdem bewahrt es 30 Tage lang eine verschlüsselte Sicherungskopie der Datenbank auf.',
+ '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) héberge le site et l\'app, achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email, le contenu de ces messages et, comme tout hébergeur, l\'adresse IP de l\'appareil qui charge l\'app.':
+   '<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich) hostet die Website und die App, stellt die Anmelde-E-Mails und Ihre Nachrichten über „Problem melden“ zu und hostet das Kontaktpostfach. Es sieht Ihre E-Mail-Adresse, den Inhalt dieser Nachrichten und, wie jeder Hoster, die IP-Adresse des Geräts, das die App lädt.',
+ "<b>GitHub</b> (GitHub, Inc.) garde, pendant 30 jours, une copie de sauvegarde chiffrée de la base.":
+   '<b>GitHub</b> (GitHub, Inc.) bewahrt 30 Tage lang eine verschlüsselte Sicherungskopie der Datenbank auf.',
  '<b>Les autres joueurs</b> ne voient rien de vous.':
    '<b>Die anderen Spieler</b> sehen nichts von Ihnen.',
  "Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.":
    'Der Wind wird vom Server von Tee Line bei MET Norway für den Standort des Golfplatzes abgefragt: Ihr Smartphone ruft diesen Dienst nicht auf, und es werden ihm keine Daten über Sie gesendet.',
  "Vos données ne sont ni vendues, ni louées, ni transmises à d'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.":
    'Ihre Daten werden weder verkauft noch vermietet noch an andere Unternehmen weitergegeben als an diese drei Dienstleister und, im oben genannten Fall, an Apple.',
+ "Ces trois prestataires protègent vos données au moins aussi bien que le dit cette page : Supabase et OVHcloud s'y engagent par contrat, et la copie gardée par GitHub est chiffrée.":
+   'Diese drei Dienstleister schützen Ihre Daten mindestens so gut, wie es auf dieser Seite steht: Supabase und OVHcloud sind vertraglich dazu verpflichtet, und die von GitHub aufbewahrte Kopie ist verschlüsselt.',
  "Hors de l'Union européenne":
    'Außerhalb der Europäischen Union',
  "Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l'Union européenne, par exemple pour l'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.":
@@ -291,6 +293,8 @@ TEXTES={
    'Ihre Rechte',
  'Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à {0}. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, ou l\'autorité de protection des données du pays où vous vivez.':
    'Sie können Ihre Daten jederzeit einsehen, berichtigen, erhalten oder löschen lassen, ihre Verwendung einschränken oder ihr widersprechen, indem Sie an {0} schreiben. Die Antwort kommt innerhalb eines Monats. Wenn sie Sie nicht zufriedenstellt, können Sie sich an die <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, die französische Datenschutzbehörde, oder an die Datenschutzbehörde des Landes wenden, in dem Sie leben.',
+ "<b>Pour couper la position</b>, ouvrez les réglages de votre iPhone : « Confidentialité et sécurité », « Service de localisation », « Tee Line », puis « Jamais ». Dans la version web, passez par les réglages de votre navigateur. L'app marche aussi sans la position : vous placez alors la balle en touchant la carte.":
+   '<b>Um den Standort auszuschalten</b>, öffnen Sie die Einstellungen Ihres iPhone: „Datenschutz &amp; Sicherheit“, „Ortungsdienste“, „Tee Line“, dann „Nie“. In der Webversion nutzen Sie die Einstellungen Ihres Browsers. Die App funktioniert auch ohne Standort: Dann platzieren Sie den Ball, indem Sie auf die Karte tippen.',
  # ---------------------------------------------------------------- Conditions
  "Conditions d'utilisation":
    'Nutzungsbedingungen',

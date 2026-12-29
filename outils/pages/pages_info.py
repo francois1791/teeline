@@ -20,8 +20,8 @@ ICI=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
-MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'24 décembre 2026',
-     'confidentialite.html':'24 décembre 2026','conditions.html':'24 décembre 2026'}
+MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'29 décembre 2026',
+     'confidentialite.html':'29 décembre 2026','conditions.html':'24 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -334,7 +334,7 @@ def mentions(langues=()):
      d(T('Éditeur'),
        editeur(),True)
      +d(T('Hébergement'),
-       P(T('<b>Le site et l\'app</b> (teeline.eu) sont hébergés par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. {0}.',ext("https://support.github.com","support.github.com")),
+       P(T('<b>Le site et l\'app</b> (teeline.eu) sont hébergés par OVHcloud : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 en France, ou +33 9 72 10 10 07 depuis l\'étranger. {0}.',ext("https://www.ovhcloud.com","ovhcloud.com")),
          T('<b>Les comptes et les parties</b> sont hébergés par Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, sur des serveurs situés à Paris. {0}.',ext("https://supabase.com","supabase.com"))),True)
      +d(T('Propriété intellectuelle'),
        P(T('Le code de Tee Line est protégé par le droit d\'auteur, tous droits réservés. Les fichiers de parcours, eux, sont partagés sous licence ODbL. Le détail des sources et des licences est dans les <a href="credits.html">Crédits</a>.'),
@@ -357,30 +357,31 @@ def conf(langues=()):
        T('<b>Votre adresse email</b>, uniquement pour vous connecter à votre compte et répondre à vos messages « Signaler un problème ». Elle n\'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.'),
        T('<b>Un identifiant technique donné par Apple</b>, si vous choisissez « Continuer avec Apple » dans l\'app iPhone. Il sert seulement à vous reconnaître. Apple nous le transmet avec votre adresse email, ou avec une adresse de relais si vous masquez la vôtre. Nous ne demandons pas votre nom, et nous ne recevons jamais votre mot de passe Apple.'),
        T('<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.'),
-       T('<b>Le type de compte</b> (membre ou contributeur VIP).'),
+       T('<b>Le type de compte</b> (membre ou contributeur).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
        T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.'),
        T('<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.'),
        T('<b>Votre demande pour devenir contributeur</b>, si vous en faites une.'),
-       T('<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur VIP : la position GPS de chaque relevé, sa précision et votre note.')))
+       T('<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur : la position GPS de chaque relevé, sa précision et votre note.')))
      +d(T('Pourquoi, et de quel droit'),UL(
        T('<b>Faire marcher votre compte</b> (connexion, parties, statistiques) : c\'est le service que vous demandez en créant un compte. La base est le contrat, c\'est-à-dire les <a href="conditions.html">Conditions</a> de l\'app.'),
        T('<b>Corriger les cartes</b> avec vos signalements et vos relevés : c\'est l\'intérêt légitime de l\'éditeur et des joueurs d\'avoir des cartes justes.'),
        T('<b>Protéger le service</b> : les hébergeurs gardent des journaux techniques (adresse IP, date, page demandée) pour la sécurité. C\'est aussi un intérêt légitime.'))
        +P(T('Vos données ne servent à rien d\'autre : pas de publicité, pas de profilage, pas de décision automatique.')))
      +d(T('Ce que Tee Line n\'enregistre pas'),UL(
-       T('Pas de suivi de votre position en continu : la position sert à l\'écran pour calculer les distances, et seule la position de chaque coup que vous enregistrez vous-même est gardée.'),
+       T('Pas de suivi de votre position en continu : la position sert à l\'écran pour trouver les golfs proches et calculer les distances. Elle reste dans le téléphone, sauf pour les coups que vous enregistrez avec un compte et, si vous êtes contributeur, pour vos relevés.'),
        T('Pas de mot de passe.'),
        T('Pas de publicité, pas d\'outil de mesure d\'audience, pas de revente de données.'),
-       T('Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.')))
+       T('Pas de cookies de suivi. L\'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, dernière position, session de connexion) : aucun bandeau de consentement n\'est donc nécessaire.')))
      +d(T('Qui reçoit les données'),UL(
        T('<b>Supabase</b> (Supabase Pte. Ltd.) héberge les comptes et les parties sur des serveurs situés à <b>Paris</b>.'),
-       T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email et le contenu de ces messages.'),
-       T('<b>GitHub</b> (GitHub, Inc.) héberge le site et l\'app. Comme tout hébergeur, il voit l\'adresse IP de l\'appareil qui charge l\'app. Il garde aussi, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
+       T('<b>OVHcloud</b> (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France) héberge le site et l\'app, achemine les emails de connexion et vos messages « Signaler un problème », et héberge la boîte de contact. Il voit votre adresse email, le contenu de ces messages et, comme tout hébergeur, l\'adresse IP de l\'appareil qui charge l\'app.'),
+       T('<b>GitHub</b> (GitHub, Inc.) garde, pendant 30 jours, une copie de sauvegarde chiffrée de la base.'),
        T('<b>Les autres joueurs</b> ne voient rien de vous.'))
        +P(T('Le vent est demandé par le serveur de Tee Line à MET Norway pour la position du golf : votre téléphone n\'appelle pas ce service et aucune donnée sur vous ne lui est envoyée.'),
           T('Si vous choisissez « Continuer avec Apple », Apple sait que vous utilisez Tee Line. Si vous masquez votre adresse, Apple fait aussi suivre les emails que nous vous envoyons. Apple applique alors sa propre politique de confidentialité. Vos parties et votre position ne lui sont pas envoyées.'),
-          T('Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.')))
+          T('Vos données ne sont ni vendues, ni louées, ni transmises à d\'autres sociétés que ces trois prestataires et, dans le cas ci-dessus, Apple.'),
+         T("Ces trois prestataires protègent vos données au moins aussi bien que le dit cette page : Supabase et OVHcloud s'y engagent par contrat, et la copie gardée par GitHub est chiffrée.")))
      +d(T('Hors de l\'Union européenne'),
        P(T('Les comptes sont stockés à Paris. Supabase (Singapour, États-Unis) et GitHub (États-Unis) peuvent toutefois traiter des données hors de l\'Union européenne, par exemple pour l\'assistance technique ou les sauvegardes. Ces transferts sont encadrés : clauses contractuelles types de la Commission européenne pour Supabase, cadre de protection des données UE-États-Unis (Data Privacy Framework) et clauses contractuelles types pour GitHub.')))
      +d(T('Combien de temps'),UL(
@@ -390,7 +391,8 @@ def conf(langues=()):
        T('<b>Partie jouée sans compte</b> : elle reste dans le téléphone et n\'est pas envoyée.'))
        +P(T('Les emplacements de départs et de drapeaux déjà validés restent dans les cartes après la suppression du compte, sans lien avec vous.')))
      +d(T('Vos droits'),
-       P(T('Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à {0}. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, ou l\'autorité de protection des données du pays où vous vivez.',LIEN_MAIL))),
+       P(T('Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, en limiter l\'usage ou vous y opposer, en écrivant à {0}. La réponse arrive sous un mois. Si elle ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>, ou l\'autorité de protection des données du pays où vous vivez.',LIEN_MAIL),
+         T("<b>Pour couper la position</b>, ouvrez les réglages de votre iPhone : « Confidentialité et sécurité », « Service de localisation », « Tee Line », puis « Jamais ». Dans la version web, passez par les réglages de votre navigateur. L'app marche aussi sans la position : vous placez alors la balle en touchant la carte."))),
      traduite='information',langues=langues)
 
 # ------------------------------------------------------------------ Conditions
