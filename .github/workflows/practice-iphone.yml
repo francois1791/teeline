@@ -35,13 +35,20 @@ jobs:
           xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dds ARCHS=$(uname -m) build > /tmp/s.txt 2>&1 & B=$!
           wait $A; a=$?; wait $B; b=$?; grep -hE "error:|warning: |BUILD" /tmp/i.txt /tmp/s.txt | sort -u | head -40; [ $a = 0 ] && [ $b = 0 ] || { tail -30 /tmp/i.txt; exit 1; }
           plutil -p /tmp/ddi/Build/Products/Release-iphoneos/Practice.app/Info.plist | grep -E "Identifier|Background|location|Motion|MinimumOS|FileSharing|DisplayName"
-      - name: Trois écrans
+      - name: Démarrer un iPhone
+        timeout-minutes: 8
         run: |
-          D=$(xcrun simctl list devices available -j | python3 -c 'import json,sys,re;d=json.load(sys.stdin)["devices"];l=[(r,x["name"],x["udid"]) for r,v in d.items() if "iOS-26" in r for x in v if re.fullmatch(r"iPhone \d+ Pro",x["name"])];l.sort();print(l[-1][2])')
-          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1; xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100
-          xcrun simctl install "$D" /tmp/dds/Build/Products/Debug-iphonesimulator/Practice.app; mkdir -p /tmp/ph
-          for e in repos enCours fin liste; do SIMCTL_CHILD_ESSAI=$e xcrun simctl launch --terminate-running-process "$D" fr.fls.practice.essai; sleep 7; xcrun simctl io "$D" screenshot /tmp/ph/$e.png; done
-          C=$(xcrun simctl get_app_container "$D" fr.fls.practice.essai data); find "$C/Documents" -type f | xargs ls -l; cat "$C"/Documents/poche-*/journal.csv
+          xcrun simctl list devices available -j | python3 -c 'import json,sys,re;d=json.load(sys.stdin)["devices"];l=[(r,x["name"],x["udid"]) for r,v in d.items() if "iOS-26" in r for x in v if re.fullmatch(r"iPhone \d+ Pro",x["name"])];l.sort();print(l[-1],file=sys.stderr);print(l[-1][2])' > /tmp/d
+          D=$(cat /tmp/d); xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1
+      - name: Installer
+        timeout-minutes: 3
+        run: xcrun simctl install "$(cat /tmp/d)" /tmp/dds/Build/Products/Debug-iphonesimulator/Practice.app; mkdir -p /tmp/ph
+      - name: Photographier
+        timeout-minutes: 5
+        run: |
+          D=$(cat /tmp/d); xcrun simctl launch "$D" fr.fls.practice.essai; sleep 15      # la première ouverture est lente
+          for e in repos enCours fin liste; do echo "$e $(date +%T)"; SIMCTL_CHILD_ESSAI=$e xcrun simctl launch --terminate-running-process "$D" fr.fls.practice.essai; sleep 7; xcrun simctl io "$D" screenshot /tmp/ph/$e.png; done
+          C=$(xcrun simctl get_app_container "$D" fr.fls.practice.essai data); find "$C/Documents" -type f -exec ls -l {} +; cat "$C"/Documents/poche-*/journal.csv
       - name: Les photos, dans le journal (image inventée, aucun secret)
         if: always()
         run: cd /tmp/ph && for f in *.png; do sips -Z 1300 -s format jpeg $f --out ${f%.png}.jpg >/dev/null; base64 -i ${f%.png}.jpg | tr -d '\n' | fold -w 4000 | sed "s/^/B64 ${f%.png} /"; echo; done
