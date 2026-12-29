@@ -2,7 +2,7 @@
 // y rentre à mesure. Passé le cran (un petit choc, la corde devient orange), lâcher revient à l'écran d'avant, le long du fil ; lâcher plus tôt, ou revenir en
 // arrière, et la page ressort. Un écran sans trait (le départ d'un parcours, le détail d'une partie) en reçoit un, tiré du bord.
 // À la fin, c'est le bouton de retour de l'écran qui est touché : ce qu'il fait reste dans sa page. Rien pendant une partie ni en Repérage : là, un doigt parti du
-// bord déplace la carte. Dans Safari et sur Android, le geste du téléphone garde la main : il interrompt celui-ci et passe par l'historique (nav.js).
+// bord déplace la carte. Rien non plus sur ce que « Mode d'emploi » fait glisser (.dPrise, decouvrir-balle.js). Dans Safari et sur Android, le geste du téléphone garde la main : il interrompt celui-ci et passe par l'historique (nav.js).
 import {calme,rentrer,replier,tenir,RENTRE,RESTE} from './fil.js';
 
 const $=id=>document.getElementById(id),R=e=>e.getBoundingClientRect(),entre=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -72,7 +72,7 @@ function lacher(revient){
   mener(h,revient?1:0,()=>{if(revient&&h.q.b.isConnected)tenir(()=>h.q.b.click());lacherX(h);});}
 
 const O={capture:true,passive:true};
-addEventListener('pointerdown',e=>{if(g){lacher(false);return;}if(e.button||!e.isPrimary)return;const q=ecran(e.clientX);if(q)g={id:e.pointerId,q,x:e.clientX,y:e.clientY,dx:0,yy:e.clientY,v:0,t:e.timeStamp};},O);
+addEventListener('pointerdown',e=>{if(g){lacher(false);return;}if(e.button||!e.isPrimary||e.target.closest?.('.dPrise'))return;const q=ecran(e.clientX);if(q)g={id:e.pointerId,q,x:e.clientX,y:e.clientY,dx:0,yy:e.clientY,v:0,t:e.timeStamp};},O);
 addEventListener('pointermove',e=>{
   if(!g||e.pointerId!==g.id)return;if(e.pointerType==='mouse'&&!e.buttons){lacher(false);return;}
   const dx=e.clientX-g.x,dy=Math.abs(e.clientY-g.y);

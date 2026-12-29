@@ -1,8 +1,8 @@
 // Tee Line, outils de langue : les réglages. C'est ici qu'on corrige l'outil quand l'app change.
 
 // fichiers de beta/ sans texte pour le joueur (jamais balisés)
-// decouvrir-carte.js : des tracés (écrits par outils/decouvrir/carte.py), aucun mot
-export const FICHIERS_SANS_TEXTE = ['sw.js', 'config.js', 'langue.js', 'parcours.js', 'parties.js', 'nav.js', 'decouvrir-carte.js'];
+// decouvrir-carte.js, decouvrir-trou.js : des tracés (écrits par outils/decouvrir/carte.py et trou.py), aucun mot
+export const FICHIERS_SANS_TEXTE = ['sw.js', 'config.js', 'langue.js', 'parcours.js', 'parties.js', 'nav.js', 'decouvrir-carte.js', 'decouvrir-trou.js'];
 // fichiers chargés par <script src> sans type="module"
 export const SCRIPTS_CLASSIQUES = ['nav.js', 'langue.js'];
 // tables de données laissées telles quelles dans le code. COURSES : ses textes sont traduits à l'affichage (TeeL.parcours,
