@@ -10,6 +10,7 @@ Cela concerne :
 
 - `data.json` et `data-<parcours>.json` : contours, greens, fairways, bunkers, plans d'eau, lignes de jeu, départs, cartes de score ;
 - `traces/<parcours>.svg` : le dessin des lignes de jeu (quatre parcours, pour l'app principale actuelle) ;
+- `vitrine/golfs-1.json` et `vitrine/golfs-2.json` : les mêmes tracés, allégés, pour la page d'accueil de teeline.eu (sans l'île Maurice) ;
 - `lidar/<parcours>/` : relief, courbes de niveau, arbres, talus des bunkers, découpés sur les contours du parcours ;
 - `cartes/` : la base ouverte des cartes de score.
 
