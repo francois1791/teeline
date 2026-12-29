@@ -26,4 +26,4 @@ jobs:
           OVH_HOTE: ${{ secrets.OVH_HOTE }}
           OVH_IDENTIFIANT: ${{ secrets.OVH_IDENTIFIANT }}
           OVH_MOT_DE_PASSE: ${{ secrets.OVH_MOT_DE_PASSE }}
-          OVH_EMPREINTE: SHA256:9qMjj4nx0ZF5L0s9LGrxNY/riLL8geIh2MuAT/2DKrQ # vue au premier envoi : le mot de passe ne part que vers ce serveur
+          OVH_EMPREINTE: SHA256:D5FyitgTZ3B6Na2yU2SL8TnudgA6Tmrq/NgOjs0JyCA # changée par OVH entre le 27 et le 29 décembre 2026, vérifiée depuis deux réseaux : le mot de passe ne part que vers ce serveur
