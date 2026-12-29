@@ -789,3 +789,13 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Bascule des corrections de la v1** : la bêta v198 (lots 172 à 176) devient l'app principale, `app.html`, racine v159. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.
 
 - **Pages légales du passage chez OVHcloud** (29 décembre 2026) : teeline.eu est servi par OVHcloud depuis ce jour. Les Mentions légales et la page Confidentialité le disent, dans les cinq langues. La page Confidentialité dit aussi à quoi sert la position, comment la couper, et comment les prestataires protègent les données (textes de JURISTE). Aucun écran de l'app ne change. Cache v199 (bêta), v160 (racine).
+
+- **Lot 177 : le logo devient la flèche retour** (retour de francois, 29 décembre 2026 : « C'est trop bizarre que le logo disparaisse une fois que j'appuie sur reglage ou sur profil c'est un peu retardé ça pique un peu les yeux » ; son choix sur planche filmée : « B ») :
+  - **Le défaut** : en ouvrant Réglages ou Profil, le logo attendait seul en haut pendant 0,9 seconde, le temps que la page arrive, puis s'effaçait.
+  - **Dès l'appui**, le nom s'efface, les trois cercles tournent et se referment, et le bouton retour s'ouvre à leur place, en même temps que les deux ronds de droite deviennent la croix. En refermant, l'inverse. Pareil pour Parcours, Découvrir et Statistiques (`logoPart`, `logoVient`, `rondVient`, `rondPart`, fil.js).
+  - **Le retour du pouce** mène le même mouvement, sous le doigt.
+  - **Réglages ou Profil ouverts par-dessus Découvrir, Parcours ou Statistiques** : le bouton retour est déjà là, il ne bouge plus (`deja`, fil.js). Avant, le logo y passait une seconde alors qu'il n'était pas à l'écran.
+  - Sans petit logo en haut (aucun golf à proposer), le bouton retour arrive lui aussi tout de suite. Avec « réduire les animations », rien ne bouge, comme avant.
+  - Aucun texte nouveau. « Découvrir » ne change pas.
+  - Essais (Chromium) : nouveau `tests/e2e/57-lot-177-logo-fleche.spec.mjs`. Pas essayé : un vrai iPhone, Safari.
+  - Cache v200 (bêta). App principale pas encore basculée.
