@@ -12,9 +12,9 @@ L'app web, elle, est dans `app.html` (teeline.eu/app) ; c'est `beta/bascule.py` 
 | `vitrine.css` | la mise en page |
 | `partage.jpg` | l'image qui s'affiche quand on envoie le lien (1200 × 630), faite par `outils/vitrine/partage.cjs` ; la mention des cartes y est écrite |
 
-- **Un parcours ajouté à l'app** n'arrive sur le mur que si on relance `node outils/vitrine/golfs.mjs` (avec `[vitrine]` dans le commit). L'île Maurice n'y est pas : ses tracés ne sont pas sous licence ouverte.
+- **Un parcours ajouté à l'app** n'arrive sur le mur que si on relance `node outils/vitrine/golfs.mjs` (avec `[vitrine]` dans le commit). Ceux de l'île Maurice sont laissés de côté par prudence : relief sans licence, et deux parcours tracés d'après la photo Esri.
 - Une seule écriture, celle des boutons de l'app (25 décembre, choix de francois) : San Francisco sur les appareils Apple, Inter ailleurs (`inter-400.woff2`, `inter-500.woff2`, licence OFL dans `inter-licence.txt`). Le nom « tee line » garde Plex Mono (`../fonts/`). Rien ne vient d'un autre site.
-- « Carte © OpenStreetMap · IGN » reste visible et mène aux Crédits : les licences des cartes le demandent.
+- « Carte © OpenStreetMap et autres sources » reste visible (texte de JURISTE, 30 décembre) : le premier lien mène à openstreetmap.org/copyright, le second aux Crédits, qui citent tous les services. Le champ `licence` des deux `golfs-*.json` reste aussi. Jamais de logo de club ni le mot « partenaire ».
 - Pas de logo Apple ni de badge avant la sortie. Ensuite, le badge officiel fourni par Apple, sans le modifier.
 - Changer la vitrine sur demande de François : écrire `[vitrine]` dans le message du commit, sinon le contrôle « Vitrine protégée » refuse la PR.
 - Agrandir un golf dans la console : `mur.ouvrir('Chiberta')`, puis `mur.fermer()`.

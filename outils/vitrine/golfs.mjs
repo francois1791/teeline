@@ -1,7 +1,7 @@
 // Écrit les tracés du mur de teeline.eu : vitrine/golfs-1.json (ce qu'on voit en arrivant) et vitrine/golfs-2.json (la suite).
 //   node outils/vitrine/golfs.mjs
 // À relancer après l'ajout de parcours. Source : la liste COURSES de app.html et lidar/<golf>/trace.json, allégés (à 1 mètre près).
-// L'île Maurice n'y est pas : ses tracés et son relief ne sont pas sous licence ouverte (voir DONNEES.md).
+// Les parcours de l'île Maurice sont laissés de côté par prudence : relief sans licence, et deux parcours tracés d'après la photo Esri.
 import fs from 'fs';import vm from 'vm';import path from 'path';
 const R=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..')+'/',lire=f=>fs.readFileSync(R+f,'utf8');
 const s=lire('app.html'),i=s.indexOf('const COURSES={')+14;
@@ -32,4 +32,5 @@ const langues=['en','de','es','it'],noms={};
 for(const p of pays){noms[p]=[p,...langues.map(l=>{const t=lire(`langues/${l}.js`),m=t.match(new RegExp(`(?:^|[\\s,{])(?:'${p}'|"${p}"|${p})\\s*:\\s*(?:'((?:[^'\\\\]|\\\\.)*)'|"([^"]*)")`,'m'));const v=m&&(m[1]??m[2]);if(!v&&p!=='France')console.warn('pays sans traduction :',l,p);return v?v.replace(/\\'/g,"'"):p;})];}
 const PREMIERS=(i)=>i%PAR_RANG<9&&i/PAR_RANG<6,ecrire=(f,o,G)=>{fs.writeFileSync(R+f,`{${Object.entries(o).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',')},"golfs":[\n${G.map(([i,{k,...g}])=>JSON.stringify([i,g])).join(',\n')}\n]}\n`);console.log(f,G.length,'golfs',Math.round(fs.statSync(R+f).size/1024)+' Ko');};
 const T=O.map((g,i)=>[i,g]);
-ecrire('vitrine/golfs-1.json',{total:O.length,rang:PAR_RANG,pays:noms},T.filter(([i])=>PREMIERS(i)));ecrire('vitrine/golfs-2.json',{total:O.length},T.filter(([i])=>!PREMIERS(i)));
+const licence="© les contributeurs d'OpenStreetMap, ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/";
+ecrire('vitrine/golfs-1.json',{licence,total:O.length,rang:PAR_RANG,pays:noms},T.filter(([i])=>PREMIERS(i)));ecrire('vitrine/golfs-2.json',{licence,total:O.length},T.filter(([i])=>!PREMIERS(i)));

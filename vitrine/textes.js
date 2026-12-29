@@ -4,20 +4,20 @@
 // sinon la première langue du téléphone que la vitrine connaît, sinon l'anglais.
 (()=>{
 const TEXTES={
-fr:{h1:'Le GPS de golf dessiné comme une carte.',mur:'Tous les parcours de Tee Line dessinés côte à côte. Touche un golf pour l’agrandir.',langue:'Langue',infos:'Informations',
-  store:'Bientôt sur l’App Store',plus:'Plus de 300 parcours',le:['Confidentialité','Conditions','Mentions légales','Crédits'],carte:'Carte',
+fr:{h1:'Le GPS de golf dessiné comme une carte.',mur:'Les parcours de Tee Line dessinés côte à côte. Touche un golf pour l’agrandir.',langue:'Langue',infos:'Informations',
+  store:'Bientôt sur l’App Store',plus:'Plus de 300 parcours',le:['Confidentialité','Conditions','Mentions légales','Crédits'],carte:'Carte',autres:'et autres sources',
   mots:{trous:'trous',par:'par'}},
-en:{h1:'The golf GPS drawn like a map.',mur:'Every Tee Line course drawn side by side. Tap a course to enlarge it.',langue:'Language',infos:'Information',
-  store:'Coming soon to the App Store',plus:'Over 300 courses',le:['Privacy','Terms','Legal notice','Credits'],carte:'Map',
+en:{h1:'The golf GPS drawn like a map.',mur:'Tee Line courses drawn side by side. Tap a course to enlarge it.',langue:'Language',infos:'Information',
+  store:'Coming soon to the App Store',plus:'Over 300 courses',le:['Privacy','Terms','Legal notice','Credits'],carte:'Map',autres:'and other sources',
   mots:{trous:'holes',par:'par'}},
-de:{h1:'Das Golf-GPS, gezeichnet wie eine Karte.',mur:'Alle Plätze von Tee Line nebeneinander gezeichnet. Tippe auf einen Platz, um ihn zu vergrößern.',langue:'Sprache',infos:'Informationen',
-  store:'Bald im App Store',plus:'Über 300 Plätze',le:['Datenschutz','Bedingungen','Impressum','Credits'],carte:'Karte',
+de:{h1:'Das Golf-GPS, gezeichnet wie eine Karte.',mur:'Die Plätze von Tee Line nebeneinander gezeichnet. Tippe auf einen Platz, um ihn zu vergrößern.',langue:'Sprache',infos:'Informationen',
+  store:'Bald im App Store',plus:'Über 300 Plätze',le:['Datenschutz','Bedingungen','Impressum','Credits'],carte:'Karte',autres:'und weitere Quellen',
   mots:{trous:'Löcher',par:'Par'}},
-es:{h1:'El GPS de golf dibujado como un mapa.',mur:'Todos los campos de Tee Line dibujados uno al lado del otro. Toca un campo para ampliarlo.',langue:'Idioma',infos:'Información',
-  store:'Próximamente en el App Store',plus:'Más de 300 campos',le:['Privacidad','Condiciones','Aviso legal','Créditos'],carte:'Mapa',
+es:{h1:'El GPS de golf dibujado como un mapa.',mur:'Los campos de Tee Line dibujados uno al lado del otro. Toca un campo para ampliarlo.',langue:'Idioma',infos:'Información',
+  store:'Próximamente en el App Store',plus:'Más de 300 campos',le:['Privacidad','Condiciones','Aviso legal','Créditos'],carte:'Mapa',autres:'y otras fuentes',
   mots:{trous:'hoyos',par:'par'}},
-it:{h1:'Il GPS da golf disegnato come una mappa.',mur:'Tutti i campi di Tee Line disegnati uno accanto all’altro. Tocca un campo per ingrandirlo.',langue:'Lingua',infos:'Informazioni',
-  store:'Presto sull’App Store',plus:'Più di 300 campi',le:['Privacy','Condizioni','Note legali','Crediti'],carte:'Mappa',
+it:{h1:'Il GPS da golf disegnato come una mappa.',mur:'I campi di Tee Line disegnati uno accanto all’altro. Tocca un campo per ingrandirlo.',langue:'Lingua',infos:'Informazioni',
+  store:'Presto sull’App Store',plus:'Più di 300 campi',le:['Privacy','Condizioni','Note legali','Crediti'],carte:'Mappa',autres:'e altre fonti',
   mots:{trous:'buche',par:'par'}}};
 
 const CLE='tee.langue',$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
@@ -29,9 +29,9 @@ const duTelephone=()=>{const L=[...(navigator.languages||[]),navigator.language]
 
 const V=window.vitrine={mots:TEXTES.fr.mots,rang:0,poser(c){const t=TEXTES[c];V.mots=t.mots;V.rang=Object.keys(TEXTES).indexOf(c);document.documentElement.lang=c;
   $('h1').textContent=t.h1;$('.mur').setAttribute('aria-label',t.mur);$('.lg').setAttribute('aria-label',t.langue);$('.le').setAttribute('aria-label',t.infos);
-  $('.st b').textContent=t.store;$('.st span').textContent=t.plus;$('.ca span').textContent=t.carte;
+  $('.st b').textContent=t.store;$('.st span').textContent=t.plus;$('.ca span').textContent=t.carte;$('.au').textContent=t.autres;
   // les pages d'information s'ouvrent dans la langue choisie ici
-  $$('.le a').forEach((a,i)=>{a.textContent=t.le[i];});$$('.le a,.ca').forEach(a=>{a.href=a.getAttribute('href').split('?')[0]+(choix?'?langue='+choix:'');});
+  $$('.le a').forEach((a,i)=>{a.textContent=t.le[i];});$$('.le a,.au').forEach(a=>{a.href=a.getAttribute('href').split('?')[0]+(choix?'?langue='+choix:'');});
   $$('.lg a').forEach(a=>{if(a.lang===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   dispatchEvent(new Event('vitrine:langue'));},
  // appelé au bas de la page, avant le premier affichage
