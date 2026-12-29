@@ -787,3 +787,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Lot 176 : « 1 km », plus « 1000 m », sur l'accueil** (vu en relisant le lot 172, 27 décembre 2026) : entre 950 m et 1 km du golf, la distance écrite à côté de son nom s'arrondissait à « 1000 m ». Elle passe en kilomètres dès 950 m (`loin`, index.html). Aucun texte nouveau. Un essai de plus dans `tests/e2e/53-lot-172-accueil-corrige.spec.mjs`. Cache v198.
 
 - **Bascule des corrections de la v1** : la bêta v198 (lots 172 à 176) devient l'app principale, `app.html`, racine v159. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.
+
+- **Pages légales du passage chez OVHcloud** (29 décembre 2026) : teeline.eu est servi par OVHcloud depuis ce jour. Les Mentions légales et la page Confidentialité le disent, dans les cinq langues. La page Confidentialité dit aussi à quoi sert la position, comment la couper, et comment les prestataires protègent les données (textes de JURISTE). Aucun écran de l'app ne change. Cache v199 (bêta), v160 (racine).
