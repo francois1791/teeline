@@ -20,21 +20,29 @@ jobs:
       - run: swiftc -O Practice/Regle.swift Practice/Faux.swift outils/essai/main.swift -o /tmp/essai && /tmp/essai /tmp/poche-essai
       - if: always()
         run: pip install -q numpy --break-system-packages && python3 outils/comparer.py /tmp/poche-essai
-  iphone:
+  construire:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 10
     defaults: { run: { working-directory: practice-iphone } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: practice-iphone }
-      - name: Construire pour un vrai iPhone, sans signature, et pour le simulateur
+      - name: Pour un vrai iPhone, sans signature
         run: |
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X/Contents/Developer; echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> $GITHUB_ENV
-          plutil -lint Practice.xcodeproj/project.pbxproj Info.plist
-          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/ddi CODE_SIGNING_ALLOWED=NO build > /tmp/i.txt 2>&1 & A=$!
-          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dds ARCHS=$(uname -m) build > /tmp/s.txt 2>&1 & B=$!
-          wait $A; a=$?; wait $B; b=$?; grep -hE "error:|warning: |BUILD" /tmp/i.txt /tmp/s.txt | sort -u | head -40; [ $a = 0 ] && [ $b = 0 ] || { tail -30 /tmp/i.txt; exit 1; }
-          plutil -p /tmp/ddi/Build/Products/Release-iphoneos/Practice.app/Info.plist | grep -E "Identifier|Background|location|Motion|MinimumOS|FileSharing|DisplayName"
+          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build > /tmp/i.txt 2>&1 || { grep error: /tmp/i.txt; tail -30 /tmp/i.txt; exit 1; }
+          grep -E "warning: |BUILD" /tmp/i.txt | sort -u; plutil -p /tmp/dd/Build/Products/Release-iphoneos/Practice.app/Info.plist
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 25
+    defaults: { run: { working-directory: practice-iphone } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: practice-iphone }
+      - name: Construire pour le simulateur
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X/Contents/Developer; echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> $GITHUB_ENV
+          xcodebuild -project Practice.xcodeproj -scheme Practice -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dds ARCHS=$(uname -m) build > /tmp/s.txt 2>&1 || { tail -30 /tmp/s.txt; exit 1; }
       - name: Démarrer un iPhone
         timeout-minutes: 8
         run: |
