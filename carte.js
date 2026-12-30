@@ -98,7 +98,7 @@ function finir(g,cx,cz,sx,CW,CH,grain,trait){
   const tour=()=>{g.beginPath();for(const a of COURSE){a.p.forEach(([x,z],i)=>i?g.lineTo(cx(x),cz(z)):g.moveTo(cx(x),cz(z)));g.closePath();}};
   g.save();g.globalCompositeOperation='destination-in';tour();g.fillStyle='#000';g.fill();g.restore();
   tour();g.lineWidth=Math.max(1,.4*sx);g.strokeStyle=trait;g.globalAlpha=.6;g.stroke();g.globalAlpha=1;}
-/* ---------- « encre » : Liseré aquarelle, Talus et lèvres ---------- */
+/* ---------- « encre » : Liseré, Talus ---------- */
 function peindreEncre(S,g,cx,cz,sx,CW,CH){const near=sx>=6,col=S.encre;
   g.save();g.imageSmoothingEnabled=true;g.lineJoin=g.lineCap='round';
   g.fillStyle=PAPER;g.fillRect(0,0,CW,CH);
@@ -147,7 +147,7 @@ function surfaces(S,g,cx,cz,sx,CW,CH,near){const col=S.encre;g.save();g.lineJoin
         g.stroke();}}g.restore();}
   for(const a of areasOf(['fairway','driving_range','tee','green'])){pathA(g,a,cx,cz);g.strokeStyle=col;pen(g,TRAITS[a.k],sx,.95);g.stroke();}
   g.restore();}
-/* ---------- « lavis » : Sauge complet, Carnet de parcours ---------- */
+/* ---------- « lavis » : Sauge, Carnet ---------- */
 function peindreLavis(S,g,cx,cz,sx,CW,CH){const near=sx>=6,P=S.pal,T=S.arbres;
   g.save();g.imageSmoothingEnabled=true;g.lineJoin=g.lineCap='round';
   g.fillStyle=P.rough;g.fillRect(0,0,CW,CH);

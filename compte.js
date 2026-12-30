@@ -218,7 +218,7 @@ const reglages=()=>[tt('Réglages'),
     bloc(`<div class="accLgW"><button id="accLg" type="button" class="accL m" aria-haspopup="true" aria-expanded="${lgOuv}"><span>${tt('Langue')}</span><em>${nomLg(TeeL.langue)}</em>${DEUX}</button>
       <div class="accMn" role="radiogroup" aria-label="${tt('Langue')}"${lgOuv?'':' hidden'}>${TeeL.langues.map(c=>`<button type="button" role="radio" data-q="lg" data-v="${c}" aria-checked="${c===TeeL.langue}">${nomLg(c)}</button>`).join('')}</div></div>`,
       choix('un',tt('Distances'),[['m',tt('Mètres'),!(window.TeeU&&TeeU.yd)],['yd',tt('Yards'),window.TeeU&&TeeU.yd]]))
-    +bloc(ouiNon('sv',tt('Survol des trous'),survolActif()),ouiNon('dec',tt('Page Découvrir'),lu0('tee.decouvrir')))
+    +bloc(ouiNon('sv',tt('Survol des trous'),survolActif()),ouiNon('dec',tt('Mode d’emploi'),lu0('tee.decouvrir')))
     +(window.TeeGeo?bloc(ligne('accLoc',tt('Position'),loc?LOC[loc]():'',' v')):'')
     +(locInfo?`<p class="accNote accSous" role="status">${loc==='granted'?tt('L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.'):tt('L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.')}</p>`:'')
     +`<button id="accBug" type="button" class="accM"><i class="hPt"></i><span>${tt('Signaler un problème')}</span></button>`

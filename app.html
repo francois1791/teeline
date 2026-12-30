@@ -265,7 +265,7 @@ button.ghost{border-color:transparent}
 .filR{position:sticky;z-index:3;top:var(--tS);width:52px;height:44px;margin:-76px 0 32px -52px;flex:none;pointer-events:none}
 /* Page descendue (retouche du 26 déc., contrôle design) : ce qui défile passe sous un fondu couleur de page, sur toute la largeur du haut de l'écran. Avant, un anneau
    couleur de page entourait le rond, et il rognait la première lettre des lignes arrêtées à sa hauteur (« ANGLET » se lisait « NGLET »). Le fondu est plein jusque sous
-   le rond, puis s'éclaircit sur 10 points, l'écart entre deux boutons : dans Découvrir, la catégorie ouverte se pose juste dessous, et le titre est tout entier caché.
+   le rond, puis s'éclaircit sur 10 points, l'écart entre deux boutons : dans « Mode d'emploi », le sujet ouvert se pose juste dessous, et le titre est tout entier caché.
    Il s'arrête au-dessus du titre d'une page qui n'a pas bougé. fil.js pose la classe desc dès que la page a défilé : tant qu'elle est en haut, rien ne change,
    ni à l'arrêt ni dans les mouvements. Par-dessus le fondu : le rond, puis l'en-tête (la roue des réglages s'en va avec la page). */
 #pick.all.desc::after,#acc.bt.desc::after{content:"";position:fixed;z-index:7;left:0;right:0;top:0;height:calc(var(--tS) + 58px);background:linear-gradient(var(--pp) calc(var(--tS) + 48px),rgba(236,228,210,0));pointer-events:none}
@@ -1064,14 +1064,14 @@ html:not(.carteL) #mTop #mSty,html:not(.carteL) #rpSty,body.mesOn #rpSty{display
 #stySh .styH{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 #stySh .styH span{font:500 11px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 #stySh .styX{width:44px;height:44px;min-height:44px!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;color:var(--ik)!important;display:grid;place-items:center}
-#stySh .styG{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#stySh .styC{display:block;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ik)!important;text-align:left}
+#stySh .styG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} /* lot 179 : quatre bandes, le même trou entier */
+#stySh .styC{display:block;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ik)!important;text-align:center}
 #stySh .styI{position:relative;display:block;border:1px solid rgba(43,42,38,.35);overflow:hidden;box-sizing:border-box}
-#stySh .styI{aspect-ratio:164/118}
+#stySh .styI{aspect-ratio:79/180}
 #stySh .styI img{display:block;width:100%;height:100%;object-fit:cover}
 #stySh .styC[aria-pressed="true"] .styI{border:2px solid var(--ik)}
 #stySh .styC[aria-pressed="true"] .styI::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;background:var(--ac)}
-#stySh .styC b{display:block;margin-top:8px;font:600 17px/1.1 var(--sf)}
+#stySh .styC b{display:block;margin-top:11px;font:500 15px/1.2 var(--sf);color:var(--mu)}#stySh .styC[aria-pressed="true"] b{font-weight:600;color:var(--ik)}
 /* ===== Lot 6 · Réduire les animations : rien ne glisse ni ne s'efface, partout (les évènements de fin arrivent quand même) ===== */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
@@ -1275,7 +1275,7 @@ html:root body #shotHint span{border:0!important;background:var(--gr)!important;
 html:root body #penDlg .pTiles{border:0!important;gap:10px}html:root body #penDlg .pTiles #penOB,html:root body #penDlg .pTiles #penHZ{border:0!important;border-radius:22px!important;background:var(--bt)!important}
 html:root body #penDlg .pTiles .pTile b{font:600 15px/1.2 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}html:root body #penDlg .pTiles .pTile span{font:400 13px/1.3 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 /* le style de la carte */
-html:root body #stySh .styI{border:0!important;border-radius:16px}html:root body #stySh .styC[aria-pressed="true"] .styI{box-shadow:0 0 0 2px var(--pp),0 0 0 4px var(--ik)}html:root body #stySh .styC .styI::before{display:none}
+html:root body #stySh .styI{border:0!important;border-radius:14px}html:root body #stySh .styI::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(43,42,38,.16)}html:root body #stySh .styC[aria-pressed="true"] .styI{box-shadow:0 0 0 2px var(--pp),0 0 0 4px var(--ik)}html:root body #stySh .styC .styI::before{display:none}
 /* l'écran de départ : trois capsules ; une partie en cours, deux lignes dans un bloc */
 #mTab{display:grid;gap:9px}#mTab.bloc{gap:0;border-radius:24px;background:var(--cl);overflow:hidden}
 html:root body .mRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:52px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;font:400 17px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
@@ -2281,7 +2281,7 @@ function pickCourse(){return new Promise(res=>{
   /* trou où en est la partie gardée sur ce téléphone (une partie finie ne compte plus) */
   const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  window.TEE_COURSES=COURSES; // la page Découvrir dessine la carte de tous les parcours (decouvrir-scenes.js)
+  window.TEE_COURSES=COURSES; // « Mode d'emploi » dessine la carte de tous les parcours (decouvrir-scenes.js)
   const NB=ids.length,KM=d=>{d=TeeU.k(d);return d<10?(Math.round(d*10)/10).toLocaleString(TeeL.loc):String(Math.round(d));};
   let POS=position(); // où est le joueur : [latitude, longitude, heure], ou null
   const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
@@ -2298,16 +2298,16 @@ function pickCourse(){return new Promise(res=>{
   const sue=permise().then(oui=>oui&&lire());
   // la question : une fois l'accueil arrivé, jamais par-dessus la bienvenue, et une seule fois par ouverture
   const demander=()=>{if(!POS&&!lit&&!pk.hidden&&acc.hidden&&!demandee())lire();};
-  /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Découvrir), « Reprendre » au-dessus pendant une partie.
+  /* Accueil « La ligne » (lot du 21/12) : un trait vertical, deux mots posés dessus (Parcours, Mode d'emploi), « Reprendre » au-dessus pendant une partie.
      Rien n'est imposé : plus de golf proposé d'office. Une fois connecté, « Statistiques » (parties et statistiques, membre.js) vient sous Parcours (22/12). */
   let entre=0;try{localStorage.removeItem('tee.propose');}catch(_){} // entre : l'heure où l'accueil a fini d'arriver, 0 avant ; tee.propose : le golf gardé d'une ouverture à l'autre jusqu'au lot 172
   const membre=()=>{const p=COMPTES&&profilLocal();return !!p&&!p.anon;};
   /* le rond Profil, en haut : une silhouette ; connecté, l'initiale du membre. Il mène à « Se connecter », puis au compte (compte.js) */
   const prof=pk.querySelector('.profB'),silhouette=prof.firstElementChild;prof.hidden=!COMPTES;
   function profil(){const i=membre()&&[...(profilLocal().pseudo||'').trim()][0],b=document.createElement('b');b.textContent=(i||'').toLocaleUpperCase();prof.replaceChildren(i?b:silhouette);prof.setAttribute('aria-label',membre()?tt('Profil'):tt('Se connecter'));}
-  const DECOUVRIR=true; // la page Découvrir : beta/decouvrir.js, ouvrir()
-  const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Page Découvrir »
-  const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : Découvrir est le premier mot, jusqu'à ce qu'on ouvre une page
+  const DECOUVRIR=true; // « Mode d'emploi » : beta/decouvrir.js, ouvrir()
+  const montrer=()=>{try{return localStorage.getItem('tee.decouvrir')!=='0';}catch(_){return true;}}; // Réglages : « Mode d'emploi »
+  const premiere=()=>{try{return localStorage.getItem('tee.bienvenue')==='1';}catch(_){return false;}}; // la bienvenue vient de passer : « Mode d'emploi » est le premier mot, jusqu'à ce qu'on ouvre une page
   function partieEnCours(){const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];return rid?{id:rid,t:trouEnCours(rid)}:null;}
   /* Le golf de « Jouer » (27 déc.) : le plus proche, à moins de 30 km, avec sa distance. À 1,5 km près, on ne sait pas sur lequel on est : le dernier joué passe devant, puis un favori.
      Position inconnue : aucun, jamais un golf choisi à l'aveugle (lot 172). Une partie abandonnée ou terminée : aucun non plus, jusqu'à la prochaine ouverture (quittee). Tout se décide dans le téléphone. */
@@ -2323,7 +2323,7 @@ function pickCourse(){return new Promise(res=>{
   let drawH='',drawT=0;
   const draw=()=>{profil();
     if(pk.classList.contains('casc')){clearTimeout(drawT);drawT=setTimeout(()=>{if(!pk.classList.contains('busy'))draw();},120);return;}
-    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p,fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Découvrir'),aria:tt('Découvrir')},n++);let n=0;el.classList.add('hLi');
+    const r=partieEnCours(),p=r?null:propose(),nu=!r&&!p,fini=r?null:partieFinie(),dec=DECOUVRIR&&montrer(),d1=dec&&premiere(),motDec=()=>mot({act:'decouvrir',b:tt('Mode d’emploi'),aria:tt('Mode d’emploi')},n++);let n=0;el.classList.add('hLi');
     const H=(r?`<div class="hRp">${mot({g:r.id,b:tt('Reprendre'),s:`${COURSES[r.id].short} · ${tt('TROU')} ${r.t}`,aria:`${tt('Reprendre la partie, {0}, trou',COURSES[r.id].short)} ${r.t}`},n++)}`
         +`<button type="button" class="hAb hG" style="--d:${60*n}ms" data-x="${r.id}" aria-label="${tt('Abandonner la partie en cours ({0}, trou {1})',COURSES[r.id].short,r.t)}">${tt('Abandonner')}</button></div>`:'')
      +(p?`<div class="hJo"><div class="hNo hG" style="--d:0ms" aria-hidden="true"></div>${mot({g:p,neuf:1,b:ttc('accueil','Jouer'),aria:`${ttc('accueil','Jouer')}, ${COURSES[p].short}`},n++)}</div>`:'')
@@ -2362,7 +2362,7 @@ function pickCourse(){return new Promise(res=>{
   const noter=()=>{if(all.hidden)return;try{sessionStorage.setItem('tee.liste',JSON.stringify({q,o:[...ouvertes],y:pk.scrollTop}));}catch(_){}};
   const laissee=()=>{try{const g=JSON.parse(sessionStorage.getItem('tee.liste'));sessionStorage.removeItem('tee.liste');return g;}catch(_){return null;}};
   /* Transition A (21 déc.) : le mot touché remonte le long du trait et devient le titre de la page ; le trait reste ; une fois le point arrivé, pas avant, la liste sort du trait, ligne après ligne.
-     Toucher le titre (ou le retour du téléphone) : le mot redescend à sa place. La même règle servira à « Découvrir » et « Reprendre ». */
+     Toucher le titre (ou le retour du téléphone) : le mot redescend à sa place. La même règle sert à « Mode d'emploi » et « Reprendre ». */
   const motListe=()=>el.querySelector('[data-act="all"] .hT');
   function ouvrirListe(net){if(pk.classList.contains('all'))return;net=net===true; // net : tout de suite, sans faire monter le mot (nav.js)
     ouvrirPage(motListe(),net,()=>{const g=laissee(),r=net&&g;q=r?g.q:'';ouvertes.clear();if(r)g.o.forEach(k=>ouvertes.add(k));pk.classList.add('all');all.hidden=false;pk.scrollTop=0;draw();
@@ -2572,7 +2572,7 @@ function pickCourse(){return new Promise(res=>{
     if(m&&!avait&&!pk.classList.contains('all')&&!pk.classList.contains('casc'))arrivee(m);}
   const veille=new MutationObserver(compte);veille.observe(acc,{attributes:true,attributeFilter:['hidden']});
   addEventListener('tee:compte',compte);
-  addEventListener('tee:accueil',draw);       // Découvrir caché ou montré dans Réglages
+  addEventListener('tee:accueil',draw);       // « Mode d'emploi » caché ou montré dans Réglages
   addEventListener('tee:unite',draw);         // mètres ou yards changés dans Réglages : les distances de l'accueil suivent
   // de retour dans l'app (ouverture.js) : « Jouer » a pu revenir ; le joueur a bougé, ou vient de permettre la position dans les réglages de son téléphone
   const retour=async()=>{refaire();if(!(POS&&Date.now()-POS[2]<12e4)&&(ici||await permise()))lire();};
@@ -3767,12 +3767,12 @@ scoreEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.targ
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();quitter();softMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox(tt('Nouvelle partie'),`${ttn(n,'Abandonner la partie en cours (trou {0}, {n} coup) ?','Abandonner la partie en cours (trou {0}, {n} coups) ?',h)} ${lostTxt(G)}`,tt('Oui, abandonner'),go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
-/* B (19 déc.) · le style de la carte, dans le menu « ··· » : les quatre styles en vignettes ; toucher un style le met tout de suite */
+/* B (19 déc.) · le style de la carte, dans le menu « ··· » : les quatre styles en bandes, le même trou dans chacune ; toucher un style le met tout de suite */
 const stySh=document.getElementById('stySh');
 // les Règles de golf (regles.js) : demandées dès que la partie s'ouvre, pour être là sans réseau au milieu du parcours
 function ouvrirRegles(){noteOff();selectShot(-1);import('./regles.js').then(m=>m.ouvrir()).catch(()=>toast(tt('Les règles s’ouvriront au retour du réseau.')));}
 async function ouvrirStyles(){if(!CARTE)return;const {STYLES}=await import('./styles.js');const cur=CARTE.style;
-  stySh.querySelector('.styG').innerHTML=STYLES.map(s=>`<button type="button" class="styC" data-s="${s.id}" aria-pressed="${s.id===cur}"><span class="styI"><img src="img/styles/${s.id}.jpg" alt="" width="164" height="118"></span><b>${s.nom}</b></button>`).join('');
+  stySh.querySelector('.styG').innerHTML=STYLES.map(s=>`<button type="button" class="styC" data-s="${s.id}" aria-pressed="${s.id===cur}"><span class="styI"><img src="img/styles/${s.id}.jpg" alt="" width="79" height="180"></span><b>${s.nom}</b></button>`).join('');
   stySh.hidden=false;}
 function fermerStyles(){fermerFeuille(stySh);}
 stySh.onclick=e=>{const c=e.target.closest('.styC');if(c){fermerStyles();import('./styles.js').then(m=>m.choisirStyle(c.dataset.s));return;}if(e.target===stySh||e.target.closest('.styX'))fermerStyles();};

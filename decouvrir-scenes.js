@@ -200,7 +200,7 @@ SCENES.regles=()=>{const L=LIEUX(),B=L[3],F=B.s[0],V=vue(m15(-8,292),1.62,W/2,12
       g.globalAlpha=borne(al);mot(x,H+32,[tt('Règles'),B.mot,F.mot][n],{s:15,w:600,f:'sf'});[tuiles,liste,fiche][n](H,n?t>6.7:t>4);g.globalAlpha=1;});
     doigt(t,[{t:1.1,x:W-29,y:27},{t:4,x:16+w2+10+w2/2,y:HAUT-290+52+56+24},{t:6.7,x:110,y:HAUT-232+69}]);}};};
 // le même endroit dessiné des quatre façons : un trait passe, et le dessin change derrière lui
-SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
+SCENES.style=()=>{const S=[['sauge',tt('Sauge')],['carnet',tt('Carnet')],['lisere',tt('Liseré')],['talus',tt('Talus')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
   return {h:PETIT,T,fixe:P+1.2,alt:tt('Le même trou dessiné dans les quatre styles, l’un après l’autre.'),
   dessin(t){const i=Math.floor(t/P)%4,k=va(t%P,.0,1.5),z=1.07+.05*Math.sin(t/T*2*Math.PI),g=toile(),im=j=>{if(!I[j].naturalWidth)return;const w=W*z,q=287*z;g.drawImage(I[j],(W-w)/2,(h-q)/2,w,q);};
     const sens=i%2,x=W*(sens?1-k:k),p=(i+3)%4;cadre(0,0,W,h,()=>im(p));cadre(sens?x:0,0,sens?W-x:x,h,()=>im(i));if(k<1)filet(x-.75,0,1.5,1,IK,h);
@@ -212,10 +212,10 @@ SCENES.devenir=()=>{const M='nora@exemple.fr',C='481926',T=13;
   dessin(t){const x=suite(t,[[3.5,0],[4.2,1],[6.9,1],[7.6,2],[11.6,2],[12.6,0]]),g=toile(),vu=(i,f)=>{if(Math.abs(x-i)>=1)return;g.save();g.translate((i-x)*W,0);f();g.restore();},bat=t%1<.55;
     vu(0,()=>{const n0=t>11.6?0:Math.max(0,Math.min(M.length,Math.floor((t-.8)/.1))),s=M.slice(0,n0);titre(74,tt('Ton e-mail'));arrondi(18,112,W-36,52,BT,AC,18,1.5);const l=mot(32,143,s,{s:14});if(bat&&t<3.4)filet(33+l,128,1.4,1,AC,20);valider(18,176,W-36,50,tt('Recevoir le code'),va(t,3.1,3.2)*(1-va(t,3.35,3.5)));});
     vu(1,()=>{titre(74,tt('Code envoyé'));[...C].forEach((q,i)=>{const X=18+i*48,k=ressort(t,4.6+i*.26,.4),ici=t>4.5&&t<4.6+i*.26&&(i===0||t>=4.6+(i-1)*.26);arrondi(X,112,40,52,BT,ici?AC:null,12,ici?1.5:0);if(k>0&&t<11.6)cadre(X,113,40,50,()=>mot(X+20,145+(1-k)*26,q,{s:19,w:600,m:1}));});});
-    // l'accueil : les boutons sur le fil, « Jouer » à l'encre, les autres clairs ; « Statistiques » sort du trait entre « Parcours » et « Découvrir »
+    // l'accueil : les boutons sur le fil, « Jouer » à l'encre, les autres clairs ; « Statistiques » sort du trait entre « Parcours » et « Mode d'emploi »
     vu(2,()=>{const k=va(t,8,9.1),Y=[68,128,188,248],w=ressort(t,8.9,.6),X=52,L=W-X-18,H=44,
         bouton=(y,n0,un)=>{if(un)arrondi(X,y-H/2,L,H,IK,null,H/2,0);else ombre(()=>arrondi(X,y-H/2,L,H,BT,null,H/2,0));mot(X+L/2,y+5.5,n0,{s:16,w:600,f:'sf',col:un?'#fffdf6':IK,m:1});};
-      filet(30,0,1,1,IK,PETIT);[[Y[0],ttc('accueil','Jouer'),1],[Y[1],tt('Parcours'),0],[mix(Y[2],Y[3],k),tt('Découvrir'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,un);});
+      filet(30,0,1,1,IK,PETIT);[[Y[0],ttc('accueil','Jouer'),1],[Y[1],tt('Parcours'),0],[mix(Y[2],Y[3],k),tt('Mode d’emploi'),0]].forEach(([y,n0,un])=>{rond(30.5,y,un?4.6:3.6,un?AC:PP,un?null:IK,1.1);bouton(y,n0,un);});
       if(w>0&&t<12.6){rond(30.5,Y[2],3.6*w,PP,IK,1.1);cadre(X-10,Y[2]-H/2-10,(L+20)*Math.min(1,w),H+20,()=>bouton(Y[2],tt('Statistiques'),0));}});
     doigt(t,[{t:3.1,x:158,y:201}]);}};};
 // le champ et le bouton des pages du compte, comme dans l'app : coins ronds, lettres des titres. Le champ et les cases du code sont crème, celui où l'on écrit cerclé de vermillon (lot 162) : à côté du titre cerclé d'encre, un champ au trait d'encre passait pour un second titre
