@@ -228,8 +228,8 @@ TEXTES={
    '<b>El tipo de cuenta</b> (miembro o colaborador).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
    '<b>Una llave de acceso Face ID / Touch ID</b>, si la activa en la versión web. Su rostro o su huella nunca salen de su teléfono: el servidor solo guarda una clave pública, inservible por sí sola.',
- "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
-   '<b>Sus vueltas</b>: el campo, el color de salida, las horas de inicio y de fin, el resultado de cada hoyo y, para cada golpe, la hora, el palo, la distancia y el lugar donde se detuvo la bola.',
+ "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance, l'endroit où la balle s'est arrêtée et si vous étiez sur le golf.":
+   '<b>Sus vueltas</b>: el campo, el color de salida, las horas de inicio y de fin, el resultado de cada hoyo y, para cada golpe, la hora, el palo, la distancia, el lugar donde se detuvo la bola y si usted estaba en el campo.',
  "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
    '<b>Sus mensajes de «Informar de un problema»</b>, con el campo abierto, la versión de la app y la del sistema del teléfono. Solo los lee el editor de la app.',
  '<b>Votre demande pour devenir contributeur</b>, si vous en faites une.':

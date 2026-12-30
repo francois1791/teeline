@@ -222,8 +222,8 @@ TEXTES={
    '<b>The account type</b> (member or contributor).',
  "<b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.":
    '<b>A Face ID / Touch ID passkey</b>, if you turn it on in the web version. Your face or fingerprint never leaves your phone: the server only keeps a public key, which is useless on its own.',
- "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance et l'endroit où la balle s'est arrêtée.":
-   '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance and where the ball came to rest.',
+ "<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l'heure, le club, la distance, l'endroit où la balle s'est arrêtée et si vous étiez sur le golf.":
+   '<b>Your rounds</b>: the course, the tee colour, the start and end times, the score on each hole and, for each shot, the time, the club, the distance, where the ball came to rest and whether you were at the course.',
  "<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l'app et celle du système du téléphone. Ils sont lus seulement par l'éditeur de l'app.":
    '<b>Your “Report a problem” messages</b>, with the course that was open, the app version and the phone’s system version. They are read only by the app’s publisher.',
  '<b>Votre demande pour devenir contributeur</b>, si vous en faites une.':
