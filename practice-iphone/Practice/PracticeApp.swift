@@ -20,6 +20,7 @@ private extension Color {
 
 struct Ecran: View {
     @ObservedObject var e: Enregistrement
+    @State private var pret = false     // « Terminer » est à la place de « Commencer » : un double appui a arrêté une séance au bout d'une seconde, le 30 décembre
 
     var body: some View {
         VStack(spacing: 0) {
@@ -74,8 +75,9 @@ struct Ecran: View {
             Spacer()
             if let p = e.probleme { Text(p).font(.callout).foregroundStyle(.red) }
             Text("Verrouille l'iPhone et mets-le dans ta poche avant \(e.poche).").font(.callout).multilineTextAlignment(.center).padding(.bottom, 20)
-            bouton("Terminer") { e.terminer() }
+            bouton("Terminer") { e.terminer() }.disabled(!pret).opacity(pret ? 1 : 0.3)
         }
+        .task(id: e.debut) { pret = false; try? await Task.sleep(for: .seconds(4)); pret = true }
     }
 
     // MARK: Après
