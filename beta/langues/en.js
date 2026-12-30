@@ -61,6 +61,7 @@ TeeL.dico('en', {
 'Copier l’adresse': 'Copy the address',
 'Adresse copiée': 'Address copied',
 'Trou fini, un coup oublié ? Touche la carte là où était ta balle.': 'Hole finished but forgot a shot? Tap the map where your ball was.',
+'Hors du golf, tu peux jouer aussi : touche la carte pour poser ta balle, puis glisse le bouton.': 'You can also play away from the course: tap the map to place your ball, then slide the button.',
 'Retour à la partie, pour corriger un trou': 'Back to the round, to correct a hole',
 'Vent': 'Wind',
 'Nuit': 'Dusk',

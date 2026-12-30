@@ -64,6 +64,7 @@ TeeL.dico('es', {
 'Copier l’adresse': 'Copiar la dirección',
 'Adresse copiée': 'Dirección copiada',
 'Trou fini, un coup oublié ? Touche la carte là où était ta balle.': '¿Hoyo terminado y un golpe olvidado? Toca el mapa donde estaba tu bola.',
+'Hors du golf, tu peux jouer aussi : touche la carte pour poser ta balle, puis glisse le bouton.': 'También puedes jugar fuera del campo: toca el mapa para colocar tu bola y desliza el botón.',
 'Retour à la partie, pour corriger un trou': 'Volver a la vuelta, para corregir un hoyo',
 'Vent': 'Viento',
 'Nuit': 'Noche',

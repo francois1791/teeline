@@ -72,15 +72,17 @@ html:root body .home .hDec .dSom.la{visibility:visible;translate:0 0}html:root b
    monte à l'ouverture (monter), sinon elle est déjà là. Rend {monter, arreter} */
 export function suivre(pk,d,{calme,ligne,monte}){
   preparer();const q=s=>d.querySelector(s),piste=q('.dPiste'),scene=q('.dEcran'),cv=q('canvas'),x=cv.getContext('2d'),mots=q('.dMots'),bi=q('.dBi'),som=q('.dSom'),pt=q('.hTi .hPt'),[pBtn,pPt]=d.querySelectorAll('.dPrise'),QUAND=MOTS();
-  let W,H,dp,e,tS,Y0,Zt,S; // la largeur et la hauteur, la finesse de l'écran, l'échelle des panneaux (dessinés pour 317), le haut de la page, la balle du titre, la place des mots, les vues
+  let Lp,W,H,dp,e,tS,Y0,Zt,S; // la largeur de la page, celle de la feuille et la hauteur, la finesse de l'écran, l'échelle des panneaux (dessinés pour 317), le haut de la page, la balle du titre, la place des mots, les vues
   let u=0,vise=0,prec=0,der=-1,libre=null,point=null,tenu=0,pris=null,arr=monte?0:1,vif=true,im=0,by=null;
   const ec=(v,p)=>{const X=(p[0]-v.p[0])*v.z,Y=(p[1]-v.p[1])*v.z,C=Math.cos(v.r),Q=Math.sin(v.r);return [v.cx+X*C-Y*Q,v.cy+X*Q+Y*C];};
   const haut=()=>PAS*H,bout=()=>FIN*PAS*H;
 
-  function mesurer(){W=d.clientWidth;H=pk.clientHeight;dp=Math.min(3,window.devicePixelRatio||1);e=W/317;cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);cv.style.width=W+'px';cv.style.height=H+'px';
+  function mesurer(){Lp=d.clientWidth;H=pk.clientHeight;dp=Math.min(3,window.devicePixelRatio||1);
     scene.style.height=H+'px';piste.style.height=bout()+H+'px';tS=pk.querySelector('.hHd').offsetTop;Y0=tS+102;
     piste.style.marginTop='0';piste.style.marginTop=-piste.offsetTop+'px'; // la carte commence en haut de la page, sous le titre
     const top=tS+54;Zt=top+Math.max(...[...mots.children].map(m=>m.offsetHeight))+16;mots.style.height=Zt-top-6+'px';
+    // dans une fenêtre d'ordinateur peu haute, la feuille se resserre comme un petit téléphone : sinon les panneaux du bas prennent la place de la carte. Sur un téléphone, toute la largeur
+    W=Lp<pk.clientWidth?Math.min(Lp,Math.max(220,Math.round((H-Zt)*.81))):Lp;e=W/317;cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);cv.style.width=W+'px';cv.style.height=H+'px';
     const h=Math.max(90,H-150*e-Zt),cx=W/2,cy=Zt+h*.5,V=(p,z,r=0,y=cy)=>({p,z,r,cx,cy:y});
     S={h,loin:V(pl([330000,-520000]),W/2940000,ANGLE,Zt+(H-Zt)*.5),pres:V(mix(MOI,PHARE.p,.5),W/21000,ANGLE,Zt+(H-153*e-Zt)*.5),plan:V(pl([0,6]),Math.min(W*.92/1090,h/760),ANGLE,Zt+(H-163*e-Zt)*.5),
       trou:V([-6,N*.5],Math.max(.1,(h-92)/N),0,cy+24),coup:V([0,0],h/62),arc:V([2,(B1[1]+N)/2+4],Math.max(.2,(h-84)/(N-B1[1]+22)),0,cy+22),green:V(mix(B2,PIN,.5),h/27,0,cy+8)};}
@@ -108,7 +110,7 @@ export function suivre(pk,d,{calme,ligne,monte}){
     sur(x);x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H); // au-dessus de la feuille rien n'est peint : le trait de la page se voit, et la corde du retour au pouce avec lui
     const top=mix(mix(H,H*.6,arr),Zt,va(u,.05,.9));x.fillStyle=PP;x.fillRect(0,top,W,H-top);
     let v=passe(S.loin,S.pres,va(u,1.35,2.15));
-    if(u>3)v=passe(S.pres,S.plan,va(u,3.05,3.75));if(u>5.3)v=passe(S.plan,S.trou,va(u,5.4,6.35));if(u>7.4)v=passe(S.trou,S.coup,va(u,7.45,7.95));
+    if(u>3)v=passe(S.pres,S.plan,va(u,3.02,3.5));if(u>5.3)v=passe(S.plan,S.trou,va(u,5.4,6.35));if(u>7.4)v=passe(S.trou,S.coup,va(u,7.45,7.95));
     const f1=va(u,8.05,9.05,k=>1-(1-k)**1.4),f2=va(u,14.05,15,k=>1-(1-k)**1.4),aB1={...S.coup,p:B1};
     if(f1>0)v={...S.coup,p:mix(DEP,B1,f1)};if(u>11.4)v=passe(aB1,S.arc,va(u,11.5,12.05));if(u>13.4)v=passe(S.arc,aB1,va(u,13.45,13.95));
     if(f2>0){const a={...S.coup,p:mix(B1,B2,f2)};v=passe(a,{...S.green,p:mix(a.p,S.green.p,va(u,14.7,15.1))},va(u,14.6,15.15));}
@@ -121,7 +123,7 @@ export function suivre(pk,d,{calme,ligne,monte}){
       joueur(me,t,1.1*go);b=P(PHARE.p);}
     /* préparer : les dix-huit trous */
     const ko=1-va(u,5.45,5.8);if(u>3.2&&ko>0)TROUS.forEach((l,i)=>{const k=ressort(u,3.35+i*.045,.4)*ko;if(k<=0)return;const Q=l.map(P),on=i===14;for(let j=1;j<Q.length;j++)trait(Q[j-1],Q[j],Math.min(1,k),{e:1.3});const f=Q.at(-1);rond(...f,8.4*k,on?IK:PP,IK,1);if(k>.6)mot(f[0],f[1]+3.4,i+1,{s:9.5,w:600,m:1,col:on?PP:IK});});
-    if(u>3)b=mix(P(PHARE.p),P(DEP),va(u,3.05,3.75));
+    if(u>3)b=mix(P(PHARE.p),P(DEP),va(u,3.02,3.5));
     /* sur le trou */
     const tr=va(u,5.75,6.2);
     if(tr>0){const a=P(DEP),f=P(PIN),p1=P(B1),p2=P(B2);
@@ -144,13 +146,13 @@ export function suivre(pk,d,{calme,ligne,monte}){
     /* au départ de la page, la balle quitte le titre et descend le long du trait jusqu'au golf */
     if(u>0&&u<5.9&&b){const k=va(u,0,.95,entre1),o=[30.5,Y0],c=[30.5,mix(Y0,b[1],.9)];bille(k<1?mix(mix(o,c,k),mix(c,b,k),k):b,mix(4.5,6.4,va(u,5.2,5.9)));}
     if(top<H){x.fillStyle=IK;x.fillRect(0,Math.round(top),W,1);if(W<pk.clientWidth){x.fillRect(0,top,1,H);x.fillRect(W-1,top,1,H);}} // sur un écran large, la page est une colonne : la feuille a ses deux bords
-    /* le bas de l'écran : ce que l'app montre vraiment à ce moment */
+    /* le bas de l'écran : ce que l'app montre vraiment à ce moment. Un panneau monte quand l'autre finit de descendre : jamais une moitié d'écran vide, où que la page s'arrête */
     x.save();x.beginPath();x.rect(0,top,W,H);x.clip();
     bas(va(u,1.85,2.2)*(1-va(u,3.05,3.35)),153,()=>{boite(0,0,317,160,PP);filet(0,0,317);PRES.forEach((g,i)=>{const Y=1+i*51,ap=i?0:va(u,2.7,2.9),li=(fd,a,c)=>{boite(0,Y,317,51,fd);rond(24,Y+25,3.8,g===PHARE?AC:IK,fd===IK?PP:null,.8);mot(40,Y+31,g.n,{s:17,w:600,col:a});mot(299,Y+30,`${TeeL.dec(TeeU.k(g.d).toFixed(1))} ${TeeU.uk}`,{s:12,r:1,col:c});};li(PP,IK,MU);if(i<2)filet(18,Y+50,281,1,LN);if(ap>0)cadre(0,Y,317*ap,51,()=>li(IK,PP,PP));});});
-    bas(va(u,3.75,4.1)*(1-va(u,5.35,5.65)),163,()=>{boite(0,0,317,170,PP);filet(0,0,317);capsule(18,12,281,36,NB,0);capsule(18,55,281,44,REP,ressort(u,4.55,.3),(X,i,[c,n])=>{rond(X,70,5.6,c,IK,.9);mot(X,92,n,{s:n.length>8?9.5:10.5,f:'sf',m:1});},16);bouton(18,107,281,44,ttc('lancer','Départ'),{appui:va(u,5.1,5.15)*(1-va(u,5.25,5.3))});
+    bas(va(u,3.15,3.5)*(1-va(u,5.32,5.6)),163,()=>{boite(0,0,317,170,PP);filet(0,0,317);capsule(18,12,281,36,NB,0);capsule(18,55,281,44,REP,ressort(u,4.55,.3),(X,i,[c,n])=>{rond(X,70,5.6,c,IK,.9);mot(X,92,n,{s:n.length>8?9.5:10.5,f:'sf',m:1});},16);bouton(18,107,281,44,ttc('lancer','Départ'),{appui:va(u,5.1,5.15)*(1-va(u,5.25,5.3))});
       doigt(u,[{t:4.5,h:.08,x:18+281*.375,y:77},{t:5.1,h:.1,x:158,y:129}]);});
-    if(tr>0){x.save();x.translate(0,top);x.scale(e,e);etiquette(12,12,DE,va(u,6.1,6.45,sort));x.restore();}
-    const jeu=va(u,6,6.35)*(1-va(u,17.85,18.1));
+    if(tr>0){x.save();x.translate(0,top);x.scale(e,e);etiquette(12,12,DE,va(u,5.8,6.15,sort));x.restore();}
+    const jeu=va(u,5.42,5.8)*(1-va(u,17.85,18.1));
     if(jeu>0){const w1=va(u,8.75,9.7,entre1),w2=va(u,14.75,15.45,entre1),n0=rd(N),n1=rd(dist(B1,PIN)),n2=rd(dist(B2,PIN)),val=w2>0?mix(n1,n2,w2):mix(n0,n1,w1),g1=va(u,10,10.7,droit)*(1-va(u,11.3,11.5)),pr=va(u,15.05,15.4),g2=va(u,15.6,16.1,droit)*(1-va(u,16.2,16.4)),g3=va(u,17.1,17.7,droit),an=u<14?va(u,10.7,10.85)*(1-va(u,11.25,11.35)):0;
       bas(jeu,150,()=>{panneau(0,150,u>16.45?mix(n2,0,va(u,16.45,16.95)):val,TeeU.u,{gl:pr>.5?g2-g3:g1,pres:pr,annule:an,reste:1-va(u,10.8,11.3,droit),tab:TB(u>16.1?2:u>10.7?1:0),T:TX});
         if(!tenu)doigt(u,[{t:9.98,h:.76,par:[[10,[43,101]],[10.7,[274,101]]],e:droit},{t:15.58,h:.56,par:[[15.6,[158,101]],[16.1,[274,101]]],e:droit},{t:17.08,h:.66,par:[[17.1,[158,101]],[17.7,[43,101]]],e:droit}]);});}
@@ -194,7 +196,7 @@ export function suivre(pk,d,{calme,ligne,monte}){
   const liste=()=>{u=vise=FIN;pk.scrollTop=q('.dCh').getBoundingClientRect().top+pk.scrollTop-tS-61;q('.dU').focus({preventScroll:true});};
   som.onclick=q('.dTous').onclick=liste;
 
-  const taille=()=>{if(!vif||!d.clientWidth||d.clientWidth===W&&pk.clientHeight===H)return;const p=vise,av=bout()+H,st=pk.scrollTop;mesurer();der=-1;if(st>0)pk.scrollTop=p<FIN?p*haut():st+bout()+H-av;};
+  const taille=()=>{if(!vif||!d.clientWidth||d.clientWidth===Lp&&pk.clientHeight===H)return;const p=vise,av=bout()+H,st=pk.scrollTop;mesurer();der=-1;if(st>0)pk.scrollTop=p<FIN?p*haut():st+bout()+H-av;};
   mesurer();addEventListener('resize',taille);if(arr===1)dessin(0);textes();im=requestAnimationFrame(n=>{prec=n;tour(n);});
   return {
     monter(apres,ms=760){const t0=performance.now()+apres,pas=n=>{if(!vif||arr>=1)return;arr=va(n,t0,t0+ms);der=-1;if(arr<1)requestAnimationFrame(pas);};requestAnimationFrame(pas);},
