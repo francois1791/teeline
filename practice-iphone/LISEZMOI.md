@@ -28,7 +28,7 @@ Première fois : le nouvel identifiant est inscrit au compte Apple Developer, d'
 
 ```
 xcrun devicectl device copy from --device <iPhone> --domain-type appDataContainer --domain-identifier fr.fls.practice.essai --source Documents --destination <dossier neuf>
-python3 practice-iphone/outils/comparer.py <poche-…> <seance-… de la montre>
+python3 practice-iphone/outils/comparer.py <poche-…> <seance-… de la montre> --regler --details details.csv
 ```
 
 ## La première séance (environ 25 minutes)
