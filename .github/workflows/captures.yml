@@ -15,8 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { langue: fr, m: macos-26 }
-          - { langue: en, m: macos-26 }
           - { langue: fr, m: macos-15 }
           - { langue: en, m: macos-15 }
     steps:
@@ -42,5 +40,8 @@ jobs:
           npm ci --no-audit --no-fund && npm i --no-audit --no-fund --no-save playwright@1.56 && npx playwright install chromium | tail -1
           TAILLE=440x956 INSETS=62,0,34,0 NATIF=1 node captures.mjs --langues ${{ matrix.langue }} --echelle 3 --sortie "$RUNNER_TEMP/photos" | cut -c1-300
           ls -la "$RUNNER_TEMP/photos/${{ matrix.langue }}"
-      - uses: actions/upload-artifact@v4
-        with: { name: 'photos-${{ matrix.langue }}-${{ matrix.m }}', path: '${{ runner.temp }}/photos/${{ matrix.langue }}/*.png', retention-days: 5 }
+      - name: Sortir les photos dans le journal
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/photos/${{ matrix.langue }}"
+          for f in *.png *.jpg; do [ -f "$f" ] && base64 -i "$f" | tr -d '\n' | fold -w 30000 | sed "s/^/B64 $f /"; echo; done

@@ -186,7 +186,7 @@ for (const lg of LANGUES) {
     if (!E.premiere) await ctx.addInitScript(() => { try { if (!localStorage.getItem('tee.bienvenue')) localStorage.setItem('tee.bienvenue', '2'); sessionStorage.setItem('tee.lance', '1'); sessionStorage.setItem('tee.suite', '1'); } catch (e) {} });
     if (E.compte) await ctx.addInitScript(u => { try { if (!localStorage.getItem('tee.test.vu')) { localStorage.setItem('tee.test.vu', '1'); localStorage.setItem('tee.test.session', JSON.stringify({ user: u })); } } catch (e) {} }, faux.utilisateur(E.compte));
     if (E.memoire) await ctx.addInitScript(m => { try { if (!localStorage.getItem('tee.test.mem')) { localStorage.setItem('tee.test.mem', '1'); for (const [k, v] of Object.entries(m)) localStorage.setItem(k, v); } } catch (e) {} }, E.memoire);
-    const page = await (async()=>{const pg=await ctx.newPage();pg.setDefaultTimeout(14000);const c=await ctx.newCDPSession(pg);const [top,right,bottom,left]=process.env.INSETS.split(',').map(Number);await c.send('Emulation.setSafeAreaInsetsOverride',{insets:{top,right,bottom,left}});return pg;})(), erreurs = [];
+    const page = await (async()=>{const pg=await ctx.newPage();pg.setDefaultTimeout(60000);const c=await ctx.newCDPSession(pg);const [top,right,bottom,left]=process.env.INSETS.split(',').map(Number);await c.send('Emulation.setSafeAreaInsetsOverride',{insets:{top,right,bottom,left}});return pg;})(), erreurs = [];
     page.on('pageerror', e => erreurs.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !BRUIT.test(m.text())) erreurs.push('[console] ' + m.text()); });
     let heure = MAINTENANT;
@@ -196,11 +196,11 @@ for (const lg of LANGUES) {
       attendre: ms => page.waitForTimeout(ms),
       // l'heure avance à la main (l'heure de la page est fixe, pour des écrans identiques d'un passage à l'autre)
       async avancer(ms) { heure += ms; faux.maintenant = heure; await ctx.clock.setFixedTime(heure); },
-      async accueil() { await page.goto(ADRESSE + CHEMIN); await page.locator('#pickList .hL').first().waitFor({ state: 'visible', timeout: 30000 }); await page.waitForTimeout(500); },
-      async parcours(id, plus = '') { await page.goto(`${ADRESSE}${CHEMIN}?golf=${id}${plus}`); await page.waitForFunction(() => document.body.classList.contains('menu'), null, { timeout: 90000 }); await page.locator('#start:visible, #resume:visible').first().waitFor({ state: 'visible' });
-        await page.waitForFunction(() => !document.getElementById('load'), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(900); },
+      async accueil() { await page.goto(ADRESSE + CHEMIN); await page.locator('#pickList .hL').first().waitFor({ state: 'visible', timeout: 150000 }); await page.waitForTimeout(500); },
+      async parcours(id, plus = '') { await page.goto(`${ADRESSE}${CHEMIN}?golf=${id}${plus}`); await page.waitForFunction(() => document.body.classList.contains('menu'), null, { timeout: 200000 }); await page.locator('#start:visible, #resume:visible').first().waitFor({ state: 'visible' });
+        await page.waitForFunction(() => !document.getElementById('load'), null, { timeout: 150000 }).catch(() => {}); await page.waitForTimeout(900); },
       async partie({ trous = null, premier = 1 } = {}) { if (trous) await page.locator(`#mTab [data-nb="${trous}"]`).click(); if (premier !== 1) await page.locator(`#mTab [data-st="${premier}"]`).click();
-        await page.locator('#start').click(); await page.waitForFunction(() => document.body.classList.contains('game'), null, { timeout: 30000 }); await page.locator('#ball').waitFor({ state: 'visible' }); await page.waitForTimeout(700); },
+        await page.locator('#start').click(); await page.waitForFunction(() => document.body.classList.contains('game'), null, { timeout: 150000 }); await page.locator('#ball').waitFor({ state: 'visible' }); await page.waitForTimeout(700); },
       // GPS : le joueur à « s » mètres du départ du trou n (négatif : depuis le drapeau), « o » mètres sur le côté
       async gps(id, n, s, o = 0, precision = 4) { await ctx.setGeolocation({ ...latLon(id, surTrou(id, n, s, o)), accuracy: precision }); await page.waitForTimeout(350); },
       async gpsLibre(latitude, longitude, precision = 4) { await ctx.setGeolocation({ latitude, longitude, accuracy: precision }); await page.waitForTimeout(350); },
