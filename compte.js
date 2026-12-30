@@ -9,7 +9,7 @@ import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {CLUB,court,peutChoisirClub,monSac,choisirSac,profilLocal,setProfilLocal} from './clubs.js';
 import {survolActif,choisirSurvol} from './styles.js';
 import {lancement,lance} from './ouverture.js';
-import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,couper,bout,PETITE,RENTRE,RESTE,enMain,premier} from './fil.js';
+import {DOUX,calme,attends,sortir,rentrer,passe,entete,duree,place,copie,mener,porter,pousser,replier,couper,bout,nu,PETITE,RENTRE,RESTE,enMain,premier} from './fil.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -348,7 +348,7 @@ async function accueillir(){
 }
 
 /* Ouvrir, fermer : l'accueil et les réglages glissent ensemble le long du trait, comme un seul ruban ; le trait et l'en-tête ne bougent pas.
-   entre : les réglages arrivent (l'accueil sort par le bas), puis la flèche pousse au bout du trait ; sinon la flèche rentre et l'accueil remonte. */
+   entre : les réglages arrivent (l'accueil sort par le bas) et le logo devient la flèche, au bout du trait ; sinon la flèche redevient le logo et l'accueil remonte. */
 let gl=0,ruban=[];
 function glisser(entre,fin){
   const a=$('acc'),pk=$('pick'),pg=a.firstElementChild,f=$('accFen'),n=++gl;ruban.forEach(x=>x.cancel());ruban=[];while($('accX').children.length>1)$('accX').firstElementChild.remove();a.querySelectorAll('.jum').forEach(e=>e.remove());
@@ -375,8 +375,10 @@ function glisser(entre,fin){
   const pied=f.querySelector('.accPied.bas');if(pied){ruban.push(pied.animate([{transform:de(D)},{transform:de(0)}],entre?O:{...O,direction:'reverse',easing:'cubic-bezier(.8,0,.5,1)'}));
     const B=[{opacity:0,transform:de(48)},{opacity:1,transform:'none'}];if(entre||!enMain())[...pied.children].forEach((e,k)=>ruban.push(entre?e.animate(B,{duration:560,delay:520+k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}):e.animate([...B].reverse(),{duration:240,delay:k*25,easing:'ease-in',fill:'forwards'})));}
   const C=PETITE.coupe();let k=null;
-  if(entre){ruban.push(...pousser(pg,900));tic(960);if(C){k=couper(pg,C);PETITE.rentrer().then(()=>k.cancel());}}else PETITE.ressortir({delai:560,si:()=>n===gl,debut:C=>{k=couper(pg,C);}}).then(()=>k&&k.cancel());
-  if(!entre)ruban.push(...replier(pg),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
+  if(entre){ruban.push(...(nu(pg)?pousser(pg,200):pousser(pg,0,{fil:720}))); // le logo devient le bouton retour pendant que les deux ronds deviennent la croix ; le trait monte jusqu'à lui une fois la petite carte rentrée
+    tic(960);if(C){k=couper(pg,C);PETITE.rentrer().then(()=>k.cancel());}}else PETITE.ressortir({delai:560,si:()=>n===gl,debut:C=>{k=couper(pg,C);}}).then(()=>k&&k.cancel());
+  const sous=pk.classList.contains('all')&&[...pk.querySelectorAll('.hAll')].find(e=>!e.hidden)?.querySelector('.filR');if(sous)ruban.push(sous.animate([{visibility:'hidden'},{visibility:'hidden'}],{duration:1e5})); // ouverts par-dessus Découvrir ou la liste : un seul rond, celui des réglages, qui ne bouge pas
+  if(!entre)ruban.push(...replier(pg,0,{lent:true}),...(enMain()?rentrer(lignes()):[])); // le pouce les a déjà rentrées
   setTimeout(()=>{if(n!==gl)return;fin();ruban.forEach(x=>x.cancel());ruban=[];ico.remove();jum.remove();a.classList.remove('glis');pk.classList.remove('glis');if(!entre&&window.teeTic)teeTic();},1010);}
 // connecté : « Se connecter » devient la page du compte ; depuis la bienvenue, on entre dans l'app ; ouverte depuis Découvrir, la page rend l'écran d'où l'on vient
 function entre(){msg='';if(bv){accueillir();return;}if(garde){const c=garde.cours;poserGarde(null);msg=c?tt('Ta partie est gardée.'):tt('Ta partie est rangée dans tes statistiques.');good=true;}else if(direct){fermer();return;}view='moi';direct=false;}
