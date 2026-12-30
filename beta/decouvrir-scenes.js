@@ -200,7 +200,7 @@ SCENES.regles=()=>{const L=LIEUX(),B=L[3],F=B.s[0],V=vue(m15(-8,292),1.62,W/2,12
       g.globalAlpha=borne(al);mot(x,H+32,[tt('Règles'),B.mot,F.mot][n],{s:15,w:600,f:'sf'});[tuiles,liste,fiche][n](H,n?t>6.7:t>4);g.globalAlpha=1;});
     doigt(t,[{t:1.1,x:W-29,y:27},{t:4,x:16+w2+10+w2/2,y:HAUT-290+52+56+24},{t:6.7,x:110,y:HAUT-232+69}]);}};};
 // le même endroit dessiné des quatre façons : un trait passe, et le dessin change derrière lui
-SCENES.style=()=>{const S=[['sauge',tt('Sauge complet')],['carnet',tt('Carnet de parcours')],['lisere',tt('Liseré aquarelle')],['talus',tt('Talus et lèvres')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
+SCENES.style=()=>{const S=[['sauge',tt('Sauge')],['carnet',tt('Carnet')],['lisere',tt('Liseré')],['talus',tt('Talus')]],h=PETIT-58,P=2.7,T=P*4,I=S.map(([k])=>{const i=new Image();i.src=`${IMG}style-${k}.jpg`;return i;});
   return {h:PETIT,T,fixe:P+1.2,alt:tt('Le même trou dessiné dans les quatre styles, l’un après l’autre.'),
   dessin(t){const i=Math.floor(t/P)%4,k=va(t%P,.0,1.5),z=1.07+.05*Math.sin(t/T*2*Math.PI),g=toile(),im=j=>{if(!I[j].naturalWidth)return;const w=W*z,q=287*z;g.drawImage(I[j],(W-w)/2,(h-q)/2,w,q);};
     const sens=i%2,x=W*(sens?1-k:k),p=(i+3)%4;cadre(0,0,W,h,()=>im(p));cadre(sens?x:0,0,sens?W-x:x,h,()=>im(i));if(k<1)filet(x-.75,0,1.5,1,IK,h);
