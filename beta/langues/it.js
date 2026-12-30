@@ -513,10 +513,10 @@ TeeL.dico('it', {
 'Records': 'Record',
 
 /* ---------- styles.js · styles de carte ---------- */
-'Sauge complet': 'Salvia completo',
-'Carnet de parcours': 'Libretto del campo',
-'Liseré aquarelle': 'Bordo acquerello',
-'Talus et lèvres': 'Scarpate e labbri',
+'Sauge': 'Salvia',
+'Carnet': 'Carnet',
+'Liseré': 'Bordo',
+'Talus': 'Pendii',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
 'noir': 'nera',
