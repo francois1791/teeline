@@ -18,7 +18,7 @@ export const ECRANS = [
     await S.$('#accMl').click(); await S.$('#accMail').waitFor(); await S.attendre(300);
     await S.photo('bienvenue-e-mail', 'Bienvenue : continuer avec un e-mail');
     await S.$('#accFil').click(); await S.$('#accSans').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.attendre(400);
-    await S.photo('accueil-premier', 'Accueil, la première fois : Découvrir d’abord');
+    await S.photo('accueil-premier', 'Accueil, la première fois : Mode d’emploi d’abord');
   } },
 
   { id: 'accueil', titre: 'Accueil', gps: false, async jouer(S) {
@@ -43,35 +43,35 @@ export const ECRANS = [
 
   { id: 'decouvrir', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
-    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
-    await S.photo('decouvrir', 'Découvrir : les catégories, toutes ouvertes');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dCh').first().waitFor(); await S.attendre(1300);
+    await S.photo('decouvrir', 'Mode d’emploi : le haut de la page');
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
-    await S.photo('decouvrir-sujet', 'Découvrir : un sujet ouvert, sa scène et son texte');
+    await S.photo('decouvrir-sujet', 'Mode d’emploi : un sujet ouvert, sa scène et son texte');
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(900); await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
-    await S.photo('decouvrir-garder', 'Découvrir : la fin, garder ou cacher la page');
+    await S.photo('decouvrir-garder', 'Mode d’emploi : la fin, garder ou cacher la page');
     await S.$('#pickDec [data-gar="0"]').click(); await S.$('#pickDec').waitFor({ state: 'hidden' }); await S.attendre(900);
-    await S.photo('decouvrir-cache', 'Accueil, Découvrir caché');
+    await S.photo('decouvrir-cache', 'Accueil, Mode d’emploi caché');
   } },
   { id: 'decouvrir-membre', titre: 'Accueil', gps: false, async jouer(S) {
     await S.accueil();
-    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dCh').first().waitFor(); await S.attendre(1300);
     await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
-    await S.photo('decouvrir-espace-membre', 'Découvrir : le compte');
+    await S.photo('decouvrir-espace-membre', 'Mode d’emploi : le compte');
     await S.$('#dC2 .dU').nth(0).click(); await S.attendre(1300);
-    await S.photo('decouvrir-statistiques', 'Découvrir : les statistiques, deux animations à la suite');
+    await S.photo('decouvrir-statistiques', 'Mode d’emploi : les statistiques, deux animations à la suite');
     await S.$('#dC2 .dU').nth(1).click(); await S.attendre(1300); await S.$('#pickDec .dFin').scrollIntoViewIfNeeded(); await S.attendre(300);
-    await S.photo('decouvrir-compte', 'Découvrir : « Ouvrir un compte » et son bouton');
+    await S.photo('decouvrir-compte', 'Mode d’emploi : « Ouvrir un compte » et son bouton');
     // le bouton ouvre « Devenir membre » ; une fois connecté, on se retrouve sur l'accueil avec « Statistiques »
     await S.$('#pickDec .dFin').click(); await S.$('#accMl').waitFor(); await S.attendre(500);
-    await S.photo('decouvrir-connexion', 'Devenir membre, depuis Découvrir');
+    await S.photo('decouvrir-connexion', 'Devenir membre, depuis le mode d’emploi');
     await S.$('#accMl').click(); await S.$('#accMail').waitFor();
     await S.$('#accMail').fill('nora@exemple.fr'); await S.$('#accSend').click(); await S.$('#accCode').waitFor();
     await S.$('#accCode').fill(S.CODE); await S.$('#accLater').waitFor(); await S.$('#accLater').click();
     await S.$('#acc').waitFor({ state: 'hidden' }); await S.$('#pickList [data-act="membre"]').waitFor(); await S.attendre(2600);
-    await S.photo('decouvrir-connecte', 'Accueil, connecté depuis Découvrir');
-    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dC').first().waitFor(); await S.attendre(1300);
+    await S.photo('decouvrir-connecte', 'Accueil, connecté depuis le mode d’emploi');
+    await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dCh').first().waitFor(); await S.attendre(1300);
     await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);
-    await S.photo('decouvrir-deja-membre', 'Découvrir : le compte, une fois connecté');
+    await S.photo('decouvrir-deja-membre', 'Mode d’emploi : le compte, une fois connecté');
   } },
   { id: 'accueil-gps', titre: 'Accueil', async jouer(S) {
     await S.gpsLibre(PHARE[0], PHARE[1], 8);
@@ -191,9 +191,9 @@ export const ECRANS = [
     await S.$('#accTl').click(); await S.$('#accBody .accMn').waitFor({ state: 'hidden' }); // un toucher ailleurs referme le menu
     await S.$('#accLoc').click(); await S.$('#accBody .accNote').waitFor(); await S.attendre(300);
     await S.photo('reglages-position', 'Réglages : la position');
-    // la page Découvrir cachée : elle quitte l'accueil
+    // la page Mode d’emploi cachée : elle quitte l'accueil
     await S.$('#accBody [data-q="dec"][data-v="0"]').click(); await S.$('#accX').click(); await S.$('#acc').waitFor({ state: 'hidden' }); await S.attendre(300);
-    await S.photo('accueil-sans-decouvrir', 'Accueil, Découvrir caché');
+    await S.photo('accueil-sans-decouvrir', 'Accueil, Mode d’emploi caché');
   } },
 
   { id: 'connexion', titre: 'Se connecter', gps: false, async jouer(S) {
