@@ -41,8 +41,9 @@ struct Ecran: View {
         VStack(alignment: .leading, spacing: 28) {
             Text("Practice").font(.largeTitle.weight(.semibold)).padding(.top, 24)
             VStack(alignment: .leading, spacing: 12) {
-                Text("Poche avant").font(.headline)
-                Picker("Poche avant", selection: $e.poche) { Text("Gauche").tag("gauche"); Text("Droite").tag("droite") }.pickerStyle(.segmented)
+                Text("Poche").font(.headline)
+                Picker("Avant ou arrière", selection: $e.cote) { Text("Avant").tag("avant"); Text("Arrière").tag("arriere") }.pickerStyle(.segmented)
+                Picker("Gauche ou droite", selection: $e.poche) { Text("Gauche").tag("gauche"); Text("Droite").tag("droite") }.pickerStyle(.segmented)
             }
             if let p = e.probleme { Text(p).font(.callout).foregroundStyle(.red) }
             if e.seances.isEmpty { Spacer() } else {
@@ -74,7 +75,7 @@ struct Ecran: View {
             Text(e.debut, style: .timer).font(.body.monospacedDigit()).opacity(0.6).padding(.top, 12)
             Spacer()
             if let p = e.probleme { Text(p).font(.callout).foregroundStyle(.red) }
-            Text("Verrouille l'iPhone et mets-le dans ta poche avant \(e.poche).").font(.callout).multilineTextAlignment(.center).padding(.bottom, 20)
+            Text("Verrouille l'iPhone et mets-le dans ta poche \(e.cote == "avant" ? "avant" : "arrière") \(e.poche).").font(.callout).multilineTextAlignment(.center).padding(.bottom, 20)
             bouton("Terminer") { e.terminer() }.disabled(!pret).opacity(pret ? 1 : 0.3)
         }
         .task(id: e.debut) { pret = false; try? await Task.sleep(for: .seconds(4)); pret = true }

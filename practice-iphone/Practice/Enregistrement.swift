@@ -1,4 +1,4 @@
-// Une séance au practice, téléphone verrouillé dans la poche avant.
+// Une séance au practice, téléphone verrouillé dans la poche. La règle n'est réglée que pour la poche avant.
 // iOS n'offre pas de « garder les capteurs » : ils ne donnent des mesures que si l'app reste éveillée. C'est la localisation en arrière-plan
 // qui la tient éveillée ici, au réglage le plus grossier. La position n'est JAMAIS écrite. App d'essai seulement : pour l'App Store,
 // une app de practice devrait plutôt ouvrir une vraie séance de sport (HKWorkoutSession, iPhone depuis iOS 26).
@@ -8,7 +8,7 @@
 //                  rotation xyz (rad/s), gravité xyz (g)]. Les mêmes colonnes que la montre. 16 Mo par heure.
 //   journal.csv    heure (UTC), genre, valeurs :
 //     info    ce qui se passe (depart, regle 0, arret, erreurs)
-//     poche   gauche ou droite
+//     poche   gauche ou droite, puis avant ou arriere (rien : avant)
 //     swing   instant, °/s, degrés de descente, degrés de montée, agitation (g)
 //     horloge heure Unix, instant de la dernière mesure : pour mettre la montre et le téléphone à la même heure
 //     trou    instant, secondes sans mesure
@@ -31,6 +31,8 @@ final class Enregistrement: NSObject, ObservableObject, CLLocationManagerDelegat
     @Published var probleme: String?
     @Published var seances: [Seance] = []
     @Published var poche = UserDefaults.standard.string(forKey: "poche") ?? "gauche" { didSet { UserDefaults.standard.set(poche, forKey: "poche") } }
+
+    @Published var cote = UserDefaults.standard.string(forKey: "cote") ?? "avant" { didSet { UserDefaults.standard.set(cote, forKey: "cote") } }
 
     private let capteurs = CMMotionManager(), gps = CLLocationManager()
     private var activite: CLBackgroundActivitySession?
@@ -90,7 +92,7 @@ final class Enregistrement: NSObject, ObservableObject, CLLocationManagerDelegat
         } catch { probleme = "Impossible d'écrire : \(error.localizedDescription)"; return }
         regle = Regle(); tampon = Data(); dernierT = 0; dernierVidage = 0; derniereHorloge = 0; touche = false
         swings = 0; balles = 0; coupure = 0; debut = Date(); etape = .enCours
-        let p = poche, b = pourCent, s = UIDevice.current.systemVersion
+        let p = "\(poche),\(cote)", b = pourCent, s = UIDevice.current.systemVersion
         file.addOperation { self.noter("info", "depart, iOS \(s), regle \(Regle.version)"); self.noter("poche", p); self.noter("batterie", "\(b)") }
 
         if Enregistrement.faux { Faux.jouer(sur: file) { [weak self] in self?.recevoir($0, $1, $2, $3) }; return }
