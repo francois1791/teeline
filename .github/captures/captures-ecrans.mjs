@@ -16,12 +16,12 @@ export const ECRANS = [
       const d = h.par === 3 ? 6 + n % 3 * 2 : 8; await S.gps(G, n, -d, 3); await S.avancer(4 * T); await S.marquer();
       for (let k = 1; k < P[i]; k++) { await S.gps(G, n, -1.2 / k, .3 * k); await S.avancer(T); await S.page.evaluate(() => document.getElementById('toastB')?.click()); await S.marquer(); }
       await S.avancer(2 * T); await S.finirTrou(); await S.attendre(500);
-      if (n === 7) { await S.attendre(2500); await net(500); await S.photo('trou-fini', ''); }
+      if (n === 7) { await S.attendre(2500); await net(500); await S.gps(G, n, -1, .2); await S.attendre(900); await S.photo('trou-fini', ''); }
       await S.$('#nextTee').click(); await S.attendre(n < 9 ? 900 : 1500); }
     await S.$('#sheet .sh').waitFor(); await net(1500); await S.photo('fin', '');
   } },
   { id: 'stats', compte: 'alex', gps: false, async jouer(S) { await attendreStats(S);
     await ouvrir(S, ['de', 'ap', 'cl']); await S.attendre(900);
-    for (const [v, y] of [['de', 47],['cl', 104]]) { await caler(S, `#pickMb .mbSt[data-v="${v}"]`, y); await S.attendre(600); await S.photo('stats-' + v, ''); }
+    for (const [v, y] of [['de', 47], ['cl', 176]]) { if (v === 'cl') { for (const w of ['de', 'ap']) await S.$(`#pickMb .mbSt[data-v="${w}"]`).click(); await S.attendre(1200); } await caler(S, `#pickMb .mbSt[data-v="${v}"]`, y); await S.attendre(600); await S.photo('stats-' + v, ''); }
   } },
 ];
