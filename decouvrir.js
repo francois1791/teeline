@@ -156,8 +156,7 @@ function ranger(){
   pk.classList.add('busy');const H=innerHeight,ti=d.querySelector('.hTi'),mot=ti.querySelector('span'),pt=ti.querySelector('.hPt'),haut=pk.scrollTop<40;
   const rentre=[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-14px)'}],sort=[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}];
   const L=[...d.querySelectorAll('.dCh,.dU,.dT,.dGar')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<H&&getComputedStyle(e).visibility!=='hidden';}).reverse();
-  const X=replier(d);X.forEach(a=>a.effect.updateTiming({fill:'both'})); // le logo, revenu, attend que la page soit rangée
-  const pas=Math.min(50,420/L.length);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*pas,easing:'ease-in',fill:'forwards'})); // tout ouvert, une douzaine de lignes : le tout ne dure pas plus qu'avant
+  const X=replier(d),pas=Math.min(50,420/L.length);L.forEach((e,k)=>e.animate(rentre,{duration:260,delay:k*pas,easing:'ease-in',fill:'forwards'})); // tout ouvert, une douzaine de lignes : le tout ne dure pas plus qu'avant
   const t1=260+Math.max(0,L.length-1)*pas;
   if(haut)mot.animate([{clipPath:'inset(0 0 0 0)',transform:'none'},{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'}],{duration:340,delay:t1,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{const y=haut?pt.getBoundingClientRect().top:0; // page descendue : le point part du haut du trait

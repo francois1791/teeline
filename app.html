@@ -924,7 +924,7 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 /* --lg : la taille du logo ; --lt : le haut du titre. Le logo est celui de l'en-tête, agrandi : il y retourne quand on entre, et son nom y revient (compte.js) */
 #acc{--lg:104;--lt:38.2vh}
 #acc.v-bv .tlLogo{transform:translate(24px,calc(var(--lt) - var(--tS) - 9px - var(--lg)*1px - 24px))}
-.tlLogo svg{transform-origin:0 0}#acc.v-bv .tlLogo svg{scale:calc(var(--lg)/26)}
+#acc .tlLogo svg{transform-origin:0 0}#acc.v-bv .tlLogo svg{scale:calc(var(--lg)/26)}
 #acc.bv .tlNm{opacity:0}
 #acc.v-bv #accTl{position:absolute;left:52px;right:24px;top:38.2%;margin:0;font-size:clamp(38px,11.9vw,48px)!important;line-height:1.05!important}
 @media (max-height:600px){#acc{--lg:78;--lt:calc(29vh + 6px)}#acc.v-bv #accTl{top:29%}}@media (max-width:339px){#acc.v-bv #accTl{font-size:36px!important}} /* 320 points : « trou par trou. » tient sur sa ligne */

@@ -47,22 +47,7 @@ export const duree=(d,max=720)=>Math.round(Math.min(max,360+Math.abs(d)*.9));
 for(const id of ['pick','acc']){const e=document.getElementById(id);if(!e)continue;const maj=()=>e.classList.toggle('desc',e.scrollTop>0);
   e.addEventListener('scroll',maj,{passive:true});new MutationObserver(maj).observe(e,{attributes:true,attributeFilter:['hidden']});}
 export const fleche=(mot,at='')=>`<div class="filR"><button type="button" class="filF"${at} aria-label="${tt('Retour')} · ${mot}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>`;
-/* Le logo devient ce bouton (lot 177, choix de francois du 29 déc. : « B, il devient la flèche »). Dès l'appui, le nom s'efface, les trois cercles tournent et se referment
-   au milieu du rond, qui grandit autour, et la flèche s'y ouvre : le geste des deux ronds de droite quand ils deviennent la croix (glisser, compte.js). Au retour, l'inverse.
-   Avant, le logo attendait que toute la page soit arrivée, seul en haut, puis disparaissait. Le centre du logo est à 13 points de son coin, celui du rond 7 points plus à gauche.
-   fill 'backwards' à l'aller, et les trois finissent ensemble : le geste fini, c'est la page qui cache le logo (index.html) ; rien ne doit rester posé sur lui, la bienvenue le remontre. */
-const TOURNE=(x,a,s)=>({transform:`translate(${x}px,13px) rotate(${a}deg) scale(${s}) translate(-13px,-13px)`}),FERME=[TOURNE(13,0,1),TOURNE(6,-90,0)],NOM=[{},{opacity:0,transform:'translateX(-8px)'}],LA_VU={opacity:1,visibility:'visible'};
-const FL_OUVRE=[{transform:'rotate(90deg) scale(0)'},{transform:'none'}],RD=[{opacity:0,scale:'.5'},{opacity:1,scale:'1'}],env=K=>[...K].reverse();
-const $=id=>document.getElementById(id);
-const montrer=(logo,ms,delai,fill)=>logo.animate([LA_VU,LA_VU],{duration:ms,delay:delai,fill});
-export const logoPart=(logo,delai=0)=>[montrer(logo,300,delai,'backwards'),logo.firstElementChild.animate(FERME,{duration:300,delay:delai,easing:DOUX,fill:'backwards'}),logo.lastElementChild.animate([{easing:'ease-in'},{...NOM[1],offset:.6},NOM[1]],{duration:300,delay:delai,fill:'backwards'})];
-export const logoVient=(logo,delai=0,ms=420,fill='both')=>[montrer(logo,premier(ms),premier(delai),fill),logo.firstElementChild.animate(env(FERME),{duration:premier(ms),delay:premier(delai),easing:DOUX,fill}),
-  logo.lastElementChild.animate(env(NOM),{duration:premier(ms*.62),delay:premier(delai+ms*.38),easing:'ease-out',fill})];
-const rondVient=(f,delai)=>[f.animate(RD,{duration:300,delay:delai,easing:DOUX,fill:'backwards'}),f.firstElementChild.animate(FL_OUVRE,{duration:420,delay:delai+180,easing:DOUX,fill:'backwards'})];
-// lent : l'accueil reste dessous tout le temps du ruban des réglages, le rond a le temps de se défaire ; sinon il s'en va avec les lignes de sa page
-const rondPart=(f,delai,lent)=>{const [a,b,c]=lent?[260,300,200]:[130,110,40],o=(ms,d)=>({duration:premier(ms),delay:premier(delai+d),easing:DOUX,fill:'both'});return [f.firstElementChild.animate(env(FL_OUVRE),o(a,0)),f.animate(env(RD),o(b,c))];};
-
-// Sans logo à remplacer, il grossit à sa place. Avec lui, le trait monte jusqu'au coin (HAUT : de combien).
+// Il grossit à sa place une fois le titre arrivé, et s'en va le premier. Avec lui, le trait monte jusqu'au coin (HAUT : de combien), et le logo lui laisse la place.
 // Le trait d'une page de l'accueil est dessiné par la page (::before) ; celui des réglages est un trait à lui (.hLn).
 // monte:false : le trait vient déjà de plus haut que le rond (la bienvenue, où il part du bord de l'écran) : il n'a pas à monter, ni à redescendre.
 // logo:false : l'écran d'où l'on vient n'a pas de logo (les réglages ouverts par-dessus une partie) : il ne passe pas à l'écran le temps que le rond arrive.
@@ -74,22 +59,14 @@ export const bout=(sens,o,y=$('pick').querySelector('.hHd').offsetTop+22)=>{cons
 export const LOGO=[{opacity:1,visibility:'visible'},{opacity:0,visibility:'visible'}];
 const FL=[{opacity:0,scale:'.4'},{opacity:1,scale:'1'}],HAUT=40,COUPE=[`inset(${HAUT}px 0 0 0)`,'inset(0 0 0 0)'].map(c=>({clipPath:c}));
 const trait=ou=>ou.matches('.hAll')?[ou,{pseudoElement:'::before'}]:[ou.querySelector('.hLn'),{}];
-// Les réglages ouverts par-dessus une page de l'accueil (Découvrir, la liste…) : le rond est déjà dans le coin, il y reste, à l'aller comme au retour
-const deja=ou=>{const p=$('pick');return !ou.matches('.hAll')&&!p.hidden&&p.classList.contains('all')&&!$('acc').classList.contains('bv');};
-const leLogo=ou=>(ou.matches('.hAll')?$('pick'):ou).querySelector('.hHd .tlLogo');
-// delai : quand le rond arrive ; fil : quand le trait monte jusqu'à lui. Dans une page de l'accueil, le logo est déjà parti de son côté (ouvrirPage).
 // Rend ce qu'il faudra effacer à la fin du ruban des réglages (compte.js) : l'accueil, dessous, reste à l'écran jusque-là
-export function pousser(ou,delai=0,{monte=!nu(ou),logo=!nu(ou),fil=delai}={}){const f=ou.querySelector('.filF');if(!f||f.hidden||deja(ou))return [];const [t,o]=monte?trait(ou):[],X=[],page=ou.matches('.hAll');
-  if(logo)X.push(...(page?[]:logoPart(leLogo(ou),delai)),...rondVient(f,delai+(page?0:80)));
-  else X.push(f.animate(FL,{duration:320,delay:delai+110,easing:'cubic-bezier(.3,1.45,.5,1)',fill:'backwards'}));
-  if(t)X.push(t.animate(COUPE,{...o,duration:240,delay:fil+40,easing:DOUX,fill:'backwards'}));
-  if(nu(ou))X.push(bout(1,{duration:240,delay:delai+(page?40:-200),fill:page?'backwards':'both'}));
-  return X;}
-// lent : voir rondPart. Le logo d'une page de l'accueil finit son geste après elle : ses mouvements s'arrêtent d'eux-mêmes (fermerPage, estLogo)
-export function replier(ou,delai=0,{monte=!nu(ou),logo=!nu(ou),lent=false}={}){const f=ou.querySelector('.filF');if(!f||f.hidden||deja(ou))return [];const [t,o]=monte?trait(ou):[],O={duration:premier(150),delay:premier(delai),fill:'forwards'};
-  return [...(logo?rondPart(f,delai,lent):[f.animate(env(FL),{...O,easing:'ease-in'})]),...(t?[t.animate(env(COUPE),{...o,...O,easing:DOUX})]:[]),
-    ...(!logo?[]:lent?logoVient(leLogo(ou),delai+260):ou.matches('.hAll')?logoVient(leLogo(ou),delai+60,420,tenue?'both':'backwards'):logoVient(leLogo(ou),delai+100,170)),...(nu(ou)?[bout(-1,{...O,fill:'both'})]:[])];}
-const estLogo=a=>a.effect.target.closest('.tlLogo');
+export function pousser(ou,delai=0,{monte=!nu(ou),logo:avec=!nu(ou)}={}){const f=ou.querySelector('.filF');if(!f||f.hidden)return [];const [t,o]=monte?trait(ou):[],logo=avec&&ou.querySelector('.hHd .tlLogo');
+  f.animate(FL,{duration:320,delay:delai+110,easing:'cubic-bezier(.3,1.45,.5,1)',fill:'backwards'});
+  if(t)t.animate(COUPE,{...o,duration:240,delay:delai+40,easing:DOUX,fill:'backwards'});
+  if(logo)logo.animate(LOGO,{duration:180,delay:delai,easing:'ease-in',fill:'backwards'});
+  if(!nu(ou))return [];const page=ou.matches('.hAll');return [bout(1,{duration:240,delay:delai+(page?40:-200),fill:page?'backwards':'both'})];}
+export function replier(ou,delai=0,{monte=!nu(ou),logo:avec=!nu(ou)}={}){const f=ou.querySelector('.filF');if(!f||f.hidden)return [];const [t,o]=monte?trait(ou):[],logo=avec&&ou.querySelector('.hHd .tlLogo'),O={duration:premier(150),delay:premier(delai),fill:'forwards'};
+  return [f.animate([...FL].reverse(),{...O,easing:'ease-in'}),...(t?[t.animate([...COUPE].reverse(),{...o,...O,easing:DOUX})]:[]),...(logo?[logo.animate([...LOGO].reverse(),{duration:premier(170),delay:premier(delai+100),easing:'ease-out',fill:'both'})]:[]),...(nu(ou)?[bout(-1,{...O,fill:'both'})]:[])];} // le logo ne revient qu'une fois le rond parti
 
 // le temps que la petite carte rentre ou ressorte, le trait de la page (ou) s'arrête où s'arrêtait celui de l'accueil : le bout qui manque, c'est elle qui le dessine
 export function couper(ou,C){const [t,o]=trait(ou),c={clipPath:`inset(${HAUT+C}px 0 0 0)`};return t.animate([c,c],{...o,duration:1e6});}
@@ -114,34 +91,34 @@ export function mener(c,de,a,ms,delai=0,cache=null){
 export const porter=(ou,de,a,ms,delai=0,cache=null)=>mener(copie(ou,de),de,a,ms,delai,cache);
 
 /* ---------- les pages de l'accueil ---------- */
-const tic=ms=>{if(window.teeTic)setTimeout(teeTic,ms);};
+const $=id=>document.getElementById(id),tic=ms=>{if(window.teeTic)setTimeout(teeTic,ms);};
 // pendant que la page rentre dans le trait, rien ne se touche ; Précédent peut passer devant (net) : ce qui attendait est alors oublié
 let tour=0,occupe=false;
 const occuper=o=>{if(o!==occupe){occupe=o;$('pick').classList.toggle('busy',o);}};
 const milieu=r=>r.top+r.height/2,MONTE=480;
-/* S'ouvrir : les autres boutons rentrent dans le trait et le logo devient le bouton retour ; le bouton touché reste seul, puis monte tout droit à la place du titre, son point
+/* S'ouvrir : les autres boutons rentrent dans le trait et le logo s'efface ; le bouton touché reste seul, puis monte tout droit à la place du titre, son point
    avec lui, et y reste : le titre de la page EST ce bouton. Le bouton retour arrive dans le coin, et la page sort du trait.
    mot : la capsule du bouton (.hT) ; net : tout de suite, sans mouvement (Précédent, Suivant) ; poser() écrit la page et la rend ; suite(ms) : ce qui sort, et quand. */
 export function ouvrirPage(mot,net,poser,suite){
   const n=++tour;if(!mot||net||calme()){occuper(false);poser();return;}
-  const pk=$('pick'),p0=milieu(mot.closest('.hL').querySelector('.hPt').getBoundingClientRect()),B=place(mot),logo=!pk.classList.contains('nu')&&pk.querySelector('.hHd .tlLogo');
-  const X=rentrer([...$('pickList').children].filter(e=>!e.contains(mot)),0,110),V=logo?logoPart(logo):[],C=PETITE.coupe(),carte=PETITE.rentrer();occuper(true);
-  setTimeout(()=>{X.forEach(a=>a.cancel());if(n!==tour){V.forEach(a=>a.cancel());return;}occuper(false); // le logo finit de se refermer sur la page
+  const pk=$('pick'),p0=milieu(mot.closest('.hL').querySelector('.hPt').getBoundingClientRect()),B=place(mot),R={duration:110,easing:'ease-in',fill:'forwards'};
+  const X=[...rentrer([...$('pickList').children].filter(e=>!e.contains(mot)),0,110),...(pk.classList.contains('nu')?[]:[pk.querySelector('.hHd .tlLogo').animate(LOGO,R)])],C=PETITE.coupe(),carte=PETITE.rentrer();occuper(true);
+  setTimeout(()=>{X.forEach(a=>a.cancel());if(n!==tour)return;occuper(false);
     const page=poser(),ti=page.querySelector('.hTi'),t=ti.querySelector('span'),p=ti.querySelector('.hPt'),ms=MONTE;
     porter(pk,B,place(t),ms,0,t);p.animate([{translate:`0 ${p0-milieu(p.getBoundingClientRect())}px`},{translate:'0 0'}],{duration:ms,easing:DOUX,fill:'backwards'});
-    pousser(page,logo?0:ms-160,{fil:ms-160});if(C){const k=couper(page,C);carte.then(()=>k.cancel());} // la carte rentre dans le fil, qui repousse devant le point
+    pousser(page,ms-160);if(C){const k=couper(page,C);carte.then(()=>k.cancel());} // la carte rentre dans le fil, qui repousse devant le point
     tic(ms);suite(ms-120);},110);}
 // le point du titre est orange ; en redescendant il le reste, et ne redevient un petit rond vide qu'une fois à sa place.
 // Il grossit (scale) : le point se déplace donc par « translate », qu'un « scale » n'allonge pas, jamais par « transform »
 const orange=(p,ms)=>{if(p.classList.contains('on'))return;const o={backgroundColor:'#e4572e',borderColor:'#e4572e',scale:'1.28'};p.animate([o,{...o,offset:.86},{}],{duration:ms,fill:'backwards'});};
 /* Se refermer : le bouton retour s'en va, la page rentre dans le trait (lignes) ; le titre redescend à la place de son bouton (trouver), son point avec lui :
-   c'est de nouveau le bouton. Les autres boutons ressortent, et le bouton retour redevient le logo. Page descendue (loin) : le titre n'est plus à l'écran, il rentre avec
+   c'est de nouveau le bouton. Puis les autres boutons ressortent, et le logo revient. Page descendue (loin) : le titre n'est plus à l'écran, il rentre avec
    les lignes ; le point descend seul depuis le haut du trait, et le bouton en sort. poser() range la page. */
 export function fermerPage(page,net,lignes,trouver,poser){
   const pk=$('pick'),ti=page.querySelector('.hTi'),t=ti&&ti.querySelector('span'),pouce=enMain(),n=++tour;if(!t||net||calme()){occuper(false);poser();PETITE.ressortir({net:true});return;}
   const hd=pk.querySelector('.hHd'),y=pk.scrollTop,loin=passe(t.getBoundingClientRect(),hd);
   occuper(true);const X=[...replier(page),...rentrer(loin?[t,...lignes]:lignes,0,150)];
-  setTimeout(()=>{X.forEach(a=>{if(pouce||n!==tour||!estLogo(a))a.cancel();});if(n!==tour)return;occuper(false);
+  setTimeout(()=>{X.forEach(a=>a.cancel());if(n!==tour)return;occuper(false);
     const T=place(t),yT=milieu(ti.querySelector('.hPt').getBoundingClientRect());
     poser();entete(hd,y);const mot=trouver();if(!mot)return;
     const b=mot.closest('.hL'),p=b.querySelector('.hPt'),autres=[...$('pickList').children].filter(e=>!e.contains(mot)),p0=milieu(p.getBoundingClientRect());let ms=MONTE;
@@ -150,4 +127,4 @@ export function fermerPage(page,net,lignes,trouver,poser){
     else{porter(pk,T,place(mot),ms,0,mot);p.animate([{translate:`0 ${yT-p0}px`},{translate:'0 0'}],{duration:ms,easing:DOUX,fill:'backwards'});}
     PETITE.ressortir({delai:pouce?380:0}); // la carte ressort du fil derrière le point ; revenu du pouce, une fois la corde calmée
     orange(p,ms);tic(ms);sortir(autres,loin?ms+60:ms-160,50,320); // page descendue : le bouton sort du point d'abord, les autres après lui
-  },premier(150));}
+    if(!nu(page))pk.querySelector('.hHd .tlLogo').animate([...LOGO].reverse(),{duration:260,delay:ms-220,easing:'ease-out',fill:'backwards'});},premier(150));}

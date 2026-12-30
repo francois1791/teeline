@@ -61,7 +61,7 @@ function prendre(e){
   if(ti&&g.q.lignes&&!li.some(x=>x&&ti.contains(x)))li.push(ti);
   corde(g.T);const H=innerHeight,L=li.filter(x=>{const r=x&&R(x);return r&&r.height&&r.bottom>0&&r.top<H;});
   g.X=[...L.flatMap(x=>{const r=R(x),d=entre(Math.max(0,r.top-e.clientY,e.clientY-r.bottom)/H,0,1);return rentrer([x],0,150).map(a=>({a,e:d}));}),...(g.q.page&&!(g.q.reste&&g.q.reste())?replier(g.q.page,0,$('pick').hidden?{logo:false}:{}):[]).map(a=>({a,e:0}))];
-  g.X.forEach(({a})=>{a.pause();a.effect.updateTiming({fill:'both'});});} // both : tiré à fond, le geste reste où il est tant que le doigt ne lâche pas
+  g.X.forEach(({a})=>a.pause());}
 function dessiner(){if(!g||!g.pris)return;g.im=0;const dx=Math.max(0,g.dx-PRIS),c=g.cran?g.dx>CRAN-16:g.dx>=CRAN; // une marge : au bord du cran, la corde n'hésite pas
   if(c!==g.cran){g.cran=c;tic();}if(g.net)return;
   svg.classList.toggle('cran',c);tendre(g.T,96*(1-Math.exp(-dx/96)),g.yy);avancer(g,entre(dx/(CRAN-PRIS),0,1));}
