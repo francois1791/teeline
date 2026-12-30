@@ -707,14 +707,7 @@ TeeL.dico('it', {
 "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Diverse linee di gioco di OpenStreetMap sono più corte dello scorecard: tee arretrati posizionati all’inizio della linea.',
 'Les départs gris, les plus longs, ne sont pas repris.': 'I tee grigi, i più lunghi, non sono inclusi.',
 
-/* ---------- decouvrir.js, decouvrir-balle.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
-'Suis la balle.': 'Segui la palla.',
-'Tous les sujets': 'Tutti gli argomenti',
-'Les golfs les plus proches de toi sont en tête.': 'I campi più vicini a te sono in cima.',
-'Le nombre de trous, puis la couleur des repères d’où tu joues.': 'Il numero di buche, poi il colore dei tee da cui giochi.',
-'Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau.': 'Il punto blu sei tu. Il numero grande è la distanza dalla bandiera.',
-'Marche jusqu’à ta balle, puis glisse le bouton vers la droite.': 'Cammina fino alla palla, poi fai scorrere il pulsante verso destra.',
-'À droite, un coup de plus. À gauche, la balle est dans le trou.': 'A destra, un colpo in più. A sinistra, la palla è in buca.',
+/* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La schermata di gioco si compone: la mappa, la buca e il suo par, la bandiera, tu e il tuo primo colpo, la distanza e il tabellone. Poi cammini e la distanza scende.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'I colpi arrivano uno a uno sulla riga del loro bastone. Le barre crescono e le distanze si fanno più precise.',
 'Statistiques': 'Statistiche',

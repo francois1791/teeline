@@ -706,14 +706,7 @@ TeeL.dico('es', {
 "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Varias líneas de juego de OpenStreetMap son más cortas que la tarjeta: salidas traseras colocadas al principio de la línea.',
 'Les départs gris, les plus longs, ne sont pas repris.': 'Las barras grises, las más largas, no se incluyen.',
 
-/* ---------- decouvrir.js, decouvrir-balle.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
-'Suis la balle.': 'Sigue la bola.',
-'Tous les sujets': 'Todos los temas',
-'Les golfs les plus proches de toi sont en tête.': 'Los campos más cercanos a ti van primero.',
-'Le nombre de trous, puis la couleur des repères d’où tu joues.': 'El número de hoyos y luego el color de las barras desde las que juegas.',
-'Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau.': 'El punto azul eres tú. La cifra grande es la distancia a la bandera.',
-'Marche jusqu’à ta balle, puis glisse le bouton vers la droite.': 'Camina hasta tu bola y desliza el botón hacia la derecha.',
-'À droite, un coup de plus. À gauche, la balle est dans le trou.': 'A la derecha, un golpe más. A la izquierda, la bola está en el hoyo.',
+/* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La pantalla de juego se compone: el mapa, el hoyo y su par, la bandera, tú y tu primer golpe, la distancia y el marcador. Luego caminas y la distancia baja.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Los golpes llegan uno a uno a la línea de su palo. Las barras crecen y las distancias se afinan.',
 'Statistiques': 'Estadísticas',

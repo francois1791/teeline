@@ -45,10 +45,6 @@ export const ECRANS = [
     await S.accueil();
     await S.$('#pickList [data-act="decouvrir"]').click(); await S.$('#pickDec .dCh').first().waitFor(); await S.attendre(1300);
     await S.photo('decouvrir', 'Mode d’emploi : le haut de la page');
-    for (const [u, n] of [[2.5, 'parcours'], [4.4, 'preparer'], [6.9, 'ecran'], [10.3, 'coup'], [12.4, 'mesurer'], [15.9, 'finir'], [19.3, 'carte']]) {
-      await S.page.evaluate((q) => { const k = document.getElementById('pick'); k.scrollTop = q * .5 * k.clientHeight; }, u); await S.attendre(900);
-      await S.photo('decouvrir-trou-' + n, 'Mode d’emploi, sur le trou : ' + n);
-    }
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(1300);
     await S.photo('decouvrir-sujet', 'Mode d’emploi : un sujet ouvert, sa scène et son texte');
     await S.$('#dC0 .dU').nth(2).click(); await S.attendre(900); await S.$('#pickDec .dGar').scrollIntoViewIfNeeded(); await S.attendre(300);

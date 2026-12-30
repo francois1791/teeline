@@ -26,7 +26,7 @@ def vers(f):
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'fil.js', 'pouce.js', 'petitecarte.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
        'conditions.html', 'membre.js', 'courbe.js', 'mesparties.js', 'exemple.js', 'nav.js', 'ouverture.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js',
-       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 'decouvrir-balle.js', 'decouvrir-trou.js', 
+       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES] + \
       [f'img/decouvrir/{n}.jpg' for n in ('style-sauge', 'style-carnet', 'style-lisere', 'style-talus')]  # images de la page Découvrir
 
@@ -57,7 +57,7 @@ CACHE = ['app.html', 'nav.js', 'ouverture.js', 'langue.js', 'langues/en.js', 'la
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
-         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 'decouvrir-balle.js', 'decouvrir-trou.js'] + \
+         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js'] + \
         [f'img/styles/{n}.jpg' for n in STYLES] + \
         [f'img/decouvrir/{n}.jpg' for n in ('style-sauge', 'style-carnet', 'style-lisere', 'style-talus')] + \
         [f'lidar/phare/{f}' for f in ('relief.bin', 'contours.json', 'canopy_vec.json', 'ao.png', 'labels.json', 'bunkers.json', 'hachures.json', 'trace.json')]

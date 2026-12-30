@@ -758,14 +758,7 @@ TeeL.dico('en', {
 'Sur place, les départs portent un nom : blanc = Championship, jaune = Medal, bleu = Stableford, rouge = Forward.': 'On the course, the tees have names: white = Championship, yellow = Medal, blue = Stableford, red = Forward.',
 'Le club numérote ses départs 64, 59, 57 et 52 : ils sont rangés sous blanc, jaune, bleu et rouge.': 'The club numbers its tees 64, 59, 57 and 52: they are filed under white, yellow, blue and red.',
 
-/* ---------- decouvrir.js, decouvrir-balle.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
-'Suis la balle.': 'Follow the ball.',
-'Tous les sujets': 'All topics',
-'Les golfs les plus proches de toi sont en tête.': 'The golf courses nearest to you come first.',
-'Le nombre de trous, puis la couleur des repères d’où tu joues.': 'The number of holes, then the colour of the tees you play from.',
-'Le point bleu, c’est toi. Le grand chiffre, c’est la distance jusqu’au drapeau.': 'The blue dot is you. The large number is the distance to the pin.',
-'Marche jusqu’à ta balle, puis glisse le bouton vers la droite.': 'Walk to your ball, then slide the button to the right.',
-'À droite, un coup de plus. À gauche, la balle est dans le trou.': 'Right: one more shot. Left: the ball is in the hole.',
+/* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'The playing screen comes together: the map, the hole and its par, the pin, you and your first shot, the distance and the scoreboard. Then you walk and the distance goes down.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Shots arrive one by one on the line of their club. The bars grow and the distances get more precise.',
 'Statistiques': 'Statistics',

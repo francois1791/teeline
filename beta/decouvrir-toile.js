@@ -6,7 +6,6 @@
 import {SOL,ARBRES,ARBRES15,RELIEF,TROUS,COTES} from './decouvrir-carte.js';
 export const W=317,HAUT=428,PETIT=317,IK='#2b2a26',PP='#ece4d2',AC='#e4572e',MU='#6b665a',GRIS='#aaa392',VERT='#3f6b3a',BLEU='#2b64b0',LN='rgba(43,42,38,.28)';
 let c=null; // la toile en cours
-export const sur=x=>{c=x;}; // dessiner ailleurs que dans une scène (decouvrir-balle.js)
 
 /* ---------- le temps ---------- */
 export const borne=k=>k<0?0:k>1?1:k;
