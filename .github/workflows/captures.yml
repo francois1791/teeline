@@ -15,14 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { langue: fr, m: macos-15, e: 'partie' }
-          - { langue: fr, m: macos-15, e: 'stats,parcours' }
-          - { langue: en, m: macos-15, e: 'partie' }
-          - { langue: en, m: macos-15, e: 'stats,parcours' }
-          - { langue: fr, m: macos-14, e: 'partie' }
-          - { langue: fr, m: macos-14, e: 'stats,parcours' }
-          - { langue: en, m: macos-14, e: 'partie' }
-          - { langue: en, m: macos-14, e: 'stats,parcours' }
+          - { langue: fr, m: macos-15, e: 'partie,stats,parcours' }
     steps:
       - uses: actions/checkout@v4
         with:
