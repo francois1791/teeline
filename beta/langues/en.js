@@ -509,10 +509,10 @@ TeeL.dico('en', {
 'Records': 'Records',
 
 /* ---------- styles.js · styles de carte ---------- */
-'Sauge complet': 'Full sage',
-'Carnet de parcours': 'Yardage book',
-'Liseré aquarelle': 'Watercolour edge',
-'Talus et lèvres': 'Banks and lips',
+'Sauge': 'Sage',
+'Carnet': 'Book',
+'Liseré': 'Edge',
+'Talus': 'Banks',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
 'noir': 'black',

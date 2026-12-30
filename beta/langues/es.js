@@ -512,10 +512,10 @@ TeeL.dico('es', {
 'Records': 'Récords',
 
 /* ---------- styles.js · styles de carte ---------- */
-'Sauge complet': 'Salvia completo',
-'Carnet de parcours': 'Libro de campo',
-'Liseré aquarelle': 'Ribete acuarela',
-'Talus et lèvres': 'Taludes y labios',
+'Sauge': 'Salvia',
+'Carnet': 'Libreta',
+'Liseré': 'Ribete',
+'Talus': 'Talud',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
 'noir': 'negra',

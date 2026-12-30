@@ -806,4 +806,12 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Les sujets** : seize, avec leur texte et leur scène comme avant, chacun avec un « + ». Les trois chapitres (« La partie », « Les outils », « Compte ») n'ont plus de cadre et ne se replient plus : « Jouer » avait la forme et le mot du bouton de l'accueil. « Marquer un coup » dit aussi qu'on peut jouer hors du golf (lot 175).
   - Essayé et abandonné par francois le même jour : un trou qu'on jouait en défilant, en haut de la page (« laisse tombé l'idée de suis la balle »). Il est dans l'historique, commit 8ce0e40 (`decouvrir-balle.js`, `decouvrir-trou.js`, `outils/decouvrir/trou.py`).
   - Essais (Chromium) : nouveau 58 (`58-lot-178-mode-d-emploi.spec.mjs`, il remplace 54), et 01, 05, 19, 22, 23, 38, 41, 44, 52, 55, 57 adaptés, dans les fichiers du projet (`maquette-3d/decouvrir/lot-178/`). Pas essayé : un vrai iPhone, Safari.
-  - Cache v201 (bêta), v161 (racine : seuls des outils changent). App principale pas encore basculée.
+  - Cache v203 (bêta, en ligne après le lot 179), v161 (racine : seuls des outils changent). App principale pas encore basculée.
+
+- **Lot 179 : les miniatures de « Style de la carte »** (demande de francois, 29 décembre 2026 : « est-ce que tu peux retravailler les miniatures du changement de couleur des cartes ? » ; son choix sur planche, 30 décembre : « Quatre bandes, un trou entier ») :
+  - **Le défaut** : les quatre images montraient le même green en gros plan, sans fairway, ni eau, ni arbres, ni bunkers : on voyait mal ce qu'un style change.
+  - **Quatre bandes côte à côte**, le trou 6 d'Ilbarritz entier dans chacune, du départ au drapeau. La feuille est moins haute : la carte reste visible derrière. Un filet léger cerne chaque bande, le style en cours garde son cadre d'encre et son nom en noir.
+  - **Images** `img/styles/*.jpg` (280 × 638) : dessinées par `carte.js` lui-même, traits épaissis de 1,5 à 2 fois pour rester lisibles en petit. À refaire si les couleurs d'un style changent.
+  - **Noms à un mot** : Sauge, Carnet, Liseré, Talus, traduits dans les quatre langues. Dans « Mode d'emploi », le sujet du style porte les mêmes noms.
+  - Essais (Chromium) : la feuille en 320 points dans les cinq langues, en 393, 440 et sur tablette ; `e2e/17` (style gardé pour la partie suivante) et `e2e/23` (la feuille qui glisse). Pas essayé : un vrai iPhone, Safari.
+  - Cache v202 (bêta ; v201 est pris par le lot 178). App principale pas encore basculée.

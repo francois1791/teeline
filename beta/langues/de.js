@@ -511,10 +511,10 @@ TeeL.dico('de', {
 'Records': 'Rekorde',
 
 /* ---------- styles.js · styles de carte ---------- */
-'Sauge complet': 'Salbei komplett',
-'Carnet de parcours': 'Birdiebook',
-'Liseré aquarelle': 'Aquarellrand',
-'Talus et lèvres': 'Böschung & Kante',
+'Sauge': 'Salbei',
+'Carnet': 'Heft',
+'Liseré': 'Rand',
+'Talus': 'Hang',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
 'noir': 'Schwarz',
