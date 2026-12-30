@@ -22,6 +22,6 @@ export const ECRANS = [
   } },
   { id: 'stats', compte: 'alex', gps: false, async jouer(S) { await attendreStats(S);
     await ouvrir(S, ['de', 'ap', 'cl']); await S.attendre(900);
-    for (const [v, y] of [['de', 94], ['cl', 104]]) { await caler(S, `#pickMb .mbSt[data-v="${v}"]`, y); await S.attendre(600); await S.photo('stats-' + v, ''); }
+    for (const [v, y] of [['de', 47],['cl', 104]]) { await caler(S, `#pickMb .mbSt[data-v="${v}"]`, y); await S.attendre(600); await S.photo('stats-' + v, ''); }
   } },
 ];

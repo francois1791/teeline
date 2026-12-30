@@ -9,12 +9,16 @@ permissions:
   contents: read
 jobs:
   photos:
-    runs-on: macos-26
+    runs-on: ${{ matrix.m }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        langue: [fr, en]
+        include:
+          - { langue: fr, m: macos-26 }
+          - { langue: en, m: macos-26 }
+          - { langue: fr, m: macos-15 }
+          - { langue: en, m: macos-15 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,9 +39,8 @@ jobs:
           cp .github/captures/* outils/langues/
           cd outils/langues
           sed -i '' "/ajoute('alex'/{s/'white'/'yellow'/;s/'chiberta'/'phare'/g;s/'imperatrice'/'phare'/g;}" planches-serveur.mjs
-          mkdir "$RUNNER_TEMP/pw" && (cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56 && npx playwright install chromium)
-          ln -s "$RUNNER_TEMP/pw/node_modules" node_modules
+          npm ci --no-audit --no-fund && npm i --no-audit --no-fund --no-save playwright@1.56 && npx playwright install chromium | tail -1
           TAILLE=440x956 INSETS=62,0,34,0 NATIF=1 node captures.mjs --langues ${{ matrix.langue }} --echelle 3 --sortie "$RUNNER_TEMP/photos" | cut -c1-300
           ls -la "$RUNNER_TEMP/photos/${{ matrix.langue }}"
       - uses: actions/upload-artifact@v4
-        with: { name: 'photos-${{ matrix.langue }}', path: '${{ runner.temp }}/photos/${{ matrix.langue }}/*.png', retention-days: 5 }
+        with: { name: 'photos-${{ matrix.langue }}-${{ matrix.m }}', path: '${{ runner.temp }}/photos/${{ matrix.langue }}/*.png', retention-days: 5 }
