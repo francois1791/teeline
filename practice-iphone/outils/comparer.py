@@ -6,8 +6,8 @@ La montre fait foi : frappe (ligne « frappe ») = balle ; geste rapide du poign
 import csv, datetime, itertools, os, struct, sys
 import numpy as np
 
-# RÈGLE 0, copie exacte de Practice/Regle.swift. Changer l'une, c'est changer l'autre.
-REGLE = dict(vitesse=110.0, descente=35.0, montee=12.0, calme=0.22, repos=3.0)
+# RÈGLE 1, copie exacte de Practice/Regle.swift. Changer l'une, c'est changer l'autre.
+REGLE = dict(vitesse=250.0, descente=129.0, montee=20.0, calme=0.5, repos=2.0)
 
 def telephone(d):
     b = open(os.path.join(d, 'mouvement.bin'), 'rb').read(); assert b[:4] == b'TLP1', 'pas une séance du téléphone'
@@ -86,7 +86,7 @@ def note(C, M, r, a=-np.inf, b=np.inf):
 
 def regler(C, M):
     """essaie toutes les combinaisons ; puis le vrai contrôle : régler sur une moitié de la séance, compter sur l'autre"""
-    G = [dict(vitesse=v, descente=d, montee=m, calme=c, repos=r) for v, d, m, c, r in itertools.product((50, 60, 70, 80, 95, 110, 130, 150, 180), (10, 15, 20, 25, 35, 45), (0, 3, 6, 9, 12, 16, 20), (.05, .08, .12, .16, .22, .3, .5), (2., 3.))]
+    G = [dict(vitesse=v, descente=d, montee=m, calme=c, repos=r) for v, d, m, c, r in itertools.product((110, 180, 250, 300, 350), (35, 60, 80, 90, 100, 110, 115, 120, 125, 130, 135, 140, 150), (0, 12, 20, 30), (.22, .3, .5, 9), (2., 3.))]
     def meilleur(a, b):                                                         # à égalité : le milieu des bons réglages, pas un bord
         N = [(n[0] - n[2], i) for i, n in ((i, note(C, M, g, a, b)) for i, g in enumerate(G))]; h = max(N)[0]; E = [G[i] for n, i in N if n == h]
         c = {k: np.median([g[k] for g in E]) for k in E[0]}; e = {k: np.std([g[k] for g in G]) for k in c}
@@ -104,7 +104,8 @@ def main():
     dit = [float(r[2]) for r in J if r[1] == 'swing']; trous = [float(r[3]) for r in J if r[1] == 'trou']; bat = [int(r[2]) for r in J if r[1] == 'batterie']; b = [r[2:] for r in J if r[1] == 'balles']
     print(f"Téléphone : {(t[-1] - t[0]) / 60:.0f} min, {len(t) / max(t[-1] - t[0], 1):.0f} mesures par seconde, {len(trous)} trous ({sum(trous):.1f} s), batterie {bat[:1]} à {bat[-1:]}")
     meme = len(dit) == len(R) and all(abs(a - x[0]) < .02 for a, x in zip(dit, R))
-    print(f"Swings : {len(dit)} dans l'app, {len(R)} rejoués ici" + ('' if meme else '  ATTENTION, la règle rejouée ne dit pas comme l\'app'))
+    version = next((r[-1].split()[-1] for r in J if r[1] == 'info' and 'regle' in r[-1]), '1')
+    print(f"Swings : {len(dit)} dans l'app (règle {version}), {len(R)} rejoués ici (règle 1)" + ('' if meme or version != '1' else '  ATTENTION, la règle rejouée ne dit pas comme l\'app'))
     if b: print(f"Balles données à la fin : {b[-1][0]}" + ('' if b[-1][1] == '1' else ' (nombre laissé tel quel)'))
     if len(A) < 2: return
     M = sorted(m for d in A[1:] for m in montre(d) if t[0] + dec + 3 < m[0] < t[-1] + dec - 1); P = [x[0] + dec for x in R]

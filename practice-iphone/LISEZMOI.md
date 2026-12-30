@@ -5,7 +5,7 @@ reconnaît les swings au practice avec ses capteurs de mouvement, sans micro. La
 
 App à part (`fr.fls.practice.essai`) : la poser ne touche ni à « Tee Line » ni à l'Enregistreur de la montre.
 
-- `Practice/Regle.swift` : la règle 0. Écrite d'après des études du bassin, essayée seulement sur des mouvements inventés. À régler sur la première séance.
+- `Practice/Regle.swift` : la règle 1, réglée sur la séance du 30 décembre 2026 (104 balles). Ses limites sont écrites en tête.
 - `Practice/Enregistrement.swift` : garde toutes les mesures (100 par seconde, 16 Mo par heure) et le journal ; le format des fichiers est en tête.
 - `Practice/Faux.swift` : mouvements inventés pour le simulateur (variable `ESSAI`).
 - `outils/essai/main.swift` : essaie la règle. `outils/comparer.py` : le téléphone contre la montre, balle par balle.
