@@ -65,6 +65,7 @@ TeeL.dico('it', {
 'Copier l’adresse': 'Copia l’indirizzo',
 'Adresse copiée': 'Indirizzo copiato',
 'Trou fini, un coup oublié ? Touche la carte là où était ta balle.': 'Buca finita, un colpo dimenticato? Tocca la mappa dove si trovava la tua palla.',
+'Hors du golf, tu peux jouer aussi : touche la carte pour poser ta balle, puis glisse le bouton.': 'Puoi giocare anche lontano dal campo: tocca la mappa per posizionare la palla, poi fai scorrere il pulsante.',
 'Retour à la partie, pour corriger un trou': 'Torna al giro, per correggere una buca',
 'Vent': 'Vento',
 'Nuit': 'Buio',
@@ -85,7 +86,7 @@ TeeL.dico('it', {
 '{n} mètre|{n} mètres': ['{n} metro', '{n} metri'],
 '{n} yard|{n} yards': ['{n} iarda', '{n} iarde'],
 'Parcours': 'Campi',
-'Découvrir': 'Scopri',
+'Mode d’emploi': 'Guida',
 'Abandonner ?': 'Abbandonare?',
 'Reprendre la partie, {0}, trou': 'Riprendi il giro, {0}, buca',
 'PARCOURS': 'CAMPI',
@@ -291,7 +292,6 @@ TeeL.dico('it', {
 'Autorisée': 'Consentita',
 'Refusée': 'Negata',
 'À autoriser': 'Da consentire',
-'Page Découvrir': 'Pagina Scopri',
 'Position': 'Posizione',
 'L’app voit où tu es. Pour l’interdire, passe par les réglages du téléphone.': 'L’app vede dove sei. Per impedirlo, vai nelle impostazioni del telefono.',
 'L’app ne voit pas où tu es. Autorise la localisation dans les réglages du téléphone.': 'L’app non vede dove sei. Consenti l’accesso alla posizione nelle impostazioni del telefono.',
@@ -513,10 +513,10 @@ TeeL.dico('it', {
 'Records': 'Record',
 
 /* ---------- styles.js · styles de carte ---------- */
-'Sauge complet': 'Salvia completo',
-'Carnet de parcours': 'Libretto del campo',
-'Liseré aquarelle': 'Bordo acquerello',
-'Talus et lèvres': 'Scarpate e labbri',
+'Sauge': 'Salvia',
+'Carnet': 'Carnet',
+'Liseré': 'Bordo',
+'Talus': 'Pendii',
 
 /* ---------- vip.js · contributeurs et Espace master ---------- */
 'noir': 'nera',
@@ -707,7 +707,7 @@ TeeL.dico('it', {
 "Plusieurs lignes de jeu d'OpenStreetMap sont plus courtes que la carte : départs arrière posés au début de la ligne.": 'Diverse linee di gioco di OpenStreetMap sono più corte dello scorecard: tee arretrati posizionati all’inizio della linea.',
 'Les départs gris, les plus longs, ne sont pas repris.': 'I tee grigi, i più lunghi, non sono inclusi.',
 
-/* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Découvrir » ---------- */
+/* ---------- decouvrir.js, decouvrir-scenes.js · la documentation « Mode d'emploi » ---------- */
 'L’écran de jeu se compose : la carte, le trou et son par, le drapeau, toi et ton premier coup, la distance et le tableau de score. Puis tu marches et la distance descend.': 'La schermata di gioco si compone: la mappa, la buca e il suo par, la bandiera, tu e il tuo primo colpo, la distanza e il tabellone. Poi cammini e la distanza scende.',
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'I colpi arrivano uno a uno sulla riga del loro bastone. Le barre crescono e le distanze si fanno più precise.',
 'Statistiques': 'Statistiche',
@@ -769,7 +769,6 @@ TeeL.dico('it', {
 'Vent · dans le dos': 'Vento · a favore',
 'Nuit dans {0}': 'Buio tra {0}',
 'à côté': 'fuori',
-'Jouer': 'Giocare',
 'Choisir un parcours': 'Scegliere un campo',
 'Préparer la partie': 'Preparare il giro',
 'Lire l’écran de jeu': 'Leggere la schermata di gioco',
@@ -782,7 +781,8 @@ TeeL.dico('it', {
 'Retourne à l’endroit du coup précédent et rejoue.': 'Torna al punto del colpo precedente e rigioca.',
 'Zone à pénalité, injouable': 'Area di penalità, ingiocabile',
 'Touche le bouton là où est la balle, va au point de drop, puis glisse pour dropper.': 'Tocca il pulsante dove si trova la palla, vai al punto di drop, poi scorri per droppare.',
-'En jeu': 'In campo',
+'La partie|chapitre': 'Il giro',
+'Les outils|chapitre': 'Strumenti',
 'La carte de score': 'Lo scorecard',
 'Dans le tableau, touche un trou pour y aller et le corriger.': 'Nella tabella, tocca una buca per andarci e correggerla.',
 'À la fin, chaque trou est dessiné avec tes coups.': 'Alla fine, ogni buca è disegnata con i tuoi colpi.',
@@ -790,7 +790,7 @@ TeeL.dico('it', {
 'Le Repérage': 'La Ricognizione',
 'Le style de la carte': 'Lo stile della mappa',
 'Devenir membre': 'Diventa membro',
-'Garder Découvrir ?': 'Tenere «Scopri»?',
+'Garder le mode d’emploi ?': 'Tenere la guida?',
 'Garder': 'Tieni',
 'Compte': 'Account',
 'Cacher': 'Nascondi',

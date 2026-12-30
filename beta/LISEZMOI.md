@@ -815,3 +815,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Noms à un mot** : Sauge, Carnet, Liseré, Talus, traduits dans les quatre langues. Dans « Mode d'emploi », le sujet du style porte les mêmes noms.
   - Essais (Chromium) : la feuille en 320 points dans les cinq langues, en 393, 440 et sur tablette ; `e2e/17` (style gardé pour la partie suivante) et `e2e/23` (la feuille qui glisse). Pas essayé : un vrai iPhone, Safari.
   - Cache v202 (bêta ; v201 est pris par le lot 178). App principale pas encore basculée.
+
+- **Bascule du 30 décembre 2026** (accord de francois, 19 h : « Ok envoi sur iphone le tout ») : la bêta v203 (lots 177 à 179) devient l'app principale, `app.html`, racine v162. Faite par `python3 beta/bascule.py` ; la vitrine (`index.html`, `vitrine/`) n'a pas bougé. L'app iPhone se construit de ce commit.
