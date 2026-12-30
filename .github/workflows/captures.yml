@@ -1,0 +1,43 @@
+# PROVISOIRE (30 décembre 2026) : photographie l'app pour la fiche App Store avec l'écriture de l'iPhone (San Francisco), que seul un Mac possède.
+# Sur la branche du fil « Préparer la validation App Store » seulement ; ne passe jamais sur main. Joueur et parties inventés, aucun serveur touché.
+name: Captures App Store
+on:
+  push:
+    branches: [claude/project-thread-pr2pqp]
+    paths: ['.github/captures/**', '.github/workflows/captures.yml']
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        langue: [fr, en]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/lidar/
+            /lidar/phare/
+            /lidar/ilbarritz/
+            !/data-*.json
+            /data-imperatrice.json
+            /data-ilbarritz.json
+            /data-chiberta.json
+            !/cartes/
+      - run: |
+          npm ci --no-audit --no-fund
+          node outils/www.mjs
+          cp .github/captures/* outils/langues/
+          cd outils/langues
+          sed -i '' "/ajoute('alex'/{s/'white'/'yellow'/;s/'chiberta'/'phare'/g;s/'imperatrice'/'phare'/g;}" planches-serveur.mjs
+          mkdir "$RUNNER_TEMP/pw" && (cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56 && npx playwright install chromium)
+          ln -s "$RUNNER_TEMP/pw/node_modules" node_modules
+          TAILLE=440x956 INSETS=62,0,34,0 NATIF=1 node captures.mjs --langues ${{ matrix.langue }} --echelle 3 --sortie "$RUNNER_TEMP/photos" | cut -c1-300
+          ls -la "$RUNNER_TEMP/photos/${{ matrix.langue }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'photos-${{ matrix.langue }}', path: '${{ runner.temp }}/photos/${{ matrix.langue }}/*.png', retention-days: 5 }
