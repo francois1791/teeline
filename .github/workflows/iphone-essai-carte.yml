@@ -62,4 +62,4 @@ jobs:
           wait $D || { grep -E "error:" "$RUNNER_TEMP/doigt.txt" | sort -u | head -20; tail -30 "$RUNNER_TEMP/doigt.txt"; exit 1; }
           grep -E "\*\* " "$RUNNER_TEMP/doigt.txt"
       - name: Toucher
-        run: .github/essai-carte/essai.sh "${{ matrix.modele }}" ${{ matrix.nom }} ${{ matrix.essais }}
+        run: bash .github/essai-carte/essai.sh "${{ matrix.modele }}" ${{ matrix.nom }} ${{ matrix.essais }}

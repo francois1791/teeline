@@ -112,7 +112,7 @@ function parties(v){
   const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
-    const em=Math.min(1,Math.floor((L*104/317-(D.exemple?5:31))/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
+    const em=Math.min(1,Math.floor((L*104/317-(D.exemple?5:27))/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const suite=[p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · '),sous=jour(p.date)+(suite?'<br>'+suite:'');
     const po=o?'<i class="mbPo"></i>':'',carte=carteDe(p),l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
     return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl"><div class="mbGi">${l}${carte?`<button type="button" class="mbCa" data-a="carte" data-v="${esc(p.id)}" aria-label="${tt('Ma carte')}">${PARTAGE}</button>`:''}</div><button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
@@ -442,6 +442,7 @@ function style(){
 .mbHe .pi b{position:absolute;top:4px;height:44px;border-radius:22px;background:var(--ik);color:var(--cp);font:600 16px/44px var(--sf);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
 .mbHe .pi.on{cursor:grabbing}.mbHe .pi.on b{transform:scale(1.1);box-shadow:0 6px 18px rgba(43,42,38,.3)}
 .mbBx{display:flex;gap:10px;padding:16px 0 4px}.home .hMb .mbBx button{height:46px;padding:0 20px;border-radius:23px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.home .hMb .mbBx .p{flex:1;background:var(--ik)!important;color:var(--cp)}.home .hMb .mbBx .s{color:var(--rg)}.home .hMb .mbBx:has(.c) button{padding:0 12px;white-space:nowrap}.home .hMb .mbBx button.c{flex:none;width:46px;padding:0;display:grid;place-items:center;background:var(--bt)!important;box-shadow:var(--ob)}
+@media(max-width:350px){.mbBx:has(.c){flex-wrap:wrap}.home .hMb .mbBx:has(.c) .p{flex-basis:100%}.home .hMb .mbBx:has(.c) .s{flex:1}}
 /* le point de la partie ouverte est posé sur le trait, à côté de la ligne : elle se glisse sans l'emporter, et le trait reste entier */
 .mbPo{position:relative;z-index:3;display:block;height:0}.mbPo::before{content:"";position:absolute;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 /* le grand chiffre */
@@ -463,7 +464,7 @@ function style(){
 .home .hMb button.mbR[aria-expanded="true"]:not(.mbTo){border-bottom-color:transparent}
 .mbP{grid-template-columns:104fr 42fr 38fr 45fr 45fr 43fr}
 /* l'icône de la carte de partie, dans la case du nom */
-.mbGi{position:relative;z-index:1}.home .hMb .mbCa{position:absolute;z-index:2;left:calc(22px + (100% - 22px)*104/317 - 44px);top:0;width:44px;height:100%;min-height:0;display:grid;place-items:center;padding:0 0 0 10px;border:0;border-radius:0;background:none;color:var(--ik)}.mbCa svg{width:17px;height:17px;opacity:.72}.home .hMb .mbCa:active svg{opacity:1}.mbGi .n{padding-right:30px!important}
+.mbGi{position:relative;z-index:1}.home .hMb .mbCa{position:absolute;z-index:2;left:calc(22px + (100% - 22px)*104/317 - 44px);top:0;width:44px;height:100%;min-height:0;display:grid;place-items:center;padding:0 0 0 16px;border:0;border-radius:0;background:none;color:var(--ik)}.mbCa svg{width:17px;height:17px;opacity:.72}.home .hMb .mbCa:active svg{opacity:1}.mbGi .n{padding-right:26px!important}
 .home .hMb .mbR.mbP{min-height:52px}
 .mbP .n{flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:4px;padding:6px 4px 6px 0;white-space:normal}
 .mbP .n b{font-weight:500;overflow-wrap:anywhere}.mbP .n i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.35}

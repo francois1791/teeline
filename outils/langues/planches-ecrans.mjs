@@ -182,6 +182,9 @@ export const ECRANS = [
     }
     await S.$('#sheet .sh').waitFor();
     await S.photo('fin-partie', 'Partie terminée');
+    await S.$('#shCarte').click(); await S.$('#carteP .cpC svg').first().waitFor(); await S.attendre(900);
+    await S.photo('carte-partie', 'Ma carte : l’image à partager');
+    await S.$('#cpX').click(); await S.$('#carteP').waitFor({ state: 'detached' });
   } },
 
   { id: 'reglages', titre: 'Réglages', gps: false, async jouer(S) {
@@ -290,6 +293,9 @@ export const ECRANS = [
     await S.photo('membre-club', 'Statistiques : un club ouvert');
     await S.$('#mb-pa [data-a="partie"]').first().click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(700);
     await S.photo('membre-partie', 'Statistiques : une partie ouverte');
+    await S.$('#mb-pa .mbCa').nth(1).click(); await S.$('#carteP .cpC svg').first().waitFor(); await S.attendre(900);
+    await S.photo('carte-statistiques', 'Ma carte, ouverte depuis le tableau des parties');
+    await S.$('#cpX').click(); await S.$('#carteP').waitFor({ state: 'detached' });
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
     await S.photos('partie-detail-clubs', 'Une partie, club par club', '#mp');
     await S.defiler('#mp', 'haut'); await S.$('#mp .mpRow').first().click();

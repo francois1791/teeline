@@ -828,3 +828,11 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Limite : à moins de 50 m du contour, on compte comme sur le golf (lot 166).
   - Essais (Chromium) : nouveaux `tests/e2e/60-lot-180-sur-place.spec.mjs` (4) et `tests/base/sur-place.test.mjs` (1). Pas essayé : un vrai iPhone, Safari.
   - Cache v204 (bêta). Basculé dans l'app principale en même temps, racine v165 (accord de francois sur carte, 31 décembre : « Bêta et app »).
+- **Lot 181 : la carte de partie** (demandes de francois, 30 et 31 décembre 2026 : « un peu comme quand on partage ses positions sur les exchange crypto » ; ses choix sur planches : sept styles, l'écran « Tout sous les yeux », quatre entrées ; « on peut integrer ça doffice dans la 1.0 ») :
+  - Une image de la partie, à partager : `cartepartie.js`. Un style (la mise en page) × un fond (huit images d'une seule encre, `img/cartes/`) × une couleur (six palettes) = 336 cartes. Aucun mot n'est écrit dessus, donc rien à traduire : score, coups, joueur, golf, coup le plus long, durée, date en chiffres. Sans compte, le golf prend la place du nom.
+  - Styles : Le cartel, Dans le paysage, Passe-partout, Quatre coins, Deux moitiés, Le tableau, Les lamelles (ces deux derniers montrent tous les trous).
+  - On y vient de la fin de partie (le paysage derrière le score, ou l'icône en haut), du tableau des parties (l'icône dans la case du nom), d'une partie ouverte (à côté de « Supprimer ») et de ses coups (le paysage derrière le score). Rien sur l'exemple ni sur une partie en cours.
+  - Le choix du joueur est gardé dans le téléphone (`tee.carte` : style.fond.couleur), le même pour toutes ses parties ; le paysage derrière le score le suit.
+  - L'encre de chaque texte est choisie d'après l'image qui est dessous, et un voile de la même palette l'aide si le contraste ne suffit pas (4,5 ; 3 pour le grand score).
+  - Partager : dans l'app iPhone, la feuille d'iOS (`Partage.swift`, `TeeTel.partager`), avec « Enregistrer l'image » (phrase `NSPhotoLibraryAddUsageDescription`) ; sur le site, la feuille du navigateur, ou l'image se télécharge.
+  - « Mode d'emploi », La carte de score : un paragraphe de plus.
