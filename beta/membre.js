@@ -112,10 +112,10 @@ function parties(v){
   const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
-    const em=Math.min(1,Math.floor((L*104/317-(D.exemple?5:27))/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
+    const em=Math.min(1,Math.floor((L*104/317-(D.exemple||innerWidth<=350?5:27))/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const suite=[p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · '),sous=jour(p.date)+(suite?'<br>'+suite:'');
     const po=o?'<i class="mbPo"></i>':'',carte=carteDe(p),l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
-    return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl"><div class="mbGi">${l}${carte?`<button type="button" class="mbCa" data-a="carte" data-v="${esc(p.id)}" aria-label="${tt('Ma carte')}">${PARTAGE}</button>`:''}</div><button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
+    return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl${carte?' av':''}">${l}${carte?`<button type="button" class="mbPc" data-a="carte" data-v="${esc(p.id)}" aria-label="${tt('Ma carte')}">${PARTAGE}</button>`:''}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
   return `<div class="mbTb"><div class="mbH mbP"><span></span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
@@ -327,7 +327,7 @@ function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClie
 const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1},{height:0,paddingBottom:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
-const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';
+const placer=(w,x,anime)=>{for(const l of [...w.children].slice(0,-1)){l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';} // la ligne et son icône, pas la corbeille
   clearTimeout(w._t);if(x)w.classList.add('gl');else w._t=setTimeout(()=>w.classList.remove('gl'),anime&&!calme()?260:0);}; // gl : le rouge n'est là que pendant le glissement, sinon il dépasse sous la ligne
 function refermer(sauf){if(!ouverteG||ouverteG===sauf)return;placer(ouverteG,0,true);ouverteG.lastElementChild.tabIndex=-1;ouverteG=null;}
 function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
@@ -464,7 +464,7 @@ function style(){
 .home .hMb button.mbR[aria-expanded="true"]:not(.mbTo){border-bottom-color:transparent}
 .mbP{grid-template-columns:104fr 42fr 38fr 45fr 45fr 43fr}
 /* l'icône de la carte de partie, dans la case du nom */
-.mbGi{position:relative;z-index:1}.home .hMb .mbCa{position:absolute;z-index:2;left:calc(22px + (100% - 22px)*104/317 - 44px);top:0;width:44px;height:100%;min-height:0;display:grid;place-items:center;padding:0 0 0 16px;border:0;border-radius:0;background:none;color:var(--ik)}.mbCa svg{width:17px;height:17px;opacity:.72}.home .hMb .mbCa:active svg{opacity:1}.mbGi .n{padding-right:26px!important}
+.home .hMb .mbPc{position:absolute;z-index:2;left:calc(22px + (100% - 22px)*104/317 - 44px);top:0;width:44px;height:100%;min-height:0;display:grid;place-items:center;padding:0 0 0 16px;border:0;border-radius:0;background:none;color:var(--ik)}.mbPc svg{width:17px;height:17px;opacity:.72}.home .hMb .mbPc:active svg{opacity:1}.mbGl.av .n{padding-right:26px!important}@media(max-width:350px){.mbGl.av .n{padding-right:4px!important}.home .hMb .mbPc{padding-top:19px}.mbPc svg{width:15px;height:15px}} /* petit écran : l'icône à côté de la date, le nom garde sa place */
 .home .hMb .mbR.mbP{min-height:52px}
 .mbP .n{flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:4px;padding:6px 4px 6px 0;white-space:normal}
 .mbP .n b{font-weight:500;overflow-wrap:anywhere}.mbP .n i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.35}

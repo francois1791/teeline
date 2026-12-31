@@ -159,7 +159,8 @@ const fait=(t,c='',h='')=>{const e=document.createElement(t);if(c)e.className=c;
 export const PARTAGE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.800L16 7M7 11H5.500v9.500h13V11H17"/></svg>';
 const RETOUR='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const CSS=`#carteP{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:var(--tS) var(--md) var(--bS) var(--mg);background:var(--pp);color:var(--ik);transition:opacity .26s;-webkit-user-select:none;user-select:none}
-#carteP[hidden]{display:none}#carteP.part{opacity:0;pointer-events:none}
+#carteP[hidden]{display:none}html:root body #carteP canvas,html:root body .cpB canvas{touch-action:auto} /* l'app coupe les gestes sur ses dessins : ici ils doivent glisser */
+#carteP.part{opacity:0;pointer-events:none}
 html:root body #carteP button{flex:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .cpT{flex:none;padding:0 24px;height:44px}html:root body #carteP #cpX{width:44px;height:44px;display:grid;place-items:center;border-radius:50%!important;background:var(--bt);box-shadow:var(--ob)}
 .cpC{position:relative;aspect-ratio:4/5;overflow:hidden;flex:none;background:rgba(43,42,38,.06)}.cpC>svg{position:absolute;inset:0;width:100%;height:100%}

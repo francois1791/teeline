@@ -378,8 +378,11 @@ final class EssaiUI: XCTestCase {
 
     /// La carte de partie : l'ouvrir, la partager par la vraie feuille d'iOS, l'enregistrer dans les photos.
     func test30_Carte() {
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
         app.launch(); dire("carte après \(attendre("Partager", 60)) s"); Thread.sleep(forTimeInterval: 4); photo("carte"); liste("carte")
-        app.webViews.firstMatch.swipeLeft(); Thread.sleep(forTimeInterval: 2); photo("style-suivant")
+        let w = app.webViews.firstMatch
+        func tire(_ y: CGFloat) { w.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: y)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: y))); Thread.sleep(forTimeInterval: 2) }
+        tire(0.42); photo("style-suivant"); tire(0.77); photo("fonds-glisses"); t("Vu du ciel", 1.5); t("Océan", 1.5); photo("fond-et-couleur")
         t("Partager", 5); photo("feuille")
         dire("FEUILLE " + app.descendants(matching: .any).matching(NSPredicate(format: "label != ''")).allElementsBoundByIndex.prefix(60).map(\.label).joined(separator: " | "))
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] 'Enregistrer l' OR label BEGINSWITH[c] 'Save Image'")).firstMatch

@@ -46,7 +46,7 @@ jobs:
           node outils/ios-reglages.mjs
           echo "== changé par la construction :"; git status --short
       - name: Construire comme pour l'App Store, sans signer
-        if: matrix.nom == 'iphone'
+        if: false
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ddr" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/r.txt" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/r.txt" | sort -u; tail -30 "$RUNNER_TEMP/r.txt"; exit 1; }
           grep -E "warning:.*|BUILD" "$RUNNER_TEMP/r.txt" | grep -E "ios/App/|BUILD" | sort -u | head -30

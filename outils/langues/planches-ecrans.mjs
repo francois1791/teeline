@@ -293,7 +293,7 @@ export const ECRANS = [
     await S.photo('membre-club', 'Statistiques : un club ouvert');
     await S.$('#mb-pa [data-a="partie"]').first().click(); await S.$('#mb-pa .mbO').waitFor(); await S.attendre(700);
     await S.photo('membre-partie', 'Statistiques : une partie ouverte');
-    await S.$('#mb-pa .mbCa').nth(1).click(); await S.$('#carteP .cpC svg').first().waitFor(); await S.attendre(900);
+    await S.$('#mb-pa .mbPc').nth(1).click(); await S.$('#carteP .cpC svg').first().waitFor(); await S.attendre(900);
     await S.photo('carte-statistiques', 'Ma carte, ouverte depuis le tableau des parties');
     await S.$('#cpX').click(); await S.$('#carteP').waitFor({ state: 'detached' });
     await S.$('#mb-pa [data-a="coups"]').click(); await S.$('#mp .mpRow').first().waitFor(); await S.attendre(400);
