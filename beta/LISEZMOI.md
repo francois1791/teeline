@@ -836,3 +836,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - L'encre de chaque texte est choisie d'après l'image qui est dessous, et un voile de la même palette l'aide si le contraste ne suffit pas (4,5 ; 3 pour le grand score).
   - Partager : dans l'app iPhone, la feuille d'iOS (`Partage.swift`, `TeeTel.partager`), avec « Enregistrer l'image » (phrase `NSPhotoLibraryAddUsageDescription`) ; sur le site, la feuille du navigateur, ou l'image se télécharge.
   - « Mode d'emploi », La carte de score : un paragraphe de plus.
+  - À savoir : l'app coupe les gestes sur tous ses `canvas` ; ceux de la carte les laissent passer (`touch-action:auto`), sinon la bande des fonds ne glisse pas au doigt.
+  - Changer un style, un fond ou une couleur : `cartepartie.js` (STYLES, `nomFond`, `nomCouleur`) ; un fond de plus = une image dans `img/cartes/` et son numéro dans `bascule.py` (CARTES).
+  - Essais (Chromium) : cinq tailles d'écran, cinq langues, 28 images partagées, 48 paysages (contraste 4,49 au moins), geste au doigt sur les cartes et les fonds ; essais e2e 16, 21, 22, 29 et 41 sur les statistiques et la fin de partie. App iPhone construite et touchée dans un simulateur. Pas essayé : un vrai iPhone.
+  - Cache v205 (bêta), racine v166. Pas encore basculé dans l'app principale.
