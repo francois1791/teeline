@@ -21,7 +21,7 @@ ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
 MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'29 décembre 2026',
-     'confidentialite.html':'30 décembre 2026','conditions.html':'24 décembre 2026'}
+     'confidentialite.html':'31 décembre 2026','conditions.html':'24 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »

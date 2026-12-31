@@ -823,8 +823,8 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - **Le défaut** : depuis le lot 175, une partie se joue aussi de chez soi, balle posée au doigt. Une fois sur le compte, rien ne la distinguait d'une vraie.
   - **Chaque coup porte une marque**, en sixième case dans le téléphone et dans la colonne `coups.sur_place` sur le serveur (`surPlace`, `build`, index.html) : vrai, le GPS suivait le joueur sur le golf ; faux, il le voyait ailleurs ; vide, on ne sait pas (GPS refusé, muet ou approximatif, coup d'avant ce lot). Un coup oublié ajouté après prend la marque de son voisin.
   - Coup par coup, et pas partie par partie : un joueur peut commencer chez lui et finir au golf. Un classement comptera les trous dont les coups sont vrais ; vide n'est pas une triche.
-  - **Rien ne change à l'écran.** Les parties déjà jouées restent vides. L'app principale enverra la marque à la prochaine bascule ; d'ici là, la base accepte ses coups comme avant.
+  - **Rien ne change à l'écran.** Les parties déjà jouées restent vides. Une app pas encore mise à jour n'envoie pas la marque : la base accepte ses coups comme avant.
   - Migration `20261230230000_coups_sur_place.sql`. La page Confidentialité le dit, dans les cinq langues.
   - Limite : à moins de 50 m du contour, on compte comme sur le golf (lot 166).
   - Essais (Chromium) : nouveaux `tests/e2e/60-lot-180-sur-place.spec.mjs` (4) et `tests/base/sur-place.test.mjs` (1). Pas essayé : un vrai iPhone, Safari.
-  - Cache v204 (bêta), v164 (racine : seule la page Confidentialité change). App principale pas encore basculée.
+  - Cache v204 (bêta). Basculé dans l'app principale en même temps, racine v165 (accord de francois sur carte, 31 décembre : « Bêta et app »).
