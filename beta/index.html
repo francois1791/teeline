@@ -349,9 +349,10 @@ body>.corde{z-index:70}
 .mpTop b{flex:0 1 auto;min-width:0;font:500 13px/1 var(--sf);letter-spacing:.22em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mpTop small{margin-left:auto;font:500 11px var(--sf);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 #mp #mpX{flex:none;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);display:grid;place-items:center}
-#mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
+#mpHaut{flex:none;padding:0 24px}#mpHaut:empty{padding-top:32px}#mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 24px calc(32px + env(safe-area-inset-bottom))}
 #mp button.mpRow:active{background:var(--soft)}
-.mpSum{display:flex;align-items:baseline;gap:10px;margin:4px 0 30px;flex-wrap:wrap}
+.mpSum{display:flex;align-items:baseline;gap:10px;margin:36px 0 30px;flex-wrap:wrap}
+#mp.carte .mpTop,#mp.carte #mpHaut{position:relative;z-index:1;pointer-events:none}#mp.carte #mpX{pointer-events:auto}#mp.carte .mpTop b,#mp.carte .mpTop small{color:var(--ct)}#mp.carte .mpSum :is(em,span,small){color:var(--cs)}#mp.carte .mpRows{border-top:0}
 .mpSum em{font:500 104px/.82 var(--sf);font-style:normal;letter-spacing:-.03em;color:var(--ik)}
 .mpDv{font:600 16px var(--sf);color:var(--mu)}.mpDv.u{color:var(--ok)}.mpDv.o{color:var(--ik)}
 .mpSum small{color:var(--mu);font-size:13px}
@@ -1293,6 +1294,10 @@ html:root body textarea{resize:none}
 #vQ::-webkit-search-cancel-button,#vQ::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 html:root body .hAll .hRow:not(.hRg) .hN>b{color:var(--ik)}
 html:root body #sheet .shh button#closeSheet,html:root body #sheet .shh #shBack{margin:0!important;border:0!important;border-radius:50%!important;background:var(--bt)!important;box-shadow:var(--ob)!important;color:var(--ik)!important}html:root body #sheet .shh #shBack{margin-right:14px!important}
+/* lot 181 : la carte de partie. Le paysage derrière le score, et l'encre qui s'y lit (--ct le titre, --cs le score) ; un toucher sur le score passe au paysage */
+html:root body #sheet .shh #shCarte{flex:none;width:44px!important;height:44px!important;min-height:44px!important;margin:0 10px 0 8px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--bt)!important;box-shadow:var(--ob)!important;color:var(--ik)!important;display:grid;place-items:center}html:root body #sheet .shh #shCarte[hidden]{display:none!important}
+#sheet.end .shh,#sheet.end #shChr{position:relative;z-index:1;pointer-events:none}#sheet.end .shh button{pointer-events:auto}#sheet.end .carte #shChr{margin-bottom:34px!important}
+html:root body #sheet.end .carte .shh h2{color:var(--ct)!important}html:root body #sheet.end .carte #shChr :is(.shBig b,.shBig b.acc,.shBig b.acc.u,.shBig b.acc.o),html:root body #sheet.end .carte #shChr>.shLab{color:var(--cs)!important}
 html:root body .tlPan{border-top:0;border-radius:32px 32px 0 0;box-shadow:var(--omF)}
 /* lot 152 : ce qui ne se touche pas n'est pas rond ; sur le plus petit iPhone, le titre d'un coup ne va pas jusqu'à la croix */
 html:root body #rpTop .tlTag{background:none!important;box-shadow:none!important;border-radius:0;text-shadow:0 0 3px var(--pp),0 0 3px var(--pp),0 0 6px var(--pp),0 0 6px var(--pp)}
@@ -1541,7 +1546,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 <div id="aideB" hidden><span id="aideT"></span></div>
 <div id="sheet" hidden>
  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="sheetH">
- <div class="shh"><button id="shBack" type="button" aria-label="Retour à la partie, pour corriger un trou" hidden></button><h2 id="sheetH">Carte de score</h2><button id="closeSheet">Fermer</button></div>
+ <div class="shh"><button id="shBack" type="button" aria-label="Retour à la partie, pour corriger un trou" hidden></button><h2 id="sheetH">Carte de score</h2><button id="shCarte" type="button" aria-label="Ma carte" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.800L16 7M7 11H5.500v9.500h13V11H17"/></svg></button><button id="closeSheet">Fermer</button></div>
  <div id="shChr"></div>
  <div class="shSt" id="shSt"></div>
   <div class="shMem"><p>Sans compte, cette partie s’efface au bout de 24 heures.</p><button id="bMem" type="button">La garder</button></div>
@@ -3818,7 +3823,7 @@ function renderScore(){const o=order(),cur=curHole(),end=allDone();
     return `<span class="l" aria-hidden="true">${tt('Trou')}</span>${l.map(n=>`<span class="h" data-n="${n}" role="button" tabindex="0" aria-label="${nom(n)}">${n}</span>`).join('')}<span class="h" aria-hidden="true"></span><span class="l" aria-hidden="true">${tt('Par')}</span>${l.map(n=>`<span data-n="${n}" aria-hidden="true">${holeBy(n).par}</span>`).join('')}<span class="t" role="img" aria-label="${tt('Trous {0} à {1} : {2}',l[0],l.at(-1),dit(p,t))}">${p}</span><span class="l" aria-hidden="true">${tt('Coups')}</span>${l.map(cell).join('')}<span class="t" aria-hidden="true">${t||'·'}</span>`;};
   const parts=nums.length>9?[nums.slice(0,9),nums.slice(9)]:[nums];
   scoreEl.innerHTML=parts.map(l=>`${end?traces(l):''}<div class="sc9">${rowsOf(l)}</div>`).join('');
-  {const fin=end&&!REV;sheet.classList.toggle('rv',!!REV);document.getElementById('shBack').hidden=!fin;document.getElementById('closeSheet').setAttribute('aria-label',fin?tt('Accueil'):tt('Fermer'));}
+  {const fin=end&&!REV;sheet.classList.toggle('rv',!!REV);document.getElementById('shBack').hidden=!fin;carteFin(fin);document.getElementById('closeSheet').setAttribute('aria-label',fin?tt('Accueil'):tt('Fermer'));}
   document.getElementById('bNew').innerHTML=end?tt('Nouvelle'):`${SH_FLAG}${tt('Abandonner')}`;shInfo();}
 /* Réglages en partie (Feuille douce) : chrono, chiffres de la partie, vent, nuit, bande de position en haut */
 const SH_FLAG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.5V3"/><path d="M6 4h11l-2.4 3.6L17 11.2H6"/></svg>';
@@ -3831,11 +3836,17 @@ function shDusk(d){const r=Math.PI/180,lat=proj.lat0,lon=proj.lon0,y=d.getFullYe
   const ha=Math.acos(Math.cos(96*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
   return new Date(Date.UTC(y,m,dd)+(720-4*(lon-ha)-eq)*6e4);}
 /* fin de partie (3C) : plus long drive (1er coup des par 4 et 5), distance jouée */
-function finStats(o){let drive=0,dist=0;
+function finStats(o){let drive=0,dist=0,long=0; // long : le coup le plus long, départ ou non (la carte de partie)
   for(const n of o){const h=holeBy(n),sh=shotsOf(n);let pv=teeOf(h),first=true;
     for(const e of sh){const t=KIND(e);if(t==='p'||t==='x')continue;const d=metres(e,pv);
-      if(t!=='d'){dist+=d;if(first&&h.par>=4&&sh.length>1)drive=Math.max(drive,Math.round(d));first=false;}pv=e;}}
-  return {drive,dist:Math.round(dist)};}
+      if(t!=='d'){dist+=d;long=Math.max(long,Math.round(d));if(first&&h.par>=4&&sh.length>1)drive=Math.max(drive,Math.round(d));first=false;}pv=e;}}
+  return {drive,long,dist:Math.round(dist)};}
+/* fin de partie : le paysage de la carte à partager derrière le score, et son bouton en haut (cartepartie.js) */
+async function carteFin(fin){const b=document.getElementById('shCarte'),sh=sheet.querySelector('.sh');b.hidden=!fin;b.onclick=null;if(!fin&&!sh.querySelector('.cpB'))return;
+  let C,nomParcours;try{[C,{nomParcours}]=await Promise.all([import('./cartepartie.js'),import('./parcours.js')]);}catch(e){b.hidden=true;return;}if(!G||(allDone()&&!REV)!==fin)return;if(!fin){C.sansFond(sh);return;}
+  const P=C.donnees({golf:nomParcours(CID),debut:G.t0||Date.now(),fin:G.fin,long:finStats(order()).long,trous:order().map(n=>({n,par:holeBy(n).par,s:G.strokes[n]}))}),chr=document.getElementById('shChr');
+  b.onclick=()=>C.ouvrir(P,b);const pl=e=>{const r=e.getBoundingClientRect(),s=sh.getBoundingClientRect();return [r.left-s.left,r.top-s.top+sh.scrollTop,r.width,r.height];};
+  C.fondScore(sh,P,()=>{const [,y,,h]=pl(chr);return sheet.hidden?0:y+h+16;},()=>{const [x,y,,h]=pl(document.getElementById('sheetH')),[a,c,l,k]=pl(chr);return [[x,y,sh.clientWidth-x-134,h,4.5,'h'],[a,c,l*.72,k,4.5,'p']];});}
 /* la partie dessinée : les coups de chaque trou, du départ (en bas) au drapeau, à l'échelle de la partie ; l'écart de côté est un peu grossi, et borné à la colonne */
 function traces(l){const L=n=>{const p=holeBy(n).p;let d=0;for(let i=1;i<p.length;i++)d+=metres(p[i-1],p[i]);return d;},o=order(),mx=Math.max(...o.map(L)),H=o.length>9?210:270,f=v=>v.toFixed(1),B=Math.max(5,Math.min(12,((scoreEl.clientWidth||345)-104)/18-3)); // B : l'écart de côté le plus grand, pour que deux trous voisins ne se touchent pas
   return `<div class="trG" aria-hidden="true"><i><span>${tt('Trou')}</span><span>${tt('Par')}</span><span>${tt('Coups')}</span></i>${l.map(n=>{
@@ -4352,6 +4363,7 @@ dispatchEvent(new Event('tee:pret'));
 </div></div>
 <div id="mp" hidden role="dialog" aria-labelledby="mpT">
  <div class="mpTop"><button id="mpX" type="button" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpT"></b><small id="mpSub"></small></div>
+ <div id="mpHaut"></div>
  <div id="mpBody"></div>
 </div>
 <script>TeeL.page();</script>

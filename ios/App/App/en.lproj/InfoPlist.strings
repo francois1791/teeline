@@ -1,3 +1,4 @@
 /* Sentence shown by iOS when the app asks for location (English). */
 "NSLocationWhenInUseUsageDescription" = "Tee Line uses your location to find nearby courses, measure the distance to the pin and record where you hit your shots.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Tee Line uses your location to find nearby courses, measure the distance to the pin and record where you hit your shots.";
+"NSPhotoLibraryAddUsageDescription" = "Tee Line saves the image of your round to your photos when you ask it to.";

@@ -29,6 +29,8 @@ const PHRASE = '<string>Tee Line utilise ta position pour trouver les golfs proc
 const siAbsent = {
   NSLocationWhenInUseUsageDescription: PHRASE,
   NSLocationAlwaysAndWhenInUseUsageDescription: PHRASE,
+  // « Enregistrer l'image » dans la feuille de partage de la carte de partie (Partage.swift) : sans cette phrase, iOS ferme l'app
+  NSPhotoLibraryAddUsageDescription: '<string>Tee Line enregistre dans tes photos l’image de ta partie, quand tu le demandes.</string>',
 };
 // remis tels quels à chaque construction : le modèle de Capacitor met d'autres valeurs (barre d'état blanche en mode sombre, écran qui tourne)
 const toujours = {

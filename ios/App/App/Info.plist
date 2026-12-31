@@ -68,6 +68,8 @@
 	<string>Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Tee Line utilise ta position pour trouver les golfs proches, mesurer la distance au drapeau et noter l’endroit de tes coups.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Tee Line enregistre dans tes photos l’image de ta partie, quand tu le demandes.</string>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleDarkContent</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
