@@ -1,3 +1,4 @@
 /* Satz, den iOS anzeigt, wenn die App nach dem Standort fragt (Deutsch). */
 "NSLocationWhenInUseUsageDescription" = "Tee Line verwendet deinen Standort, um Golfplätze in der Nähe zu finden, die Entfernung zur Fahne zu messen und zu notieren, wo du deine Schläge spielst.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Tee Line verwendet deinen Standort, um Golfplätze in der Nähe zu finden, die Entfernung zur Fahne zu messen und zu notieren, wo du deine Schläge spielst.";
+"NSPhotoLibraryAddUsageDescription" = "Tee Line speichert das Bild deiner Runde in deinen Fotos, wenn du es möchtest.";

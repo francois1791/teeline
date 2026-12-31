@@ -1,3 +1,4 @@
 /* Frase que muestra iOS cuando la app pide la ubicación (español). */
 "NSLocationWhenInUseUsageDescription" = "Tee Line usa tu ubicación para encontrar campos cercanos, medir la distancia a la bandera y anotar dónde das cada golpe.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Tee Line usa tu ubicación para encontrar campos cercanos, medir la distancia a la bandera y anotar dónde das cada golpe.";
+"NSPhotoLibraryAddUsageDescription" = "Tee Line guarda en tus fotos la imagen de tu vuelta cuando se lo pides.";
