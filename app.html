@@ -2967,6 +2967,9 @@ function demo(raison,reg){demoOn=true;gpsAcc=null;gpsRaison=raison;gpsReg=!!reg;
    son GPS saute : cela ne suffit ni à passer pour un joueur sur place, ni à reprendre la balle qu'il a posée au doigt.
    absent : la partie se joue à la main parce que le GPS voit le joueur ailleurs (et non parce qu'il est refusé ou muet). */
 const TENU=30000;let ici=0,venu=0,absent=false;
+/* noté avec chaque coup (6e case), envoyé au compte (sur_place) : 1, le GPS suit le joueur sur le golf ; 0, il le voit ailleurs, la partie se joue à la main ; null, on ne sait pas
+   (GPS refusé, muet, ou coup noté avant le lot 180). Pour qu'un classement ne compte pas les parties jouées de chez soi. */
+const surPlace=()=>demoOn?(absent?0:null):gpsFix?1:null;
 const chezSoi=(x,z)=>!surGolf(x,z)&&Date.now()-venu>600000,aLaMain=r=>{absent=true;reveil=0;demo(r);};
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
 /* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
@@ -3199,7 +3202,7 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
     let pv=teeOf(holeBy(n));
     sh.forEach((e,i)=>{const k=KIND(e);if(k!=='d')total++;const [lon,lat]=toLL(e[0],e[1]);
       const m=k==='p'||k==='d'||k==='x'?null:Math.round(metres(e,pv));pv=e;
-      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,metres:m,joue_le:iso(e[4])});});}
+      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5]});});}
   if(!coups.length)return null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 24 h) */
@@ -3409,14 +3412,14 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!player.visible){toast(demoOn?tt('Touche la carte pour placer ta balle.'):tt('Position GPS pas encore trouvée.'));return;}
   if(!force&&!onHole()){toast(tt('Tu es hors du golf.'),tt('Enregistrer quand même'),()=>addShot(true));return;} // le joueur sait mieux que la carte où est sa balle
   const pos=[rnd1(P.x),rnd1(P.z)],sh=(G.shots[n]=G.shots[n]||[]);
-  if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast(tt("Balle droppée. Joue, puis marque la balle là où elle s'arrête."));return;}
+  if(G.drop===n){sh.push([...pos,'d',null,Date.now(),surPlace()]);G.drop=0;afterShots();toast(tt("Balle droppée. Joue, puis marque la balle là où elle s'arrête."));return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
   if(demoOn&&!auDoigt&&!sh.length){toast(tt('Touche la carte pour placer ta balle.'));return;}
   if(!force&&!sh.length&&dd<10){toast(tt("Tu es encore au départ. Marque la balle là où elle s'est arrêtée."),tt('Enregistrer quand même'),()=>addShot(true));return;}
   // près du drapeau (la glissière dit « dans le trou » ou « encore un coup »), deux putts sont à moins de 5 m l'un de l'autre : la question ne se pose plus (25 déc.)
   if(!force&&sh.length&&dd<5&&!piste.pres){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
-  sh.push([...pos,'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
+  sh.push([...pos,'',null,Date.now(),surPlace()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
 /* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Trou suivant) */
 let LACHE=0,tLache=0;const lacher=()=>{LACHE=1;clearTimeout(tLache);tLache=setTimeout(()=>{LACHE=0;},400);};
@@ -3546,17 +3549,17 @@ document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)fermerFeuille(penDlg);};
 function needPlayer(){if(player.visible&&onHole()&&!reveil)return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
-  const A=lastPos(n);const t=Date.now();sh.push([A[0],A[1],'x',null,t],[A[0],A[1],'p',null,t]);G.drop=0;
+  const A=lastPos(n);const t=Date.now(),la=surPlace();sh.push([A[0],A[1],'x',null,t,la],[A[0],A[1],'p',null,t,la]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
   afterShots();toast(demoOn?tt("Hors limites ou perdue : rejoue de l'endroit précédent."):tt("Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer."),ANNULER(),def);};
 document.getElementById('penHZ').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;fermerFeuille(penDlg);
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
-  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push([...pos,'',null,Date.now()]); // the shot that went into the hazard
-  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now()]);G.drop=n;afterShots();toast(tt('Va au point de drop, puis glisse pour dropper.'),ANNULER(),def);};
+  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push([...pos,'',null,Date.now(),surPlace()]); // the shot that went into the hazard
+  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now(),surPlace()]);G.drop=n;afterShots();toast(tt('Va au point de drop, puis glisse pour dropper.'),ANNULER(),def);};
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   const def=avant();if(G.drop===n)G.drop=0;
-  const [px,pz]=pinOf(holeBy(n));const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();toast(tt('Balle dans le trou'),ANNULER(),def);
+  const [px,pz]=pinOf(holeBy(n));const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now(),surPlace()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();toast(tt('Balle dans le trou'),ANNULER(),def);
   setTimeout(teeTrou,matchMedia('(prefers-reduced-motion: reduce)').matches?120:380);}; // le tracé du trou arrive au drapeau
 const scoreWord=d=>({'-3':tt('Albatros'),'-2':tt('Eagle'),'-1':tt('Birdie'),'0':tt('Par'),'1':tt('Bogey'),'2':tt('Double bogey')}[d]||(d>0?`+${d}`:`${d}`));
 // le grand bouton du bas : le trou suivant, ou la fin de la partie
@@ -3697,7 +3700,7 @@ document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shots
 /* un coup oublié sur un trou fini : toucher la carte là où était la balle le propose ; il se range là où il rallonge le moins le chemin, jamais entre une balle perdue ou un drop et sa pénalité */
 function ajouteCoup(q,k){const n=curHole(),def=avant(),sh=shotsOf(n),P=[teeOf(holeBy(n)),...sh],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   if(k==null){let m=1e9;k=0;sh.forEach((e,i)=>{if('pd'.includes(KIND(e)||'-'))return;const c=d(P[i],q)+d(q,e)-d(P[i],e);if(c<m){m=c;k=i;}});}
-  const t0=k?sh[k-1][4]:G.t0,t1=(sh[k]||[])[4];sh.splice(k,0,[...q,'',null,t0&&t1?Math.round((t0+t1)/2):t1||Date.now()]);TRACE='all';afterShots();showDone();toast(tt('Coup ajouté'),ANNULER(),def);}
+  const t0=k?sh[k-1][4]:G.t0,t1=(sh[k]||[])[4];sh.splice(k,0,[...q,'',null,t0&&t1?Math.round((t0+t1)/2):t1||Date.now(),(sh[k]||sh[k-1]||[])[5]??null]);TRACE='all';afterShots();showDone();toast(tt('Coup ajouté'),ANNULER(),def);}
 function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque un coup ici ?'),tt('Ajouter un coup'),()=>{if(G&&curHole()===n&&G.done&&G.done[n])ajouteCoup(q);});}
 /* près du drapeau, le doigt ne peut pas montrer la place d'un putt : le panneau « Balle dans le trou » propose donc d'ajouter le coup.
    Il se range juste avant la balle dans le trou, à un mètre du trou du côté de la balle d'avant, et se déplace ensuite comme un autre. */

@@ -21,7 +21,7 @@ ROOT=os.path.join(ICI,'..','..','')
 sys.path.insert(0,ICI)
 # date affichée en bas de chaque page : changer celle de la page dont le texte français change
 MAJ={'credits.html':'24 décembre 2026','mentions-legales.html':'29 décembre 2026',
-     'confidentialite.html':'29 décembre 2026','conditions.html':'24 décembre 2026'}
+     'confidentialite.html':'31 décembre 2026','conditions.html':'24 décembre 2026'}
 MAIL='contact@teeline.eu'
 
 # L'éditeur. Tant que SOCIETE vaut None, les pages disent « éditée par FLS, à titre non professionnel »
@@ -359,7 +359,7 @@ def conf(langues=()):
        T('<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.'),
        T('<b>Le type de compte</b> (membre ou contributeur).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
-       T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance et l\'endroit où la balle s\'est arrêtée.'),
+       T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score de chaque trou et, pour chaque coup, l\'heure, le club, la distance, l\'endroit où la balle s\'est arrêtée et si vous étiez sur le golf.'),
        T('<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.'),
        T('<b>Votre demande pour devenir contributeur</b>, si vous en faites une.'),
        T('<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur : la position GPS de chaque relevé, sa précision et votre note.')))
