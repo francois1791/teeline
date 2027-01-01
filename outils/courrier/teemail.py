@@ -297,6 +297,18 @@ def preparer(a, sujet, texte, repond_a=None):
     return {"brouillon": n, **b}
 
 
+def importer(fichier):
+    """Brouillons tout prêts : une liste JSON de {a, objet, corps}. Tout est vérifié avant d'écrire le premier."""
+    lot = json.loads(pathlib.Path(fichier).read_text("utf-8"))
+    for x in lot:
+        permis(x["a"])
+        if not x["objet"].strip() or not x["corps"].strip():
+            raise Erreur(f"Courrier vide pour {x['a']}.")
+    deja = {(b["a"], b["sujet"]) for b in brouillons()}
+    return [preparer(x["a"], x["objet"], x["corps"])["brouillon"] for x in lot
+            if (propre(x["a"]), " ".join(x["objet"].split())) not in deja]
+
+
 def brouillon(n):
     f = DOSSIER / "brouillons" / f"{int(n)}.json"
     if not f.exists():
@@ -549,6 +561,7 @@ tee-mail chercher MOT        chercher un mail
 tee-mail suivi               envois et réponses
 tee-mail brouillons          brouillons en attente
 tee-mail voir NUMERO         texte d'un brouillon
+tee-mail importer FICHIER    ranger des courriers tout prêts en brouillons (n'envoie rien)
 tee-mail envoyer NUMERO      envoyer un brouillon (demande confirmation)
 tee-mail envoyer tous        envoyer tous les brouillons en attente, un par un
 tee-mail autoriser ADRESSE   ajouter une adresse à qui l'on peut écrire
@@ -595,6 +608,9 @@ def main(args):
     elif cmd == "voir" and reste:
         b = brouillon(reste[0])
         voir(f"À : {b['a']}\nSujet : {b['sujet']}\n\n{b['texte']}")
+    elif cmd == "importer" and reste:
+        n = importer(reste[0])
+        voir(f"{len(n)} brouillon(s) ajouté(s) : {n}. Rien n'est parti.")
     elif cmd == "envoyer" and reste:
         oui = "--oui" in reste
         if reste[0] == "tous":
