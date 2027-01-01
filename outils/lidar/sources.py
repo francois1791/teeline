@@ -128,6 +128,14 @@ SOURCES = {
     'lu': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · ACT Luxembourg', relief="Relief, courbes de niveau et talus des bunkers : LiDAR 2019 du Luxembourg (Administration du cadastre et de la topographie, domaine public CC0 ; relief à la maille 0,5 m).",
                court='Administration du cadastre et de la topographie (LiDAR 2019)', nom_photo='relief laser du Luxembourg'),
+    # Irlande du Nord, bord de mer : photo 2021 seule (NI 3D Coastal Survey, DAERA et Bluesky, Open Government Licence v3.0), terrain à plat.
+    'nirl': dict(module='fetch_plat', photo='tuiles', tuiles='https://tiles-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lot1_Ortho_NI/MapServer/tile/{z}/{y}/{x}', zoom=20,
+               cr='© OpenStreetMap · DAERA, Bluesky (OGL v3.0)', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",
+               court='photo aérienne DAERA / Bluesky 2021 (Open Government Licence v3.0)', nom_photo='photo aérienne du DAERA (NI 3D Coastal Survey 2021)'),
+    # Luxembourg avec l'orthophoto officielle de mai 2025 (CC0), pour tracer ; relief comme « lu ».
+    'lup': dict(module='fetch_mapterhorn', photo='tuiles', tuiles='https://wms.geoportail.lu/wmts-proxy/mapproxy_4_v3/wmts/ortho_2025/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg', zoom=20,
+               cr='© OpenStreetMap · ACT Luxembourg', relief="Relief, courbes de niveau et talus des bunkers : LiDAR 2019 du Luxembourg (Administration du cadastre et de la topographie, domaine public CC0 ; relief à la maille 0,5 m).",
+               court='Administration du cadastre et de la topographie (LiDAR 2019, orthophoto 2025, CC0)', nom_photo='photo aérienne 2025 du Luxembourg (ACT, CC0)'),
     'ee': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Maa- ja Ruumiamet', relief="Relief, courbes de niveau et talus des bunkers : données altimétriques d'Estonie (Republic of Estonia Land and Spatial Development Board, Elevation data 2021-2024, licence de données ouvertes 2025, données modifiées ; relief à la maille 1 m).",
                court='Land and Spatial Development Board (1 m)', nom_photo="relief laser d'Estonie"),

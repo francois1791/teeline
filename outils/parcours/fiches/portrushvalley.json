@@ -1,0 +1,40 @@
+{
+ "id": "portrushvalley",
+ "nom": "Royal Portrush Golf Club",
+ "parcours": "Valley Links",
+ "club_court": "Royal Portrush",
+ "court": "Royal Portrush Valley",
+ "ville": "Portrush",
+ "zone": "County Antrim",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfPortrushvalley",
+ "osm": {
+  "fichier": "valley-links-w1413316754.osm",
+  "way": "1413316754"
+ },
+ "trous": {
+  "1": "1161638287",
+  "2": "1161639162",
+  "3": "1161677902",
+  "4": "1161638267",
+  "5": "1161638297",
+  "6": "1161638268",
+  "7": "1161638292",
+  "8": "1161638286",
+  "9": "1161677903",
+  "10": "1161638269",
+  "11": "1161638298",
+  "12": "1161638270",
+  "13": "1161638271",
+  "14": "1161638272",
+  "15": "1161683083",
+  "16": "1161638273",
+  "17": "1161708374",
+  "18": "1161638291"
+ },
+ "relief": "nirl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442870822311"
+}

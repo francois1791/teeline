@@ -500,5 +500,9 @@ export const PARCOURS={
   navarinodunes:{nom:'Navarino Dunes',par:[4,4,5,4,3,4,5,3,4,3,4,4,4,3,4,5,3,5]},
   navarinohills:{nom:'Navarino Hills',par:[4,4,3,5,3,5,4,4,4,4,5,3,4,4,3,5,4,4]},
   weiherhof:{nom:'Weiherhof',par:[5,3,4,5,3,4,4,4,3,4,3,5,3,5,3,4,5,4]},
+  dunluce:{nom:'Royal Portrush Dunluce',par:[4,5,3,4,4,3,5,4,4,4,5,5,3,4,4,3,4,4]},
+  portrushvalley:{nom:'Royal Portrush Valley',par:[4,4,3,5,4,4,4,5,3,4,5,4,3,4,3,5,3,4]},
+  kikuoka:{nom:'Kikuoka',par:[4,5,3,4,4,5,3,4,4,3,4,3,5,4,4,4,4,5]},
+  belenhaff:{nom:'Belenhaff',par:[4,5,4,3,4,4,4,5,3,5,3,5,3,3,4,5,4,4]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);
