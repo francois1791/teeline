@@ -36,9 +36,9 @@ def git(*args):
 
 
 def rang(chemin):
-    """L'ordre d'arrivée : cartes, puis code, puis pages, puis sw.js (c'est lui qui annonce la nouvelle version)."""
+    """L'ordre d'arrivée : cartes, puis code, puis pages et liste des golfs (elle annonce les nouveaux parcours), puis sw.js (c'est lui qui annonce la nouvelle version)."""
     nom = posixpath.basename(chemin)
-    return 3 if nom == 'sw.js' else 2 if nom.endswith('.html') else 1 if re.search(r'\.(js|css|webmanifest)$', nom) else 0
+    return 3 if nom == 'sw.js' else 2 if nom.endswith('.html') or nom == 'catalogue.json' else 1 if re.search(r'\.(js|css|webmanifest)$', nom) else 0
 
 
 def connecter():

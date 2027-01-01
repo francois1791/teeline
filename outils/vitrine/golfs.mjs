@@ -1,15 +1,10 @@
 // Écrit les tracés du mur de teeline.eu : vitrine/golfs-1.json (ce qu'on voit en arrivant) et vitrine/golfs-2.json (la suite).
 //   node outils/vitrine/golfs.mjs
-// À relancer après l'ajout de parcours. Source : la liste COURSES de app.html et lidar/<golf>/trace.json, allégés (à 1 mètre près).
+// À relancer après l'ajout de parcours. Source : catalogue.json et lidar/<golf>/trace.json, allégés (à 1 mètre près).
 // Les parcours de l'île Maurice sont laissés de côté par prudence : relief sans licence, et deux parcours tracés d'après la photo Esri.
-import fs from 'fs';import vm from 'vm';import path from 'path';
+import fs from 'fs';import path from 'path';
 const R=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..')+'/',lire=f=>fs.readFileSync(R+f,'utf8');
-const s=lire('app.html'),i=s.indexOf('const COURSES={')+14;
-let d=0,j=i,q=null;
-for(;;j++){const c=s[j];if(q){if(c==='\\')j++;else if(c===q)q=null;continue;}
-  if(c==="'"||c==='"'||c==='`'){q=c;continue;}if(s.startsWith('/*',j)){j=s.indexOf('*/',j)+1;continue;}if(s.startsWith('//',j)){j=s.indexOf('\n',j);continue;}
-  if(c==='{')d++;if(c==='}'&&!--d)break;}
-const C=vm.runInNewContext('('+s.slice(i,j+1)+')',{});
+const C=JSON.parse(lire('catalogue.json')).parcours;
 
 /* ---------- alléger les formes ---------- */
 const ecart=(p,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=x*x+y*y,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/l)):0;return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*y);};

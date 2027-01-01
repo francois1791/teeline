@@ -512,7 +512,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Compte supprimé : la partie gardée dans le téléphone redevient une partie sans compte, 24 heures (`rendreParties()`). Avant, elle restait sans que personne puisse l'ouvrir.
   - « Signaler un problème » : si aucune application e-mail ne s'ouvre, l'app donne l'adresse et la copie (`parEmail()`). `teeConfirme(…, true)` : bouton encre, quand rien n'est effacé.
   - GPS à plus de 30 mètres près : le coup est noté, et un message le dit.
-  - Recherche : les lieux se trouvent aussi dans les autres langues (« london », « munich »). Table `AILLEURS`, écrite par `node beta/ailleurs.mjs`, à relancer après un ajout de parcours.
+  - Recherche : les lieux se trouvent aussi dans les autres langues (« london », « munich »). Table `AILLEURS`, écrite par `node outils/catalogue.mjs` (lot 197), à relancer après un ajout de parcours.
   - Départ proposé la première fois : jaune partout où il existe (Le Phare proposait blanc). Noms longs sur deux lignes en haut de l'écran de départ. Boutons à plusieurs choix : 44 points sous le doigt.
   - Découvrir : sujets coup, carte et devenir mis à jour. Cache v167. App principale pas encore basculée.
 - **Lot 149 · Finitions du contrôle design** (25 décembre 2026) :
@@ -864,3 +864,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Migration `20270101160000_version_partie.sql`. Une app d'avant n'envoie pas de version : la base la sert comme avant.
   - À SAVOIR : une colonne de plus sur un coup ou une partie doit aussi se lire dans `prendre` et `duServeur`, sinon la partie reprise la perd.
   - Cache v220 (bêta), racine v181 (numéro seulement : l'app principale attend la bascule).
+- **Lot 197 · La liste des golfs se télécharge** (1er janvier 2027, demande de francois, pour la 1.0) : la liste n'est plus écrite dans l'app. `catalogue.json`, à la racine, dit tout des 517 parcours (nom, place, par de chaque trou, téléphone, sources, traductions des notes) ; `beta/catalogue.js` la lit. Mis aussi dans l'app principale, sans rien emporter d'autre de la bêta. Cache bêta v221, racine v182.
+  - **Un golf ajouté sur le site arrive sans nouvelle version de l'app** : elle demande la liste du jour une fois l'accueil affiché, et « Parcours » se met à jour, même ouvert. Hors réseau, la dernière bonne liste sert.
+  - **Une liste abîmée est refusée** (coupée, d'un autre format, plus vieille, ou qui perd un golf sur dix). Un golf mal écrit est laissé de côté, les autres arrivent.
+  - **Vérifiée avant l'envoi** : `node outils/catalogue.mjs --controle`, sur chaque PR (`catalogue.yml`) et juste avant l'envoi chez OVH (`ovh.yml`). Retirer un golf exprès : `[retrait]` dans le message d'un commit.
+  - **Chaque parcours a son empreinte** (`v`) : l'app ne retélécharge que les parcours qui ont changé, plus tous ceux que le joueur rouvre après chaque mise en ligne. Un parcours ajouté ou corrigé ne change plus ni `sw.js` ni `beta/sw.js`.
+  - À la place de `COURSES`, `TEL`, `AILLEURS` et des tailles dans `index.html`, de la table de `parcours.js`, de `FICHIER` et `COURT` dans `statistiques.js` et `vip.js`. `beta/ailleurs.mjs` est passé dans `outils/catalogue.mjs`.

@@ -1,0 +1,14 @@
+# La liste des golfs (catalogue.json) se télécharge dans toutes les apps installées : on la vérifie avant chaque fusion.
+# Le même contrôle repasse juste avant l'envoi chez OVH (ovh.yml).
+name: Liste des golfs
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node outils/catalogue.mjs --controle --avant "$(git merge-base origin/${{ github.base_ref }} HEAD)"

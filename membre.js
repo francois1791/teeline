@@ -6,7 +6,7 @@
 // La rubrique Swing (montre) viendra quand on saura quelles mesures elle donne.
 import {ON} from './compte.js';
 import {profilLocal,CLUB} from './clubs.js';
-import {PARCOURS,nomParcours} from './parcours.js';
+import {parDe,nomParcours} from './parcours.js';
 import {charger,oublier,garderExemple,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 import {preparer,html as heures,poser} from './courbe.js';
 import {DOUX,calme,attends,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
@@ -199,7 +199,7 @@ const plan=(c,n,d)=>PLANS[c+n+d]=PLANS[c+n+d]||planTrou(c,n,d);
 function golfTrous(){const T=D.parties.flatMap(p=>p.trous),nb={};for(const t of T)nb[t.cid]=(nb[t.cid]||0)+1;const G=Object.keys(nb).sort((a,b)=>nb[b]-nb[a]);
   return {G,cid:V.golf&&nb[V.golf]?V.golf:G.includes(V.gt)?V.gt:G[0]};}
 // les chiffres de chaque trou du parcours, sur toutes les parties
-function parTrou(cid){const T=D.parties.filter(p=>p.cid===cid),par=PARCOURS[cid]?.par||[];
+function parTrou(cid){const T=D.parties.filter(p=>p.cid===cid),par=parDe(cid);
   return par.map((p,i)=>{const n=i+1,S=T.flatMap(x=>x.finis.filter(f=>f.n===n).map(f=>f.s)),J=T.flatMap(x=>x.trous.filter(t=>t.n===n)),s=stats(J),m=moy(S),D1=J.filter(t=>t.fw!=null);
     return {n,par:p,S,J,m,e:m==null?null:m-p,fw:D1.length?`${D1.filter(t=>t.fw).length}/${D1.length}`:'–',gir:J.length?`${J.filter(t=>t.gir).length}/${J.length}`:'–',putts:s.putts,drive:s.drive};});}
 function trous(){

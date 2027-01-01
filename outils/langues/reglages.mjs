@@ -2,7 +2,7 @@
 
 // fichiers de beta/ sans texte pour le joueur (jamais balisés)
 // decouvrir-carte.js : des tracés (écrits par outils/decouvrir/carte.py), aucun mot
-export const FICHIERS_SANS_TEXTE = ['sw.js', 'config.js', 'langue.js', 'parcours.js', 'parties.js', 'nav.js', 'decouvrir-carte.js'];
+export const FICHIERS_SANS_TEXTE = ['sw.js', 'config.js', 'langue.js', 'parcours.js', 'catalogue.js', 'parties.js', 'nav.js', 'decouvrir-carte.js'];
 // fichiers chargés par <script src> sans type="module"
 export const SCRIPTS_CLASSIQUES = ['nav.js', 'langue.js'];
 // tables de données laissées telles quelles dans le code. COURSES : ses textes sont traduits à l'affichage (TeeL.parcours,
