@@ -1,0 +1,41 @@
+{
+ "parcours": "rhoon",
+ "nom": "Golfclub Oude Maas (Rhoon Golfcenter)",
+ "lieu": "Rhoon (Hollande-Méridionale), Pays-Bas",
+ "site": "https://www.rhoongolfcenter.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfcluboudemaas.nl/wp-content/uploads/2020/06/WordKAART2.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 316, "yellow": 305, "blue": 269, "red": 264, "orange": 259},
+  {"n": 2, "par": 4, "hcp": 12, "white": 303, "yellow": 293, "blue": 278, "red": 252, "orange": 240},
+  {"n": 3, "par": 5, "hcp": 16, "white": 447, "yellow": 429, "blue": 422, "red": 368, "orange": 362},
+  {"n": 4, "par": 5, "hcp": 4, "white": 503, "yellow": 486, "blue": 469, "red": 418, "orange": 405},
+  {"n": 5, "par": 3, "hcp": 14, "white": 194, "yellow": 174, "blue": 174, "red": 158, "orange": 151},
+  {"n": 6, "par": 4, "hcp": 10, "white": 336, "yellow": 326, "blue": 318, "red": 286, "orange": 278},
+  {"n": 7, "par": 4, "hcp": 2, "white": 360, "yellow": 350, "blue": 341, "red": 299, "orange": 290},
+  {"n": 8, "par": 4, "hcp": 6, "white": 320, "yellow": 310, "blue": 276, "red": 270, "orange": 265},
+  {"n": 9, "par": 3, "hcp": 18, "white": 125, "yellow": 121, "blue": 117, "red": 112, "orange": 107},
+  {"n": 10, "par": 3, "hcp": 9, "white": 188, "yellow": 181, "blue": 181, "red": 148, "orange": 134},
+  {"n": 11, "par": 4, "hcp": 15, "white": 288, "yellow": 275, "blue": 250, "red": 239, "orange": 235},
+  {"n": 12, "par": 5, "hcp": 1, "white": 490, "yellow": 475, "blue": 404, "red": 385, "orange": 380},
+  {"n": 13, "par": 4, "hcp": 5, "white": 356, "yellow": 335, "blue": 321, "red": 292, "orange": 277},
+  {"n": 14, "par": 4, "hcp": 13, "white": 319, "yellow": 269, "blue": 256, "red": 248, "orange": 215},
+  {"n": 15, "par": 3, "hcp": 11, "white": 158, "yellow": 158, "blue": 151, "red": 151, "orange": 147},
+  {"n": 16, "par": 4, "hcp": 3, "white": 387, "yellow": 373, "blue": 326, "red": 321, "orange": 294},
+  {"n": 17, "par": 3, "hcp": 7, "white": 200, "yellow": 180, "blue": 169, "red": 162, "orange": 155},
+  {"n": 18, "par": 5, "hcp": 17, "white": 458, "yellow": 441, "blue": 382, "red": 373, "orange": 360}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "havelte",
+ "nom": "Golf Club Havelte",
+ "lieu": "Havelte (Drenthe), Pays-Bas",
+ "site": "https://www.golfclubhavelte.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfclubhavelte.nl/baan/scorekaart",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 385, "yellow": 367, "blue": 326, "red": 308, "orange": 261},
+  {"n": 2, "par": 3, "hcp": 17, "white": 122, "yellow": 116, "blue": 116, "red": 110, "orange": 104},
+  {"n": 3, "par": 5, "hcp": 7, "white": 487, "yellow": 427, "blue": 422, "red": 396, "orange": 310},
+  {"n": 4, "par": 4, "hcp": 9, "white": 371, "yellow": 353, "blue": 311, "red": 303, "orange": 258},
+  {"n": 5, "par": 4, "hcp": 13, "white": 300, "yellow": 294, "blue": 272, "red": 267, "orange": 251},
+  {"n": 6, "par": 3, "hcp": 3, "white": 204, "yellow": 193, "blue": 180, "red": 132, "orange": 128},
+  {"n": 7, "par": 4, "hcp": 11, "white": 380, "yellow": 358, "blue": 329, "red": 320, "orange": 272},
+  {"n": 8, "par": 5, "hcp": 15, "white": 464, "yellow": 457, "blue": 394, "red": 381, "orange": 321},
+  {"n": 9, "par": 4, "hcp": 1, "white": 394, "yellow": 381, "blue": 341, "red": 327, "orange": 297},
+  {"n": 10, "par": 5, "hcp": 16, "white": 457, "yellow": 449, "blue": 403, "red": 396, "orange": 348},
+  {"n": 11, "par": 4, "hcp": 10, "white": 340, "yellow": 335, "blue": 330, "red": 269, "orange": 226},
+  {"n": 12, "par": 4, "hcp": 4, "white": 406, "yellow": 371, "blue": 317, "red": 312, "orange": 258},
+  {"n": 13, "par": 4, "hcp": 2, "white": 378, "yellow": 368, "blue": 324, "red": 315, "orange": 264},
+  {"n": 14, "par": 4, "hcp": 12, "white": 391, "yellow": 360, "blue": 310, "red": 305, "orange": 258},
+  {"n": 15, "par": 3, "hcp": 14, "white": 166, "yellow": 160, "blue": 146, "red": 98, "orange": 93},
+  {"n": 16, "par": 5, "hcp": 8, "white": 488, "yellow": 475, "blue": 398, "red": 389, "orange": 321},
+  {"n": 17, "par": 4, "hcp": 18, "white": 240, "yellow": 235, "blue": 216, "red": 213, "orange": 150},
+  {"n": 18, "par": 4, "hcp": 6, "white": 390, "yellow": 358, "blue": 327, "red": 313, "orange": 277}
+ ]
+}

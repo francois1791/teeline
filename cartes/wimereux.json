@@ -1,0 +1,41 @@
+{
+ "parcours": "wimereux",
+ "nom": "Golf de Wimereux",
+ "lieu": "Wimereux (Pas-de-Calais), France",
+ "site": "https://www.golf-wimereux.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golf-wimereux.com/smart/jouer-a-wimereux/carte-de-score/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 4, "white": 517, "yellow": 510, "blue": 452, "red": 417, "orange": 380},
+  {"n": 2, "par": 4, "hcp": 9, "white": 383, "yellow": 347, "blue": 288, "red": 280, "orange": 280},
+  {"n": 3, "par": 3, "hcp": 15, "white": 174, "yellow": 148, "blue": 122, "red": 122, "orange": 105},
+  {"n": 4, "par": 4, "hcp": 18, "white": 294, "yellow": 287, "blue": 251, "red": 210, "orange": 210},
+  {"n": 5, "par": 5, "hcp": 16, "white": 463, "yellow": 446, "blue": 376, "red": 376, "orange": 300},
+  {"n": 6, "par": 3, "hcp": 12, "white": 204, "yellow": 179, "blue": 172, "red": 146, "orange": 115},
+  {"n": 7, "par": 4, "hcp": 7, "white": 367, "yellow": 326, "blue": 307, "red": 274, "orange": 274},
+  {"n": 8, "par": 4, "hcp": 6, "white": 351, "yellow": 342, "blue": 275, "red": 275, "orange": 255},
+  {"n": 9, "par": 5, "hcp": 1, "white": 471, "yellow": 434, "blue": 410, "red": 410, "orange": 300},
+  {"n": 10, "par": 3, "hcp": 13, "white": 177, "yellow": 147, "blue": 140, "red": 113, "orange": 105},
+  {"n": 11, "par": 4, "hcp": 10, "white": 297, "yellow": 297, "blue": 284, "red": 263, "orange": 205},
+  {"n": 12, "par": 3, "hcp": 17, "white": 151, "yellow": 144, "blue": 131, "red": 120, "orange": 85},
+  {"n": 13, "par": 4, "hcp": 8, "white": 347, "yellow": 339, "blue": 295, "red": 269, "orange": 269},
+  {"n": 14, "par": 4, "hcp": 3, "white": 366, "yellow": 333, "blue": 290, "red": 270, "orange": 265},
+  {"n": 15, "par": 4, "hcp": 2, "white": 359, "yellow": 351, "blue": 316, "red": 316, "orange": 270},
+  {"n": 16, "par": 5, "hcp": 5, "white": 507, "yellow": 464, "blue": 443, "red": 393, "orange": 385},
+  {"n": 17, "par": 4, "hcp": 14, "white": 322, "yellow": 302, "blue": 252, "red": 247, "orange": 250},
+  {"n": 18, "par": 4, "hcp": 11, "white": 351, "yellow": 334, "blue": 304, "red": 295, "orange": 250}
+ ]
+}

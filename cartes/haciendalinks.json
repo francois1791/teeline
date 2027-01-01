@@ -1,0 +1,40 @@
+{
+ "parcours": "haciendalinks",
+ "nom": "La Hacienda Links Golf Resort (Links Course)",
+ "lieu": "San Roque (Andalousie), Espagne",
+ "site": "https://lahaciendagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://lahaciendagolf.com/en/golf/links-course/hole-by-hole/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 18, "white": 456, "yellow": 426, "blue": 384, "red": 372},
+  {"n": 2, "par": 3, "hcp": 7, "white": 214, "yellow": 200, "blue": 157, "red": 142},
+  {"n": 3, "par": 4, "hcp": 1, "white": 440, "yellow": 415, "blue": 388, "red": 336},
+  {"n": 4, "par": 4, "hcp": 3, "white": 332, "yellow": 314, "blue": 285, "red": 270},
+  {"n": 5, "par": 5, "hcp": 11, "white": 499, "yellow": 466, "blue": 447, "red": 437},
+  {"n": 6, "par": 3, "hcp": 17, "white": 147, "yellow": 133, "blue": 121, "red": 111},
+  {"n": 7, "par": 5, "hcp": 13, "white": 514, "yellow": 460, "blue": 434, "red": 412},
+  {"n": 8, "par": 3, "hcp": 5, "white": 140, "yellow": 128, "blue": 103, "red": 87},
+  {"n": 9, "par": 4, "hcp": 9, "white": 326, "yellow": 310, "blue": 298, "red": 295},
+  {"n": 10, "par": 4, "hcp": 14, "white": 323, "yellow": 306, "blue": 286, "red": 276},
+  {"n": 11, "par": 4, "hcp": 8, "white": 359, "yellow": 342, "blue": 329, "red": 315},
+  {"n": 12, "par": 3, "hcp": 4, "white": 176, "yellow": 166, "blue": 136, "red": 112},
+  {"n": 13, "par": 4, "hcp": 2, "white": 335, "yellow": 317, "blue": 301, "red": 257},
+  {"n": 14, "par": 4, "hcp": 10, "white": 271, "yellow": 255, "blue": 240, "red": 216},
+  {"n": 15, "par": 4, "hcp": 6, "white": 270, "yellow": 255, "blue": 235, "red": 190},
+  {"n": 16, "par": 5, "hcp": 12, "white": 488, "yellow": 468, "blue": 362, "red": 342},
+  {"n": 17, "par": 3, "hcp": 15, "white": 146, "yellow": 131, "blue": 117, "red": 99},
+  {"n": 18, "par": 5, "hcp": 16, "white": 459, "yellow": 448, "blue": 429, "red": 405}
+ ]
+}

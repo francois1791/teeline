@@ -1,0 +1,30 @@
+{
+ "parcours": "kralingen",
+ "nom": "Golfbaan Kralingen",
+ "lieu": "Rotterdam (Hollande-Méridionale), Pays-Bas",
+ "site": "https://www.golfbaankralingen.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfbaankralingen.nl/golfbaan/de-golfbaan/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 1, "yellow": 212, "red": 188, "orange": 125},
+  {"n": 2, "par": 4, "hcp": 4, "yellow": 370, "red": 328, "orange": 278},
+  {"n": 3, "par": 3, "hcp": 8, "yellow": 120, "red": 108, "orange": 108},
+  {"n": 4, "par": 4, "hcp": 5, "yellow": 378, "red": 334, "orange": 263},
+  {"n": 5, "par": 3, "hcp": 7, "yellow": 197, "red": 171, "orange": 104},
+  {"n": 6, "par": 4, "hcp": 2, "yellow": 360, "red": 299, "orange": 240},
+  {"n": 7, "par": 3, "hcp": 6, "yellow": 151, "red": 125, "orange": 78},
+  {"n": 8, "par": 4, "hcp": 3, "yellow": 373, "red": 362, "orange": 289},
+  {"n": 9, "par": 4, "hcp": 9, "yellow": 264, "red": 238, "orange": 152}
+ ]
+}
