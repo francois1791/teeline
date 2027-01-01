@@ -105,7 +105,7 @@ def appliquer(cid, forcer=False):
     D['src'] = src
     json.dump(D, open(f, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii='\\u00' in brut)
     print(f'{cid} : carte appliquée à {os.path.basename(f)}. Source : …{mention}')
-    print('  À faire aussi : la note du parcours dans COURSES (beta/index.html), sa longueur (len), et la version du cache.')
+    print('  À faire aussi : brancher.py, qui refait la ligne du parcours dans catalogue.json (note, longueur).')
 
 
 def tableau():

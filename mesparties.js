@@ -2,7 +2,7 @@
 // Toucher un trou le rejoue sur la carte ; la partie se supprime ici. Les parties sont lues dans statistiques.js.
 import {ON,client} from './compte.js';
 import {court} from './clubs.js';
-import {PARCOURS,nomParcours} from './parcours.js';
+import {parDe,nomParcours} from './parcours.js';
 import {chargerUne} from './statistiques.js';
 import {effacerPlusTard} from './parties.js';
 import {calme,sortir,rentrer,RENTRE} from './fil.js';
@@ -22,7 +22,7 @@ function pastille(c){
   if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b></span><small>${m}</small></span>`;
   return `<span class="mpC nu"><small>${m||'·'}</small></span>`;}
 function detail(p){
-  const par=PARCOURS[p.cid]?.par||[],n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
+  const par=parDe(p.cid),n=p.finis.length,parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
   const rows=p.ordre.filter(k=>parTrou[k]).map(k=>{const l=parTrou[k].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
       const r=`<b class="mpN">${k}</b>${symb(s,par[k-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span>`;
       return p.exemple?`<div class="mpRow">${r}</div>`:`<button class="mpRow" data-trou="${k}" aria-label="${tt('Revoir le trou {0} sur la carte',k)}">${r}</button>`;}).join('')

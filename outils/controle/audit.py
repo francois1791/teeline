@@ -1,15 +1,10 @@
 """audit.py [ids] : contrôle des données de chaque parcours (longueur jouée depuis chaque repère contre la carte, green sous chaque drapeau,
-repères et lignes dans le contour, greens sans trou, fichiers lidar). Sans argument : tous les parcours de beta/index.html. Sorties dans $TEE_CONTROLE (/tmp/controle/)."""
+repères et lignes dans le contour, greens sans trou, fichiers lidar). Sans argument : tous les parcours de catalogue.json. Sorties dans $TEE_CONTROLE (/tmp/controle/)."""
 import json,re,sys,math,os
 from shapely.geometry import Polygon,Point,LineString
 from shapely.ops import unary_union
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/';SOR=os.environ.get('TEE_CONTROLE','/tmp/controle/');os.makedirs(SOR,exist_ok=True)
-s=open(R+'beta/index.html',encoding='utf-8').read()
-i=s.index('const COURSES');blk=s[i:i+900000]
-CO={}
-for m in re.finditer(r"\n\s*([a-z]+):\{ll:\[[-\d.]+,[-\d.]+\],(.*?)\n\s*(?:cr:[^\n]*?,)?notes:",blk,re.S):
-    b=m.group(2);g=lambda k:re.search(k,b)
-    CO[m.group(1)]=dict(nh=int(g(r"nh:(\d+)").group(1)),par=int(g(r"par:(\d+)").group(1)),len=int(g(r"len:'([^']*)'").group(1).replace('\u202f','').replace(' ','').replace('m','')),file=g(r"file:'([^']*)'").group(1),tees=re.findall(r"'(\w+)'",g(r"tees:\[([^\]]*)\]").group(1)),main=g(r"main:'(\w+)'").group(1),lidar=(g(r"lidar:'([^']*)'") or [None,None])[1])
+CO={i:dict(nh=c['nh'],par=c['par'],len=int(re.sub(r'\D','',c['len'])),file=c['file'],tees=c['tees'],main=c['main'],lidar=c.get('lidar')) for i,c in json.load(open(R+'catalogue.json',encoding='utf-8'))['parcours'].items()}
 def poly(p):
     try:
         q=Polygon(p)

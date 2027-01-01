@@ -2,7 +2,7 @@
 // Toucher un trou le rejoue sur la carte ; la partie se supprime ici. Les parties sont lues dans statistiques.js.
 import {ON,client} from './compte.js';
 import {court} from './clubs.js';
-import {PARCOURS,nomParcours} from './parcours.js';
+import {parDe,nomParcours} from './parcours.js';
 import {chargerUne} from './statistiques.js';
 import {effacerPlusTard} from './parties.js';
 import {donnees,fondScore,sansFond} from './cartepartie.js';
@@ -24,13 +24,13 @@ function pastille(c){
   return `<span class="mpC nu"><small>${m||'·'}</small></span>`;}
 function resume(p){const n=p.finis.length;return `<div class="mpSum"><em>${n?p.s:(p.total??0)}</em>${n?`<span class="mpDv${p.e<0?' u':p.e>0?' o':''}">${ecart(p.e)}</span>`:''}${p.enCours?`<small>${ttn(n,'{n} trou · en cours','{n} trous · en cours')}</small>`:''}</div>`;}
 // la partie telle que sa carte à partager la montre ; rien pour l'exemple, une partie en cours, ou un parcours que cette version ne connaît pas
-export function carteDe(p){const par=PARCOURS[p.cid]?.par;if(!par||p.exemple||p.enCours||!p.finis.length)return null;const S=Object.fromEntries(p.finis.map(x=>[x.n,x.s]));
+export function carteDe(p){const par=parDe(p.cid);if(!par.length||p.exemple||p.enCours||!p.finis.length)return null;const S=Object.fromEntries(p.finis.map(x=>[x.n,x.s]));
   return donnees({golf:nomParcours(p.cid),debut:p.date,fin:p.ligne.fin,long:Math.max(0,...p.coups.map(c=>c.metres||0)),trous:par.map((v,i)=>({n:i+1,par:v,s:S[i+1]}))});}
 function paysage(){const m=$('mp'),G=cur&&carteDe(cur);if(!G){sansFond(m);return;}
   const pl=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height];};
   fondScore(m,G,()=>{if(m.hidden)return 0;const [,y,,h]=pl($('mpHaut'));return y+h-14;},()=>{const [x,y]=pl($('mpT')),s=$('mpHaut').querySelector('.mpSum'),[a,b,l,h]=pl(s);return [[x,y-6,m.clientWidth-x-24,26,4.5,'h'],[a,b,l*.6,h,4.5,'p']];});}
 function detail(p){
-  const par=PARCOURS[p.cid]?.par||[],parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
+  const par=parDe(p.cid),parTrou={};for(const c of p.coups)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
   const rows=p.ordre.filter(k=>parTrou[k]).map(k=>{const l=parTrou[k].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
       const r=`<b class="mpN">${k}</b>${symb(s,par[k-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span>`;
       return p.exemple?`<div class="mpRow">${r}</div>`:`<button class="mpRow" data-trou="${k}" aria-label="${tt('Revoir le trou {0} sur la carte',k)}">${r}</button>`;}).join('')

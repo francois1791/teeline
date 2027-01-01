@@ -6,18 +6,18 @@
 //   1. il est dans l'app : on le prend là ;
 //   2. sinon, il a déjà été téléchargé et gardé dans le téléphone : on prend cette copie, même sans réseau ;
 //   3. sinon, on le télécharge sur le site (teeline.eu) et on le garde pour la suite.
-// Quand le site a changé depuis (nouvelle version du cache dans son sw.js), les fichiers gardés qui viennent de
-// servir sont téléchargés de nouveau, en arrière-plan : la nouvelle copie sert à l'ouverture suivante du parcours.
+// Quand le parcours a changé depuis (son empreinte, dans catalogue.json, n'est plus celle de la copie), les fichiers gardés qui
+// viennent de servir sont téléchargés de nouveau, en arrière-plan : la nouvelle copie sert à l'ouverture suivante du parcours.
 //
 // La copie est gardée dans la mémoire du navigateur de l'app (IndexedDB) : aucun module natif à ajouter.
 // Règle à tenir côté site : ne jamais changer le format d'un fichier déjà en ligne sans garder l'ancien,
 // car les apps déjà installées continuent de le lire.
-const SITE='https://teeline.eu'; // le site, qui est aussi le dépôt des parcours pour l'app
+export const SITE='https://teeline.eu'; // le site, qui est aussi le dépôt des parcours pour l'app
 const cap=window.Capacitor;
 export const DANS_APP=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
 
 /* ---------- la mémoire du téléphone : une petite base, une ligne par fichier ----------
-   c : chemin sur le site, d : contenu, t : type, v : version du site au téléchargement, q : date */
+   c : chemin sur le site, d : contenu, t : type, v : empreinte du parcours au téléchargement, q : date. La liste des golfs y est aussi (catalogue.js) */
 let base=null;
 const ouvrir=()=>base||(base=new Promise((ok,ko)=>{const q=indexedDB.open('tee-fichiers',1);
   q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'c'});
@@ -26,20 +26,16 @@ const acces=(mode,f)=>ouvrir().then(db=>new Promise((ok,ko)=>{const t=db.transac
   t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>ko(t.error);}));
 // lire : une base qui ne répond pas en 5 secondes ne doit pas bloquer l'ouverture d'un parcours (on fait alors sans elle)
 const muette=()=>new Promise((_,ko)=>setTimeout(()=>ko(new Error('base muette')),5000));
-const garde=c=>Promise.race([acces('readonly',s=>s.get(c)),muette()]).catch(()=>null);
+export const garde=c=>Promise.race([acces('readonly',s=>s.get(c)),muette()]).catch(()=>null);
 // garder : si la place manque ou si la base est fermée, tant pis, le fichier sera redemandé au site
 let tenu=false;
-const garder=l=>acces('readwrite',s=>s.put(l)).then(()=>{if(tenu)return;tenu=true;
+export const garder=l=>acces('readwrite',s=>s.put(l)).then(()=>{if(tenu)return;tenu=true;
   // demandé une fois : que le téléphone ne jette pas ces copies quand la place manque (il peut refuser, sans rien afficher)
   try{navigator.storage.persist().catch(()=>{});}catch(e){}}).catch(()=>{});
 
-/* ---------- la version du site : le nom du cache écrit dans son sw.js (10 secondes au plus pour répondre) ---------- */
-let vSite=null;
-const versionSite=()=>vSite||(vSite=(async()=>{
-  const fin=new AbortController(),t=setTimeout(()=>fin.abort(),10000);
-  try{const r=await fetch(SITE+new URL('sw.js',location.href).pathname,{cache:'no-store',signal:fin.signal});
-    const v=r.ok?((await r.text()).match(/const C='([^']+)'/)||[])[1]:'';if(v)return v;}catch(e){}finally{clearTimeout(t);}
-  vSite=null;return '';})()); // pas de réponse : on redemandera
+/* ---------- l'empreinte d'un fichier de parcours, d'après la liste des golfs (catalogue.js) ; '' : parcours inconnu ---------- */
+let empreinte=()=>'';
+export const suivre=f=>{empreinte=f;};
 
 const TYPES={json:'application/json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg'};
 const type=(c,r)=>(r&&r.headers.get('content-type'))||TYPES[c.split('.').pop()]||'application/octet-stream';
@@ -64,7 +60,7 @@ export async function lire(url){
   if(!r.ok)throw new Error('HTTP '+r.status+' '+c);
   // la copie n'est gardée qu'une fois le fichier reçu en entier
   const copie=r.clone();
-  Promise.all([copie.arrayBuffer(),versionSite()]).then(([d,v])=>garder({c,d,t:type(c,r),v,q:Date.now()})).catch(()=>{});
+  copie.arrayBuffer().then(d=>garder({c,d,t:type(c,r),v:empreinte(c),q:Date.now()})).catch(()=>{});
   return r;
 }
 /* ---------- un réseau très faible peut ne jamais répondre, sans erreur : l'écran de chargement restait là pour toujours, sans bouton ----------
@@ -83,14 +79,14 @@ export async function adresse(url){
   return URL.createObjectURL(await (await lire(url)).blob());
 }
 
-/* ---------- rafraîchir : si le site a changé, les fichiers gardés qui viennent de servir sont repris, un par un ---------- */
+/* ---------- rafraîchir : si le parcours a changé, les fichiers gardés qui viennent de servir sont repris, un par un ---------- */
 const servis=new Map();let attente=0;
 function servi(c,v){servis.set(c,v);clearTimeout(attente);attente=setTimeout(rafraichir,6000);} // une fois le parcours affiché
 async function rafraichir(){
   if(navigator.onLine===false||!servis.size)return;
-  const v=await versionSite();if(!v)return;
   for(const [c,vu] of [...servis]){
-    if(vu!==v){
+    const v=empreinte(c);
+    if(v&&vu!==v){
       try{const r=await surLeSite(c);if(r.ok)await garder({c,d:await r.arrayBuffer(),t:type(c,r),v,q:Date.now()});}
       catch(e){return;} // réseau coupé : on réessaiera à la prochaine ouverture
     }

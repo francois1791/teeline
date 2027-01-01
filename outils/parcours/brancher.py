@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Branche un parcours dans la bêta, d'après sa fiche, son fichier de données et sa carte de score.
+"""Branche un parcours dans la liste des golfs, d'après sa fiche, son fichier de données et sa carte de score.
 
     python3 outils/parcours/brancher.py <id> [<id> ...] [--essai]
 
-Écrit ou remplace, pour chaque parcours :
-  - son entrée dans COURSES (beta/index.html), rangée avant les parcours de l'île Maurice ;
-  - le téléphone de l'accueil du golf dans TEL (beta/index.html), si la fiche porte `tel` ;
-  - la taille de son fichier de données dans la table de getJSON (barre de chargement) ;
-  - sa ligne dans beta/parcours.js (par de chaque trou), dans FICHIER et COURT de beta/statistiques.js, dans FICHIER de beta/vip.js.
-On peut relancer autant de fois qu'on veut. Reste à faire à la main : la version du cache (beta/sw.js et sw.js), le lot dans
-beta/LISEZMOI.md, la ligne du vent (outils/parcours/vent_sql.py).
+Écrit ou remplace sa ligne dans catalogue.json (à la racine), que lisent la bêta, teeline.eu/app et l'app iPhone : une fois le fichier
+en ligne, le golf est chez tous les joueurs, sans nouvelle version de l'app. Un nouveau parcours se range avant ceux de l'île Maurice.
+La liste est ensuite mise au propre par outils/catalogue.mjs (empreintes, traductions, date). Après une traduction ajoutée dans
+beta/langues/, relancer « node outils/catalogue.mjs ». Avant de pousser : « node outils/catalogue.mjs --controle ».
+Ni sw.js ni beta/sw.js ne changent pour un parcours. Reste à faire à la main : la ligne du vent (outils/parcours/vent_sql.py).
 
 La fiche (outils/parcours/fiches/<id>.json) donne : nom (le club), parcours (le nom du parcours quand le club en a plusieurs),
 court, ville, zone, cle (préfixe des réglages gardés dans le téléphone), principal (couleur par défaut), notes_plus."""
@@ -20,11 +18,7 @@ sys.path.insert(0, RAC + '/outils/lidar'); import sources
 FR = dict(white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange', black='noir')
 FRP = dict(white='blancs', yellow='jaunes', blue='bleus', red='rouges', orange='orange')
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
-REPERE = ' heritage:{ll:'   # les nouveaux parcours de France se rangent avant l'île Maurice
-
-
-def js(s):
-    return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+REPERE = 'heritage'   # les nouveaux parcours se rangent avant l'île Maurice
 
 
 def milliers(n):
@@ -69,21 +63,18 @@ def entree(cid):
     np = F.get('notes_plus', []); notes += [np] if isinstance(np, str) else np   # une phrase seule ou une liste
     notes.append("Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).")
     pr = D['proj']
-    l1 = (f" {cid}:{{ll:[{pr['lat0']:.5f},{pr['lon0']:.5f}],lidar:'lidar/{cid}/',nh:{nh},par:{par},len:{js(milliers(total) + ' m')},lenT:{js(FRP[main])},"
-          f"full:{js(club)},zone:{js(F['zone'])},pk:{js(pk)},file:'data-{cid}.json',name:{js(parc or club)},short:{js(court)},sub:{js(sub)},"
-          f"key:{js(F['cle'])},tees:[{','.join(js(t) for t in tees)}],main:{js(main)},"
-          + ''.join(f"{k}:{js(F[k])}," for k in ('pays', 'region') if F.get(k)))   # hors de France : pays et région forcés
-    l2 = '  ' + (f"cr:{js(S['cr'])}," if S['cr'] else '') + 'notes:[' + ','.join(js(n) for n in notes) + ']},'
-    return F, D, l1 + '\n' + l2, [h['par'] for h in H]
-
-
-def remplacer_dict(s, debut, cle, valeur):
-    """Dans le littéral {…} qui suit `debut`, met cle:valeur (ajout en fin ou remplacement)."""
-    i = s.index(debut) + len(debut); j = s.index('}', i); corps = s[i:j]
-    motif = re.compile(r"(^|,)('?%s'?):[^,]*" % re.escape(cle))
-    if motif.search(corps): corps = motif.sub(lambda m: f'{m.group(1)}{m.group(2)}:{valeur}', corps, count=1)
-    else: corps = corps + f",{cle if re.fullmatch('[a-z]+', cle) else js(cle)}:{valeur}"
-    return s[:i] + corps + s[j:]
+    e = dict(ll=[round(pr['lat0'], 5), round(pr['lon0'], 5)], lidar=f'lidar/{cid}/', nh=nh, par=par, len=milliers(total) + ' m', lenT=FRP[main], full=club, zone=F['zone'], pk=pk,
+             file=f'data-{cid}.json', name=parc or club, short=court, sub=sub, key=F['cle'], tees=tees, main=main)
+    for k in ('pays', 'region'):   # hors de France : pays et région forcés
+        if F.get(k): e[k] = F[k]
+    e['pars'] = [h['par'] for h in H]
+    if F.get('tel'):   # l'accueil du golf
+        assert re.fullmatch(r'\+\d[\d ]{6,18}', F['tel']), 'tel : indicatif complet, par exemple +33559037180'
+        e['tel'] = F['tel']
+    e.update(taille=0, v='0')   # remplis par outils/catalogue.mjs
+    if S['cr']: e['cr'] = S['cr']
+    e['notes'] = notes
+    return e
 
 
 def alleger(cid):
@@ -99,39 +90,19 @@ def alleger(cid):
 
 def main():
     ids = [a for a in sys.argv[1:] if not a.startswith('--')]; essai = '--essai' in sys.argv
-    p = f'{RAC}/beta/index.html'; s = open(p, encoding='utf-8').read()
-    pj = f'{RAC}/beta/parcours.js'; sj = open(pj, encoding='utf-8').read()
-    ps = f'{RAC}/beta/statistiques.js'; ss = open(ps, encoding='utf-8').read()
-    pv = f'{RAC}/beta/vip.js'; sv = open(pv, encoding='utf-8').read()
+    f = f'{RAC}/catalogue.json'; C = json.load(open(f, encoding='utf-8')); P = C['parcours']
     for cid in ids:
         if not essai: alleger(cid)
         assert re.fullmatch('[a-z]+', cid), "l'identifiant d'un parcours n'a que des minuscules sans accent (outils/controle/audit.py)"
-        F, D, bloc, pars = entree(cid)
-        m = re.search(r"\n %s:\{ll:.*\n  (?:cr:.*?,)?notes:.*\]\}," % cid, s)
-        if m: s = s[:m.start()] + '\n' + bloc + s[m.end():]
-        else:
-            i = s.index('\n' + REPERE); s = s[:i] + '\n' + bloc + s[i:]
-        taille = os.path.getsize(f'{RAC}/data-{cid}.json')
-        s = remplacer_dict(s, 'getJSON(CO.file,{', f'data-{cid}.json', str(taille))
-        ligne = f"  {cid}:{{nom:{js(F['court'])},par:[{','.join(map(str, pars))}]}},"
-        mj = re.search(r"\n  %s:\{nom:.*\}," % cid, sj)
-        if mj: sj = sj[:mj.start()] + '\n' + ligne + sj[mj.end():]
-        else:
-            i = sj.index('\n};\nexport const nomParcours'); sj = sj[:i] + '\n' + ligne + sj[i:]
-        ss = remplacer_dict(ss, 'const FICHIER={', cid, js(f'data-{cid}.json')); ss = remplacer_dict(ss, 'const COURT={', cid, js(F['court']))
-        sv = remplacer_dict(sv, 'const FICHIER={', cid, js(f'data-{cid}.json'))
-        print(f"{cid} : {F['court']} ({F['zone']}), {len(pars)} trous, par {sum(pars)}, données {taille} octets")
-        if F.get('tel'):
-            # Téléphone de l'accueil du golf (format +33…), rangé dans TEL sous le nom du golf.
-            assert re.fullmatch(r'\+\d[\d ]{7,16}', F['tel']), 'tel : indicatif complet, par exemple +33559037180'
-            golf = F['nom'].split(' · ')[0]; i = s.index('const TEL={') + 11; j = s.index('};', i); cle = js(golf) + ':'
-            corps = s[i:j]; k = corps.find(cle)
-            if k >= 0: corps = re.sub(re.escape(cle) + r"'[^']*'", lambda m: cle + js(F['tel']), corps, count=1)
-            else: corps += ',' + cle + js(F['tel'])
-            s = s[:i] + corps + s[j:]
-        if essai: print(bloc)
+        e = entree(cid); vieux = P.get(cid)
+        if vieux and vieux.get('tel') and not e.get('tel'): e['tel'] = vieux['tel']   # relevé avant que les fiches portent « tel »
+        if vieux or REPERE not in P: P[cid] = e
+        else: P = C['parcours'] = {k: v for a, b in P.items() for k, v in (((cid, e), (a, b)) if a == REPERE else ((a, b),))}
+        print(f"{cid} : {e['short']} ({e['zone']}), {e['nh']} trous, par {e['par']}")
+        if essai: print(json.dumps(e, ensure_ascii=False))
     if not essai:
-        for q, t in ((p, s), (pj, sj), (ps, ss), (pv, sv)): open(q, 'w', encoding='utf-8').write(t)
+        open(f, 'w', encoding='utf-8').write(json.dumps(C, ensure_ascii=False, separators=(',', ':')))
+        subprocess.run(['node', f'{RAC}/outils/catalogue.mjs'], check=True)
 
 
 if __name__ == '__main__':
