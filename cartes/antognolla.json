@@ -1,0 +1,40 @@
+{
+ "parcours": "antognolla",
+ "nom": "Antognolla Golf",
+ "lieu": "Pérouse (Ombrie), Italie",
+ "site": "https://www.antognollagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25284-antognolla-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 390, "yellow": 361, "blue": 343, "red": 318},
+  {"n": 2, "par": 4, "hcp": 16, "white": 305, "yellow": 293, "blue": 261, "red": 250},
+  {"n": 3, "par": 3, "hcp": 18, "white": 151, "yellow": 136, "blue": 120, "red": 90},
+  {"n": 4, "par": 4, "hcp": 4, "white": 320, "yellow": 318, "blue": 288, "red": 280},
+  {"n": 5, "par": 4, "hcp": 9, "white": 360, "yellow": 336, "blue": 317, "red": 294},
+  {"n": 6, "par": 5, "hcp": 8, "white": 483, "yellow": 458, "blue": 440, "red": 408},
+  {"n": 7, "par": 4, "hcp": 15, "white": 325, "yellow": 308, "blue": 295, "red": 260},
+  {"n": 8, "par": 5, "hcp": 2, "white": 485, "yellow": 468, "blue": 438, "red": 409},
+  {"n": 9, "par": 3, "hcp": 13, "white": 159, "yellow": 130, "blue": 128, "red": 92},
+  {"n": 10, "par": 4, "hcp": 10, "white": 400, "yellow": 378, "blue": 357, "red": 347},
+  {"n": 11, "par": 4, "hcp": 6, "white": 340, "yellow": 330, "blue": 312, "red": 284},
+  {"n": 12, "par": 5, "hcp": 17, "white": 480, "yellow": 463, "blue": 441, "red": 415},
+  {"n": 13, "par": 3, "hcp": 7, "white": 200, "yellow": 189, "blue": 162, "red": 130},
+  {"n": 14, "par": 4, "hcp": 3, "white": 390, "yellow": 363, "blue": 326, "red": 295},
+  {"n": 15, "par": 4, "hcp": 12, "white": 375, "yellow": 360, "blue": 325, "red": 320},
+  {"n": 16, "par": 4, "hcp": 1, "white": 414, "yellow": 398, "blue": 372, "red": 351},
+  {"n": 17, "par": 3, "hcp": 14, "white": 176, "yellow": 156, "blue": 155, "red": 137},
+  {"n": 18, "par": 4, "hcp": 11, "white": 359, "yellow": 346, "blue": 328, "red": 319}
+ ]
+}
