@@ -1,0 +1,40 @@
+{
+ "parcours": "menaggio",
+ "nom": "Menaggio & Cadenabbia Golf Club",
+ "lieu": "Menaggio (Lombardie), Italie",
+ "site": "https://www.golfclubmenaggio.com/it",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfclubmenaggio.com/it/stroke-saver",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "yellow": 393, "blue": 365, "red": 326, "orange": 322},
+  {"n": 2, "par": 3, "hcp": 13, "yellow": 157, "blue": 145, "red": 133, "orange": 115},
+  {"n": 3, "par": 3, "hcp": 17, "yellow": 164, "blue": 152, "red": 151, "orange": 133},
+  {"n": 4, "par": 4, "hcp": 15, "yellow": 299, "blue": 267, "red": 272, "orange": 251},
+  {"n": 5, "par": 5, "hcp": 7, "yellow": 477, "blue": 428, "red": 414, "orange": 374},
+  {"n": 6, "par": 4, "hcp": 11, "yellow": 378, "blue": 350, "red": 343, "orange": 303},
+  {"n": 7, "par": 3, "hcp": 9, "yellow": 183, "blue": 166, "red": 137, "orange": 125},
+  {"n": 8, "par": 4, "hcp": 5, "yellow": 328, "blue": 308, "red": 305, "orange": 288},
+  {"n": 9, "par": 4, "hcp": 1, "yellow": 375, "blue": 344, "red": 342, "orange": 312},
+  {"n": 10, "par": 3, "hcp": 6, "yellow": 171, "blue": 161, "red": 139, "orange": 132},
+  {"n": 11, "par": 4, "hcp": 4, "yellow": 372, "blue": 353, "red": 330, "orange": 323},
+  {"n": 12, "par": 4, "hcp": 10, "yellow": 339, "blue": 311, "red": 308, "orange": 274},
+  {"n": 13, "par": 5, "hcp": 12, "yellow": 462, "blue": 402, "red": 401, "orange": 359},
+  {"n": 14, "par": 5, "hcp": 8, "yellow": 450, "blue": 398, "red": 391, "orange": 349},
+  {"n": 15, "par": 3, "hcp": 16, "yellow": 133, "blue": 122, "red": 114, "orange": 93},
+  {"n": 16, "par": 4, "hcp": 2, "yellow": 335, "blue": 308, "red": 303, "orange": 283},
+  {"n": 17, "par": 4, "hcp": 14, "yellow": 234, "blue": 214, "red": 209, "orange": 201},
+  {"n": 18, "par": 4, "hcp": 18, "yellow": 232, "blue": 224, "red": 221, "orange": 218}
+ ]
+}
