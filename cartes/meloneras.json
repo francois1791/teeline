@@ -1,0 +1,40 @@
+{
+ "parcours": "meloneras",
+ "nom": "Meloneras Golf",
+ "lieu": "San Bartolomé de Tirajana (Îles Canaries), Espagne",
+ "site": "http://meloneras-golf.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23510-lopesan-meloneras-golf-hotel/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 362, "yellow": 339, "blue": 305, "red": 274},
+  {"n": 2, "par": 4, "hcp": 5, "white": 408, "yellow": 341, "blue": 317, "red": 295},
+  {"n": 3, "par": 3, "hcp": 7, "white": 160, "yellow": 156, "blue": 140, "red": 130},
+  {"n": 4, "par": 5, "hcp": 9, "white": 481, "yellow": 441, "blue": 408, "red": 380},
+  {"n": 5, "par": 3, "hcp": 17, "white": 101, "yellow": 94, "blue": 82, "red": 69},
+  {"n": 6, "par": 4, "hcp": 1, "white": 399, "yellow": 378, "blue": 359, "red": 333},
+  {"n": 7, "par": 3, "hcp": 13, "white": 149, "yellow": 122, "blue": 99, "red": 81},
+  {"n": 8, "par": 4, "hcp": 3, "white": 384, "yellow": 372, "blue": 364, "red": 329},
+  {"n": 9, "par": 5, "hcp": 11, "white": 428, "yellow": 406, "blue": 382, "red": 362},
+  {"n": 10, "par": 4, "hcp": 18, "white": 310, "yellow": 287, "blue": 246, "red": 224},
+  {"n": 11, "par": 4, "hcp": 4, "white": 402, "yellow": 335, "blue": 299, "red": 262},
+  {"n": 12, "par": 3, "hcp": 10, "white": 182, "yellow": 153, "blue": 118, "red": 93},
+  {"n": 13, "par": 5, "hcp": 2, "white": 500, "yellow": 477, "blue": 456, "red": 420},
+  {"n": 14, "par": 4, "hcp": 6, "white": 365, "yellow": 332, "blue": 307, "red": 279},
+  {"n": 15, "par": 3, "hcp": 16, "white": 128, "yellow": 113, "blue": 99, "red": 99},
+  {"n": 16, "par": 4, "hcp": 14, "white": 342, "yellow": 241, "blue": 240, "red": 236},
+  {"n": 17, "par": 4, "hcp": 8, "white": 383, "yellow": 331, "blue": 301, "red": 257},
+  {"n": 18, "par": 5, "hcp": 12, "white": 462, "yellow": 429, "blue": 406, "red": 368}
+ ]
+}
