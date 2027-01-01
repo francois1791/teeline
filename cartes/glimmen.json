@@ -1,0 +1,41 @@
+{
+ "parcours": "glimmen",
+ "nom": "Noord-Nederlandse Golf & Country Club",
+ "lieu": "Glimmen (Groningue), Pays-Bas",
+ "site": "https://www.nngcc.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/club/noord-nederlandse-golf-country-club/scorekarte/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 360, "yellow": 347, "blue": 326, "red": 304, "orange": 255},
+  {"n": 2, "par": 5, "hcp": 16, "white": 470, "yellow": 448, "blue": 428, "red": 375, "orange": 301},
+  {"n": 3, "par": 4, "hcp": 8, "white": 290, "yellow": 265, "blue": 225, "red": 225, "orange": 154},
+  {"n": 4, "par": 3, "hcp": 14, "white": 130, "yellow": 124, "blue": 124, "red": 112, "orange": 90},
+  {"n": 5, "par": 4, "hcp": 10, "white": 316, "yellow": 286, "blue": 259, "red": 259, "orange": 203},
+  {"n": 6, "par": 4, "hcp": 18, "white": 285, "yellow": 276, "blue": 276, "red": 239, "orange": 182},
+  {"n": 7, "par": 4, "hcp": 2, "white": 366, "yellow": 366, "blue": 322, "red": 322, "orange": 267},
+  {"n": 8, "par": 5, "hcp": 4, "white": 467, "yellow": 432, "blue": 432, "red": 408, "orange": 310},
+  {"n": 9, "par": 3, "hcp": 12, "white": 139, "yellow": 139, "blue": 130, "red": 122, "orange": 63},
+  {"n": 10, "par": 4, "hcp": 17, "white": 304, "yellow": 285, "blue": 265, "red": 260, "orange": 195},
+  {"n": 11, "par": 5, "hcp": 1, "white": 560, "yellow": 498, "blue": 425, "red": 344, "orange": 255},
+  {"n": 12, "par": 3, "hcp": 13, "white": 190, "yellow": 171, "blue": 157, "red": 84, "orange": 157},
+  {"n": 13, "par": 5, "hcp": 5, "white": 495, "yellow": 477, "blue": 477, "red": 404, "orange": 329},
+  {"n": 14, "par": 4, "hcp": 3, "white": 409, "yellow": 389, "blue": 354, "red": 338, "orange": 293},
+  {"n": 15, "par": 4, "hcp": 7, "white": 375, "yellow": 350, "blue": 316, "red": 316, "orange": 272},
+  {"n": 16, "par": 4, "hcp": 9, "white": 320, "yellow": 310, "blue": 290, "red": 290, "orange": 229},
+  {"n": 17, "par": 3, "hcp": 15, "white": 160, "yellow": 150, "blue": 150, "red": 140, "orange": 102},
+  {"n": 18, "par": 4, "hcp": 11, "white": 335, "yellow": 320, "blue": 286, "red": 286, "orange": 214}
+ ]
+}

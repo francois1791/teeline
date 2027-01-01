@@ -1,0 +1,38 @@
+{
+ "parcours": "zelle",
+ "nom": "Golfclub ’t Zelle",
+ "lieu": "Hengelo (Gld) (Gueldre), Pays-Bas",
+ "site": "https://www.gczelle.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://cdn.i-pulse.nl/gczelle/userfiles/scorekaarten-en-handicaptabellen/scorekaart-bosrijk-waterrijk.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club, en yards convertis en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "yellow": 296, "red": 251},
+  {"n": 2, "par": 5, "hcp": 14, "yellow": 447, "red": 367},
+  {"n": 3, "par": 4, "hcp": 18, "yellow": 267, "red": 212},
+  {"n": 4, "par": 5, "hcp": 6, "yellow": 510, "red": 421},
+  {"n": 5, "par": 3, "hcp": 10, "yellow": 201, "red": 170},
+  {"n": 6, "par": 4, "hcp": 4, "yellow": 369, "red": 307},
+  {"n": 7, "par": 4, "hcp": 2, "yellow": 406, "red": 331},
+  {"n": 8, "par": 3, "hcp": 16, "yellow": 151, "red": 138},
+  {"n": 9, "par": 4, "hcp": 8, "yellow": 355, "red": 304},
+  {"n": 10, "par": 4, "hcp": 17, "yellow": 264, "red": 229},
+  {"n": 11, "par": 5, "hcp": 3, "yellow": 480, "red": 370},
+  {"n": 12, "par": 4, "hcp": 1, "yellow": 406, "red": 340},
+  {"n": 13, "par": 4, "hcp": 5, "yellow": 372, "red": 313},
+  {"n": 14, "par": 5, "hcp": 7, "yellow": 511, "red": 424},
+  {"n": 15, "par": 3, "hcp": 9, "yellow": 150, "red": 134},
+  {"n": 16, "par": 4, "hcp": 15, "yellow": 299, "red": 252},
+  {"n": 17, "par": 4, "hcp": 13, "yellow": 240, "red": 211},
+  {"n": 18, "par": 4, "hcp": 11, "yellow": 304, "red": 253}
+ ]
+}

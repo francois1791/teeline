@@ -1,0 +1,40 @@
+{
+ "parcours": "calanova",
+ "nom": "Calanova Golf Club",
+ "lieu": "Mijas (Andalousie), Espagne",
+ "site": "https://calanovagolf.es/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23218-calanova-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 487, "yellow": 487, "blue": 455, "red": 434},
+  {"n": 2, "par": 4, "hcp": 5, "white": 350, "yellow": 350, "blue": 315, "red": 301},
+  {"n": 3, "par": 4, "hcp": 13, "white": 327, "yellow": 327, "blue": 303, "red": 276},
+  {"n": 4, "par": 4, "hcp": 11, "white": 311, "yellow": 311, "blue": 302, "red": 278},
+  {"n": 5, "par": 4, "hcp": 1, "white": 424, "yellow": 368, "blue": 346, "red": 320},
+  {"n": 6, "par": 3, "hcp": 7, "white": 163, "yellow": 163, "blue": 156, "red": 134},
+  {"n": 7, "par": 4, "hcp": 15, "white": 339, "yellow": 339, "blue": 315, "red": 292},
+  {"n": 8, "par": 3, "hcp": 17, "white": 146, "yellow": 146, "blue": 130, "red": 120},
+  {"n": 9, "par": 5, "hcp": 3, "white": 434, "yellow": 434, "blue": 430, "red": 355},
+  {"n": 10, "par": 5, "hcp": 6, "white": 455, "yellow": 455, "blue": 406, "red": 387},
+  {"n": 11, "par": 4, "hcp": 4, "white": 386, "yellow": 349, "blue": 317, "red": 286},
+  {"n": 12, "par": 4, "hcp": 18, "white": 251, "yellow": 251, "blue": 241, "red": 222},
+  {"n": 13, "par": 3, "hcp": 12, "white": 150, "yellow": 150, "blue": 141, "red": 123},
+  {"n": 14, "par": 5, "hcp": 2, "white": 528, "yellow": 528, "blue": 458, "red": 427},
+  {"n": 15, "par": 4, "hcp": 8, "white": 291, "yellow": 291, "blue": 284, "red": 264},
+  {"n": 16, "par": 4, "hcp": 10, "white": 374, "yellow": 374, "blue": 340, "red": 332},
+  {"n": 17, "par": 3, "hcp": 16, "white": 146, "yellow": 146, "blue": 137, "red": 111},
+  {"n": 18, "par": 4, "hcp": 14, "white": 304, "yellow": 304, "blue": 296, "red": 279}
+ ]
+}

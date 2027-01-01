@@ -1,0 +1,40 @@
+{
+ "parcours": "drentsche",
+ "nom": "Drentsche Golf & Country Club (Geel et Wit)",
+ "lieu": "Assen (Drenthe), Pays-Bas",
+ "site": "https://www.dgcc.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23133-drentsche-golf-country-club-white-yellow-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 299, "yellow": 299, "blue": 260, "red": 257},
+  {"n": 2, "par": 4, "hcp": 3, "white": 378, "yellow": 321, "blue": 321, "red": 315},
+  {"n": 3, "par": 4, "hcp": 9, "white": 344, "yellow": 291, "blue": 285, "red": 285},
+  {"n": 4, "par": 4, "hcp": 11, "white": 341, "yellow": 337, "blue": 286, "red": 286},
+  {"n": 5, "par": 3, "hcp": 15, "white": 168, "yellow": 145, "blue": 145, "red": 140},
+  {"n": 6, "par": 4, "hcp": 1, "white": 381, "yellow": 348, "blue": 348, "red": 318},
+  {"n": 7, "par": 3, "hcp": 17, "white": 139, "yellow": 132, "blue": 132, "red": 119},
+  {"n": 8, "par": 4, "hcp": 5, "white": 310, "yellow": 286, "blue": 286, "red": 252},
+  {"n": 9, "par": 5, "hcp": 7, "white": 464, "yellow": 464, "blue": 390, "red": 380},
+  {"n": 10, "par": 4, "hcp": 4, "white": 354, "yellow": 291, "blue": 291, "red": 285},
+  {"n": 11, "par": 3, "hcp": 16, "white": 154, "yellow": 154, "blue": 126, "red": 126},
+  {"n": 12, "par": 4, "hcp": 8, "white": 403, "yellow": 330, "blue": 330, "red": 290},
+  {"n": 13, "par": 4, "hcp": 2, "white": 353, "yellow": 302, "blue": 302, "red": 295},
+  {"n": 14, "par": 3, "hcp": 18, "white": 144, "yellow": 144, "blue": 123, "red": 123},
+  {"n": 15, "par": 5, "hcp": 12, "white": 445, "yellow": 445, "blue": 378, "red": 372},
+  {"n": 16, "par": 4, "hcp": 14, "white": 312, "yellow": 312, "blue": 271, "red": 264},
+  {"n": 17, "par": 4, "hcp": 6, "white": 360, "yellow": 303, "blue": 303, "red": 292},
+  {"n": 18, "par": 5, "hcp": 10, "white": 464, "yellow": 464, "blue": 388, "red": 383}
+ ]
+}

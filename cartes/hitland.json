@@ -1,0 +1,39 @@
+{
+ "parcours": "hitland",
+ "nom": "Golfbaan Hitland",
+ "lieu": "Nieuwerkerk aan den IJssel (Hollande-Méridionale), Pays-Bas",
+ "site": "https://hitland.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23090-hitland-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "yellow": 347, "red": 300, "orange": 280},
+  {"n": 2, "par": 5, "hcp": 6, "yellow": 471, "red": 401, "orange": 401},
+  {"n": 3, "par": 4, "hcp": 2, "yellow": 386, "red": 313, "orange": 286},
+  {"n": 4, "par": 3, "hcp": 14, "yellow": 175, "red": 148, "orange": 122},
+  {"n": 5, "par": 4, "hcp": 16, "yellow": 294, "red": 251, "orange": 212},
+  {"n": 6, "par": 4, "hcp": 4, "yellow": 370, "red": 352, "orange": 291},
+  {"n": 7, "par": 3, "hcp": 12, "yellow": 169, "red": 148, "orange": 93},
+  {"n": 8, "par": 5, "hcp": 8, "yellow": 461, "red": 400, "orange": 387},
+  {"n": 9, "par": 3, "hcp": 18, "yellow": 128, "red": 107, "orange": 76},
+  {"n": 10, "par": 4, "hcp": 7, "yellow": 324, "red": 264, "orange": 250},
+  {"n": 11, "par": 3, "hcp": 15, "yellow": 163, "red": 144, "orange": 129},
+  {"n": 12, "par": 4, "hcp": 1, "yellow": 382, "red": 343, "orange": 308},
+  {"n": 13, "par": 5, "hcp": 9, "yellow": 472, "red": 395, "orange": 363},
+  {"n": 14, "par": 4, "hcp": 3, "yellow": 350, "red": 298, "orange": 268},
+  {"n": 15, "par": 3, "hcp": 17, "yellow": 133, "red": 113, "orange": 113},
+  {"n": 16, "par": 5, "hcp": 13, "yellow": 453, "red": 382, "orange": 352},
+  {"n": 17, "par": 4, "hcp": 11, "yellow": 366, "red": 326, "orange": 293},
+  {"n": 18, "par": 4, "hcp": 5, "yellow": 375, "red": 327, "orange": 296}
+ ]
+}
