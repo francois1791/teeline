@@ -1,0 +1,39 @@
+{
+ "parcours": "espiche",
+ "nom": "Espiche Golf",
+ "lieu": "Lagos (Algarve), Portugal",
+ "site": "https://www.espichegolf.pt/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/35729-espiche-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 444, "yellow": 415, "red": 383},
+  {"n": 2, "par": 4, "hcp": 15, "white": 314, "yellow": 300, "red": 287},
+  {"n": 3, "par": 4, "hcp": 1, "white": 401, "yellow": 387, "red": 325},
+  {"n": 4, "par": 5, "hcp": 5, "white": 451, "yellow": 393, "red": 382},
+  {"n": 5, "par": 3, "hcp": 11, "white": 192, "yellow": 168, "red": 153},
+  {"n": 6, "par": 4, "hcp": 7, "white": 350, "yellow": 334, "red": 309},
+  {"n": 7, "par": 3, "hcp": 17, "white": 149, "yellow": 131, "red": 118},
+  {"n": 8, "par": 4, "hcp": 13, "white": 318, "yellow": 296, "red": 275},
+  {"n": 9, "par": 4, "hcp": 3, "white": 356, "yellow": 326, "red": 292},
+  {"n": 10, "par": 5, "hcp": 10, "white": 485, "yellow": 449, "red": 426},
+  {"n": 11, "par": 4, "hcp": 2, "white": 338, "yellow": 305, "red": 278},
+  {"n": 12, "par": 3, "hcp": 18, "white": 144, "yellow": 134, "red": 124},
+  {"n": 13, "par": 4, "hcp": 6, "white": 336, "yellow": 314, "red": 278},
+  {"n": 14, "par": 4, "hcp": 16, "white": 327, "yellow": 316, "red": 283},
+  {"n": 15, "par": 3, "hcp": 14, "white": 158, "yellow": 136, "red": 119},
+  {"n": 16, "par": 4, "hcp": 8, "white": 332, "yellow": 326, "red": 297},
+  {"n": 17, "par": 5, "hcp": 12, "white": 441, "yellow": 430, "red": 390},
+  {"n": 18, "par": 4, "hcp": 4, "white": 354, "yellow": 336, "red": 290}
+ ]
+}

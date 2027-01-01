@@ -1,0 +1,41 @@
+{
+ "id": "silkeborg",
+ "nom": "Silkeborg Ry Golfklub",
+ "parcours": "Vest / Øst",
+ "club_court": "Silkeborg",
+ "court": "Silkeborg",
+ "ville": "Silkeborg",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfSilkeborg",
+ "osm": {
+  "fichier": "silkeborg-ry-golfklub-w171281972.osm",
+  "way": "171281972"
+ },
+ "trous": {
+  "1": "179186109",
+  "2": "179186117",
+  "3": "179186106",
+  "4": "179186116",
+  "5": "179186102",
+  "6": "179186135",
+  "7": "179186103",
+  "8": "179186100",
+  "9": "179186093",
+  "10": "179490984",
+  "11": "1325126439",
+  "12": "179490937",
+  "13": "179490961",
+  "14": "179490985",
+  "15": "179490965",
+  "16": "1325126440",
+  "17": "1325126441",
+  "18": "179490949"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4586853399",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 64, jaunes = 58, bleus = 54, rouges = 50, orange = 42."
+}

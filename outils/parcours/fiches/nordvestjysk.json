@@ -1,0 +1,40 @@
+{
+ "id": "nordvestjysk",
+ "nom": "Nordvestjysk Golfklub",
+ "club_court": "Nordvestjysk",
+ "court": "Nordvestjysk",
+ "ville": "Thisted",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfNordvestjysk",
+ "osm": {
+  "fichier": "nordvestjysk-r2167531.osm",
+  "rel": "2167531"
+ },
+ "trous": {
+  "1": "1325259531",
+  "2": "1325259534",
+  "3": "1325259536",
+  "4": "1325259538",
+  "5": "1325259540",
+  "6": "1325259542",
+  "7": "1325259545",
+  "8": "1325259546",
+  "9": "1325259549",
+  "10": "1325259509",
+  "11": "1325259515",
+  "12": "1325259516",
+  "13": "1325259518",
+  "14": "1325259520",
+  "15": "1325259523",
+  "16": "1325259525",
+  "17": "1325259528",
+  "18": "1325259529"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4597974141",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 60, jaunes = 56, bleus = 52, rouges = 48, orange = 34."
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "stippelberg",
+ "nom": "Golfbaan Stippelberg (Championship)",
+ "lieu": "Bakel (Brabant-Septentrional), Pays-Bas",
+ "site": "https://golfbaan-stippelberg.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/netherlands/golfbaan-stippelberg",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 15, "white": 175, "yellow": 164, "blue": 145, "red": 128, "orange": 123},
+  {"n": 2, "par": 5, "hcp": 5, "white": 493, "yellow": 475, "blue": 412, "red": 383, "orange": 317},
+  {"n": 3, "par": 3, "hcp": 17, "white": 155, "yellow": 144, "blue": 125, "red": 110, "orange": 105},
+  {"n": 4, "par": 4, "hcp": 7, "white": 346, "yellow": 330, "blue": 300, "red": 280, "orange": 265},
+  {"n": 5, "par": 4, "hcp": 1, "white": 431, "yellow": 405, "blue": 381, "red": 320, "orange": 254},
+  {"n": 6, "par": 4, "hcp": 11, "white": 362, "yellow": 334, "blue": 303, "red": 273, "orange": 230},
+  {"n": 7, "par": 3, "hcp": 13, "white": 202, "yellow": 172, "blue": 153, "red": 132, "orange": 83},
+  {"n": 8, "par": 5, "hcp": 3, "white": 536, "yellow": 503, "blue": 473, "red": 430, "orange": 342},
+  {"n": 9, "par": 4, "hcp": 9, "white": 305, "yellow": 299, "blue": 283, "red": 268, "orange": 224},
+  {"n": 10, "par": 4, "hcp": 2, "white": 421, "yellow": 385, "blue": 347, "red": 298, "orange": 235},
+  {"n": 11, "par": 3, "hcp": 18, "white": 146, "yellow": 135, "blue": 125, "red": 120, "orange": 115},
+  {"n": 12, "par": 4, "hcp": 4, "white": 420, "yellow": 380, "blue": 340, "red": 315, "orange": 272},
+  {"n": 13, "par": 5, "hcp": 6, "white": 503, "yellow": 490, "blue": 422, "red": 392, "orange": 319},
+  {"n": 14, "par": 3, "hcp": 14, "white": 160, "yellow": 155, "blue": 149, "red": 132, "orange": 127},
+  {"n": 15, "par": 4, "hcp": 16, "white": 271, "yellow": 256, "blue": 233, "red": 220, "orange": 168},
+  {"n": 16, "par": 4, "hcp": 12, "white": 375, "yellow": 341, "blue": 313, "red": 290, "orange": 218},
+  {"n": 17, "par": 5, "hcp": 10, "white": 475, "yellow": 461, "blue": 421, "red": 385, "orange": 312},
+  {"n": 18, "par": 4, "hcp": 8, "white": 355, "yellow": 347, "blue": 325, "red": 295, "orange": 238}
+ ]
+}

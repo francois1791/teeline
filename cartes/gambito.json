@@ -1,0 +1,40 @@
+{
+ "parcours": "gambito",
+ "nom": "Gambito Golf Club Calatayud",
+ "lieu": "Calatayud (Aragon), Espagne",
+ "site": "https://gambitogolfclubcalatayud.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23210-gambito-golf-club-calatayud/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 10, "white": 485, "yellow": 472, "blue": 447, "red": 441},
+  {"n": 2, "par": 4, "hcp": 6, "white": 387, "yellow": 372, "blue": 346, "red": 339},
+  {"n": 3, "par": 4, "hcp": 18, "white": 236, "yellow": 223, "blue": 199, "red": 193},
+  {"n": 4, "par": 5, "hcp": 4, "white": 516, "yellow": 494, "blue": 474, "red": 468},
+  {"n": 5, "par": 3, "hcp": 14, "white": 181, "yellow": 177, "blue": 172, "red": 155},
+  {"n": 6, "par": 4, "hcp": 2, "white": 367, "yellow": 355, "blue": 349, "red": 296},
+  {"n": 7, "par": 4, "hcp": 8, "white": 320, "yellow": 313, "blue": 286, "red": 279},
+  {"n": 8, "par": 4, "hcp": 16, "white": 312, "yellow": 298, "blue": 276, "red": 269},
+  {"n": 9, "par": 3, "hcp": 12, "white": 171, "yellow": 167, "blue": 158, "red": 148},
+  {"n": 10, "par": 5, "hcp": 9, "white": 517, "yellow": 492, "blue": 451, "red": 428},
+  {"n": 11, "par": 4, "hcp": 17, "white": 359, "yellow": 338, "blue": 305, "red": 296},
+  {"n": 12, "par": 3, "hcp": 5, "white": 204, "yellow": 194, "blue": 164, "red": 158},
+  {"n": 13, "par": 4, "hcp": 1, "white": 415, "yellow": 404, "blue": 366, "red": 363},
+  {"n": 14, "par": 4, "hcp": 13, "white": 363, "yellow": 351, "blue": 329, "red": 317},
+  {"n": 15, "par": 3, "hcp": 7, "white": 187, "yellow": 180, "blue": 167, "red": 161},
+  {"n": 16, "par": 5, "hcp": 3, "white": 489, "yellow": 479, "blue": 426, "red": 426},
+  {"n": 17, "par": 4, "hcp": 15, "white": 349, "yellow": 331, "blue": 304, "red": 289},
+  {"n": 18, "par": 4, "hcp": 11, "white": 308, "yellow": 295, "blue": 271, "red": 258}
+ ]
+}
