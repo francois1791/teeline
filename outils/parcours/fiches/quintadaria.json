@@ -1,0 +1,40 @@
+{
+ "id": "quintadaria",
+ "nom": "Quinta da Ria Golf Club",
+ "parcours": "Quinta da Ria",
+ "club_court": "Quinta da Ria",
+ "court": "Quinta da Ria",
+ "ville": "Vila Nova de Cacela",
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "cle": "golfQuintadaria",
+ "osm": {
+  "fichier": "robinson-club-quinta-da-ria-w663038258.osm",
+  "way": "663038258"
+ },
+ "trous": {
+  "1": "492133457",
+  "2": "492090619",
+  "3": "492094541",
+  "4": "491625144",
+  "5": "492090621",
+  "6": "491603542",
+  "7": "1222801829",
+  "8": "492123463",
+  "9": "492120385",
+  "10": "1222801828",
+  "11": "491588036",
+  "12": "492081458",
+  "13": "492598366",
+  "14": "492603919",
+  "15": "492807143",
+  "16": "492807898",
+  "17": "492808924",
+  "18": "1222783748"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351281950580"
+}

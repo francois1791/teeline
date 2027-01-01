@@ -1,0 +1,39 @@
+{
+ "id": "bordesold",
+ "nom": "Les Bordes Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Les Bordes",
+ "court": "Les Bordes Old",
+ "ville": "Saint-Laurent-Nouan",
+ "zone": "Loir-et-Cher",
+ "pays": "France",
+ "region": null,
+ "cle": "golfBordesold",
+ "osm": {
+  "fichier": "les-bordes-golf-club-r19220297.osm",
+  "rel": "19220297"
+ },
+ "trous": {
+  "1": "1388331626",
+  "2": "1388331627",
+  "3": "1388331628",
+  "4": "1388382347",
+  "5": "1388331629",
+  "6": "1388331631",
+  "7": "1388331632",
+  "8": "1388382345",
+  "9": "1388331633",
+  "10": "1388331617",
+  "11": "1388331618",
+  "12": "1388331619",
+  "13": "1388331620",
+  "14": "1388331621",
+  "15": "1388331622",
+  "16": "1388331623",
+  "17": "1388331624",
+  "18": "1388331625"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33254877213"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "correncon",
+ "nom": "Golf de Corrençon-en-Vercors",
+ "club_court": "Corrençon",
+ "court": "Corrençon",
+ "ville": "Corrençon-en-Vercors",
+ "zone": "Isère",
+ "pays": "France",
+ "region": null,
+ "cle": "golfCorrencon",
+ "osm": {
+  "fichier": "golf-de-correncon-en-vercors-w211885973.osm",
+  "way": "211885973"
+ },
+ "trous": {
+  "1": "211458892",
+  "2": "211458899",
+  "3": "211458891",
+  "4": "211458888",
+  "5": "211458898",
+  "6": "211458885",
+  "7": "211458895",
+  "8": "211458894",
+  "9": "211458900",
+  "10": "211458893",
+  "11": "211458887",
+  "12": "211458902",
+  "13": "211458897",
+  "14": "211458901",
+  "15": "211458886",
+  "16": "211458896",
+  "17": "211458890",
+  "18": "211458889"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33476958042"
+}

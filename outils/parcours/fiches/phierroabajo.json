@@ -1,0 +1,40 @@
+{
+ "id": "phierroabajo",
+ "nom": "Real Club de la Puerta de Hierro",
+ "parcours": "Abajo",
+ "club_court": "Puerta de Hierro",
+ "court": "Puerta de Hierro Abajo",
+ "ville": "Madrid",
+ "zone": "Communauté de Madrid",
+ "pays": "Espagne",
+ "region": "Communauté de Madrid",
+ "cle": "golfPhierroabajo",
+ "osm": {
+  "fichier": "real-club-de-la-puerta-de-hierro-w4378214.osm",
+  "way": "4378214"
+ },
+ "trous": {
+  "1": "1335021792",
+  "2": "1335021797",
+  "3": "1335021832",
+  "4": "1335021818",
+  "5": "1335030470",
+  "6": "1335039986",
+  "7": "1335039977",
+  "8": "1335058782",
+  "9": "1335021791",
+  "10": "1335058783",
+  "11": "1335021806",
+  "12": "1335021805",
+  "13": "1335058791",
+  "14": "1335021786",
+  "15": "1335021785",
+  "16": "1335021754",
+  "17": "1335021762",
+  "18": "1335021774"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34913161745"
+}

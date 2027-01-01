@@ -1,0 +1,41 @@
+{
+ "id": "phierroarriba",
+ "nom": "Real Club de la Puerta de Hierro",
+ "parcours": "Arriba",
+ "club_court": "Puerta de Hierro",
+ "court": "Puerta de Hierro Arriba",
+ "ville": "Madrid",
+ "zone": "Communauté de Madrid",
+ "pays": "Espagne",
+ "region": "Communauté de Madrid",
+ "cle": "golfPhierroarriba",
+ "osm": {
+  "fichier": "real-club-de-la-puerta-de-hierro-w4378214.osm",
+  "way": "4378214"
+ },
+ "trous": {
+  "1": "987402448",
+  "2": "987402452",
+  "3": "1335040005",
+  "4": "1335040008",
+  "5": "1334993559",
+  "6": "1334993568",
+  "7": "1335040007",
+  "8": "1335040006",
+  "9": "1335040009",
+  "10": "1335039997",
+  "11": "1335039995",
+  "12": "1335030459",
+  "13": "1335021844",
+  "14": "1335021834",
+  "15": "1335021807",
+  "16": "1335021819",
+  "17": "1335021804",
+  "18": "1335021787"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34913161745",
+ "note_carte": "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m."
+}

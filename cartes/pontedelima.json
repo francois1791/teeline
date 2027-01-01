@@ -1,0 +1,40 @@
+{
+ "parcours": "pontedelima",
+ "nom": "Axis Golfe Ponte de Lima",
+ "lieu": "Ponte de Lima (Nord du Portugal), Portugal",
+ "site": "https://www.axishoteis.com/en/golf-anquiao.html",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25176-ponte-de-lima-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "white": 256, "yellow": 221, "blue": 202, "red": 184},
+  {"n": 2, "par": 3, "hcp": 18, "white": 120, "yellow": 120, "blue": 120, "red": 101},
+  {"n": 3, "par": 5, "hcp": 2, "white": 622, "yellow": 601, "blue": 575, "red": 487},
+  {"n": 4, "par": 4, "hcp": 12, "white": 263, "yellow": 263, "blue": 263, "red": 214},
+  {"n": 5, "par": 4, "hcp": 4, "white": 419, "yellow": 402, "blue": 371, "red": 360},
+  {"n": 6, "par": 4, "hcp": 8, "white": 290, "yellow": 290, "blue": 290, "red": 236},
+  {"n": 7, "par": 5, "hcp": 14, "white": 458, "yellow": 435, "blue": 435, "red": 374},
+  {"n": 8, "par": 3, "hcp": 6, "white": 196, "yellow": 176, "blue": 176, "red": 134},
+  {"n": 9, "par": 4, "hcp": 10, "white": 369, "yellow": 335, "blue": 325, "red": 267},
+  {"n": 10, "par": 4, "hcp": 15, "white": 310, "yellow": 290, "blue": 290, "red": 266},
+  {"n": 11, "par": 4, "hcp": 13, "white": 337, "yellow": 303, "blue": 303, "red": 273},
+  {"n": 12, "par": 4, "hcp": 1, "white": 442, "yellow": 409, "blue": 366, "red": 341},
+  {"n": 13, "par": 5, "hcp": 7, "white": 489, "yellow": 468, "blue": 454, "red": 365},
+  {"n": 14, "par": 4, "hcp": 11, "white": 343, "yellow": 320, "blue": 320, "red": 263},
+  {"n": 15, "par": 3, "hcp": 9, "white": 161, "yellow": 142, "blue": 142, "red": 123},
+  {"n": 16, "par": 4, "hcp": 5, "white": 393, "yellow": 376, "blue": 376, "red": 313},
+  {"n": 17, "par": 3, "hcp": 17, "white": 141, "yellow": 129, "blue": 116, "red": 105},
+  {"n": 18, "par": 4, "hcp": 3, "white": 396, "yellow": 373, "blue": 354, "red": 313}
+ ]
+}

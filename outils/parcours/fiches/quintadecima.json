@@ -1,0 +1,40 @@
+{
+ "id": "quintadecima",
+ "nom": "Quinta da Ria Golf Club",
+ "parcours": "Quinta de Cima",
+ "club_court": "Quinta da Ria",
+ "court": "Quinta de Cima",
+ "ville": "Vila Nova de Cacela",
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "cle": "golfQuintadecima",
+ "osm": {
+  "fichier": "quinta-de-cima-w1222792478.osm",
+  "way": "1222792478"
+ },
+ "trous": {
+  "1": "1222792452",
+  "2": "1222792454",
+  "3": "1222792456",
+  "4": "1222792457",
+  "5": "1222792458",
+  "6": "1222792459",
+  "7": "1222792460",
+  "8": "1222792461",
+  "9": "1222792462",
+  "10": "1222792463",
+  "11": "1222792465",
+  "12": "1222792466",
+  "13": "1222792468",
+  "14": "1222792469",
+  "15": "1222792470",
+  "16": "1222792472",
+  "17": "1222792473",
+  "18": "1222792477"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351281950580"
+}

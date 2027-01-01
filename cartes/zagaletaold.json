@@ -1,0 +1,40 @@
+{
+ "parcours": "zagaletaold",
+ "nom": "La Zagaleta (Old Course)",
+ "lieu": "Benahavís (Andalousie), Espagne",
+ "site": "https://www.lazagaleta.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23331-la-zagaleta-country-club-la-zagaleta-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 330, "yellow": 316, "blue": 290, "red": 280},
+  {"n": 2, "par": 3, "hcp": 17, "white": 161, "yellow": 148, "blue": 119, "red": 105},
+  {"n": 3, "par": 4, "hcp": 3, "white": 365, "yellow": 350, "blue": 296, "red": 280},
+  {"n": 4, "par": 5, "hcp": 1, "white": 542, "yellow": 502, "blue": 483, "red": 454},
+  {"n": 5, "par": 3, "hcp": 11, "white": 193, "yellow": 178, "blue": 161, "red": 143},
+  {"n": 6, "par": 5, "hcp": 5, "white": 452, "yellow": 445, "blue": 397, "red": 373},
+  {"n": 7, "par": 4, "hcp": 13, "white": 279, "yellow": 265, "blue": 247, "red": 228},
+  {"n": 8, "par": 5, "hcp": 7, "white": 457, "yellow": 440, "blue": 415, "red": 391},
+  {"n": 9, "par": 4, "hcp": 9, "white": 356, "yellow": 328, "blue": 298, "red": 265},
+  {"n": 10, "par": 4, "hcp": 8, "white": 361, "yellow": 353, "blue": 334, "red": 319},
+  {"n": 11, "par": 5, "hcp": 12, "white": 472, "yellow": 453, "blue": 433, "red": 411},
+  {"n": 12, "par": 4, "hcp": 6, "white": 398, "yellow": 369, "blue": 341, "red": 320},
+  {"n": 13, "par": 3, "hcp": 18, "white": 132, "yellow": 114, "blue": 95, "red": 75},
+  {"n": 14, "par": 4, "hcp": 14, "white": 310, "yellow": 300, "blue": 278, "red": 268},
+  {"n": 15, "par": 3, "hcp": 16, "white": 148, "yellow": 137, "blue": 123, "red": 112},
+  {"n": 16, "par": 4, "hcp": 4, "white": 355, "yellow": 330, "blue": 312, "red": 279},
+  {"n": 17, "par": 3, "hcp": 10, "white": 198, "yellow": 187, "blue": 165, "red": 125},
+  {"n": 18, "par": 5, "hcp": 2, "white": 501, "yellow": 478, "blue": 450, "red": 406}
+ ]
+}

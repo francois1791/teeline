@@ -1,0 +1,41 @@
+{
+ "parcours": "lasbrisas",
+ "nom": "Real Club de Golf Las Brisas",
+ "lieu": "Marbella (Andalousie), Espagne",
+ "site": "https://www.realclubdegolflasbrisas.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23547-real-club-de-golf-las-brisas/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 358, "yellow": 345, "blue": 325, "red": 305, "orange": 305},
+  {"n": 2, "par": 4, "hcp": 4, "white": 393, "yellow": 377, "blue": 357, "red": 313, "orange": 285},
+  {"n": 3, "par": 4, "hcp": 2, "white": 416, "yellow": 383, "blue": 383, "red": 353, "orange": 259},
+  {"n": 4, "par": 3, "hcp": 6, "white": 199, "yellow": 170, "blue": 138, "red": 138, "orange": 121},
+  {"n": 5, "par": 5, "hcp": 12, "white": 538, "yellow": 518, "blue": 512, "red": 442, "orange": 404},
+  {"n": 6, "par": 4, "hcp": 8, "white": 366, "yellow": 316, "blue": 310, "red": 310, "orange": 270},
+  {"n": 7, "par": 3, "hcp": 18, "white": 154, "yellow": 144, "blue": 133, "red": 133, "orange": 118},
+  {"n": 8, "par": 5, "hcp": 14, "white": 485, "yellow": 446, "blue": 430, "red": 390, "orange": 390},
+  {"n": 9, "par": 4, "hcp": 16, "white": 302, "yellow": 282, "blue": 255, "red": 255, "orange": 255},
+  {"n": 10, "par": 4, "hcp": 13, "white": 360, "yellow": 342, "blue": 316, "red": 269, "orange": 269},
+  {"n": 11, "par": 3, "hcp": 15, "white": 181, "yellow": 166, "blue": 155, "red": 135, "orange": 93},
+  {"n": 12, "par": 5, "hcp": 3, "white": 463, "yellow": 429, "blue": 418, "red": 394, "orange": 361},
+  {"n": 13, "par": 4, "hcp": 11, "white": 363, "yellow": 340, "blue": 313, "red": 290, "orange": 290},
+  {"n": 14, "par": 4, "hcp": 1, "white": 435, "yellow": 380, "blue": 375, "red": 375, "orange": 348},
+  {"n": 15, "par": 5, "hcp": 9, "white": 490, "yellow": 455, "blue": 415, "red": 370, "orange": 370},
+  {"n": 16, "par": 3, "hcp": 17, "white": 156, "yellow": 144, "blue": 128, "red": 128, "orange": 105},
+  {"n": 17, "par": 4, "hcp": 7, "white": 415, "yellow": 330, "blue": 330, "red": 305, "orange": 279},
+  {"n": 18, "par": 4, "hcp": 5, "white": 380, "yellow": 345, "blue": 335, "red": 275, "orange": 275}
+ ]
+}

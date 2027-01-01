@@ -1,0 +1,39 @@
+{
+ "id": "evian",
+ "nom": "Evian Resort Golf Club",
+ "parcours": "Champions Course",
+ "club_court": "Evian Resort",
+ "court": "Evian Champions",
+ "ville": "Évian-les-Bains",
+ "zone": "Haute-Savoie",
+ "pays": "France",
+ "region": null,
+ "cle": "golfEvian",
+ "osm": {
+  "fichier": "golf-d-evian-w54949523.osm",
+  "way": "54949523"
+ },
+ "trous": {
+  "1": "1211599778",
+  "2": "1211601375",
+  "3": "1211601930",
+  "4": "1211602638",
+  "5": "1211604488",
+  "6": "1211607050",
+  "7": "1211607252",
+  "8": "1211608115",
+  "9": "1211610682",
+  "10": "1211610687",
+  "11": "1211614317",
+  "12": "1211615480",
+  "13": "1211615481",
+  "14": "1211618291",
+  "15": "1211618292",
+  "16": "1211618293",
+  "17": "1211618296",
+  "18": "1211618297"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33450754666"
+}

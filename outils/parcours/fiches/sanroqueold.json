@@ -1,0 +1,41 @@
+{
+ "id": "sanroqueold",
+ "nom": "The San Roque Club",
+ "parcours": "Old Course",
+ "club_court": "San Roque",
+ "court": "San Roque Old",
+ "ville": "San Roque",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfSanroqueold",
+ "osm": {
+  "fichier": "san-roque-club-r22078455.osm",
+  "rel": "22078455"
+ },
+ "trous": {
+  "1": "1331917526",
+  "2": "1331917518",
+  "3": "1331917527",
+  "4": "1331917502",
+  "5": "1331889463",
+  "6": "1331889457",
+  "7": "1331888923",
+  "8": "1331888912",
+  "9": "1331888913",
+  "10": "1331917538",
+  "11": "1331917540",
+  "12": "1331917553",
+  "13": "1331917561",
+  "14": "1331917571",
+  "15": "1331917578",
+  "16": "1331917585",
+  "17": "1331945813",
+  "18": "1331945822"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34956613030",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 60, bleus = 56, rouges = 49."
+}

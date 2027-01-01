@@ -1,0 +1,40 @@
+{
+ "parcours": "valcros",
+ "nom": "Golf de Valcros",
+ "lieu": "La Londe-les-Maures (Var), France",
+ "site": "https://www.golfdevalcros.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24429-valcros-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 435, "yellow": 407, "blue": 377, "red": 358},
+  {"n": 2, "par": 3, "hcp": 15, "white": 165, "yellow": 146, "blue": 124, "red": 111},
+  {"n": 3, "par": 4, "hcp": 3, "white": 382, "yellow": 341, "blue": 318, "red": 307},
+  {"n": 4, "par": 3, "hcp": 13, "white": 130, "yellow": 119, "blue": 102, "red": 86},
+  {"n": 5, "par": 4, "hcp": 17, "white": 275, "yellow": 266, "blue": 228, "red": 220},
+  {"n": 6, "par": 4, "hcp": 1, "white": 413, "yellow": 393, "blue": 347, "red": 336},
+  {"n": 7, "par": 3, "hcp": 9, "white": 166, "yellow": 159, "blue": 151, "red": 145},
+  {"n": 8, "par": 4, "hcp": 7, "white": 318, "yellow": 279, "blue": 262, "red": 245},
+  {"n": 9, "par": 5, "hcp": 5, "white": 457, "yellow": 440, "blue": 424, "red": 424},
+  {"n": 10, "par": 3, "hcp": 10, "white": 166, "yellow": 131, "blue": 126, "red": 115},
+  {"n": 11, "par": 4, "hcp": 16, "white": 247, "yellow": 240, "blue": 217, "red": 217},
+  {"n": 12, "par": 5, "hcp": 12, "white": 414, "yellow": 385, "blue": 364, "red": 358},
+  {"n": 13, "par": 5, "hcp": 2, "white": 500, "yellow": 476, "blue": 453, "red": 433},
+  {"n": 14, "par": 3, "hcp": 18, "white": 121, "yellow": 121, "blue": 113, "red": 113},
+  {"n": 15, "par": 4, "hcp": 8, "white": 362, "yellow": 331, "blue": 302, "red": 285},
+  {"n": 16, "par": 4, "hcp": 4, "white": 272, "yellow": 255, "blue": 237, "red": 225},
+  {"n": 17, "par": 3, "hcp": 6, "white": 160, "yellow": 154, "blue": 142, "red": 132},
+  {"n": 18, "par": 4, "hcp": 14, "white": 287, "yellow": 253, "blue": 230, "red": 220}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "pedrena",
+ "nom": "Real Golf de Pedreña",
+ "lieu": "Pedreña (Cantabrie), Espagne",
+ "site": "https://www.realgolfdepedrena.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/real-golf-de-pedrena/scorecard/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 331, "yellow": 298, "blue": 273, "red": 266},
+  {"n": 2, "par": 3, "hcp": 9, "white": 190, "yellow": 181, "blue": 158, "red": 155},
+  {"n": 3, "par": 4, "hcp": 5, "white": 357, "yellow": 350, "blue": 311, "red": 267},
+  {"n": 4, "par": 4, "hcp": 1, "white": 394, "yellow": 357, "blue": 326, "red": 324},
+  {"n": 5, "par": 4, "hcp": 13, "white": 287, "yellow": 274, "blue": 265, "red": 261},
+  {"n": 6, "par": 4, "hcp": 3, "white": 380, "yellow": 373, "blue": 334, "red": 299},
+  {"n": 7, "par": 3, "hcp": 11, "white": 154, "yellow": 146, "blue": 129, "red": 126},
+  {"n": 8, "par": 4, "hcp": 7, "white": 349, "yellow": 328, "blue": 293, "red": 289},
+  {"n": 9, "par": 5, "hcp": 17, "white": 434, "yellow": 434, "blue": 374, "red": 366},
+  {"n": 10, "par": 3, "hcp": 16, "white": 139, "yellow": 125, "blue": 114, "red": 82},
+  {"n": 11, "par": 5, "hcp": 8, "white": 497, "yellow": 476, "blue": 371, "red": 367},
+  {"n": 12, "par": 3, "hcp": 18, "white": 150, "yellow": 145, "blue": 118, "red": 115},
+  {"n": 13, "par": 4, "hcp": 2, "white": 352, "yellow": 346, "blue": 323, "red": 319},
+  {"n": 14, "par": 4, "hcp": 12, "white": 320, "yellow": 306, "blue": 263, "red": 258},
+  {"n": 15, "par": 3, "hcp": 6, "white": 212, "yellow": 206, "blue": 183, "red": 179},
+  {"n": 16, "par": 5, "hcp": 14, "white": 474, "yellow": 447, "blue": 378, "red": 376},
+  {"n": 17, "par": 4, "hcp": 4, "white": 355, "yellow": 348, "blue": 288, "red": 285},
+  {"n": 18, "par": 4, "hcp": 10, "white": 330, "yellow": 324, "blue": 315, "red": 311}
+ ]
+}

@@ -5,9 +5,9 @@ from shapely.geometry import Polygon,Point,LineString
 from shapely.ops import unary_union
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/';SOR=os.environ.get('TEE_CONTROLE','/tmp/controle/');os.makedirs(SOR,exist_ok=True)
 s=open(R+'beta/index.html',encoding='utf-8').read()
-i=s.index('const COURSES');blk=s[i:i+60000]
+i=s.index('const COURSES');blk=s[i:i+900000]
 CO={}
-for m in re.finditer(r"\n\s*([a-z]+):\{ll:\[[-\d.]+,[-\d.]+\],(.*?)\n\s*notes:",blk,re.S):
+for m in re.finditer(r"\n\s*([a-z]+):\{ll:\[[-\d.]+,[-\d.]+\],(.*?)\n\s*(?:cr:[^\n]*?,)?notes:",blk,re.S):
     b=m.group(2);g=lambda k:re.search(k,b)
     CO[m.group(1)]=dict(nh=int(g(r"nh:(\d+)").group(1)),par=int(g(r"par:(\d+)").group(1)),len=int(g(r"len:'([^']*)'").group(1).replace('\u202f','').replace(' ','').replace('m','')),file=g(r"file:'([^']*)'").group(1),tees=re.findall(r"'(\w+)'",g(r"tees:\[([^\]]*)\]").group(1)),main=g(r"main:'(\w+)'").group(1),lidar=(g(r"lidar:'([^']*)'") or [None,None])[1])
 def poly(p):
