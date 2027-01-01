@@ -1,0 +1,39 @@
+{
+ "id": "swinkelsche",
+ "nom": "Golfbaan De Swinkelsche",
+ "club_court": "De Swinkelsche",
+ "court": "De Swinkelsche",
+ "ville": "Someren",
+ "zone": "Brabant-Septentrional",
+ "pays": "Pays-Bas",
+ "region": "Brabant-Septentrional",
+ "cle": "golfSwinkelsche",
+ "osm": {
+  "fichier": "golfbaan-de-swinkelsche-w85795763.osm",
+  "way": "85795763"
+ },
+ "trous": {
+  "1": "1410109130",
+  "2": "1410300747",
+  "3": "1410337423",
+  "4": "1410535082",
+  "5": "1410556290",
+  "6": "1410575428",
+  "7": "1410960531",
+  "8": "1410966643",
+  "9": "1411120293",
+  "10": "1411133546",
+  "11": "1411415604",
+  "12": "1412144592",
+  "13": "1412159342",
+  "14": "1412691101",
+  "15": "1412691102",
+  "16": "1413005945",
+  "17": "1412669937",
+  "18": "1414071045"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31493494422"
+}

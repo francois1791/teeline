@@ -115,7 +115,7 @@ async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lo
 // une partie : son score vient de la carte (scores), ses statistiques des trous dont les coups sont enregistrés
 export async function partie(p,coups,attente){
   // un parcours que cette version de l'app ne connaît pas encore (jouée sur le site, relue dans une app pas à jour) : son total seulement, sans écart au par
-  // le par est celui du jour où elle a été jouée, gardé avec elle (lot 200) ; une partie d'avant prend celui de la carte
+  // le par est celui du jour où elle a été jouée, gardé avec elle (lot 201) ; une partie d'avant prend celui de la carte
   const duJour=parDe(p.parcours),par=p.par&&p.par.length===duJour.length?p.par:duJour,n=par.length||18,sc=(par.length&&p.scores)||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
   const finis=ordre.filter(k=>sc[k-1]!=null).map(k=>({n:k,s:sc[k-1],par:par[k-1]||0,e:sc[k-1]-(par[k-1]||0)}));
   let trous=attente?null:STOCK.trous[p.id];

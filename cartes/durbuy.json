@@ -1,0 +1,38 @@
+{
+ "parcours": "durbuy",
+ "nom": "Golf de Durbuy",
+ "lieu": "Barvaux (Province de Luxembourg), Belgique",
+ "site": "https://www.golfdurbuy.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/560a157d-bfa2-bc0d-6d59-ee9650c7ba59",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "yellow": 465, "red": 404},
+  {"n": 2, "par": 4, "hcp": 7, "yellow": 321, "red": 240},
+  {"n": 3, "par": 4, "hcp": 9, "yellow": 292, "red": 260},
+  {"n": 4, "par": 3, "hcp": 17, "yellow": 139, "red": 123},
+  {"n": 5, "par": 5, "hcp": 11, "yellow": 445, "red": 393},
+  {"n": 6, "par": 4, "hcp": 1, "yellow": 327, "red": 277},
+  {"n": 7, "par": 3, "hcp": 15, "yellow": 182, "red": 158},
+  {"n": 8, "par": 4, "hcp": 3, "yellow": 339, "red": 285},
+  {"n": 9, "par": 5, "hcp": 5, "yellow": 412, "red": 354},
+  {"n": 10, "par": 3, "hcp": 16, "yellow": 157, "red": 135},
+  {"n": 11, "par": 4, "hcp": 12, "yellow": 322, "red": 278},
+  {"n": 12, "par": 4, "hcp": 18, "yellow": 269, "red": 228},
+  {"n": 13, "par": 4, "hcp": 4, "yellow": 361, "red": 310},
+  {"n": 14, "par": 3, "hcp": 8, "yellow": 155, "red": 114},
+  {"n": 15, "par": 4, "hcp": 14, "yellow": 299, "red": 260},
+  {"n": 16, "par": 5, "hcp": 10, "yellow": 426, "red": 322},
+  {"n": 17, "par": 4, "hcp": 6, "yellow": 320, "red": 287},
+  {"n": 18, "par": 4, "hcp": 2, "yellow": 400, "red": 378}
+ ]
+}

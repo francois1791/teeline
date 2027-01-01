@@ -1,0 +1,41 @@
+{
+ "parcours": "hoogerotterdamsche",
+ "nom": "Golfbaan De Hooge Rotterdamsche",
+ "lieu": "Bergschenhoek (Hollande-Méridionale), Pays-Bas",
+ "site": "https://www.dehoogerotterdamsche.nl",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22970-hooge-rotterdamsche-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 377, "yellow": 336, "blue": 336, "red": 314, "orange": 194},
+  {"n": 2, "par": 4, "hcp": 10, "white": 333, "yellow": 294, "blue": 294, "red": 251, "orange": 193},
+  {"n": 3, "par": 4, "hcp": 14, "white": 279, "yellow": 269, "blue": 237, "red": 232, "orange": 167},
+  {"n": 4, "par": 3, "hcp": 18, "white": 119, "yellow": 119, "blue": 109, "red": 109, "orange": 109},
+  {"n": 5, "par": 5, "hcp": 12, "white": 463, "yellow": 449, "blue": 390, "red": 384, "orange": 321},
+  {"n": 6, "par": 4, "hcp": 16, "white": 254, "yellow": 239, "blue": 239, "red": 210, "orange": 162},
+  {"n": 7, "par": 4, "hcp": 2, "white": 380, "yellow": 355, "blue": 355, "red": 316, "orange": 250},
+  {"n": 8, "par": 4, "hcp": 4, "white": 384, "yellow": 373, "blue": 307, "red": 298, "orange": 264},
+  {"n": 9, "par": 4, "hcp": 6, "white": 362, "yellow": 323, "blue": 323, "red": 273, "orange": 247},
+  {"n": 10, "par": 5, "hcp": 9, "white": 492, "yellow": 460, "blue": 437, "red": 366, "orange": 309},
+  {"n": 11, "par": 3, "hcp": 17, "white": 103, "yellow": 103, "blue": 103, "red": 103, "orange": 103},
+  {"n": 12, "par": 5, "hcp": 1, "white": 500, "yellow": 465, "blue": 456, "red": 448, "orange": 332},
+  {"n": 13, "par": 3, "hcp": 15, "white": 157, "yellow": 146, "blue": 141, "red": 134, "orange": 92},
+  {"n": 14, "par": 4, "hcp": 3, "white": 350, "yellow": 339, "blue": 316, "red": 310, "orange": 241},
+  {"n": 15, "par": 3, "hcp": 11, "white": 157, "yellow": 144, "blue": 144, "red": 133, "orange": 73},
+  {"n": 16, "par": 4, "hcp": 5, "white": 310, "yellow": 300, "blue": 300, "red": 258, "orange": 210},
+  {"n": 17, "par": 4, "hcp": 13, "white": 320, "yellow": 312, "blue": 312, "red": 249, "orange": 249},
+  {"n": 18, "par": 4, "hcp": 7, "white": 316, "yellow": 305, "blue": 268, "red": 263, "orange": 206}
+ ]
+}

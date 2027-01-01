@@ -1,0 +1,39 @@
+{
+ "id": "hitland",
+ "nom": "Golfbaan Hitland",
+ "club_court": "Hitland",
+ "court": "Hitland",
+ "ville": "Nieuwerkerk aan den IJssel",
+ "zone": "Hollande-Méridionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Méridionale",
+ "cle": "golfHitland",
+ "osm": {
+  "fichier": "golfbaan-hitland-w6320852.osm",
+  "way": "6320852"
+ },
+ "trous": {
+  "1": "1181289160",
+  "2": "1192836831",
+  "3": "1192836832",
+  "4": "1192836837",
+  "5": "1192836833",
+  "6": "1192836834",
+  "7": "1192836835",
+  "8": "1192836836",
+  "9": "1180184024",
+  "10": "1181289679",
+  "11": "1192841571",
+  "12": "1192841572",
+  "13": "1192841573",
+  "14": "1192841574",
+  "15": "1192841575",
+  "16": "1192841576",
+  "17": "1192841577",
+  "18": "1180184470"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31180317188"
+}

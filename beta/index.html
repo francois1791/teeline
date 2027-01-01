@@ -2539,7 +2539,7 @@ const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
 const load=()=>{const g=lirePartie(KEY);if(g&&g.ll){for(const n in g.shots)for(const e of g.shots[n])[e[0],e[1]]=toLocal(e[0],e[1]);for(const n in g.dep)[g.dep[n][0],g.dep[n][1]]=toLocal(g.dep[n][0],g.dep[n][1]);delete g.ll;try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}return g;}; // ll : partie reprise du serveur (parties.js, duServeur)
-/* ce qu'il faut pour relire la partie des années après (lot 200) : le par de chaque trou, la carte et la version de l'app, notés une fois et gardés tels quels même si la carte ou l'app
+/* ce qu'il faut pour relire la partie des années après (lot 201) : le par de chaque trou, la carte et la version de l'app, notés une fois et gardés tels quels même si la carte ou l'app
    changent en cours de partie ; et pour chaque coup un numéro à lui (8e case, cle), qui le suit quand on le déplace, qu'on en ajoute un avant, ou qu'il revient du serveur. */
 function noter(){if(!G.par){G.par=[];for(const h of D.holes)G.par[h.n-1]=h.par;}if(!G.carte&&numCarte)G.carte=numCarte;if(!G.app&&vApp)G.app=vApp;
   for(const n in G.shots)for(const e of G.shots[n])if(!e[7]){while(e.length<7)e.push(null);e[7]=Math.random().toString(36).slice(2,10);}}

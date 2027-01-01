@@ -1,0 +1,39 @@
+{
+ "parcours": "vilasol",
+ "nom": "Pestana Vila Sol Golf (Prime / Challenge)",
+ "lieu": "Vilamoura (Algarve), Portugal",
+ "site": "https://www.pestanagolf.com/Golf/pestana-vila-sol-golf-algarve.html",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25217-vila-sol-spa-golf-resort-prime-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 381, "yellow": 366, "red": 344},
+  {"n": 2, "par": 4, "hcp": 7, "white": 407, "yellow": 367, "red": 345},
+  {"n": 3, "par": 4, "hcp": 1, "white": 385, "yellow": 372, "red": 349},
+  {"n": 4, "par": 3, "hcp": 15, "white": 190, "yellow": 158, "red": 117},
+  {"n": 5, "par": 4, "hcp": 11, "white": 392, "yellow": 360, "red": 345},
+  {"n": 6, "par": 5, "hcp": 9, "white": 515, "yellow": 480, "red": 418},
+  {"n": 7, "par": 3, "hcp": 13, "white": 180, "yellow": 162, "red": 125},
+  {"n": 8, "par": 5, "hcp": 5, "white": 499, "yellow": 483, "red": 411},
+  {"n": 9, "par": 4, "hcp": 17, "white": 292, "yellow": 284, "red": 274},
+  {"n": 10, "par": 4, "hcp": 10, "white": 355, "yellow": 342, "red": 307},
+  {"n": 11, "par": 5, "hcp": 16, "white": 456, "yellow": 446, "red": 409},
+  {"n": 12, "par": 4, "hcp": 6, "white": 360, "yellow": 341, "red": 318},
+  {"n": 13, "par": 3, "hcp": 18, "white": 159, "yellow": 150, "red": 144},
+  {"n": 14, "par": 5, "hcp": 2, "white": 506, "yellow": 458, "red": 432},
+  {"n": 15, "par": 3, "hcp": 14, "white": 198, "yellow": 161, "red": 135},
+  {"n": 16, "par": 4, "hcp": 8, "white": 346, "yellow": 338, "red": 328},
+  {"n": 17, "par": 4, "hcp": 12, "white": 369, "yellow": 349, "red": 291},
+  {"n": 18, "par": 4, "hcp": 4, "white": 403, "yellow": 358, "red": 314}
+ ]
+}

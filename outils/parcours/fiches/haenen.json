@@ -1,0 +1,39 @@
+{
+ "id": "haenen",
+ "nom": "Golfpark De Haenen",
+ "club_court": "De Haenen",
+ "court": "De Haenen",
+ "ville": "Teteringen",
+ "zone": "Brabant-Septentrional",
+ "pays": "Pays-Bas",
+ "region": "Brabant-Septentrional",
+ "cle": "golfHaenen",
+ "osm": {
+  "fichier": "golfpark-de-haenen-r15579488.osm",
+  "rel": "15579488"
+ },
+ "trous": {
+  "1": "639358093",
+  "2": "639358096",
+  "3": "639358098",
+  "4": "639358100",
+  "5": "639358107",
+  "6": "639358109",
+  "7": "1455164989",
+  "8": "1455196195",
+  "9": "1455196172",
+  "10": "1455211545",
+  "11": "1455397218",
+  "12": "1455397208",
+  "13": "1455422517",
+  "14": "1455435982",
+  "15": "1455481092",
+  "16": "1455526394",
+  "17": "1455529892",
+  "18": "1455535442"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31765783950"
+}

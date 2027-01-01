@@ -1,0 +1,40 @@
+{
+ "parcours": "millenniumvilamoura",
+ "nom": "Dom Pedro Golf Vilamoura (Millennium)",
+ "lieu": "Vilamoura (Algarve), Portugal",
+ "site": "https://www.vilamouragolf.com/en/golf-courses/millennium/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25151-dom-pedro-golf-millennium-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 325, "yellow": 300, "blue": 292, "red": 250},
+  {"n": 2, "par": 4, "hcp": 7, "white": 391, "yellow": 386, "blue": 377, "red": 345},
+  {"n": 3, "par": 3, "hcp": 11, "white": 203, "yellow": 179, "blue": 157, "red": 121},
+  {"n": 4, "par": 5, "hcp": 3, "white": 502, "yellow": 470, "blue": 450, "red": 404},
+  {"n": 5, "par": 4, "hcp": 1, "white": 423, "yellow": 390, "blue": 353, "red": 325},
+  {"n": 6, "par": 3, "hcp": 13, "white": 151, "yellow": 137, "blue": 128, "red": 88},
+  {"n": 7, "par": 4, "hcp": 5, "white": 374, "yellow": 347, "blue": 340, "red": 306},
+  {"n": 8, "par": 5, "hcp": 17, "white": 440, "yellow": 436, "blue": 426, "red": 390},
+  {"n": 9, "par": 4, "hcp": 15, "white": 354, "yellow": 310, "blue": 299, "red": 260},
+  {"n": 10, "par": 4, "hcp": 8, "white": 339, "yellow": 335, "blue": 319, "red": 274},
+  {"n": 11, "par": 5, "hcp": 12, "white": 467, "yellow": 458, "blue": 446, "red": 382},
+  {"n": 12, "par": 4, "hcp": 16, "white": 317, "yellow": 305, "blue": 288, "red": 238},
+  {"n": 13, "par": 3, "hcp": 14, "white": 188, "yellow": 142, "blue": 132, "red": 95},
+  {"n": 14, "par": 4, "hcp": 6, "white": 334, "yellow": 312, "blue": 299, "red": 258},
+  {"n": 15, "par": 3, "hcp": 18, "white": 122, "yellow": 119, "blue": 112, "red": 101},
+  {"n": 16, "par": 4, "hcp": 2, "white": 378, "yellow": 371, "blue": 346, "red": 304},
+  {"n": 17, "par": 4, "hcp": 10, "white": 345, "yellow": 333, "blue": 294, "red": 250},
+  {"n": 18, "par": 5, "hcp": 4, "white": 504, "yellow": 454, "blue": 438, "red": 367}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "marbellaclub",
+ "nom": "Marbella Club Golf Resort",
+ "club_court": "Marbella Club",
+ "court": "Marbella Club",
+ "ville": "Benahavís",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfMarbellaclub",
+ "osm": {
+  "fichier": "marbella-club-golf-resort-w139728266.osm",
+  "way": "139728266"
+ },
+ "trous": {
+  "1": "1150246463",
+  "2": "1150246464",
+  "3": "1150246465",
+  "4": "1150246466",
+  "5": "1150246467",
+  "6": "1150246468",
+  "7": "1150246469",
+  "8": "1150246470",
+  "9": "1150246471",
+  "10": "1150246472",
+  "11": "1150246473",
+  "12": "1150246474",
+  "13": "1150246475",
+  "14": "1150246476",
+  "15": "1150246477",
+  "16": "1150246478",
+  "17": "1150246479",
+  "18": "1150246480"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34952880608"
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "dehaar",
+ "nom": "Golfclub De Haar",
+ "lieu": "Vleuten (Utrecht), Pays-Bas",
+ "site": "https://www.gcdehaar.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/netherlands/golfclub-de-haar",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 412, "yellow": 412, "blue": 403, "red": 382},
+  {"n": 2, "par": 4, "hcp": 1, "white": 428, "yellow": 375, "blue": 327, "red": 322},
+  {"n": 3, "par": 4, "hcp": 9, "white": 326, "yellow": 301, "blue": 270, "red": 242},
+  {"n": 4, "par": 3, "hcp": 13, "white": 168, "yellow": 157, "blue": 157, "red": 139},
+  {"n": 5, "par": 5, "hcp": 3, "white": 528, "yellow": 495, "blue": 483, "red": 433},
+  {"n": 6, "par": 3, "hcp": 17, "white": 137, "yellow": 119, "blue": 99, "red": 84},
+  {"n": 7, "par": 4, "hcp": 5, "white": 374, "yellow": 348, "blue": 338, "red": 297},
+  {"n": 8, "par": 4, "hcp": 11, "white": 282, "yellow": 275, "blue": 267, "red": 228},
+  {"n": 9, "par": 3, "hcp": 15, "white": 146, "yellow": 136, "blue": 122, "red": 122},
+  {"n": 10, "par": 4, "hcp": 2, "white": 317, "yellow": 310, "blue": 295, "red": 235},
+  {"n": 11, "par": 3, "hcp": 18, "white": 157, "yellow": 147, "blue": 90, "red": 80},
+  {"n": 12, "par": 4, "hcp": 12, "white": 305, "yellow": 267, "blue": 257, "red": 230},
+  {"n": 13, "par": 4, "hcp": 4, "white": 342, "yellow": 289, "blue": 279, "red": 246},
+  {"n": 14, "par": 5, "hcp": 14, "white": 476, "yellow": 450, "blue": 402, "red": 359},
+  {"n": 15, "par": 4, "hcp": 6, "white": 400, "yellow": 386, "blue": 367, "red": 313},
+  {"n": 16, "par": 4, "hcp": 8, "white": 335, "yellow": 314, "blue": 304, "red": 240},
+  {"n": 17, "par": 3, "hcp": 10, "white": 188, "yellow": 178, "blue": 168, "red": 127},
+  {"n": 18, "par": 5, "hcp": 16, "white": 436, "yellow": 418, "blue": 370, "red": 324}
+ ]
+}

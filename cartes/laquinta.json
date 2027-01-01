@@ -1,0 +1,40 @@
+{
+ "parcours": "laquinta",
+ "nom": "La Quinta Golf & Country Club (A + C)",
+ "lieu": "Benahavís (Andalousie), Espagne",
+ "site": "http://www.laquintagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23480-la-quinta-golf-country-club-c-a/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 479, "yellow": 457, "blue": 413, "red": 387},
+  {"n": 2, "par": 4, "hcp": 3, "white": 329, "yellow": 308, "blue": 285, "red": 277},
+  {"n": 3, "par": 4, "hcp": 9, "white": 412, "yellow": 397, "blue": 376, "red": 339},
+  {"n": 4, "par": 3, "hcp": 17, "white": 140, "yellow": 129, "blue": 111, "red": 96},
+  {"n": 5, "par": 4, "hcp": 1, "white": 411, "yellow": 400, "blue": 390, "red": 367},
+  {"n": 6, "par": 3, "hcp": 13, "white": 180, "yellow": 165, "blue": 153, "red": 145},
+  {"n": 7, "par": 4, "hcp": 15, "white": 285, "yellow": 272, "blue": 258, "red": 240},
+  {"n": 8, "par": 3, "hcp": 11, "white": 148, "yellow": 136, "blue": 112, "red": 95},
+  {"n": 9, "par": 5, "hcp": 7, "white": 454, "yellow": 443, "blue": 419, "red": 399},
+  {"n": 10, "par": 4, "hcp": 16, "white": 263, "yellow": 250, "blue": 228, "red": 212},
+  {"n": 11, "par": 3, "hcp": 12, "white": 182, "yellow": 159, "blue": 136, "red": 91},
+  {"n": 12, "par": 4, "hcp": 10, "white": 392, "yellow": 370, "blue": 356, "red": 331},
+  {"n": 13, "par": 4, "hcp": 4, "white": 339, "yellow": 326, "blue": 303, "red": 291},
+  {"n": 14, "par": 5, "hcp": 14, "white": 447, "yellow": 428, "blue": 406, "red": 371},
+  {"n": 15, "par": 3, "hcp": 18, "white": 133, "yellow": 120, "blue": 102, "red": 87},
+  {"n": 16, "par": 4, "hcp": 2, "white": 432, "yellow": 407, "blue": 386, "red": 360},
+  {"n": 17, "par": 5, "hcp": 8, "white": 520, "yellow": 498, "blue": 450, "red": 425},
+  {"n": 18, "par": 4, "hcp": 6, "white": 349, "yellow": 338, "blue": 306, "red": 294}
+ ]
+}
