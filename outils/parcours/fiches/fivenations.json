@@ -1,0 +1,39 @@
+{
+ "id": "fivenations",
+ "nom": "Five Nations Golf Club",
+ "club_court": "Five Nations",
+ "court": "Five Nations",
+ "ville": "Méan",
+ "zone": "Province de Namur",
+ "pays": "Belgique",
+ "region": "Province de Namur",
+ "cle": "golfFivenations",
+ "osm": {
+  "fichier": "five-nations-golf-club-w1381184479.osm",
+  "way": "1381184479"
+ },
+ "trous": {
+  "1": "1428301916",
+  "2": "1428455458",
+  "3": "1428455459",
+  "4": "1428455972",
+  "5": "1428457153",
+  "6": "1428457154",
+  "7": "1428460682",
+  "8": "1428460683",
+  "9": "1428460684",
+  "10": "1428502272",
+  "11": "1428512183",
+  "12": "1428512184",
+  "13": "1428766728",
+  "14": "1428528006",
+  "15": "1428528008",
+  "16": "1428528009",
+  "17": "1428543406",
+  "18": "1428543407"
+ },
+ "relief": "wa",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3286214454"
+}

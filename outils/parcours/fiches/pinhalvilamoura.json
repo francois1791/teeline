@@ -1,0 +1,40 @@
+{
+ "id": "pinhalvilamoura",
+ "nom": "Dom Pedro Golf Vilamoura",
+ "parcours": "Pinhal",
+ "club_court": "Vilamoura",
+ "court": "Pinhal",
+ "ville": "Vilamoura",
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "cle": "golfPinhalvilamoura",
+ "osm": {
+  "fichier": "dom-pedro-pinhal-golf-course-r3209386.osm",
+  "rel": "3209386"
+ },
+ "trous": {
+  "1": "261419437",
+  "2": "261419447",
+  "3": "261419448",
+  "4": "261419449",
+  "5": "261419450",
+  "6": "261419451",
+  "7": "261419452",
+  "8": "261419453",
+  "9": "261419454",
+  "10": "261419438",
+  "11": "261419439",
+  "12": "261419440",
+  "13": "261419441",
+  "14": "261419442",
+  "15": "261419443",
+  "16": "261419444",
+  "17": "261419445",
+  "18": "261419446"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351289310390"
+}

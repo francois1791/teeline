@@ -1,0 +1,39 @@
+{
+ "id": "hoogerotterdamsche",
+ "nom": "Golfbaan De Hooge Rotterdamsche",
+ "club_court": "De Hooge Rotterdamsche",
+ "court": "De Hooge Rotterdamsche",
+ "ville": "Bergschenhoek",
+ "zone": "Hollande-Méridionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Méridionale",
+ "cle": "golfHoogerotterdamsche",
+ "osm": {
+  "fichier": "golfbaan-de-hooge-rotterdamsche-w6320853.osm",
+  "way": "6320853"
+ },
+ "trous": {
+  "1": "1356866878",
+  "2": "1356866881",
+  "3": "1356866882",
+  "4": "1356866886",
+  "5": "1356866887",
+  "6": "1356866888",
+  "7": "1356866894",
+  "8": "1356866893",
+  "9": "1356866889",
+  "10": "1356866883",
+  "11": "1356866892",
+  "12": "1356866891",
+  "13": "1356866895",
+  "14": "1356866890",
+  "15": "1356866884",
+  "16": "1356866885",
+  "17": "1356866880",
+  "18": "1356866879"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31105220052"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "millenniumvilamoura",
+ "nom": "Dom Pedro Golf Vilamoura",
+ "parcours": "Millennium",
+ "club_court": "Vilamoura",
+ "court": "Millennium",
+ "ville": "Vilamoura",
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "cle": "golfMillenniumvilamoura",
+ "osm": {
+  "fichier": "dom-pedro-millennium-golf-course-r3238919.osm",
+  "rel": "3238919"
+ },
+ "trous": {
+  "1": "261116299",
+  "2": "261116300",
+  "3": "261116301",
+  "4": "261117588",
+  "5": "261117589",
+  "6": "261117590",
+  "7": "261117591",
+  "8": "261117592",
+  "9": "261117593",
+  "10": "261119480",
+  "11": "261119481",
+  "12": "261119482",
+  "13": "261119483",
+  "14": "261119484",
+  "15": "261119485",
+  "16": "261119486",
+  "17": "261119487",
+  "18": "261119488"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351289310188"
+}

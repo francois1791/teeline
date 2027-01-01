@@ -1,0 +1,41 @@
+{
+ "parcours": "haenen",
+ "nom": "Golfpark De Haenen",
+ "lieu": "Teteringen (Brabant-Septentrional), Pays-Bas",
+ "site": "https://www.dehaenen.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/285c7619-783d-47d1-958a-5fc80fd7beae",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 365, "yellow": 349, "blue": 328, "red": 320, "orange": 261},
+  {"n": 2, "par": 4, "hcp": 5, "white": 347, "yellow": 343, "blue": 292, "red": 287, "orange": 248},
+  {"n": 3, "par": 5, "hcp": 9, "white": 485, "yellow": 483, "blue": 419, "red": 404, "orange": 376},
+  {"n": 4, "par": 3, "hcp": 17, "white": 149, "yellow": 132, "blue": 130, "red": 115, "orange": 115},
+  {"n": 5, "par": 5, "hcp": 11, "white": 472, "yellow": 465, "blue": 381, "red": 377, "orange": 335},
+  {"n": 6, "par": 4, "hcp": 1, "white": 395, "yellow": 380, "blue": 371, "red": 312, "orange": 280},
+  {"n": 7, "par": 3, "hcp": 15, "white": 153, "yellow": 141, "blue": 139, "red": 125, "orange": 125},
+  {"n": 8, "par": 3, "hcp": 13, "white": 181, "yellow": 154, "blue": 143, "red": 131, "orange": 117},
+  {"n": 9, "par": 4, "hcp": 3, "white": 372, "yellow": 358, "blue": 321, "red": 316, "orange": 257},
+  {"n": 10, "par": 3, "hcp": 16, "white": 148, "yellow": 148, "blue": 129, "red": 129, "orange": 129},
+  {"n": 11, "par": 4, "hcp": 18, "white": 277, "yellow": 272, "blue": 272, "red": 247, "orange": 202},
+  {"n": 12, "par": 3, "hcp": 14, "white": 171, "yellow": 155, "blue": 155, "red": 144, "orange": 144},
+  {"n": 13, "par": 5, "hcp": 2, "white": 474, "yellow": 461, "blue": 460, "red": 380, "orange": 335},
+  {"n": 14, "par": 4, "hcp": 10, "white": 336, "yellow": 314, "blue": 311, "red": 268, "orange": 226},
+  {"n": 15, "par": 4, "hcp": 4, "white": 384, "yellow": 366, "blue": 360, "red": 297, "orange": 266},
+  {"n": 16, "par": 4, "hcp": 6, "white": 360, "yellow": 343, "blue": 337, "red": 291, "orange": 240},
+  {"n": 17, "par": 4, "hcp": 12, "white": 339, "yellow": 290, "blue": 308, "red": 244, "orange": 209},
+  {"n": 18, "par": 4, "hcp": 8, "white": 321, "yellow": 302, "blue": 294, "red": 261, "orange": 218}
+ ]
+}

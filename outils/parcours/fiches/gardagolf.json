@@ -1,0 +1,40 @@
+{
+ "id": "gardagolf",
+ "nom": "Gardagolf Country Club",
+ "parcours": "Bianco / Rosso",
+ "club_court": "Gardagolf",
+ "court": "Gardagolf",
+ "ville": "Soiano del Lago",
+ "zone": "Lombardie",
+ "pays": "Italie",
+ "region": "Lombardie",
+ "cle": "golfGardagolf",
+ "osm": {
+  "fichier": "gardagolf-country-club-r13211526.osm",
+  "rel": "13211526"
+ },
+ "trous": {
+  "1": "1291991858",
+  "2": "1547346803",
+  "3": "1547346809",
+  "4": "1547346814",
+  "5": "1547346817",
+  "6": "1547346820",
+  "7": "1547346824",
+  "8": "1547346827",
+  "9": "1547346831",
+  "10": "1547354884",
+  "11": "1547354889",
+  "12": "1547354894",
+  "13": "1547354899",
+  "14": "1547354904",
+  "15": "1547354909",
+  "16": "1547354913",
+  "17": "1547354919",
+  "18": "1547354877"
+ },
+ "relief": "ita24",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390365674707"
+}

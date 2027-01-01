@@ -1,0 +1,40 @@
+{
+ "id": "flamingos",
+ "nom": "Villa Padierna Golf Club",
+ "parcours": "Flamingos",
+ "club_court": "Villa Padierna",
+ "court": "Villa Padierna Flamingos",
+ "ville": "Benahavís",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfFlamingos",
+ "osm": {
+  "fichier": "flamingos-golf-w139728265.osm",
+  "way": "139728265"
+ },
+ "trous": {
+  "1": "995890863",
+  "2": "998421050",
+  "3": "998421053",
+  "4": "998421055",
+  "5": "998421058",
+  "6": "998421061",
+  "7": "998421064",
+  "8": "998421067",
+  "9": "998421070",
+  "10": "998444811",
+  "11": "998444814",
+  "12": "998444817",
+  "13": "998444820",
+  "14": "998444823",
+  "15": "998444826",
+  "16": "998444829",
+  "17": "998444832",
+  "18": "998444835"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34952889157"
+}

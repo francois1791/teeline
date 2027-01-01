@@ -1,0 +1,40 @@
+{
+ "id": "laquinta",
+ "nom": "La Quinta Golf & Country Club",
+ "parcours": "A + C",
+ "club_court": "La Quinta",
+ "court": "La Quinta",
+ "ville": "Benahavís",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfLaquinta",
+ "osm": {
+  "fichier": "la-quinta-golf-country-club-r3301126.osm",
+  "rel": "3301126"
+ },
+ "trous": {
+  "1": "1331389329",
+  "2": "1331389330",
+  "3": "1331389331",
+  "4": "1331389332",
+  "5": "1331389333",
+  "6": "1331389337",
+  "7": "1331389336",
+  "8": "1331389334",
+  "9": "1331389335",
+  "10": "904470552",
+  "11": "904470557",
+  "12": "904470569",
+  "13": "904486662",
+  "14": "904486672",
+  "15": "904486679",
+  "16": "904486690",
+  "17": "904486702",
+  "18": "904486710"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34952762390"
+}

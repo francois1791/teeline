@@ -1,0 +1,39 @@
+{
+ "id": "buenavista",
+ "nom": "Buenavista Golf",
+ "club_court": "Buenavista",
+ "court": "Buenavista",
+ "ville": "Buenavista del Norte",
+ "zone": "Îles Canaries",
+ "pays": "Espagne",
+ "region": "Îles Canaries",
+ "cle": "golfBuenavista",
+ "osm": {
+  "fichier": "buenavista-golf-r4523109.osm",
+  "rel": "4523109"
+ },
+ "trous": {
+  "1": "1254741478",
+  "2": "1254741480",
+  "3": "1254741482",
+  "4": "1254741486",
+  "5": "1254741489",
+  "6": "1254743858",
+  "7": "1254743862",
+  "8": "1254743864",
+  "9": "1254898545",
+  "10": "1254768731",
+  "11": "1254768732",
+  "12": "1254768734",
+  "13": "1254768739",
+  "14": "1254898537",
+  "15": "1254898540",
+  "16": "1254898541",
+  "17": "1254898544",
+  "18": "1254743865"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34922129034"
+}

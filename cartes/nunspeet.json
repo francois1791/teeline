@@ -1,0 +1,41 @@
+{
+ "parcours": "nunspeet",
+ "nom": "Het Rijk van Nunspeet (Noord + Oost)",
+ "lieu": "Nunspeet (Gueldre), Pays-Bas",
+ "site": "https://golfbaanhetrijkvannunspeet.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23003-het-rijk-van-nunspeet-golf-club-north-east-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 346, "yellow": 331, "blue": 320, "red": 283, "orange": 249},
+  {"n": 2, "par": 3, "hcp": 18, "white": 146, "yellow": 138, "blue": 124, "red": 116, "orange": 62},
+  {"n": 3, "par": 5, "hcp": 6, "white": 488, "yellow": 442, "blue": 436, "red": 414, "orange": 343},
+  {"n": 4, "par": 4, "hcp": 14, "white": 315, "yellow": 304, "blue": 301, "red": 274, "orange": 183},
+  {"n": 5, "par": 4, "hcp": 4, "white": 338, "yellow": 328, "blue": 319, "red": 276, "orange": 238},
+  {"n": 6, "par": 4, "hcp": 2, "white": 375, "yellow": 363, "blue": 347, "red": 326, "orange": 211},
+  {"n": 7, "par": 3, "hcp": 12, "white": 167, "yellow": 157, "blue": 141, "red": 135, "orange": 95},
+  {"n": 8, "par": 5, "hcp": 8, "white": 478, "yellow": 469, "blue": 442, "red": 412, "orange": 338},
+  {"n": 9, "par": 4, "hcp": 16, "white": 341, "yellow": 334, "blue": 301, "red": 284, "orange": 238},
+  {"n": 10, "par": 5, "hcp": 9, "white": 479, "yellow": 455, "blue": 425, "red": 407, "orange": 335},
+  {"n": 11, "par": 4, "hcp": 17, "white": 262, "yellow": 257, "blue": 249, "red": 202, "orange": 148},
+  {"n": 12, "par": 3, "hcp": 15, "white": 147, "yellow": 138, "blue": 131, "red": 111, "orange": 81},
+  {"n": 13, "par": 5, "hcp": 5, "white": 467, "yellow": 456, "blue": 414, "red": 395, "orange": 329},
+  {"n": 14, "par": 4, "hcp": 13, "white": 320, "yellow": 304, "blue": 290, "red": 258, "orange": 206},
+  {"n": 15, "par": 4, "hcp": 1, "white": 366, "yellow": 353, "blue": 340, "red": 315, "orange": 217},
+  {"n": 16, "par": 3, "hcp": 11, "white": 189, "yellow": 177, "blue": 170, "red": 162, "orange": 83},
+  {"n": 17, "par": 4, "hcp": 7, "white": 352, "yellow": 343, "blue": 317, "red": 301, "orange": 231},
+  {"n": 18, "par": 4, "hcp": 3, "white": 399, "yellow": 387, "blue": 361, "red": 334, "orange": 243}
+ ]
+}

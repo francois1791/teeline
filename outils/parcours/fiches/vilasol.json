@@ -1,0 +1,40 @@
+{
+ "id": "vilasol",
+ "nom": "Pestana Vila Sol Golf",
+ "parcours": "Prime / Challenge",
+ "club_court": "Vila Sol",
+ "court": "Vila Sol",
+ "ville": "Vilamoura",
+ "zone": "Algarve",
+ "pays": "Portugal",
+ "region": "Algarve",
+ "cle": "golfVilasol",
+ "osm": {
+  "fichier": "pestana-vila-sol-golf-course-w107196466.osm",
+  "way": "107196466"
+ },
+ "trous": {
+  "1": "261779816",
+  "2": "261779817",
+  "3": "261779819",
+  "4": "261781879",
+  "5": "261779820",
+  "6": "261779821",
+  "7": "261779822",
+  "8": "261779824",
+  "9": "261779825",
+  "10": "261784836",
+  "11": "261784837",
+  "12": "261784838",
+  "13": "261784839",
+  "14": "261784840",
+  "15": "261784841",
+  "16": "261784842",
+  "17": "261784843",
+  "18": "261784844"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351289320370"
+}

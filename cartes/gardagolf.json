@@ -1,0 +1,37 @@
+{
+ "parcours": "gardagolf",
+ "nom": "Gardagolf Country Club (Bianco / Rosso)",
+ "lieu": "Soiano del Lago (Lombardie), Italie",
+ "site": "https://gardagolf.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/c9329593-2209-4e95-22d0-c24f443b093d",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "yellow": 377},
+  {"n": 2, "par": 5, "hcp": 18, "yellow": 439},
+  {"n": 3, "par": 4, "hcp": 4, "yellow": 364},
+  {"n": 4, "par": 4, "hcp": 2, "yellow": 383},
+  {"n": 5, "par": 3, "hcp": 14, "yellow": 199},
+  {"n": 6, "par": 4, "hcp": 10, "yellow": 323},
+  {"n": 7, "par": 5, "hcp": 16, "yellow": 489},
+  {"n": 8, "par": 3, "hcp": 12, "yellow": 165},
+  {"n": 9, "par": 4, "hcp": 6, "yellow": 330},
+  {"n": 10, "par": 4, "hcp": 3, "yellow": 367},
+  {"n": 11, "par": 3, "hcp": 17, "yellow": 130},
+  {"n": 12, "par": 5, "hcp": 9, "yellow": 459},
+  {"n": 13, "par": 4, "hcp": 7, "yellow": 374},
+  {"n": 14, "par": 5, "hcp": 11, "yellow": 473},
+  {"n": 15, "par": 4, "hcp": 5, "yellow": 324},
+  {"n": 16, "par": 4, "hcp": 13, "yellow": 291},
+  {"n": 17, "par": 4, "hcp": 1, "yellow": 408},
+  {"n": 18, "par": 3, "hcp": 15, "yellow": 160}
+ ]
+}

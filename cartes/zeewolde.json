@@ -1,0 +1,41 @@
+{
+ "parcours": "zeewolde",
+ "nom": "Golfclub Zeewolde (Botter et Pluut)",
+ "lieu": "Zeewolde (Flevoland), Pays-Bas",
+ "site": "https://www.golfclub-zeewolde.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23083-zeewolde-golf-club-botter-pluut-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 354, "yellow": 344, "blue": 310, "red": 310, "orange": 277},
+  {"n": 2, "par": 3, "hcp": 15, "white": 136, "yellow": 136, "blue": 119, "red": 119, "orange": 91},
+  {"n": 3, "par": 4, "hcp": 1, "white": 364, "yellow": 318, "blue": 293, "red": 277, "orange": 235},
+  {"n": 4, "par": 4, "hcp": 3, "white": 429, "yellow": 413, "blue": 325, "red": 314, "orange": 260},
+  {"n": 5, "par": 3, "hcp": 11, "white": 185, "yellow": 176, "blue": 158, "red": 153, "orange": 124},
+  {"n": 6, "par": 4, "hcp": 9, "white": 361, "yellow": 324, "blue": 297, "red": 269, "orange": 252},
+  {"n": 7, "par": 5, "hcp": 17, "white": 455, "yellow": 446, "blue": 389, "red": 383, "orange": 328},
+  {"n": 8, "par": 5, "hcp": 5, "white": 520, "yellow": 475, "blue": 415, "red": 406, "orange": 346},
+  {"n": 9, "par": 4, "hcp": 7, "white": 383, "yellow": 378, "blue": 314, "red": 308, "orange": 249},
+  {"n": 10, "par": 4, "hcp": 10, "white": 290, "yellow": 284, "blue": 245, "red": 241, "orange": 202},
+  {"n": 11, "par": 5, "hcp": 12, "white": 495, "yellow": 472, "blue": 401, "red": 391, "orange": 354},
+  {"n": 12, "par": 3, "hcp": 6, "white": 217, "yellow": 178, "blue": 178, "red": 148, "orange": 120},
+  {"n": 13, "par": 4, "hcp": 4, "white": 375, "yellow": 339, "blue": 300, "red": 284, "orange": 279},
+  {"n": 14, "par": 3, "hcp": 18, "white": 127, "yellow": 119, "blue": 119, "red": 94, "orange": 94},
+  {"n": 15, "par": 4, "hcp": 2, "white": 397, "yellow": 377, "blue": 324, "red": 317, "orange": 262},
+  {"n": 16, "par": 4, "hcp": 16, "white": 314, "yellow": 279, "blue": 279, "red": 259, "orange": 232},
+  {"n": 17, "par": 5, "hcp": 14, "white": 486, "yellow": 455, "blue": 396, "red": 396, "orange": 335},
+  {"n": 18, "par": 4, "hcp": 8, "white": 366, "yellow": 333, "blue": 307, "red": 287, "orange": 249}
+ ]
+}
