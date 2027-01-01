@@ -28,7 +28,7 @@ CARTES = [f'img/cartes/{q}{n}.webp' for n in range(1, 9) for q in ('fda' if n in
 STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'fil.js', 'pouce.js', 'petitecarte.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html',
        'conditions.html', 'membre.js', 'courbe.js', 'mesparties.js', 'cartepartie.js', 'exemple.js', 'nav.js', 'ouverture.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js',
-       'catalogue.js', 'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 
+       'annonce.js', 'catalogue.js', 'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js', 'fichiers.js', 'regles.js', 'decouvrir.js', 'decouvrir-scenes.js', 'decouvrir-toile.js', 'decouvrir-carte.js', 
        'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES] + \
       [f'img/decouvrir/{n}.jpg' for n in ('style-sauge', 'style-carnet', 'style-lisere', 'style-talus')] + CARTES  # images de la page Découvrir, fonds de la carte de partie
 
@@ -56,7 +56,7 @@ CHEMINS = {
 # ce que le service worker de l'app principale garde pour jouer sans réseau sur le parcours
 POLICES = ['IBMPlexMono-500', 'IBMPlexMono-600', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600', 'IBMPlexSansCondensed-700', 'Newsreader-500', 'Newsreader-600']
 CACHE = ['app.html', 'nav.js', 'ouverture.js', 'langue.js', 'langues/en.js', 'langues/de.js', 'langues/es.js', 'langues/it.js', 'compte.js', 'fil.js', 'pouce.js', 'petitecarte.js', 'clubs.js', 'parties.js', 'membre.js', 'courbe.js', 'mesparties.js', 'cartepartie.js', 'exemple.js', 'statistiques.js', 'vip.js',
-         'catalogue.js', 'catalogue.json', 'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
+         'annonce.js', 'catalogue.js', 'catalogue.json', 'parcours.js', 'vendor/supabase.js', 'config.js', 'confidentialite.html', 'credits.html', 'mentions-legales.html', 'conditions.html',
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',

@@ -1599,6 +1599,7 @@ import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO
 import './petitecarte.js'; // la petite carte de l'accueil
 import './pouce.js'; // le retour du pouce : tirer le trait
 import {COURSES,AILLEURS,charger,duJour,poser} from './catalogue.js'; // la liste des golfs, reçue du site
+import {annonce} from './annonce.js'; // « mets l'app à jour », pour une app installée trop vieille
 import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
@@ -1919,6 +1920,7 @@ function pickCourse(){return new Promise(res=>{
   addEventListener('tee:retour',retour);
   /* la liste du jour, demandée au site une fois l'accueil posé : un golf ajouté entre-temps entre dans « Parcours », même ouverte. Un parcours déjà choisi : elle servira au retour */
   setTimeout(()=>duJour().then(c=>{if(!c||pk.hidden||pk.classList.contains('busy'))return;poser(c);ids.splice(0,ids.length,...Object.keys(COURSES));refaire();}),1200);
+  setTimeout(annonce,1500);
   pk.classList.remove('busy');pk.hidden=false;caler();VIP.bandeau(document.getElementById('pickVip'));
   /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
   const veil=document.getElementById('veil'),venu=veil&&veil.classList.contains('on');

@@ -23,6 +23,6 @@ jobs:
             echo "Fichiers modifiés sans changer la version du cache dans $2 :"; echo "$1"
             echo "::error file=$2::Incrémenter $3-vNN dans $2"; rate=1
           }
-          controle "$(echo "$change" | grep -vE '^(beta/|supabase/|\.github/|outils/|cartes/|lidar/|data[^/]*\.json$|catalogue\.json$|README|.*\.md$|index\.html$|vitrine/)' || true)" sw.js golf-phare
+          controle "$(echo "$change" | grep -vE '^(beta/|supabase/|\.github/|outils/|cartes/|lidar/|data[^/]*\.json$|catalogue\.json$|annonce\.json$|README|.*\.md$|index\.html$|vitrine/)' || true)" sw.js golf-phare
           controle "$(echo "$change" | grep -E '^beta/' | grep -vE '(\.md|\.py)$' || true)" beta/sw.js tee-line-beta
           exit $rate
