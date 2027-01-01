@@ -1,0 +1,40 @@
+{
+ "id": "cullinanolympos",
+ "nom": "Cullinan Links Golf Club",
+ "parcours": "Olympos Course",
+ "club_court": "Cullinan Links",
+ "court": "Cullinan Olympos",
+ "ville": "Belek",
+ "zone": "Antalya",
+ "pays": "Turquie",
+ "region": "Antalya",
+ "cle": "golfCullinanolympos",
+ "osm": {
+  "fichier": "cullinan-olympos-w1326901368.osm",
+  "way": "1326901368"
+ },
+ "trous": {
+  "1": "1594240905",
+  "2": "1594243943",
+  "3": "1594243956",
+  "4": "1594244558",
+  "5": "1594244567",
+  "6": "1594245121",
+  "7": "1594281913",
+  "8": "1594281921",
+  "9": "1594281927",
+  "10": "1594281936",
+  "11": "1594281971",
+  "12": "1594281979",
+  "13": "1594281988",
+  "14": "1594282000",
+  "15": "1594283454",
+  "16": "1594283460",
+  "17": "1594281949",
+  "18": "1594281963"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+902425050500"
+}

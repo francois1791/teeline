@@ -1,0 +1,40 @@
+{
+ "id": "connemara",
+ "nom": "Connemara Golf Links",
+ "parcours": "Championship",
+ "club_court": "Connemara",
+ "court": "Connemara",
+ "ville": "Ballyconneely",
+ "zone": "Galway",
+ "pays": "Irlande",
+ "region": "Connacht",
+ "cle": "golfConnemara",
+ "osm": {
+  "fichier": "connemara-w177866566.osm",
+  "way": "177866566"
+ },
+ "trous": {
+  "1": "967260141",
+  "2": "967261813",
+  "3": "967258167",
+  "4": "967259004",
+  "5": "967261250",
+  "6": "967261241",
+  "7": "967259011",
+  "8": "967258157",
+  "9": "967258153",
+  "10": "967256771",
+  "11": "967256780",
+  "12": "967254548",
+  "13": "967357353",
+  "14": "967254539",
+  "15": "967255127",
+  "16": "967256777",
+  "17": "967253497",
+  "18": "967361358"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3539523502"
+}

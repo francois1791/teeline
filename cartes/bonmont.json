@@ -1,0 +1,40 @@
+{
+ "parcours": "bonmont",
+ "nom": "Golf & Country Club de Bonmont",
+ "lieu": "Chéserex (Vaud), Suisse",
+ "site": "https://www.bonmont.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25086-bonmont-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 357, "yellow": 325, "blue": 320, "red": 270},
+  {"n": 2, "par": 4, "hcp": 12, "white": 313, "yellow": 300, "blue": 277, "red": 225},
+  {"n": 3, "par": 3, "hcp": 14, "white": 160, "yellow": 150, "blue": 126, "red": 117},
+  {"n": 4, "par": 4, "hcp": 6, "white": 314, "yellow": 290, "blue": 267, "red": 242},
+  {"n": 5, "par": 4, "hcp": 2, "white": 421, "yellow": 381, "blue": 320, "red": 308},
+  {"n": 6, "par": 5, "hcp": 16, "white": 457, "yellow": 436, "blue": 390, "red": 380},
+  {"n": 7, "par": 3, "hcp": 18, "white": 125, "yellow": 115, "blue": 109, "red": 104},
+  {"n": 8, "par": 5, "hcp": 10, "white": 525, "yellow": 493, "blue": 440, "red": 420},
+  {"n": 9, "par": 4, "hcp": 4, "white": 348, "yellow": 333, "blue": 310, "red": 273},
+  {"n": 10, "par": 4, "hcp": 3, "white": 447, "yellow": 393, "blue": 375, "red": 332},
+  {"n": 11, "par": 3, "hcp": 7, "white": 170, "yellow": 165, "blue": 155, "red": 150},
+  {"n": 12, "par": 5, "hcp": 17, "white": 477, "yellow": 435, "blue": 395, "red": 363},
+  {"n": 13, "par": 4, "hcp": 5, "white": 367, "yellow": 332, "blue": 324, "red": 293},
+  {"n": 14, "par": 4, "hcp": 1, "white": 400, "yellow": 365, "blue": 343, "red": 296},
+  {"n": 15, "par": 4, "hcp": 13, "white": 350, "yellow": 342, "blue": 315, "red": 303},
+  {"n": 16, "par": 3, "hcp": 15, "white": 160, "yellow": 142, "blue": 135, "red": 127},
+  {"n": 17, "par": 4, "hcp": 11, "white": 345, "yellow": 325, "blue": 295, "red": 264},
+  {"n": 18, "par": 4, "hcp": 9, "white": 344, "yellow": 323, "blue": 302, "red": 272}
+ ]
+}

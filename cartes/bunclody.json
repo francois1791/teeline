@@ -1,0 +1,40 @@
+{
+ "parcours": "bunclody",
+ "nom": "Bunclody Golf & Fishing Club",
+ "lieu": "Bunclody (Wexford), Irlande",
+ "site": "http://www.bunclodygfc.ie/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28857-bunclody-golf-and-fishing-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "blue": 535, "white": 510, "yellow": 481, "red": 429},
+  {"n": 2, "par": 4, "hcp": 2, "blue": 433, "white": 411, "yellow": 390, "red": 345},
+  {"n": 3, "par": 5, "hcp": 6, "blue": 528, "white": 503, "yellow": 470, "red": 426},
+  {"n": 4, "par": 4, "hcp": 12, "blue": 361, "white": 340, "yellow": 307, "red": 280},
+  {"n": 5, "par": 3, "hcp": 4, "blue": 201, "white": 190, "yellow": 177, "red": 161},
+  {"n": 6, "par": 4, "hcp": 10, "blue": 346, "white": 329, "yellow": 301, "red": 279},
+  {"n": 7, "par": 3, "hcp": 16, "blue": 196, "white": 166, "yellow": 144, "red": 125},
+  {"n": 8, "par": 5, "hcp": 14, "blue": 484, "white": 452, "yellow": 423, "red": 358},
+  {"n": 9, "par": 4, "hcp": 18, "blue": 286, "white": 271, "yellow": 258, "red": 239},
+  {"n": 10, "par": 4, "hcp": 15, "blue": 345, "white": 330, "yellow": 315, "red": 278},
+  {"n": 11, "par": 4, "hcp": 11, "blue": 379, "white": 359, "yellow": 340, "red": 303},
+  {"n": 12, "par": 4, "hcp": 7, "blue": 413, "white": 389, "yellow": 361, "red": 319},
+  {"n": 13, "par": 4, "hcp": 5, "blue": 372, "white": 355, "yellow": 336, "red": 278},
+  {"n": 14, "par": 3, "hcp": 17, "blue": 176, "white": 165, "yellow": 152, "red": 133},
+  {"n": 15, "par": 4, "hcp": 3, "blue": 414, "white": 372, "yellow": 332, "red": 297},
+  {"n": 16, "par": 4, "hcp": 1, "blue": 428, "white": 395, "yellow": 374, "red": 329},
+  {"n": 17, "par": 3, "hcp": 13, "blue": 165, "white": 152, "yellow": 143, "red": 133},
+  {"n": 18, "par": 5, "hcp": 9, "blue": 489, "white": 463, "yellow": 439, "red": 393}
+ ]
+}

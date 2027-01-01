@@ -1,0 +1,39 @@
+{
+ "parcours": "cullinanolympos",
+ "nom": "Cullinan Links Golf Club (Olympos Course)",
+ "lieu": "Belek (Antalya), Turquie",
+ "site": "http://www.cullinanlinksgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/turkey/titanic-golf-club",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 393, "yellow": 369, "red": 345},
+  {"n": 2, "par": 3, "hcp": 13, "white": 156, "yellow": 135, "red": 106},
+  {"n": 3, "par": 5, "hcp": 9, "white": 515, "yellow": 497, "red": 467},
+  {"n": 4, "par": 3, "hcp": 11, "white": 130, "yellow": 123, "red": 99},
+  {"n": 5, "par": 4, "hcp": 1, "white": 350, "yellow": 332, "red": 294},
+  {"n": 6, "par": 4, "hcp": 3, "white": 376, "yellow": 345, "red": 320},
+  {"n": 7, "par": 5, "hcp": 17, "white": 453, "yellow": 429, "red": 379},
+  {"n": 8, "par": 3, "hcp": 15, "white": 141, "yellow": 123, "red": 92},
+  {"n": 9, "par": 4, "hcp": 5, "white": 327, "yellow": 315, "red": 280},
+  {"n": 10, "par": 4, "hcp": 6, "white": 396, "yellow": 366, "red": 334},
+  {"n": 11, "par": 4, "hcp": 16, "white": 290, "yellow": 251, "red": 223},
+  {"n": 12, "par": 3, "hcp": 18, "white": 124, "yellow": 108, "red": 86},
+  {"n": 13, "par": 4, "hcp": 12, "white": 298, "yellow": 280, "red": 255},
+  {"n": 14, "par": 5, "hcp": 8, "white": 429, "yellow": 410, "red": 382},
+  {"n": 15, "par": 4, "hcp": 2, "white": 341, "yellow": 323, "red": 310},
+  {"n": 16, "par": 3, "hcp": 14, "white": 110, "yellow": 95, "red": 74},
+  {"n": 17, "par": 4, "hcp": 4, "white": 365, "yellow": 337, "red": 309},
+  {"n": 18, "par": 5, "hcp": 10, "white": 447, "yellow": 420, "red": 382}
+ ]
+}

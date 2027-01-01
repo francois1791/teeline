@@ -1,0 +1,40 @@
+{
+ "parcours": "rosapennasandy",
+ "nom": "Rosapenna Hotel & Golf Resort (Sandy Hills Links)",
+ "lieu": "Downings (Donegal), Irlande",
+ "site": "https://www.rosapenna.ie/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/19710-rosapenna-hotel-and-golf-links-sandy-hills-links/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "orange": 442, "blue": 442, "white": 422, "red": 323},
+  {"n": 2, "par": 4, "hcp": 3, "orange": 413, "blue": 366, "white": 366, "red": 283},
+  {"n": 3, "par": 3, "hcp": 17, "orange": 163, "blue": 142, "white": 132, "red": 101},
+  {"n": 4, "par": 4, "hcp": 11, "orange": 312, "blue": 312, "white": 272, "red": 216},
+  {"n": 5, "par": 4, "hcp": 5, "orange": 338, "blue": 338, "white": 303, "red": 262},
+  {"n": 6, "par": 4, "hcp": 1, "orange": 379, "blue": 351, "white": 334, "red": 307},
+  {"n": 7, "par": 3, "hcp": 15, "orange": 177, "blue": 177, "white": 160, "red": 115},
+  {"n": 8, "par": 5, "hcp": 9, "orange": 488, "blue": 434, "white": 393, "red": 349},
+  {"n": 9, "par": 4, "hcp": 7, "orange": 401, "blue": 366, "white": 342, "red": 279},
+  {"n": 10, "par": 4, "hcp": 6, "orange": 329, "blue": 329, "white": 305, "red": 240},
+  {"n": 11, "par": 3, "hcp": 12, "orange": 166, "blue": 166, "white": 143, "red": 120},
+  {"n": 12, "par": 4, "hcp": 10, "orange": 367, "blue": 288, "white": 288, "red": 227},
+  {"n": 13, "par": 5, "hcp": 8, "orange": 460, "blue": 460, "white": 438, "red": 358},
+  {"n": 14, "par": 4, "hcp": 18, "orange": 323, "blue": 296, "white": 296, "red": 217},
+  {"n": 15, "par": 4, "hcp": 2, "orange": 429, "blue": 369, "white": 342, "red": 283},
+  {"n": 16, "par": 3, "hcp": 14, "orange": 171, "blue": 148, "white": 126, "red": 90},
+  {"n": 17, "par": 5, "hcp": 16, "orange": 433, "blue": 433, "white": 411, "red": 358},
+  {"n": 18, "par": 4, "hcp": 4, "orange": 395, "blue": 354, "white": 313, "red": 287}
+ ]
+}

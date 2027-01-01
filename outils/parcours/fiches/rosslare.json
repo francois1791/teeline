@@ -1,0 +1,41 @@
+{
+ "id": "rosslare",
+ "nom": "Rosslare Golf Links",
+ "parcours": "Old Course",
+ "club_court": "Rosslare",
+ "court": "Rosslare",
+ "ville": "Rosslare Strand",
+ "zone": "Wexford",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfRosslare",
+ "osm": {
+  "fichier": "rosslare-golf-club-r4622486.osm",
+  "rel": "4622486"
+ },
+ "trous": {
+  "1": "1156124345",
+  "2": "1156127416",
+  "3": "1156124348",
+  "4": "1156124349",
+  "5": "1156126061",
+  "6": "1156126060",
+  "7": "1156126062",
+  "8": "1156131872",
+  "9": "1156125542",
+  "10": "1156131873",
+  "11": "1156126058",
+  "12": "1156126057",
+  "13": "1156126056",
+  "14": "1156131874",
+  "15": "1156124346",
+  "16": "1156124344",
+  "17": "1156124342",
+  "18": "1156124343"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353539132203",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "worthsee",
+ "nom": "Golfclub Wörthsee",
+ "lieu": "Wörthsee (Bavière), Allemagne",
+ "site": "https://www.golfclub-woerthsee.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31086-woerthsee-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 441, "yellow": 434, "blue": 390, "red": 373},
+  {"n": 2, "par": 3, "hcp": 7, "white": 178, "yellow": 162, "blue": 142, "red": 123},
+  {"n": 3, "par": 4, "hcp": 5, "white": 398, "yellow": 359, "blue": 345, "red": 326},
+  {"n": 4, "par": 3, "hcp": 13, "white": 148, "yellow": 142, "blue": 126, "red": 120},
+  {"n": 5, "par": 4, "hcp": 3, "white": 396, "yellow": 371, "blue": 349, "red": 325},
+  {"n": 6, "par": 5, "hcp": 9, "white": 515, "yellow": 477, "blue": 464, "red": 428},
+  {"n": 7, "par": 4, "hcp": 11, "white": 331, "yellow": 319, "blue": 298, "red": 287},
+  {"n": 8, "par": 4, "hcp": 1, "white": 399, "yellow": 384, "blue": 359, "red": 332},
+  {"n": 9, "par": 4, "hcp": 17, "white": 277, "yellow": 270, "blue": 249, "red": 244},
+  {"n": 10, "par": 4, "hcp": 2, "white": 369, "yellow": 347, "blue": 322, "red": 310},
+  {"n": 11, "par": 3, "hcp": 8, "white": 177, "yellow": 158, "blue": 136, "red": 124},
+  {"n": 12, "par": 5, "hcp": 4, "white": 491, "yellow": 467, "blue": 451, "red": 414},
+  {"n": 13, "par": 3, "hcp": 18, "white": 195, "yellow": 185, "blue": 175, "red": 167},
+  {"n": 14, "par": 4, "hcp": 14, "white": 343, "yellow": 336, "blue": 310, "red": 298},
+  {"n": 15, "par": 5, "hcp": 16, "white": 511, "yellow": 495, "blue": 460, "red": 444},
+  {"n": 16, "par": 4, "hcp": 10, "white": 361, "yellow": 335, "blue": 318, "red": 306},
+  {"n": 17, "par": 4, "hcp": 12, "white": 377, "yellow": 363, "blue": 334, "red": 327},
+  {"n": 18, "par": 4, "hcp": 6, "white": 403, "yellow": 374, "blue": 351, "red": 327}
+ ]
+}

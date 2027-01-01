@@ -1,0 +1,41 @@
+{
+ "id": "kclubnorth",
+ "nom": "The K Club",
+ "parcours": "Palmer North",
+ "club_court": "The K Club",
+ "court": "K Club Palmer North",
+ "ville": "Straffan",
+ "zone": "Kildare",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfKclubnorth",
+ "osm": {
+  "fichier": "kclub-w98960980.osm",
+  "way": "98960980"
+ },
+ "trous": {
+  "1": "854326542",
+  "2": "854329371",
+  "3": "854329372",
+  "4": "854329373",
+  "5": "854329374",
+  "6": "854383296",
+  "7": "854383297",
+  "8": "854383298",
+  "9": "854322727",
+  "10": "854322719",
+  "11": "854322720",
+  "12": "854322721",
+  "13": "854322722",
+  "14": "854322723",
+  "15": "854322724",
+  "16": "854322725",
+  "17": "854322726",
+  "18": "854326541"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35316017200",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}
