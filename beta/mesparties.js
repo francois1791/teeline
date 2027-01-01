@@ -19,7 +19,7 @@ function pastille(c){
   const m=c.metres!=null?`${window.TeeU?TeeU.n(c.metres):c.metres}`:'';
   if(c.genre==='penalite')return `<span class="mpC"><span class="mpP pen">+1</span><small>${tt('pén.')}</small></span>`;
   if(c.genre==='drop')return `<span class="mpC"><span class="mpP drop">D</span><small>${tt('drop')}</small></span>`;
-  if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||tt('perdue')}</small></span>`;
+  if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||(c.motif==='hors'?tt('dehors'):tt('perdue'))}</small></span>`;
   if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b></span><small>${m}</small></span>`;
   return `<span class="mpC nu"><small>${m||'·'}</small></span>`;}
 function resume(p){const n=p.finis.length;return `<div class="mpSum"><em>${n?p.s:(p.total??0)}</em>${n?`<span class="mpDv${p.e<0?' u':p.e>0?' o':''}">${ecart(p.e)}</span>`:''}${p.enCours?`<small>${ttn(n,'{n} trou · en cours','{n} trous · en cours')}</small>`:''}</div>`;}
