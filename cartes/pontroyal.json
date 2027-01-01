@@ -1,0 +1,41 @@
+{
+ "parcours": "pontroyal",
+ "nom": "Golf International de Pont Royal (Ballesteros)",
+ "lieu": "Mallemort (Bouches-du-Rhône), France",
+ "site": "https://www.golf-pontroyal.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24398-golf-de-pont-royal-ballesteros-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "orange": 324, "white": 313, "yellow": 299, "blue": 272, "red": 236},
+  {"n": 2, "par": 3, "hcp": 13, "orange": 166, "white": 159, "yellow": 130, "blue": 111, "red": 103},
+  {"n": 3, "par": 4, "hcp": 3, "orange": 382, "white": 372, "yellow": 332, "blue": 296, "red": 291},
+  {"n": 4, "par": 5, "hcp": 9, "orange": 510, "white": 503, "yellow": 474, "blue": 462, "red": 422},
+  {"n": 5, "par": 3, "hcp": 11, "orange": 155, "white": 148, "yellow": 142, "blue": 120, "red": 106},
+  {"n": 6, "par": 4, "hcp": 15, "orange": 320, "white": 301, "yellow": 288, "blue": 274, "red": 240},
+  {"n": 7, "par": 4, "hcp": 5, "orange": 418, "white": 390, "yellow": 359, "blue": 306, "red": 298},
+  {"n": 8, "par": 4, "hcp": 1, "orange": 392, "white": 384, "yellow": 367, "blue": 336, "red": 326},
+  {"n": 9, "par": 5, "hcp": 17, "orange": 486, "white": 480, "yellow": 446, "blue": 411, "red": 401},
+  {"n": 10, "par": 4, "hcp": 12, "orange": 371, "white": 340, "yellow": 331, "blue": 295, "red": 252},
+  {"n": 11, "par": 3, "hcp": 4, "orange": 196, "white": 190, "yellow": 180, "blue": 166, "red": 91},
+  {"n": 12, "par": 4, "hcp": 8, "orange": 369, "white": 354, "yellow": 336, "blue": 314, "red": 306},
+  {"n": 13, "par": 3, "hcp": 10, "orange": 176, "white": 154, "yellow": 150, "blue": 131, "red": 111},
+  {"n": 14, "par": 5, "hcp": 18, "orange": 469, "white": 454, "yellow": 444, "blue": 414, "red": 353},
+  {"n": 15, "par": 4, "hcp": 2, "orange": 358, "white": 349, "yellow": 341, "blue": 317, "red": 306},
+  {"n": 16, "par": 4, "hcp": 16, "orange": 376, "white": 366, "yellow": 339, "blue": 298, "red": 265},
+  {"n": 17, "par": 4, "hcp": 6, "orange": 379, "white": 338, "yellow": 329, "blue": 295, "red": 262},
+  {"n": 18, "par": 5, "hcp": 14, "orange": 480, "white": 474, "yellow": 455, "blue": 448, "red": 357}
+ ]
+}

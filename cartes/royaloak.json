@@ -1,0 +1,40 @@
+{
+ "parcours": "royaloak",
+ "nom": "Royal Oak Golf Club",
+ "lieu": "Jels (Jutland), Danemark",
+ "site": "https://www.royaloak.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/29818-royal-oak-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 410, "yellow": 388, "blue": 321, "red": 256},
+  {"n": 2, "par": 4, "hcp": 11, "white": 301, "yellow": 301, "blue": 289, "red": 289},
+  {"n": 3, "par": 4, "hcp": 9, "white": 415, "yellow": 362, "blue": 335, "red": 270},
+  {"n": 4, "par": 3, "hcp": 17, "white": 190, "yellow": 149, "blue": 149, "red": 149},
+  {"n": 5, "par": 5, "hcp": 1, "white": 528, "yellow": 476, "blue": 476, "red": 403},
+  {"n": 6, "par": 3, "hcp": 13, "white": 150, "yellow": 150, "blue": 150, "red": 123},
+  {"n": 7, "par": 4, "hcp": 5, "white": 363, "yellow": 363, "blue": 298, "red": 298},
+  {"n": 8, "par": 4, "hcp": 15, "white": 272, "yellow": 252, "blue": 246, "red": 246},
+  {"n": 9, "par": 5, "hcp": 3, "white": 543, "yellow": 517, "blue": 453, "red": 453},
+  {"n": 10, "par": 3, "hcp": 16, "white": 190, "yellow": 159, "blue": 159, "red": 159},
+  {"n": 11, "par": 4, "hcp": 8, "white": 386, "yellow": 345, "blue": 315, "red": 265},
+  {"n": 12, "par": 4, "hcp": 12, "white": 375, "yellow": 343, "blue": 303, "red": 303},
+  {"n": 13, "par": 5, "hcp": 2, "white": 508, "yellow": 484, "blue": 484, "red": 408},
+  {"n": 14, "par": 3, "hcp": 14, "white": 184, "yellow": 174, "blue": 174, "red": 137},
+  {"n": 15, "par": 4, "hcp": 4, "white": 392, "yellow": 367, "blue": 310, "red": 252},
+  {"n": 16, "par": 4, "hcp": 10, "white": 383, "yellow": 353, "blue": 282, "red": 282},
+  {"n": 17, "par": 5, "hcp": 6, "white": 458, "yellow": 458, "blue": 404, "red": 404},
+  {"n": 18, "par": 4, "hcp": 18, "white": 326, "yellow": 326, "blue": 298, "red": 298}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "vestfyns",
+ "nom": "Vestfyns Golfklub",
+ "club_court": "Vestfyns",
+ "court": "Vestfyns",
+ "ville": "Glamsbjerg",
+ "zone": "Fionie",
+ "pays": "Danemark",
+ "region": "Fionie",
+ "cle": "golfVestfyns",
+ "osm": {
+  "fichier": "vestfyns-golfklub-w117807867.osm",
+  "way": "117807867"
+ },
+ "trous": {
+  "1": "1123941654",
+  "2": "1123941653",
+  "3": "1123941652",
+  "4": "1123941651",
+  "5": "1123941650",
+  "6": "1123941649",
+  "7": "1123941647",
+  "8": "1123941646",
+  "9": "1123941644",
+  "10": "1123941642",
+  "11": "1123941640",
+  "12": "1123941638",
+  "13": "1123941637",
+  "14": "1123941635",
+  "15": "1123941634",
+  "16": "1123941632",
+  "17": "1123941631",
+  "18": "1123941630"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4563721920",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 56, jaunes = 50, bleus = 42."
+}

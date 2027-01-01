@@ -1,0 +1,41 @@
+{
+ "parcours": "langeso",
+ "nom": "Langesø Golfklub",
+ "lieu": "Morud (Fionie), Danemark",
+ "site": "https://langesoegolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/26069-langesoe-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 456, "yellow": 435, "blue": 430, "red": 386, "orange": 359},
+  {"n": 2, "par": 4, "hcp": 9, "white": 374, "yellow": 300, "blue": 293, "red": 252, "orange": 210},
+  {"n": 3, "par": 4, "hcp": 13, "white": 279, "yellow": 264, "blue": 255, "red": 192, "orange": 181},
+  {"n": 4, "par": 5, "hcp": 1, "white": 465, "yellow": 445, "blue": 394, "red": 391, "orange": 349},
+  {"n": 5, "par": 4, "hcp": 11, "white": 251, "yellow": 235, "blue": 200, "red": 195, "orange": 130},
+  {"n": 6, "par": 3, "hcp": 17, "white": 136, "yellow": 105, "blue": 95, "red": 81, "orange": 81},
+  {"n": 7, "par": 4, "hcp": 5, "white": 371, "yellow": 350, "blue": 341, "red": 294, "orange": 269},
+  {"n": 8, "par": 3, "hcp": 15, "white": 166, "yellow": 140, "blue": 136, "red": 116, "orange": 116},
+  {"n": 9, "par": 4, "hcp": 7, "white": 352, "yellow": 326, "blue": 316, "red": 280, "orange": 233},
+  {"n": 10, "par": 4, "hcp": 8, "white": 355, "yellow": 335, "blue": 330, "red": 305, "orange": 225},
+  {"n": 11, "par": 3, "hcp": 14, "white": 210, "yellow": 174, "blue": 121, "red": 117, "orange": 117},
+  {"n": 12, "par": 4, "hcp": 10, "white": 360, "yellow": 331, "blue": 324, "red": 285, "orange": 215},
+  {"n": 13, "par": 4, "hcp": 12, "white": 287, "yellow": 260, "blue": 255, "red": 235, "orange": 182},
+  {"n": 14, "par": 5, "hcp": 4, "white": 489, "yellow": 459, "blue": 454, "red": 418, "orange": 348},
+  {"n": 15, "par": 3, "hcp": 18, "white": 151, "yellow": 134, "blue": 127, "red": 120, "orange": 120},
+  {"n": 16, "par": 4, "hcp": 6, "white": 356, "yellow": 343, "blue": 333, "red": 300, "orange": 248},
+  {"n": 17, "par": 3, "hcp": 16, "white": 140, "yellow": 124, "blue": 119, "red": 108, "orange": 108},
+  {"n": 18, "par": 5, "hcp": 2, "white": 553, "yellow": 506, "blue": 466, "red": 461, "orange": 386}
+ ]
+}

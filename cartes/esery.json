@@ -1,0 +1,40 @@
+{
+ "parcours": "esery",
+ "nom": "Golf Country Club d'Ésery (Sacconay)",
+ "lieu": "Reignier-Ésery (Haute-Savoie), France",
+ "site": "http://www.golf-club-esery.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24633-esery-golf-club-sacconay-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 1, "white": 364, "yellow": 346, "blue": 315, "red": 294},
+  {"n": 2, "par": 5, "hcp": 9, "white": 524, "yellow": 451, "blue": 408, "red": 397},
+  {"n": 3, "par": 3, "hcp": 18, "white": 159, "yellow": 128, "blue": 111, "red": 97},
+  {"n": 4, "par": 4, "hcp": 4, "white": 428, "yellow": 365, "blue": 334, "red": 326},
+  {"n": 5, "par": 5, "hcp": 7, "white": 480, "yellow": 427, "blue": 406, "red": 380},
+  {"n": 6, "par": 3, "hcp": 15, "white": 135, "yellow": 118, "blue": 110, "red": 101},
+  {"n": 7, "par": 4, "hcp": 13, "white": 302, "yellow": 258, "blue": 236, "red": 214},
+  {"n": 8, "par": 4, "hcp": 11, "white": 337, "yellow": 297, "blue": 283, "red": 267},
+  {"n": 9, "par": 4, "hcp": 3, "white": 413, "yellow": 367, "blue": 357, "red": 303},
+  {"n": 10, "par": 4, "hcp": 16, "white": 348, "yellow": 315, "blue": 291, "red": 283},
+  {"n": 11, "par": 3, "hcp": 12, "white": 176, "yellow": 150, "blue": 133, "red": 106},
+  {"n": 12, "par": 4, "hcp": 2, "white": 358, "yellow": 338, "blue": 269, "red": 258},
+  {"n": 13, "par": 5, "hcp": 10, "white": 507, "yellow": 450, "blue": 433, "red": 389},
+  {"n": 14, "par": 4, "hcp": 17, "white": 321, "yellow": 272, "blue": 258, "red": 228},
+  {"n": 15, "par": 5, "hcp": 5, "white": 491, "yellow": 448, "blue": 430, "red": 368},
+  {"n": 16, "par": 3, "hcp": 14, "white": 165, "yellow": 141, "blue": 123, "red": 104},
+  {"n": 17, "par": 4, "hcp": 8, "white": 372, "yellow": 322, "blue": 308, "red": 253},
+  {"n": 18, "par": 4, "hcp": 6, "white": 378, "yellow": 304, "blue": 282, "red": 272}
+ ]
+}
