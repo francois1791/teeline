@@ -1,0 +1,40 @@
+{
+ "id": "zeewolde",
+ "nom": "Golfclub Zeewolde",
+ "parcours": "Botter et Pluut",
+ "club_court": "Zeewolde",
+ "court": "Zeewolde",
+ "ville": "Zeewolde",
+ "zone": "Flevoland",
+ "pays": "Pays-Bas",
+ "region": "Flevoland",
+ "cle": "golfZeewolde",
+ "osm": {
+  "fichier": "golfclub-zeewolde-w185139097.osm",
+  "way": "185139097"
+ },
+ "trous": {
+  "1": "1353655805",
+  "2": "1353655807",
+  "3": "1353655808",
+  "4": "1353655823",
+  "5": "1353655843",
+  "6": "1353676325",
+  "7": "1353676335",
+  "8": "1353655820",
+  "9": "1353655815",
+  "10": "1353655818",
+  "11": "1353655804",
+  "12": "1353655821",
+  "13": "1353655822",
+  "14": "1353655841",
+  "15": "1353655799",
+  "16": "1353676318",
+  "17": "1353655819",
+  "18": "1353655817"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31365222103"
+}

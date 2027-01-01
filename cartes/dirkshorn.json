@@ -1,0 +1,41 @@
+{
+ "parcours": "dirkshorn",
+ "nom": "Golfbaan Dirkshorn",
+ "lieu": "Dirkshorn (Hollande-Septentrionale), Pays-Bas",
+ "site": "https://golfbaandirkshorn.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/35620-dirkshorn-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 375, "yellow": 325, "blue": 308, "red": 277, "orange": 223},
+  {"n": 2, "par": 5, "hcp": 13, "white": 460, "yellow": 436, "blue": 390, "red": 364, "orange": 364},
+  {"n": 3, "par": 4, "hcp": 1, "white": 411, "yellow": 364, "blue": 329, "red": 305, "orange": 267},
+  {"n": 4, "par": 4, "hcp": 7, "white": 380, "yellow": 350, "blue": 315, "red": 302, "orange": 257},
+  {"n": 5, "par": 4, "hcp": 3, "white": 356, "yellow": 335, "blue": 332, "red": 280, "orange": 245},
+  {"n": 6, "par": 5, "hcp": 11, "white": 450, "yellow": 426, "blue": 406, "red": 354, "orange": 354},
+  {"n": 7, "par": 3, "hcp": 17, "white": 139, "yellow": 126, "blue": 114, "red": 107, "orange": 107},
+  {"n": 8, "par": 4, "hcp": 5, "white": 382, "yellow": 349, "blue": 326, "red": 284, "orange": 245},
+  {"n": 9, "par": 3, "hcp": 15, "white": 155, "yellow": 140, "blue": 128, "red": 123, "orange": 123},
+  {"n": 10, "par": 5, "hcp": 4, "white": 515, "yellow": 472, "blue": 427, "red": 397, "orange": 397},
+  {"n": 11, "par": 3, "hcp": 16, "white": 154, "yellow": 142, "blue": 133, "red": 113, "orange": 113},
+  {"n": 12, "par": 4, "hcp": 10, "white": 402, "yellow": 369, "blue": 360, "red": 310, "orange": 250},
+  {"n": 13, "par": 4, "hcp": 2, "white": 347, "yellow": 321, "blue": 315, "red": 278, "orange": 231},
+  {"n": 14, "par": 3, "hcp": 18, "white": 154, "yellow": 140, "blue": 135, "red": 121, "orange": 121},
+  {"n": 15, "par": 4, "hcp": 8, "white": 375, "yellow": 349, "blue": 314, "red": 289, "orange": 231},
+  {"n": 16, "par": 4, "hcp": 14, "white": 332, "yellow": 304, "blue": 292, "red": 251, "orange": 204},
+  {"n": 17, "par": 4, "hcp": 6, "white": 337, "yellow": 325, "blue": 295, "red": 265, "orange": 220},
+  {"n": 18, "par": 5, "hcp": 12, "white": 501, "yellow": 461, "blue": 423, "red": 385, "orange": 385}
+ ]
+}

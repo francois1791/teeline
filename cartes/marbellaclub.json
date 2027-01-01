@@ -1,0 +1,40 @@
+{
+ "parcours": "marbellaclub",
+ "nom": "Marbella Club Golf Resort",
+ "lieu": "Benahavís (Andalousie), Espagne",
+ "site": "https://www.marbellaclubgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23504-marbella-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 374, "yellow": 311, "blue": 303, "red": 293},
+  {"n": 2, "par": 3, "hcp": 17, "white": 136, "yellow": 112, "blue": 86, "red": 86},
+  {"n": 3, "par": 4, "hcp": 1, "white": 376, "yellow": 338, "blue": 314, "red": 297},
+  {"n": 4, "par": 3, "hcp": 14, "white": 175, "yellow": 167, "blue": 157, "red": 101},
+  {"n": 5, "par": 4, "hcp": 8, "white": 372, "yellow": 351, "blue": 331, "red": 316},
+  {"n": 6, "par": 5, "hcp": 3, "white": 511, "yellow": 498, "blue": 480, "red": 387},
+  {"n": 7, "par": 5, "hcp": 15, "white": 467, "yellow": 456, "blue": 445, "red": 417},
+  {"n": 8, "par": 5, "hcp": 11, "white": 465, "yellow": 457, "blue": 414, "red": 382},
+  {"n": 9, "par": 3, "hcp": 6, "white": 199, "yellow": 164, "blue": 138, "red": 112},
+  {"n": 10, "par": 4, "hcp": 7, "white": 323, "yellow": 302, "blue": 276, "red": 260},
+  {"n": 11, "par": 4, "hcp": 2, "white": 350, "yellow": 333, "blue": 319, "red": 305},
+  {"n": 12, "par": 3, "hcp": 18, "white": 146, "yellow": 138, "blue": 117, "red": 106},
+  {"n": 13, "par": 5, "hcp": 9, "white": 485, "yellow": 468, "blue": 426, "red": 410},
+  {"n": 14, "par": 4, "hcp": 13, "white": 316, "yellow": 293, "blue": 261, "red": 249},
+  {"n": 15, "par": 3, "hcp": 16, "white": 193, "yellow": 166, "blue": 105, "red": 105},
+  {"n": 16, "par": 4, "hcp": 4, "white": 350, "yellow": 338, "blue": 323, "red": 276},
+  {"n": 17, "par": 4, "hcp": 5, "white": 388, "yellow": 372, "blue": 356, "red": 340},
+  {"n": 18, "par": 5, "hcp": 12, "white": 495, "yellow": 460, "blue": 419, "red": 384}
+ ]
+}

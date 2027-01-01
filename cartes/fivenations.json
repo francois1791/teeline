@@ -1,0 +1,40 @@
+{
+ "parcours": "fivenations",
+ "nom": "Five Nations Golf Club",
+ "lieu": "Méan (Province de Namur), Belgique",
+ "site": "https://www.golfdurbuy.be/en/five-nations-mean",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23705-five-nations-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "orange",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 275, "orange": 253, "blue": 245, "red": 245},
+  {"n": 2, "par": 4, "hcp": 13, "white": 344, "orange": 325, "blue": 325, "red": 276},
+  {"n": 3, "par": 4, "hcp": 5, "white": 381, "orange": 357, "blue": 335, "red": 320},
+  {"n": 4, "par": 4, "hcp": 3, "white": 387, "orange": 346, "blue": 318, "red": 257},
+  {"n": 5, "par": 4, "hcp": 9, "white": 334, "orange": 314, "blue": 293, "red": 245},
+  {"n": 6, "par": 5, "hcp": 1, "white": 516, "orange": 499, "blue": 469, "red": 423},
+  {"n": 7, "par": 3, "hcp": 17, "white": 143, "orange": 134, "blue": 134, "red": 104},
+  {"n": 8, "par": 5, "hcp": 11, "white": 473, "orange": 454, "blue": 416, "red": 361},
+  {"n": 9, "par": 4, "hcp": 15, "white": 273, "orange": 274, "blue": 267, "red": 252},
+  {"n": 10, "par": 5, "hcp": 16, "white": 445, "orange": 425, "blue": 416, "red": 390},
+  {"n": 11, "par": 3, "hcp": 14, "white": 167, "orange": 149, "blue": 149, "red": 190},
+  {"n": 12, "par": 4, "hcp": 6, "white": 381, "orange": 327, "blue": 309, "red": 289},
+  {"n": 13, "par": 3, "hcp": 18, "white": 119, "orange": 101, "blue": 101, "red": 66},
+  {"n": 14, "par": 4, "hcp": 2, "white": 399, "orange": 374, "blue": 374, "red": 347},
+  {"n": 15, "par": 5, "hcp": 8, "white": 450, "orange": 432, "blue": 419, "red": 257},
+  {"n": 16, "par": 4, "hcp": 12, "white": 322, "orange": 303, "blue": 260, "red": 224},
+  {"n": 17, "par": 3, "hcp": 10, "white": 181, "orange": 160, "blue": 154, "red": 137},
+  {"n": 18, "par": 4, "hcp": 4, "white": 375, "orange": 358, "blue": 345, "red": 314}
+ ]
+}

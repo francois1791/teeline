@@ -1,0 +1,40 @@
+{
+ "id": "nunspeet",
+ "nom": "Het Rijk van Nunspeet",
+ "parcours": "Noord + Oost",
+ "club_court": "Het Rijk van Nunspeet",
+ "court": "Het Rijk van Nunspeet",
+ "ville": "Nunspeet",
+ "zone": "Gueldre",
+ "pays": "Pays-Bas",
+ "region": "Gueldre",
+ "cle": "golfNunspeet",
+ "osm": {
+  "fichier": "golfbaan-het-rijk-van-nunspeet-w6320949.osm",
+  "way": "6320949"
+ },
+ "trous": {
+  "1": "168514747",
+  "2": "168514708",
+  "3": "168514711",
+  "4": "168514753",
+  "5": "168514740",
+  "6": "168514737",
+  "7": "168514703",
+  "8": "168515031",
+  "9": "168515272",
+  "10": "168518044",
+  "11": "168518100",
+  "12": "168518074",
+  "13": "168518056",
+  "14": "168518076",
+  "15": "168518061",
+  "16": "168518073",
+  "17": "168518082",
+  "18": "168518051"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31341255255"
+}
