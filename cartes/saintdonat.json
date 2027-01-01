@@ -1,0 +1,40 @@
+{
+ "parcours": "saintdonat",
+ "nom": "Golf Country Club de Saint-Donat (Parcours 18 trous)",
+ "lieu": "Grasse (Alpes-Maritimes), France",
+ "site": "https://www.golfsaintdonat.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfsaintdonat.com/fr/parcours/le-parcours-18-trous",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 314, "yellow": 304, "blue": 286, "red": 241},
+  {"n": 2, "par": 4, "hcp": 15, "white": 309, "yellow": 270, "blue": 254, "red": 237},
+  {"n": 3, "par": 3, "hcp": 1, "white": 177, "yellow": 151, "blue": 126, "red": 106},
+  {"n": 4, "par": 4, "hcp": 8, "white": 351, "yellow": 332, "blue": 297, "red": 257},
+  {"n": 5, "par": 5, "hcp": 4, "white": 495, "yellow": 453, "blue": 428, "red": 403},
+  {"n": 6, "par": 4, "hcp": 14, "white": 326, "yellow": 299, "blue": 271, "red": 235},
+  {"n": 7, "par": 3, "hcp": 17, "white": 162, "yellow": 142, "blue": 125, "red": 100},
+  {"n": 8, "par": 4, "hcp": 6, "white": 360, "yellow": 350, "blue": 304, "red": 295},
+  {"n": 9, "par": 4, "hcp": 10, "white": 293, "yellow": 283, "blue": 238, "red": 233},
+  {"n": 10, "par": 3, "hcp": 9, "white": 157, "yellow": 138, "blue": 125, "red": 107},
+  {"n": 11, "par": 5, "hcp": 11, "white": 461, "yellow": 425, "blue": 401, "red": 379},
+  {"n": 12, "par": 3, "hcp": 16, "white": 168, "yellow": 140, "blue": 110, "red": 90},
+  {"n": 13, "par": 5, "hcp": 18, "white": 404, "yellow": 372, "blue": 345, "red": 316},
+  {"n": 14, "par": 4, "hcp": 13, "white": 320, "yellow": 305, "blue": 285, "red": 280},
+  {"n": 15, "par": 5, "hcp": 3, "white": 485, "yellow": 458, "blue": 432, "red": 389},
+  {"n": 16, "par": 3, "hcp": 7, "white": 147, "yellow": 135, "blue": 115, "red": 90},
+  {"n": 17, "par": 4, "hcp": 5, "white": 388, "yellow": 345, "blue": 308, "red": 281},
+  {"n": 18, "par": 4, "hcp": 2, "white": 388, "yellow": 365, "blue": 334, "red": 303}
+ ]
+}

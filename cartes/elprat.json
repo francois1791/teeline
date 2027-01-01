@@ -1,0 +1,41 @@
+{
+ "parcours": "elprat",
+ "nom": "Real Club de Golf El Prat (Rosa)",
+ "lieu": "Terrassa (Catalogne), Espagne",
+ "site": "https://www.realclubdegolfelprat.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.realclubdegolfelprat.com/rosa/tarjeta-rosa/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "orange",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 524, "yellow": 503, "orange": 478, "blue": 464, "red": 444},
+  {"n": 2, "par": 4, "hcp": 3, "white": 334, "yellow": 320, "orange": 307, "blue": 296, "red": 285},
+  {"n": 3, "par": 3, "hcp": 17, "white": 131, "yellow": 121, "orange": 114, "blue": 107, "red": 98},
+  {"n": 4, "par": 4, "hcp": 11, "white": 329, "yellow": 320, "orange": 299, "blue": 282, "red": 272},
+  {"n": 5, "par": 4, "hcp": 13, "white": 352, "yellow": 341, "orange": 322, "blue": 299, "red": 291},
+  {"n": 6, "par": 3, "hcp": 9, "white": 201, "yellow": 182, "orange": 161, "blue": 143, "red": 133},
+  {"n": 7, "par": 4, "hcp": 5, "white": 367, "yellow": 351, "orange": 322, "blue": 303, "red": 270},
+  {"n": 8, "par": 4, "hcp": 1, "white": 390, "yellow": 373, "orange": 365, "blue": 349, "red": 339},
+  {"n": 9, "par": 5, "hcp": 15, "white": 499, "yellow": 486, "orange": 467, "blue": 442, "red": 438},
+  {"n": 10, "par": 5, "hcp": 4, "white": 501, "yellow": 470, "orange": 424, "blue": 407, "red": 371},
+  {"n": 11, "par": 3, "hcp": 16, "white": 157, "yellow": 149, "orange": 133, "blue": 126, "red": 121},
+  {"n": 12, "par": 4, "hcp": 8, "white": 333, "yellow": 311, "orange": 309, "blue": 293, "red": 271},
+  {"n": 13, "par": 3, "hcp": 12, "white": 187, "yellow": 179, "orange": 166, "blue": 146, "red": 136},
+  {"n": 14, "par": 4, "hcp": 10, "white": 330, "yellow": 301, "orange": 283, "blue": 275, "red": 258},
+  {"n": 15, "par": 4, "hcp": 18, "white": 291, "yellow": 278, "orange": 253, "blue": 240, "red": 227},
+  {"n": 16, "par": 4, "hcp": 6, "white": 409, "yellow": 382, "orange": 361, "blue": 352, "red": 325},
+  {"n": 17, "par": 4, "hcp": 2, "white": 374, "yellow": 365, "orange": 356, "blue": 349, "red": 323},
+  {"n": 18, "par": 5, "hcp": 14, "white": 488, "yellow": 474, "orange": 468, "blue": 442, "red": 433}
+ ]
+}

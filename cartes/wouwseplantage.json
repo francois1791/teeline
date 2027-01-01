@@ -1,0 +1,41 @@
+{
+ "parcours": "wouwseplantage",
+ "nom": "Golf Wouwse Plantage",
+ "lieu": "Bergen op Zoom (Brabant-Septentrional), Pays-Bas",
+ "site": "https://www.golfwouwseplantage.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfwouwseplantage.nl/de-baan/baandetails",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 360, "yellow": 327, "blue": 317, "red": 274, "orange": 247},
+  {"n": 2, "par": 5, "hcp": 3, "white": 523, "yellow": 512, "blue": 480, "red": 435, "orange": 370},
+  {"n": 3, "par": 4, "hcp": 7, "white": 367, "yellow": 353, "blue": 339, "red": 297, "orange": 272},
+  {"n": 4, "par": 3, "hcp": 15, "white": 169, "yellow": 152, "blue": 145, "red": 132, "orange": 123},
+  {"n": 5, "par": 5, "hcp": 5, "white": 530, "yellow": 483, "blue": 472, "red": 417, "orange": 387},
+  {"n": 6, "par": 4, "hcp": 1, "white": 412, "yellow": 380, "blue": 365, "red": 327, "orange": 307},
+  {"n": 7, "par": 4, "hcp": 13, "white": 368, "yellow": 301, "blue": 290, "red": 262, "orange": 240},
+  {"n": 8, "par": 3, "hcp": 17, "white": 166, "yellow": 125, "blue": 115, "red": 109, "orange": 93},
+  {"n": 9, "par": 4, "hcp": 11, "white": 363, "yellow": 356, "blue": 346, "red": 302, "orange": 270},
+  {"n": 10, "par": 4, "hcp": 18, "white": 301, "yellow": 288, "blue": 265, "red": 252, "orange": 243},
+  {"n": 11, "par": 4, "hcp": 10, "white": 392, "yellow": 362, "blue": 342, "red": 296, "orange": 259},
+  {"n": 12, "par": 3, "hcp": 14, "white": 190, "yellow": 177, "blue": 165, "red": 160, "orange": 152},
+  {"n": 13, "par": 5, "hcp": 6, "white": 461, "yellow": 443, "blue": 420, "red": 379, "orange": 300},
+  {"n": 14, "par": 4, "hcp": 4, "white": 380, "yellow": 373, "blue": 348, "red": 348, "orange": 275},
+  {"n": 15, "par": 5, "hcp": 2, "white": 479, "yellow": 469, "blue": 445, "red": 390, "orange": 316},
+  {"n": 16, "par": 3, "hcp": 16, "white": 160, "yellow": 160, "blue": 155, "red": 145, "orange": 120},
+  {"n": 17, "par": 4, "hcp": 12, "white": 310, "yellow": 310, "blue": 292, "red": 287, "orange": 287},
+  {"n": 18, "par": 4, "hcp": 8, "white": 381, "yellow": 349, "blue": 333, "red": 289, "orange": 272}
+ ]
+}

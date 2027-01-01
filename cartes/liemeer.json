@@ -1,0 +1,41 @@
+{
+ "parcours": "liemeer",
+ "nom": "Golf- & Countryclub Liemeer (Torenbaan (Nieuwveenlus + Aarweidelus))",
+ "lieu": "Nieuwveen (Hollande-Méridionale), Pays-Bas",
+ "site": "https://www.golfclubliemeer.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfclubliemeer.nl/nl/baan/baanhandicap-tabellen-scorekaarten/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 10, "white": 480, "yellow": 460, "blue": 435, "red": 394, "orange": 294},
+  {"n": 2, "par": 3, "hcp": 16, "white": 166, "yellow": 156, "blue": 156, "red": 143, "orange": 110},
+  {"n": 3, "par": 4, "hcp": 4, "white": 325, "yellow": 306, "blue": 294, "red": 248, "orange": 217},
+  {"n": 4, "par": 4, "hcp": 14, "white": 292, "yellow": 276, "blue": 276, "red": 215, "orange": 215},
+  {"n": 5, "par": 4, "hcp": 2, "white": 370, "yellow": 365, "blue": 355, "red": 303, "orange": 267},
+  {"n": 6, "par": 5, "hcp": 8, "white": 482, "yellow": 459, "blue": 423, "red": 386, "orange": 326},
+  {"n": 7, "par": 3, "hcp": 18, "white": 171, "yellow": 155, "blue": 155, "red": 144, "orange": 118},
+  {"n": 8, "par": 4, "hcp": 12, "white": 320, "yellow": 305, "blue": 297, "red": 278, "orange": 224},
+  {"n": 9, "par": 4, "hcp": 6, "white": 323, "yellow": 306, "blue": 297, "red": 264, "orange": 215},
+  {"n": 10, "par": 4, "hcp": 1, "white": 401, "yellow": 383, "blue": 369, "red": 320, "orange": 274},
+  {"n": 11, "par": 5, "hcp": 11, "white": 453, "yellow": 430, "blue": 386, "red": 362, "orange": 291},
+  {"n": 12, "par": 4, "hcp": 15, "white": 316, "yellow": 293, "blue": 276, "red": 251, "orange": 203},
+  {"n": 13, "par": 4, "hcp": 5, "white": 411, "yellow": 386, "blue": 363, "red": 325, "orange": 263},
+  {"n": 14, "par": 3, "hcp": 17, "white": 120, "yellow": 110, "blue": 105, "red": 95, "orange": 95},
+  {"n": 15, "par": 4, "hcp": 3, "white": 366, "yellow": 331, "blue": 303, "red": 285, "orange": 257},
+  {"n": 16, "par": 5, "hcp": 7, "white": 486, "yellow": 462, "blue": 432, "red": 388, "orange": 355},
+  {"n": 17, "par": 3, "hcp": 13, "white": 179, "yellow": 155, "blue": 132, "red": 123, "orange": 101},
+  {"n": 18, "par": 4, "hcp": 9, "white": 359, "yellow": 345, "blue": 306, "red": 282, "orange": 223}
+ ]
+}

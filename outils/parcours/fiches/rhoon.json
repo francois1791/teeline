@@ -1,0 +1,39 @@
+{
+ "id": "rhoon",
+ "nom": "Golfclub Oude Maas (Rhoon Golfcenter)",
+ "club_court": "Rhoon",
+ "court": "Rhoon",
+ "ville": "Rhoon",
+ "zone": "Hollande-Méridionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Méridionale",
+ "cle": "golfRhoon",
+ "osm": {
+  "fichier": "oude-maas-w6320840.osm",
+  "way": "6320840"
+ },
+ "trous": {
+  "1": "798407301",
+  "2": "798407302",
+  "3": "798407303",
+  "4": "798407304",
+  "5": "798407305",
+  "6": "798407306",
+  "7": "798407307",
+  "8": "798407308",
+  "9": "798407309",
+  "10": "798407310",
+  "11": "798407311",
+  "12": "798407312",
+  "13": "798407313",
+  "14": "798407314",
+  "15": "798407315",
+  "16": "798407316",
+  "17": "798407317",
+  "18": "798407318"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31105018058"
+}

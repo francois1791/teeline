@@ -1,0 +1,39 @@
+{
+ "id": "wimereux",
+ "nom": "Golf de Wimereux",
+ "club_court": "Wimereux",
+ "court": "Wimereux",
+ "ville": "Wimereux",
+ "zone": "Pas-de-Calais",
+ "pays": "France",
+ "region": null,
+ "cle": "golfWimereux",
+ "osm": {
+  "fichier": "golf-de-wimereux-w164396820.osm",
+  "way": "164396820"
+ },
+ "trous": {
+  "1": "1580224399",
+  "2": "1580224402",
+  "3": "1580224403",
+  "4": "1580224404",
+  "5": "1580224405",
+  "6": "1580224407",
+  "7": "1580224412",
+  "8": "1580224417",
+  "9": "1580224422",
+  "10": "1580224483",
+  "11": "1580224484",
+  "12": "1580224485",
+  "13": "1580224486",
+  "14": "1580224487",
+  "15": "1580224488",
+  "16": "1580224489",
+  "17": "1580224490",
+  "18": "1580224491"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33321324320",
+ "note_carte": "Sur place, les départs orange de cette carte sont violets."
+}
