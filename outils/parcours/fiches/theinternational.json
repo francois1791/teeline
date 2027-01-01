@@ -1,0 +1,39 @@
+{
+ "id": "theinternational",
+ "nom": "The International",
+ "club_court": "The International",
+ "court": "The International",
+ "ville": "Badhoevedorp",
+ "zone": "Hollande-Septentrionale",
+ "pays": "Pays-Bas",
+ "region": "Hollande-Septentrionale",
+ "cle": "golfTheinternational",
+ "osm": {
+  "fichier": "the-international-w1341406075.osm",
+  "way": "1341406075"
+ },
+ "trous": {
+  "1": "719641714",
+  "2": "719644652",
+  "3": "719700751",
+  "4": "726529935",
+  "5": "727400346",
+  "6": "902050286",
+  "7": "726528144",
+  "8": "726526257",
+  "9": "719663407",
+  "10": "719655752",
+  "11": "719661983",
+  "12": "726167756",
+  "13": "727395187",
+  "14": "726558283",
+  "15": "726172524",
+  "16": "725306330",
+  "17": "726560743",
+  "18": "719650575"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31203034444"
+}

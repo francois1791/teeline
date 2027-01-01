@@ -1,0 +1,32 @@
+{
+ "id": "boisarlon",
+ "nom": "Bois d'Arlon Golf & Resort",
+ "parcours": "Parkland",
+ "club_court": "Bois d'Arlon",
+ "court": "Bois d'Arlon",
+ "ville": "Toernich",
+ "zone": "Province de Luxembourg",
+ "pays": "Belgique",
+ "region": "Province de Luxembourg",
+ "cle": "golfBoisarlon",
+ "osm": {
+  "fichier": "arlon-w358685372.osm",
+  "way": "358685372"
+ },
+ "trous": {
+  "1": "1288892919",
+  "2": "1430894409",
+  "3": "1432225228",
+  "4": "1432236711",
+  "5": "1432247928",
+  "6": "1432254745",
+  "7": "1432293407",
+  "8": "1432300155",
+  "9": "1432303160"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3263211664",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 58, bleus = 54, rouges = 50, orange = 46."
+}

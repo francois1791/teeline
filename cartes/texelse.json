@@ -1,0 +1,41 @@
+{
+ "parcours": "texelse",
+ "nom": "Golfbaan De Texelse",
+ "lieu": "De Cocksdorp (Hollande-Septentrionale), Pays-Bas",
+ "site": "https://texelse.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23101-texelse-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 309, "yellow": 303, "blue": 258, "red": 254, "orange": 231},
+  {"n": 2, "par": 4, "hcp": 6, "white": 375, "yellow": 369, "blue": 314, "red": 309, "orange": 290},
+  {"n": 3, "par": 4, "hcp": 12, "white": 333, "yellow": 327, "blue": 279, "red": 272, "orange": 232},
+  {"n": 4, "par": 5, "hcp": 10, "white": 463, "yellow": 457, "blue": 390, "red": 385, "orange": 343},
+  {"n": 5, "par": 4, "hcp": 2, "white": 326, "yellow": 320, "blue": 279, "red": 274, "orange": 237},
+  {"n": 6, "par": 3, "hcp": 18, "white": 154, "yellow": 146, "blue": 132, "red": 125, "orange": 102},
+  {"n": 7, "par": 5, "hcp": 8, "white": 483, "yellow": 476, "blue": 402, "red": 396, "orange": 311},
+  {"n": 8, "par": 3, "hcp": 16, "white": 169, "yellow": 165, "blue": 147, "red": 140, "orange": 104},
+  {"n": 9, "par": 4, "hcp": 4, "white": 365, "yellow": 359, "blue": 306, "red": 301, "orange": 257},
+  {"n": 10, "par": 3, "hcp": 17, "white": 150, "yellow": 136, "blue": 104, "red": 101, "orange": 84},
+  {"n": 11, "par": 4, "hcp": 7, "white": 320, "yellow": 304, "blue": 267, "red": 267, "orange": 225},
+  {"n": 12, "par": 3, "hcp": 3, "white": 180, "yellow": 157, "blue": 146, "red": 132, "orange": 77},
+  {"n": 13, "par": 5, "hcp": 9, "white": 483, "yellow": 458, "blue": 391, "red": 388, "orange": 349},
+  {"n": 14, "par": 4, "hcp": 15, "white": 357, "yellow": 338, "blue": 295, "red": 295, "orange": 238},
+  {"n": 15, "par": 5, "hcp": 1, "white": 503, "yellow": 479, "blue": 404, "red": 404, "orange": 272},
+  {"n": 16, "par": 3, "hcp": 13, "white": 178, "yellow": 161, "blue": 161, "red": 136, "orange": 87},
+  {"n": 17, "par": 4, "hcp": 11, "white": 379, "yellow": 341, "blue": 287, "red": 287, "orange": 261},
+  {"n": 18, "par": 5, "hcp": 5, "white": 513, "yellow": 481, "blue": 403, "red": 399, "orange": 363}
+ ]
+}

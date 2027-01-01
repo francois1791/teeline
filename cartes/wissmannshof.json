@@ -1,0 +1,41 @@
+{
+ "parcours": "wissmannshof",
+ "nom": "Sport- & Golf-Resort Gut Wissmannshof (Blau + Gelb)",
+ "lieu": "Staufenberg (Basse-Saxe), Allemagne",
+ "site": "https://www.wissmannshof.de",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/31342-gut-wissmannshof-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 471, "yellow": 459, "blue": 448, "red": 409, "orange": 371},
+  {"n": 2, "par": 4, "hcp": 15, "white": 328, "yellow": 304, "blue": 293, "red": 278, "orange": 252},
+  {"n": 3, "par": 4, "hcp": 5, "white": 425, "yellow": 400, "blue": 374, "red": 355, "orange": 331},
+  {"n": 4, "par": 5, "hcp": 1, "white": 451, "yellow": 441, "blue": 434, "red": 413, "orange": 391},
+  {"n": 5, "par": 3, "hcp": 9, "white": 138, "yellow": 117, "blue": 107, "red": 99, "orange": 91},
+  {"n": 6, "par": 4, "hcp": 13, "white": 334, "yellow": 310, "blue": 283, "red": 264, "orange": 237},
+  {"n": 7, "par": 3, "hcp": 17, "white": 185, "yellow": 173, "blue": 137, "red": 127, "orange": 115},
+  {"n": 8, "par": 4, "hcp": 3, "white": 284, "yellow": 261, "blue": 236, "red": 227, "orange": 211},
+  {"n": 9, "par": 4, "hcp": 11, "white": 371, "yellow": 342, "blue": 316, "red": 291, "orange": 271},
+  {"n": 10, "par": 4, "hcp": 4, "white": 406, "yellow": 358, "blue": 326, "red": 299, "orange": 254},
+  {"n": 11, "par": 4, "hcp": 14, "white": 318, "yellow": 303, "blue": 285, "red": 260, "orange": 219},
+  {"n": 12, "par": 3, "hcp": 8, "white": 142, "yellow": 135, "blue": 128, "red": 106, "orange": 102},
+  {"n": 13, "par": 5, "hcp": 6, "white": 493, "yellow": 474, "blue": 455, "red": 428, "orange": 413},
+  {"n": 14, "par": 3, "hcp": 12, "white": 159, "yellow": 142, "blue": 133, "red": 109, "orange": 103},
+  {"n": 15, "par": 4, "hcp": 16, "white": 358, "yellow": 341, "blue": 318, "red": 294, "orange": 279},
+  {"n": 16, "par": 5, "hcp": 10, "white": 526, "yellow": 502, "blue": 468, "red": 446, "orange": 425},
+  {"n": 17, "par": 3, "hcp": 2, "white": 168, "yellow": 145, "blue": 136, "red": 127, "orange": 106},
+  {"n": 18, "par": 5, "hcp": 18, "white": 529, "yellow": 488, "blue": 457, "red": 428, "orange": 404}
+ ]
+}

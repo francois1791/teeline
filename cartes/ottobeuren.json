@@ -1,0 +1,38 @@
+{
+ "parcours": "ottobeuren",
+ "nom": "Allgäuer Golf- und Landclub",
+ "lieu": "Ottobeuren (Bavière), Allemagne",
+ "site": "https://www.aglc.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30890-allgaeuer-golf-country-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "yellow": 492, "red": 442},
+  {"n": 2, "par": 4, "hcp": 5, "yellow": 344, "red": 309},
+  {"n": 3, "par": 3, "hcp": 13, "yellow": 172, "red": 152},
+  {"n": 4, "par": 5, "hcp": 1, "yellow": 522, "red": 472},
+  {"n": 5, "par": 4, "hcp": 9, "yellow": 364, "red": 322},
+  {"n": 6, "par": 4, "hcp": 17, "yellow": 320, "red": 283},
+  {"n": 7, "par": 3, "hcp": 7, "yellow": 172, "red": 149},
+  {"n": 8, "par": 4, "hcp": 15, "yellow": 310, "red": 274},
+  {"n": 9, "par": 4, "hcp": 3, "yellow": 395, "red": 344},
+  {"n": 10, "par": 4, "hcp": 8, "yellow": 344, "red": 306},
+  {"n": 11, "par": 4, "hcp": 10, "yellow": 339, "red": 289},
+  {"n": 12, "par": 5, "hcp": 4, "yellow": 471, "red": 415},
+  {"n": 13, "par": 3, "hcp": 16, "yellow": 160, "red": 141},
+  {"n": 14, "par": 4, "hcp": 2, "yellow": 404, "red": 365},
+  {"n": 15, "par": 5, "hcp": 12, "yellow": 464, "red": 419},
+  {"n": 16, "par": 4, "hcp": 14, "yellow": 313, "red": 269},
+  {"n": 17, "par": 3, "hcp": 18, "yellow": 135, "red": 114},
+  {"n": 18, "par": 4, "hcp": 6, "yellow": 375, "red": 333}
+ ]
+}

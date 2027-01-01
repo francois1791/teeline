@@ -1,0 +1,41 @@
+{
+ "parcours": "osttirol",
+ "nom": "Golfclub Dolomitengolf Osttirol (Rouge + Bleu)",
+ "lieu": "Lavant (Tyrol), Autriche",
+ "site": "https://www.dolomitengolf.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.dolomitengolf-resort.com/docs/scorecard-2025-dolomitengolfresort.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 338, "yellow": 322, "blue": 306, "red": 288, "orange": 268},
+  {"n": 2, "par": 4, "hcp": 5, "white": 352, "yellow": 334, "blue": 317, "red": 295, "orange": 284},
+  {"n": 3, "par": 4, "hcp": 9, "white": 316, "yellow": 306, "blue": 290, "red": 253, "orange": 243},
+  {"n": 4, "par": 4, "hcp": 15, "white": 347, "yellow": 334, "blue": 319, "red": 299, "orange": 278},
+  {"n": 5, "par": 3, "hcp": 3, "white": 195, "yellow": 177, "blue": 166, "red": 148, "orange": 123},
+  {"n": 6, "par": 4, "hcp": 17, "white": 347, "yellow": 316, "blue": 306, "red": 286, "orange": 277},
+  {"n": 7, "par": 5, "hcp": 7, "white": 445, "yellow": 445, "blue": 426, "red": 412, "orange": 388},
+  {"n": 8, "par": 3, "hcp": 13, "white": 168, "yellow": 154, "blue": 140, "red": 136, "orange": 121},
+  {"n": 9, "par": 5, "hcp": 1, "white": 518, "yellow": 491, "blue": 451, "red": 416, "orange": 391},
+  {"n": 10, "par": 4, "hcp": 12, "white": 312, "yellow": 301, "blue": 277, "red": 266, "orange": 266},
+  {"n": 11, "par": 4, "hcp": 4, "white": 361, "yellow": 344, "blue": 329, "red": 263, "orange": 255},
+  {"n": 12, "par": 5, "hcp": 6, "white": 488, "yellow": 463, "blue": 439, "red": 417, "orange": 402},
+  {"n": 13, "par": 3, "hcp": 8, "white": 148, "yellow": 138, "blue": 128, "red": 119, "orange": 110},
+  {"n": 14, "par": 4, "hcp": 18, "white": 347, "yellow": 336, "blue": 320, "red": 305, "orange": 300},
+  {"n": 15, "par": 3, "hcp": 10, "white": 166, "yellow": 149, "blue": 127, "red": 111, "orange": 102},
+  {"n": 16, "par": 5, "hcp": 14, "white": 491, "yellow": 469, "blue": 453, "red": 416, "orange": 388},
+  {"n": 17, "par": 4, "hcp": 2, "white": 389, "yellow": 361, "blue": 342, "red": 317, "orange": 299},
+  {"n": 18, "par": 4, "hcp": 16, "white": 386, "yellow": 369, "blue": 345, "red": 328, "orange": 310}
+ ]
+}

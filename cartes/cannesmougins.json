@@ -1,0 +1,40 @@
+{
+ "parcours": "cannesmougins",
+ "nom": "Golf Country Club de Cannes-Mougins",
+ "lieu": "Mougins (Alpes-Maritimes), France",
+ "site": "https://www.golfcannesmougins.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfcannesmougins.com/models/gallerymedia/assets/4//400f9bfa38b76_gcm-carte-score-210x130-28102024.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 402, "yellow": 386, "blue": 359, "red": 351},
+  {"n": 2, "par": 3, "hcp": 7, "white": 195, "yellow": 176, "blue": 153, "red": 135},
+  {"n": 3, "par": 4, "hcp": 15, "white": 304, "yellow": 284, "blue": 277, "red": 254},
+  {"n": 4, "par": 4, "hcp": 9, "white": 338, "yellow": 326, "blue": 294, "red": 289},
+  {"n": 5, "par": 3, "hcp": 17, "white": 133, "yellow": 119, "blue": 105, "red": 103},
+  {"n": 6, "par": 4, "hcp": 13, "white": 347, "yellow": 335, "blue": 295, "red": 241},
+  {"n": 7, "par": 5, "hcp": 5, "white": 498, "yellow": 474, "blue": 449, "red": 408},
+  {"n": 8, "par": 5, "hcp": 11, "white": 476, "yellow": 453, "blue": 422, "red": 397},
+  {"n": 9, "par": 4, "hcp": 1, "white": 376, "yellow": 350, "blue": 323, "red": 313},
+  {"n": 10, "par": 4, "hcp": 12, "white": 366, "yellow": 315, "blue": 294, "red": 286},
+  {"n": 11, "par": 3, "hcp": 18, "white": 176, "yellow": 161, "blue": 144, "red": 113},
+  {"n": 12, "par": 4, "hcp": 2, "white": 381, "yellow": 367, "blue": 338, "red": 310},
+  {"n": 13, "par": 4, "hcp": 10, "white": 367, "yellow": 344, "blue": 302, "red": 272},
+  {"n": 14, "par": 5, "hcp": 6, "white": 498, "yellow": 468, "blue": 435, "red": 380},
+  {"n": 15, "par": 3, "hcp": 16, "white": 176, "yellow": 158, "blue": 142, "red": 131},
+  {"n": 16, "par": 5, "hcp": 14, "white": 459, "yellow": 440, "blue": 420, "red": 396},
+  {"n": 17, "par": 4, "hcp": 4, "white": 389, "yellow": 367, "blue": 345, "red": 331},
+  {"n": 18, "par": 4, "hcp": 8, "white": 330, "yellow": 311, "blue": 274, "red": 262}
+ ]
+}

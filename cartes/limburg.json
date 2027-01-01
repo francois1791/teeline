@@ -1,0 +1,40 @@
+{
+ "parcours": "limburg",
+ "nom": "Royal Limburg Golf Club",
+ "lieu": "Houthalen (Limbourg), Belgique",
+ "site": "https://klgc.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23612-royal-limburg-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 370, "yellow": 357, "blue": 315, "red": 310},
+  {"n": 2, "par": 4, "hcp": 11, "white": 344, "yellow": 334, "blue": 322, "red": 285},
+  {"n": 3, "par": 3, "hcp": 17, "white": 132, "yellow": 118, "blue": 108, "red": 101},
+  {"n": 4, "par": 4, "hcp": 5, "white": 314, "yellow": 303, "blue": 289, "red": 278},
+  {"n": 5, "par": 5, "hcp": 9, "white": 473, "yellow": 447, "blue": 424, "red": 412},
+  {"n": 6, "par": 3, "hcp": 13, "white": 186, "yellow": 153, "blue": 148, "red": 127},
+  {"n": 7, "par": 5, "hcp": 7, "white": 503, "yellow": 466, "blue": 437, "red": 431},
+  {"n": 8, "par": 4, "hcp": 15, "white": 302, "yellow": 287, "blue": 278, "red": 242},
+  {"n": 9, "par": 4, "hcp": 1, "white": 414, "yellow": 366, "blue": 326, "red": 320},
+  {"n": 10, "par": 4, "hcp": 14, "white": 277, "yellow": 271, "blue": 255, "red": 243},
+  {"n": 11, "par": 3, "hcp": 10, "white": 191, "yellow": 178, "blue": 162, "red": 133},
+  {"n": 12, "par": 4, "hcp": 2, "white": 402, "yellow": 380, "blue": 353, "red": 331},
+  {"n": 13, "par": 5, "hcp": 8, "white": 469, "yellow": 448, "blue": 428, "red": 423},
+  {"n": 14, "par": 4, "hcp": 4, "white": 366, "yellow": 344, "blue": 327, "red": 323},
+  {"n": 15, "par": 3, "hcp": 16, "white": 162, "yellow": 146, "blue": 136, "red": 128},
+  {"n": 16, "par": 4, "hcp": 6, "white": 350, "yellow": 339, "blue": 310, "red": 304},
+  {"n": 17, "par": 4, "hcp": 12, "white": 317, "yellow": 305, "blue": 294, "red": 286},
+  {"n": 18, "par": 5, "hcp": 18, "white": 477, "yellow": 461, "blue": 416, "red": 412}
+ ]
+}

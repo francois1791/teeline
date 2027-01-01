@@ -1,0 +1,40 @@
+{
+ "id": "osttirol",
+ "nom": "Golfclub Dolomitengolf Osttirol",
+ "parcours": "Rouge + Bleu",
+ "club_court": "Dolomitengolf Osttirol",
+ "court": "Dolomitengolf Osttirol",
+ "ville": "Lavant",
+ "zone": "Tyrol",
+ "pays": "Autriche",
+ "region": "Tyrol",
+ "cle": "golfOsttirol",
+ "osm": {
+  "fichier": "golfclub-dolomitengolf-w162225283.osm",
+  "way": "162225283"
+ },
+ "trous": {
+  "1": "1475474763",
+  "2": "1475474772",
+  "3": "1475474781",
+  "4": "1475474798",
+  "5": "1475474808",
+  "6": "1475474753",
+  "7": "1475474739",
+  "8": "1475474733",
+  "9": "1475474839",
+  "10": "1476071330",
+  "11": "1476071341",
+  "12": "1476071368",
+  "13": "1476071377",
+  "14": "1476071388",
+  "15": "1476071399",
+  "16": "1476071413",
+  "17": "1476071429",
+  "18": "1476071430"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43485272100"
+}

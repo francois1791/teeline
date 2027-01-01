@@ -1,0 +1,40 @@
+{
+ "parcours": "quintadoperu",
+ "nom": "Quinta do Peru Golf & Country Club",
+ "lieu": "Azeitão (Lisbonne), Portugal",
+ "site": "http://www.golfquintadoperu.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25195-quinta-do-peru-golf-and-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 2, "white": 515, "yellow": 483, "blue": 472, "red": 446},
+  {"n": 2, "par": 4, "hcp": 16, "white": 340, "yellow": 320, "blue": 309, "red": 306},
+  {"n": 3, "par": 3, "hcp": 18, "white": 178, "yellow": 155, "blue": 144, "red": 119},
+  {"n": 4, "par": 4, "hcp": 10, "white": 350, "yellow": 330, "blue": 316, "red": 258},
+  {"n": 5, "par": 5, "hcp": 6, "white": 481, "yellow": 466, "blue": 456, "red": 375},
+  {"n": 6, "par": 4, "hcp": 14, "white": 309, "yellow": 304, "blue": 298, "red": 237},
+  {"n": 7, "par": 4, "hcp": 12, "white": 335, "yellow": 312, "blue": 292, "red": 245},
+  {"n": 8, "par": 3, "hcp": 4, "white": 199, "yellow": 145, "blue": 135, "red": 131},
+  {"n": 9, "par": 4, "hcp": 8, "white": 366, "yellow": 336, "blue": 331, "red": 251},
+  {"n": 10, "par": 5, "hcp": 5, "white": 481, "yellow": 463, "blue": 453, "red": 369},
+  {"n": 11, "par": 3, "hcp": 17, "white": 157, "yellow": 133, "blue": 119, "red": 103},
+  {"n": 12, "par": 4, "hcp": 15, "white": 311, "yellow": 302, "blue": 293, "red": 242},
+  {"n": 13, "par": 5, "hcp": 3, "white": 442, "yellow": 436, "blue": 424, "red": 369},
+  {"n": 14, "par": 4, "hcp": 13, "white": 291, "yellow": 268, "blue": 258, "red": 228},
+  {"n": 15, "par": 4, "hcp": 9, "white": 351, "yellow": 305, "blue": 295, "red": 257},
+  {"n": 16, "par": 3, "hcp": 7, "white": 178, "yellow": 159, "blue": 149, "red": 135},
+  {"n": 17, "par": 4, "hcp": 11, "white": 312, "yellow": 274, "blue": 271, "red": 246},
+  {"n": 18, "par": 4, "hcp": 1, "white": 383, "yellow": 373, "blue": 362, "red": 315}
+ ]
+}

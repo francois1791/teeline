@@ -1,0 +1,39 @@
+{
+ "parcours": "desertsprings",
+ "nom": "Desert Springs Golf Club (Indiana)",
+ "lieu": "Cuevas del Almanzora (Andalousie), Espagne",
+ "site": "https://desertspringsresort.es/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23389-desert-springs-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 6, "white": 514, "yellow": 480, "red": 428},
+  {"n": 2, "par": 3, "hcp": 18, "white": 165, "yellow": 145, "red": 120},
+  {"n": 3, "par": 5, "hcp": 8, "white": 480, "yellow": 454, "red": 405},
+  {"n": 4, "par": 4, "hcp": 4, "white": 399, "yellow": 375, "red": 336},
+  {"n": 5, "par": 4, "hcp": 16, "white": 331, "yellow": 305, "red": 268},
+  {"n": 6, "par": 4, "hcp": 14, "white": 276, "yellow": 260, "red": 251},
+  {"n": 7, "par": 4, "hcp": 2, "white": 385, "yellow": 362, "red": 345},
+  {"n": 8, "par": 3, "hcp": 12, "white": 206, "yellow": 170, "red": 121},
+  {"n": 9, "par": 5, "hcp": 10, "white": 465, "yellow": 435, "red": 407},
+  {"n": 10, "par": 4, "hcp": 5, "white": 371, "yellow": 352, "red": 329},
+  {"n": 11, "par": 4, "hcp": 1, "white": 400, "yellow": 373, "red": 337},
+  {"n": 12, "par": 3, "hcp": 17, "white": 173, "yellow": 163, "red": 120},
+  {"n": 13, "par": 5, "hcp": 7, "white": 468, "yellow": 430, "red": 383},
+  {"n": 14, "par": 3, "hcp": 13, "white": 147, "yellow": 140, "red": 115},
+  {"n": 15, "par": 4, "hcp": 3, "white": 386, "yellow": 347, "red": 324},
+  {"n": 16, "par": 4, "hcp": 15, "white": 333, "yellow": 308, "red": 283},
+  {"n": 17, "par": 4, "hcp": 9, "white": 316, "yellow": 304, "red": 257},
+  {"n": 18, "par": 4, "hcp": 11, "white": 358, "yellow": 344, "red": 302}
+ ]
+}

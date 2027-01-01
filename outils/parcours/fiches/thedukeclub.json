@@ -1,0 +1,39 @@
+{
+ "id": "thedukeclub",
+ "nom": "The Duke Club",
+ "club_court": "The Duke",
+ "court": "The Duke",
+ "ville": "Nistelrode",
+ "zone": "Brabant-Septentrional",
+ "pays": "Pays-Bas",
+ "region": "Brabant-Septentrional",
+ "cle": "golfThedukeclub",
+ "osm": {
+  "fichier": "the-duke-w6320829.osm",
+  "way": "6320829"
+ },
+ "trous": {
+  "1": "893661696",
+  "2": "893661755",
+  "3": "893661883",
+  "4": "893661945",
+  "5": "893662033",
+  "6": "893662193",
+  "7": "893662421",
+  "8": "893663272",
+  "9": "893665476",
+  "10": "893664017",
+  "11": "893664112",
+  "12": "893664554",
+  "13": "893662933",
+  "14": "893662876",
+  "15": "893664951",
+  "16": "893664939",
+  "17": "893664690",
+  "18": "893663811"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31412611992"
+}

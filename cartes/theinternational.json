@@ -1,0 +1,41 @@
+{
+ "parcours": "theinternational",
+ "nom": "The International",
+ "lieu": "Badhoevedorp (Hollande-Septentrionale), Pays-Bas",
+ "site": "https://www.theinternational.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/35669-the-international-golf-club",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "orange": 461, "white": 461, "yellow": 461, "blue": 454, "red": 399},
+  {"n": 2, "par": 4, "hcp": 13, "orange": 361, "white": 345, "yellow": 323, "blue": 323, "red": 280},
+  {"n": 3, "par": 5, "hcp": 7, "orange": 497, "white": 493, "yellow": 461, "blue": 442, "red": 391},
+  {"n": 4, "par": 3, "hcp": 11, "orange": 155, "white": 128, "yellow": 109, "blue": 109, "red": 88},
+  {"n": 5, "par": 4, "hcp": 15, "orange": 336, "white": 304, "yellow": 283, "blue": 283, "red": 239},
+  {"n": 6, "par": 4, "hcp": 9, "orange": 355, "white": 332, "yellow": 311, "blue": 311, "red": 262},
+  {"n": 7, "par": 3, "hcp": 3, "orange": 209, "white": 193, "yellow": 183, "blue": 151, "red": 141},
+  {"n": 8, "par": 5, "hcp": 5, "orange": 539, "white": 512, "yellow": 487, "blue": 469, "red": 430},
+  {"n": 9, "par": 4, "hcp": 1, "orange": 434, "white": 409, "yellow": 382, "blue": 359, "red": 306},
+  {"n": 10, "par": 4, "hcp": 6, "orange": 401, "white": 381, "yellow": 358, "blue": 351, "red": 277},
+  {"n": 11, "par": 4, "hcp": 18, "orange": 294, "white": 294, "yellow": 278, "blue": 278, "red": 255},
+  {"n": 12, "par": 4, "hcp": 4, "orange": 420, "white": 404, "yellow": 397, "blue": 395, "red": 332},
+  {"n": 13, "par": 3, "hcp": 16, "orange": 177, "white": 177, "yellow": 161, "blue": 153, "red": 139},
+  {"n": 14, "par": 4, "hcp": 14, "orange": 371, "white": 371, "yellow": 352, "blue": 331, "red": 284},
+  {"n": 15, "par": 5, "hcp": 2, "orange": 530, "white": 506, "yellow": 487, "blue": 485, "red": 403},
+  {"n": 16, "par": 4, "hcp": 8, "orange": 362, "white": 359, "yellow": 324, "blue": 299, "red": 254},
+  {"n": 17, "par": 3, "hcp": 12, "orange": 231, "white": 213, "yellow": 211, "blue": 191, "red": 147},
+  {"n": 18, "par": 5, "hcp": 10, "orange": 482, "white": 479, "yellow": 463, "blue": 424, "red": 380}
+ ]
+}

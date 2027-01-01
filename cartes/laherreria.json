@@ -1,0 +1,41 @@
+{
+ "parcours": "laherreria",
+ "nom": "Real Club de Golf La Herrería",
+ "lieu": "San Lorenzo de El Escorial (Communauté de Madrid), Espagne",
+ "site": "http://www.golfmadridlaherreria.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23473-la-herreria-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 404, "yellow": 402, "blue": 376, "red": 355, "orange": 226},
+  {"n": 2, "par": 4, "hcp": 1, "white": 429, "yellow": 415, "blue": 366, "red": 340, "orange": 221},
+  {"n": 3, "par": 3, "hcp": 17, "white": 197, "yellow": 179, "blue": 154, "red": 127, "orange": 95},
+  {"n": 4, "par": 4, "hcp": 7, "white": 346, "yellow": 337, "blue": 289, "red": 257, "orange": 202},
+  {"n": 5, "par": 4, "hcp": 5, "white": 367, "yellow": 349, "blue": 291, "red": 291, "orange": 209},
+  {"n": 6, "par": 4, "hcp": 11, "white": 315, "yellow": 298, "blue": 270, "red": 270, "orange": 176},
+  {"n": 7, "par": 3, "hcp": 13, "white": 145, "yellow": 138, "blue": 130, "red": 130, "orange": 42},
+  {"n": 8, "par": 5, "hcp": 9, "white": 505, "yellow": 498, "blue": 486, "red": 401, "orange": 314},
+  {"n": 9, "par": 4, "hcp": 15, "white": 356, "yellow": 344, "blue": 284, "red": 262, "orange": 197},
+  {"n": 10, "par": 3, "hcp": 8, "white": 167, "yellow": 167, "blue": 146, "red": 146, "orange": 79},
+  {"n": 11, "par": 5, "hcp": 2, "white": 484, "yellow": 484, "blue": 429, "red": 360, "orange": 283},
+  {"n": 12, "par": 4, "hcp": 10, "white": 370, "yellow": 370, "blue": 286, "red": 286, "orange": 191},
+  {"n": 13, "par": 3, "hcp": 14, "white": 183, "yellow": 173, "blue": 157, "red": 157, "orange": 100},
+  {"n": 14, "par": 4, "hcp": 6, "white": 315, "yellow": 315, "blue": 266, "red": 266, "orange": 183},
+  {"n": 15, "par": 5, "hcp": 16, "white": 469, "yellow": 464, "blue": 400, "red": 400, "orange": 294},
+  {"n": 16, "par": 4, "hcp": 18, "white": 320, "yellow": 320, "blue": 276, "red": 276, "orange": 194},
+  {"n": 17, "par": 4, "hcp": 12, "white": 364, "yellow": 352, "blue": 305, "red": 305, "orange": 215},
+  {"n": 18, "par": 4, "hcp": 4, "white": 386, "yellow": 352, "blue": 311, "red": 311, "orange": 212}
+ ]
+}

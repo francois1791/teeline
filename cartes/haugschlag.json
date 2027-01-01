@@ -1,0 +1,40 @@
+{
+ "parcours": "haugschlag",
+ "nom": "Golfresort Haugschlag (Haugschlag)",
+ "lieu": "Haugschlag (Basse-Autriche), Autriche",
+ "site": "https://www.golfresort.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25255-haugschlag-golf-resort-haugschlag-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 335, "yellow": 320, "blue": 297, "red": 274},
+  {"n": 2, "par": 4, "hcp": 1, "white": 384, "yellow": 370, "blue": 353, "red": 336},
+  {"n": 3, "par": 4, "hcp": 9, "white": 303, "yellow": 292, "blue": 280, "red": 265},
+  {"n": 4, "par": 3, "hcp": 13, "white": 161, "yellow": 157, "blue": 136, "red": 121},
+  {"n": 5, "par": 4, "hcp": 15, "white": 325, "yellow": 325, "blue": 308, "red": 290},
+  {"n": 6, "par": 5, "hcp": 5, "white": 517, "yellow": 494, "blue": 475, "red": 437},
+  {"n": 7, "par": 4, "hcp": 3, "white": 408, "yellow": 389, "blue": 383, "red": 319},
+  {"n": 8, "par": 3, "hcp": 17, "white": 170, "yellow": 161, "blue": 159, "red": 143},
+  {"n": 9, "par": 5, "hcp": 7, "white": 556, "yellow": 535, "blue": 510, "red": 457},
+  {"n": 10, "par": 4, "hcp": 10, "white": 370, "yellow": 351, "blue": 336, "red": 317},
+  {"n": 11, "par": 4, "hcp": 8, "white": 413, "yellow": 383, "blue": 375, "red": 351},
+  {"n": 12, "par": 4, "hcp": 16, "white": 301, "yellow": 300, "blue": 285, "red": 267},
+  {"n": 13, "par": 5, "hcp": 14, "white": 488, "yellow": 486, "blue": 466, "red": 429},
+  {"n": 14, "par": 4, "hcp": 2, "white": 418, "yellow": 403, "blue": 374, "red": 340},
+  {"n": 15, "par": 5, "hcp": 6, "white": 532, "yellow": 502, "blue": 493, "red": 440},
+  {"n": 16, "par": 3, "hcp": 12, "white": 199, "yellow": 184, "blue": 164, "red": 155},
+  {"n": 17, "par": 4, "hcp": 4, "white": 389, "yellow": 387, "blue": 362, "red": 335},
+  {"n": 18, "par": 3, "hcp": 18, "white": 127, "yellow": 114, "blue": 114, "red": 100}
+ ]
+}

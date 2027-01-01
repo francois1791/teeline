@@ -1,0 +1,40 @@
+{
+ "parcours": "falgos",
+ "nom": "Golf du Domaine de Falgos",
+ "lieu": "Saint-Laurent-de-Cerdans (Pyrénées-Orientales), France",
+ "site": "https://www.falgos.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24895-domaine-de-falgos-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 319, "yellow": 312, "blue": 281, "red": 273},
+  {"n": 2, "par": 4, "hcp": 7, "white": 319, "yellow": 310, "blue": 270, "red": 257},
+  {"n": 3, "par": 3, "hcp": 5, "white": 137, "yellow": 124, "blue": 116, "red": 106},
+  {"n": 4, "par": 4, "hcp": 17, "white": 259, "yellow": 240, "blue": 229, "red": 220},
+  {"n": 5, "par": 4, "hcp": 3, "white": 354, "yellow": 341, "blue": 304, "red": 270},
+  {"n": 6, "par": 3, "hcp": 15, "white": 133, "yellow": 133, "blue": 122, "red": 113},
+  {"n": 7, "par": 5, "hcp": 1, "white": 463, "yellow": 451, "blue": 402, "red": 389},
+  {"n": 8, "par": 3, "hcp": 13, "white": 146, "yellow": 134, "blue": 125, "red": 117},
+  {"n": 9, "par": 5, "hcp": 9, "white": 449, "yellow": 437, "blue": 387, "red": 380},
+  {"n": 10, "par": 4, "hcp": 14, "white": 283, "yellow": 264, "blue": 250, "red": 226},
+  {"n": 11, "par": 3, "hcp": 18, "white": 148, "yellow": 148, "blue": 132, "red": 132},
+  {"n": 12, "par": 5, "hcp": 4, "white": 465, "yellow": 421, "blue": 409, "red": 385},
+  {"n": 13, "par": 4, "hcp": 2, "white": 344, "yellow": 327, "blue": 309, "red": 300},
+  {"n": 14, "par": 5, "hcp": 10, "white": 462, "yellow": 440, "blue": 421, "red": 398},
+  {"n": 15, "par": 3, "hcp": 8, "white": 147, "yellow": 141, "blue": 126, "red": 120},
+  {"n": 16, "par": 4, "hcp": 12, "white": 283, "yellow": 268, "blue": 243, "red": 235},
+  {"n": 17, "par": 3, "hcp": 6, "white": 162, "yellow": 155, "blue": 143, "red": 134},
+  {"n": 18, "par": 4, "hcp": 16, "white": 304, "yellow": 295, "blue": 284, "red": 264}
+ ]
+}

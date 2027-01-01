@@ -1,0 +1,39 @@
+{
+ "id": "laherreria",
+ "nom": "Real Club de Golf La Herrería",
+ "club_court": "La Herrería",
+ "court": "La Herrería",
+ "ville": "San Lorenzo de El Escorial",
+ "zone": "Communauté de Madrid",
+ "pays": "Espagne",
+ "region": "Communauté de Madrid",
+ "cle": "golfLaherreria",
+ "osm": {
+  "fichier": "real-club-de-golf-la-herreria-w61456526.osm",
+  "way": "61456526"
+ },
+ "trous": {
+  "1": "1034333488",
+  "2": "1035234075",
+  "3": "1035234074",
+  "4": "1035234072",
+  "5": "1035234071",
+  "6": "1035234070",
+  "7": "1035234067",
+  "8": "1035234066",
+  "9": "1035234059",
+  "10": "1035234055",
+  "11": "1035234053",
+  "12": "1035234050",
+  "13": "1035234049",
+  "14": "1035234046",
+  "15": "1035234045",
+  "16": "1035234039",
+  "17": "1035234038",
+  "18": "1035234036"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34918905111"
+}
