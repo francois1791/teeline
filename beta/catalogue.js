@@ -1,4 +1,4 @@
-// catalogue.js : la liste des golfs (lot 197, 1er janvier 2027).
+// catalogue.js : la liste des golfs (lot 198, 1er janvier 2027).
 //
 // Elle n'est plus écrite dans l'app. C'est un fichier du site, catalogue.json, qui dit tout d'un parcours avant qu'on l'ouvre : nom, place,
 // par de chaque trou, téléphone, sources. Un golf ajouté sur le site arrive donc chez tous les joueurs, sans nouvelle version de l'app.
