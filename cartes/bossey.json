@@ -1,0 +1,40 @@
+{
+ "parcours": "bossey",
+ "nom": "Golf & Country Club de Bossey",
+ "lieu": "Bossey (Haute-Savoie), France",
+ "site": "https://golfbossey.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/golf-country-club-de-bossey/scorecard/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 359, "yellow": 311, "blue": 297, "red": 257},
+  {"n": 2, "par": 5, "hcp": 13, "white": 458, "yellow": 451, "blue": 416, "red": 366},
+  {"n": 3, "par": 4, "hcp": 9, "white": 350, "yellow": 326, "blue": 300, "red": 274},
+  {"n": 4, "par": 3, "hcp": 17, "white": 155, "yellow": 143, "blue": 125, "red": 113},
+  {"n": 5, "par": 4, "hcp": 5, "white": 318, "yellow": 292, "blue": 268, "red": 237},
+  {"n": 6, "par": 3, "hcp": 15, "white": 181, "yellow": 174, "blue": 143, "red": 115},
+  {"n": 7, "par": 4, "hcp": 1, "white": 384, "yellow": 356, "blue": 323, "red": 314},
+  {"n": 8, "par": 5, "hcp": 11, "white": 481, "yellow": 475, "blue": 445, "red": 415},
+  {"n": 9, "par": 4, "hcp": 7, "white": 322, "yellow": 287, "blue": 251, "red": 240},
+  {"n": 10, "par": 4, "hcp": 16, "white": 301, "yellow": 284, "blue": 259, "red": 238},
+  {"n": 11, "par": 4, "hcp": 4, "white": 327, "yellow": 316, "blue": 290, "red": 261},
+  {"n": 12, "par": 3, "hcp": 10, "white": 197, "yellow": 181, "blue": 175, "red": 157},
+  {"n": 13, "par": 5, "hcp": 18, "white": 435, "yellow": 435, "blue": 398, "red": 398},
+  {"n": 14, "par": 3, "hcp": 8, "white": 202, "yellow": 176, "blue": 155, "red": 125},
+  {"n": 15, "par": 5, "hcp": 2, "white": 495, "yellow": 475, "blue": 453, "red": 397},
+  {"n": 16, "par": 3, "hcp": 6, "white": 210, "yellow": 195, "blue": 176, "red": 147},
+  {"n": 17, "par": 4, "hcp": 14, "white": 310, "yellow": 283, "blue": 270, "red": 259},
+  {"n": 18, "par": 4, "hcp": 12, "white": 405, "yellow": 364, "blue": 345, "red": 333}
+ ]
+}

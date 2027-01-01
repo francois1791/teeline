@@ -1,0 +1,39 @@
+{
+ "id": "lagevuursche",
+ "nom": "Golfsociëteit De Lage Vuursche",
+ "club_court": "De Lage Vuursche",
+ "court": "De Lage Vuursche",
+ "ville": "Den Dolder",
+ "zone": "Utrecht",
+ "pays": "Pays-Bas",
+ "region": "Utrecht",
+ "cle": "golfLagevuursche",
+ "osm": {
+  "fichier": "de-lage-vuursche-w6320898.osm",
+  "way": "6320898"
+ },
+ "trous": {
+  "1": "863027391",
+  "2": "863518779",
+  "3": "863027414",
+  "4": "863039352",
+  "5": "863039345",
+  "6": "863039358",
+  "7": "863041976",
+  "8": "863042642",
+  "9": "863043110",
+  "10": "863133332",
+  "11": "863141452",
+  "12": "863141464",
+  "13": "863141470",
+  "14": "863141478",
+  "15": "863144081",
+  "16": "863518773",
+  "17": "863518778",
+  "18": "863126554"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31302292594"
+}

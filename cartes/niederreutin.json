@@ -1,0 +1,40 @@
+{
+ "parcours": "niederreutin",
+ "nom": "Golfclub Domäne Niederreutin (A + B)",
+ "lieu": "Bondorf (Bade-Wurtemberg), Allemagne",
+ "site": "https://golf-bondorf.de",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30800-domaene-niederreutin-golf-club-a-b-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 362, "yellow": 352, "blue": 322, "red": 314},
+  {"n": 2, "par": 4, "hcp": 5, "white": 330, "yellow": 322, "blue": 294, "red": 285},
+  {"n": 3, "par": 3, "hcp": 15, "white": 171, "yellow": 171, "blue": 153, "red": 139},
+  {"n": 4, "par": 5, "hcp": 7, "white": 463, "yellow": 449, "blue": 415, "red": 389},
+  {"n": 5, "par": 4, "hcp": 1, "white": 376, "yellow": 360, "blue": 336, "red": 319},
+  {"n": 6, "par": 4, "hcp": 9, "white": 366, "yellow": 347, "blue": 321, "red": 307},
+  {"n": 7, "par": 3, "hcp": 17, "white": 139, "yellow": 125, "blue": 117, "red": 110},
+  {"n": 8, "par": 5, "hcp": 13, "white": 489, "yellow": 470, "blue": 431, "red": 412},
+  {"n": 9, "par": 4, "hcp": 3, "white": 390, "yellow": 368, "blue": 339, "red": 322},
+  {"n": 10, "par": 4, "hcp": 16, "white": 296, "yellow": 296, "blue": 269, "red": 269},
+  {"n": 11, "par": 5, "hcp": 2, "white": 549, "yellow": 523, "blue": 483, "red": 463},
+  {"n": 12, "par": 3, "hcp": 18, "white": 152, "yellow": 143, "blue": 133, "red": 124},
+  {"n": 13, "par": 4, "hcp": 12, "white": 366, "yellow": 349, "blue": 322, "red": 307},
+  {"n": 14, "par": 4, "hcp": 4, "white": 343, "yellow": 343, "blue": 300, "red": 300},
+  {"n": 15, "par": 5, "hcp": 6, "white": 486, "yellow": 471, "blue": 438, "red": 421},
+  {"n": 16, "par": 5, "hcp": 14, "white": 477, "yellow": 469, "blue": 415, "red": 416},
+  {"n": 17, "par": 3, "hcp": 10, "white": 174, "yellow": 164, "blue": 163, "red": 144},
+  {"n": 18, "par": 4, "hcp": 8, "white": 350, "yellow": 341, "blue": 313, "red": 306}
+ ]
+}

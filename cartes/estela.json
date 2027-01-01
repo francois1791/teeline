@@ -1,0 +1,39 @@
+{
+ "parcours": "estela",
+ "nom": "Estela Golf Club",
+ "lieu": "Póvoa de Varzim (Nord du Portugal), Portugal",
+ "site": "http://www.estelaclub.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25164-estela-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 437, "yellow": 418, "red": 372},
+  {"n": 2, "par": 3, "hcp": 17, "white": 140, "yellow": 126, "red": 113},
+  {"n": 3, "par": 4, "hcp": 1, "white": 403, "yellow": 386, "red": 342},
+  {"n": 4, "par": 3, "hcp": 7, "white": 195, "yellow": 162, "red": 142},
+  {"n": 5, "par": 4, "hcp": 4, "white": 383, "yellow": 369, "red": 335},
+  {"n": 6, "par": 4, "hcp": 2, "white": 377, "yellow": 365, "red": 340},
+  {"n": 7, "par": 5, "hcp": 11, "white": 478, "yellow": 461, "red": 421},
+  {"n": 8, "par": 4, "hcp": 15, "white": 307, "yellow": 290, "red": 267},
+  {"n": 9, "par": 4, "hcp": 12, "white": 356, "yellow": 338, "red": 301},
+  {"n": 10, "par": 4, "hcp": 5, "white": 367, "yellow": 350, "red": 316},
+  {"n": 11, "par": 4, "hcp": 16, "white": 328, "yellow": 313, "red": 286},
+  {"n": 12, "par": 3, "hcp": 10, "white": 165, "yellow": 149, "red": 128},
+  {"n": 13, "par": 5, "hcp": 14, "white": 443, "yellow": 424, "red": 367},
+  {"n": 14, "par": 4, "hcp": 9, "white": 343, "yellow": 324, "red": 300},
+  {"n": 15, "par": 5, "hcp": 3, "white": 477, "yellow": 464, "red": 400},
+  {"n": 16, "par": 4, "hcp": 8, "white": 335, "yellow": 314, "red": 291},
+  {"n": 17, "par": 3, "hcp": 18, "white": 145, "yellow": 120, "red": 102},
+  {"n": 18, "par": 4, "hcp": 6, "white": 350, "yellow": 332, "red": 282}
+ ]
+}

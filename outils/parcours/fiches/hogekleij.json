@@ -1,0 +1,40 @@
+{
+ "id": "hogekleij",
+ "nom": "Golfclub De Hoge Kleij",
+ "club_court": "De Hoge Kleij",
+ "court": "De Hoge Kleij",
+ "ville": "Leusden",
+ "zone": "Utrecht",
+ "pays": "Pays-Bas",
+ "region": "Utrecht",
+ "cle": "golfHogekleij",
+ "osm": {
+  "fichier": "de-hoge-kleij-w6320890.osm",
+  "way": "6320890"
+ },
+ "trous": {
+  "1": "894579568",
+  "2": "894579567",
+  "3": "894579566",
+  "4": "894579565",
+  "5": "894579561",
+  "6": "894579560",
+  "7": "894579558",
+  "8": "894579557",
+  "9": "894579556",
+  "10": "894579559",
+  "11": "894579562",
+  "12": "894579564",
+  "13": "894579563",
+  "14": "894673193",
+  "15": "894673713",
+  "16": "894674111",
+  "17": "894596419",
+  "18": "894596418"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31334616944",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 63, jaune = 59, bleu = 54, rouge = 51, orange = 40."
+}

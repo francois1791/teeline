@@ -1,0 +1,40 @@
+{
+ "parcours": "regensburg",
+ "nom": "Golf- und Land-Club Regensburg",
+ "lieu": "Donaustauf (Bavière), Allemagne",
+ "site": "https://www.golfclub-regensburg.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/30946-regensburg-golf-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 284, "yellow": 249, "blue": 249, "red": 221},
+  {"n": 2, "par": 4, "hcp": 3, "white": 351, "yellow": 334, "blue": 334, "red": 317},
+  {"n": 3, "par": 3, "hcp": 7, "white": 168, "yellow": 137, "blue": 137, "red": 95},
+  {"n": 4, "par": 4, "hcp": 5, "white": 335, "yellow": 335, "blue": 315, "red": 315},
+  {"n": 5, "par": 5, "hcp": 9, "white": 482, "yellow": 448, "blue": 404, "red": 375},
+  {"n": 6, "par": 3, "hcp": 15, "white": 183, "yellow": 146, "blue": 146, "red": 120},
+  {"n": 7, "par": 5, "hcp": 13, "white": 419, "yellow": 419, "blue": 374, "red": 374},
+  {"n": 8, "par": 4, "hcp": 11, "white": 338, "yellow": 307, "blue": 264, "red": 264},
+  {"n": 9, "par": 5, "hcp": 1, "white": 528, "yellow": 448, "blue": 448, "red": 403},
+  {"n": 10, "par": 4, "hcp": 16, "white": 289, "yellow": 265, "blue": 265, "red": 250},
+  {"n": 11, "par": 5, "hcp": 6, "white": 481, "yellow": 481, "blue": 445, "red": 415},
+  {"n": 12, "par": 4, "hcp": 12, "white": 268, "yellow": 268, "blue": 222, "red": 222},
+  {"n": 13, "par": 3, "hcp": 14, "white": 134, "yellow": 134, "blue": 124, "red": 124},
+  {"n": 14, "par": 4, "hcp": 2, "white": 417, "yellow": 417, "blue": 369, "red": 369},
+  {"n": 15, "par": 4, "hcp": 8, "white": 365, "yellow": 365, "blue": 311, "red": 311},
+  {"n": 16, "par": 3, "hcp": 10, "white": 156, "yellow": 131, "blue": 131, "red": 116},
+  {"n": 17, "par": 5, "hcp": 4, "white": 488, "yellow": 458, "blue": 428, "red": 398},
+  {"n": 18, "par": 3, "hcp": 18, "white": 113, "yellow": 113, "blue": 103, "red": 103}
+ ]
+}

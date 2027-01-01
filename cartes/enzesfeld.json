@@ -1,0 +1,40 @@
+{
+ "parcours": "enzesfeld",
+ "nom": "Golfclub Enzesfeld",
+ "lieu": "Enzesfeld-Lindabrunn (Basse-Autriche), Autriche",
+ "site": "https://www.gcenzesfeld.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25322-enzesfeld-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 322, "yellow": 315, "blue": 276, "red": 264},
+  {"n": 2, "par": 3, "hcp": 17, "white": 102, "yellow": 102, "blue": 102, "red": 102},
+  {"n": 3, "par": 5, "hcp": 15, "white": 428, "yellow": 403, "blue": 374, "red": 343},
+  {"n": 4, "par": 5, "hcp": 13, "white": 449, "yellow": 449, "blue": 398, "red": 398},
+  {"n": 5, "par": 4, "hcp": 5, "white": 329, "yellow": 317, "blue": 304, "red": 292},
+  {"n": 6, "par": 3, "hcp": 11, "white": 196, "yellow": 196, "blue": 176, "red": 176},
+  {"n": 7, "par": 4, "hcp": 1, "white": 413, "yellow": 394, "blue": 337, "red": 337},
+  {"n": 8, "par": 4, "hcp": 9, "white": 363, "yellow": 358, "blue": 334, "red": 334},
+  {"n": 9, "par": 4, "hcp": 3, "white": 393, "yellow": 381, "blue": 361, "red": 361},
+  {"n": 10, "par": 5, "hcp": 6, "white": 457, "yellow": 448, "blue": 418, "red": 418},
+  {"n": 11, "par": 3, "hcp": 4, "white": 182, "yellow": 174, "blue": 166, "red": 157},
+  {"n": 12, "par": 4, "hcp": 2, "white": 409, "yellow": 399, "blue": 369, "red": 359},
+  {"n": 13, "par": 4, "hcp": 8, "white": 363, "yellow": 355, "blue": 332, "red": 332},
+  {"n": 14, "par": 5, "hcp": 10, "white": 442, "yellow": 435, "blue": 408, "red": 400},
+  {"n": 15, "par": 5, "hcp": 14, "white": 431, "yellow": 427, "blue": 406, "red": 399},
+  {"n": 16, "par": 3, "hcp": 16, "white": 210, "yellow": 191, "blue": 171, "red": 171},
+  {"n": 17, "par": 4, "hcp": 12, "white": 398, "yellow": 349, "blue": 303, "red": 296},
+  {"n": 18, "par": 3, "hcp": 18, "white": 174, "yellow": 165, "blue": 135, "red": 129}
+ ]
+}

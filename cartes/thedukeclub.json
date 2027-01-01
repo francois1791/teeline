@@ -1,0 +1,41 @@
+{
+ "parcours": "thedukeclub",
+ "nom": "The Duke Club",
+ "lieu": "Nistelrode (Brabant-Septentrional), Pays-Bas",
+ "site": "https://thedukegolf.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23137-the-duke/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 285, "yellow": 269, "blue": 269, "red": 237, "orange": 220},
+  {"n": 2, "par": 4, "hcp": 5, "white": 358, "yellow": 339, "blue": 339, "red": 287, "orange": 240},
+  {"n": 3, "par": 5, "hcp": 11, "white": 462, "yellow": 443, "blue": 405, "red": 373, "orange": 333},
+  {"n": 4, "par": 4, "hcp": 9, "white": 345, "yellow": 326, "blue": 326, "red": 282, "orange": 252},
+  {"n": 5, "par": 3, "hcp": 15, "white": 144, "yellow": 126, "blue": 126, "red": 108, "orange": 108},
+  {"n": 6, "par": 5, "hcp": 13, "white": 430, "yellow": 423, "blue": 378, "red": 353, "orange": 316},
+  {"n": 7, "par": 3, "hcp": 7, "white": 104, "yellow": 104, "blue": 86, "red": 86, "orange": 72},
+  {"n": 8, "par": 4, "hcp": 1, "white": 360, "yellow": 328, "blue": 287, "red": 287, "orange": 267},
+  {"n": 9, "par": 4, "hcp": 3, "white": 406, "yellow": 368, "blue": 327, "red": 327, "orange": 309},
+  {"n": 10, "par": 4, "hcp": 10, "white": 356, "yellow": 338, "blue": 317, "red": 291, "orange": 255},
+  {"n": 11, "par": 3, "hcp": 18, "white": 120, "yellow": 111, "blue": 111, "red": 96, "orange": 78},
+  {"n": 12, "par": 5, "hcp": 12, "white": 425, "yellow": 425, "blue": 395, "red": 363, "orange": 319},
+  {"n": 13, "par": 4, "hcp": 2, "white": 367, "yellow": 338, "blue": 338, "red": 330, "orange": 296},
+  {"n": 14, "par": 4, "hcp": 8, "white": 356, "yellow": 329, "blue": 318, "red": 302, "orange": 272},
+  {"n": 15, "par": 3, "hcp": 14, "white": 149, "yellow": 149, "blue": 135, "red": 120, "orange": 93},
+  {"n": 16, "par": 4, "hcp": 16, "white": 294, "yellow": 279, "blue": 279, "red": 242, "orange": 211},
+  {"n": 17, "par": 4, "hcp": 4, "white": 356, "yellow": 341, "blue": 318, "red": 297, "orange": 259},
+  {"n": 18, "par": 5, "hcp": 6, "white": 465, "yellow": 430, "blue": 405, "red": 370, "orange": 241}
+ ]
+}

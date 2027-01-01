@@ -1,0 +1,40 @@
+{
+ "parcours": "piccioloetna",
+ "nom": "Il Picciolo Etna Golf Resort",
+ "lieu": "Castiglione di Sicilia (Sicile), Italie",
+ "site": "https://www.ilpiccioloetnagolfresort.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24002-il-picciolo-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 300, "yellow": 263, "blue": 269, "red": 249},
+  {"n": 2, "par": 3, "hcp": 18, "white": 144, "yellow": 136, "blue": 119, "red": 101},
+  {"n": 3, "par": 4, "hcp": 12, "white": 298, "yellow": 248, "blue": 270, "red": 206},
+  {"n": 4, "par": 4, "hcp": 6, "white": 337, "yellow": 311, "blue": 302, "red": 282},
+  {"n": 5, "par": 3, "hcp": 14, "white": 170, "yellow": 166, "blue": 149, "red": 145},
+  {"n": 6, "par": 5, "hcp": 4, "white": 492, "yellow": 461, "blue": 432, "red": 414},
+  {"n": 7, "par": 5, "hcp": 2, "white": 498, "yellow": 484, "blue": 458, "red": 439},
+  {"n": 8, "par": 3, "hcp": 16, "white": 157, "yellow": 157, "blue": 125, "red": 125},
+  {"n": 9, "par": 5, "hcp": 10, "white": 464, "yellow": 453, "blue": 427, "red": 417},
+  {"n": 10, "par": 3, "hcp": 15, "white": 186, "yellow": 183, "blue": 153, "red": 153},
+  {"n": 11, "par": 4, "hcp": 1, "white": 431, "yellow": 420, "blue": 379, "red": 359},
+  {"n": 12, "par": 5, "hcp": 9, "white": 464, "yellow": 441, "blue": 412, "red": 392},
+  {"n": 13, "par": 4, "hcp": 13, "white": 264, "yellow": 252, "blue": 232, "red": 229},
+  {"n": 14, "par": 4, "hcp": 3, "white": 386, "yellow": 366, "blue": 331, "red": 311},
+  {"n": 15, "par": 3, "hcp": 17, "white": 94, "yellow": 94, "blue": 79, "red": 79},
+  {"n": 16, "par": 4, "hcp": 5, "white": 341, "yellow": 321, "blue": 308, "red": 288},
+  {"n": 17, "par": 4, "hcp": 11, "white": 350, "yellow": 338, "blue": 306, "red": 266},
+  {"n": 18, "par": 5, "hcp": 7, "white": 505, "yellow": 496, "blue": 458, "red": 455}
+ ]
+}

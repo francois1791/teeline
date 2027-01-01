@@ -1,0 +1,39 @@
+{
+ "id": "piccioloetna",
+ "nom": "Il Picciolo Etna Golf Resort",
+ "club_court": "Il Picciolo Etna",
+ "court": "Il Picciolo Etna",
+ "ville": "Castiglione di Sicilia",
+ "zone": "Sicile",
+ "pays": "Italie",
+ "region": "Sicile",
+ "cle": "golfPiccioloetna",
+ "osm": {
+  "fichier": "il-picciolo-etna-golf-resort-w97560233.osm",
+  "way": "97560233"
+ },
+ "trous": {
+  "1": "863869532",
+  "2": "863869534",
+  "3": "863869535",
+  "4": "863869536",
+  "5": "863869537",
+  "6": "863869538",
+  "7": "863869541",
+  "8": "863869542",
+  "9": "863869546",
+  "10": "863869547",
+  "11": "863869551",
+  "12": "863869552",
+  "13": "863869556",
+  "14": "863869558",
+  "15": "863869559",
+  "16": "863869562",
+  "17": "863869563",
+  "18": "863869564"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+390942986384"
+}

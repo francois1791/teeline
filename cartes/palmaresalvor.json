@@ -1,0 +1,31 @@
+{
+ "parcours": "palmaresalvor",
+ "nom": "Palmares Ocean Living & Golf (Alvor)",
+ "lieu": "Lagos (Algarve), Portugal",
+ "site": "http://www.onyriapalmares.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/02cf82b2-0d47-4379-b538-1bb16cfba53d",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 427, "yellow": 387, "blue": 379, "red": 318},
+  {"n": 2, "par": 3, "hcp": 8, "white": 208, "yellow": 190, "blue": 155, "red": 155},
+  {"n": 3, "par": 4, "hcp": 5, "white": 362, "yellow": 332, "blue": 285, "red": 285},
+  {"n": 4, "par": 5, "hcp": 4, "white": 543, "yellow": 519, "blue": 519, "red": 467},
+  {"n": 5, "par": 4, "hcp": 6, "white": 358, "yellow": 340, "blue": 268, "red": 268},
+  {"n": 6, "par": 4, "hcp": 7, "white": 357, "yellow": 335, "blue": 335, "red": 304},
+  {"n": 7, "par": 3, "hcp": 9, "white": 195, "yellow": 168, "blue": 168, "red": 105},
+  {"n": 8, "par": 5, "hcp": 3, "white": 499, "yellow": 470, "blue": 408, "red": 346},
+  {"n": 9, "par": 4, "hcp": 1, "white": 403, "yellow": 374, "blue": 351, "red": 288}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "parcours": "boisarlon",
+ "nom": "Bois d'Arlon Golf & Resort (Parkland)",
+ "lieu": "Toernich (Province de Luxembourg), Belgique",
+ "site": "https://boisdarlon.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.1golf.eu/en/club/bois-d-arlon-golf-and-resort/scorecard/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 362, "yellow": 343, "blue": 322, "red": 307, "orange": 291},
+  {"n": 2, "par": 3, "hcp": 8, "white": 180, "yellow": 170, "blue": 143, "red": 133, "orange": 90},
+  {"n": 3, "par": 5, "hcp": 5, "white": 464, "yellow": 441, "blue": 400, "red": 366, "orange": 334},
+  {"n": 4, "par": 3, "hcp": 4, "white": 118, "yellow": 118, "blue": 108, "red": 97, "orange": 97},
+  {"n": 5, "par": 4, "hcp": 2, "white": 395, "yellow": 382, "blue": 292, "red": 281, "orange": 244},
+  {"n": 6, "par": 5, "hcp": 1, "white": 474, "yellow": 452, "blue": 435, "red": 423, "orange": 423},
+  {"n": 7, "par": 4, "hcp": 9, "white": 359, "yellow": 328, "blue": 305, "red": 287, "orange": 270},
+  {"n": 8, "par": 4, "hcp": 7, "white": 326, "yellow": 298, "blue": 267, "red": 237, "orange": 216},
+  {"n": 9, "par": 4, "hcp": 3, "white": 461, "yellow": 418, "blue": 384, "red": 346, "orange": 275}
+ ]
+}

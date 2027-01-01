@@ -1,0 +1,41 @@
+{
+ "parcours": "castelfalfi",
+ "nom": "Golf Club Castelfalfi (Mountain Course)",
+ "lieu": "Montaione (Toscane), Italie",
+ "site": "https://www.castelfalfi.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28839-castelfalfi-golf-club-mountain-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 331, "yellow": 327, "blue": 292, "red": 272, "orange": 212},
+  {"n": 2, "par": 4, "hcp": 3, "white": 391, "yellow": 387, "blue": 342, "red": 318, "orange": 318},
+  {"n": 3, "par": 4, "hcp": 13, "white": 382, "yellow": 350, "blue": 317, "red": 298, "orange": 298},
+  {"n": 4, "par": 3, "hcp": 15, "white": 138, "yellow": 134, "blue": 116, "red": 105, "orange": 105},
+  {"n": 5, "par": 5, "hcp": 1, "white": 580, "yellow": 567, "blue": 505, "red": 488, "orange": 398},
+  {"n": 6, "par": 4, "hcp": 5, "white": 394, "yellow": 391, "blue": 349, "red": 317, "orange": 257},
+  {"n": 7, "par": 5, "hcp": 17, "white": 468, "yellow": 454, "blue": 428, "red": 380, "orange": 380},
+  {"n": 8, "par": 4, "hcp": 9, "white": 350, "yellow": 338, "blue": 306, "red": 280, "orange": 225},
+  {"n": 9, "par": 3, "hcp": 7, "white": 177, "yellow": 177, "blue": 161, "red": 148, "orange": 148},
+  {"n": 10, "par": 4, "hcp": 10, "white": 359, "yellow": 340, "blue": 299, "red": 277, "orange": 217},
+  {"n": 11, "par": 3, "hcp": 14, "white": 179, "yellow": 175, "blue": 158, "red": 142, "orange": 142},
+  {"n": 12, "par": 4, "hcp": 2, "white": 377, "yellow": 373, "blue": 319, "red": 295, "orange": 255},
+  {"n": 13, "par": 4, "hcp": 18, "white": 339, "yellow": 328, "blue": 309, "red": 268, "orange": 268},
+  {"n": 14, "par": 5, "hcp": 12, "white": 503, "yellow": 499, "blue": 429, "red": 407, "orange": 350},
+  {"n": 15, "par": 3, "hcp": 8, "white": 158, "yellow": 143, "blue": 136, "red": 126, "orange": 99},
+  {"n": 16, "par": 5, "hcp": 6, "white": 498, "yellow": 494, "blue": 443, "red": 412, "orange": 344},
+  {"n": 17, "par": 4, "hcp": 16, "white": 349, "yellow": 339, "blue": 307, "red": 287, "orange": 287},
+  {"n": 18, "par": 4, "hcp": 4, "white": 382, "yellow": 378, "blue": 344, "red": 320, "orange": 320}
+ ]
+}
