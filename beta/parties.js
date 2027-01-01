@@ -148,7 +148,7 @@ export async function envoyer(){
     for(const [id,e] of mine){
       const v=empreinte(e.p,e.c),k=connues(),q=k[id]||{t:[]},su=[q.s,...q.t].filter(Boolean);
       if(!q.t.includes(v))q.t=[...q.t,v].slice(-20);k[id]=q;setConnues(k); // noté avant de partir : si la réponse se perd, le serveur a peut-être déjà cette version
-      const {data,error}=await c.rpc('enregistrer_partie',{p:{...e.p,version:v,connues:su},c:e.c});
+      const envoi={...e.p,version:v,connues:su},{data,error}=await c.rpc('enregistrer_partie',{p:envoi,c:e.c});
       if(error){echec=true;console.warn('envoi partie',error);
         if(refus(error))continue; // cette partie-là est refusée : les suivantes partent quand même
         break;} // pas de réponse, ou serveur en panne : inutile d'insister
