@@ -1068,6 +1068,8 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "La Réunion": "Réunion",
+  "Polynésie française": "Französisch-Polynesien",
   "Basse-Carniole": "Unterkrain",
   "Péloponnèse": "Peloponnes",
   "Sarre": "Saarland",

@@ -1104,6 +1104,8 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "La Réunion": "Réunion",
+  "Polynésie française": "French Polynesia",
   "Basse-Carniole": "Lower Carniola",
   "Péloponnèse": "Peloponnese",
   "Sarre": "Saarland",

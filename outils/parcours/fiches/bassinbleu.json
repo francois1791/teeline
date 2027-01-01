@@ -1,0 +1,38 @@
+{
+ "id": "bassinbleu",
+ "nom": "Golf du Bassin Bleu",
+ "club_court": "Bassin Bleu",
+ "court": "Bassin Bleu",
+ "ville": "Saint-Gilles-les-Hauts",
+ "zone": "La Réunion",
+ "pays": "France",
+ "region": "La Réunion",
+ "cle": "golfBassinbleu",
+ "osm": {
+  "fichier": "golf-du-bassin-bleu-r1273534.osm",
+  "rel": "1273534"
+ },
+ "trous": {
+  "1": "711106892",
+  "2": "711114575",
+  "3": "711117298",
+  "4": "711117304",
+  "5": "711114583",
+  "6": "711118875",
+  "7": "711120723",
+  "8": "711124782",
+  "9": "711127821",
+  "10": "711108836",
+  "11": "711109933",
+  "12": "711111829",
+  "13": "711121018",
+  "14": "711127782",
+  "15": "711127798",
+  "16": "711127827",
+  "17": "711128713",
+  "18": "711130056"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+262262700300"
+}
