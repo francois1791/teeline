@@ -182,6 +182,8 @@ TeeL.dico('it', {
 'Enregistrer quand même': 'Salva comunque',
 'Une balle est déjà enregistrée ici.': 'Qui c’è già una palla salvata.',
 'Connexion perdue. Ta partie est gardée.': 'Accesso scaduto. Il tuo giro è salvato.',
+'Ta partie reprend au trou {0}.': 'Il tuo giro riprende dalla buca {0}.',
+'Cette partie est déjà terminée. Elle est dans tes statistiques.': 'Questo giro è già finito. È nelle tue statistiche.',
 'Me reconnecter': 'Accedi di nuovo',
 'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.|Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.': ['Un giro salvato aspetta il tuo accesso (buca {0}, {n} colpo). Sostituirlo con un nuovo giro? Non potrai più riprenderlo.', 'Un giro salvato aspetta il tuo accesso (buca {0}, {n} colpi). Sostituirlo con un nuovo giro? Non potrai più riprenderlo.'],
 'Ajouter quand même': 'Aggiungi comunque',

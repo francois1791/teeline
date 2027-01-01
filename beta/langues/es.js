@@ -181,6 +181,8 @@ TeeL.dico('es', {
 'Enregistrer quand même': 'Guardar de todos modos',
 'Une balle est déjà enregistrée ici.': 'Ya hay una bola guardada aquí.',
 'Connexion perdue. Ta partie est gardée.': 'Se ha cerrado tu sesión. Tu vuelta está guardada.',
+'Ta partie reprend au trou {0}.': 'Tu vuelta sigue en el hoyo {0}.',
+'Cette partie est déjà terminée. Elle est dans tes statistiques.': 'Esta vuelta ya está terminada. Está en tus estadísticas.',
 'Me reconnecter': 'Iniciar sesión',
 'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.|Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.': ['Hay una vuelta guardada que espera a que inicies sesión (hoyo {0}, {n} golpe). ¿Sustituirla por una nueva vuelta? Ya no podrás reanudarla.', 'Hay una vuelta guardada que espera a que inicies sesión (hoyo {0}, {n} golpes). ¿Sustituirla por una nueva vuelta? Ya no podrás reanudarla.'],
 'Ajouter quand même': 'Añadir de todos modos',
