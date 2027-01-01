@@ -1,0 +1,39 @@
+{
+ "id": "westsussex",
+ "nom": "West Sussex Golf Club",
+ "club_court": "West Sussex",
+ "court": "West Sussex",
+ "ville": "Pulborough",
+ "zone": "Sussex de l'Ouest",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfWestsussex",
+ "osm": {
+  "fichier": "west-sussex-golf-club-w27418107.osm",
+  "way": "27418107"
+ },
+ "trous": {
+  "1": "875551471",
+  "2": "875551480",
+  "3": "875551486",
+  "4": "875551493",
+  "5": "875572685",
+  "6": "875572712",
+  "7": "875572719",
+  "8": "875572702",
+  "9": "875572704",
+  "10": "943241136",
+  "11": "943241137",
+  "12": "943241158",
+  "13": "943241165",
+  "14": "943241167",
+  "15": "943241174",
+  "16": "875572729",
+  "17": "943250909",
+  "18": "943250910"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441798872563"
+}

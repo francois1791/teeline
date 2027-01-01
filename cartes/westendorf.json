@@ -1,0 +1,40 @@
+{
+ "parcours": "westendorf",
+ "nom": "Golfclub Kitzbüheler Alpen Westendorf",
+ "lieu": "Westendorf (Tyrol), Autriche",
+ "site": "https://www.gc-kitzbueheler-alpen.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/43337-kitzbuheler-alpen-westendorf-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 228, "yellow": 221, "blue": 212, "red": 205},
+  {"n": 2, "par": 3, "hcp": 15, "white": 183, "yellow": 161, "blue": 143, "red": 126},
+  {"n": 3, "par": 5, "hcp": 5, "white": 467, "yellow": 447, "blue": 406, "red": 388},
+  {"n": 4, "par": 4, "hcp": 13, "white": 312, "yellow": 293, "blue": 270, "red": 252},
+  {"n": 5, "par": 3, "hcp": 11, "white": 163, "yellow": 155, "blue": 148, "red": 141},
+  {"n": 6, "par": 5, "hcp": 9, "white": 488, "yellow": 471, "blue": 429, "red": 400},
+  {"n": 7, "par": 3, "hcp": 17, "white": 146, "yellow": 136, "blue": 129, "red": 123},
+  {"n": 8, "par": 5, "hcp": 3, "white": 517, "yellow": 492, "blue": 450, "red": 432},
+  {"n": 9, "par": 4, "hcp": 1, "white": 399, "yellow": 382, "blue": 361, "red": 342},
+  {"n": 10, "par": 3, "hcp": 14, "white": 149, "yellow": 140, "blue": 130, "red": 121},
+  {"n": 11, "par": 5, "hcp": 12, "white": 507, "yellow": 478, "blue": 448, "red": 419},
+  {"n": 12, "par": 4, "hcp": 10, "white": 361, "yellow": 345, "blue": 315, "red": 300},
+  {"n": 13, "par": 4, "hcp": 4, "white": 320, "yellow": 308, "blue": 296, "red": 283},
+  {"n": 14, "par": 4, "hcp": 2, "white": 367, "yellow": 349, "blue": 329, "red": 308},
+  {"n": 15, "par": 3, "hcp": 18, "white": 144, "yellow": 135, "blue": 127, "red": 119},
+  {"n": 16, "par": 4, "hcp": 16, "white": 324, "yellow": 307, "blue": 286, "red": 266},
+  {"n": 17, "par": 4, "hcp": 8, "white": 318, "yellow": 307, "blue": 252, "red": 242},
+  {"n": 18, "par": 5, "hcp": 6, "white": 489, "yellow": 468, "blue": 439, "red": 408}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "parcours": "langlandbay",
+ "nom": "Langland Bay Golf Club",
+ "lieu": "Swansea (Swansea), Pays de Galles",
+ "site": "https://www.langlandbaygolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20565-langland-bay-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 11, "white": 180, "yellow": 177, "red": 174},
+  {"n": 2, "par": 5, "hcp": 5, "white": 454, "yellow": 434, "red": 417},
+  {"n": 3, "par": 4, "hcp": 17, "white": 244, "yellow": 241, "red": 240},
+  {"n": 4, "par": 4, "hcp": 15, "white": 237, "yellow": 232, "red": 228},
+  {"n": 5, "par": 4, "hcp": 9, "white": 344, "yellow": 339, "red": 336},
+  {"n": 6, "par": 4, "hcp": 1, "white": 417, "yellow": 384, "red": 339},
+  {"n": 7, "par": 4, "hcp": 3, "white": 422, "yellow": 415, "red": 403},
+  {"n": 8, "par": 4, "hcp": 7, "white": 315, "yellow": 313, "red": 240},
+  {"n": 9, "par": 4, "hcp": 13, "white": 291, "yellow": 273, "red": 260},
+  {"n": 10, "par": 4, "hcp": 2, "white": 401, "yellow": 396, "red": 352},
+  {"n": 11, "par": 3, "hcp": 18, "white": 144, "yellow": 136, "red": 130},
+  {"n": 12, "par": 4, "hcp": 6, "white": 367, "yellow": 358, "red": 237},
+  {"n": 13, "par": 3, "hcp": 16, "white": 138, "yellow": 134, "red": 132},
+  {"n": 14, "par": 4, "hcp": 8, "white": 283, "yellow": 278, "red": 249},
+  {"n": 15, "par": 5, "hcp": 12, "white": 461, "yellow": 451, "red": 429},
+  {"n": 16, "par": 3, "hcp": 14, "white": 143, "yellow": 130, "red": 111},
+  {"n": 17, "par": 4, "hcp": 4, "white": 402, "yellow": 369, "red": 364},
+  {"n": 18, "par": 4, "hcp": 10, "white": 267, "yellow": 263, "red": 262}
+ ]
+}

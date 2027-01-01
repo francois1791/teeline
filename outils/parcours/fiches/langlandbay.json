@@ -1,0 +1,39 @@
+{
+ "id": "langlandbay",
+ "nom": "Langland Bay Golf Club",
+ "club_court": "Langland Bay",
+ "court": "Langland Bay",
+ "ville": "Swansea",
+ "zone": "Swansea",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfLanglandbay",
+ "osm": {
+  "fichier": "langland-bay-golf-club-w22821848.osm",
+  "way": "22821848"
+ },
+ "trous": {
+  "1": "947034968",
+  "2": "947039811",
+  "3": "947637946",
+  "4": "947659877",
+  "5": "947686709",
+  "6": "947727167",
+  "7": "947825191",
+  "8": "947878546",
+  "9": "948074352",
+  "10": "948132388",
+  "11": "948133895",
+  "12": "948138322",
+  "13": "948142977",
+  "14": "948145385",
+  "15": "948149383",
+  "16": "948149396",
+  "17": "948159138",
+  "18": "948159147"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441792361721"
+}

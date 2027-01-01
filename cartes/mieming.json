@@ -1,0 +1,40 @@
+{
+ "parcours": "mieming",
+ "nom": "Golfpark Mieminger Plateau (Championship)",
+ "lieu": "Mieming (Tyrol), Autriche",
+ "site": "https://www.golfmieming.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25417-mieminger-plateau-golf-park-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 1, "white": 372, "yellow": 356, "blue": 339, "red": 274},
+  {"n": 2, "par": 5, "hcp": 7, "white": 527, "yellow": 508, "blue": 489, "red": 460},
+  {"n": 3, "par": 3, "hcp": 15, "white": 162, "yellow": 144, "blue": 129, "red": 114},
+  {"n": 4, "par": 4, "hcp": 9, "white": 383, "yellow": 361, "blue": 343, "red": 325},
+  {"n": 5, "par": 3, "hcp": 17, "white": 185, "yellow": 169, "blue": 153, "red": 131},
+  {"n": 6, "par": 5, "hcp": 11, "white": 513, "yellow": 463, "blue": 446, "red": 421},
+  {"n": 7, "par": 4, "hcp": 5, "white": 350, "yellow": 335, "blue": 321, "red": 275},
+  {"n": 8, "par": 4, "hcp": 13, "white": 320, "yellow": 299, "blue": 279, "red": 263},
+  {"n": 9, "par": 4, "hcp": 3, "white": 348, "yellow": 330, "blue": 315, "red": 296},
+  {"n": 10, "par": 5, "hcp": 12, "white": 506, "yellow": 470, "blue": 452, "red": 422},
+  {"n": 11, "par": 4, "hcp": 10, "white": 328, "yellow": 310, "blue": 296, "red": 279},
+  {"n": 12, "par": 3, "hcp": 16, "white": 189, "yellow": 166, "blue": 148, "red": 140},
+  {"n": 13, "par": 5, "hcp": 14, "white": 462, "yellow": 450, "blue": 405, "red": 342},
+  {"n": 14, "par": 4, "hcp": 4, "white": 384, "yellow": 368, "blue": 349, "red": 293},
+  {"n": 15, "par": 4, "hcp": 8, "white": 383, "yellow": 357, "blue": 330, "red": 309},
+  {"n": 16, "par": 5, "hcp": 2, "white": 515, "yellow": 497, "blue": 480, "red": 423},
+  {"n": 17, "par": 4, "hcp": 6, "white": 393, "yellow": 365, "blue": 350, "red": 327},
+  {"n": 18, "par": 3, "hcp": 18, "white": 198, "yellow": 171, "blue": 143, "red": 128}
+ ]
+}

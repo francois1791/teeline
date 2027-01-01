@@ -1,0 +1,40 @@
+{
+ "parcours": "losone",
+ "nom": "Golf Gerre Losone",
+ "lieu": "Losone (Tessin), Suisse",
+ "site": "https://www.golflosone.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/2b275895-a3a0-45d0-b7a3-6f88f2b1c679",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 14, "white": 460, "yellow": 434, "blue": 408, "red": 375},
+  {"n": 2, "par": 3, "hcp": 18, "white": 125, "yellow": 116, "blue": 109, "red": 97},
+  {"n": 3, "par": 5, "hcp": 6, "white": 519, "yellow": 489, "blue": 449, "red": 429},
+  {"n": 4, "par": 3, "hcp": 12, "white": 153, "yellow": 129, "blue": 115, "red": 109},
+  {"n": 5, "par": 4, "hcp": 4, "white": 338, "yellow": 310, "blue": 292, "red": 270},
+  {"n": 6, "par": 4, "hcp": 10, "white": 434, "yellow": 406, "blue": 382, "red": 357},
+  {"n": 7, "par": 3, "hcp": 8, "white": 177, "yellow": 140, "blue": 130, "red": 114},
+  {"n": 8, "par": 4, "hcp": 16, "white": 312, "yellow": 290, "blue": 273, "red": 255},
+  {"n": 9, "par": 4, "hcp": 2, "white": 413, "yellow": 390, "blue": 361, "red": 340},
+  {"n": 10, "par": 4, "hcp": 9, "white": 356, "yellow": 335, "blue": 319, "red": 297},
+  {"n": 11, "par": 3, "hcp": 15, "white": 141, "yellow": 116, "blue": 100, "red": 94},
+  {"n": 12, "par": 4, "hcp": 13, "white": 309, "yellow": 290, "blue": 274, "red": 256},
+  {"n": 13, "par": 4, "hcp": 1, "white": 434, "yellow": 401, "blue": 381, "red": 354},
+  {"n": 14, "par": 4, "hcp": 5, "white": 411, "yellow": 385, "blue": 358, "red": 341},
+  {"n": 15, "par": 5, "hcp": 11, "white": 526, "yellow": 472, "blue": 446, "red": 418},
+  {"n": 16, "par": 4, "hcp": 7, "white": 410, "yellow": 370, "blue": 345, "red": 323},
+  {"n": 17, "par": 4, "hcp": 17, "white": 323, "yellow": 300, "blue": 281, "red": 263},
+  {"n": 18, "par": 4, "hcp": 3, "white": 409, "yellow": 378, "blue": 355, "red": 337}
+ ]
+}

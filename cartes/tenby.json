@@ -1,0 +1,39 @@
+{
+ "parcours": "tenby",
+ "nom": "Tenby Golf Club",
+ "lieu": "Tenby (Pembrokeshire), Pays de Galles",
+ "site": "https://www.tenbygolf.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20491-tenby-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 426, "yellow": 412, "red": 304},
+  {"n": 2, "par": 4, "hcp": 15, "white": 389, "yellow": 329, "red": 299},
+  {"n": 3, "par": 4, "hcp": 1, "white": 347, "yellow": 346, "red": 314},
+  {"n": 4, "par": 4, "hcp": 7, "white": 381, "yellow": 372, "red": 326},
+  {"n": 5, "par": 4, "hcp": 13, "white": 331, "yellow": 291, "red": 251},
+  {"n": 6, "par": 3, "hcp": 17, "white": 111, "yellow": 111, "red": 108},
+  {"n": 7, "par": 4, "hcp": 3, "white": 381, "yellow": 367, "red": 361},
+  {"n": 8, "par": 4, "hcp": 5, "white": 376, "yellow": 325, "red": 374},
+  {"n": 9, "par": 4, "hcp": 11, "white": 338, "yellow": 308, "red": 264},
+  {"n": 10, "par": 4, "hcp": 2, "white": 384, "yellow": 378, "red": 348},
+  {"n": 11, "par": 4, "hcp": 6, "white": 373, "yellow": 369, "red": 368},
+  {"n": 12, "par": 3, "hcp": 12, "white": 176, "yellow": 138, "red": 115},
+  {"n": 13, "par": 4, "hcp": 14, "white": 269, "yellow": 261, "red": 259},
+  {"n": 14, "par": 5, "hcp": 16, "white": 438, "yellow": 395, "red": 333},
+  {"n": 15, "par": 4, "hcp": 4, "white": 347, "yellow": 319, "red": 305},
+  {"n": 16, "par": 5, "hcp": 8, "white": 402, "yellow": 347, "red": 347},
+  {"n": 17, "par": 3, "hcp": 18, "white": 156, "yellow": 122, "red": 122},
+  {"n": 18, "par": 4, "hcp": 10, "white": 347, "yellow": 342, "red": 340}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "lenzerheide",
+ "nom": "Golfclub Lenzerheide",
+ "lieu": "Lenzerheide (Grisons), Suisse",
+ "site": "https://www.golflenzerheide.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golflenzerheide.ch/wp-content/uploads/2024/04/24-Scorekarte-web.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 362, "yellow": 356, "blue": 356, "red": 307},
+  {"n": 2, "par": 3, "hcp": 9, "white": 162, "yellow": 152, "blue": 152, "red": 141},
+  {"n": 3, "par": 4, "hcp": 1, "white": 409, "yellow": 387, "blue": 376, "red": 321},
+  {"n": 4, "par": 3, "hcp": 11, "white": 155, "yellow": 149, "blue": 114, "red": 109},
+  {"n": 5, "par": 4, "hcp": 17, "white": 262, "yellow": 256, "blue": 235, "red": 205},
+  {"n": 6, "par": 4, "hcp": 13, "white": 256, "yellow": 250, "blue": 250, "red": 231},
+  {"n": 7, "par": 5, "hcp": 15, "white": 419, "yellow": 412, "blue": 406, "red": 376},
+  {"n": 8, "par": 3, "hcp": 5, "white": 176, "yellow": 164, "blue": 158, "red": 145},
+  {"n": 9, "par": 3, "hcp": 7, "white": 160, "yellow": 160, "blue": 160, "red": 153},
+  {"n": 10, "par": 5, "hcp": 10, "white": 457, "yellow": 449, "blue": 449, "red": 408},
+  {"n": 11, "par": 4, "hcp": 18, "white": 254, "yellow": 246, "blue": 205, "red": 205},
+  {"n": 12, "par": 3, "hcp": 8, "white": 162, "yellow": 152, "blue": 147, "red": 134},
+  {"n": 13, "par": 4, "hcp": 2, "white": 363, "yellow": 355, "blue": 319, "red": 314},
+  {"n": 14, "par": 3, "hcp": 14, "white": 150, "yellow": 135, "blue": 125, "red": 110},
+  {"n": 15, "par": 5, "hcp": 4, "white": 424, "yellow": 417, "blue": 372, "red": 372},
+  {"n": 16, "par": 4, "hcp": 6, "white": 386, "yellow": 361, "blue": 313, "red": 305},
+  {"n": 17, "par": 5, "hcp": 12, "white": 482, "yellow": 473, "blue": 410, "red": 405},
+  {"n": 18, "par": 3, "hcp": 16, "white": 141, "yellow": 141, "blue": 135, "red": 128}
+ ]
+}

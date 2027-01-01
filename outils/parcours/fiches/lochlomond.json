@@ -1,0 +1,40 @@
+{
+ "id": "lochlomond",
+ "nom": "Loch Lomond Golf Club",
+ "club_court": "Loch Lomond",
+ "court": "Loch Lomond",
+ "ville": "Luss",
+ "zone": "Argyll and Bute",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfLochlomond",
+ "osm": {
+  "fichier": "loch-lomond-golf-course-w1464863348.osm",
+  "way": "1464863348"
+ },
+ "trous": {
+  "1": "1587099107",
+  "2": "1587104801",
+  "3": "1587104802",
+  "4": "1587104803",
+  "5": "1587104804",
+  "6": "1587104805",
+  "7": "1587104806",
+  "8": "1587104807",
+  "9": "1587104808",
+  "10": "1587104809",
+  "11": "1587104810",
+  "12": "1587104811",
+  "13": "1587104812",
+  "14": "1587104813",
+  "15": "1587104814",
+  "16": "1587104815",
+  "17": "1587104816",
+  "18": "1587104817"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441436655555",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

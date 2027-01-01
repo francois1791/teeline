@@ -1,0 +1,40 @@
+{
+ "parcours": "machrie",
+ "nom": "The Machrie Golf Links",
+ "lieu": "Port Ellen (Islay), Écosse",
+ "site": "https://another.place/the-machrie/golf",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17128-machrie-hotel-and-golf-links/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "orange": 386, "blue": 356, "white": 329, "yellow": 287},
+  {"n": 2, "par": 5, "hcp": 10, "orange": 487, "blue": 467, "white": 423, "yellow": 404},
+  {"n": 3, "par": 3, "hcp": 14, "orange": 203, "blue": 159, "white": 143, "yellow": 120},
+  {"n": 4, "par": 4, "hcp": 6, "orange": 346, "blue": 341, "white": 294, "yellow": 281},
+  {"n": 5, "par": 4, "hcp": 2, "orange": 410, "blue": 362, "white": 334, "yellow": 263},
+  {"n": 6, "par": 4, "hcp": 12, "orange": 390, "blue": 332, "white": 324, "yellow": 262},
+  {"n": 7, "par": 4, "hcp": 18, "orange": 301, "blue": 277, "white": 262, "yellow": 221},
+  {"n": 8, "par": 4, "hcp": 4, "orange": 360, "blue": 316, "white": 310, "yellow": 274},
+  {"n": 9, "par": 3, "hcp": 16, "orange": 131, "blue": 126, "white": 104, "yellow": 89},
+  {"n": 10, "par": 4, "hcp": 5, "orange": 432, "blue": 390, "white": 349, "yellow": 304},
+  {"n": 11, "par": 4, "hcp": 13, "orange": 294, "blue": 258, "white": 230, "yellow": 187},
+  {"n": 12, "par": 5, "hcp": 17, "orange": 534, "blue": 453, "white": 422, "yellow": 370},
+  {"n": 13, "par": 4, "hcp": 1, "orange": 417, "blue": 411, "white": 387, "yellow": 361},
+  {"n": 14, "par": 3, "hcp": 15, "orange": 160, "blue": 138, "white": 130, "yellow": 89},
+  {"n": 15, "par": 4, "hcp": 9, "orange": 348, "blue": 318, "white": 288, "yellow": 194},
+  {"n": 16, "par": 4, "hcp": 3, "orange": 424, "blue": 406, "white": 382, "yellow": 355},
+  {"n": 17, "par": 4, "hcp": 7, "orange": 313, "blue": 289, "white": 282, "yellow": 224},
+  {"n": 18, "par": 5, "hcp": 11, "orange": 487, "blue": 453, "white": 447, "yellow": 365}
+ ]
+}

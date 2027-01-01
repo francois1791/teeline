@@ -1,0 +1,39 @@
+{
+ "id": "westendorf",
+ "nom": "Golfclub Kitzbüheler Alpen Westendorf",
+ "club_court": "Westendorf",
+ "court": "Westendorf",
+ "ville": "Westendorf",
+ "zone": "Tyrol",
+ "pays": "Autriche",
+ "region": "Tyrol",
+ "cle": "golfWestendorf",
+ "osm": {
+  "fichier": "golfplatz-kitzbuheler-alpen-westendorf-r3216168.osm",
+  "rel": "3216168"
+ },
+ "trous": {
+  "1": "484750570",
+  "2": "484750569",
+  "3": "484750572",
+  "4": "484750576",
+  "5": "484750579",
+  "6": "1426565616",
+  "7": "1426565619",
+  "8": "1426565607",
+  "9": "1426565642",
+  "10": "1426565636",
+  "11": "1426565632",
+  "12": "1426406273",
+  "13": "1426409335",
+  "14": "1426409330",
+  "15": "1426565584",
+  "16": "1426406265",
+  "17": "1426565592",
+  "18": "1426565601"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43533420691"
+}

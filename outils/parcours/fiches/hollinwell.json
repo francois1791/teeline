@@ -1,0 +1,40 @@
+{
+ "id": "hollinwell",
+ "nom": "Notts Golf Club",
+ "parcours": "Hollinwell",
+ "club_court": "Notts Hollinwell",
+ "court": "Notts (Hollinwell)",
+ "ville": "Kirkby-in-Ashfield",
+ "zone": "Nottinghamshire",
+ "pays": "Angleterre",
+ "region": "Midlands de l'Est",
+ "cle": "golfHollinwell",
+ "osm": {
+  "fichier": "hollinwell-w261632579.osm",
+  "way": "261632579"
+ },
+ "trous": {
+  "1": "831334661",
+  "2": "831341559",
+  "3": "831858361",
+  "4": "929176604",
+  "5": "831867611",
+  "6": "831873376",
+  "7": "832266512",
+  "8": "832285923",
+  "9": "832285941",
+  "10": "832308230",
+  "11": "832308249",
+  "12": "832308255",
+  "13": "832311041",
+  "14": "832314372",
+  "15": "832318255",
+  "16": "832633390",
+  "17": "832591218",
+  "18": "832599951"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441623753225"
+}

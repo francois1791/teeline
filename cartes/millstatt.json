@@ -1,0 +1,40 @@
+{
+ "parcours": "millstatt",
+ "nom": "Golfclub Millstätter See",
+ "lieu": "Millstatt (Carinthie), Autriche",
+ "site": "https://www.golf-millstatt.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25299-millstatter-see-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 349, "yellow": 328, "blue": 328, "red": 307},
+  {"n": 2, "par": 4, "hcp": 8, "white": 310, "yellow": 283, "blue": 283, "red": 246},
+  {"n": 3, "par": 3, "hcp": 18, "white": 187, "yellow": 164, "blue": 164, "red": 145},
+  {"n": 4, "par": 4, "hcp": 6, "white": 327, "yellow": 327, "blue": 303, "red": 303},
+  {"n": 5, "par": 4, "hcp": 10, "white": 310, "yellow": 302, "blue": 302, "red": 281},
+  {"n": 6, "par": 5, "hcp": 2, "white": 530, "yellow": 495, "blue": 482, "red": 442},
+  {"n": 7, "par": 3, "hcp": 16, "white": 153, "yellow": 137, "blue": 137, "red": 116},
+  {"n": 8, "par": 5, "hcp": 4, "white": 495, "yellow": 444, "blue": 444, "red": 418},
+  {"n": 9, "par": 4, "hcp": 12, "white": 308, "yellow": 300, "blue": 258, "red": 236},
+  {"n": 10, "par": 4, "hcp": 15, "white": 322, "yellow": 322, "blue": 286, "red": 286},
+  {"n": 11, "par": 4, "hcp": 9, "white": 294, "yellow": 271, "blue": 231, "red": 231},
+  {"n": 12, "par": 3, "hcp": 17, "white": 180, "yellow": 163, "blue": 150, "red": 137},
+  {"n": 13, "par": 5, "hcp": 1, "white": 486, "yellow": 444, "blue": 444, "red": 411},
+  {"n": 14, "par": 4, "hcp": 5, "white": 379, "yellow": 371, "blue": 336, "red": 336},
+  {"n": 15, "par": 3, "hcp": 13, "white": 197, "yellow": 167, "blue": 148, "red": 108},
+  {"n": 16, "par": 4, "hcp": 7, "white": 304, "yellow": 265, "blue": 250, "red": 232},
+  {"n": 17, "par": 5, "hcp": 3, "white": 452, "yellow": 427, "blue": 399, "red": 377},
+  {"n": 18, "par": 4, "hcp": 11, "white": 238, "yellow": 238, "blue": 227, "red": 227}
+ ]
+}

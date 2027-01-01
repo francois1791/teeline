@@ -1,0 +1,39 @@
+{
+ "parcours": "machynys",
+ "nom": "Machynys Golf Club",
+ "lieu": "Llanelli (Carmarthenshire), Pays de Galles",
+ "site": "https://www.machynys.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/19937-machynys-peninsula-golf-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 356, "yellow": 337, "red": 273},
+  {"n": 2, "par": 3, "hcp": 13, "white": 174, "yellow": 142, "red": 123},
+  {"n": 3, "par": 5, "hcp": 3, "white": 520, "yellow": 497, "red": 429},
+  {"n": 4, "par": 4, "hcp": 5, "white": 399, "yellow": 376, "red": 296},
+  {"n": 5, "par": 4, "hcp": 11, "white": 358, "yellow": 304, "red": 262},
+  {"n": 6, "par": 5, "hcp": 7, "white": 498, "yellow": 445, "red": 439},
+  {"n": 7, "par": 3, "hcp": 17, "white": 203, "yellow": 164, "red": 146},
+  {"n": 8, "par": 4, "hcp": 1, "white": 405, "yellow": 341, "red": 328},
+  {"n": 9, "par": 4, "hcp": 15, "white": 370, "yellow": 329, "red": 290},
+  {"n": 10, "par": 4, "hcp": 8, "white": 375, "yellow": 345, "red": 323},
+  {"n": 11, "par": 3, "hcp": 16, "white": 180, "yellow": 152, "red": 117},
+  {"n": 12, "par": 4, "hcp": 6, "white": 401, "yellow": 390, "red": 341},
+  {"n": 13, "par": 5, "hcp": 14, "white": 487, "yellow": 446, "red": 416},
+  {"n": 14, "par": 4, "hcp": 10, "white": 337, "yellow": 302, "red": 261},
+  {"n": 15, "par": 4, "hcp": 4, "white": 391, "yellow": 353, "red": 311},
+  {"n": 16, "par": 4, "hcp": 2, "white": 412, "yellow": 376, "red": 342},
+  {"n": 17, "par": 3, "hcp": 18, "white": 172, "yellow": 143, "red": 109},
+  {"n": 18, "par": 5, "hcp": 12, "white": 472, "yellow": 440, "red": 418}
+ ]
+}

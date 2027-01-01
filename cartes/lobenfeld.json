@@ -1,0 +1,40 @@
+{
+ "parcours": "lobenfeld",
+ "nom": "Golfclub Heidelberg-Lobenfeld",
+ "lieu": "Lobbach (Bade-Wurtemberg), Allemagne",
+ "site": "https://www.gchl.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://allsquaregolf.com/golf-courses/germany/golf-club-heidelberg-lobenfeld-ev",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 418, "yellow": 367, "blue": 351, "red": 338},
+  {"n": 2, "par": 4, "hcp": 11, "white": 298, "yellow": 295, "blue": 277, "red": 272},
+  {"n": 3, "par": 3, "hcp": 17, "white": 190, "yellow": 166, "blue": 166, "red": 141},
+  {"n": 4, "par": 5, "hcp": 5, "white": 501, "yellow": 501, "blue": 465, "red": 457},
+  {"n": 5, "par": 4, "hcp": 1, "white": 407, "yellow": 399, "blue": 350, "red": 325},
+  {"n": 6, "par": 4, "hcp": 9, "white": 378, "yellow": 347, "blue": 338, "red": 299},
+  {"n": 7, "par": 3, "hcp": 15, "white": 170, "yellow": 170, "blue": 159, "red": 148},
+  {"n": 8, "par": 5, "hcp": 7, "white": 519, "yellow": 519, "blue": 443, "red": 443},
+  {"n": 9, "par": 3, "hcp": 13, "white": 183, "yellow": 163, "blue": 149, "red": 126},
+  {"n": 10, "par": 4, "hcp": 4, "white": 360, "yellow": 360, "blue": 352, "red": 317},
+  {"n": 11, "par": 3, "hcp": 18, "white": 121, "yellow": 121, "blue": 113, "red": 101},
+  {"n": 12, "par": 4, "hcp": 10, "white": 338, "yellow": 338, "blue": 328, "red": 269},
+  {"n": 13, "par": 5, "hcp": 6, "white": 492, "yellow": 482, "blue": 440, "red": 440},
+  {"n": 14, "par": 4, "hcp": 16, "white": 253, "yellow": 253, "blue": 243, "red": 234},
+  {"n": 15, "par": 5, "hcp": 14, "white": 486, "yellow": 459, "blue": 407, "red": 364},
+  {"n": 16, "par": 3, "hcp": 12, "white": 206, "yellow": 173, "blue": 161, "red": 150},
+  {"n": 17, "par": 5, "hcp": 8, "white": 509, "yellow": 461, "blue": 450, "red": 403},
+  {"n": 18, "par": 4, "hcp": 2, "white": 421, "yellow": 383, "blue": 348, "red": 301}
+ ]
+}

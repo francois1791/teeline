@@ -1,0 +1,40 @@
+{
+ "parcours": "westsussex",
+ "nom": "West Sussex Golf Club",
+ "lieu": "Pulborough (Sussex de l'Ouest), Angleterre",
+ "site": "https://www.westsussexgolf.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34484-west-sussex-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 16, "blue": 446, "white": 446, "yellow": 420, "red": 396},
+  {"n": 2, "par": 4, "hcp": 6, "blue": 375, "white": 375, "yellow": 364, "red": 370},
+  {"n": 3, "par": 4, "hcp": 12, "blue": 333, "white": 333, "yellow": 320, "red": 294},
+  {"n": 4, "par": 4, "hcp": 4, "blue": 357, "white": 357, "yellow": 318, "red": 310},
+  {"n": 5, "par": 3, "hcp": 18, "blue": 144, "white": 144, "yellow": 126, "red": 123},
+  {"n": 6, "par": 3, "hcp": 8, "blue": 203, "white": 203, "yellow": 192, "red": 182},
+  {"n": 7, "par": 4, "hcp": 2, "blue": 402, "white": 402, "yellow": 390, "red": 358},
+  {"n": 8, "par": 3, "hcp": 10, "blue": 167, "white": 167, "yellow": 155, "red": 129},
+  {"n": 9, "par": 4, "hcp": 14, "blue": 345, "white": 345, "yellow": 321, "red": 260},
+  {"n": 10, "par": 4, "hcp": 9, "blue": 360, "white": 360, "yellow": 352, "red": 347},
+  {"n": 11, "par": 4, "hcp": 1, "blue": 410, "white": 410, "yellow": 396, "red": 387},
+  {"n": 12, "par": 3, "hcp": 13, "blue": 202, "white": 202, "yellow": 182, "red": 145},
+  {"n": 13, "par": 4, "hcp": 7, "blue": 346, "white": 346, "yellow": 330, "red": 314},
+  {"n": 14, "par": 4, "hcp": 3, "blue": 417, "white": 394, "yellow": 382, "red": 359},
+  {"n": 15, "par": 3, "hcp": 17, "blue": 133, "white": 133, "yellow": 116, "red": 109},
+  {"n": 16, "par": 4, "hcp": 15, "blue": 333, "white": 333, "yellow": 323, "red": 320},
+  {"n": 17, "par": 4, "hcp": 5, "blue": 420, "white": 401, "yellow": 394, "red": 358},
+  {"n": 18, "par": 4, "hcp": 11, "blue": 400, "white": 379, "yellow": 369, "red": 358}
+ ]
+}

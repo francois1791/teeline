@@ -1,0 +1,40 @@
+{
+ "id": "mieming",
+ "nom": "Golfpark Mieminger Plateau",
+ "parcours": "Championship",
+ "club_court": "Mieminger Plateau",
+ "court": "Mieminger Plateau",
+ "ville": "Mieming",
+ "zone": "Tyrol",
+ "pays": "Autriche",
+ "region": "Tyrol",
+ "cle": "golfMieming",
+ "osm": {
+  "fichier": "golfpark-mieminger-plateau-r2093421.osm",
+  "rel": "2093421"
+ },
+ "trous": {
+  "1": "1427039828",
+  "2": "1427039842",
+  "3": "1427039855",
+  "4": "1427039865",
+  "5": "1427039877",
+  "6": "1427039891",
+  "7": "1427039904",
+  "8": "1427039917",
+  "9": "1427039926",
+  "10": "1427070999",
+  "11": "1427071009",
+  "12": "1427071020",
+  "13": "1427071032",
+  "14": "1427071044",
+  "15": "1427071053",
+  "16": "1427071061",
+  "17": "1427071077",
+  "18": "1427071085"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4352645336"
+}

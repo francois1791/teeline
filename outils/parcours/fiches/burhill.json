@@ -1,0 +1,40 @@
+{
+ "id": "burhill",
+ "nom": "Burhill Golf Club",
+ "parcours": "Old Course",
+ "club_court": "Burhill",
+ "court": "Burhill",
+ "ville": "Walton-on-Thames",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfBurhill",
+ "osm": {
+  "fichier": "burhill-golf-club-w249653314.osm",
+  "way": "249653314"
+ },
+ "trous": {
+  "1": "686211440",
+  "2": "686268439",
+  "3": "686268431",
+  "4": "686268423",
+  "5": "686211443",
+  "6": "686268419",
+  "7": "686211446",
+  "8": "686211447",
+  "9": "686211450",
+  "10": "686211451",
+  "11": "686211455",
+  "12": "686211456",
+  "13": "686268404",
+  "14": "686268416",
+  "15": "686268413",
+  "16": "686261215",
+  "17": "686268405",
+  "18": "686268410"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441932227345"
+}

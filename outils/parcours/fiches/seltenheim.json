@@ -1,0 +1,41 @@
+{
+ "id": "seltenheim",
+ "nom": "Golfclub Klagenfurt-Seltenheim",
+ "parcours": "Championship",
+ "club_court": "Klagenfurt-Seltenheim",
+ "court": "Klagenfurt-Seltenheim",
+ "ville": "Klagenfurt",
+ "zone": "Carinthie",
+ "pays": "Autriche",
+ "region": "Carinthie",
+ "cle": "golfSeltenheim",
+ "osm": {
+  "fichier": "golfanlage-klagenfurt-seltenheim-r3317006.osm",
+  "rel": "3317006"
+ },
+ "trous": {
+  "1": "612166306",
+  "2": "1304438228",
+  "3": "1304438227",
+  "4": "1304438226",
+  "5": "1304438223",
+  "6": "1304438222",
+  "7": "1304438221",
+  "8": "1304438220",
+  "9": "1304438219",
+  "10": "1304438218",
+  "11": "1304438217",
+  "12": "1304438216",
+  "13": "1247517703",
+  "14": "1304438215",
+  "15": "1304438214",
+  "16": "1304438213",
+  "17": "1304438212",
+  "18": "1304438211"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4346340223",
+ "note_carte": "Sur place, les départs bleus de cette carte sont noirs."
+}

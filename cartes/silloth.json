@@ -1,0 +1,40 @@
+{
+ "parcours": "silloth",
+ "nom": "Silloth on Solway Golf Club",
+ "lieu": "Silloth (Cumbria), Angleterre",
+ "site": "https://www.sillothgolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34054-silloth-on-solway-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "blue": 347, "white": 347, "yellow": 339, "red": 336},
+  {"n": 2, "par": 4, "hcp": 18, "blue": 288, "white": 288, "yellow": 284, "red": 227},
+  {"n": 3, "par": 4, "hcp": 6, "blue": 339, "white": 322, "yellow": 322, "red": 315},
+  {"n": 4, "par": 4, "hcp": 12, "blue": 340, "white": 340, "yellow": 313, "red": 295},
+  {"n": 5, "par": 5, "hcp": 4, "blue": 511, "white": 478, "yellow": 456, "red": 419},
+  {"n": 6, "par": 3, "hcp": 16, "blue": 184, "white": 166, "yellow": 157, "red": 148},
+  {"n": 7, "par": 4, "hcp": 2, "blue": 379, "white": 364, "yellow": 332, "red": 323},
+  {"n": 8, "par": 4, "hcp": 8, "blue": 339, "white": 339, "yellow": 318, "red": 313},
+  {"n": 9, "par": 3, "hcp": 14, "blue": 130, "white": 120, "yellow": 111, "red": 101},
+  {"n": 10, "par": 4, "hcp": 13, "blue": 291, "white": 282, "yellow": 259, "red": 246},
+  {"n": 11, "par": 4, "hcp": 3, "blue": 376, "white": 376, "yellow": 368, "red": 364},
+  {"n": 12, "par": 3, "hcp": 11, "blue": 185, "white": 183, "yellow": 175, "red": 169},
+  {"n": 13, "par": 5, "hcp": 1, "blue": 467, "white": 428, "yellow": 411, "red": 401},
+  {"n": 14, "par": 5, "hcp": 17, "blue": 464, "white": 432, "yellow": 422, "red": 390},
+  {"n": 15, "par": 4, "hcp": 5, "blue": 391, "white": 381, "yellow": 357, "red": 352},
+  {"n": 16, "par": 3, "hcp": 9, "blue": 183, "white": 165, "yellow": 155, "red": 131},
+  {"n": 17, "par": 5, "hcp": 15, "blue": 457, "white": 453, "yellow": 446, "red": 424},
+  {"n": 18, "par": 4, "hcp": 7, "blue": 401, "white": 396, "yellow": 390, "red": 355}
+ ]
+}
