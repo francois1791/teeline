@@ -737,7 +737,7 @@ TeeL.dico('it', {
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'I colpi arrivano uno a uno sulla riga del loro bastone. Le barre crescono e le distanze si fanno più precise.',
 'Statistiques': 'Statistiche',
 'Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.': 'Ogni colpo segnato trova il suo posto: i tee shot sulla buca, gli approcci sul green.',
-'Touche un coup pour choisir son club : tes distances se précisent à chaque partie. Plus tu joues, plus les statistiques en disent.': 'Tocca un colpo per scegliere il bastone: le tue distanze si fanno più precise a ogni giro. Più giochi, più le statistiche ti dicono.',
+'Touche un coup pour choisir son club ; sur le green, le putter se note seul. Tes distances se précisent à chaque partie.': 'Tocca un colpo per scegliere il bastone; sul green, il putter si segna da solo. Le tue distanze si fanno più precise a ogni giro.',
 'Pas encore de partie ? « Voir un exemple » remplit la page au hasard.': 'Ancora nessun giro? «Vedi un esempio» riempie la pagina a caso.',
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Tutti i campi dell’app appaiono sulla mappa d’Europa, poi la vista scende fino a te: i tre più vicini vanno in cima alla lista.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Si scelgono nove buche, poi i tee gialli, e «Inizia» avvia il giro.',
