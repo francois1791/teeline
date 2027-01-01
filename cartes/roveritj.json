@@ -1,0 +1,40 @@
+{
+ "parcours": "roveritj",
+ "nom": "Royal Park I Roveri (Trent Jones (Allianz Course))",
+ "lieu": "Fiano (Piémont), Italie",
+ "site": "https://www.royalparkgolf.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.royalparkgolf.it/allianz-course-trent-jones-sr/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 368, "yellow": 342, "blue": 323, "red": 304},
+  {"n": 2, "par": 4, "hcp": 6, "white": 375, "yellow": 350, "blue": 325, "red": 315},
+  {"n": 3, "par": 4, "hcp": 4, "white": 414, "yellow": 391, "blue": 343, "red": 326},
+  {"n": 4, "par": 3, "hcp": 12, "white": 190, "yellow": 175, "blue": 161, "red": 144},
+  {"n": 5, "par": 5, "hcp": 2, "white": 557, "yellow": 520, "blue": 496, "red": 474},
+  {"n": 6, "par": 3, "hcp": 18, "white": 144, "yellow": 144, "blue": 123, "red": 104},
+  {"n": 7, "par": 4, "hcp": 14, "white": 347, "yellow": 327, "blue": 302, "red": 283},
+  {"n": 8, "par": 5, "hcp": 16, "white": 500, "yellow": 467, "blue": 447, "red": 432},
+  {"n": 9, "par": 4, "hcp": 10, "white": 347, "yellow": 330, "blue": 320, "red": 297},
+  {"n": 10, "par": 4, "hcp": 9, "white": 375, "yellow": 351, "blue": 334, "red": 326},
+  {"n": 11, "par": 5, "hcp": 15, "white": 510, "yellow": 500, "blue": 423, "red": 423},
+  {"n": 12, "par": 3, "hcp": 7, "white": 180, "yellow": 160, "blue": 140, "red": 130},
+  {"n": 13, "par": 4, "hcp": 11, "white": 369, "yellow": 354, "blue": 330, "red": 315},
+  {"n": 14, "par": 4, "hcp": 3, "white": 411, "yellow": 381, "blue": 360, "red": 345},
+  {"n": 15, "par": 3, "hcp": 13, "white": 198, "yellow": 184, "blue": 169, "red": 141},
+  {"n": 16, "par": 4, "hcp": 5, "white": 390, "yellow": 364, "blue": 343, "red": 313},
+  {"n": 17, "par": 4, "hcp": 1, "white": 428, "yellow": 410, "blue": 380, "red": 370},
+  {"n": 18, "par": 5, "hcp": 17, "white": 479, "yellow": 464, "blue": 444, "red": 429}
+ ]
+}

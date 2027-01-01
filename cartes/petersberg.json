@@ -1,0 +1,38 @@
+{
+ "parcours": "petersberg",
+ "nom": "Golf Club Petersberg",
+ "lieu": "Deutschnofen (Haut-Adige), Italie",
+ "site": "https://golfclubpetersberg.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golfclubpetersberg.it/18-lochplatz/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "yellow": 305, "red": 270},
+  {"n": 2, "par": 4, "hcp": 7, "yellow": 316, "red": 281},
+  {"n": 3, "par": 5, "hcp": 9, "yellow": 458, "red": 402},
+  {"n": 4, "par": 4, "hcp": 11, "yellow": 261, "red": 238},
+  {"n": 5, "par": 4, "hcp": 1, "yellow": 315, "red": 288},
+  {"n": 6, "par": 4, "hcp": 5, "yellow": 298, "red": 271},
+  {"n": 7, "par": 4, "hcp": 3, "yellow": 426, "red": 368},
+  {"n": 8, "par": 3, "hcp": 17, "yellow": 140, "red": 122},
+  {"n": 9, "par": 4, "hcp": 13, "yellow": 307, "red": 264},
+  {"n": 10, "par": 3, "hcp": 18, "yellow": 144, "red": 134},
+  {"n": 11, "par": 5, "hcp": 2, "yellow": 476, "red": 424},
+  {"n": 12, "par": 3, "hcp": 12, "yellow": 166, "red": 150},
+  {"n": 13, "par": 4, "hcp": 10, "yellow": 273, "red": 239},
+  {"n": 14, "par": 4, "hcp": 14, "yellow": 262, "red": 226},
+  {"n": 15, "par": 5, "hcp": 6, "yellow": 467, "red": 405},
+  {"n": 16, "par": 4, "hcp": 16, "yellow": 282, "red": 260},
+  {"n": 17, "par": 3, "hcp": 8, "yellow": 136, "red": 130},
+  {"n": 18, "par": 4, "hcp": 4, "yellow": 339, "red": 282}
+ ]
+}
