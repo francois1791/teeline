@@ -1,0 +1,41 @@
+{
+ "parcours": "trehoje",
+ "nom": "Trehøje Golfklub",
+ "lieu": "Vildbjerg (Jutland), Danemark",
+ "site": "https://trehoje-golf.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26127-trehoje-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 360, "yellow": 348, "blue": 325, "red": 315, "orange": 280},
+  {"n": 2, "par": 3, "hcp": 17, "white": 163, "yellow": 147, "blue": 136, "red": 122, "orange": 108},
+  {"n": 3, "par": 4, "hcp": 11, "white": 315, "yellow": 300, "blue": 285, "red": 262, "orange": 228},
+  {"n": 4, "par": 4, "hcp": 3, "white": 370, "yellow": 347, "blue": 330, "red": 318, "orange": 285},
+  {"n": 5, "par": 5, "hcp": 1, "white": 502, "yellow": 487, "blue": 450, "red": 404, "orange": 370},
+  {"n": 6, "par": 4, "hcp": 9, "white": 407, "yellow": 394, "blue": 355, "red": 331, "orange": 305},
+  {"n": 7, "par": 3, "hcp": 15, "white": 174, "yellow": 165, "blue": 154, "red": 145, "orange": 130},
+  {"n": 8, "par": 5, "hcp": 13, "white": 458, "yellow": 443, "blue": 430, "red": 395, "orange": 383},
+  {"n": 9, "par": 4, "hcp": 7, "white": 392, "yellow": 355, "blue": 335, "red": 305, "orange": 295},
+  {"n": 10, "par": 4, "hcp": 4, "white": 342, "yellow": 323, "blue": 300, "red": 283, "orange": 276},
+  {"n": 11, "par": 3, "hcp": 16, "white": 162, "yellow": 151, "blue": 141, "red": 126, "orange": 115},
+  {"n": 12, "par": 4, "hcp": 10, "white": 334, "yellow": 320, "blue": 302, "red": 267, "orange": 240},
+  {"n": 13, "par": 4, "hcp": 12, "white": 376, "yellow": 352, "blue": 313, "red": 286, "orange": 272},
+  {"n": 14, "par": 4, "hcp": 14, "white": 340, "yellow": 329, "blue": 320, "red": 287, "orange": 265},
+  {"n": 15, "par": 5, "hcp": 2, "white": 469, "yellow": 449, "blue": 421, "red": 378, "orange": 371},
+  {"n": 16, "par": 4, "hcp": 8, "white": 358, "yellow": 353, "blue": 337, "red": 317, "orange": 280},
+  {"n": 17, "par": 3, "hcp": 18, "white": 126, "yellow": 120, "blue": 110, "red": 94, "orange": 86},
+  {"n": 18, "par": 5, "hcp": 6, "white": 512, "yellow": 503, "blue": 477, "red": 455, "orange": 427}
+ ]
+}

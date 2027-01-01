@@ -1,0 +1,41 @@
+{
+ "id": "malone",
+ "nom": "Malone Golf Club",
+ "parcours": "Championship Course",
+ "club_court": "Malone",
+ "court": "Malone Championship",
+ "ville": "Belfast",
+ "zone": "County Antrim",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfMalone",
+ "osm": {
+  "fichier": "malone-golf-club-w38652468.osm",
+  "way": "38652468"
+ },
+ "trous": {
+  "1": "1061103674",
+  "2": "1061201424",
+  "3": "1061201425",
+  "4": "1061201423",
+  "5": "1061201434",
+  "6": "1061201448",
+  "7": "1061201457",
+  "8": "1061201465",
+  "9": "1061201475",
+  "10": "1061413926",
+  "11": "1061413937",
+  "12": "1061534686",
+  "13": "1061456189",
+  "14": "1061456195",
+  "15": "1061456217",
+  "16": "1061456218",
+  "17": "1061456228",
+  "18": "1061534685"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442890612758",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

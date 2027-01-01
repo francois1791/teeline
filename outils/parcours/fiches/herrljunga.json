@@ -1,0 +1,39 @@
+{
+ "id": "herrljunga",
+ "nom": "Herrljunga Golfklubb",
+ "club_court": "Herrljunga",
+ "court": "Herrljunga",
+ "ville": "Herrljunga",
+ "zone": "Västergötland",
+ "pays": "Suède",
+ "region": "Västergötland",
+ "cle": "golfHerrljunga",
+ "osm": {
+  "fichier": "herrljunga-golfklubb-r5374206.osm",
+  "rel": "5374206"
+ },
+ "trous": {
+  "1": "614473287",
+  "2": "614473285",
+  "3": "614473284",
+  "4": "614473286",
+  "5": "614473291",
+  "6": "614479480",
+  "7": "614482441",
+  "8": "614482451",
+  "9": "614482462",
+  "10": "614502078",
+  "11": "614502087",
+  "12": "614502094",
+  "13": "614502102",
+  "14": "614502113",
+  "15": "614502122",
+  "16": "614502132",
+  "17": "614502141",
+  "18": "614502153"
+ },
+ "relief": "se",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4651323910"
+}

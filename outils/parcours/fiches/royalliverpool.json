@@ -1,0 +1,39 @@
+{
+ "id": "royalliverpool",
+ "nom": "Royal Liverpool Golf Club",
+ "club_court": "Royal Liverpool",
+ "court": "Royal Liverpool",
+ "ville": "Hoylake",
+ "zone": "Merseyside",
+ "pays": "Angleterre",
+ "region": "Nord-Ouest de l'Angleterre",
+ "cle": "golfRoyalliverpool",
+ "osm": {
+  "fichier": "royal-liverpool-golf-course-w155010530.osm",
+  "way": "155010530"
+ },
+ "trous": {
+  "1": "689011968",
+  "2": "689011969",
+  "3": "689011970",
+  "4": "689011971",
+  "5": "689011972",
+  "6": "689011959",
+  "7": "689011958",
+  "8": "689011955",
+  "9": "689011956",
+  "10": "689011957",
+  "11": "689011960",
+  "12": "689011961",
+  "13": "689011963",
+  "14": "689011964",
+  "15": "689011962",
+  "16": "689011965",
+  "17": "689011966",
+  "18": "689011967"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441516323101"
+}

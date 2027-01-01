@@ -1,0 +1,40 @@
+{
+ "id": "dundonaldlinks",
+ "nom": "Dundonald Links",
+ "club_court": "Dundonald Links",
+ "court": "Dundonald Links",
+ "ville": "Gailes (Irvine)",
+ "zone": "Ayrshire",
+ "pays": "Écosse",
+ "region": "Strathclyde",
+ "cle": "golfDundonaldlinks",
+ "osm": {
+  "fichier": "dundonald-links-w41275226.osm",
+  "way": "41275226"
+ },
+ "trous": {
+  "1": "1170967259",
+  "2": "1170971907",
+  "3": "1171254992",
+  "4": "1171257446",
+  "5": "1171262813",
+  "6": "1171269269",
+  "7": "1171282327",
+  "8": "1171286261",
+  "9": "1171288661",
+  "10": "1171294631",
+  "11": "1171299299",
+  "12": "1171303731",
+  "13": "1171307061",
+  "14": "1171309895",
+  "15": "1171313024",
+  "16": "1171315355",
+  "17": "1171316482",
+  "18": "1171319327"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441294314000",
+ "principal": "white"
+}

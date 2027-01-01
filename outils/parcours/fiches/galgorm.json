@@ -1,0 +1,40 @@
+{
+ "id": "galgorm",
+ "nom": "Galgorm Castle Golf Club",
+ "club_court": "Galgorm Castle",
+ "court": "Galgorm Castle",
+ "ville": "Ballymena",
+ "zone": "County Antrim",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfGalgorm",
+ "osm": {
+  "fichier": "galgorm-castle-golf-club-w1062734778.osm",
+  "way": "1062734778"
+ },
+ "trous": {
+  "1": "1031139353",
+  "2": "1031139355",
+  "3": "1031144736",
+  "4": "1031147056",
+  "5": "1032517495",
+  "6": "1032529507",
+  "7": "1032529516",
+  "8": "1032529526",
+  "9": "1032558611",
+  "10": "1032558620",
+  "11": "1032558628",
+  "12": "1032558639",
+  "13": "1032595177",
+  "14": "1032595184",
+  "15": "1032609243",
+  "16": "1032609251",
+  "17": "1032609259",
+  "18": "1032609271"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442825646161",
+ "note_carte": "Sur place, les départs portent un nom : bleu = Navy, blanc = Gold, jaune = Silver, rouge = Bronze."
+}

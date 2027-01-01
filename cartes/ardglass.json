@@ -1,0 +1,39 @@
+{
+ "parcours": "ardglass",
+ "nom": "Ardglass Golf Club",
+ "lieu": "Ardglass (County Down), Irlande du Nord",
+ "site": "https://www.ardglassgolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/northern-ireland/ardglass-golf-club",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 306, "yellow": 267, "red": 221},
+  {"n": 2, "par": 3, "hcp": 14, "white": 153, "yellow": 158, "red": 131},
+  {"n": 3, "par": 4, "hcp": 16, "white": 305, "yellow": 246, "red": 268},
+  {"n": 4, "par": 4, "hcp": 6, "white": 343, "yellow": 321, "red": 298},
+  {"n": 5, "par": 3, "hcp": 18, "white": 138, "yellow": 123, "red": 126},
+  {"n": 6, "par": 4, "hcp": 4, "white": 379, "yellow": 360, "red": 297},
+  {"n": 7, "par": 3, "hcp": 12, "white": 200, "yellow": 187, "red": 165},
+  {"n": 8, "par": 4, "hcp": 2, "white": 401, "yellow": 393, "red": 361},
+  {"n": 9, "par": 5, "hcp": 8, "white": 482, "yellow": 460, "red": 398},
+  {"n": 10, "par": 3, "hcp": 13, "white": 187, "yellow": 166, "red": 144},
+  {"n": 11, "par": 5, "hcp": 3, "white": 446, "yellow": 425, "red": 388},
+  {"n": 12, "par": 3, "hcp": 7, "white": 181, "yellow": 130, "red": 113},
+  {"n": 13, "par": 4, "hcp": 1, "white": 363, "yellow": 339, "red": 304},
+  {"n": 14, "par": 4, "hcp": 11, "white": 366, "yellow": 331, "red": 322},
+  {"n": 15, "par": 5, "hcp": 15, "white": 449, "yellow": 439, "red": 427},
+  {"n": 16, "par": 4, "hcp": 5, "white": 386, "yellow": 351, "red": 283},
+  {"n": 17, "par": 4, "hcp": 9, "white": 330, "yellow": 330, "red": 326},
+  {"n": 18, "par": 4, "hcp": 17, "white": 315, "yellow": 294, "red": 278}
+ ]
+}

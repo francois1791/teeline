@@ -1,0 +1,41 @@
+{
+ "parcours": "ledreborg",
+ "nom": "Ledreborg Palace Golf Club",
+ "lieu": "Lejre (Seeland), Danemark",
+ "site": "https://www.lpgc.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28712-ledreborg-palace-golf/",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 536, "yellow": 510, "blue": 436, "red": 436, "orange": 413},
+  {"n": 2, "par": 3, "hcp": 17, "white": 173, "yellow": 162, "blue": 162, "red": 151, "orange": 122},
+  {"n": 3, "par": 4, "hcp": 1, "white": 393, "yellow": 382, "blue": 353, "red": 301, "orange": 301},
+  {"n": 4, "par": 4, "hcp": 7, "white": 406, "yellow": 378, "blue": 310, "red": 310, "orange": 266},
+  {"n": 5, "par": 4, "hcp": 13, "white": 382, "yellow": 361, "blue": 361, "red": 291, "orange": 247},
+  {"n": 6, "par": 4, "hcp": 11, "white": 381, "yellow": 360, "blue": 318, "red": 318, "orange": 258},
+  {"n": 7, "par": 4, "hcp": 3, "white": 399, "yellow": 377, "blue": 332, "red": 308, "orange": 308},
+  {"n": 8, "par": 5, "hcp": 5, "white": 569, "yellow": 513, "blue": 473, "red": 398, "orange": 398},
+  {"n": 9, "par": 3, "hcp": 15, "white": 182, "yellow": 152, "blue": 152, "red": 127, "orange": 98},
+  {"n": 10, "par": 4, "hcp": 14, "white": 387, "yellow": 367, "blue": 326, "red": 326, "orange": 260},
+  {"n": 11, "par": 3, "hcp": 16, "white": 145, "yellow": 130, "blue": 130, "red": 96, "orange": 96},
+  {"n": 12, "par": 5, "hcp": 2, "white": 490, "yellow": 459, "blue": 425, "red": 342, "orange": 342},
+  {"n": 13, "par": 3, "hcp": 6, "white": 197, "yellow": 181, "blue": 157, "red": 137, "orange": 137},
+  {"n": 14, "par": 4, "hcp": 8, "white": 363, "yellow": 334, "blue": 334, "red": 308, "orange": 264},
+  {"n": 15, "par": 4, "hcp": 4, "white": 449, "yellow": 409, "blue": 409, "red": 278, "orange": 278},
+  {"n": 16, "par": 4, "hcp": 10, "white": 327, "yellow": 309, "blue": 309, "red": 282, "orange": 258},
+  {"n": 17, "par": 3, "hcp": 18, "white": 159, "yellow": 139, "blue": 139, "red": 123, "orange": 103},
+  {"n": 18, "par": 5, "hcp": 12, "white": 596, "yellow": 477, "blue": 477, "red": 412, "orange": 389}
+ ]
+}

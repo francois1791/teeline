@@ -1,0 +1,39 @@
+{
+ "parcours": "mariagerfjord",
+ "nom": "Mariagerfjord Golfklub",
+ "lieu": "Mariager (Jutland), Danemark",
+ "site": "https://mfgk.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28652-mariagerfjord-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "yellow": 261, "blue": 261, "red": 210},
+  {"n": 2, "par": 3, "hcp": 11, "yellow": 157, "blue": 131, "red": 131},
+  {"n": 3, "par": 4, "hcp": 3, "yellow": 398, "blue": 339, "red": 339},
+  {"n": 4, "par": 5, "hcp": 1, "yellow": 482, "blue": 402, "red": 402},
+  {"n": 5, "par": 4, "hcp": 7, "yellow": 329, "blue": 329, "red": 277},
+  {"n": 6, "par": 3, "hcp": 17, "yellow": 125, "blue": 125, "red": 104},
+  {"n": 7, "par": 4, "hcp": 9, "yellow": 307, "blue": 307, "red": 265},
+  {"n": 8, "par": 5, "hcp": 5, "yellow": 470, "blue": 397, "red": 397},
+  {"n": 9, "par": 3, "hcp": 15, "yellow": 145, "blue": 145, "red": 126},
+  {"n": 10, "par": 4, "hcp": 10, "yellow": 372, "blue": 313, "red": 313},
+  {"n": 11, "par": 3, "hcp": 14, "yellow": 165, "blue": 165, "red": 143},
+  {"n": 12, "par": 4, "hcp": 16, "yellow": 284, "blue": 284, "red": 241},
+  {"n": 13, "par": 4, "hcp": 6, "yellow": 337, "blue": 287, "red": 287},
+  {"n": 14, "par": 3, "hcp": 18, "yellow": 99, "blue": 99, "red": 82},
+  {"n": 15, "par": 4, "hcp": 8, "yellow": 352, "blue": 297, "red": 297},
+  {"n": 16, "par": 5, "hcp": 4, "yellow": 446, "blue": 446, "red": 377},
+  {"n": 17, "par": 4, "hcp": 2, "yellow": 378, "blue": 315, "red": 315},
+  {"n": 18, "par": 5, "hcp": 12, "yellow": 480, "blue": 480, "red": 414}
+ ]
+}

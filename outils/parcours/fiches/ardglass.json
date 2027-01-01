@@ -1,0 +1,40 @@
+{
+ "id": "ardglass",
+ "nom": "Ardglass Golf Club",
+ "club_court": "Ardglass",
+ "court": "Ardglass",
+ "ville": "Ardglass",
+ "zone": "County Down",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfArdglass",
+ "osm": {
+  "fichier": "ardglass-golf-club-w793224207.osm",
+  "way": "793224207"
+ },
+ "trous": {
+  "1": "1313582470",
+  "2": "1313582473",
+  "3": "1313586785",
+  "4": "1313587305",
+  "5": "1313587919",
+  "6": "1313589907",
+  "7": "1313591396",
+  "8": "1313592355",
+  "9": "1313592356",
+  "10": "1313592668",
+  "11": "1313843324",
+  "12": "1313843326",
+  "13": "1313843330",
+  "14": "1313843334",
+  "15": "1313843338",
+  "16": "1313843350",
+  "17": "1313843359",
+  "18": "1313582476"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442844841219",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

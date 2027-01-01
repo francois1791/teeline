@@ -1,0 +1,41 @@
+{
+ "parcours": "romeleasen",
+ "nom": "Romeleåsens Golfklubb",
+ "lieu": "Veberöd (Scanie), Suède",
+ "site": "https://www.ragk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37423-romeleasens-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 348, "yellow": 310, "blue": 310, "red": 286, "orange": 230},
+  {"n": 2, "par": 3, "hcp": 18, "white": 153, "yellow": 130, "blue": 130, "red": 120, "orange": 60},
+  {"n": 3, "par": 4, "hcp": 6, "white": 326, "yellow": 311, "blue": 300, "red": 289, "orange": 220},
+  {"n": 4, "par": 5, "hcp": 14, "white": 424, "yellow": 415, "blue": 362, "red": 362, "orange": 310},
+  {"n": 5, "par": 4, "hcp": 16, "white": 281, "yellow": 281, "blue": 262, "red": 262, "orange": 175},
+  {"n": 6, "par": 4, "hcp": 4, "white": 337, "yellow": 325, "blue": 281, "red": 281, "orange": 220},
+  {"n": 7, "par": 5, "hcp": 2, "white": 450, "yellow": 444, "blue": 389, "red": 389, "orange": 340},
+  {"n": 8, "par": 4, "hcp": 10, "white": 341, "yellow": 317, "blue": 317, "red": 287, "orange": 210},
+  {"n": 9, "par": 3, "hcp": 12, "white": 163, "yellow": 148, "blue": 148, "red": 129, "orange": 100},
+  {"n": 10, "par": 4, "hcp": 3, "white": 412, "yellow": 374, "blue": 360, "red": 313, "orange": 250},
+  {"n": 11, "par": 5, "hcp": 11, "white": 489, "yellow": 475, "blue": 429, "red": 389, "orange": 340},
+  {"n": 12, "par": 3, "hcp": 15, "white": 113, "yellow": 98, "blue": 98, "red": 83, "orange": 83},
+  {"n": 13, "par": 4, "hcp": 9, "white": 342, "yellow": 342, "blue": 271, "red": 271, "orange": 230},
+  {"n": 14, "par": 4, "hcp": 7, "white": 390, "yellow": 368, "blue": 328, "red": 328, "orange": 260},
+  {"n": 15, "par": 4, "hcp": 1, "white": 335, "yellow": 318, "blue": 307, "red": 270, "orange": 230},
+  {"n": 16, "par": 4, "hcp": 5, "white": 387, "yellow": 350, "blue": 350, "red": 337, "orange": 250},
+  {"n": 17, "par": 3, "hcp": 17, "white": 142, "yellow": 135, "blue": 135, "red": 121, "orange": 121},
+  {"n": 18, "par": 5, "hcp": 13, "white": 468, "yellow": 458, "blue": 404, "red": 404, "orange": 340}
+ ]
+}

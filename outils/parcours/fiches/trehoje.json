@@ -1,0 +1,40 @@
+{
+ "id": "trehoje",
+ "nom": "Trehøje Golfklub",
+ "club_court": "Trehøje",
+ "court": "Trehøje",
+ "ville": "Vildbjerg",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfTrehoje",
+ "osm": {
+  "fichier": "trehje-golf-w315368499.osm",
+  "way": "315368499"
+ },
+ "trous": {
+  "1": "1564826463",
+  "2": "1564826464",
+  "3": "1564826465",
+  "4": "1564826466",
+  "5": "1564826467",
+  "6": "1564826468",
+  "7": "1564826469",
+  "8": "1564826470",
+  "9": "1564826471",
+  "10": "1564826472",
+  "11": "1564826473",
+  "12": "1564826474",
+  "13": "1564826475",
+  "14": "1564826476",
+  "15": "1564826477",
+  "16": "1564826478",
+  "17": "1564826479",
+  "18": "1564826480"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4597131411",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 59, bleus = 55, rouges = 51, orange = 47."
+}

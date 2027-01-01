@@ -1,0 +1,41 @@
+{
+ "id": "portstewart",
+ "nom": "Portstewart Golf Club",
+ "parcours": "Strand",
+ "club_court": "Portstewart",
+ "court": "Portstewart Strand",
+ "ville": "Portstewart",
+ "zone": "County Londonderry",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfPortstewart",
+ "osm": {
+  "fichier": "the-strand-portstewart-golf-club-w298904954.osm",
+  "way": "298904954"
+ },
+ "trous": {
+  "1": "447240648",
+  "2": "447240649",
+  "3": "447240650",
+  "4": "447240651",
+  "5": "447240652",
+  "6": "447240653",
+  "7": "447240654",
+  "8": "447240655",
+  "9": "447240656",
+  "10": "447240657",
+  "11": "447240658",
+  "12": "447240659",
+  "13": "447240660",
+  "14": "447240661",
+  "15": "447240662",
+  "16": "447240663",
+  "17": "447240664",
+  "18": "447240665"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442870832015",
+ "note_carte": "Sur place, les départs blancs de cette carte sont noirs et les jaunes sont blancs."
+}

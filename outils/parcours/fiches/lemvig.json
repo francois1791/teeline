@@ -1,0 +1,40 @@
+{
+ "id": "lemvig",
+ "nom": "Lemvig Golfklub",
+ "club_court": "Lemvig",
+ "court": "Lemvig",
+ "ville": "Lemvig",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfLemvig",
+ "osm": {
+  "fichier": "lemvig-golfbane-w118489942.osm",
+  "way": "118489942"
+ },
+ "trous": {
+  "1": "1363074695",
+  "2": "1363074697",
+  "3": "1363074704",
+  "4": "1363074708",
+  "5": "1363074721",
+  "6": "1363074726",
+  "7": "1363074732",
+  "8": "1363074739",
+  "9": "1363074746",
+  "10": "1363083575",
+  "11": "1363083580",
+  "12": "1363083584",
+  "13": "1363083588",
+  "14": "1363083594",
+  "15": "1363083598",
+  "16": "1363083606",
+  "17": "1363083609",
+  "18": "1363083614"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4597810920",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 61, jaunes = 59, bleus = 54, rouges = 51."
+}
