@@ -1,0 +1,40 @@
+{
+ "parcours": "mergelhof",
+ "nom": "Golf Club Mergelhof",
+ "lieu": "Gemmenich (Liège), Belgique",
+ "site": "",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23681-mergelhof-golf-club-the-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 323, "yellow": 306, "blue": 279, "red": 255},
+  {"n": 2, "par": 5, "hcp": 1, "white": 486, "yellow": 448, "blue": 401, "red": 391},
+  {"n": 3, "par": 3, "hcp": 15, "white": 195, "yellow": 162, "blue": 152, "red": 145},
+  {"n": 4, "par": 4, "hcp": 9, "white": 309, "yellow": 292, "blue": 285, "red": 263},
+  {"n": 5, "par": 4, "hcp": 5, "white": 384, "yellow": 358, "blue": 351, "red": 335},
+  {"n": 6, "par": 5, "hcp": 3, "white": 494, "yellow": 462, "blue": 443, "red": 434},
+  {"n": 7, "par": 3, "hcp": 13, "white": 158, "yellow": 149, "blue": 143, "red": 130},
+  {"n": 8, "par": 4, "hcp": 17, "white": 328, "yellow": 292, "blue": 264, "red": 243},
+  {"n": 9, "par": 4, "hcp": 7, "white": 343, "yellow": 311, "blue": 279, "red": 267},
+  {"n": 10, "par": 4, "hcp": 14, "white": 285, "yellow": 270, "blue": 250, "red": 240},
+  {"n": 11, "par": 3, "hcp": 12, "white": 141, "yellow": 125, "blue": 102, "red": 97},
+  {"n": 12, "par": 5, "hcp": 2, "white": 484, "yellow": 473, "blue": 441, "red": 409},
+  {"n": 13, "par": 3, "hcp": 16, "white": 134, "yellow": 134, "blue": 115, "red": 115},
+  {"n": 14, "par": 5, "hcp": 4, "white": 540, "yellow": 500, "blue": 450, "red": 425},
+  {"n": 15, "par": 4, "hcp": 8, "white": 325, "yellow": 305, "blue": 275, "red": 255},
+  {"n": 16, "par": 4, "hcp": 18, "white": 300, "yellow": 285, "blue": 265, "red": 250},
+  {"n": 17, "par": 4, "hcp": 6, "white": 410, "yellow": 368, "blue": 368, "red": 326},
+  {"n": 18, "par": 4, "hcp": 10, "white": 340, "yellow": 315, "blue": 295, "red": 280}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "alicante",
+ "nom": "Alicante Golf",
+ "lieu": "Alicante (Communauté valencienne), Espagne",
+ "site": "http://www.alicantegolf.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23196-alicante-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 471, "yellow": 458, "blue": 407, "red": 396},
+  {"n": 2, "par": 4, "hcp": 5, "white": 342, "yellow": 332, "blue": 298, "red": 297},
+  {"n": 3, "par": 3, "hcp": 15, "white": 142, "yellow": 134, "blue": 121, "red": 113},
+  {"n": 4, "par": 5, "hcp": 13, "white": 469, "yellow": 463, "blue": 410, "red": 408},
+  {"n": 5, "par": 4, "hcp": 1, "white": 393, "yellow": 382, "blue": 347, "red": 345},
+  {"n": 6, "par": 3, "hcp": 9, "white": 182, "yellow": 172, "blue": 143, "red": 137},
+  {"n": 7, "par": 4, "hcp": 3, "white": 406, "yellow": 398, "blue": 355, "red": 346},
+  {"n": 8, "par": 3, "hcp": 7, "white": 201, "yellow": 193, "blue": 176, "red": 166},
+  {"n": 9, "par": 5, "hcp": 11, "white": 505, "yellow": 499, "blue": 439, "red": 437},
+  {"n": 10, "par": 5, "hcp": 18, "white": 457, "yellow": 447, "blue": 400, "red": 392},
+  {"n": 11, "par": 4, "hcp": 6, "white": 395, "yellow": 382, "blue": 330, "red": 323},
+  {"n": 12, "par": 3, "hcp": 16, "white": 134, "yellow": 128, "blue": 118, "red": 103},
+  {"n": 13, "par": 4, "hcp": 2, "white": 409, "yellow": 399, "blue": 330, "red": 323},
+  {"n": 14, "par": 5, "hcp": 12, "white": 497, "yellow": 487, "blue": 452, "red": 440},
+  {"n": 15, "par": 3, "hcp": 8, "white": 212, "yellow": 185, "blue": 175, "red": 164},
+  {"n": 16, "par": 5, "hcp": 14, "white": 487, "yellow": 480, "blue": 438, "red": 431},
+  {"n": 17, "par": 3, "hcp": 4, "white": 184, "yellow": 177, "blue": 146, "red": 142},
+  {"n": 18, "par": 4, "hcp": 10, "white": 350, "yellow": 341, "blue": 296, "red": 291}
+ ]
+}

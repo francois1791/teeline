@@ -1,0 +1,41 @@
+{
+ "parcours": "herkenbosche",
+ "nom": "De Herkenbosche",
+ "lieu": "Herkenbosch (Limbourg), Pays-Bas",
+ "site": "https://deherkenbosche.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23596-herkenbosch-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "white": 339, "yellow": 327, "blue": 286, "red": 270, "orange": 216},
+  {"n": 2, "par": 4, "hcp": 12, "white": 304, "yellow": 288, "blue": 258, "red": 250, "orange": 196},
+  {"n": 3, "par": 5, "hcp": 6, "white": 487, "yellow": 449, "blue": 405, "red": 392, "orange": 360},
+  {"n": 4, "par": 3, "hcp": 14, "white": 220, "yellow": 187, "blue": 162, "red": 156, "orange": 113},
+  {"n": 5, "par": 4, "hcp": 2, "white": 422, "yellow": 392, "blue": 347, "red": 334, "orange": 251},
+  {"n": 6, "par": 4, "hcp": 10, "white": 326, "yellow": 314, "blue": 287, "red": 282, "orange": 227},
+  {"n": 7, "par": 3, "hcp": 18, "white": 136, "yellow": 136, "blue": 121, "red": 121, "orange": 111},
+  {"n": 8, "par": 4, "hcp": 4, "white": 376, "yellow": 349, "blue": 308, "red": 304, "orange": 241},
+  {"n": 9, "par": 5, "hcp": 8, "white": 472, "yellow": 435, "blue": 367, "red": 367, "orange": 360},
+  {"n": 10, "par": 4, "hcp": 7, "white": 362, "yellow": 345, "blue": 296, "red": 291, "orange": 239},
+  {"n": 11, "par": 3, "hcp": 13, "white": 156, "yellow": 140, "blue": 131, "red": 131, "orange": 80},
+  {"n": 12, "par": 5, "hcp": 1, "white": 483, "yellow": 468, "blue": 431, "red": 424, "orange": 360},
+  {"n": 13, "par": 4, "hcp": 17, "white": 285, "yellow": 269, "blue": 251, "red": 245, "orange": 220},
+  {"n": 14, "par": 4, "hcp": 11, "white": 388, "yellow": 354, "blue": 305, "red": 298, "orange": 226},
+  {"n": 15, "par": 3, "hcp": 15, "white": 163, "yellow": 149, "blue": 139, "red": 139, "orange": 119},
+  {"n": 16, "par": 4, "hcp": 5, "white": 400, "yellow": 373, "blue": 330, "red": 324, "orange": 282},
+  {"n": 17, "par": 4, "hcp": 3, "white": 348, "yellow": 337, "blue": 294, "red": 286, "orange": 235},
+  {"n": 18, "par": 5, "hcp": 9, "white": 474, "yellow": 446, "blue": 375, "red": 367, "orange": 360}
+ ]
+}

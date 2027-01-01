@@ -1,0 +1,40 @@
+{
+ "parcours": "salgados",
+ "nom": "Salgados Golf Course",
+ "lieu": "Guia (Algarve), Portugal",
+ "site": "https://nauhotels.com/en/golf/salgados-golf",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25157-salgados-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 320, "yellow": 280, "blue": 260, "red": 240},
+  {"n": 2, "par": 5, "hcp": 3, "white": 485, "yellow": 455, "blue": 430, "red": 405},
+  {"n": 3, "par": 3, "hcp": 15, "white": 170, "yellow": 150, "blue": 130, "red": 110},
+  {"n": 4, "par": 4, "hcp": 9, "white": 360, "yellow": 350, "blue": 320, "red": 285},
+  {"n": 5, "par": 4, "hcp": 7, "white": 375, "yellow": 350, "blue": 320, "red": 300},
+  {"n": 6, "par": 5, "hcp": 1, "white": 515, "yellow": 480, "blue": 445, "red": 430},
+  {"n": 7, "par": 4, "hcp": 5, "white": 415, "yellow": 390, "blue": 345, "red": 305},
+  {"n": 8, "par": 3, "hcp": 17, "white": 135, "yellow": 120, "blue": 105, "red": 90},
+  {"n": 9, "par": 4, "hcp": 13, "white": 350, "yellow": 325, "blue": 300, "red": 285},
+  {"n": 10, "par": 4, "hcp": 6, "white": 390, "yellow": 360, "blue": 340, "red": 300},
+  {"n": 11, "par": 4, "hcp": 10, "white": 300, "yellow": 285, "blue": 260, "red": 235},
+  {"n": 12, "par": 3, "hcp": 18, "white": 130, "yellow": 115, "blue": 107, "red": 96},
+  {"n": 13, "par": 4, "hcp": 8, "white": 295, "yellow": 265, "blue": 255, "red": 225},
+  {"n": 14, "par": 5, "hcp": 4, "white": 490, "yellow": 455, "blue": 430, "red": 410},
+  {"n": 15, "par": 5, "hcp": 2, "white": 545, "yellow": 515, "blue": 435, "red": 405},
+  {"n": 16, "par": 4, "hcp": 14, "white": 320, "yellow": 305, "blue": 285, "red": 240},
+  {"n": 17, "par": 3, "hcp": 16, "white": 180, "yellow": 160, "blue": 140, "red": 125},
+  {"n": 18, "par": 4, "hcp": 12, "white": 305, "yellow": 280, "blue": 250, "red": 225}
+ ]
+}

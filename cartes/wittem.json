@@ -1,0 +1,41 @@
+{
+ "parcours": "wittem",
+ "nom": "De Zuid Limburgse Golf & Country Club Wittem",
+ "lieu": "Mechelen (Limbourg), Pays-Bas",
+ "site": "https://www.zlgolf.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23601-de-zuid-limburgse-golf-country-club-wittem/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 386, "yellow": 363, "blue": 354, "red": 328, "orange": 287},
+  {"n": 2, "par": 4, "hcp": 7, "white": 359, "yellow": 337, "blue": 329, "red": 287, "orange": 233},
+  {"n": 3, "par": 3, "hcp": 17, "white": 145, "yellow": 124, "blue": 124, "red": 102, "orange": 102},
+  {"n": 4, "par": 4, "hcp": 3, "white": 340, "yellow": 325, "blue": 325, "red": 285, "orange": 234},
+  {"n": 5, "par": 3, "hcp": 15, "white": 171, "yellow": 159, "blue": 159, "red": 135, "orange": 106},
+  {"n": 6, "par": 4, "hcp": 9, "white": 337, "yellow": 337, "blue": 286, "red": 286, "orange": 243},
+  {"n": 7, "par": 5, "hcp": 11, "white": 448, "yellow": 437, "blue": 437, "red": 392, "orange": 342},
+  {"n": 8, "par": 4, "hcp": 13, "white": 287, "yellow": 287, "blue": 287, "red": 258, "orange": 258},
+  {"n": 9, "par": 5, "hcp": 1, "white": 454, "yellow": 436, "blue": 393, "red": 393, "orange": 273},
+  {"n": 10, "par": 5, "hcp": 10, "white": 447, "yellow": 424, "blue": 395, "red": 395, "orange": 395},
+  {"n": 11, "par": 3, "hcp": 14, "white": 189, "yellow": 158, "blue": 158, "red": 134, "orange": 134},
+  {"n": 12, "par": 4, "hcp": 4, "white": 331, "yellow": 331, "blue": 324, "red": 268, "orange": 228},
+  {"n": 13, "par": 4, "hcp": 2, "white": 380, "yellow": 357, "blue": 316, "red": 316, "orange": 316},
+  {"n": 14, "par": 3, "hcp": 18, "white": 155, "yellow": 116, "blue": 116, "red": 102, "orange": 102},
+  {"n": 15, "par": 4, "hcp": 12, "white": 336, "yellow": 310, "blue": 300, "red": 255, "orange": 224},
+  {"n": 16, "par": 5, "hcp": 6, "white": 489, "yellow": 461, "blue": 399, "red": 399, "orange": 350},
+  {"n": 17, "par": 3, "hcp": 16, "white": 140, "yellow": 130, "blue": 130, "red": 111, "orange": 111},
+  {"n": 18, "par": 4, "hcp": 8, "white": 371, "yellow": 359, "blue": 305, "red": 305, "orange": 243}
+ ]
+}
