@@ -24,7 +24,7 @@ export async function annonce(){
   const [a,v]=await Promise.all([lireAnnonce(),version()]),n=+(/golf-phare-v(\d+)/.exec(v)||[])[1];
   if(!a||!n||!(n<a.min)||!/^https:\/\/apps\.apple\.com\//.test(a.lien))return;
   const mots=a.textes&&a.textes[TeeL.langue],[titre,texte]=Array.isArray(mots)&&mots.length===2&&mots.every(x=>typeof x==='string'&&x)?mots
-    :[tt('Nouvelle version'),tt('Cette version de Tee Line n’est plus à jour. Mets-la à jour pour continuer à bien jouer.')];
+    :[tt('Nouvelle version'),tt('Cette version de Tee Line n’est plus à jour. Fais la mise à jour pour continuer à bien jouer.')];
   const dire=()=>{if(dite()||!libre())return;
     try{sessionStorage.setItem(VUE,'1');}catch(e){}
     for(const m of ['tee:accueil','tee:retour'])removeEventListener(m,plusTard);

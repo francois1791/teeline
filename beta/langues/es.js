@@ -362,7 +362,7 @@ TeeL.dico('es', {
 'Conditions': 'Condiciones',
 'Plus tard': 'Más tarde',
 'Nouvelle version': 'Nueva versión',
-'Cette version de Tee Line n’est plus à jour. Mets-la à jour pour continuer à bien jouer.': 'Esta versión de Tee Line ya no está al día. Actualízala para seguir jugando bien.',
+'Cette version de Tee Line n’est plus à jour. Fais la mise à jour pour continuer à bien jouer.': 'Esta versión de Tee Line ya no está al día. Actualízala para seguir jugando bien.',
 'Mettre à jour': 'Actualizar',
 'Les parties gardées dans ce téléphone': 'Las vueltas guardadas en este teléfono',
 'Les messages que tu nous as envoyés': 'Los mensajes que nos enviaste',

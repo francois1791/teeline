@@ -361,7 +361,7 @@ TeeL.dico('de', {
 'Conditions': 'Bedingungen',
 'Plus tard': 'Später',
 'Nouvelle version': 'Neue Version',
-'Cette version de Tee Line n’est plus à jour. Mets-la à jour pour continuer à bien jouer.': 'Diese Version von Tee Line ist veraltet. Aktualisiere sie, um weiter gut zu spielen.',
+'Cette version de Tee Line n’est plus à jour. Fais la mise à jour pour continuer à bien jouer.': 'Diese Version von Tee Line ist veraltet. Aktualisiere sie, um weiter gut zu spielen.',
 'Mettre à jour': 'Aktualisieren',
 'Les parties gardées dans ce téléphone': 'Auf diesem Smartphone gespeicherte Runden',
 'Les messages que tu nous as envoyés': 'Deine Nachrichten an uns',
