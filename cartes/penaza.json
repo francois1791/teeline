@@ -1,0 +1,41 @@
+{
+ "parcours": "penaza",
+ "nom": "Real Club de Golf La Peñaza",
+ "lieu": "Saragosse (Aragon), Espagne",
+ "site": "https://golflapenaza.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://golflapenaza.com/el-campo-de-golf/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 313, "yellow": 304, "blue": 291, "red": 284, "orange": 211},
+  {"n": 2, "par": 4, "hcp": 8, "white": 305, "yellow": 297, "blue": 283, "red": 279, "orange": 219},
+  {"n": 3, "par": 3, "hcp": 14, "white": 175, "yellow": 153, "blue": 141, "red": 132, "orange": 80},
+  {"n": 4, "par": 4, "hcp": 2, "white": 351, "yellow": 342, "blue": 282, "red": 281, "orange": 249},
+  {"n": 5, "par": 5, "hcp": 18, "white": 473, "yellow": 443, "blue": 423, "red": 391, "orange": 385},
+  {"n": 6, "par": 3, "hcp": 10, "white": 167, "yellow": 157, "blue": 141, "red": 133, "orange": 102},
+  {"n": 7, "par": 5, "hcp": 6, "white": 480, "yellow": 472, "blue": 427, "red": 410, "orange": 354},
+  {"n": 8, "par": 4, "hcp": 16, "white": 329, "yellow": 322, "blue": 270, "red": 264, "orange": 229},
+  {"n": 9, "par": 4, "hcp": 4, "white": 399, "yellow": 384, "blue": 334, "red": 321, "orange": 251},
+  {"n": 10, "par": 4, "hcp": 11, "white": 319, "yellow": 316, "blue": 297, "red": 277, "orange": 219},
+  {"n": 11, "par": 5, "hcp": 9, "white": 476, "yellow": 446, "blue": 404, "red": 398, "orange": 347},
+  {"n": 12, "par": 3, "hcp": 15, "white": 175, "yellow": 163, "blue": 150, "red": 147, "orange": 78},
+  {"n": 13, "par": 4, "hcp": 1, "white": 366, "yellow": 361, "blue": 315, "red": 305, "orange": 247},
+  {"n": 14, "par": 4, "hcp": 7, "white": 363, "yellow": 356, "blue": 310, "red": 303, "orange": 233},
+  {"n": 15, "par": 3, "hcp": 5, "white": 184, "yellow": 178, "blue": 159, "red": 150, "orange": 84},
+  {"n": 16, "par": 5, "hcp": 13, "white": 455, "yellow": 431, "blue": 379, "red": 374, "orange": 373},
+  {"n": 17, "par": 4, "hcp": 3, "white": 393, "yellow": 381, "blue": 361, "red": 341, "orange": 258},
+  {"n": 18, "par": 4, "hcp": 17, "white": 346, "yellow": 333, "blue": 251, "red": 245, "orange": 245}
+ ]
+}
