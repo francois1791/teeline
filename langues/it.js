@@ -618,6 +618,7 @@ TeeL.dico('it', {
 'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Relief, courbes de niveau et talus des bunkers : relevé laser de la Slovénie (Agencija Republike Slovenije za okolje, modèle numérique du relief, relevé de 2011 à 2015, CC BY 4.0, données modifiées ; relief à la maille 1 m).": "Rilievo, curve di livello e scarpate dei bunker: rilevamento laser della Slovenia (Agencija Republike Slovenije za okolje, modello digitale del terreno, rilevamento 2011-2015, CC BY 4.0, dati modificati; rilievo con maglia di 1 m).",
 "Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "Nessun rilievo: il rilievo laser pubblico leggibile è precedente alla costruzione del percorso.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Buca 13: lo score pubblico riporta 307, 280 e 230 iarde, un centinaio di metri in meno del tracciato e di un secondo score; lunghezze corrette di 100 m.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Rilievo: IGN RGE ALTI (suolo nudo, maglia ≈ 2 m), esagerato ×2 per la leggibilità.',

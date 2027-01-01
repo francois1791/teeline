@@ -75,6 +75,8 @@ TEXTES={
   "<b>Poland.</b> The terrain comes from the digital terrain model of {0}, public data from the national PZGiK resource, redistributed by {1}. Modified data: Tee Line derives contour lines and slopes from it.",
  "<b>Slovaquie.</b> Le relief vient du modèle de terrain DMR 5.0 de l'{0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
   "<b>Slovakia.</b> The terrain comes from the DMR 5.0 terrain model of {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Slovénie.</b> Le relief vient des relevés laser (modèle numérique du relief, 2011 à 2015) de l'{0}, sous licence {1}, redistribués par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+   "<b>Slovenia.</b> The terrain comes from the laser surveys (digital terrain model, 2011 to 2015) of the {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
  "<b>Luxembourg.</b> Le relief vient du LiDAR 2019 de l'{0}, domaine public CC0, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
   "<b>Luxembourg.</b> The terrain comes from the 2019 LiDAR of the {0}, CC0 public domain, redistributed by {1}. Modified data: Tee Line derives contour lines and slopes from it.",
  "<b>Estonie.</b> Le relief vient des données altimétriques 2021-2024 du {0}, sous {1}, redistribuées par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
