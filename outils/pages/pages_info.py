@@ -361,7 +361,7 @@ def conf(langues=()):
        T('<b>Votre pseudo</b> : au départ, le début de votre adresse email, ou « Joueur » si Apple masque votre adresse. Vous pouvez le changer quand vous voulez.'),
        T('<b>Le type de compte</b> (membre ou contributeur).'),
        T('<b>Une clé d\'accès Face ID / Touch ID</b>, si vous l\'activez dans la version web. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu\'une clé publique, inutilisable seule.'),
-       T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score et le par de chaque trou, la version de l\'app et celle de la carte et, pour chaque coup, l\'heure, le club, la distance, l\'endroit où la balle s\'est arrêtée, la précision du GPS à cet endroit et si vous étiez sur le golf ; pour le premier coup d\'un trou, aussi l\'endroit d\'où vous l\'avez joué.'),
+       T('<b>Vos parties</b> : le parcours, la couleur de départ, les heures de début et de fin, le score et le par de chaque trou, la version de l\'app et celle de la carte et, pour chaque coup, l\'heure, le club, la distance, l\'endroit où la balle s\'est arrêtée, la précision du GPS à cet endroit, le motif d\'une pénalité et si vous étiez sur le golf ; pour le premier coup d\'un trou, aussi l\'endroit d\'où vous l\'avez joué.'),
        T('<b>Vos messages « Signaler un problème »</b>, avec le parcours ouvert, la version de l\'app et celle du système du téléphone. Ils sont lus seulement par l\'éditeur de l\'app.'),
        T('<b>Votre demande pour devenir contributeur</b>, si vous en faites une.'),
        T('<b>Vos relevés de départs et de drapeaux</b>, si vous êtes contributeur : la position GPS de chaque relevé, sa précision et votre note.')))

@@ -969,12 +969,10 @@ body.game #shotBar,body.game :is(#penDlg,#regDlg) .sh{background:rgba(236,228,21
 :is(#penDlg,#regDlg) .shh{border-bottom:0!important;box-shadow:none!important;margin:0!important}
 #penDlg #penX{width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;color:var(--mu)!important}
 #penDlg .pTiles{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--ik)}
-#penDlg .pTiles .pTile,#penDlg .pTiles #penOB,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:auto!important;min-height:150px!important;
+#penDlg .pTiles .pTile,#penDlg .pTiles #penHZ{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;height:auto!important;min-height:132px!important;
   margin:0!important;padding:14px 0 12px!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;text-align:center}
-#penDlg .pTiles #penHZ{border-left:1px solid var(--ik)!important}
 #penDlg .pTile .pq{width:172px;max-width:100%;height:74px;flex:none}
 #penDlg .pTiles .pTile b{margin-top:8px;font-size:13px!important;font-weight:500!important;line-height:1.2;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--ik)!important}
-#penDlg .pTiles .pTile span{margin-top:8px;font:500 12px/1.2 var(--sf)!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pTiles .pTile:active{background:rgba(43,42,38,.08)!important}
 /* ===== Lot 7 (17 déc.) · partie B : le point GPS dans l'en-tête (8A) ; la barre noire n'est plus là ===== */
 .gTag .gTagG{gap:7px;padding:0 12px 0 10px}
@@ -1271,9 +1269,9 @@ html:root body.review #shotAdd,html:root body.review #shotMove,html:root body.re
 @media (max-width:340px){html:root:not([lang=de],[lang=it]) body.game #shotAdd svg{display:none}} /* 320 points : « Ajouter un coup » passait sur deux lignes, le « + » lui laisse la place. En allemand et en italien, le bouton dit « + Schlag », « + Colpo » : le « + » reste toujours */
 html:root body.game #shotBar.moving #shotMove{background:var(--ik)!important;box-shadow:none!important;color:var(--cp)!important}
 html:root body #shotHint span{border:0!important;background:var(--gr)!important;font:500 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
-/* pénalité : les piquets, sur deux grandes touches */
-html:root body #penDlg .pTiles{border:0!important;gap:10px}html:root body #penDlg .pTiles #penOB,html:root body #penDlg .pTiles #penHZ{border:0!important;border-radius:22px!important;background:var(--bt)!important}
-html:root body #penDlg .pTiles .pTile b{font:600 15px/1.2 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}html:root body #penDlg .pTiles .pTile span{font:400 13px/1.3 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
+/* pénalité : un motif par touche, quatre touches (lot 199) */
+html:root body #penDlg .pTiles{border:0!important;gap:10px}html:root body #penDlg .pTiles .pTile,html:root body #penDlg .pTiles #penHZ{border:0!important;border-radius:22px!important;background:var(--bt)!important}
+html:root body #penDlg .pTiles .pTile b{font:600 15px/1.2 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 /* le style de la carte */
 html:root body #stySh .styI{border:0!important;border-radius:14px}html:root body #stySh .styI::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(43,42,38,.16)}html:root body #stySh .styC[aria-pressed="true"] .styI{box-shadow:0 0 0 2px var(--pp),0 0 0 4px var(--ik)}html:root body #stySh .styC .styI::before{display:none}
 /* l'écran de départ : trois capsules ; une partie en cours, deux lignes dans un bloc */
@@ -1558,7 +1556,7 @@ if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativ
 </div></div>
 <div id="penDlg" class="dlg" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="penH">
  <div class="shh"><h2 id="penH">Pénalité</h2><button id="penX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
- <div class="pTiles"><button class="pbtn pTile" id="penOB" aria-label="Hors limites ou balle perdue"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b><span>Balle perdue</span></button><button class="pbtn pTile" id="penHZ" aria-label="Zone à pénalité ou balle injouable"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b><span>Injouable</span></button></div>
+ <div class="pTiles"><button class="pbtn pTile" id="penOB"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M58 66H114" stroke="#6b665a" stroke-width="1"/><path d="M81.5 10H90.5V62L86 71L81.5 62Z" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Hors limites</b></button><button class="pbtn pTile" id="penLO"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><circle cx="86" cy="57" r="8.5" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="2.6 2.6"/><path d="M62 66c1-8 0-14-3-20M66 66c0-9 2-15 6-20M107 66c0-9-2-16-6-21M111 66c-1-8 0-13 3-18" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Balle perdue</b></button><button class="pbtn pTile" id="penHZ"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M71.5 10H80.5V62L76 71L71.5 62Z" fill="#e4572e" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M91.5 10H100.5V62L96 71L91.5 62Z" fill="#f2c230" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Zone à pénalité</b></button><button class="pbtn pTile" id="penIN"><svg class="pq" viewBox="0 0 172 74" aria-hidden="true"><path d="M52 66H120" stroke="#6b665a" stroke-width="1"/><path d="M88 66V12M104 66V12" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><path d="M88 66c-4-1-7-4-12-4M104 66c4-1 6-3 9-3" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/><circle cx="79" cy="57" r="7.5" fill="#faf7f0" stroke="#2b2a26" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Injouable</b></button></div>
 </div></div>
 <div id="regDlg" class="dlg" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="regH"><div class="shh"><button id="rgX" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div></div>
 <div id="sortie" class="dlg" hidden><div class="sxIn" role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxH"><h2 id="sxT">Quitter la partie</h2><button id="sxRet" type="button" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
@@ -2571,7 +2569,7 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
     const dp=G.dep&&G.dep[n],dl=dp&&toLL(dp[0],dp[1]);let pv=departDe(n);
     sh.forEach((e,i)=>{const k=KIND(e);if(k!=='d')total++;const [lon,lat]=toLL(e[0],e[1]);
       const m=k==='p'||k==='d'||k==='x'?null:Math.round(metres(e,pv));pv=e;
-      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:clubDe(n,i)||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5],precision_m:e[6]??null,cle:e[7]??null,
+      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:clubDe(n,i)||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5],precision_m:e[6]??null,cle:e[7]??null,motif:e[8]??null,
         ...(dl&&!i?{depart_lat:dl[1],depart_lon:dl[0],depart_precision_m:dp[2]}:{})});});} // la vraie place au départ voyage avec le premier coup du trou
   if(!coups.length)return null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores,par:G.par||null,carte:G.carte||null,app:G.app||null},coups];}
@@ -2918,19 +2916,21 @@ const piste={pres:false,attend:0,note:false,maj(){},reprend(){},mots(){}};
  $('undoB').onclick=e=>{if(e.detail===0&&piste.note)annule();};
  $('finB').onclick=e=>{if(e.detail===0&&!occupe)finit();};
  $('remS').onclick=reglagesGps;}
-/* penalties */
+/* pénalités : chaque touche note son motif avec la pénalité (9e case du coup, colonne motif), et avec la balle perdue qui va avec. La 8e case est au numéro du coup. */
+const MOTIF={hors:tt('Hors limites'),perdue:tt('Balle perdue'),zone:tt('Zone à pénalité'),injouable:tt('Injouable')};
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;noteOff();selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)fermerFeuille(penDlg);};
 function needPlayer(){if(player.visible&&onHole()&&!reveil)return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
-document.getElementById('penOB').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
-  if(!sh.length)departNote(n);const A=sh.at(-1)||departDe(n);const t=Date.now(),la=surPlace();sh.push([A[0],A[1],'x',null,t,la],[A[0],A[1],'p',null,t,la]);G.drop=0;
+function rejouer(motif){const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
+  if(!sh.length)departNote(n);const A=sh.at(-1)||departDe(n);const t=Date.now(),la=surPlace();sh.push([A[0],A[1],'x',null,t,la,null,null,motif],[A[0],A[1],'p',null,t,la,null,null,motif]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
-  afterShots();toast(demoOn?tt("Hors limites ou perdue : rejoue de l'endroit précédent."):tt("Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer."),ANNULER(),def);};
-document.getElementById('penHZ').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;fermerFeuille(penDlg);
+  afterShots();toast(demoOn?tt("Rejoue de l'endroit précédent."):tt("Retourne à l'endroit du coup précédent pour rejouer."),ANNULER(),def);}
+function dropper(motif){const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;fermerFeuille(penDlg);
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
   if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k){if(!sh.length)departNote(n);sh.push([...pos,'',null,Date.now(),surPlace(),precis()]);} // the shot that went into the hazard
-  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now(),surPlace()]);G.drop=n;afterShots();toast(tt('Va au point de drop, puis glisse pour dropper.'),ANNULER(),def);};
+  const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now(),surPlace(),null,null,motif]);G.drop=n;afterShots();toast(tt('Va au point de drop, puis glisse pour dropper.'),ANNULER(),def);}
+[['penOB',rejouer,'hors'],['penLO',rejouer,'perdue'],['penHZ',dropper,'zone'],['penIN',dropper,'injouable']].forEach(([id,f,m])=>{document.getElementById(id).onclick=()=>f(m);});
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   const def=avant();if(G.drop===n)G.drop=0;
@@ -3043,7 +3043,7 @@ function selectShot(i){if(!G)return;if(i>=0&&piste.note)noteOff();const was=selS
   if(!GC.av||shotBar.hidden)GC.av=[GC.ox,GC.oz,GC.zm];
   teeEfface(toastEl); // un message laissé là (« Il manque un coup ici ? ») parlerait d'autre chose
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
-  document.getElementById('shotT').textContent={p:tt('Pénalité'),x:tt('Balle perdue'),d:tt('Drop'),q:tt("Balle d'origine"),v:tt('Coup {0} (prov.)',num)}[k]||`${tt('Coup')} ${num}`;
+  document.getElementById('shotT').textContent={p:MOTIF[sh[i][8]]||tt('Pénalité'),x:MOTIF[sh[i][8]]||tt('Balle perdue'),d:tt('Drop'),q:tt("Balle d'origine"),v:tt('Coup {0} (prov.)',num)}[k]||`${tt('Coup')} ${num}`;
   const pv=i?sh[i-1]:departDe(curHole());
   document.getElementById('shotT').textContent+=' · '+(k==='p'||k==='x'?tt('+1 coup'):TeeU.f(metres(pv,sh[i])));
   clubGrid(i,canClub()&&(k===''||k==='v')); // 2C
@@ -3087,7 +3087,7 @@ function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque u
 document.getElementById('shotAdd').onclick=()=>{const n=curHole(),sh=shotsOf(n),k=sh.length-1;if(REV||!(G.done&&G.done[n])||selShot!==k)return;
   const b=sh[k],a=k?sh[k-1]:teeOf(holeBy(n)),l=Math.hypot(a[0]-b[0],a[1]-b[1]),f=l>2?1/l:.5;ajouteCoup([rnd1(b[0]+(a[0]-b[0])*f),rnd1(b[1]+(a[1]-b[1])*f)],k);};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
-function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2,6),null,e[7]]; // placée au doigt : la précision du GPS ne dit plus rien d'elle
+function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=Object.assign([...e],[...a],{6:null}); // placée au doigt : la précision du GPS ne dit plus rien d'elle
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
@@ -3686,7 +3686,7 @@ function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(l
 function enterReview(r){if(r.par)for(const h of D.holes)h.par=r.par[h.n-1]||h.par; // le par du jour où elle a été jouée ; la page se recharge en sortant
   const shots={},done={},strokes={},dep={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){
-    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;
+    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null,,,,,c.motif]);if(c.genre==='trou')done[c.trou]=true;
     if(c.depart_lat!=null)dep[c.trou]=toLocal(c.depart_lon,c.depart_lat);}
   for(const n in shots){const k=shots[n].filter(e=>KIND(e)!=='d').length;if(k)strokes[n]=k;}
   const start=r.trou_debut||1,o=Array.from({length:NH},(_,i)=>(start-1+i)%NH+1);

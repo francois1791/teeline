@@ -100,8 +100,8 @@ const enAttente=()=>{try{return Object.values(JSON.parse(localStorage.getItem('t
 // la partie se joue-t-elle encore ? Oui tant que ce téléphone la garde ; abandonnée, elle reste sur le serveur sans heure de fin
 const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===id);}catch(e){return false;}};
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
-const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon';
-let dep=DEP; // vide si la base n'a pas encore ces deux colonnes : les statistiques s'ouvrent quand même
+const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon,motif';
+let dep=DEP; // vide si la base n'a pas encore ces trois colonnes : les statistiques s'ouvrent quand même
 let parNote=',par'; // de même pour le par gardé avec la partie
 async function lireParties(c,f){const k=parNote,r=await f(c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores'+k));
   if(r.error&&r.error.code==='42703'&&k){parNote='';return lireParties(c,f);}return r;}

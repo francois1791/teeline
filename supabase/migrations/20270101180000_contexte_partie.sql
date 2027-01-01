@@ -52,7 +52,7 @@ begin
     par = coalesce(excluded.par, t.par), carte = coalesce(excluded.carte, t.carte), app = coalesce(excluded.app, t.app);
   delete from public.coups where partie = pid;
   insert into public.coups (partie, trou, numero, genre, lat, lon, club, metres, joue_le, sur_place,
-                            precision_m, depart_lat, depart_lon, depart_precision_m, cle)
+                            precision_m, depart_lat, depart_lon, depart_precision_m, motif, cle)
   select pid, (x->>'trou')::int, (x->>'numero')::int, coalesce(x->>'genre','coup'),
          (x->>'lat')::double precision, (x->>'lon')::double precision,
          case when clubs_ok then left(x->>'club', 4) end,
@@ -62,6 +62,7 @@ begin
          case when x->>'precision_m' is not null then least(greatest((x->>'precision_m')::numeric, 0), 9999)::smallint end,
          (x->>'depart_lat')::double precision, (x->>'depart_lon')::double precision,
          case when x->>'depart_precision_m' is not null then least(greatest((x->>'depart_precision_m')::numeric, 0), 9999)::smallint end,
+         case when x->>'motif' in ('hors', 'perdue', 'zone', 'injouable') then x->>'motif' end,
          left(x->>'cle', 20)
   from jsonb_array_elements(coalesce(c, '[]'::jsonb)) x;
   return 'ok';
