@@ -1,4 +1,5 @@
 # La liste des golfs (catalogue.json) se télécharge dans toutes les apps installées : on la vérifie avant chaque fusion.
+# annonce.json (le message « mets l'app à jour ») aussi.
 # Le même contrôle repasse juste avant l'envoi chez OVH (ovh.yml).
 name: Liste des golfs
 on:
@@ -12,3 +13,4 @@ jobs:
         with:
           fetch-depth: 0
       - run: node outils/catalogue.mjs --controle --avant "$(git merge-base origin/${{ github.base_ref }} HEAD)"
+      - run: node outils/annonce.mjs

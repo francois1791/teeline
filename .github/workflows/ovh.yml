@@ -22,6 +22,7 @@ jobs:
           fetch-depth: 0 # l'historique dit ce qui a changé depuis le dernier envoi
       # la liste des golfs arrive chez tous les joueurs dès l'envoi : abîmée, elle arrête tout
       - run: node outils/catalogue.mjs --controle
+      - run: node outils/annonce.mjs # le message « mets l'app à jour » (annonce.json)
       - run: pip install --quiet paramiko==3.5.1
       - run: python3 .github/ovh/envoyer.py
         env:
