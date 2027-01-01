@@ -614,6 +614,9 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : aucun relevé laser public pour ce parcours.": "No relief: no public laser survey exists for this course.",
+"Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Relief and contour lines: 2013 terrain model of Tahiti, general slopes only (Direction des affaires foncières de la Polynésie française, CC BY, modified data; 5 m terrain grid).",
+"Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).": "Relief, contour lines and bunker banks: 2015 laser survey of Moorea (Direction des affaires foncières de la Polynésie française, CC BY, modified data; 1 m terrain grid).",
 "Relief et courbes de niveau : modèle de terrain (Autonome Provinz Bozen - Südtirol, domaine public CC0, données modifiées ; relief à la maille 2,5 m).": "Relief and contour lines: terrain model (Autonome Provinz Bozen - Südtirol, CC0 public domain, modified data; 2.5 m terrain grid).",
 "Relief et courbes de niveau : modèle de terrain 2012-2013 (Regione Siciliana, CC BY 4.0, données modifiées ; relief à la maille 2 m).": "Relief and contour lines: 2012-2013 terrain model (Regione Siciliana, CC BY 4.0, modified data; 2 m terrain grid).",
 "Relief et courbes de niveau : relevé laser côtier de 2008 (Regione Autonoma della Sardegna, CC BY 4.0, données modifiées ; relief à la maille 1 m).": "Relief and contour lines: 2008 coastal laser survey (Regione Autonoma della Sardegna, CC BY 4.0, modified data; 1 m terrain grid).",
@@ -1104,6 +1107,9 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "Maroc": "Morocco",
+  "Rabat-Salé": "Rabat-Salé",
+  "Casablanca": "Casablanca",
   "La Réunion": "Réunion",
   "Polynésie française": "French Polynesia",
   "Basse-Carniole": "Lower Carniola",

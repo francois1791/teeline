@@ -1,0 +1,29 @@
+{
+ "id": "colorado",
+ "nom": "Golf Club du Colorado",
+ "club_court": "Colorado",
+ "court": "Colorado",
+ "ville": "La Montagne",
+ "zone": "La Réunion",
+ "pays": "France",
+ "region": "La Réunion",
+ "cle": "golfColorado",
+ "osm": {
+  "fichier": "golf-du-colorado-w1393426395.osm",
+  "way": "1393426395"
+ },
+ "trous": {
+  "1": "712357700",
+  "2": "712361834",
+  "3": "712361839",
+  "4": "712363098",
+  "5": "712365642",
+  "6": "712370840",
+  "7": "712370848",
+  "8": "712371656",
+  "9": "712376744"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+262262237950"
+}

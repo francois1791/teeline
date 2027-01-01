@@ -639,6 +639,9 @@ TeeL.dico('it', {
 'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : aucun relevé laser public pour ce parcours.": "Nessun rilievo: non esiste alcun rilievo laser pubblico per questo percorso.",
+"Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Rilievo e curve di livello: modello del terreno di Tahiti del 2013, solo pendenze generali (Direction des affaires foncières de la Polynésie française, CC BY, dati modificati; rilievo con maglia di 5 m).",
+"Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).": "Rilievo, curve di livello e scarpate dei bunker: rilievo laser di Moorea del 2015 (Direction des affaires foncières de la Polynésie française, CC BY, dati modificati; rilievo con maglia di 1 m).",
 "Relief et courbes de niveau : modèle de terrain (Autonome Provinz Bozen - Südtirol, domaine public CC0, données modifiées ; relief à la maille 2,5 m).": "Rilievo e curve di livello: modello del terreno (Autonome Provinz Bozen - Südtirol, pubblico dominio CC0, dati modificati; rilievo con maglia di 2,5 m).",
 "Relief et courbes de niveau : modèle de terrain 2012-2013 (Regione Siciliana, CC BY 4.0, données modifiées ; relief à la maille 2 m).": "Rilievo e curve di livello: modello del terreno 2012-2013 (Regione Siciliana, CC BY 4.0, dati modificati; rilievo con maglia di 2 m).",
 "Relief et courbes de niveau : relevé laser côtier de 2008 (Regione Autonoma della Sardegna, CC BY 4.0, données modifiées ; relief à la maille 1 m).": "Rilievo e curve di livello: rilievo laser costiero del 2008 (Regione Autonoma della Sardegna, CC BY 4.0, dati modificati; rilievo con maglia di 1 m).",
@@ -1090,6 +1093,9 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "Maroc": "Marocco",
+  "Rabat-Salé": "Rabat-Salé",
+  "Casablanca": "Casablanca",
   "La Réunion": "Riunione",
   "Polynésie française": "Polinesia francese",
   "Basse-Carniole": "Bassa Carniola",

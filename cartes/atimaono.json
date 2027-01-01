@@ -1,0 +1,37 @@
+{
+ "parcours": "atimaono",
+ "nom": "Golf d'Atimaono",
+ "lieu": "Papara (Polynésie française), France",
+ "site": "https://www.international-golf-olivier-breaud-tahiti.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.hole19golf.com/courses/golf-international-olivier-breaud-golf-atimaono",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "yellow": 419},
+  {"n": 2, "par": 3, "hcp": 15, "yellow": 191},
+  {"n": 3, "par": 5, "hcp": 5, "yellow": 434},
+  {"n": 4, "par": 4, "hcp": 11, "yellow": 233},
+  {"n": 5, "par": 4, "hcp": 9, "yellow": 360},
+  {"n": 6, "par": 4, "hcp": 7, "yellow": 396},
+  {"n": 7, "par": 4, "hcp": 1, "yellow": 422},
+  {"n": 8, "par": 3, "hcp": 17, "yellow": 179},
+  {"n": 9, "par": 5, "hcp": 13, "yellow": 451},
+  {"n": 10, "par": 4, "hcp": 12, "yellow": 297},
+  {"n": 11, "par": 4, "hcp": 2, "yellow": 367},
+  {"n": 12, "par": 5, "hcp": 8, "yellow": 493},
+  {"n": 13, "par": 4, "hcp": 10, "yellow": 368},
+  {"n": 14, "par": 3, "hcp": 16, "yellow": 197},
+  {"n": 15, "par": 4, "hcp": 6, "yellow": 388},
+  {"n": 16, "par": 4, "hcp": 14, "yellow": 292},
+  {"n": 17, "par": 3, "hcp": 18, "yellow": 196},
+  {"n": 18, "par": 5, "hcp": 4, "yellow": 511}
+ ]
+}

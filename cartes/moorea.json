@@ -1,0 +1,40 @@
+{
+ "parcours": "moorea",
+ "nom": "Moorea Green Pearl",
+ "lieu": "Moorea (Polynésie française), France",
+ "site": "https://greenpearl.golf/fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/35604-moorea-green-pearl-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 376, "yellow": 349, "blue": 338, "red": 270},
+  {"n": 2, "par": 4, "hcp": 1, "white": 385, "yellow": 366, "blue": 349, "red": 284},
+  {"n": 3, "par": 5, "hcp": 13, "white": 521, "yellow": 497, "blue": 483, "red": 415},
+  {"n": 4, "par": 4, "hcp": 11, "white": 420, "yellow": 400, "blue": 381, "red": 317},
+  {"n": 5, "par": 4, "hcp": 7, "white": 371, "yellow": 351, "blue": 336, "red": 280},
+  {"n": 6, "par": 3, "hcp": 15, "white": 167, "yellow": 142, "blue": 130, "red": 104},
+  {"n": 7, "par": 4, "hcp": 17, "white": 336, "yellow": 311, "blue": 300, "red": 247},
+  {"n": 8, "par": 3, "hcp": 9, "white": 143, "yellow": 129, "blue": 111, "red": 94},
+  {"n": 9, "par": 4, "hcp": 3, "white": 392, "yellow": 369, "blue": 358, "red": 295},
+  {"n": 10, "par": 4, "hcp": 8, "white": 351, "yellow": 333, "blue": 316, "red": 232},
+  {"n": 11, "par": 3, "hcp": 16, "white": 144, "yellow": 131, "blue": 131, "red": 120},
+  {"n": 12, "par": 4, "hcp": 10, "white": 290, "yellow": 276, "blue": 262, "red": 205},
+  {"n": 13, "par": 4, "hcp": 2, "white": 362, "yellow": 328, "blue": 321, "red": 273},
+  {"n": 14, "par": 3, "hcp": 18, "white": 199, "yellow": 183, "blue": 166, "red": 124},
+  {"n": 15, "par": 4, "hcp": 6, "white": 379, "yellow": 334, "blue": 317, "red": 260},
+  {"n": 16, "par": 5, "hcp": 14, "white": 552, "yellow": 517, "blue": 496, "red": 406},
+  {"n": 17, "par": 4, "hcp": 12, "white": 251, "yellow": 239, "blue": 225, "red": 198},
+  {"n": 18, "par": 4, "hcp": 4, "white": 425, "yellow": 395, "blue": 382, "red": 323}
+ ]
+}

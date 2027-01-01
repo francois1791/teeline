@@ -192,6 +192,18 @@ SOURCES = {
     'ie': dict(module='fetch_ie', photo='module',
                cr='© OpenStreetMap · Geological Survey Ireland / OPW, CC BY 4.0', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser du Geological Survey Ireland et de l'Office of Public Works (CC BY 4.0, données modifiées ; relief à la maille 1 m).",
                court='Geological Survey Ireland (LiDAR 1 m)', nom_photo='relief laser du Geological Survey Ireland'),
+    # Polynésie française : modèles de terrain de la Direction des affaires foncières (data.gouv.fr, CC BY) ; photo de 2020 de la Direction de l'équipement,
+    # 7 cm, Licence Ouverte Etalab 2.0 (fiche e7871ea0dbba4545b799c85a15517b82 sur arcgis.com, lue le 1/1/2027).
+    'moo': dict(module='fetch_pf', photo='module',
+                cr='© OpenStreetMap · DAF Polynésie française, CC BY', relief="Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).",
+                court='DAF Polynésie française (MNT 1 m, 2015)', nom_photo='relief laser de Moorea'),
+    'tah': dict(module='fetch_pf', photo='tuiles', tuiles='https://tiles.arcgis.com/tiles/L4H4rU26VyhEF588/arcgis/rest/services/Route_du_sud_7cm/MapServer/tile/{z}/{y}/{x}', zoom=20,
+                cr="© OpenStreetMap · DAF, CC BY · Direction de l'équipement, Polynésie française", relief="Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).",
+                court="DAF Polynésie française (MNT 5 m, 2013) et photo aérienne de la Direction de l'équipement (2020)", nom_photo="photo aérienne de la Direction de l'équipement (2020)"),
+    # Maroc : photos du satellite Satellogic, jeu EarthView, CC BY 4.0 (registry.opendata.aws/satellogic-earthview, lu le 1/1/2027).
+    'satel': dict(module='fetch_satellogic', photo='module',
+                  cr='© OpenStreetMap · Satellogic EarthView, CC BY 4.0', relief="Pas de relief : aucun relevé laser public pour ce parcours.",
+                  court='photo satellite Satellogic EarthView (2022, 1 m, CC BY 4.0)', nom_photo='photo satellite Satellogic (2022)'),
     # Aucun relevé laser public, ou relevé plus ancien que le parcours : terrain laissé à plat.
     'plat': dict(module='fetch_plat', photo='module',
                  cr='© OpenStreetMap', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",

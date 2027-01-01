@@ -1,0 +1,39 @@
+{
+ "id": "moorea",
+ "nom": "Moorea Green Pearl",
+ "club_court": "Moorea",
+ "court": "Moorea Green Pearl",
+ "ville": "Moorea",
+ "zone": "Polynésie française",
+ "pays": "France",
+ "region": "Polynésie française",
+ "cle": "golfMoorea",
+ "osm": {
+  "fichier": "moorea-green-pearl-w1391971187.osm",
+  "way": "1391971187"
+ },
+ "trous": {
+  "1": "706185978",
+  "2": "706185979",
+  "3": "706185980",
+  "4": "706185981",
+  "5": "706185982",
+  "6": "706185983",
+  "7": "706185984",
+  "8": "706185985",
+  "9": "706185986",
+  "10": "706185987",
+  "11": "706185988",
+  "12": "706185989",
+  "13": "706185990",
+  "14": "706185991",
+  "15": "706185992",
+  "16": "706185993",
+  "17": "706185994",
+  "18": "706185995"
+ },
+ "relief": "moo",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+68940562732"
+}
