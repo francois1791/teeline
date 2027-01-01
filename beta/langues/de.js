@@ -180,6 +180,8 @@ TeeL.dico('de', {
 'Enregistrer quand même': 'Trotzdem speichern',
 'Une balle est déjà enregistrée ici.': 'Hier ist schon ein Ball gespeichert.',
 'Connexion perdue. Ta partie est gardée.': 'Du wurdest abgemeldet. Deine Runde ist gespeichert.',
+'Ta partie reprend au trou {0}.': 'Deine Runde geht an Loch {0} weiter.',
+'Cette partie est déjà terminée. Elle est dans tes statistiques.': 'Diese Runde ist schon beendet. Sie steht in deinen Statistiken.',
 'Me reconnecter': 'Wieder anmelden',
 'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.|Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.': ['Eine gespeicherte Runde wartet auf deine Anmeldung (Loch {0}, {n} Schlag). Durch eine neue Runde ersetzen? Du kannst sie dann nicht mehr fortsetzen.', 'Eine gespeicherte Runde wartet auf deine Anmeldung (Loch {0}, {n} Schläge). Durch eine neue Runde ersetzen? Du kannst sie dann nicht mehr fortsetzen.'],
 'Ajouter quand même': 'Trotzdem hinzufügen',
