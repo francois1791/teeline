@@ -1,0 +1,40 @@
+{
+ "parcours": "hainaut",
+ "nom": "Royal Golf Club du Hainaut (Les Bruyères et Le Quesnoy)",
+ "lieu": "Erbisœul (Hainaut), Belgique",
+ "site": "https://www.golfhainaut.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfhainaut.be/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 442, "yellow": 432, "blue": 422, "red": 413},
+  {"n": 2, "par": 4, "hcp": 7, "white": 343, "yellow": 327, "blue": 313, "red": 308},
+  {"n": 3, "par": 4, "hcp": 3, "white": 389, "yellow": 365, "blue": 337, "red": 305},
+  {"n": 4, "par": 3, "hcp": 15, "white": 166, "yellow": 160, "blue": 154, "red": 137},
+  {"n": 5, "par": 4, "hcp": 11, "white": 350, "yellow": 312, "blue": 301, "red": 290},
+  {"n": 6, "par": 3, "hcp": 17, "white": 167, "yellow": 159, "blue": 133, "red": 126},
+  {"n": 7, "par": 5, "hcp": 5, "white": 479, "yellow": 469, "blue": 459, "red": 399},
+  {"n": 8, "par": 4, "hcp": 9, "white": 361, "yellow": 318, "blue": 309, "red": 299},
+  {"n": 9, "par": 4, "hcp": 1, "white": 375, "yellow": 367, "blue": 339, "red": 334},
+  {"n": 10, "par": 4, "hcp": 18, "white": 279, "yellow": 275, "blue": 262, "red": 257},
+  {"n": 11, "par": 5, "hcp": 4, "white": 496, "yellow": 455, "blue": 441, "red": 437},
+  {"n": 12, "par": 3, "hcp": 12, "white": 163, "yellow": 151, "blue": 142, "red": 136},
+  {"n": 13, "par": 5, "hcp": 8, "white": 490, "yellow": 449, "blue": 406, "red": 403},
+  {"n": 14, "par": 4, "hcp": 6, "white": 359, "yellow": 325, "blue": 317, "red": 294},
+  {"n": 15, "par": 4, "hcp": 2, "white": 346, "yellow": 314, "blue": 291, "red": 285},
+  {"n": 16, "par": 4, "hcp": 10, "white": 313, "yellow": 303, "blue": 285, "red": 278},
+  {"n": 17, "par": 3, "hcp": 16, "white": 148, "yellow": 140, "blue": 131, "red": 121},
+  {"n": 18, "par": 4, "hcp": 14, "white": 309, "yellow": 301, "blue": 293, "red": 268}
+ ]
+}

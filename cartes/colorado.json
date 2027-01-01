@@ -1,0 +1,31 @@
+{
+ "parcours": "colorado",
+ "nom": "Golf Club du Colorado",
+ "lieu": "La Montagne (La Réunion), France",
+ "site": "https://www.golfclubcolorado.fr",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.golfclubcolorado.fr",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 358, "yellow": 345, "blue": 315, "red": 287},
+  {"n": 2, "par": 4, "hcp": 16, "white": 294, "yellow": 288, "blue": 256, "red": 208},
+  {"n": 3, "par": 3, "hcp": 14, "white": 173, "yellow": 160, "blue": 149, "red": 149},
+  {"n": 4, "par": 4, "hcp": 8, "white": 243, "yellow": 233, "blue": 221, "red": 206},
+  {"n": 5, "par": 3, "hcp": 10, "white": 178, "yellow": 173, "blue": 125, "red": 118},
+  {"n": 6, "par": 4, "hcp": 18, "white": 247, "yellow": 225, "blue": 200, "red": 191},
+  {"n": 7, "par": 4, "hcp": 12, "white": 335, "yellow": 308, "blue": 283, "red": 274},
+  {"n": 8, "par": 5, "hcp": 5, "white": 410, "yellow": 350, "blue": 341, "red": 272},
+  {"n": 9, "par": 4, "hcp": 1, "white": 336, "yellow": 316, "blue": 303, "red": 288}
+ ]
+}
