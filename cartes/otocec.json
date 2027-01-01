@@ -1,0 +1,41 @@
+{
+ "parcours": "otocec",
+ "nom": "Golf Grad Otočec",
+ "lieu": "Otočec (Basse-Carniole), Slovénie",
+ "site": "https://www.grad-otocec.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/21219-golf-grad-otocec/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 326, "yellow": 310, "blue": 294, "red": 266, "orange": 243},
+  {"n": 2, "par": 4, "hcp": 9, "white": 358, "yellow": 336, "blue": 303, "red": 303, "orange": 280},
+  {"n": 3, "par": 5, "hcp": 1, "white": 495, "yellow": 490, "blue": 472, "red": 366, "orange": 366},
+  {"n": 4, "par": 4, "hcp": 13, "white": 369, "yellow": 347, "blue": 347, "red": 276, "orange": 276},
+  {"n": 5, "par": 3, "hcp": 17, "white": 162, "yellow": 138, "blue": 132, "red": 132, "orange": 114},
+  {"n": 6, "par": 4, "hcp": 5, "white": 352, "yellow": 337, "blue": 311, "red": 311, "orange": 271},
+  {"n": 7, "par": 5, "hcp": 7, "white": 494, "yellow": 470, "blue": 470, "red": 437, "orange": 419},
+  {"n": 8, "par": 4, "hcp": 3, "white": 360, "yellow": 340, "blue": 327, "red": 296, "orange": 281},
+  {"n": 9, "par": 3, "hcp": 15, "white": 202, "yellow": 185, "blue": 139, "red": 104, "orange": 104},
+  {"n": 10, "par": 5, "hcp": 18, "white": 468, "yellow": 427, "blue": 427, "red": 351, "orange": 350},
+  {"n": 11, "par": 3, "hcp": 8, "white": 216, "yellow": 205, "blue": 177, "red": 177, "orange": 162},
+  {"n": 12, "par": 5, "hcp": 2, "white": 568, "yellow": 533, "blue": 483, "red": 483, "orange": 448},
+  {"n": 13, "par": 4, "hcp": 4, "white": 342, "yellow": 326, "blue": 326, "red": 308, "orange": 308},
+  {"n": 14, "par": 4, "hcp": 12, "white": 342, "yellow": 322, "blue": 322, "red": 254, "orange": 254},
+  {"n": 15, "par": 3, "hcp": 10, "white": 178, "yellow": 170, "blue": 170, "red": 142, "orange": 142},
+  {"n": 16, "par": 4, "hcp": 6, "white": 351, "yellow": 313, "blue": 313, "red": 274, "orange": 274},
+  {"n": 17, "par": 3, "hcp": 14, "white": 138, "yellow": 125, "blue": 120, "red": 103, "orange": 103},
+  {"n": 18, "par": 5, "hcp": 16, "white": 468, "yellow": 438, "blue": 438, "red": 363, "orange": 363}
+ ]
+}

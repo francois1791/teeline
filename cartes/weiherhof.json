@@ -1,0 +1,40 @@
+{
+ "parcours": "weiherhof",
+ "nom": "Golfpark Weiherhof (Parcours A + B)",
+ "lieu": "Wadern-Nunkirchen (Sarre), Allemagne",
+ "site": "https://golfpark-weiherhof.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://thegrint.com/golf-courses/rest-of-world/germany/golfpark-weiherhof/a-b",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 1, "white": 428, "yellow": 428, "blue": 416, "red": 361},
+  {"n": 2, "par": 3, "hcp": 7, "white": 206, "yellow": 195, "blue": 151, "red": 151},
+  {"n": 3, "par": 4, "hcp": 3, "white": 322, "yellow": 291, "blue": 258, "red": 258},
+  {"n": 4, "par": 5, "hcp": 5, "white": 472, "yellow": 461, "blue": 461, "red": 401},
+  {"n": 5, "par": 3, "hcp": 17, "white": 143, "yellow": 125, "blue": 97, "red": 97},
+  {"n": 6, "par": 4, "hcp": 15, "white": 293, "yellow": 281, "blue": 281, "red": 238},
+  {"n": 7, "par": 4, "hcp": 9, "white": 282, "yellow": 282, "blue": 244, "red": 244},
+  {"n": 8, "par": 4, "hcp": 13, "white": 247, "yellow": 241, "blue": 241, "red": 211},
+  {"n": 9, "par": 3, "hcp": 11, "white": 165, "yellow": 155, "blue": 122, "red": 122},
+  {"n": 10, "par": 4, "hcp": 2, "white": 361, "yellow": 273, "blue": 256, "red": 238},
+  {"n": 11, "par": 3, "hcp": 8, "white": 169, "yellow": 161, "blue": 130, "red": 130},
+  {"n": 12, "par": 5, "hcp": 4, "white": 472, "yellow": 450, "blue": 413, "red": 394},
+  {"n": 13, "par": 3, "hcp": 6, "white": 151, "yellow": 142, "blue": 134, "red": 134},
+  {"n": 14, "par": 5, "hcp": 18, "white": 470, "yellow": 470, "blue": 437, "red": 384},
+  {"n": 15, "par": 3, "hcp": 16, "white": 122, "yellow": 122, "blue": 101, "red": 101},
+  {"n": 16, "par": 4, "hcp": 10, "white": 307, "yellow": 272, "blue": 272, "red": 213},
+  {"n": 17, "par": 5, "hcp": 14, "white": 462, "yellow": 462, "blue": 429, "red": 368},
+  {"n": 18, "par": 4, "hcp": 12, "white": 378, "yellow": 329, "blue": 282, "red": 282}
+ ]
+}

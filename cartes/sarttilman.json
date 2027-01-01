@@ -1,0 +1,40 @@
+{
+ "parcours": "sarttilman",
+ "nom": "Royal Golf Club du Sart Tilman",
+ "lieu": "Liège (Liège), Belgique",
+ "site": "https://www.rgcst.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23657-royal-golf-club-de-sart-tilman/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 305, "yellow": 295, "blue": 275, "red": 270},
+  {"n": 2, "par": 3, "hcp": 17, "white": 130, "yellow": 123, "blue": 109, "red": 102},
+  {"n": 3, "par": 4, "hcp": 9, "white": 336, "yellow": 319, "blue": 302, "red": 289},
+  {"n": 4, "par": 4, "hcp": 3, "white": 382, "yellow": 368, "blue": 340, "red": 290},
+  {"n": 5, "par": 4, "hcp": 1, "white": 380, "yellow": 363, "blue": 338, "red": 297},
+  {"n": 6, "par": 3, "hcp": 15, "white": 164, "yellow": 155, "blue": 148, "red": 135},
+  {"n": 7, "par": 5, "hcp": 7, "white": 438, "yellow": 428, "blue": 405, "red": 387},
+  {"n": 8, "par": 4, "hcp": 11, "white": 326, "yellow": 313, "blue": 296, "red": 267},
+  {"n": 9, "par": 5, "hcp": 5, "white": 505, "yellow": 448, "blue": 416, "red": 401},
+  {"n": 10, "par": 3, "hcp": 12, "white": 189, "yellow": 171, "blue": 157, "red": 134},
+  {"n": 11, "par": 4, "hcp": 2, "white": 413, "yellow": 367, "blue": 343, "red": 310},
+  {"n": 12, "par": 4, "hcp": 4, "white": 387, "yellow": 365, "blue": 326, "red": 296},
+  {"n": 13, "par": 3, "hcp": 16, "white": 156, "yellow": 142, "blue": 124, "red": 113},
+  {"n": 14, "par": 5, "hcp": 10, "white": 497, "yellow": 442, "blue": 423, "red": 397},
+  {"n": 15, "par": 4, "hcp": 6, "white": 350, "yellow": 341, "blue": 307, "red": 295},
+  {"n": 16, "par": 5, "hcp": 8, "white": 461, "yellow": 445, "blue": 409, "red": 395},
+  {"n": 17, "par": 3, "hcp": 18, "white": 136, "yellow": 126, "blue": 123, "red": 115},
+  {"n": 18, "par": 5, "hcp": 14, "white": 436, "yellow": 423, "blue": 409, "red": 381}
+ ]
+}

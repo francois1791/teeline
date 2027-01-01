@@ -1,0 +1,40 @@
+{
+ "id": "empereur",
+ "nom": "Golf de l'Empereur",
+ "parcours": "L'Empereur",
+ "club_court": "Golf de l'Empereur",
+ "court": "L'Empereur",
+ "ville": "Genappe",
+ "zone": "Brabant wallon",
+ "pays": "Belgique",
+ "region": "Brabant wallon",
+ "cle": "golfEmpereur",
+ "osm": {
+  "fichier": "empereur-w23237129.osm",
+  "way": "23237129"
+ },
+ "trous": {
+  "1": "1457340124",
+  "2": "1457677243",
+  "3": "1457725762",
+  "4": "1457766212",
+  "5": "1457792325",
+  "6": "1457902177",
+  "7": "1457905450",
+  "8": "1457906861",
+  "9": "1457908464",
+  "10": "1457983348",
+  "11": "1457993679",
+  "12": "1457995940",
+  "13": "1458006091",
+  "14": "1458007529",
+  "15": "1458014224",
+  "16": "1458019851",
+  "17": "1458022128",
+  "18": "1458052649"
+ },
+ "relief": "wa",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3267771571"
+}

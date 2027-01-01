@@ -1,0 +1,40 @@
+{
+ "parcours": "bercuit",
+ "nom": "Royal Bercuit Golf Club",
+ "lieu": "Grez-Doiceau (Brabant wallon), Belgique",
+ "site": "https://royalbercuitgolfclub.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23045-bercuit-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 327, "yellow": 297, "blue": 282, "red": 275},
+  {"n": 2, "par": 5, "hcp": 13, "white": 465, "yellow": 440, "blue": 410, "red": 401},
+  {"n": 3, "par": 4, "hcp": 11, "white": 361, "yellow": 346, "blue": 331, "red": 315},
+  {"n": 4, "par": 5, "hcp": 17, "white": 438, "yellow": 408, "blue": 380, "red": 364},
+  {"n": 5, "par": 3, "hcp": 15, "white": 132, "yellow": 113, "blue": 113, "red": 83},
+  {"n": 6, "par": 4, "hcp": 1, "white": 358, "yellow": 330, "blue": 298, "red": 283},
+  {"n": 7, "par": 4, "hcp": 3, "white": 378, "yellow": 359, "blue": 302, "red": 289},
+  {"n": 8, "par": 3, "hcp": 9, "white": 200, "yellow": 187, "blue": 165, "red": 151},
+  {"n": 9, "par": 5, "hcp": 5, "white": 531, "yellow": 500, "blue": 473, "red": 458},
+  {"n": 10, "par": 3, "hcp": 16, "white": 151, "yellow": 145, "blue": 143, "red": 137},
+  {"n": 11, "par": 4, "hcp": 4, "white": 376, "yellow": 353, "blue": 331, "red": 316},
+  {"n": 12, "par": 4, "hcp": 2, "white": 369, "yellow": 339, "blue": 308, "red": 297},
+  {"n": 13, "par": 5, "hcp": 8, "white": 460, "yellow": 448, "blue": 424, "red": 412},
+  {"n": 14, "par": 3, "hcp": 18, "white": 176, "yellow": 166, "blue": 146, "red": 143},
+  {"n": 15, "par": 4, "hcp": 6, "white": 343, "yellow": 329, "blue": 314, "red": 303},
+  {"n": 16, "par": 3, "hcp": 14, "white": 159, "yellow": 146, "blue": 143, "red": 130},
+  {"n": 17, "par": 5, "hcp": 10, "white": 450, "yellow": 430, "blue": 402, "red": 380},
+  {"n": 18, "par": 4, "hcp": 12, "white": 300, "yellow": 269, "blue": 249, "red": 237}
+ ]
+}

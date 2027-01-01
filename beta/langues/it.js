@@ -635,6 +635,7 @@ TeeL.dico('it', {
 'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "Nessun rilievo: il rilievo laser pubblico leggibile è precedente alla costruzione del percorso.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Buca 13: lo score pubblico riporta 307, 280 e 230 iarde, un centinaio di metri in meno del tracciato e di un secondo score; lunghezze corrette di 100 m.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Rilievo: IGN RGE ALTI (suolo nudo, maglia ≈ 2 m), esagerato ×2 per la leggibilità.',
 'Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).': 'Boschetti tra le buche (zone verde scuro): tracciati sulla foto aerea dell’IGN (± 2-3 m).',
@@ -1067,6 +1068,7 @@ motifs: [
    'I tee {0} del circolo qui figurano come {1}.'],
 ],
 mots: {
+  oranges: 'arancioni',
   et: 'e', à: 'a', blanc: 'bianco', jaune: 'giallo', bleu: 'blu', rouge: 'rosso',
   orange: 'arancio', noir: 'nero', blancs: 'bianchi', jaunes: 'gialli', bleus: 'blu', rouges: 'rossi',
   noirs: 'neri', or: 'oro', dorés: 'dorati', argent: 'argento', argentés: 'argentati', vert: 'verde',
@@ -1080,6 +1082,10 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "Basse-Carniole": "Bassa Carniola",
+  "Péloponnèse": "Peloponneso",
+  "Sarre": "Saarland",
+  "Slovénie du Sud-Est": "Slovenia sudorientale",
   "Communauté de Madrid": "Comunità di Madrid",
   "Cantabrie": "Cantabria",
   "Nord du Portugal": "Portogallo settentrionale",

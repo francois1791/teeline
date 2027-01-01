@@ -146,6 +146,14 @@ SOURCES = {
     'wa': dict(module='fetch_mapterhorn', photo='https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_LAST/MapServer/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=0&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).",
                court='Service public de Wallonie (MNT 0,5 m)', nom_photo='photo aérienne du Service public de Wallonie'),
+    # Golfs wallons dont la photo d'été de la Flandre (OMZ 2024, qui déborde sur le Brabant wallon) a servi au tracé.
+    'wav': dict(module='fetch_mapterhorn', photo='https://geo.api.vlaanderen.be/omz/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OMZRGB24VL&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0 · Digitaal Vlaanderen', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).",
+               court='Service public de Wallonie (MNT 0,5 m)', nom_photo='photo aérienne de Digitaal Vlaanderen'),
+    # Sarre, golf refait après le relevé laser de 2016 : photo seule. Licence dl-de/by-2-0.
+    'slp': dict(module='fetch_plat', photo='https://geoportal.saarland.de/freewms/truedop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sl_dop20_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoBasis DE/LVGL-SL (2026)', relief="Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.",
+               court='photo aérienne du LVGL Saarland (GeoBasis DE/LVGL-SL (2026), dl-de/by-2-0)', nom_photo='photo aérienne du LVGL Saarland'),
     # Canada : modèle numérique d'élévation à haute résolution (MNEHR), Licence du gouvernement ouvert - Canada.
     'ca': dict(module='fetch_ca', photo='module',
                cr='© OpenStreetMap · Gouvernement du Canada', relief="Relief, courbes de niveau, arbres et talus des bunkers : modèle numérique d'élévation à haute résolution du Canada (Ressources naturelles Canada, Licence du gouvernement ouvert – Canada ; relief à la maille 1 m).",

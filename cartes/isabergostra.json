@@ -1,0 +1,40 @@
+{
+ "parcours": "isabergostra",
+ "nom": "Isabergs Golfklubb (Östra)",
+ "lieu": "Hestra (Småland), Suède",
+ "site": "https://www.isaberggolf.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37216-isaberg-golf-club-east-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 369, "yellow": 348, "blue": 313, "red": 296},
+  {"n": 2, "par": 3, "hcp": 17, "white": 135, "yellow": 125, "blue": 125, "red": 104},
+  {"n": 3, "par": 5, "hcp": 15, "white": 498, "yellow": 465, "blue": 410, "red": 400},
+  {"n": 4, "par": 4, "hcp": 7, "white": 364, "yellow": 344, "blue": 340, "red": 291},
+  {"n": 5, "par": 4, "hcp": 9, "white": 383, "yellow": 341, "blue": 305, "red": 293},
+  {"n": 6, "par": 3, "hcp": 11, "white": 176, "yellow": 158, "blue": 153, "red": 127},
+  {"n": 7, "par": 5, "hcp": 13, "white": 532, "yellow": 469, "blue": 453, "red": 397},
+  {"n": 8, "par": 4, "hcp": 5, "white": 360, "yellow": 342, "blue": 312, "red": 293},
+  {"n": 9, "par": 4, "hcp": 1, "white": 420, "yellow": 385, "blue": 373, "red": 326},
+  {"n": 10, "par": 5, "hcp": 4, "white": 501, "yellow": 482, "blue": 408, "red": 398},
+  {"n": 11, "par": 4, "hcp": 12, "white": 282, "yellow": 266, "blue": 246, "red": 241},
+  {"n": 12, "par": 5, "hcp": 6, "white": 519, "yellow": 500, "blue": 443, "red": 433},
+  {"n": 13, "par": 4, "hcp": 16, "white": 322, "yellow": 310, "blue": 286, "red": 274},
+  {"n": 14, "par": 4, "hcp": 14, "white": 315, "yellow": 306, "blue": 273, "red": 263},
+  {"n": 15, "par": 3, "hcp": 18, "white": 138, "yellow": 132, "blue": 124, "red": 100},
+  {"n": 16, "par": 4, "hcp": 2, "white": 347, "yellow": 333, "blue": 300, "red": 286},
+  {"n": 17, "par": 3, "hcp": 8, "white": 186, "yellow": 176, "blue": 163, "red": 112},
+  {"n": 18, "par": 4, "hcp": 10, "white": 350, "yellow": 318, "blue": 273, "red": 266}
+ ]
+}

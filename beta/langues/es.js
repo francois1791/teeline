@@ -634,6 +634,7 @@ TeeL.dico('es', {
 'En partie : menu « ··· », puis Édition.': 'Durante la vuelta: menú «···» y luego Edición.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "Sin relieve: el levantamiento láser público legible es anterior a la construcción del recorrido.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Hoyo 13: la tarjeta pública indica 307, 280 y 230 yardas, unos cien metros menos que el trazado y que una segunda tarjeta; distancias corregidas en 100 m.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relieve: IGN RGE ALTI (suelo desnudo, malla ≈ 2 m), exagerado ×2 para que se lea mejor.',
 'Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).': 'Bosquetes entre los hoyos (zonas verde oscuro): contorneados sobre la foto aérea del IGN (± 2 a 3 m).',
@@ -1066,6 +1067,7 @@ motifs: [
    'Las barras {0} del club figuran aquí como {1}.'],
 ],
 mots: {
+  oranges: 'naranjas',
   et: 'y', à: 'a', blanc: 'blanco', jaune: 'amarillo', bleu: 'azul', rouge: 'rojo',
   orange: 'naranja', noir: 'negro', blancs: 'blancas', jaunes: 'amarillas', bleus: 'azules', rouges: 'rojas',
   noirs: 'negras', or: 'oro', dorés: 'doradas', argent: 'plata', argentés: 'plateadas', vert: 'verde',
@@ -1078,6 +1080,10 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom espagnol. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Portugal », « Surrey ».
 lieux: {
+  "Basse-Carniole": "Baja Carniola",
+  "Péloponnèse": "Peloponeso",
+  "Sarre": "Sarre",
+  "Slovénie du Sud-Est": "Eslovenia Sudoriental",
   "Communauté de Madrid": "Comunidad de Madrid",
   "Cantabrie": "Cantabria",
   "Nord du Portugal": "Norte de Portugal",
