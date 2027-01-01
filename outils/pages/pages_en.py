@@ -77,6 +77,12 @@ TEXTES={
   "<b>Slovakia.</b> The terrain comes from the DMR 5.0 terrain model of {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
  "<b>Slovénie.</b> Le relief vient des relevés laser (modèle numérique du relief, 2011 à 2015) de l'{0}, sous licence {1}, redistribués par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
    "<b>Slovenia.</b> The terrain comes from the laser surveys (digital terrain model, 2011 to 2015) of the {0}, under the {1} licence, redistributed by {2}. Modified data: Tee Line derives contour lines and slopes from it.",
+ "<b>Polynésie française.</b> Le relief vient des {0} (Moorea 2015, Tahiti 2013), sous licence CC BY. Les tracés de Tahiti sont faits d'après la {1} de 2020, sous Licence Ouverte Etalab 2.0. Données modifiées : Tee Line en tire les tracés et les courbes de niveau.":
+   '<b>French Polynesia.</b> The terrain comes from the {0} (Moorea 2015, Tahiti 2013), under the CC BY licence. The Tahiti layouts are drawn from the {1} of 2020, under the Licence Ouverte Etalab 2.0. Modified data: Tee Line derives the layouts and contour lines from it.',
+ 'modèles de terrain de la Direction des affaires foncières':
+   'terrain models of the Direction des affaires foncières',
+ "photo aérienne de la Direction de l'équipement":
+   "aerial photograph of the Direction de l’équipement",
  "<b>Italie.</b> Les tracés sont complétés et contrôlés d'après les photos aériennes de l'{0} (2022 à 2024), sous licence {1}. Dans le Haut-Adige, le relief vient du modèle de terrain de l'Autonome Provinz Bozen - Südtirol (CC0), redistribué par {2}. Données modifiées : Tee Line en tire les tracés et les courbes de niveau.":
    "<b>Italy.</b> The layouts are completed and checked from the aerial photographs of {0} (2022 to 2024), under the {1} licence. In South Tyrol, the terrain comes from the terrain model of the Autonome Provinz Bozen - Südtirol (CC0), redistributed by {2}. Modified data: Tee Line derives the layouts and contour lines from it.",
  "<b>Luxembourg.</b> Le relief vient du LiDAR 2019 de l'{0}, domaine public CC0, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
