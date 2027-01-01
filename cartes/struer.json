@@ -1,0 +1,40 @@
+{
+ "parcours": "struer",
+ "nom": "Struer Golfklub",
+ "lieu": "Struer (Jutland), Danemark",
+ "site": "https://www.struer-golfklub.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26125-struer-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 292, "yellow": 292, "blue": 292, "red": 255},
+  {"n": 2, "par": 3, "hcp": 15, "white": 166, "yellow": 166, "blue": 141, "red": 141},
+  {"n": 3, "par": 5, "hcp": 7, "white": 497, "yellow": 471, "blue": 471, "red": 420},
+  {"n": 4, "par": 3, "hcp": 17, "white": 141, "yellow": 121, "blue": 121, "red": 92},
+  {"n": 5, "par": 4, "hcp": 11, "white": 335, "yellow": 285, "blue": 285, "red": 248},
+  {"n": 6, "par": 4, "hcp": 1, "white": 418, "yellow": 395, "blue": 344, "red": 344},
+  {"n": 7, "par": 4, "hcp": 5, "white": 399, "yellow": 375, "blue": 323, "red": 323},
+  {"n": 8, "par": 3, "hcp": 13, "white": 156, "yellow": 136, "blue": 136, "red": 112},
+  {"n": 9, "par": 5, "hcp": 3, "white": 540, "yellow": 517, "blue": 432, "red": 432},
+  {"n": 10, "par": 4, "hcp": 4, "white": 365, "yellow": 348, "blue": 288, "red": 288},
+  {"n": 11, "par": 4, "hcp": 6, "white": 394, "yellow": 377, "blue": 309, "red": 309},
+  {"n": 12, "par": 4, "hcp": 10, "white": 318, "yellow": 318, "blue": 318, "red": 257},
+  {"n": 13, "par": 3, "hcp": 18, "white": 166, "yellow": 149, "blue": 149, "red": 105},
+  {"n": 14, "par": 4, "hcp": 12, "white": 353, "yellow": 333, "blue": 333, "red": 262},
+  {"n": 15, "par": 5, "hcp": 8, "white": 485, "yellow": 463, "blue": 463, "red": 376},
+  {"n": 16, "par": 3, "hcp": 14, "white": 169, "yellow": 156, "blue": 126, "red": 126},
+  {"n": 17, "par": 4, "hcp": 16, "white": 364, "yellow": 339, "blue": 339, "red": 277},
+  {"n": 18, "par": 5, "hcp": 2, "white": 497, "yellow": 497, "blue": 406, "red": 406}
+ ]
+}

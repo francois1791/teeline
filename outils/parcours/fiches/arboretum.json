@@ -1,0 +1,39 @@
+{
+ "id": "arboretum",
+ "nom": "Golf Arboretum",
+ "club_court": "Arboretum",
+ "court": "Arboretum",
+ "ville": "Volčji Potok",
+ "zone": "Haute-Carniole",
+ "pays": "Slovénie",
+ "region": "Haute-Carniole",
+ "cle": "golfArboretum",
+ "osm": {
+  "fichier": "golf-arboretum-r3250709.osm",
+  "rel": "3250709"
+ },
+ "trous": {
+  "1": "682055600",
+  "2": "682140855",
+  "3": "682142330",
+  "4": "682142365",
+  "5": "682143038",
+  "6": "682143720",
+  "7": "682143962",
+  "8": "682141333",
+  "9": "680986284",
+  "10": "683569862",
+  "11": "683569863",
+  "12": "683569864",
+  "13": "683569865",
+  "14": "683569866",
+  "15": "683569867",
+  "16": "683569868",
+  "17": "683569869",
+  "18": "683569870"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+38651263000"
+}

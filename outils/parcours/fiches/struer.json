@@ -1,0 +1,40 @@
+{
+ "id": "struer",
+ "nom": "Struer Golfklub",
+ "club_court": "Struer",
+ "court": "Struer",
+ "ville": "Struer",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfStruer",
+ "osm": {
+  "fichier": "struer-golfklub-w461456418.osm",
+  "way": "461456418"
+ },
+ "trous": {
+  "1": "1564830115",
+  "2": "1564830116",
+  "3": "1564830117",
+  "4": "1564830118",
+  "5": "1564830119",
+  "6": "1564830120",
+  "7": "1564830121",
+  "8": "1564830123",
+  "9": "1564830124",
+  "10": "1564830125",
+  "11": "1564830126",
+  "12": "1564830127",
+  "13": "1564830128",
+  "14": "1564830129",
+  "15": "1564830130",
+  "16": "1564830131",
+  "17": "1564830132",
+  "18": "1564830139"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4597861720",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 60, jaunes = 57, bleus = 52, rouges = 47."
+}

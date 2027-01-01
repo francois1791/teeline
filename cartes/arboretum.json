@@ -1,0 +1,40 @@
+{
+ "parcours": "arboretum",
+ "nom": "Golf Arboretum",
+ "lieu": "Volčji Potok (Haute-Carniole), Slovénie",
+ "site": "https://www.golfarboretum.com/en",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/09db29a3-d908-46db-85ad-f38de898edd5",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 300, "yellow": 284, "blue": 284, "red": 255},
+  {"n": 2, "par": 4, "hcp": 14, "white": 325, "yellow": 306, "blue": 306, "red": 256},
+  {"n": 3, "par": 4, "hcp": 11, "white": 317, "yellow": 296, "blue": 296, "red": 251},
+  {"n": 4, "par": 4, "hcp": 13, "white": 306, "yellow": 265, "blue": 265, "red": 235},
+  {"n": 5, "par": 5, "hcp": 4, "white": 444, "yellow": 415, "blue": 415, "red": 367},
+  {"n": 6, "par": 3, "hcp": 16, "white": 139, "yellow": 120, "blue": 120, "red": 100},
+  {"n": 7, "par": 4, "hcp": 1, "white": 336, "yellow": 317, "blue": 317, "red": 274},
+  {"n": 8, "par": 3, "hcp": 6, "white": 184, "yellow": 165, "blue": 165, "red": 145},
+  {"n": 9, "par": 4, "hcp": 5, "white": 333, "yellow": 314, "blue": 314, "red": 274},
+  {"n": 10, "par": 4, "hcp": 7, "white": 353, "yellow": 318, "blue": 318, "red": 274},
+  {"n": 11, "par": 3, "hcp": 17, "white": 129, "yellow": 101, "blue": 101, "red": 79},
+  {"n": 12, "par": 5, "hcp": 3, "white": 430, "yellow": 413, "blue": 413, "red": 394},
+  {"n": 13, "par": 4, "hcp": 9, "white": 339, "yellow": 307, "blue": 307, "red": 297},
+  {"n": 14, "par": 4, "hcp": 12, "white": 272, "yellow": 251, "blue": 251, "red": 230},
+  {"n": 15, "par": 4, "hcp": 2, "white": 362, "yellow": 338, "blue": 338, "red": 318},
+  {"n": 16, "par": 4, "hcp": 18, "white": 289, "yellow": 270, "blue": 270, "red": 232},
+  {"n": 17, "par": 3, "hcp": 15, "white": 148, "yellow": 128, "blue": 128, "red": 100},
+  {"n": 18, "par": 5, "hcp": 10, "white": 446, "yellow": 407, "blue": 407, "red": 362}
+ ]
+}

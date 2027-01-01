@@ -1,0 +1,40 @@
+{
+ "id": "langeso",
+ "nom": "Langesø Golfklub",
+ "club_court": "Langesø",
+ "court": "Langesø",
+ "ville": "Morud",
+ "zone": "Fionie",
+ "pays": "Danemark",
+ "region": "Fionie",
+ "cle": "golfLangeso",
+ "osm": {
+  "fichier": "langes-golfklub-w446797494.osm",
+  "way": "446797494"
+ },
+ "trous": {
+  "1": "1484892692",
+  "2": "1484892706",
+  "3": "1484892708",
+  "4": "1484892709",
+  "5": "1484892710",
+  "6": "1484892711",
+  "7": "1484892695",
+  "8": "1484892696",
+  "9": "1249809882",
+  "10": "1484892697",
+  "11": "1484892698",
+  "12": "1484892699",
+  "13": "1484892700",
+  "14": "1484892701",
+  "15": "1484892702",
+  "16": "1484892703",
+  "17": "1484892704",
+  "18": "1484892705"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4565964080",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 58, jaunes = 53, bleus = 50, rouges = 45, orange = 39."
+}

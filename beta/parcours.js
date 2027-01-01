@@ -408,5 +408,14 @@ export const PARCOURS={
   ledreborg:{nom:'Ledreborg Palace',par:[5,3,4,4,4,4,4,5,3,4,3,5,3,4,4,4,3,5]},
   lemvig:{nom:'Lemvig',par:[5,5,4,4,4,3,5,3,4,4,4,3,4,5,4,3,5,4]},
   mariboso:{nom:'Maribo Sø',par:[5,5,4,4,4,3,4,4,3,4,4,3,4,4,5,4,3,5]},
+  esery:{nom:'Ésery',par:[4,5,3,4,5,3,4,4,4,4,3,4,5,4,5,3,4,4]},
+  pontroyal:{nom:'Pont Royal',par:[4,3,4,5,3,4,4,4,5,4,3,4,3,5,4,4,4,5]},
+  royaloak:{nom:'Royal Oak',par:[4,4,4,3,5,3,4,4,5,3,4,4,5,3,4,4,5,4]},
+  langeso:{nom:'Langesø',par:[5,4,4,5,4,3,4,3,4,4,3,4,4,5,3,4,3,5]},
+  struer:{nom:'Struer',par:[4,3,5,3,4,4,4,3,5,4,4,4,3,4,5,3,4,5]},
+  vestfyns:{nom:'Vestfyns',par:[3,5,4,3,4,4,4,5,4,4,5,4,3,3,4,4,4,5]},
+  hersonissos:{nom:'Crete Golf Club',par:[4,4,4,4,5,3,4,3,4,4,4,5,4,3,5,3,4,4]},
+  arboretum:{nom:'Arboretum',par:[4,4,4,4,5,3,4,3,4,4,3,5,4,4,4,4,3,5]},
+  secretvalley:{nom:'Secret Valley',par:[4,5,4,3,4,3,4,4,5,3,4,4,5,3,4,3,4,5]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);

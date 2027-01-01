@@ -1,0 +1,40 @@
+{
+ "id": "pontroyal",
+ "nom": "Golf International de Pont Royal",
+ "parcours": "Ballesteros",
+ "club_court": "Pont Royal",
+ "court": "Pont Royal",
+ "ville": "Mallemort",
+ "zone": "Bouches-du-Rhône",
+ "pays": "France",
+ "region": null,
+ "cle": "golfPontroyal",
+ "osm": {
+  "fichier": "golf-de-pont-royal-r1834587.osm",
+  "rel": "1834587"
+ },
+ "trous": {
+  "1": "1186882959",
+  "2": "1187216610",
+  "3": "1187216605",
+  "4": "1187216618",
+  "5": "1187216623",
+  "6": "1187613940",
+  "7": "1187773660",
+  "8": "1187613957",
+  "9": "1187773661",
+  "10": "1187924362",
+  "11": "1187924366",
+  "12": "1187928849",
+  "13": "1187929247",
+  "14": "1187773670",
+  "15": "1188013056",
+  "16": "1188013065",
+  "17": "1188018650",
+  "18": "1188018657"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33490574079",
+ "note_carte": "Sur place, les départs orange de cette carte sont noirs."
+}

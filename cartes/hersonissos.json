@@ -1,0 +1,40 @@
+{
+ "parcours": "hersonissos",
+ "nom": "The Crete Golf Club",
+ "lieu": "Hersonissos (Crète), Grèce",
+ "site": "https://www.cretegolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/16179-the-crete-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 311, "yellow": 291, "blue": 264, "red": 241},
+  {"n": 2, "par": 4, "hcp": 17, "white": 281, "yellow": 262, "blue": 233, "red": 202},
+  {"n": 3, "par": 4, "hcp": 3, "white": 350, "yellow": 328, "blue": 298, "red": 275},
+  {"n": 4, "par": 4, "hcp": 11, "white": 354, "yellow": 336, "blue": 306, "red": 262},
+  {"n": 5, "par": 5, "hcp": 7, "white": 528, "yellow": 511, "blue": 485, "red": 458},
+  {"n": 6, "par": 3, "hcp": 13, "white": 177, "yellow": 157, "blue": 139, "red": 128},
+  {"n": 7, "par": 4, "hcp": 5, "white": 349, "yellow": 335, "blue": 318, "red": 289},
+  {"n": 8, "par": 3, "hcp": 15, "white": 164, "yellow": 153, "blue": 146, "red": 129},
+  {"n": 9, "par": 4, "hcp": 1, "white": 359, "yellow": 339, "blue": 312, "red": 287},
+  {"n": 10, "par": 4, "hcp": 14, "white": 302, "yellow": 284, "blue": 255, "red": 227},
+  {"n": 11, "par": 4, "hcp": 16, "white": 310, "yellow": 284, "blue": 256, "red": 226},
+  {"n": 12, "par": 5, "hcp": 2, "white": 470, "yellow": 465, "blue": 437, "red": 421},
+  {"n": 13, "par": 4, "hcp": 6, "white": 348, "yellow": 319, "blue": 280, "red": 238},
+  {"n": 14, "par": 3, "hcp": 18, "white": 130, "yellow": 117, "blue": 97, "red": 71},
+  {"n": 15, "par": 5, "hcp": 4, "white": 507, "yellow": 488, "blue": 465, "red": 420},
+  {"n": 16, "par": 3, "hcp": 10, "white": 167, "yellow": 149, "blue": 141, "red": 123},
+  {"n": 17, "par": 4, "hcp": 12, "white": 321, "yellow": 302, "blue": 276, "red": 252},
+  {"n": 18, "par": 4, "hcp": 8, "white": 311, "yellow": 300, "blue": 268, "red": 236}
+ ]
+}

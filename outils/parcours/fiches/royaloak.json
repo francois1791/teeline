@@ -1,0 +1,40 @@
+{
+ "id": "royaloak",
+ "nom": "Royal Oak Golf Club",
+ "club_court": "Royal Oak",
+ "court": "Royal Oak",
+ "ville": "Jels",
+ "zone": "Jutland",
+ "pays": "Danemark",
+ "region": "Jutland",
+ "cle": "golfRoyaloak",
+ "osm": {
+  "fichier": "royal-oak-w116237867.osm",
+  "way": "116237867"
+ },
+ "trous": {
+  "1": "177396128",
+  "2": "177396125",
+  "3": "177396130",
+  "4": "177396121",
+  "5": "177396423",
+  "6": "177577197",
+  "7": "177577184",
+  "8": "177577193",
+  "9": "177577212",
+  "10": "177577194",
+  "11": "177577188",
+  "12": "177579175",
+  "13": "177579170",
+  "14": "177579182",
+  "15": "177582190",
+  "16": "177582177",
+  "17": "177582193",
+  "18": "177582197"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4574553294",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 64, jaunes = 60, bleus = 55, rouges = 50."
+}
