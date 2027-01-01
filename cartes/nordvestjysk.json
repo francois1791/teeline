@@ -1,0 +1,41 @@
+{
+ "parcours": "nordvestjysk",
+ "nom": "Nordvestjysk Golfklub",
+ "lieu": "Thisted (Jutland), Danemark",
+ "site": "https://www.nvgolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/28656-nordvestjysk-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 472, "yellow": 434, "blue": 434, "red": 375, "orange": 264},
+  {"n": 2, "par": 4, "hcp": 1, "white": 338, "yellow": 316, "blue": 316, "red": 291, "orange": 195},
+  {"n": 3, "par": 5, "hcp": 7, "white": 439, "yellow": 439, "blue": 372, "red": 372, "orange": 237},
+  {"n": 4, "par": 3, "hcp": 15, "white": 124, "yellow": 124, "blue": 124, "red": 106, "orange": 102},
+  {"n": 5, "par": 4, "hcp": 3, "white": 380, "yellow": 380, "blue": 313, "red": 313, "orange": 228},
+  {"n": 6, "par": 3, "hcp": 17, "white": 140, "yellow": 130, "blue": 130, "red": 111, "orange": 65},
+  {"n": 7, "par": 5, "hcp": 13, "white": 450, "yellow": 438, "blue": 390, "red": 390, "orange": 299},
+  {"n": 8, "par": 3, "hcp": 11, "white": 134, "yellow": 134, "blue": 134, "red": 123, "orange": 70},
+  {"n": 9, "par": 4, "hcp": 9, "white": 359, "yellow": 359, "blue": 301, "red": 301, "orange": 224},
+  {"n": 10, "par": 5, "hcp": 6, "white": 466, "yellow": 466, "blue": 401, "red": 401, "orange": 298},
+  {"n": 11, "par": 3, "hcp": 16, "white": 159, "yellow": 159, "blue": 159, "red": 120, "orange": 112},
+  {"n": 12, "par": 4, "hcp": 4, "white": 370, "yellow": 350, "blue": 308, "red": 308, "orange": 211},
+  {"n": 13, "par": 4, "hcp": 12, "white": 298, "yellow": 298, "blue": 298, "red": 251, "orange": 174},
+  {"n": 14, "par": 4, "hcp": 14, "white": 240, "yellow": 240, "blue": 240, "red": 221, "orange": 147},
+  {"n": 15, "par": 4, "hcp": 10, "white": 319, "yellow": 319, "blue": 319, "red": 275, "orange": 204},
+  {"n": 16, "par": 5, "hcp": 2, "white": 505, "yellow": 466, "blue": 424, "red": 424, "orange": 293},
+  {"n": 17, "par": 4, "hcp": 8, "white": 361, "yellow": 361, "blue": 306, "red": 306, "orange": 232},
+  {"n": 18, "par": 3, "hcp": 18, "white": 118, "yellow": 118, "blue": 118, "red": 104, "orange": 76}
+ ]
+}

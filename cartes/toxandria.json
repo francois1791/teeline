@@ -1,0 +1,40 @@
+{
+ "parcours": "toxandria",
+ "nom": "Noord-Brabantsche Golfclub Toxandria",
+ "lieu": "Molenschot (Brabant-Septentrional), Pays-Bas",
+ "site": "https://www.toxandria.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/netherlands/noord-brabantse-golfclub-toxandria",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 334, "yellow": 313, "blue": 304, "red": 293},
+  {"n": 2, "par": 5, "hcp": 9, "white": 453, "yellow": 453, "blue": 377, "red": 377},
+  {"n": 3, "par": 4, "hcp": 7, "white": 330, "yellow": 318, "blue": 318, "red": 300},
+  {"n": 4, "par": 3, "hcp": 17, "white": 129, "yellow": 115, "blue": 115, "red": 107},
+  {"n": 5, "par": 4, "hcp": 3, "white": 368, "yellow": 359, "blue": 359, "red": 318},
+  {"n": 6, "par": 4, "hcp": 11, "white": 341, "yellow": 316, "blue": 316, "red": 289},
+  {"n": 7, "par": 4, "hcp": 1, "white": 356, "yellow": 335, "blue": 322, "red": 307},
+  {"n": 8, "par": 5, "hcp": 5, "white": 503, "yellow": 468, "blue": 423, "red": 423},
+  {"n": 9, "par": 3, "hcp": 13, "white": 177, "yellow": 165, "blue": 153, "red": 105},
+  {"n": 10, "par": 4, "hcp": 4, "white": 402, "yellow": 386, "blue": 350, "red": 299},
+  {"n": 11, "par": 4, "hcp": 2, "white": 422, "yellow": 404, "blue": 351, "red": 351},
+  {"n": 12, "par": 4, "hcp": 6, "white": 380, "yellow": 341, "blue": 330, "red": 291},
+  {"n": 13, "par": 3, "hcp": 18, "white": 149, "yellow": 133, "blue": 133, "red": 116},
+  {"n": 14, "par": 5, "hcp": 10, "white": 465, "yellow": 457, "blue": 449, "red": 430},
+  {"n": 15, "par": 4, "hcp": 8, "white": 360, "yellow": 342, "blue": 339, "red": 301},
+  {"n": 16, "par": 3, "hcp": 16, "white": 173, "yellow": 173, "blue": 142, "red": 142},
+  {"n": 17, "par": 5, "hcp": 14, "white": 473, "yellow": 453, "blue": 424, "red": 424},
+  {"n": 18, "par": 4, "hcp": 12, "white": 315, "yellow": 315, "blue": 293, "red": 281}
+ ]
+}

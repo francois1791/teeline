@@ -1,0 +1,39 @@
+{
+ "id": "toxandria",
+ "nom": "Noord-Brabantsche Golfclub Toxandria",
+ "club_court": "Toxandria",
+ "court": "Toxandria",
+ "ville": "Molenschot",
+ "zone": "Brabant-Septentrional",
+ "pays": "Pays-Bas",
+ "region": "Brabant-Septentrional",
+ "cle": "golfToxandria",
+ "osm": {
+  "fichier": "toxandria-w6320816.osm",
+  "way": "6320816"
+ },
+ "trous": {
+  "1": "438498770",
+  "2": "438328602",
+  "3": "438328605",
+  "4": "438328607",
+  "5": "438328608",
+  "6": "438328610",
+  "7": "438328601",
+  "8": "438498773",
+  "9": "438498775",
+  "10": "438498760",
+  "11": "438498761",
+  "12": "438498764",
+  "13": "438498765",
+  "14": "438498769",
+  "15": "438659831",
+  "16": "438659834",
+  "17": "438659836",
+  "18": "438659837"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31161411200"
+}

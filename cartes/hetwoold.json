@@ -1,0 +1,41 @@
+{
+ "parcours": "hetwoold",
+ "nom": "Golfbaan het Woold (Vier Eijcken)",
+ "lieu": "Heusden (Asten) (Brabant-Septentrional), Pays-Bas",
+ "site": "http://www.golfbaanhetwoold.nl",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/35703-woold-asten-golf-vier-eijcken-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 332, "yellow": 320, "blue": 304, "red": 270, "orange": 243},
+  {"n": 2, "par": 4, "hcp": 2, "white": 403, "yellow": 365, "blue": 331, "red": 305, "orange": 274},
+  {"n": 3, "par": 5, "hcp": 8, "white": 507, "yellow": 480, "blue": 443, "red": 413, "orange": 371},
+  {"n": 4, "par": 4, "hcp": 6, "white": 385, "yellow": 355, "blue": 341, "red": 310, "orange": 278},
+  {"n": 5, "par": 3, "hcp": 16, "white": 170, "yellow": 163, "blue": 154, "red": 144, "orange": 120},
+  {"n": 6, "par": 4, "hcp": 14, "white": 350, "yellow": 325, "blue": 315, "red": 285, "orange": 255},
+  {"n": 7, "par": 4, "hcp": 12, "white": 375, "yellow": 343, "blue": 310, "red": 285, "orange": 255},
+  {"n": 8, "par": 3, "hcp": 18, "white": 151, "yellow": 138, "blue": 122, "red": 110, "orange": 89},
+  {"n": 9, "par": 5, "hcp": 10, "white": 496, "yellow": 465, "blue": 426, "red": 405, "orange": 363},
+  {"n": 10, "par": 4, "hcp": 1, "white": 401, "yellow": 375, "blue": 331, "red": 320, "orange": 288},
+  {"n": 11, "par": 4, "hcp": 11, "white": 322, "yellow": 310, "blue": 266, "red": 255, "orange": 228},
+  {"n": 12, "par": 5, "hcp": 5, "white": 526, "yellow": 495, "blue": 442, "red": 420, "orange": 378},
+  {"n": 13, "par": 4, "hcp": 3, "white": 368, "yellow": 355, "blue": 344, "red": 320, "orange": 288},
+  {"n": 14, "par": 3, "hcp": 15, "white": 160, "yellow": 130, "blue": 130, "red": 110, "orange": 105},
+  {"n": 15, "par": 4, "hcp": 13, "white": 315, "yellow": 307, "blue": 268, "red": 262, "orange": 240},
+  {"n": 16, "par": 4, "hcp": 17, "white": 295, "yellow": 280, "blue": 265, "red": 230, "orange": 207},
+  {"n": 17, "par": 3, "hcp": 9, "white": 161, "yellow": 138, "blue": 138, "red": 114, "orange": 109},
+  {"n": 18, "par": 5, "hcp": 7, "white": 518, "yellow": 490, "blue": 450, "red": 420, "orange": 378}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "schonborn",
+ "nom": "Golfclub Schloss Schönborn (1-18)",
+ "lieu": "Göllersdorf (Basse-Autriche), Autriche",
+ "site": "https://www.gcschoenborn.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://cdn.prod.website-files.com/6561efdf2944e3be25de2bf5/666d97ac4364d84d80d507e0_Scorekarte_1_18_2023.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 341, "yellow": 324, "blue": 310, "red": 304},
+  {"n": 2, "par": 4, "hcp": 1, "white": 361, "yellow": 345, "blue": 322, "red": 319},
+  {"n": 3, "par": 5, "hcp": 3, "white": 528, "yellow": 506, "blue": 465, "red": 435},
+  {"n": 4, "par": 4, "hcp": 7, "white": 417, "yellow": 401, "blue": 386, "red": 346},
+  {"n": 5, "par": 3, "hcp": 11, "white": 190, "yellow": 185, "blue": 168, "red": 162},
+  {"n": 6, "par": 4, "hcp": 5, "white": 379, "yellow": 373, "blue": 341, "red": 335},
+  {"n": 7, "par": 5, "hcp": 9, "white": 484, "yellow": 457, "blue": 422, "red": 403},
+  {"n": 8, "par": 4, "hcp": 17, "white": 339, "yellow": 331, "blue": 301, "red": 296},
+  {"n": 9, "par": 3, "hcp": 15, "white": 175, "yellow": 148, "blue": 138, "red": 101},
+  {"n": 10, "par": 4, "hcp": 10, "white": 368, "yellow": 348, "blue": 334, "red": 308},
+  {"n": 11, "par": 3, "hcp": 12, "white": 177, "yellow": 173, "blue": 162, "red": 158},
+  {"n": 12, "par": 4, "hcp": 16, "white": 260, "yellow": 257, "blue": 240, "red": 214},
+  {"n": 13, "par": 5, "hcp": 6, "white": 467, "yellow": 461, "blue": 434, "red": 417},
+  {"n": 14, "par": 3, "hcp": 18, "white": 155, "yellow": 150, "blue": 137, "red": 116},
+  {"n": 15, "par": 4, "hcp": 2, "white": 414, "yellow": 408, "blue": 368, "red": 364},
+  {"n": 16, "par": 5, "hcp": 14, "white": 475, "yellow": 455, "blue": 417, "red": 407},
+  {"n": 17, "par": 4, "hcp": 8, "white": 350, "yellow": 344, "blue": 321, "red": 315},
+  {"n": 18, "par": 5, "hcp": 4, "white": 507, "yellow": 494, "blue": 476, "red": 449}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "murhof",
+ "nom": "Golfclub Murhof",
+ "lieu": "Frohnleiten (Styrie), Autriche",
+ "site": "https://www.murhof.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/austria/steiermarkischer-golf-club-murhof",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 358, "yellow": 326, "blue": 297, "red": 286},
+  {"n": 2, "par": 3, "hcp": 13, "white": 204, "yellow": 179, "blue": 179, "red": 160},
+  {"n": 3, "par": 4, "hcp": 5, "white": 420, "yellow": 399, "blue": 374, "red": 357},
+  {"n": 4, "par": 3, "hcp": 17, "white": 133, "yellow": 124, "blue": 124, "red": 111},
+  {"n": 5, "par": 4, "hcp": 3, "white": 405, "yellow": 391, "blue": 381, "red": 355},
+  {"n": 6, "par": 4, "hcp": 1, "white": 429, "yellow": 393, "blue": 354, "red": 354},
+  {"n": 7, "par": 5, "hcp": 15, "white": 447, "yellow": 432, "blue": 407, "red": 400},
+  {"n": 8, "par": 4, "hcp": 7, "white": 324, "yellow": 314, "blue": 314, "red": 294},
+  {"n": 9, "par": 5, "hcp": 9, "white": 474, "yellow": 462, "blue": 413, "red": 413},
+  {"n": 10, "par": 5, "hcp": 16, "white": 479, "yellow": 437, "blue": 427, "red": 393},
+  {"n": 11, "par": 4, "hcp": 12, "white": 417, "yellow": 353, "blue": 350, "red": 318},
+  {"n": 12, "par": 4, "hcp": 4, "white": 307, "yellow": 300, "blue": 300, "red": 275},
+  {"n": 13, "par": 3, "hcp": 14, "white": 220, "yellow": 190, "blue": 157, "red": 149},
+  {"n": 14, "par": 5, "hcp": 8, "white": 468, "yellow": 458, "blue": 437, "red": 416},
+  {"n": 15, "par": 4, "hcp": 2, "white": 391, "yellow": 381, "blue": 356, "red": 344},
+  {"n": 16, "par": 3, "hcp": 18, "white": 153, "yellow": 139, "blue": 127, "red": 112},
+  {"n": 17, "par": 4, "hcp": 10, "white": 311, "yellow": 299, "blue": 283, "red": 270},
+  {"n": 18, "par": 4, "hcp": 6, "white": 386, "yellow": 342, "blue": 342, "red": 300}
+ ]
+}

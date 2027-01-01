@@ -1,0 +1,40 @@
+{
+ "parcours": "penhalonga",
+ "nom": "Penha Longa Golf Club (Atlantic Championship)",
+ "lieu": "Sintra (Lisbonne), Portugal",
+ "site": "http://www.penhalonga.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25736-penha-longa-resort-atlantic-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 315, "yellow": 272, "blue": 272, "red": 260},
+  {"n": 2, "par": 4, "hcp": 8, "white": 326, "yellow": 326, "blue": 316, "red": 306},
+  {"n": 3, "par": 4, "hcp": 16, "white": 303, "yellow": 276, "blue": 256, "red": 233},
+  {"n": 4, "par": 4, "hcp": 2, "white": 376, "yellow": 357, "blue": 347, "red": 337},
+  {"n": 5, "par": 3, "hcp": 14, "white": 166, "yellow": 142, "blue": 137, "red": 123},
+  {"n": 6, "par": 5, "hcp": 18, "white": 435, "yellow": 413, "blue": 413, "red": 393},
+  {"n": 7, "par": 3, "hcp": 4, "white": 169, "yellow": 150, "blue": 150, "red": 148},
+  {"n": 8, "par": 5, "hcp": 6, "white": 479, "yellow": 461, "blue": 461, "red": 423},
+  {"n": 9, "par": 4, "hcp": 12, "white": 347, "yellow": 325, "blue": 325, "red": 304},
+  {"n": 10, "par": 4, "hcp": 9, "white": 367, "yellow": 359, "blue": 350, "red": 342},
+  {"n": 11, "par": 4, "hcp": 3, "white": 355, "yellow": 314, "blue": 305, "red": 288},
+  {"n": 12, "par": 5, "hcp": 17, "white": 423, "yellow": 405, "blue": 405, "red": 400},
+  {"n": 13, "par": 4, "hcp": 13, "white": 310, "yellow": 286, "blue": 276, "red": 251},
+  {"n": 14, "par": 4, "hcp": 5, "white": 365, "yellow": 337, "blue": 315, "red": 272},
+  {"n": 15, "par": 3, "hcp": 11, "white": 171, "yellow": 145, "blue": 135, "red": 120},
+  {"n": 16, "par": 4, "hcp": 1, "white": 382, "yellow": 365, "blue": 365, "red": 346},
+  {"n": 17, "par": 3, "hcp": 7, "white": 174, "yellow": 163, "blue": 158, "red": 137},
+  {"n": 18, "par": 5, "hcp": 15, "white": 481, "yellow": 428, "blue": 428, "red": 409}
+ ]
+}

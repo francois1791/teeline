@@ -1,0 +1,40 @@
+{
+ "parcours": "belas",
+ "nom": "Belas Clube de Campo",
+ "lieu": "Belas (Lisbonne), Portugal",
+ "site": "https://www.belasclubedecampo.pt/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25228-belas-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 2, "white": 486, "yellow": 477, "blue": 454, "red": 370},
+  {"n": 2, "par": 4, "hcp": 4, "white": 317, "yellow": 302, "blue": 262, "red": 227},
+  {"n": 3, "par": 4, "hcp": 6, "white": 373, "yellow": 342, "blue": 311, "red": 272},
+  {"n": 4, "par": 4, "hcp": 8, "white": 335, "yellow": 317, "blue": 282, "red": 243},
+  {"n": 5, "par": 3, "hcp": 12, "white": 171, "yellow": 149, "blue": 135, "red": 102},
+  {"n": 6, "par": 5, "hcp": 16, "white": 438, "yellow": 423, "blue": 416, "red": 378},
+  {"n": 7, "par": 4, "hcp": 14, "white": 317, "yellow": 278, "blue": 248, "red": 214},
+  {"n": 8, "par": 3, "hcp": 18, "white": 144, "yellow": 127, "blue": 111, "red": 91},
+  {"n": 9, "par": 4, "hcp": 10, "white": 323, "yellow": 313, "blue": 289, "red": 249},
+  {"n": 10, "par": 4, "hcp": 7, "white": 377, "yellow": 364, "blue": 316, "red": 259},
+  {"n": 11, "par": 5, "hcp": 15, "white": 503, "yellow": 478, "blue": 455, "red": 415},
+  {"n": 12, "par": 4, "hcp": 1, "white": 409, "yellow": 381, "blue": 295, "red": 288},
+  {"n": 13, "par": 4, "hcp": 5, "white": 339, "yellow": 315, "blue": 286, "red": 274},
+  {"n": 14, "par": 3, "hcp": 11, "white": 207, "yellow": 187, "blue": 168, "red": 144},
+  {"n": 15, "par": 5, "hcp": 13, "white": 491, "yellow": 475, "blue": 461, "red": 431},
+  {"n": 16, "par": 3, "hcp": 9, "white": 185, "yellow": 163, "blue": 128, "red": 117},
+  {"n": 17, "par": 4, "hcp": 17, "white": 314, "yellow": 300, "blue": 272, "red": 272},
+  {"n": 18, "par": 4, "hcp": 3, "white": 383, "yellow": 371, "blue": 333, "red": 298}
+ ]
+}

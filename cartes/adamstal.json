@@ -1,0 +1,41 @@
+{
+ "parcours": "adamstal",
+ "nom": "Golfclub Adamstal Franz Wittmann (Championship)",
+ "lieu": "Ramsau (Basse-Autriche), Autriche",
+ "site": "https://www.adamstal.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/austria/golfclub-adamstal-franz-wittmann",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 363, "yellow": 353, "blue": 321, "red": 293, "orange": 268},
+  {"n": 2, "par": 4, "hcp": 5, "white": 313, "yellow": 312, "blue": 283, "red": 250, "orange": 241},
+  {"n": 3, "par": 5, "hcp": 17, "white": 440, "yellow": 426, "blue": 396, "red": 387, "orange": 353},
+  {"n": 4, "par": 4, "hcp": 7, "white": 372, "yellow": 342, "blue": 294, "red": 258, "orange": 221},
+  {"n": 5, "par": 4, "hcp": 11, "white": 367, "yellow": 346, "blue": 321, "red": 297, "orange": 297},
+  {"n": 6, "par": 3, "hcp": 15, "white": 155, "yellow": 137, "blue": 121, "red": 121, "orange": 105},
+  {"n": 7, "par": 5, "hcp": 1, "white": 555, "yellow": 526, "blue": 495, "red": 479, "orange": 446},
+  {"n": 8, "par": 3, "hcp": 9, "white": 181, "yellow": 162, "blue": 139, "red": 139, "orange": 126},
+  {"n": 9, "par": 4, "hcp": 3, "white": 411, "yellow": 392, "blue": 375, "red": 359, "orange": 323},
+  {"n": 10, "par": 4, "hcp": 12, "white": 333, "yellow": 312, "blue": 312, "red": 281, "orange": 252},
+  {"n": 11, "par": 4, "hcp": 8, "white": 383, "yellow": 345, "blue": 329, "red": 306, "orange": 258},
+  {"n": 12, "par": 3, "hcp": 18, "white": 126, "yellow": 126, "blue": 117, "red": 105, "orange": 105},
+  {"n": 13, "par": 4, "hcp": 4, "white": 372, "yellow": 321, "blue": 302, "red": 260, "orange": 213},
+  {"n": 14, "par": 4, "hcp": 14, "white": 339, "yellow": 339, "blue": 313, "red": 288, "orange": 271},
+  {"n": 15, "par": 5, "hcp": 2, "white": 452, "yellow": 431, "blue": 407, "red": 367, "orange": 367},
+  {"n": 16, "par": 3, "hcp": 6, "white": 181, "yellow": 175, "blue": 157, "red": 142, "orange": 132},
+  {"n": 17, "par": 4, "hcp": 10, "white": 376, "yellow": 351, "blue": 333, "red": 327, "orange": 288},
+  {"n": 18, "par": 3, "hcp": 16, "white": 200, "yellow": 186, "blue": 173, "red": 148, "orange": 148}
+ ]
+}
