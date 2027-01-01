@@ -134,7 +134,7 @@ SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,23
       joueur(ecran(V,m15(...jo)),t,1);});
     etiquette(12,12,TI(15,4,GP));plus();
     panneau(h,H,val,u(),{gl:va(t,8.6,9.3)*(1-va(t,12.45,12.9,sort)),annule:va(t,9.5,9.85)*(1-va(t,12.35,12.6)),reste:1-va(t,9.6,12.35,droit),tab:TB(t>5.5&&t<12.9?2:0),T:t>6.2&&t<11?{...PT(),glisser:tt('Glisser pour dropper')}:PT()});
-    // la feuille de l'app (lot 200) : quatre touches, un motif par touche
+    // la feuille de l'app (lot 201) : quatre touches, un motif par touche
     if(men>0)cadre(0,HAUT-F,W,F,()=>{const y=HAUT-F+(1-men)*F,g=toile(),s=va(t,5.4,5.5);arrondi(0,y,W,F+30,PP,null,22,0);mot(W/2,y+29,tt('Pénalité'),{s:16,w:600,f:'sf',m:1});
       [tt('Hors limites'),tt('Balle perdue'),tt('Zone à pénalité'),tt('Injouable')].forEach((a,i)=>{const on=i===3&&s,x=i%2?W/2+4:12,c=x+w2/2,b=y+44+(i>1?92:0),sol=b+50,e=on?PP:IK;arrondi(x,b,w2,84,on?IK:BT,null,18,0);
         if(i===0)piquet([c,sol+3],1,'#faf7f0');if(i===2){piquet([c-9,sol+3],1,AC);piquet([c+9,sol+3],1,'#f2c230');}
