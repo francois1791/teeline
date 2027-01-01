@@ -1090,6 +1090,8 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "La Réunion": "Riunione",
+  "Polynésie française": "Polinesia francese",
   "Basse-Carniole": "Bassa Carniola",
   "Péloponnèse": "Peloponneso",
   "Sarre": "Saarland",

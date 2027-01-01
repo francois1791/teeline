@@ -1,0 +1,40 @@
+{
+ "parcours": "bourbon",
+ "nom": "Golf Club de Bourbon",
+ "lieu": "L'Étang-Salé (La Réunion), France",
+ "site": "https://www.golf-bourbon.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/19631-golf-club-de-bourbon/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 18, "white": 258, "yellow": 244, "blue": 217, "red": 208},
+  {"n": 2, "par": 5, "hcp": 17, "white": 460, "yellow": 441, "blue": 388, "red": 378},
+  {"n": 3, "par": 4, "hcp": 10, "white": 333, "yellow": 304, "blue": 288, "red": 255},
+  {"n": 4, "par": 4, "hcp": 15, "white": 284, "yellow": 272, "blue": 241, "red": 230},
+  {"n": 5, "par": 3, "hcp": 12, "white": 188, "yellow": 176, "blue": 158, "red": 152},
+  {"n": 6, "par": 5, "hcp": 11, "white": 471, "yellow": 450, "blue": 400, "red": 379},
+  {"n": 7, "par": 3, "hcp": 16, "white": 146, "yellow": 131, "blue": 125, "red": 110},
+  {"n": 8, "par": 4, "hcp": 3, "white": 383, "yellow": 365, "blue": 316, "red": 304},
+  {"n": 9, "par": 4, "hcp": 1, "white": 397, "yellow": 374, "blue": 320, "red": 307},
+  {"n": 10, "par": 4, "hcp": 9, "white": 349, "yellow": 335, "blue": 293, "red": 282},
+  {"n": 11, "par": 4, "hcp": 7, "white": 364, "yellow": 348, "blue": 325, "red": 292},
+  {"n": 12, "par": 3, "hcp": 13, "white": 161, "yellow": 155, "blue": 143, "red": 135},
+  {"n": 13, "par": 5, "hcp": 8, "white": 518, "yellow": 487, "blue": 437, "red": 411},
+  {"n": 14, "par": 3, "hcp": 14, "white": 161, "yellow": 145, "blue": 127, "red": 121},
+  {"n": 15, "par": 4, "hcp": 6, "white": 357, "yellow": 329, "blue": 295, "red": 289},
+  {"n": 16, "par": 5, "hcp": 5, "white": 485, "yellow": 461, "blue": 404, "red": 390},
+  {"n": 17, "par": 4, "hcp": 4, "white": 382, "yellow": 367, "blue": 317, "red": 303},
+  {"n": 18, "par": 4, "hcp": 2, "white": 404, "yellow": 379, "blue": 331, "red": 317}
+ ]
+}

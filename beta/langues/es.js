@@ -1088,6 +1088,8 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom espagnol. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Portugal », « Surrey ».
 lieux: {
+  "La Réunion": "Reunión",
+  "Polynésie française": "Polinesia Francesa",
   "Basse-Carniole": "Baja Carniola",
   "Péloponnèse": "Peloponeso",
   "Sarre": "Sarre",

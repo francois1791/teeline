@@ -1,0 +1,40 @@
+{
+ "parcours": "bassinbleu",
+ "nom": "Golf du Bassin Bleu",
+ "lieu": "Saint-Gilles-les-Hauts (La Réunion), France",
+ "site": "https://www.bassinbleu.fr",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.allsquaregolf.com/golf-courses/reunion/golf-du-bassin-bleu",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 324, "yellow": 307, "blue": 283, "red": 274},
+  {"n": 2, "par": 3, "hcp": 6, "white": 188, "yellow": 178, "blue": 152, "red": 142},
+  {"n": 3, "par": 4, "hcp": 12, "white": 302, "yellow": 276, "blue": 253, "red": 176},
+  {"n": 4, "par": 4, "hcp": 2, "white": 357, "yellow": 337, "blue": 277, "red": 269},
+  {"n": 5, "par": 5, "hcp": 16, "white": 454, "yellow": 440, "blue": 393, "red": 385},
+  {"n": 6, "par": 3, "hcp": 14, "white": 160, "yellow": 148, "blue": 103, "red": 93},
+  {"n": 7, "par": 4, "hcp": 8, "white": 342, "yellow": 330, "blue": 304, "red": 294},
+  {"n": 8, "par": 4, "hcp": 18, "white": 314, "yellow": 302, "blue": 262, "red": 251},
+  {"n": 9, "par": 5, "hcp": 4, "white": 454, "yellow": 411, "blue": 401, "red": 376},
+  {"n": 10, "par": 3, "hcp": 10, "white": 187, "yellow": 177, "blue": 157, "red": 141},
+  {"n": 11, "par": 4, "hcp": 7, "white": 339, "yellow": 319, "blue": 276, "red": 270},
+  {"n": 12, "par": 3, "hcp": 11, "white": 160, "yellow": 154, "blue": 125, "red": 105},
+  {"n": 13, "par": 4, "hcp": 3, "white": 380, "yellow": 336, "blue": 309, "red": 262},
+  {"n": 14, "par": 5, "hcp": 13, "white": 510, "yellow": 478, "blue": 422, "red": 390},
+  {"n": 15, "par": 3, "hcp": 15, "white": 137, "yellow": 119, "blue": 119, "red": 103},
+  {"n": 16, "par": 4, "hcp": 1, "white": 342, "yellow": 329, "blue": 295, "red": 285},
+  {"n": 17, "par": 4, "hcp": 5, "white": 364, "yellow": 353, "blue": 285, "red": 270},
+  {"n": 18, "par": 5, "hcp": 17, "white": 430, "yellow": 421, "blue": 372, "red": 361}
+ ]
+}
