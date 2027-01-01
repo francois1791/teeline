@@ -1,0 +1,39 @@
+{
+ "parcours": "castlerock",
+ "nom": "Castlerock Golf Club (Mussenden)",
+ "lieu": "Castlerock (County Londonderry), Irlande du Nord",
+ "site": "https://www.castlerockgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/18824-castlerock-golf-club-mussenden/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "blue": 336, "white": 316, "red": 300},
+  {"n": 2, "par": 4, "hcp": 5, "blue": 343, "white": 335, "red": 300},
+  {"n": 3, "par": 5, "hcp": 13, "blue": 478, "white": 451, "red": 389},
+  {"n": 4, "par": 3, "hcp": 11, "blue": 183, "white": 168, "red": 149},
+  {"n": 5, "par": 5, "hcp": 15, "blue": 436, "white": 432, "red": 413},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 317, "white": 307, "red": 262},
+  {"n": 7, "par": 4, "hcp": 1, "blue": 382, "white": 372, "red": 360},
+  {"n": 8, "par": 4, "hcp": 3, "blue": 376, "white": 366, "red": 293},
+  {"n": 9, "par": 3, "hcp": 17, "blue": 183, "white": 176, "red": 148},
+  {"n": 10, "par": 4, "hcp": 4, "blue": 358, "white": 353, "red": 318},
+  {"n": 11, "par": 5, "hcp": 16, "blue": 465, "white": 443, "red": 386},
+  {"n": 12, "par": 4, "hcp": 2, "blue": 393, "white": 384, "red": 377},
+  {"n": 13, "par": 4, "hcp": 14, "blue": 349, "white": 332, "red": 313},
+  {"n": 14, "par": 3, "hcp": 8, "blue": 176, "white": 166, "red": 152},
+  {"n": 15, "par": 5, "hcp": 6, "blue": 474, "white": 466, "red": 441},
+  {"n": 16, "par": 3, "hcp": 18, "blue": 144, "white": 133, "red": 117},
+  {"n": 17, "par": 5, "hcp": 12, "blue": 451, "white": 443, "red": 398},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 326, "white": 304, "red": 283}
+ ]
+}

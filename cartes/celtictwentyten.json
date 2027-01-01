@@ -1,0 +1,40 @@
+{
+ "parcours": "celtictwentyten",
+ "nom": "Celtic Manor Resort (The Twenty Ten)",
+ "lieu": "Newport (Newport), Pays de Galles",
+ "site": "https://www.celtic-manor.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20180-the-celtic-manor-resort-the-twenty-ten-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "blue": 425, "white": 402, "yellow": 376, "red": 336},
+  {"n": 2, "par": 5, "hcp": 3, "blue": 558, "white": 526, "yellow": 497, "red": 429},
+  {"n": 3, "par": 3, "hcp": 13, "blue": 173, "white": 161, "yellow": 151, "red": 130},
+  {"n": 4, "par": 4, "hcp": 15, "blue": 422, "white": 404, "yellow": 379, "red": 332},
+  {"n": 5, "par": 4, "hcp": 1, "blue": 418, "white": 396, "yellow": 365, "red": 337},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 413, "white": 386, "yellow": 360, "red": 293},
+  {"n": 7, "par": 3, "hcp": 17, "blue": 195, "white": 166, "yellow": 160, "red": 103},
+  {"n": 8, "par": 4, "hcp": 9, "blue": 401, "white": 376, "yellow": 346, "red": 303},
+  {"n": 9, "par": 5, "hcp": 5, "blue": 609, "white": 530, "yellow": 521, "red": 468},
+  {"n": 10, "par": 3, "hcp": 18, "blue": 192, "white": 165, "yellow": 132, "red": 100},
+  {"n": 11, "par": 5, "hcp": 8, "blue": 514, "white": 512, "yellow": 491, "red": 433},
+  {"n": 12, "par": 4, "hcp": 4, "blue": 419, "white": 399, "yellow": 373, "red": 305},
+  {"n": 13, "par": 3, "hcp": 14, "blue": 173, "white": 155, "yellow": 142, "red": 112},
+  {"n": 14, "par": 4, "hcp": 2, "blue": 378, "white": 348, "yellow": 334, "red": 303},
+  {"n": 15, "par": 4, "hcp": 12, "blue": 345, "white": 347, "yellow": 328, "red": 257},
+  {"n": 16, "par": 4, "hcp": 6, "blue": 465, "white": 436, "yellow": 407, "red": 359},
+  {"n": 17, "par": 3, "hcp": 16, "blue": 193, "white": 174, "yellow": 149, "red": 125},
+  {"n": 18, "par": 5, "hcp": 10, "blue": 561, "white": 526, "yellow": 498, "red": 443}
+ ]
+}

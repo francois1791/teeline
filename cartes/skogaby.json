@@ -1,0 +1,41 @@
+{
+ "parcours": "skogaby",
+ "nom": "Skogaby Golfklubb",
+ "lieu": "Laholm (Halland), Suède",
+ "site": "http://www.skogabygk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37471-skogaby-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 326, "yellow": 319, "blue": 281, "red": 281, "orange": 211},
+  {"n": 2, "par": 3, "hcp": 12, "white": 159, "yellow": 152, "blue": 143, "red": 143, "orange": 143},
+  {"n": 3, "par": 4, "hcp": 2, "white": 394, "yellow": 380, "blue": 368, "red": 301, "orange": 235},
+  {"n": 4, "par": 5, "hcp": 8, "white": 457, "yellow": 450, "blue": 407, "red": 407, "orange": 339},
+  {"n": 5, "par": 4, "hcp": 6, "white": 275, "yellow": 270, "blue": 270, "red": 234, "orange": 234},
+  {"n": 6, "par": 3, "hcp": 18, "white": 138, "yellow": 135, "blue": 135, "red": 105, "orange": 105},
+  {"n": 7, "par": 4, "hcp": 4, "white": 313, "yellow": 309, "blue": 309, "red": 263, "orange": 216},
+  {"n": 8, "par": 5, "hcp": 16, "white": 445, "yellow": 432, "blue": 419, "red": 406, "orange": 327},
+  {"n": 9, "par": 4, "hcp": 14, "white": 320, "yellow": 314, "blue": 274, "red": 274, "orange": 274},
+  {"n": 10, "par": 4, "hcp": 11, "white": 391, "yellow": 362, "blue": 319, "red": 319, "orange": 260},
+  {"n": 11, "par": 5, "hcp": 15, "white": 451, "yellow": 419, "blue": 419, "red": 366, "orange": 310},
+  {"n": 12, "par": 4, "hcp": 1, "white": 370, "yellow": 343, "blue": 326, "red": 306, "orange": 254},
+  {"n": 13, "par": 3, "hcp": 5, "white": 177, "yellow": 172, "blue": 172, "red": 129, "orange": 129},
+  {"n": 14, "par": 4, "hcp": 13, "white": 313, "yellow": 307, "blue": 307, "red": 270, "orange": 270},
+  {"n": 15, "par": 3, "hcp": 3, "white": 194, "yellow": 177, "blue": 168, "red": 160, "orange": 107},
+  {"n": 16, "par": 3, "hcp": 7, "white": 139, "yellow": 132, "blue": 125, "red": 125, "orange": 125},
+  {"n": 17, "par": 5, "hcp": 9, "white": 529, "yellow": 518, "blue": 427, "red": 427, "orange": 357},
+  {"n": 18, "par": 4, "hcp": 17, "white": 275, "yellow": 270, "blue": 270, "red": 235, "orange": 235}
+ ]
+}

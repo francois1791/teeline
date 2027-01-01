@@ -1,0 +1,40 @@
+{
+ "id": "celticromanroad",
+ "nom": "Celtic Manor Resort",
+ "parcours": "Roman Road",
+ "club_court": "Celtic Manor",
+ "court": "Celtic Manor Roman Road",
+ "ville": "Newport",
+ "zone": "Newport",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfCelticromanroad",
+ "osm": {
+  "fichier": "celtic-manor-golf-club-w44284817.osm",
+  "way": "44284817"
+ },
+ "trous": {
+  "1": "1151967679",
+  "2": "1151969876",
+  "3": "1151969877",
+  "4": "1151969878",
+  "5": "1151969879",
+  "6": "1151969880",
+  "7": "1151969881",
+  "8": "1151969882",
+  "9": "1151969883",
+  "10": "1151969884",
+  "11": "1151969885",
+  "12": "1151969886",
+  "13": "1151969887",
+  "14": "1151969888",
+  "15": "1151969889",
+  "16": "1151969890",
+  "17": "1151969891",
+  "18": "1151969892"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441633413000"
+}

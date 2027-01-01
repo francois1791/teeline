@@ -1,0 +1,38 @@
+{
+ "parcours": "herrljunga",
+ "nom": "Herrljunga Golfklubb",
+ "lieu": "Herrljunga (Västergötland), Suède",
+ "site": "https://www.herrljungagk.se/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37191-herrljunga-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "yellow": 346, "red": 314},
+  {"n": 2, "par": 5, "hcp": 18, "yellow": 454, "red": 388},
+  {"n": 3, "par": 3, "hcp": 16, "yellow": 118, "red": 96},
+  {"n": 4, "par": 5, "hcp": 8, "yellow": 459, "red": 369},
+  {"n": 5, "par": 4, "hcp": 10, "yellow": 341, "red": 254},
+  {"n": 6, "par": 3, "hcp": 4, "yellow": 176, "red": 148},
+  {"n": 7, "par": 4, "hcp": 2, "yellow": 370, "red": 315},
+  {"n": 8, "par": 4, "hcp": 6, "yellow": 315, "red": 270},
+  {"n": 9, "par": 3, "hcp": 14, "yellow": 140, "red": 98},
+  {"n": 10, "par": 5, "hcp": 7, "yellow": 456, "red": 399},
+  {"n": 11, "par": 3, "hcp": 15, "yellow": 150, "red": 119},
+  {"n": 12, "par": 4, "hcp": 5, "yellow": 327, "red": 291},
+  {"n": 13, "par": 4, "hcp": 11, "yellow": 305, "red": 260},
+  {"n": 14, "par": 5, "hcp": 9, "yellow": 415, "red": 343},
+  {"n": 15, "par": 5, "hcp": 1, "yellow": 494, "red": 428},
+  {"n": 16, "par": 4, "hcp": 3, "yellow": 326, "red": 271},
+  {"n": 17, "par": 4, "hcp": 17, "yellow": 304, "red": 242},
+  {"n": 18, "par": 3, "hcp": 13, "yellow": 161, "red": 118}
+ ]
+}

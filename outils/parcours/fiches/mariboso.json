@@ -1,0 +1,40 @@
+{
+ "id": "mariboso",
+ "nom": "Maribo Sø Golfklub",
+ "club_court": "Maribo Sø",
+ "court": "Maribo Sø",
+ "ville": "Maribo",
+ "zone": "Lolland",
+ "pays": "Danemark",
+ "region": "Lolland",
+ "cle": "golfMariboso",
+ "osm": {
+  "fichier": "maribo-s-golfklub-w4533098.osm",
+  "way": "4533098"
+ },
+ "trous": {
+  "1": "810760458",
+  "2": "810760459",
+  "3": "810760460",
+  "4": "810760461",
+  "5": "810760462",
+  "6": "810760463",
+  "7": "810760464",
+  "8": "810760465",
+  "9": "810760466",
+  "10": "810760467",
+  "11": "810760468",
+  "12": "810760469",
+  "13": "810760470",
+  "14": "810760471",
+  "15": "810760472",
+  "16": "810760473",
+  "17": "810760474",
+  "18": "810760475"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4554782655",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 62, jaunes = 59, bleus = 54, rouges = 51, orange = 41."
+}

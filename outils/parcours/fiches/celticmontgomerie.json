@@ -1,0 +1,40 @@
+{
+ "id": "celticmontgomerie",
+ "nom": "Celtic Manor Resort",
+ "parcours": "The Montgomerie",
+ "club_court": "Celtic Manor",
+ "court": "Celtic Manor Montgomerie",
+ "ville": "Newport",
+ "zone": "Newport",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfCelticmontgomerie",
+ "osm": {
+  "fichier": "celtic-manor-golf-club-w44284817.osm",
+  "way": "44284817"
+ },
+ "trous": {
+  "1": "1037440938",
+  "2": "1037440949",
+  "3": "1037440952",
+  "4": "1037513960",
+  "5": "1037513968",
+  "6": "1037513978",
+  "7": "1037788316",
+  "8": "1037817810",
+  "9": "1037840732",
+  "10": "1037817844",
+  "11": "1037830147",
+  "12": "1037830151",
+  "13": "1037837854",
+  "14": "1037837869",
+  "15": "1037837870",
+  "16": "1037817848",
+  "17": "1037830133",
+  "18": "1037830132"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441633413000"
+}

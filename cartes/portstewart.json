@@ -1,0 +1,40 @@
+{
+ "parcours": "portstewart",
+ "nom": "Portstewart Golf Club (Strand)",
+ "lieu": "Portstewart (County Londonderry), Irlande du Nord",
+ "site": "https://www.portstewartgc.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/18835-portstewart-golf-club-the-strand/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "blue",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 390, "blue": 381, "yellow": 374, "red": 366},
+  {"n": 2, "par": 4, "hcp": 7, "white": 335, "blue": 329, "yellow": 294, "red": 287},
+  {"n": 3, "par": 3, "hcp": 13, "white": 199, "blue": 187, "yellow": 159, "red": 152},
+  {"n": 4, "par": 5, "hcp": 5, "white": 533, "blue": 477, "yellow": 460, "red": 404},
+  {"n": 5, "par": 4, "hcp": 1, "white": 422, "blue": 411, "yellow": 394, "red": 305},
+  {"n": 6, "par": 3, "hcp": 15, "white": 131, "blue": 123, "yellow": 110, "red": 101},
+  {"n": 7, "par": 5, "hcp": 17, "white": 472, "blue": 434, "yellow": 407, "red": 387},
+  {"n": 8, "par": 4, "hcp": 3, "white": 407, "blue": 376, "yellow": 349, "red": 326},
+  {"n": 9, "par": 4, "hcp": 9, "white": 346, "blue": 320, "yellow": 249, "red": 245},
+  {"n": 10, "par": 4, "hcp": 10, "white": 378, "blue": 362, "yellow": 351, "red": 338},
+  {"n": 11, "par": 4, "hcp": 4, "white": 372, "blue": 344, "yellow": 291, "red": 285},
+  {"n": 12, "par": 3, "hcp": 18, "white": 153, "blue": 141, "yellow": 134, "red": 128},
+  {"n": 13, "par": 5, "hcp": 16, "white": 508, "blue": 489, "yellow": 459, "red": 420},
+  {"n": 14, "par": 4, "hcp": 12, "white": 421, "blue": 393, "yellow": 357, "red": 315},
+  {"n": 15, "par": 3, "hcp": 14, "white": 154, "blue": 135, "yellow": 112, "red": 95},
+  {"n": 16, "par": 4, "hcp": 6, "white": 382, "blue": 356, "yellow": 338, "red": 332},
+  {"n": 17, "par": 4, "hcp": 2, "white": 408, "blue": 391, "yellow": 355, "red": 292},
+  {"n": 18, "par": 4, "hcp": 8, "white": 431, "blue": 388, "yellow": 362, "red": 339}
+ ]
+}

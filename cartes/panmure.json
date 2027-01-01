@@ -1,0 +1,40 @@
+{
+ "parcours": "panmure",
+ "nom": "Panmure Golf Club",
+ "lieu": "Barry (Carnoustie) (Angus), Écosse",
+ "site": "https://www.panmuregolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/16943-panmure-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "blue",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "orange": 276, "white": 276, "blue": 263, "yellow": 241},
+  {"n": 2, "par": 5, "hcp": 11, "orange": 446, "white": 446, "blue": 435, "yellow": 412},
+  {"n": 3, "par": 4, "hcp": 5, "orange": 369, "white": 369, "blue": 344, "yellow": 327},
+  {"n": 4, "par": 4, "hcp": 3, "orange": 368, "white": 368, "blue": 356, "yellow": 310},
+  {"n": 5, "par": 3, "hcp": 17, "orange": 132, "white": 132, "blue": 129, "yellow": 126},
+  {"n": 6, "par": 4, "hcp": 1, "orange": 379, "white": 357, "blue": 337, "yellow": 313},
+  {"n": 7, "par": 4, "hcp": 7, "orange": 411, "white": 378, "blue": 369, "yellow": 356},
+  {"n": 8, "par": 4, "hcp": 9, "orange": 330, "white": 330, "blue": 307, "yellow": 283},
+  {"n": 9, "par": 3, "hcp": 13, "orange": 165, "white": 160, "blue": 154, "yellow": 134},
+  {"n": 10, "par": 4, "hcp": 2, "orange": 399, "white": 370, "blue": 360, "yellow": 338},
+  {"n": 11, "par": 3, "hcp": 18, "orange": 154, "white": 154, "blue": 146, "yellow": 139},
+  {"n": 12, "par": 4, "hcp": 8, "orange": 362, "white": 330, "blue": 312, "yellow": 294},
+  {"n": 13, "par": 4, "hcp": 10, "orange": 362, "white": 362, "blue": 349, "yellow": 334},
+  {"n": 14, "par": 5, "hcp": 4, "orange": 487, "white": 487, "blue": 475, "yellow": 423},
+  {"n": 15, "par": 3, "hcp": 14, "orange": 214, "white": 214, "blue": 207, "yellow": 196},
+  {"n": 16, "par": 4, "hcp": 16, "orange": 348, "white": 348, "blue": 332, "yellow": 317},
+  {"n": 17, "par": 4, "hcp": 6, "orange": 367, "white": 367, "blue": 358, "yellow": 352},
+  {"n": 18, "par": 4, "hcp": 12, "orange": 422, "white": 368, "blue": 356, "yellow": 301}
+ ]
+}

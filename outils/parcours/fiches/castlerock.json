@@ -1,0 +1,40 @@
+{
+ "id": "castlerock",
+ "nom": "Castlerock Golf Club",
+ "parcours": "Mussenden",
+ "club_court": "Castlerock",
+ "court": "Castlerock Mussenden",
+ "ville": "Castlerock",
+ "zone": "County Londonderry",
+ "pays": "Irlande du Nord",
+ "region": "Irlande du Nord",
+ "cle": "golfCastlerock",
+ "osm": {
+  "fichier": "castlerock-golf-club-w284407631.osm",
+  "way": "284407631"
+ },
+ "trous": {
+  "1": "1423863950",
+  "2": "1423863952",
+  "3": "1423863953",
+  "4": "1423863954",
+  "5": "1423863955",
+  "6": "1423863956",
+  "7": "1423863957",
+  "8": "1423863958",
+  "9": "1423863959",
+  "10": "1423863962",
+  "11": "1423863963",
+  "12": "1423863966",
+  "13": "1423863967",
+  "14": "1423863968",
+  "15": "1423863969",
+  "16": "1423863970",
+  "17": "1423863971",
+  "18": "1423863972"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+442870848314"
+}

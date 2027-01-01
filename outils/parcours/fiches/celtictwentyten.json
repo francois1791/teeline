@@ -1,0 +1,40 @@
+{
+ "id": "celtictwentyten",
+ "nom": "Celtic Manor Resort",
+ "parcours": "The Twenty Ten",
+ "club_court": "Celtic Manor",
+ "court": "Celtic Manor Twenty Ten",
+ "ville": "Newport",
+ "zone": "Newport",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfCeltictwentyten",
+ "osm": {
+  "fichier": "celtic-manor-golf-club-w44284817.osm",
+  "way": "44284817"
+ },
+ "trous": {
+  "1": "999723389",
+  "2": "999731326",
+  "3": "999734526",
+  "4": "999899127",
+  "5": "999918851",
+  "6": "999989766",
+  "7": "1000024621",
+  "8": "1000027302",
+  "9": "1000317559",
+  "10": "1000319501",
+  "11": "1000325092",
+  "12": "1000345912",
+  "13": "1000502259",
+  "14": "1000517578",
+  "15": "1000554205",
+  "16": "1000593836",
+  "17": "1000596756",
+  "18": "1000603672"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441633413000"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "ledreborg",
+ "nom": "Ledreborg Palace Golf Club",
+ "club_court": "Ledreborg Palace",
+ "court": "Ledreborg Palace",
+ "ville": "Lejre",
+ "zone": "Seeland",
+ "pays": "Danemark",
+ "region": "Seeland",
+ "cle": "golfLedreborg",
+ "osm": {
+  "fichier": "ledreborg-slot-golfklub-r3015865.osm",
+  "rel": "3015865"
+ },
+ "trous": {
+  "1": "1022413618",
+  "2": "1022420855",
+  "3": "1022420868",
+  "4": "1022422150",
+  "5": "1022621458",
+  "6": "1022621463",
+  "7": "1023451187",
+  "8": "1023451188",
+  "9": "1023451189",
+  "10": "1023451190",
+  "11": "1023451191",
+  "12": "1023451192",
+  "13": "1023451193",
+  "14": "1023451194",
+  "15": "1023451195",
+  "16": "1023451196",
+  "17": "1023451197",
+  "18": "1023451198"
+ },
+ "relief": "dk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+4546461630",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 65, jaunes = 60, bleus = 56, rouges = 49, orange = 45."
+}

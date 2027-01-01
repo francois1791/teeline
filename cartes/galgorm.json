@@ -1,0 +1,40 @@
+{
+ "parcours": "galgorm",
+ "nom": "Galgorm Castle Golf Club",
+ "lieu": "Ballymena (County Antrim), Irlande du Nord",
+ "site": "https://www.galgormcastle.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://drills.golf/course/galgorm-castle-golf-club-ballymena",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "blue": 429, "white": 400, "yellow": 368, "red": 338},
+  {"n": 2, "par": 4, "hcp": 16, "blue": 307, "white": 285, "yellow": 270, "red": 238},
+  {"n": 3, "par": 5, "hcp": 14, "blue": 438, "white": 438, "yellow": 431, "red": 370},
+  {"n": 4, "par": 4, "hcp": 8, "blue": 315, "white": 295, "yellow": 274, "red": 255},
+  {"n": 5, "par": 3, "hcp": 10, "blue": 190, "white": 180, "yellow": 153, "red": 134},
+  {"n": 6, "par": 4, "hcp": 2, "blue": 433, "white": 383, "yellow": 349, "red": 315},
+  {"n": 7, "par": 3, "hcp": 18, "blue": 145, "white": 126, "yellow": 112, "red": 109},
+  {"n": 8, "par": 4, "hcp": 6, "blue": 422, "white": 367, "yellow": 322, "red": 294},
+  {"n": 9, "par": 5, "hcp": 12, "blue": 469, "white": 444, "yellow": 429, "red": 411},
+  {"n": 10, "par": 5, "hcp": 13, "blue": 555, "white": 476, "yellow": 436, "red": 385},
+  {"n": 11, "par": 4, "hcp": 3, "blue": 443, "white": 408, "yellow": 391, "red": 324},
+  {"n": 12, "par": 3, "hcp": 17, "blue": 155, "white": 144, "yellow": 131, "red": 119},
+  {"n": 13, "par": 4, "hcp": 1, "blue": 427, "white": 351, "yellow": 317, "red": 308},
+  {"n": 14, "par": 3, "hcp": 15, "blue": 162, "white": 162, "yellow": 127, "red": 105},
+  {"n": 15, "par": 4, "hcp": 11, "blue": 432, "white": 341, "yellow": 308, "red": 292},
+  {"n": 16, "par": 4, "hcp": 5, "blue": 405, "white": 381, "yellow": 331, "red": 304},
+  {"n": 17, "par": 4, "hcp": 9, "blue": 418, "white": 373, "yellow": 364, "red": 315},
+  {"n": 18, "par": 5, "hcp": 7, "blue": 507, "white": 481, "yellow": 465, "red": 418}
+ ]
+}

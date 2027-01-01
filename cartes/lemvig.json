@@ -1,0 +1,40 @@
+{
+ "parcours": "lemvig",
+ "nom": "Lemvig Golfklub",
+ "lieu": "Lemvig (Jutland), Danemark",
+ "site": "https://lemviggolfklub.dk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26119-lemvig-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 525, "yellow": 465, "blue": 465, "red": 395},
+  {"n": 2, "par": 5, "hcp": 11, "white": 466, "yellow": 436, "blue": 436, "red": 371},
+  {"n": 3, "par": 4, "hcp": 5, "white": 364, "yellow": 351, "blue": 302, "red": 302},
+  {"n": 4, "par": 4, "hcp": 3, "white": 376, "yellow": 366, "blue": 329, "red": 329},
+  {"n": 5, "par": 4, "hcp": 13, "white": 281, "yellow": 281, "blue": 281, "red": 249},
+  {"n": 6, "par": 3, "hcp": 15, "white": 119, "yellow": 119, "blue": 119, "red": 95},
+  {"n": 7, "par": 5, "hcp": 1, "white": 396, "yellow": 449, "blue": 396, "red": 396},
+  {"n": 8, "par": 3, "hcp": 17, "white": 115, "yellow": 115, "blue": 96, "red": 96},
+  {"n": 9, "par": 4, "hcp": 9, "white": 386, "yellow": 356, "blue": 257, "red": 257},
+  {"n": 10, "par": 4, "hcp": 10, "white": 324, "yellow": 324, "blue": 324, "red": 297},
+  {"n": 11, "par": 4, "hcp": 4, "white": 392, "yellow": 362, "blue": 337, "red": 337},
+  {"n": 12, "par": 3, "hcp": 16, "white": 203, "yellow": 193, "blue": 157, "red": 157},
+  {"n": 13, "par": 4, "hcp": 14, "white": 372, "yellow": 345, "blue": 345, "red": 294},
+  {"n": 14, "par": 5, "hcp": 2, "white": 509, "yellow": 466, "blue": 466, "red": 383},
+  {"n": 15, "par": 4, "hcp": 12, "white": 296, "yellow": 296, "blue": 296, "red": 261},
+  {"n": 16, "par": 3, "hcp": 18, "white": 160, "yellow": 160, "blue": 140, "red": 140},
+  {"n": 17, "par": 5, "hcp": 6, "white": 436, "yellow": 436, "blue": 374, "red": 374},
+  {"n": 18, "par": 4, "hcp": 8, "white": 366, "yellow": 366, "blue": 312, "red": 312}
+ ]
+}

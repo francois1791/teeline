@@ -1,0 +1,40 @@
+{
+ "parcours": "dundonaldlinks",
+ "nom": "Dundonald Links",
+ "lieu": "Gailes (Irvine) (Ayrshire), Écosse",
+ "site": "https://www.dundonaldlinks.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/17208-dundonald-links/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "orange": 423, "blue": 397, "white": 384, "red": 294},
+  {"n": 2, "par": 4, "hcp": 12, "orange": 375, "blue": 350, "white": 342, "red": 282},
+  {"n": 3, "par": 5, "hcp": 6, "orange": 509, "blue": 500, "white": 472, "red": 433},
+  {"n": 4, "par": 3, "hcp": 14, "orange": 200, "blue": 189, "white": 157, "red": 108},
+  {"n": 5, "par": 5, "hcp": 8, "orange": 518, "blue": 495, "white": 476, "red": 432},
+  {"n": 6, "par": 3, "hcp": 18, "orange": 156, "blue": 137, "white": 127, "red": 104},
+  {"n": 7, "par": 4, "hcp": 16, "orange": 379, "blue": 358, "white": 349, "red": 298},
+  {"n": 8, "par": 4, "hcp": 10, "orange": 369, "blue": 353, "white": 316, "red": 259},
+  {"n": 9, "par": 4, "hcp": 2, "orange": 384, "blue": 351, "white": 324, "red": 275},
+  {"n": 10, "par": 4, "hcp": 3, "orange": 432, "blue": 395, "white": 342, "red": 322},
+  {"n": 11, "par": 3, "hcp": 17, "orange": 108, "blue": 108, "white": 108, "red": 93},
+  {"n": 12, "par": 4, "hcp": 15, "orange": 336, "blue": 315, "white": 308, "red": 284},
+  {"n": 13, "par": 4, "hcp": 9, "orange": 393, "blue": 349, "white": 340, "red": 292},
+  {"n": 14, "par": 5, "hcp": 13, "orange": 502, "blue": 471, "white": 463, "red": 379},
+  {"n": 15, "par": 3, "hcp": 11, "orange": 193, "blue": 176, "white": 155, "red": 114},
+  {"n": 16, "par": 4, "hcp": 1, "orange": 444, "blue": 427, "white": 372, "red": 331},
+  {"n": 17, "par": 4, "hcp": 7, "orange": 401, "blue": 369, "white": 363, "red": 326},
+  {"n": 18, "par": 5, "hcp": 5, "orange": 529, "blue": 502, "white": 474, "red": 429}
+ ]
+}
