@@ -1,0 +1,41 @@
+{
+ "parcours": "pavoniere",
+ "nom": "Golf Club Le Pavoniere",
+ "lieu": "Prato (Toscane), Italie",
+ "site": "https://www.pavoniere.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23974-le-pavoniere-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "white": 366, "yellow": 340, "blue": 314, "red": 300, "orange": 260},
+  {"n": 2, "par": 4, "hcp": 3, "white": 399, "yellow": 380, "blue": 352, "red": 338, "orange": 290},
+  {"n": 3, "par": 5, "hcp": 7, "white": 497, "yellow": 489, "blue": 442, "red": 430, "orange": 398},
+  {"n": 4, "par": 4, "hcp": 1, "white": 365, "yellow": 350, "blue": 330, "red": 309, "orange": 250},
+  {"n": 5, "par": 3, "hcp": 9, "white": 200, "yellow": 158, "blue": 158, "red": 153, "orange": 131},
+  {"n": 6, "par": 4, "hcp": 11, "white": 348, "yellow": 311, "blue": 312, "red": 295, "orange": 272},
+  {"n": 7, "par": 4, "hcp": 5, "white": 404, "yellow": 383, "blue": 361, "red": 350, "orange": 301},
+  {"n": 8, "par": 3, "hcp": 17, "white": 165, "yellow": 143, "blue": 134, "red": 104, "orange": 104},
+  {"n": 9, "par": 5, "hcp": 15, "white": 458, "yellow": 440, "blue": 400, "red": 396, "orange": 346},
+  {"n": 10, "par": 4, "hcp": 12, "white": 376, "yellow": 355, "blue": 335, "red": 321, "orange": 286},
+  {"n": 11, "par": 5, "hcp": 16, "white": 486, "yellow": 460, "blue": 428, "red": 419, "orange": 359},
+  {"n": 12, "par": 4, "hcp": 8, "white": 356, "yellow": 336, "blue": 313, "red": 296, "orange": 270},
+  {"n": 13, "par": 4, "hcp": 6, "white": 343, "yellow": 316, "blue": 315, "red": 293, "orange": 293},
+  {"n": 14, "par": 3, "hcp": 18, "white": 178, "yellow": 160, "blue": 149, "red": 131, "orange": 115},
+  {"n": 15, "par": 4, "hcp": 2, "white": 421, "yellow": 393, "blue": 371, "red": 353, "orange": 323},
+  {"n": 16, "par": 5, "hcp": 10, "white": 515, "yellow": 487, "blue": 443, "red": 437, "orange": 404},
+  {"n": 17, "par": 3, "hcp": 14, "white": 172, "yellow": 156, "blue": 146, "red": 124, "orange": 107},
+  {"n": 18, "par": 4, "hcp": 4, "white": 415, "yellow": 373, "blue": 375, "red": 345, "orange": 329}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "puntaala",
+ "nom": "Golf Club Punta Ala",
+ "lieu": "Castiglione della Pescaia (Toscane), Italie",
+ "site": "https://golfpuntaala.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23828-punta-ala-golf-club",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 315, "yellow": 311, "blue": 302, "red": 293, "orange": 291},
+  {"n": 2, "par": 3, "hcp": 15, "white": 160, "yellow": 155, "blue": 144, "red": 136, "orange": 126},
+  {"n": 3, "par": 4, "hcp": 9, "white": 370, "yellow": 360, "blue": 335, "red": 325, "orange": 300},
+  {"n": 4, "par": 5, "hcp": 7, "white": 452, "yellow": 442, "blue": 425, "red": 390, "orange": 386},
+  {"n": 5, "par": 4, "hcp": 3, "white": 390, "yellow": 380, "blue": 356, "red": 336, "orange": 326},
+  {"n": 6, "par": 3, "hcp": 13, "white": 175, "yellow": 170, "blue": 156, "red": 137, "orange": 126},
+  {"n": 7, "par": 5, "hcp": 5, "white": 500, "yellow": 492, "blue": 470, "red": 425, "orange": 415},
+  {"n": 8, "par": 4, "hcp": 1, "white": 390, "yellow": 382, "blue": 362, "red": 340, "orange": 326},
+  {"n": 9, "par": 4, "hcp": 11, "white": 382, "yellow": 362, "blue": 355, "red": 324, "orange": 310},
+  {"n": 10, "par": 5, "hcp": 10, "white": 466, "yellow": 451, "blue": 454, "red": 410, "orange": 405},
+  {"n": 11, "par": 3, "hcp": 12, "white": 190, "yellow": 180, "blue": 165, "red": 150, "orange": 140},
+  {"n": 12, "par": 4, "hcp": 2, "white": 428, "yellow": 427, "blue": 404, "red": 382, "orange": 356},
+  {"n": 13, "par": 5, "hcp": 8, "white": 462, "yellow": 452, "blue": 442, "red": 408, "orange": 396},
+  {"n": 14, "par": 4, "hcp": 6, "white": 385, "yellow": 370, "blue": 345, "red": 330, "orange": 318},
+  {"n": 15, "par": 3, "hcp": 18, "white": 150, "yellow": 141, "blue": 130, "red": 127, "orange": 120},
+  {"n": 16, "par": 4, "hcp": 4, "white": 350, "yellow": 337, "blue": 330, "red": 306, "orange": 297},
+  {"n": 17, "par": 4, "hcp": 14, "white": 355, "yellow": 323, "blue": 335, "red": 292, "orange": 283},
+  {"n": 18, "par": 4, "hcp": 16, "white": 280, "yellow": 277, "blue": 255, "red": 247, "orange": 239}
+ ]
+}

@@ -510,5 +510,7 @@ export const PARCOURS={
   albenza:{nom:'L\'Albenza',par:[4,3,4,5,4,5,3,4,4,5,3,4,4,4,3,5,4,4]},
   antognolla:{nom:'Antognolla',par:[4,4,3,4,4,5,4,5,3,4,4,5,3,4,4,4,3,4]},
   hulencourt:{nom:'Hulencourt',par:[4,3,5,4,3,4,4,4,5,5,3,4,5,4,4,4,3,4]},
+  pavoniere:{nom:'Le Pavoniere',par:[4,4,5,4,3,4,4,3,5,4,5,4,4,3,4,5,3,4]},
+  puntaala:{nom:'Punta Ala',par:[4,3,4,5,4,3,5,4,4,5,3,4,5,4,3,4,4,4]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);
