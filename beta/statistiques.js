@@ -102,6 +102,9 @@ const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
 const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon';
 let dep=DEP; // vide si la base n'a pas encore ces deux colonnes : les statistiques s'ouvrent quand même
+let parNote=',par'; // de même pour le par gardé avec la partie
+async function lireParties(c,f){const k=parNote,r=await f(c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores'+k));
+  if(r.error&&r.error.code==='42703'&&k){parNote='';return lireParties(c,f);}return r;}
 // les coups d'une liste de parties, par paquets de huit (un paquet tient dans une réponse du serveur, mille lignes)
 async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lots=[];for(let i=0;i<ids.length;i+=8)lots.push(ids.slice(i,i+8));
   const un=async lot=>{for(let a=0;;a+=1000){const k=dep,q=await c.from('coups').select('partie,'+COLS+k).in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);
@@ -112,17 +115,18 @@ async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lo
 // une partie : son score vient de la carte (scores), ses statistiques des trous dont les coups sont enregistrés
 export async function partie(p,coups,attente){
   // un parcours que cette version de l'app ne connaît pas encore (jouée sur le site, relue dans une app pas à jour) : son total seulement, sans écart au par
-  const par=parDe(p.parcours),n=par.length||18,sc=(par.length&&p.scores)||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
+  // le par est celui du jour où elle a été jouée, gardé avec elle (lot 200) ; une partie d'avant prend celui de la carte
+  const duJour=parDe(p.parcours),par=p.par&&p.par.length===duJour.length?p.par:duJour,n=par.length||18,sc=(par.length&&p.scores)||[],ordre=Array.from({length:n},(_,i)=>((p.trou_debut||1)-1+i)%n+1);
   const finis=ordre.filter(k=>sc[k-1]!=null).map(k=>({n:k,s:sc[k-1],par:par[k-1]||0,e:sc[k-1]-(par[k-1]||0)}));
   let trous=attente?null:STOCK.trous[p.id];
   if(!trous){trous=[];let g=null;if(COURSES[p.parcours])try{g=await geo(p.parcours);}catch(e){}
     if(g){const parT={};for(const c of coups||[])(parT[c.trou]=parT[c.trou]||[]).push(c);
-      for(const {n:k,s} of finis){const h=g.holes[k];if(!parT[k]||!h)continue;
+      for(const {n:k,s} of finis){const h=g.holes[k]&&{...g.holes[k],par:par[k-1]||g.holes[k].par};if(!parT[k]||!h)continue;
         trous.push(analyse({g,h,cid:p.parcours,pid:p.id,date:p.debut,score:s,depart:p.depart||'white',vrai:(c=>c&&c.depart_lat!=null?local(g,c.depart_lat,c.depart_lon):null)(parT[k].find(c=>c.numero===1)),
           coups:parT[k].sort((a,b)=>a.numero-b.numero).map(c=>({genre:c.genre,club:c.club,pos:c.lat!=null?local(g,c.lat,c.lon):h.pin}))}));}
       if(!attente)STOCK.trous[p.id]=trous;}}
   const e=finis.reduce((a,x)=>a+x.e,0),enCours=!p.fin&&ici(p.id);
-  return {id:p.id,cid:p.parcours,date:p.debut,enCours,attente:!!attente,total:p.total,n,ordre,finis,trous,ligne:p,coups:coups||[],
+  return {id:p.id,cid:p.parcours,date:p.debut,enCours,attente:!!attente,total:p.total,n,par,ordre,finis,trous,ligne:p,coups:coups||[],
     s:finis.reduce((a,x)=>a+x.s,0),e,e18:finis.length>=Math.min(9,n)?e/finis.length*18:null, // écart ramené à 18 trous : à partir de neuf trous joués
     suivant:!enCours?0:ordre.find(k=>sc[k-1]==null)||ordre.at(-1)};
 }
@@ -132,7 +136,7 @@ export async function charger(){
   let reseau=true;
   try{if(navigator.onLine===false)throw new Error('hors ligne'); // sans attendre les nouveaux essais de la bibliothèque du serveur
     const c=await client();
-    const r=await c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores').order('debut',{ascending:false}).limit(400);
+    const r=await lireParties(c,q=>q.order('debut',{ascending:false}).limit(400));
     if(r.error)throw r.error;
     const L=r.data||[],neuves=L.filter(p=>JSON.stringify(p)!==JSON.stringify(STOCK.lignes[p.id])).map(p=>p.id),R=neuves.length?await lireCoups(c,neuves):{};
     if(moi()!==qui)return null;
@@ -153,7 +157,7 @@ export async function chargerUne(id){
   if(EX[id])return EX[id];
   const a=enAttente().find(e=>e.p.id===id);if(a)return partie(a.p,a.c,true);
   if(STOCK.qui===moi()&&STOCK.lignes[id])return partie(STOCK.lignes[id],STOCK.coups[id]);
-  const c=await client(),r=await c.from('parties').select('id,parcours,depart,trou_debut,debut,fin,total,trous,scores').eq('id',id).maybeSingle();
+  const c=await client(),r=await lireParties(c,q=>q.eq('id',id).maybeSingle());
   if(r.error)throw r.error;if(!r.data)return null;
   return partie(r.data,(await lireCoups(c,[id]))[id],false);
 }

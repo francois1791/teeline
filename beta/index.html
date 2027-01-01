@@ -1593,13 +1593,14 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
 import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite,SORTE} from './parties.js';
-import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
+import {ON as COMPTES,aAccueillir,bienvenue,version} from './compte.js';
 import {lance,lancement,quitter,quittee,position,garderPosition,demandee} from './ouverture.js'; // ce qui ne vaut que le temps d'une ouverture
 import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO,PETITE,RENTRE} from './fil.js'; // les gestes le long du trait
 import './petitecarte.js'; // la petite carte de l'accueil
 import './pouce.js'; // le retour du pouce : tirer le trait
 import {COURSES,AILLEURS,charger,duJour,poser} from './catalogue.js'; // la liste des golfs, reçue du site
 import {annonce} from './annonce.js'; // « mets l'app à jour », pour une app installée trop vieille
+import {numeroCarte} from './empreinte.js'; // le numéro de la carte, gardé avec chaque partie
 import {lire,echelle,veiller,morceaux} from './fichiers.js'; // dans l'app iPhone : parcours téléchargé à la première ouverture, puis gardé
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
@@ -1611,9 +1612,12 @@ try{if('serviceWorker' in navigator){const S=navigator.serviceWorker,O=location.
   if(!S.controller)S.addEventListener('controllerchange',()=>{const t=performance.now(),garder=u=>{if(u.startsWith(O))fetch(u).catch(()=>{});};garder(O.slice(0,-1)+location.pathname);
     try{new PerformanceObserver(l=>l.getEntries().forEach(r=>{if(r.startTime<t)garder(r.name);})).observe({type:'resource',buffered:true});}catch(e){}},{once:true});
   S.register('sw.js').catch(()=>{});}}catch(e){}
+let numCarte=null,vApp=null;version().then(v=>{vApp=v||null;}); // la carte lue et la version de l'app : chaque partie les garde (noter)
 async function getJSON(url,total){
   return veiller(async vivant=>{const r=await lire(RACINE+url);if(!r.ok)throw new Error('HTTP '+r.status);
-    return JSON.parse(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).text());});
+    const b=new Uint8Array(await (await morceaux(r,n=>{vivant();setLoad(.9*n/(total||1.5e6));})).arrayBuffer());
+    try{numCarte=numeroCarte(b);}catch(e){}
+    return JSON.parse(new TextDecoder().decode(b));});
 }
 /* ---------- parcours disponibles : la liste des golfs (catalogue.js), la plus récente que le téléphone ait ---------- */
 let CID=null;
@@ -2537,7 +2541,11 @@ const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
 const load=()=>{const g=lirePartie(KEY);if(g&&g.ll){for(const n in g.shots)for(const e of g.shots[n])[e[0],e[1]]=toLocal(e[0],e[1]);for(const n in g.dep)[g.dep[n][0],g.dep[n][1]]=toLocal(g.dep[n][0],g.dep[n][1]);delete g.ll;try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}return g;}; // ll : partie reprise du serveur (parties.js, duServeur)
-const save=()=>{if(REV)return;if(G){G.vu=Date.now();const f=G.fin;G.fin=allDone()?(f||Date.now()):null;if(G.fin&&!f)quitter(); // terminée : l'accueil ne propose plus « Jouer » avant la prochaine ouverture (ouverture.js)
+/* ce qu'il faut pour relire la partie des années après (lot 200) : le par de chaque trou, la carte et la version de l'app, notés une fois et gardés tels quels même si la carte ou l'app
+   changent en cours de partie ; et pour chaque coup un numéro à lui (8e case, cle), qui le suit quand on le déplace, qu'on en ajoute un avant, ou qu'il revient du serveur. */
+function noter(){if(!G.par){G.par=[];for(const h of D.holes)G.par[h.n-1]=h.par;}if(!G.carte&&numCarte)G.carte=numCarte;if(!G.app&&vApp)G.app=vApp;
+  for(const n in G.shots)for(const e of G.shots[n])if(!e[7]){while(e.length<7)e.push(null);e[7]=Math.random().toString(36).slice(2,10);}}
+const save=()=>{if(REV)return;if(G){noter();G.vu=Date.now();const f=G.fin;G.fin=allDone()?(f||Date.now()):null;if(G.fin&&!f)quitter(); // terminée : l'accueil ne propose plus « Jouer » avant la prochaine ouverture (ouverture.js)
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
   // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
   const oui=commencee(G),c=oui?cloudPrep():null;if(c)G.parti=1;else if(G&&!oui&&G.parti){delete G.parti;retirer(G.id);}
@@ -2563,10 +2571,10 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
     const dp=G.dep&&G.dep[n],dl=dp&&toLL(dp[0],dp[1]);let pv=departDe(n);
     sh.forEach((e,i)=>{const k=KIND(e);if(k!=='d')total++;const [lon,lat]=toLL(e[0],e[1]);
       const m=k==='p'||k==='d'||k==='x'?null:Math.round(metres(e,pv));pv=e;
-      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:clubDe(n,i)||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5],precision_m:e[6]??null,
+      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:clubDe(n,i)||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5],precision_m:e[6]??null,cle:e[7]??null,
         ...(dl&&!i?{depart_lat:dl[1],depart_lon:dl[0],depart_precision_m:dp[2]}:{})});});} // la vraie place au départ voyage avec le premier coup du trou
   if(!coups.length)return null;
-  return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
+  return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores,par:G.par||null,carte:G.carte||null,app:G.app||null},coups];}
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 24 h) */
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 /* Tee Line ouvert deux fois sur le même téléphone (l'app installée et un onglet, deux onglets) : les deux fenêtres partagent la partie gardée.
@@ -3079,7 +3087,7 @@ function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque u
 document.getElementById('shotAdd').onclick=()=>{const n=curHole(),sh=shotsOf(n),k=sh.length-1;if(REV||!(G.done&&G.done[n])||selShot!==k)return;
   const b=sh[k],a=k?sh[k-1]:teeOf(holeBy(n)),l=Math.hypot(a[0]-b[0],a[1]-b[1]),f=l>2?1/l:.5;ajouteCoup([rnd1(b[0]+(a[0]-b[0])*f),rnd1(b[1]+(a[1]-b[1])*f)],k);};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
-function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2,6)]; // placée au doigt : la précision du GPS ne dit plus rien d'elle
+function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2,6),null,e[7]]; // placée au doigt : la précision du GPS ne dit plus rien d'elle
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
@@ -3675,7 +3683,8 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
 function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));});}
-function enterReview(r){const shots={},done={},strokes={},dep={};
+function enterReview(r){if(r.par)for(const h of D.holes)h.par=r.par[h.n-1]||h.par; // le par du jour où elle a été jouée ; la page se recharge en sortant
+  const shots={},done={},strokes={},dep={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){
     (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;
     if(c.depart_lat!=null)dep[c.trou]=toLocal(c.depart_lon,c.depart_lat);}
