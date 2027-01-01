@@ -504,5 +504,6 @@ export const PARCOURS={
   portrushvalley:{nom:'Royal Portrush Valley',par:[4,4,3,5,4,4,4,5,3,4,5,4,3,4,3,5,3,4]},
   kikuoka:{nom:'Kikuoka',par:[4,5,3,4,4,5,3,4,4,3,4,3,5,4,4,4,4,5]},
   belenhaff:{nom:'Belenhaff',par:[4,5,4,3,4,4,4,5,3,5,3,5,3,3,4,5,4,4]},
+  cubo:{nom:'CUBO Ljubljana',par:[3,4,5,4,3,5,3,4,5,4,5,3,4,4,3,5,5,3]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);

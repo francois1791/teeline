@@ -76,6 +76,8 @@ TEXTES={
    '<b>Polonia.</b> El relieve procede del modelo digital del terreno del {0}, datos públicos del recurso nacional PZGiK, redistribuido por {1}. Datos modificados: Tee Line obtiene de ellos las curvas de nivel y los taludes.',
  "<b>Slovaquie.</b> Le relief vient du modèle de terrain DMR 5.0 de l'{0}, sous licence {1}, redistribué par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
    '<b>Eslovaquia.</b> El relieve procede del modelo del terreno DMR 5.0 de la {0}, bajo licencia {1}, redistribuido por {2}. Datos modificados: Tee Line obtiene de ellos las curvas de nivel y los taludes.',
+ "<b>Slovénie.</b> Le relief vient des relevés laser (modèle numérique du relief, 2011 à 2015) de l'{0}, sous licence {1}, redistribués par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
+   "<b>Eslovenia.</b> El relieve procede de los levantamientos láser (modelo digital del relieve, 2011 a 2015) de la {0}, bajo licencia {1}, redistribuidos por {2}. Datos modificados: Tee Line obtiene de ellos las curvas de nivel y los taludes.",
  "<b>Luxembourg.</b> Le relief vient du LiDAR 2019 de l'{0}, domaine public CC0, redistribué par {1}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.":
    '<b>Luxemburgo.</b> El relieve procede del LiDAR 2019 de la {0}, dominio público CC0, redistribuido por {1}. Datos modificados: Tee Line obtiene de ellos las curvas de nivel y los taludes.',
  '<b>Estonie.</b> Le relief vient des données altimétriques 2021-2024 du {0}, sous {1}, redistribuées par {2}. Données modifiées : Tee Line en tire les courbes de niveau et les talus.':

@@ -1,0 +1,40 @@
+{
+ "parcours": "cubo",
+ "nom": "CUBO Golf Ljubljana",
+ "lieu": "Smlednik (Haute-Carniole), Slovénie",
+ "site": "https://www.golf-ljubljana.si/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/34641-cubo-golf-course-ljubljana/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 11, "white": 140, "yellow": 133, "blue": 133, "red": 118},
+  {"n": 2, "par": 4, "hcp": 18, "white": 333, "yellow": 323, "blue": 323, "red": 278},
+  {"n": 3, "par": 5, "hcp": 9, "white": 480, "yellow": 470, "blue": 437, "red": 437},
+  {"n": 4, "par": 4, "hcp": 2, "white": 392, "yellow": 378, "blue": 326, "red": 319},
+  {"n": 5, "par": 3, "hcp": 13, "white": 127, "yellow": 117, "blue": 117, "red": 109},
+  {"n": 6, "par": 5, "hcp": 4, "white": 489, "yellow": 473, "blue": 433, "red": 433},
+  {"n": 7, "par": 3, "hcp": 15, "white": 107, "yellow": 95, "blue": 95, "red": 86},
+  {"n": 8, "par": 4, "hcp": 7, "white": 370, "yellow": 349, "blue": 322, "red": 315},
+  {"n": 9, "par": 5, "hcp": 5, "white": 452, "yellow": 452, "blue": 436, "red": 412},
+  {"n": 10, "par": 4, "hcp": 8, "white": 369, "yellow": 360, "blue": 335, "red": 331},
+  {"n": 11, "par": 5, "hcp": 1, "white": 519, "yellow": 511, "blue": 465, "red": 465},
+  {"n": 12, "par": 3, "hcp": 3, "white": 220, "yellow": 201, "blue": 172, "red": 172},
+  {"n": 13, "par": 4, "hcp": 17, "white": 335, "yellow": 320, "blue": 316, "red": 299},
+  {"n": 14, "par": 4, "hcp": 10, "white": 334, "yellow": 326, "blue": 326, "red": 281},
+  {"n": 15, "par": 3, "hcp": 14, "white": 125, "yellow": 116, "blue": 116, "red": 111},
+  {"n": 16, "par": 5, "hcp": 12, "white": 469, "yellow": 450, "blue": 425, "red": 425},
+  {"n": 17, "par": 5, "hcp": 16, "white": 455, "yellow": 445, "blue": 438, "red": 428},
+  {"n": 18, "par": 3, "hcp": 6, "white": 156, "yellow": 147, "blue": 147, "red": 138}
+ ]
+}

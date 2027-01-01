@@ -633,6 +633,7 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Relief, courbes de niveau et talus des bunkers : relevé laser de la Slovénie (Agencija Republike Slovenije za okolje, modèle numérique du relief, relevé de 2011 à 2015, CC BY 4.0, données modifiées ; relief à la maille 1 m).": "Relief, Höhenlinien und Bunkerböschungen: Laservermessung Sloweniens (Agencija Republike Slovenije za okolje, digitales Geländemodell, Aufnahme 2011 bis 2015, CC BY 4.0, veränderte Daten; Relief im 1-m-Raster).",
 "Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "Kein Relief: Die lesbare öffentliche Laservermessung stammt aus der Zeit vor dem Bau des Platzes.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Loch 13: Die öffentliche Scorekarte nennt 307, 280 und 230 Yards, rund hundert Meter weniger als der Platzverlauf und eine zweite Karte; Längen um 100 m korrigiert.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (Gelände ohne Bewuchs, Raster ≈ 2 m), zur besseren Lesbarkeit 2-fach überhöht.',
