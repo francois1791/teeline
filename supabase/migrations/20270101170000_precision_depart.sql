@@ -1,17 +1,19 @@
--- Tee Line : trois informations de plus par coup (demande de francois, 2027-01-01, pour la v1).
+-- Tee Line : quatre informations de plus par coup (demande de francois, 2027-01-01, pour la v1).
 -- precision_m : à combien de mètres près le GPS donnait la place de la balle. Vide : place posée ou déplacée au doigt, signal perdu,
 -- balle dans le trou (place du drapeau de la carte), pénalité, coup d'avant ce changement.
 -- depart_lat, depart_lon, depart_precision_m : seulement sur le premier coup d'un trou, l'endroit d'où le joueur l'a vraiment joué, vu par le GPS.
 -- Vide : le GPS ne l'a pas vu au départ ; la distance se compte alors depuis le repère de la carte, comme avant.
+-- motif : pourquoi une pénalité, choisi par le joueur : hors, perdue, zone, injouable. Sur la pénalité, et sur la balle perdue qui va avec ; compter sur genre = 'penalite'.
 -- Le putter noté seul sur le green passe par la colonne club, déjà là.
--- Dans la fonction, seules ces quatre colonnes s'ajoutent par rapport à 20270101160000. Les parties déjà rangées ne sont pas touchées.
+-- Dans la fonction, seules ces cinq colonnes s'ajoutent par rapport à 20270101160000. Les parties déjà rangées ne sont pas touchées.
 -- Appliqué automatiquement à la fusion (GitHub Actions). Relançable sans risque.
 
 alter table public.coups
   add column if not exists precision_m smallint,
   add column if not exists depart_lat double precision,
   add column if not exists depart_lon double precision,
-  add column if not exists depart_precision_m smallint;
+  add column if not exists depart_precision_m smallint,
+  add column if not exists motif text;
 
 create or replace function public.enregistrer_partie(p jsonb, c jsonb)
 returns text language plpgsql security definer set search_path = public as $$
@@ -46,7 +48,7 @@ begin
     total = excluded.total, trous = excluded.trous, scores = excluded.scores, maj = now(), version = excluded.version;
   delete from public.coups where partie = pid;
   insert into public.coups (partie, trou, numero, genre, lat, lon, club, metres, joue_le, sur_place,
-                            precision_m, depart_lat, depart_lon, depart_precision_m)
+                            precision_m, depart_lat, depart_lon, depart_precision_m, motif)
   select pid, (x->>'trou')::int, (x->>'numero')::int, coalesce(x->>'genre','coup'),
          (x->>'lat')::double precision, (x->>'lon')::double precision,
          case when clubs_ok then left(x->>'club', 4) end,
@@ -55,7 +57,8 @@ begin
          (x->>'sur_place')::boolean,
          case when x->>'precision_m' is not null then least(greatest((x->>'precision_m')::numeric, 0), 9999)::smallint end,
          (x->>'depart_lat')::double precision, (x->>'depart_lon')::double precision,
-         case when x->>'depart_precision_m' is not null then least(greatest((x->>'depart_precision_m')::numeric, 0), 9999)::smallint end
+         case when x->>'depart_precision_m' is not null then least(greatest((x->>'depart_precision_m')::numeric, 0), 9999)::smallint end,
+         case when x->>'motif' in ('hors', 'perdue', 'zone', 'injouable') then x->>'motif' end
   from jsonb_array_elements(coalesce(c, '[]'::jsonb)) x;
   return 'ok';
 end $$;

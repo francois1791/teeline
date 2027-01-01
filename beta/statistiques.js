@@ -102,8 +102,8 @@ const enAttente=()=>{try{return Object.values(JSON.parse(localStorage.getItem('t
 // la partie se joue-t-elle encore ? Oui tant que ce téléphone la garde ; abandonnée, elle reste sur le serveur sans heure de fin
 const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===id);}catch(e){return false;}};
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
-const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon';
-let dep=DEP; // vide si la base n'a pas encore ces deux colonnes : les statistiques s'ouvrent quand même
+const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon,motif';
+let dep=DEP; // vide si la base n'a pas encore ces trois colonnes : les statistiques s'ouvrent quand même
 // les coups d'une liste de parties, par paquets de huit (un paquet tient dans une réponse du serveur, mille lignes)
 async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lots=[];for(let i=0;i<ids.length;i+=8)lots.push(ids.slice(i,i+8));
   const un=async lot=>{for(let a=0;;a+=1000){const k=dep,q=await c.from('coups').select('partie,'+COLS+k).in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);

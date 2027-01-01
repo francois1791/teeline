@@ -99,7 +99,7 @@ export const SORTE={coup:'',trou:'',penalite:'p',perdu:'x',drop:'d',originale:'q
 // la partie du serveur, telle que le téléphone la garde. ll : ses coups sont encore en longitude et latitude, la page du parcours les met en mètres (index.html, load)
 function duServeur(g,p,c){
   const shots={},done={},strokes={},dep={},nh=p.scores?.length||18,o=Array.from({length:g.nb||nh},(_,i)=>(p.trou_debut-1+i)%nh+1);
-  for(const x of c){(shots[x.trou]=shots[x.trou]||[]).push([x.lon,x.lat,SORTE[x.genre]||'',x.club,Date.parse(x.joue_le),x.sur_place==null?null:+x.sur_place,x.precision_m??null]);if(x.genre==='trou')done[x.trou]=true;
+  for(const x of c){(shots[x.trou]=shots[x.trou]||[]).push([x.lon,x.lat,SORTE[x.genre]||'',x.club,Date.parse(x.joue_le),x.sur_place==null?null:+x.sur_place,x.precision_m??null,null,x.motif??null]);if(x.genre==='trou')done[x.trou]=true;
     if(x.depart_lat!=null)dep[x.trou]=[x.depart_lon,x.depart_lat,x.depart_precision_m??null];}
   for(const n in shots)strokes[n]=shots[n].filter(e=>e[2]!=='d').length;
   return {...g,start:p.trou_debut,i:Math.max(0,o.findLastIndex(n=>shots[n])),shots,done,strokes,dep,drop:null,tee:p.depart||g.tee,fin:null,vu:Date.parse(p.maj),parti:1,ll:1};}
@@ -107,7 +107,7 @@ const dire=d=>{dispatchEvent(new CustomEvent('tee:partie',{detail:d}));dispatchE
 // prend la partie du serveur à la place de celle d'ici, sauf si celle-ci a du neuf (neuve, à qui on montre les coups du serveur). Rend vrai si c'est réglé.
 async function prendre(c,id,neuve){
   const r=await c.from('parties').select('id,depart,trou_debut,fin,scores,maj,version').eq('id',id).maybeSingle();if(r.error)throw r.error;if(!r.data)return true; // effacée entre-temps : rien à prendre
-  const q=await c.from('coups').select('trou,numero,genre,lat,lon,club,joue_le,sur_place,precision_m,depart_lat,depart_lon,depart_precision_m').eq('partie',id).order('trou').order('numero');if(q.error)throw q.error;
+  const q=await c.from('coups').select('trou,numero,genre,lat,lon,club,joue_le,sur_place,precision_m,depart_lat,depart_lon,depart_precision_m,motif').eq('partie',id).order('trou').order('numero');if(q.error)throw q.error;
   if(neuve(q.data))return false;
   const att=enAttente();if(att[id]){delete att[id];setEnAttente(att);}
   for(const [k,g] of partiesIci())if(g.id===id)r.data.fin?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(duServeur(g,r.data,q.data)));
