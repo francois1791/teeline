@@ -1,0 +1,40 @@
+{
+ "parcours": "kikuoka",
+ "nom": "Kikuoka Country Club",
+ "lieu": "Canach (Canach), Luxembourg",
+ "site": "https://www.kikuoka.lu",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/16295-kikuoka-country-club-chant-val/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 371, "yellow": 344, "blue": 329, "red": 321},
+  {"n": 2, "par": 5, "hcp": 11, "white": 484, "yellow": 456, "blue": 405, "red": 396},
+  {"n": 3, "par": 3, "hcp": 9, "white": 201, "yellow": 171, "blue": 146, "red": 136},
+  {"n": 4, "par": 4, "hcp": 1, "white": 400, "yellow": 378, "blue": 349, "red": 313},
+  {"n": 5, "par": 4, "hcp": 5, "white": 374, "yellow": 351, "blue": 338, "red": 329},
+  {"n": 6, "par": 5, "hcp": 13, "white": 496, "yellow": 461, "blue": 419, "red": 409},
+  {"n": 7, "par": 3, "hcp": 17, "white": 214, "yellow": 180, "blue": 153, "red": 118},
+  {"n": 8, "par": 4, "hcp": 3, "white": 373, "yellow": 346, "blue": 333, "red": 325},
+  {"n": 9, "par": 4, "hcp": 7, "white": 364, "yellow": 345, "blue": 327, "red": 315},
+  {"n": 10, "par": 3, "hcp": 16, "white": 155, "yellow": 134, "blue": 128, "red": 101},
+  {"n": 11, "par": 4, "hcp": 4, "white": 410, "yellow": 379, "blue": 341, "red": 326},
+  {"n": 12, "par": 3, "hcp": 18, "white": 157, "yellow": 137, "blue": 124, "red": 104},
+  {"n": 13, "par": 5, "hcp": 10, "white": 510, "yellow": 476, "blue": 441, "red": 430},
+  {"n": 14, "par": 4, "hcp": 6, "white": 352, "yellow": 329, "blue": 311, "red": 305},
+  {"n": 15, "par": 4, "hcp": 12, "white": 313, "yellow": 289, "blue": 278, "red": 271},
+  {"n": 16, "par": 4, "hcp": 8, "white": 368, "yellow": 332, "blue": 317, "red": 308},
+  {"n": 17, "par": 4, "hcp": 2, "white": 396, "yellow": 368, "blue": 305, "red": 298},
+  {"n": 18, "par": 5, "hcp": 14, "white": 481, "yellow": 449, "blue": 439, "red": 432}
+ ]
+}
