@@ -1,0 +1,40 @@
+{
+ "id": "hankley",
+ "nom": "Hankley Common Golf Club",
+ "club_court": "Hankley Common",
+ "court": "Hankley Common",
+ "ville": "Tilford",
+ "zone": "Surrey",
+ "pays": "Angleterre",
+ "region": "Sud-Est de l'Angleterre",
+ "cle": "golfHankley",
+ "osm": {
+  "fichier": "hankley-common-golf-club-w372465446.osm",
+  "way": "372465446"
+ },
+ "trous": {
+  "1": "1566746810",
+  "2": "1566746811",
+  "3": "1566746812",
+  "4": "1566746813",
+  "5": "1566746814",
+  "6": "1566746815",
+  "7": "1566746816",
+  "8": "1566746817",
+  "9": "1566746818",
+  "10": "1566746819",
+  "11": "1566746820",
+  "12": "1566746821",
+  "13": "1566746822",
+  "14": "1566746823",
+  "15": "1566746824",
+  "16": "1566746825",
+  "17": "1566746826",
+  "18": "1566746827"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441252792493",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 70, jaunes = 65, bleus = 62, rouges = 56, orange = 46."
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "weissensberg",
+ "nom": "Golfclub Bodensee Weißensberg",
+ "lieu": "Weißensberg (Bavière), Allemagne",
+ "site": "https://gcbw.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://gcbw.de/platz/spielbahnen/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 337, "yellow": 332, "blue": 294, "red": 292},
+  {"n": 2, "par": 4, "hcp": 13, "white": 347, "yellow": 339, "blue": 310, "red": 298},
+  {"n": 3, "par": 4, "hcp": 9, "white": 390, "yellow": 374, "blue": 343, "red": 329},
+  {"n": 4, "par": 5, "hcp": 1, "white": 497, "yellow": 468, "blue": 434, "red": 428},
+  {"n": 5, "par": 3, "hcp": 15, "white": 192, "yellow": 167, "blue": 167, "red": 146},
+  {"n": 6, "par": 4, "hcp": 11, "white": 364, "yellow": 353, "blue": 320, "red": 314},
+  {"n": 7, "par": 5, "hcp": 3, "white": 487, "yellow": 487, "blue": 452, "red": 427},
+  {"n": 8, "par": 3, "hcp": 17, "white": 130, "yellow": 128, "blue": 113, "red": 106},
+  {"n": 9, "par": 5, "hcp": 5, "white": 445, "yellow": 445, "blue": 409, "red": 404},
+  {"n": 10, "par": 4, "hcp": 10, "white": 348, "yellow": 338, "blue": 306, "red": 295},
+  {"n": 11, "par": 3, "hcp": 16, "white": 164, "yellow": 156, "blue": 130, "red": 125},
+  {"n": 12, "par": 4, "hcp": 18, "white": 320, "yellow": 306, "blue": 297, "red": 283},
+  {"n": 13, "par": 3, "hcp": 8, "white": 215, "yellow": 203, "blue": 192, "red": 182},
+  {"n": 14, "par": 5, "hcp": 4, "white": 510, "yellow": 503, "blue": 462, "red": 456},
+  {"n": 15, "par": 4, "hcp": 14, "white": 312, "yellow": 285, "blue": 269, "red": 253},
+  {"n": 16, "par": 4, "hcp": 6, "white": 368, "yellow": 360, "blue": 343, "red": 314},
+  {"n": 17, "par": 4, "hcp": 2, "white": 346, "yellow": 342, "blue": 306, "red": 300},
+  {"n": 18, "par": 4, "hcp": 12, "white": 313, "yellow": 313, "blue": 277, "red": 275}
+ ]
+}

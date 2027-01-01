@@ -1,0 +1,39 @@
+{
+ "id": "hillside",
+ "nom": "Hillside Golf Club",
+ "club_court": "Hillside",
+ "court": "Hillside",
+ "ville": "Southport",
+ "zone": "Merseyside",
+ "pays": "Angleterre",
+ "region": "Nord-Ouest de l'Angleterre",
+ "cle": "golfHillside",
+ "osm": {
+  "fichier": "hillside-golf-club-w25720410.osm",
+  "way": "25720410"
+ },
+ "trous": {
+  "1": "677268271",
+  "2": "677268273",
+  "3": "677269143",
+  "4": "677269144",
+  "5": "677269145",
+  "6": "677269146",
+  "7": "677269147",
+  "8": "677269148",
+  "9": "677269149",
+  "10": "677269150",
+  "11": "677271759",
+  "12": "677271760",
+  "13": "677271761",
+  "14": "677271762",
+  "15": "677271763",
+  "16": "677271764",
+  "17": "677271765",
+  "18": "677271766"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441704567169"
+}

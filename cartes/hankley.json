@@ -1,0 +1,41 @@
+{
+ "parcours": "hankley",
+ "nom": "Hankley Common Golf Club",
+ "lieu": "Tilford (Surrey), Angleterre",
+ "site": "https://www.hankley.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33181-hankley-common-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 387, "yellow": 383, "blue": 377, "red": 368, "orange": 361},
+  {"n": 2, "par": 3, "hcp": 18, "white": 153, "yellow": 131, "blue": 107, "red": 96, "orange": 88},
+  {"n": 3, "par": 4, "hcp": 16, "white": 392, "yellow": 316, "blue": 299, "red": 287, "orange": 197},
+  {"n": 4, "par": 4, "hcp": 12, "white": 300, "yellow": 296, "blue": 290, "red": 213, "orange": 208},
+  {"n": 5, "par": 4, "hcp": 2, "white": 347, "yellow": 344, "blue": 331, "red": 311, "orange": 235},
+  {"n": 6, "par": 5, "hcp": 10, "white": 536, "yellow": 486, "blue": 470, "red": 462, "orange": 383},
+  {"n": 7, "par": 3, "hcp": 4, "white": 187, "yellow": 165, "blue": 142, "red": 132, "orange": 97},
+  {"n": 8, "par": 5, "hcp": 14, "white": 547, "yellow": 502, "blue": 473, "red": 441, "orange": 407},
+  {"n": 9, "par": 4, "hcp": 6, "white": 336, "yellow": 333, "blue": 329, "red": 285, "orange": 209},
+  {"n": 10, "par": 4, "hcp": 1, "white": 435, "yellow": 422, "blue": 395, "red": 332, "orange": 288},
+  {"n": 11, "par": 3, "hcp": 11, "white": 203, "yellow": 192, "blue": 182, "red": 144, "orange": 103},
+  {"n": 12, "par": 4, "hcp": 7, "white": 421, "yellow": 364, "blue": 349, "red": 305, "orange": 236},
+  {"n": 13, "par": 5, "hcp": 13, "white": 454, "yellow": 450, "blue": 441, "red": 408, "orange": 341},
+  {"n": 14, "par": 4, "hcp": 3, "white": 376, "yellow": 350, "blue": 335, "red": 302, "orange": 204},
+  {"n": 15, "par": 4, "hcp": 15, "white": 305, "yellow": 287, "blue": 274, "red": 238, "orange": 212},
+  {"n": 16, "par": 3, "hcp": 17, "white": 146, "yellow": 142, "blue": 135, "red": 129, "orange": 102},
+  {"n": 17, "par": 4, "hcp": 5, "white": 361, "yellow": 358, "blue": 334, "red": 328, "orange": 219},
+  {"n": 18, "par": 4, "hcp": 9, "white": 427, "yellow": 391, "blue": 385, "red": 377, "orange": 283}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "royallytham",
+ "nom": "Royal Lytham & St Annes Golf Club",
+ "lieu": "Lytham St Annes (Lancashire), Angleterre",
+ "site": "https://www.royallytham.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/33936-royal-lytham-st-annes-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "red",
+  "yellow",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 13, "blue": 187, "red": 181, "yellow": 159, "orange": 155},
+  {"n": 2, "par": 4, "hcp": 5, "blue": 439, "red": 388, "yellow": 365, "orange": 343},
+  {"n": 3, "par": 4, "hcp": 1, "blue": 435, "red": 418, "yellow": 395, "orange": 382},
+  {"n": 4, "par": 4, "hcp": 9, "blue": 360, "red": 348, "yellow": 339, "orange": 326},
+  {"n": 5, "par": 3, "hcp": 15, "blue": 198, "red": 172, "yellow": 155, "orange": 134},
+  {"n": 6, "par": 4, "hcp": 7, "blue": 449, "red": 452, "yellow": 433, "orange": 373},
+  {"n": 7, "par": 5, "hcp": 3, "blue": 539, "red": 523, "yellow": 493, "orange": 467},
+  {"n": 8, "par": 4, "hcp": 11, "blue": 378, "red": 362, "yellow": 356, "orange": 284},
+  {"n": 9, "par": 3, "hcp": 17, "blue": 149, "red": 143, "yellow": 132, "orange": 125},
+  {"n": 10, "par": 4, "hcp": 10, "blue": 350, "red": 305, "yellow": 293, "orange": 281},
+  {"n": 11, "par": 5, "hcp": 4, "blue": 533, "red": 494, "yellow": 425, "orange": 358},
+  {"n": 12, "par": 3, "hcp": 14, "blue": 179, "red": 171, "yellow": 144, "orange": 138},
+  {"n": 13, "par": 4, "hcp": 18, "blue": 325, "red": 311, "yellow": 296, "orange": 251},
+  {"n": 14, "par": 4, "hcp": 6, "blue": 420, "red": 399, "yellow": 392, "orange": 382},
+  {"n": 15, "par": 4, "hcp": 2, "blue": 423, "red": 416, "yellow": 408, "orange": 395},
+  {"n": 16, "par": 4, "hcp": 16, "blue": 327, "red": 321, "yellow": 314, "orange": 304},
+  {"n": 17, "par": 4, "hcp": 8, "blue": 421, "red": 395, "yellow": 378, "orange": 369},
+  {"n": 18, "par": 4, "hcp": 12, "blue": 375, "red": 359, "yellow": 339, "orange": 283}
+ ]
+}

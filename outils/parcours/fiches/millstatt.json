@@ -1,0 +1,39 @@
+{
+ "id": "millstatt",
+ "nom": "Golfclub Millstätter See",
+ "club_court": "Millstätter See",
+ "court": "Millstätter See",
+ "ville": "Millstatt",
+ "zone": "Carinthie",
+ "pays": "Autriche",
+ "region": "Carinthie",
+ "cle": "golfMillstatt",
+ "osm": {
+  "fichier": "golfclub-millstatter-see-r3172843.osm",
+  "rel": "3172843"
+ },
+ "trous": {
+  "1": "318386353",
+  "2": "318386354",
+  "3": "318386355",
+  "4": "318386356",
+  "5": "318386357",
+  "6": "318386358",
+  "7": "318386359",
+  "8": "318386360",
+  "9": "318386361",
+  "10": "318386344",
+  "11": "318386345",
+  "12": "318386346",
+  "13": "318386347",
+  "14": "318386348",
+  "15": "318386349",
+  "16": "318386350",
+  "17": "318386351",
+  "18": "318386352"
+ },
+ "relief": "at",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+43476282548"
+}

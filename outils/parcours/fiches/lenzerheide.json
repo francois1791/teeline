@@ -1,0 +1,39 @@
+{
+ "id": "lenzerheide",
+ "nom": "Golfclub Lenzerheide",
+ "club_court": "Lenzerheide",
+ "court": "Lenzerheide",
+ "ville": "Lenzerheide",
+ "zone": "Grisons",
+ "pays": "Suisse",
+ "region": "Grisons",
+ "cle": "golfLenzerheide",
+ "osm": {
+  "fichier": "golfclub-lenzerheide-w966247892.osm",
+  "way": "966247892"
+ },
+ "trous": {
+  "1": "975403046",
+  "2": "975403047",
+  "3": "975403048",
+  "4": "975403049",
+  "5": "975403032",
+  "6": "975403033",
+  "7": "975403034",
+  "8": "975403035",
+  "9": "975403036",
+  "10": "975403037",
+  "11": "975403038",
+  "12": "975403039",
+  "13": "975403040",
+  "14": "975403041",
+  "15": "975403042",
+  "16": "975403043",
+  "17": "975403044",
+  "18": "975403045"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41813851313"
+}

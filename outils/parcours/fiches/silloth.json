@@ -1,0 +1,39 @@
+{
+ "id": "silloth",
+ "nom": "Silloth on Solway Golf Club",
+ "club_court": "Silloth on Solway",
+ "court": "Silloth on Solway",
+ "ville": "Silloth",
+ "zone": "Cumbria",
+ "pays": "Angleterre",
+ "region": "Nord-Ouest de l'Angleterre",
+ "cle": "golfSilloth",
+ "osm": {
+  "fichier": "silloth-on-solway-golf-club-w287103361.osm",
+  "way": "287103361"
+ },
+ "trous": {
+  "1": "810294407",
+  "2": "813710575",
+  "3": "813710583",
+  "4": "813710587",
+  "5": "813710598",
+  "6": "813710604",
+  "7": "813718665",
+  "8": "813718678",
+  "9": "813718690",
+  "10": "813718699",
+  "11": "813723578",
+  "12": "813723583",
+  "13": "813723589",
+  "14": "813723599",
+  "15": "813723606",
+  "16": "813726742",
+  "17": "813726748",
+  "18": "813727939"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441697331304"
+}

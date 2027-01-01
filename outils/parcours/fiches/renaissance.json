@@ -1,0 +1,39 @@
+{
+ "id": "renaissance",
+ "nom": "The Renaissance Club",
+ "club_court": "The Renaissance Club",
+ "court": "Renaissance Club",
+ "ville": "Dirleton",
+ "zone": "East Lothian",
+ "pays": "Écosse",
+ "region": "Lothian",
+ "cle": "golfRenaissance",
+ "osm": {
+  "fichier": "the-renaissance-club-w161230026.osm",
+  "way": "161230026"
+ },
+ "trous": {
+  "1": "792221021",
+  "2": "792221016",
+  "3": "792221010",
+  "4": "792221006",
+  "5": "792358063",
+  "6": "792354719",
+  "7": "792221024",
+  "8": "792221026",
+  "9": "792345925",
+  "10": "792221011",
+  "11": "792345926",
+  "12": "792221037",
+  "13": "792221035",
+  "14": "792352256",
+  "15": "792352254",
+  "16": "792352255",
+  "17": "792221033",
+  "18": "792358064"
+ },
+ "relief": "ec",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441620850901"
+}

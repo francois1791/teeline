@@ -1,0 +1,40 @@
+{
+ "parcours": "mondsee",
+ "nom": "Golfclub am Mondsee",
+ "lieu": "St. Lorenz (Haute-Autriche), Autriche",
+ "site": "https://www.golfclubmondsee.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25389-am-mondsee-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 337, "yellow": 326, "blue": 308, "red": 296},
+  {"n": 2, "par": 4, "hcp": 13, "white": 326, "yellow": 315, "blue": 294, "red": 281},
+  {"n": 3, "par": 3, "hcp": 15, "white": 175, "yellow": 156, "blue": 154, "red": 133},
+  {"n": 4, "par": 4, "hcp": 7, "white": 403, "yellow": 377, "blue": 337, "red": 315},
+  {"n": 5, "par": 4, "hcp": 1, "white": 411, "yellow": 404, "blue": 364, "red": 348},
+  {"n": 6, "par": 4, "hcp": 5, "white": 350, "yellow": 338, "blue": 323, "red": 306},
+  {"n": 7, "par": 5, "hcp": 9, "white": 440, "yellow": 440, "blue": 394, "red": 384},
+  {"n": 8, "par": 3, "hcp": 17, "white": 174, "yellow": 160, "blue": 152, "red": 139},
+  {"n": 9, "par": 5, "hcp": 3, "white": 499, "yellow": 479, "blue": 434, "red": 413},
+  {"n": 10, "par": 4, "hcp": 18, "white": 295, "yellow": 295, "blue": 265, "red": 242},
+  {"n": 11, "par": 5, "hcp": 8, "white": 558, "yellow": 524, "blue": 495, "red": 458},
+  {"n": 12, "par": 4, "hcp": 12, "white": 393, "yellow": 376, "blue": 337, "red": 323},
+  {"n": 13, "par": 4, "hcp": 16, "white": 364, "yellow": 364, "blue": 324, "red": 295},
+  {"n": 14, "par": 4, "hcp": 4, "white": 370, "yellow": 330, "blue": 315, "red": 301},
+  {"n": 15, "par": 3, "hcp": 2, "white": 192, "yellow": 150, "blue": 118, "red": 111},
+  {"n": 16, "par": 4, "hcp": 10, "white": 310, "yellow": 293, "blue": 273, "red": 245},
+  {"n": 17, "par": 3, "hcp": 14, "white": 161, "yellow": 155, "blue": 148, "red": 132},
+  {"n": 18, "par": 5, "hcp": 6, "white": 490, "yellow": 470, "blue": 418, "red": 393}
+ ]
+}

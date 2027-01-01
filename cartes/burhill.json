@@ -1,0 +1,40 @@
+{
+ "parcours": "burhill",
+ "nom": "Burhill Golf Club (Old Course)",
+ "lieu": "Walton-on-Thames (Surrey), Angleterre",
+ "site": "https://www.burhillgolf-club.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32647-burhill-golf-club-old-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 396, "yellow": 393, "red": 354, "blue": 353},
+  {"n": 2, "par": 4, "hcp": 11, "white": 344, "yellow": 329, "red": 305, "blue": 304},
+  {"n": 3, "par": 5, "hcp": 3, "white": 527, "yellow": 506, "red": 471, "blue": 470},
+  {"n": 4, "par": 4, "hcp": 15, "white": 291, "yellow": 261, "red": 247, "blue": 246},
+  {"n": 5, "par": 4, "hcp": 5, "white": 372, "yellow": 367, "red": 361, "blue": 360},
+  {"n": 6, "par": 3, "hcp": 17, "white": 106, "yellow": 102, "red": 98, "blue": 88},
+  {"n": 7, "par": 4, "hcp": 1, "white": 378, "yellow": 339, "red": 314, "blue": 313},
+  {"n": 8, "par": 4, "hcp": 9, "white": 375, "yellow": 349, "red": 314, "blue": 313},
+  {"n": 9, "par": 4, "hcp": 13, "white": 338, "yellow": 317, "red": 322, "blue": 320},
+  {"n": 10, "par": 3, "hcp": 4, "white": 191, "yellow": 171, "red": 155, "blue": 155},
+  {"n": 11, "par": 4, "hcp": 12, "white": 349, "yellow": 347, "red": 336, "blue": 336},
+  {"n": 12, "par": 4, "hcp": 18, "white": 297, "yellow": 283, "red": 242, "blue": 241},
+  {"n": 13, "par": 3, "hcp": 14, "white": 141, "yellow": 136, "red": 134, "blue": 134},
+  {"n": 14, "par": 5, "hcp": 8, "white": 485, "yellow": 465, "red": 420, "blue": 418},
+  {"n": 15, "par": 4, "hcp": 2, "white": 403, "yellow": 380, "red": 351, "blue": 354},
+  {"n": 16, "par": 3, "hcp": 16, "white": 139, "yellow": 121, "red": 117, "blue": 116},
+  {"n": 17, "par": 4, "hcp": 6, "white": 402, "yellow": 398, "red": 334, "blue": 333},
+  {"n": 18, "par": 4, "hcp": 10, "white": 392, "yellow": 388, "red": 358, "blue": 358}
+ ]
+}

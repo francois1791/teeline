@@ -1,0 +1,40 @@
+{
+ "parcours": "dellach",
+ "nom": "Kärntner Golf Club Dellach",
+ "lieu": "Maria Wörth (Carinthie), Autriche",
+ "site": "https://kgcdellach.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25321-kartner-dellach-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "yellow": 304, "blue": 276, "red": 276, "orange": 254},
+  {"n": 2, "par": 4, "hcp": 7, "yellow": 345, "blue": 326, "red": 309, "orange": 301},
+  {"n": 3, "par": 5, "hcp": 15, "yellow": 437, "blue": 404, "red": 404, "orange": 367},
+  {"n": 4, "par": 3, "hcp": 13, "yellow": 143, "blue": 130, "red": 123, "orange": 113},
+  {"n": 5, "par": 4, "hcp": 1, "yellow": 391, "blue": 376, "red": 352, "orange": 345},
+  {"n": 6, "par": 5, "hcp": 5, "yellow": 449, "blue": 436, "red": 403, "orange": 403},
+  {"n": 7, "par": 3, "hcp": 17, "yellow": 122, "blue": 103, "red": 103, "orange": 88},
+  {"n": 8, "par": 4, "hcp": 9, "yellow": 319, "blue": 310, "red": 292, "orange": 282},
+  {"n": 9, "par": 4, "hcp": 3, "yellow": 355, "blue": 337, "red": 329, "orange": 322},
+  {"n": 10, "par": 4, "hcp": 10, "yellow": 305, "blue": 256, "red": 256, "orange": 225},
+  {"n": 11, "par": 3, "hcp": 18, "yellow": 120, "blue": 114, "red": 107, "orange": 100},
+  {"n": 12, "par": 5, "hcp": 2, "yellow": 568, "blue": 548, "red": 522, "orange": 500},
+  {"n": 13, "par": 3, "hcp": 6, "yellow": 148, "blue": 142, "red": 120, "orange": 114},
+  {"n": 14, "par": 5, "hcp": 16, "yellow": 459, "blue": 446, "red": 409, "orange": 395},
+  {"n": 15, "par": 5, "hcp": 14, "yellow": 414, "blue": 414, "red": 382, "orange": 349},
+  {"n": 16, "par": 3, "hcp": 12, "yellow": 179, "blue": 168, "red": 144, "orange": 144},
+  {"n": 17, "par": 4, "hcp": 4, "yellow": 351, "blue": 332, "red": 305, "orange": 290},
+  {"n": 18, "par": 3, "hcp": 8, "yellow": 195, "blue": 181, "red": 181, "orange": 158}
+ ]
+}

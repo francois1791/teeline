@@ -1,0 +1,39 @@
+{
+ "id": "weissensberg",
+ "nom": "Golfclub Bodensee Weißensberg",
+ "club_court": "Bodensee Weißensberg",
+ "court": "Weißensberg",
+ "ville": "Weißensberg",
+ "zone": "Bavière",
+ "pays": "Allemagne",
+ "region": "Bavière",
+ "cle": "golfWeissensberg",
+ "osm": {
+  "fichier": "golfclub-bodensee-weissensberg-w104045542.osm",
+  "way": "104045542"
+ },
+ "trous": {
+  "1": "1004784149",
+  "2": "1004784150",
+  "3": "1004784151",
+  "4": "1004784152",
+  "5": "1004784153",
+  "6": "1004784156",
+  "7": "1004784160",
+  "8": "1004784158",
+  "9": "1004784157",
+  "10": "1004784161",
+  "11": "1004784162",
+  "12": "1004784163",
+  "13": "1004784164",
+  "14": "1004784165",
+  "15": "1004784166",
+  "16": "1004784170",
+  "17": "1004784171",
+  "18": "1004784174"
+ },
+ "relief": "bayern",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+49838989190"
+}

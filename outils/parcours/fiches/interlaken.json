@@ -1,0 +1,39 @@
+{
+ "id": "interlaken",
+ "nom": "Golfclub Interlaken-Unterseen",
+ "club_court": "Interlaken",
+ "court": "Interlaken",
+ "ville": "Unterseen",
+ "zone": "Berne",
+ "pays": "Suisse",
+ "region": "Berne",
+ "cle": "golfInterlaken",
+ "osm": {
+  "fichier": "golfclub-interlaken-unterseen-r10738366.osm",
+  "rel": "10738366"
+ },
+ "trous": {
+  "1": "993315168",
+  "2": "993315175",
+  "3": "993315182",
+  "4": "993315189",
+  "5": "993315196",
+  "6": "993315203",
+  "7": "993315210",
+  "8": "993315217",
+  "9": "993315226",
+  "10": "993315234",
+  "11": "993315242",
+  "12": "993315249",
+  "13": "993315257",
+  "14": "993315264",
+  "15": "993315271",
+  "16": "993315281",
+  "17": "993315289",
+  "18": "993315298"
+ },
+ "relief": "ch",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+41338236016"
+}

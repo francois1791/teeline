@@ -1,0 +1,40 @@
+{
+ "id": "palingbeek",
+ "nom": "Golf & Countryclub De Palingbeek",
+ "club_court": "De Palingbeek",
+ "court": "De Palingbeek",
+ "ville": "Ypres",
+ "zone": "Flandre-Occidentale",
+ "pays": "Belgique",
+ "region": "Flandre-Occidentale",
+ "cle": "golfPalingbeek",
+ "osm": {
+  "fichier": "golf-countryclub-de-palingbeek-w113816645.osm",
+  "way": "113816645"
+ },
+ "trous": {
+  "1": "907306908",
+  "2": "907306909",
+  "3": "907306910",
+  "4": "907306911",
+  "5": "907306912",
+  "6": "907306913",
+  "7": "907306914",
+  "8": "907306915",
+  "9": "907306916",
+  "10": "907306917",
+  "11": "907306918",
+  "12": "907306919",
+  "13": "907306920",
+  "14": "907306921",
+  "15": "907306922",
+  "16": "907306923",
+  "17": "907306924",
+  "18": "907306925"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3257200436",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 61, jaune = 57, bleu = 53, rouge = 49."
+}

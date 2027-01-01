@@ -1,0 +1,40 @@
+{
+ "parcours": "dumbarnie",
+ "nom": "Dumbarnie Links",
+ "lieu": "Upper Largo (Fife), Écosse",
+ "site": "https://www.dumbarnielinks.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.dumbarnielinks.com/wp-content/uploads/sites/8984/2023/07/Dumbarnie-Links-Scorecard1.pdf",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club, en yards convertis en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "orange": 383, "blue": 364, "white": 332, "red": 301},
+  {"n": 2, "par": 5, "hcp": 8, "orange": 468, "blue": 441, "white": 416, "red": 379},
+  {"n": 3, "par": 4, "hcp": 18, "orange": 308, "blue": 284, "white": 269, "red": 252},
+  {"n": 4, "par": 4, "hcp": 10, "orange": 343, "blue": 328, "white": 304, "red": 269},
+  {"n": 5, "par": 4, "hcp": 2, "orange": 401, "blue": 364, "white": 336, "red": 300},
+  {"n": 6, "par": 3, "hcp": 12, "orange": 168, "blue": 151, "white": 125, "red": 106},
+  {"n": 7, "par": 5, "hcp": 16, "orange": 496, "blue": 466, "white": 436, "red": 398},
+  {"n": 8, "par": 3, "hcp": 14, "orange": 144, "blue": 126, "white": 112, "red": 96},
+  {"n": 9, "par": 4, "hcp": 4, "orange": 386, "blue": 357, "white": 321, "red": 315},
+  {"n": 10, "par": 4, "hcp": 1, "orange": 454, "blue": 433, "white": 387, "red": 326},
+  {"n": 11, "par": 4, "hcp": 13, "orange": 269, "blue": 240, "white": 226, "red": 203},
+  {"n": 12, "par": 4, "hcp": 15, "orange": 393, "blue": 349, "white": 304, "red": 285},
+  {"n": 13, "par": 5, "hcp": 3, "orange": 497, "blue": 475, "white": 446, "red": 403},
+  {"n": 14, "par": 3, "hcp": 17, "orange": 173, "blue": 149, "white": 134, "red": 104},
+  {"n": 15, "par": 5, "hcp": 9, "orange": 525, "blue": 498, "white": 476, "red": 420},
+  {"n": 16, "par": 3, "hcp": 7, "orange": 197, "blue": 169, "white": 145, "red": 107},
+  {"n": 17, "par": 4, "hcp": 11, "orange": 327, "blue": 289, "white": 268, "red": 243},
+  {"n": 18, "par": 4, "hcp": 5, "orange": 414, "blue": 387, "white": 359, "red": 336}
+ ]
+}

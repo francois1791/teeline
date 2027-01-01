@@ -1,0 +1,39 @@
+{
+ "id": "aberystwyth",
+ "nom": "Aberystwyth Golf Club",
+ "club_court": "Aberystwyth",
+ "court": "Aberystwyth",
+ "ville": "Aberystwyth",
+ "zone": "Ceredigion",
+ "pays": "Pays de Galles",
+ "region": "Galles de l'Ouest",
+ "cle": "golfAberystwyth",
+ "osm": {
+  "fichier": "aberystwyth-golf-course-w1493651971.osm",
+  "way": "1493651971"
+ },
+ "trous": {
+  "1": "1307449801",
+  "2": "1307447190",
+  "3": "1307448592",
+  "4": "1307448595",
+  "5": "1307448583",
+  "6": "1307448582",
+  "7": "1308911163",
+  "8": "1307448596",
+  "9": "1307448603",
+  "10": "1307448601",
+  "11": "1307448588",
+  "12": "1307448589",
+  "13": "1307448591",
+  "14": "1308911161",
+  "15": "1307448602",
+  "16": "1308911158",
+  "17": "1308911156",
+  "18": "1307449803"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441970615104"
+}

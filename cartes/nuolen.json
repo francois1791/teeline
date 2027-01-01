@@ -1,0 +1,40 @@
+{
+ "parcours": "nuolen",
+ "nom": "Golfpark Zürichsee",
+ "lieu": "Wangen (Nuolen) (Schwytz), Suisse",
+ "site": "https://www.golfpark.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25031-golfpark-zurichsee/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 374, "yellow": 368, "blue": 334, "red": 327},
+  {"n": 2, "par": 3, "hcp": 15, "white": 151, "yellow": 132, "blue": 121, "red": 116},
+  {"n": 3, "par": 4, "hcp": 5, "white": 365, "yellow": 343, "blue": 322, "red": 293},
+  {"n": 4, "par": 5, "hcp": 13, "white": 499, "yellow": 465, "blue": 429, "red": 420},
+  {"n": 5, "par": 4, "hcp": 3, "white": 388, "yellow": 375, "blue": 333, "red": 307},
+  {"n": 6, "par": 3, "hcp": 11, "white": 167, "yellow": 150, "blue": 142, "red": 128},
+  {"n": 7, "par": 4, "hcp": 7, "white": 321, "yellow": 311, "blue": 292, "red": 285},
+  {"n": 8, "par": 5, "hcp": 1, "white": 498, "yellow": 477, "blue": 477, "red": 444},
+  {"n": 9, "par": 3, "hcp": 17, "white": 159, "yellow": 141, "blue": 128, "red": 113},
+  {"n": 10, "par": 5, "hcp": 12, "white": 434, "yellow": 425, "blue": 378, "red": 350},
+  {"n": 11, "par": 4, "hcp": 18, "white": 319, "yellow": 297, "blue": 275, "red": 249},
+  {"n": 12, "par": 4, "hcp": 4, "white": 379, "yellow": 360, "blue": 318, "red": 309},
+  {"n": 13, "par": 4, "hcp": 6, "white": 385, "yellow": 371, "blue": 345, "red": 332},
+  {"n": 14, "par": 4, "hcp": 14, "white": 351, "yellow": 345, "blue": 316, "red": 296},
+  {"n": 15, "par": 3, "hcp": 16, "white": 167, "yellow": 160, "blue": 136, "red": 120},
+  {"n": 16, "par": 5, "hcp": 8, "white": 476, "yellow": 440, "blue": 406, "red": 401},
+  {"n": 17, "par": 4, "hcp": 2, "white": 397, "yellow": 382, "blue": 364, "red": 325},
+  {"n": 18, "par": 4, "hcp": 10, "white": 370, "yellow": 342, "blue": 312, "red": 296}
+ ]
+}

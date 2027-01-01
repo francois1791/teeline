@@ -1,0 +1,41 @@
+{
+ "parcours": "gelpenberg",
+ "nom": "Drentse Golfclub De Gelpenberg",
+ "lieu": "Aalden (Drenthe), Pays-Bas",
+ "site": "https://www.dgcdegelpenberg.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23059-gelpenberg-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 6, "white": 506, "yellow": 489, "blue": 432, "red": 409, "orange": 369},
+  {"n": 2, "par": 3, "hcp": 8, "white": 197, "yellow": 174, "blue": 165, "red": 147, "orange": 138},
+  {"n": 3, "par": 4, "hcp": 14, "white": 366, "yellow": 338, "blue": 307, "red": 292, "orange": 253},
+  {"n": 4, "par": 5, "hcp": 12, "white": 458, "yellow": 443, "blue": 412, "red": 403, "orange": 363},
+  {"n": 5, "par": 4, "hcp": 4, "white": 423, "yellow": 400, "blue": 360, "red": 328, "orange": 283},
+  {"n": 6, "par": 4, "hcp": 18, "white": 301, "yellow": 274, "blue": 263, "red": 237, "orange": 200},
+  {"n": 7, "par": 4, "hcp": 2, "white": 398, "yellow": 373, "blue": 336, "red": 316, "orange": 274},
+  {"n": 8, "par": 3, "hcp": 16, "white": 148, "yellow": 139, "blue": 131, "red": 108, "orange": 98},
+  {"n": 9, "par": 4, "hcp": 10, "white": 369, "yellow": 340, "blue": 319, "red": 300, "orange": 233},
+  {"n": 10, "par": 4, "hcp": 13, "white": 343, "yellow": 337, "blue": 313, "red": 304, "orange": 259},
+  {"n": 11, "par": 4, "hcp": 1, "white": 388, "yellow": 377, "blue": 351, "red": 328, "orange": 288},
+  {"n": 12, "par": 3, "hcp": 17, "white": 150, "yellow": 127, "blue": 120, "red": 109, "orange": 100},
+  {"n": 13, "par": 5, "hcp": 9, "white": 481, "yellow": 477, "blue": 441, "red": 420, "orange": 365},
+  {"n": 14, "par": 4, "hcp": 3, "white": 393, "yellow": 381, "blue": 342, "red": 334, "orange": 302},
+  {"n": 15, "par": 4, "hcp": 7, "white": 385, "yellow": 373, "blue": 342, "red": 312, "orange": 281},
+  {"n": 16, "par": 5, "hcp": 11, "white": 446, "yellow": 441, "blue": 390, "red": 380, "orange": 350},
+  {"n": 17, "par": 3, "hcp": 15, "white": 184, "yellow": 174, "blue": 159, "red": 150, "orange": 134},
+  {"n": 18, "par": 4, "hcp": 5, "white": 385, "yellow": 374, "blue": 330, "red": 317, "orange": 278}
+ ]
+}

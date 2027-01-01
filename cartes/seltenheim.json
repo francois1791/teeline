@@ -1,0 +1,40 @@
+{
+ "parcours": "seltenheim",
+ "nom": "Golfclub Klagenfurt-Seltenheim (Championship)",
+ "lieu": "Klagenfurt (Carinthie), Autriche",
+ "site": "https://www.golf-seltenheim.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25313-klagenfurt-seltenheim-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 319, "yellow": 290, "blue": 285, "red": 228},
+  {"n": 2, "par": 5, "hcp": 3, "white": 571, "yellow": 530, "blue": 495, "red": 429},
+  {"n": 3, "par": 4, "hcp": 5, "white": 400, "yellow": 367, "blue": 334, "red": 283},
+  {"n": 4, "par": 3, "hcp": 13, "white": 212, "yellow": 161, "blue": 159, "red": 135},
+  {"n": 5, "par": 4, "hcp": 15, "white": 303, "yellow": 303, "blue": 271, "red": 261},
+  {"n": 6, "par": 4, "hcp": 1, "white": 430, "yellow": 411, "blue": 379, "red": 369},
+  {"n": 7, "par": 5, "hcp": 9, "white": 500, "yellow": 485, "blue": 467, "red": 396},
+  {"n": 8, "par": 3, "hcp": 11, "white": 151, "yellow": 131, "blue": 110, "red": 89},
+  {"n": 9, "par": 4, "hcp": 7, "white": 385, "yellow": 356, "blue": 327, "red": 315},
+  {"n": 10, "par": 4, "hcp": 10, "white": 363, "yellow": 339, "blue": 331, "red": 301},
+  {"n": 11, "par": 3, "hcp": 18, "white": 168, "yellow": 160, "blue": 154, "red": 134},
+  {"n": 12, "par": 4, "hcp": 2, "white": 417, "yellow": 386, "blue": 350, "red": 303},
+  {"n": 13, "par": 4, "hcp": 14, "white": 343, "yellow": 315, "blue": 309, "red": 278},
+  {"n": 14, "par": 5, "hcp": 4, "white": 487, "yellow": 466, "blue": 435, "red": 404},
+  {"n": 15, "par": 3, "hcp": 16, "white": 168, "yellow": 150, "blue": 130, "red": 130},
+  {"n": 16, "par": 4, "hcp": 12, "white": 272, "yellow": 254, "blue": 254, "red": 239},
+  {"n": 17, "par": 5, "hcp": 6, "white": 494, "yellow": 480, "blue": 451, "red": 393},
+  {"n": 18, "par": 4, "hcp": 8, "white": 359, "yellow": 335, "blue": 326, "red": 270}
+ ]
+}

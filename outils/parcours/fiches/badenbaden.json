@@ -1,0 +1,39 @@
+{
+ "id": "badenbaden",
+ "nom": "Golf Club Baden-Baden",
+ "club_court": "Baden-Baden",
+ "court": "Baden-Baden",
+ "ville": "Baden-Baden",
+ "zone": "Bade-Wurtemberg",
+ "pays": "Allemagne",
+ "region": "Bade-Wurtemberg",
+ "cle": "golfBadenbaden",
+ "osm": {
+  "fichier": "golf-club-baden-baden-e-v-w137473052.osm",
+  "way": "137473052"
+ },
+ "trous": {
+  "1": "1077649844",
+  "2": "1077649845",
+  "3": "1077649846",
+  "4": "1077649847",
+  "5": "1077649848",
+  "6": "1077649849",
+  "7": "1077649850",
+  "8": "1077649851",
+  "9": "1077649852",
+  "10": "1077649853",
+  "11": "1077649854",
+  "12": "1077649855",
+  "13": "1077649856",
+  "14": "1077649857",
+  "15": "1077649858",
+  "16": "1077649859",
+  "17": "1077649860",
+  "18": "1077649861"
+ },
+ "relief": "bw",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+49722123579"
+}

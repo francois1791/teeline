@@ -1,0 +1,41 @@
+{
+ "id": "burnhamberrow",
+ "nom": "Burnham & Berrow Golf Club",
+ "parcours": "Championship",
+ "club_court": "Burnham & Berrow",
+ "court": "Burnham & Berrow",
+ "ville": "Burnham-on-Sea",
+ "zone": "Somerset",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfBurnhamberrow",
+ "osm": {
+  "fichier": "burnham-berrow-golf-club-w681327981.osm",
+  "way": "681327981"
+ },
+ "trous": {
+  "1": "861075566",
+  "2": "867787649",
+  "3": "867787652",
+  "4": "867787660",
+  "5": "867787663",
+  "6": "867787677",
+  "7": "867787678",
+  "8": "867787685",
+  "9": "867807102",
+  "10": "867807105",
+  "11": "867807107",
+  "12": "867807112",
+  "13": "867807115",
+  "14": "868052121",
+  "15": "868052126",
+  "16": "868052133",
+  "17": "868052137",
+  "18": "868052145"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441278785760",
+ "note_carte": "Sur place, les départs blancs de cette carte sont noirs et les jaunes sont verts."
+}

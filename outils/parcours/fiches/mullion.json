@@ -1,0 +1,39 @@
+{
+ "id": "mullion",
+ "nom": "Mullion Golf Club",
+ "club_court": "Mullion",
+ "court": "Mullion",
+ "ville": "Cury (Helston)",
+ "zone": "Cornouailles",
+ "pays": "Angleterre",
+ "region": "Sud-Ouest de l'Angleterre",
+ "cle": "golfMullion",
+ "osm": {
+  "fichier": "mullion-golf-course-w145203800.osm",
+  "way": "145203800"
+ },
+ "trous": {
+  "1": "807457153",
+  "2": "807461366",
+  "3": "807560263",
+  "4": "971724508",
+  "5": "807560268",
+  "6": "807560270",
+  "7": "807560273",
+  "8": "807560274",
+  "9": "807560276",
+  "10": "807560279",
+  "11": "807562630",
+  "12": "807562632",
+  "13": "807562634",
+  "14": "807562636",
+  "15": "971748901",
+  "16": "807565315",
+  "17": "807565318",
+  "18": "807565321"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441326240276"
+}

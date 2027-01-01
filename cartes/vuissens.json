@@ -1,0 +1,40 @@
+{
+ "parcours": "vuissens",
+ "nom": "Golf Club Vuissens",
+ "lieu": "Vuissens (Fribourg), Suisse",
+ "site": "https://www.golfvuissens.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25069-vuissens-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 382, "yellow": 356, "blue": 344, "red": 320},
+  {"n": 2, "par": 3, "hcp": 14, "white": 163, "yellow": 149, "blue": 129, "red": 109},
+  {"n": 3, "par": 4, "hcp": 10, "white": 370, "yellow": 340, "blue": 331, "red": 311},
+  {"n": 4, "par": 3, "hcp": 8, "white": 153, "yellow": 147, "blue": 132, "red": 126},
+  {"n": 5, "par": 4, "hcp": 16, "white": 295, "yellow": 295, "blue": 270, "red": 243},
+  {"n": 6, "par": 5, "hcp": 18, "white": 477, "yellow": 437, "blue": 407, "red": 381},
+  {"n": 7, "par": 4, "hcp": 2, "white": 390, "yellow": 343, "blue": 335, "red": 304},
+  {"n": 8, "par": 3, "hcp": 6, "white": 179, "yellow": 161, "blue": 145, "red": 121},
+  {"n": 9, "par": 5, "hcp": 12, "white": 494, "yellow": 462, "blue": 427, "red": 400},
+  {"n": 10, "par": 5, "hcp": 11, "white": 496, "yellow": 461, "blue": 425, "red": 399},
+  {"n": 11, "par": 3, "hcp": 5, "white": 193, "yellow": 184, "blue": 170, "red": 138},
+  {"n": 12, "par": 4, "hcp": 3, "white": 378, "yellow": 340, "blue": 299, "red": 264},
+  {"n": 13, "par": 4, "hcp": 1, "white": 413, "yellow": 367, "blue": 337, "red": 308},
+  {"n": 14, "par": 4, "hcp": 9, "white": 370, "yellow": 303, "blue": 272, "red": 229},
+  {"n": 15, "par": 5, "hcp": 7, "white": 517, "yellow": 446, "blue": 400, "red": 373},
+  {"n": 16, "par": 4, "hcp": 17, "white": 304, "yellow": 304, "blue": 272, "red": 265},
+  {"n": 17, "par": 3, "hcp": 13, "white": 122, "yellow": 122, "blue": 114, "red": 114},
+  {"n": 18, "par": 5, "hcp": 15, "white": 454, "yellow": 434, "blue": 403, "red": 386}
+ ]
+}

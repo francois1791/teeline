@@ -1,0 +1,39 @@
+{
+ "id": "gelpenberg",
+ "nom": "Drentse Golfclub De Gelpenberg",
+ "club_court": "De Gelpenberg",
+ "court": "De Gelpenberg",
+ "ville": "Aalden",
+ "zone": "Drenthe",
+ "pays": "Pays-Bas",
+ "region": "Drenthe",
+ "cle": "golfGelpenberg",
+ "osm": {
+  "fichier": "drentse-golfclub-de-gelpenberg-w6320987.osm",
+  "way": "6320987"
+ },
+ "trous": {
+  "1": "1547488693",
+  "2": "1547488695",
+  "3": "1547488697",
+  "4": "1547488699",
+  "5": "1547488701",
+  "6": "1547488703",
+  "7": "1547488704",
+  "8": "1547488705",
+  "9": "1547488706",
+  "10": "1547488707",
+  "11": "1547488709",
+  "12": "1547488710",
+  "13": "1547488712",
+  "14": "1547488708",
+  "15": "1547488713",
+  "16": "1547488714",
+  "17": "1547488715",
+  "18": "1547488716"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31591371929"
+}

@@ -1,0 +1,39 @@
+{
+ "parcours": "mullion",
+ "nom": "Mullion Golf Club",
+ "lieu": "Cury (Helston) (Cornouailles), Angleterre",
+ "site": "https://www.mulliongolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.mulliongolfclub.co.uk/the-course/course-overview/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club, en yards convertis en mètres."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 7, "white": 179, "yellow": 165, "red": 142},
+  {"n": 2, "par": 4, "hcp": 3, "white": 372, "yellow": 337, "red": 334},
+  {"n": 3, "par": 4, "hcp": 5, "white": 375, "yellow": 364, "red": 370},
+  {"n": 4, "par": 5, "hcp": 13, "white": 443, "yellow": 440, "red": 440},
+  {"n": 5, "par": 4, "hcp": 9, "white": 327, "yellow": 321, "red": 321},
+  {"n": 6, "par": 4, "hcp": 17, "white": 284, "yellow": 267, "red": 256},
+  {"n": 7, "par": 4, "hcp": 1, "white": 395, "yellow": 385, "red": 368},
+  {"n": 8, "par": 3, "hcp": 15, "white": 142, "yellow": 137, "red": 126},
+  {"n": 9, "par": 5, "hcp": 11, "white": 405, "yellow": 392, "red": 280},
+  {"n": 10, "par": 4, "hcp": 6, "white": 360, "yellow": 356, "red": 329},
+  {"n": 11, "par": 3, "hcp": 16, "white": 144, "yellow": 136, "red": 128},
+  {"n": 12, "par": 4, "hcp": 2, "white": 352, "yellow": 343, "red": 269},
+  {"n": 13, "par": 4, "hcp": 12, "white": 315, "yellow": 305, "red": 264},
+  {"n": 14, "par": 4, "hcp": 10, "white": 324, "yellow": 318, "red": 315},
+  {"n": 15, "par": 4, "hcp": 4, "white": 369, "yellow": 365, "red": 364},
+  {"n": 16, "par": 3, "hcp": 18, "white": 113, "yellow": 109, "red": 109},
+  {"n": 17, "par": 4, "hcp": 14, "white": 279, "yellow": 276, "red": 249},
+  {"n": 18, "par": 4, "hcp": 8, "white": 355, "yellow": 352, "red": 295}
+ ]
+}

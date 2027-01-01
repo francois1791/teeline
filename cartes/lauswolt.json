@@ -1,0 +1,41 @@
+{
+ "parcours": "lauswolt",
+ "nom": "Golf & Country Club Lauswolt",
+ "lieu": "Beetsterzwaag (Frise), Pays-Bas",
+ "site": "https://www.golfclublauswolt.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23100-golf-country-club-lauswolt/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 458, "yellow": 426, "blue": 383, "red": 371, "orange": 297},
+  {"n": 2, "par": 3, "hcp": 11, "white": 165, "yellow": 150, "blue": 135, "red": 126, "orange": 108},
+  {"n": 3, "par": 4, "hcp": 1, "white": 408, "yellow": 399, "blue": 342, "red": 332, "orange": 266},
+  {"n": 4, "par": 4, "hcp": 7, "white": 301, "yellow": 293, "blue": 293, "red": 245, "orange": 196},
+  {"n": 5, "par": 5, "hcp": 3, "white": 500, "yellow": 491, "blue": 415, "red": 406, "orange": 325},
+  {"n": 6, "par": 3, "hcp": 17, "white": 137, "yellow": 124, "blue": 124, "red": 104, "orange": 83},
+  {"n": 7, "par": 4, "hcp": 13, "white": 335, "yellow": 328, "blue": 328, "red": 276, "orange": 221},
+  {"n": 8, "par": 4, "hcp": 9, "white": 365, "yellow": 358, "blue": 306, "red": 300, "orange": 240},
+  {"n": 9, "par": 4, "hcp": 5, "white": 406, "yellow": 373, "blue": 338, "red": 325, "orange": 260},
+  {"n": 10, "par": 4, "hcp": 8, "white": 355, "yellow": 341, "blue": 297, "red": 285, "orange": 228},
+  {"n": 11, "par": 3, "hcp": 18, "white": 173, "yellow": 154, "blue": 145, "red": 126, "orange": 101},
+  {"n": 12, "par": 5, "hcp": 6, "white": 505, "yellow": 495, "blue": 425, "red": 412, "orange": 330},
+  {"n": 13, "par": 4, "hcp": 2, "white": 410, "yellow": 376, "blue": 323, "red": 314, "orange": 251},
+  {"n": 14, "par": 5, "hcp": 4, "white": 471, "yellow": 461, "blue": 461, "red": 396, "orange": 310},
+  {"n": 15, "par": 4, "hcp": 12, "white": 299, "yellow": 289, "blue": 289, "red": 248, "orange": 198},
+  {"n": 16, "par": 5, "hcp": 10, "white": 449, "yellow": 424, "blue": 408, "red": 361, "orange": 289},
+  {"n": 17, "par": 3, "hcp": 16, "white": 143, "yellow": 133, "blue": 119, "red": 119, "orange": 95},
+  {"n": 18, "par": 4, "hcp": 14, "white": 284, "yellow": 265, "blue": 265, "red": 226, "orange": 181}
+ ]
+}

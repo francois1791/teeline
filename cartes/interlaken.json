@@ -1,0 +1,40 @@
+{
+ "parcours": "interlaken",
+ "nom": "Golfclub Interlaken-Unterseen",
+ "lieu": "Unterseen (Berne), Suisse",
+ "site": "https://www.interlakengolf.ch/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25025-interlaken-unterseen-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 399, "yellow": 375, "blue": 324, "red": 303},
+  {"n": 2, "par": 3, "hcp": 18, "white": 184, "yellow": 169, "blue": 134, "red": 117},
+  {"n": 3, "par": 4, "hcp": 6, "white": 382, "yellow": 360, "blue": 325, "red": 310},
+  {"n": 4, "par": 5, "hcp": 8, "white": 497, "yellow": 456, "blue": 417, "red": 400},
+  {"n": 5, "par": 4, "hcp": 10, "white": 378, "yellow": 344, "blue": 312, "red": 286},
+  {"n": 6, "par": 4, "hcp": 14, "white": 328, "yellow": 303, "blue": 289, "red": 263},
+  {"n": 7, "par": 4, "hcp": 12, "white": 337, "yellow": 324, "blue": 291, "red": 268},
+  {"n": 8, "par": 3, "hcp": 16, "white": 164, "yellow": 154, "blue": 144, "red": 133},
+  {"n": 9, "par": 5, "hcp": 4, "white": 544, "yellow": 503, "blue": 462, "red": 432},
+  {"n": 10, "par": 4, "hcp": 5, "white": 366, "yellow": 355, "blue": 331, "red": 295},
+  {"n": 11, "par": 5, "hcp": 7, "white": 494, "yellow": 460, "blue": 418, "red": 390},
+  {"n": 12, "par": 4, "hcp": 9, "white": 315, "yellow": 301, "blue": 290, "red": 278},
+  {"n": 13, "par": 4, "hcp": 11, "white": 306, "yellow": 290, "blue": 265, "red": 253},
+  {"n": 14, "par": 3, "hcp": 13, "white": 131, "yellow": 130, "blue": 111, "red": 90},
+  {"n": 15, "par": 4, "hcp": 15, "white": 266, "yellow": 247, "blue": 233, "red": 217},
+  {"n": 16, "par": 5, "hcp": 1, "white": 514, "yellow": 490, "blue": 472, "red": 460},
+  {"n": 17, "par": 3, "hcp": 17, "white": 210, "yellow": 144, "blue": 136, "red": 124},
+  {"n": 18, "par": 4, "hcp": 3, "white": 387, "yellow": 353, "blue": 329, "red": 314}
+ ]
+}

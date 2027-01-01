@@ -1,0 +1,40 @@
+{
+ "parcours": "clervaux",
+ "nom": "Golf de Clervaux",
+ "lieu": "Eselborn (Clervaux), Luxembourg",
+ "site": "https://www.golfclervaux.lu/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.hole19golf.com/courses/golf-de-clervaux",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 378, "yellow": 342, "blue": 334, "red": 303},
+  {"n": 2, "par": 5, "hcp": 1, "white": 560, "yellow": 498, "blue": 488, "red": 446},
+  {"n": 3, "par": 4, "hcp": 13, "white": 277, "yellow": 267, "blue": 260, "red": 250},
+  {"n": 4, "par": 3, "hcp": 11, "white": 196, "yellow": 182, "blue": 160, "red": 146},
+  {"n": 5, "par": 4, "hcp": 9, "white": 350, "yellow": 340, "blue": 318, "red": 310},
+  {"n": 6, "par": 3, "hcp": 15, "white": 130, "yellow": 120, "blue": 103, "red": 93},
+  {"n": 7, "par": 5, "hcp": 5, "white": 497, "yellow": 463, "blue": 453, "red": 433},
+  {"n": 8, "par": 4, "hcp": 17, "white": 263, "yellow": 253, "blue": 226, "red": 218},
+  {"n": 9, "par": 5, "hcp": 7, "white": 410, "yellow": 355, "blue": 347, "red": 319},
+  {"n": 10, "par": 3, "hcp": 16, "white": 151, "yellow": 141, "blue": 133, "red": 123},
+  {"n": 11, "par": 5, "hcp": 2, "white": 505, "yellow": 459, "blue": 424, "red": 424},
+  {"n": 12, "par": 4, "hcp": 6, "white": 415, "yellow": 368, "blue": 356, "red": 329},
+  {"n": 13, "par": 5, "hcp": 10, "white": 520, "yellow": 451, "blue": 441, "red": 411},
+  {"n": 14, "par": 3, "hcp": 14, "white": 198, "yellow": 188, "blue": 172, "red": 162},
+  {"n": 15, "par": 4, "hcp": 12, "white": 307, "yellow": 297, "blue": 285, "red": 275},
+  {"n": 16, "par": 4, "hcp": 4, "white": 359, "yellow": 349, "blue": 334, "red": 324},
+  {"n": 17, "par": 4, "hcp": 8, "white": 428, "yellow": 390, "blue": 380, "red": 346},
+  {"n": 18, "par": 3, "hcp": 18, "white": 108, "yellow": 100, "blue": 93, "red": 85}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "lobenfeld",
+ "nom": "Golfclub Heidelberg-Lobenfeld",
+ "club_court": "Heidelberg-Lobenfeld",
+ "court": "Heidelberg-Lobenf.",
+ "ville": "Lobbach",
+ "zone": "Bade-Wurtemberg",
+ "pays": "Allemagne",
+ "region": "Bade-Wurtemberg",
+ "cle": "golfLobenfeld",
+ "osm": {
+  "fichier": "golfclub-heidelberg-lobenfeld-w41087881.osm",
+  "way": "41087881"
+ },
+ "trous": {
+  "1": "732636387",
+  "2": "732636388",
+  "3": "732636393",
+  "4": "732636395",
+  "5": "732636382",
+  "6": "732636379",
+  "7": "732636377",
+  "8": "732636381",
+  "9": "732636386",
+  "10": "732636399",
+  "11": "732636401",
+  "12": "732636405",
+  "13": "732636407",
+  "14": "732636408",
+  "15": "732636375",
+  "16": "732636376",
+  "17": "732636374",
+  "18": "732636409"
+ },
+ "relief": "bw",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+496226952110"
+}

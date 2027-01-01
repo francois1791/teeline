@@ -1,0 +1,40 @@
+{
+ "id": "royallytham",
+ "nom": "Royal Lytham & St Annes Golf Club",
+ "club_court": "Royal Lytham & St Annes",
+ "court": "Royal Lytham",
+ "ville": "Lytham St Annes",
+ "zone": "Lancashire",
+ "pays": "Angleterre",
+ "region": "Nord-Ouest de l'Angleterre",
+ "cle": "golfRoyallytham",
+ "osm": {
+  "fichier": "royal-lytham-st-annes-golf-course-w6084940.osm",
+  "way": "6084940"
+ },
+ "trous": {
+  "1": "230048305",
+  "2": "230048282",
+  "3": "230048274",
+  "4": "230048309",
+  "5": "230048287",
+  "6": "230048307",
+  "7": "230048295",
+  "8": "230048286",
+  "9": "230048273",
+  "10": "230048312",
+  "11": "230048293",
+  "12": "230048288",
+  "13": "230048308",
+  "14": "230048272",
+  "15": "230048311",
+  "16": "230048281",
+  "17": "230048299",
+  "18": "230048313"
+ },
+ "relief": "uk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441253724206",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

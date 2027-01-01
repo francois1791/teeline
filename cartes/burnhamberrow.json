@@ -1,0 +1,41 @@
+{
+ "parcours": "burnhamberrow",
+ "nom": "Burnham & Berrow Golf Club (Championship)",
+ "lieu": "Burnham-on-Sea (Somerset), Angleterre",
+ "site": "https://burnhamandberrowgolfclub.co.uk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/32652-burnham-berrow-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "orange",
+  "red",
+  "yellow",
+  "blue"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 348, "orange": 348, "red": 341, "yellow": 335, "blue": 329},
+  {"n": 2, "par": 4, "hcp": 3, "white": 386, "orange": 361, "red": 354, "yellow": 348, "blue": 339},
+  {"n": 3, "par": 4, "hcp": 13, "white": 337, "orange": 337, "red": 324, "yellow": 304, "blue": 284},
+  {"n": 4, "par": 5, "hcp": 7, "white": 471, "orange": 456, "red": 451, "yellow": 441, "blue": 387},
+  {"n": 5, "par": 3, "hcp": 15, "white": 177, "orange": 144, "red": 132, "yellow": 123, "blue": 112},
+  {"n": 6, "par": 4, "hcp": 5, "white": 397, "orange": 381, "red": 362, "yellow": 357, "blue": 315},
+  {"n": 7, "par": 4, "hcp": 1, "white": 412, "orange": 412, "red": 405, "yellow": 401, "blue": 382},
+  {"n": 8, "par": 5, "hcp": 11, "white": 472, "orange": 438, "red": 412, "yellow": 408, "blue": 386},
+  {"n": 9, "par": 3, "hcp": 17, "white": 166, "orange": 154, "red": 143, "yellow": 129, "blue": 113},
+  {"n": 10, "par": 4, "hcp": 10, "white": 369, "orange": 347, "red": 334, "yellow": 328, "blue": 296},
+  {"n": 11, "par": 4, "hcp": 4, "white": 416, "orange": 383, "red": 375, "yellow": 346, "blue": 341},
+  {"n": 12, "par": 4, "hcp": 12, "white": 381, "orange": 373, "red": 358, "yellow": 305, "blue": 305},
+  {"n": 13, "par": 5, "hcp": 2, "white": 523, "orange": 511, "red": 497, "yellow": 486, "blue": 435},
+  {"n": 14, "par": 3, "hcp": 16, "white": 176, "orange": 166, "red": 153, "yellow": 141, "blue": 109},
+  {"n": 15, "par": 4, "hcp": 6, "white": 438, "orange": 405, "red": 399, "yellow": 334, "blue": 312},
+  {"n": 16, "par": 4, "hcp": 18, "white": 357, "orange": 320, "red": 311, "yellow": 302, "blue": 293},
+  {"n": 17, "par": 3, "hcp": 14, "white": 184, "orange": 184, "red": 166, "yellow": 132, "blue": 130},
+  {"n": 18, "par": 4, "hcp": 8, "white": 411, "orange": 411, "red": 404, "yellow": 355, "blue": 345}
+ ]
+}

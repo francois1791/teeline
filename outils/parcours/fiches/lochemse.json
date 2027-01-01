@@ -1,0 +1,40 @@
+{
+ "id": "lochemse",
+ "nom": "Lochemse Golfclub",
+ "club_court": "Lochemse",
+ "court": "Lochemse",
+ "ville": "Lochem",
+ "zone": "Gueldre",
+ "pays": "Pays-Bas",
+ "region": "Gueldre",
+ "cle": "golfLochemse",
+ "osm": {
+  "fichier": "lochemse-golfclub-w6320894.osm",
+  "way": "6320894"
+ },
+ "trous": {
+  "1": "474056091",
+  "2": "474056096",
+  "3": "474056095",
+  "4": "474056088",
+  "5": "474056093",
+  "6": "474056020",
+  "7": "474056094",
+  "8": "474056092",
+  "9": "474056098",
+  "10": "474056099",
+  "11": "474056081",
+  "12": "474056090",
+  "13": "474056089",
+  "14": "474055885",
+  "15": "474056086",
+  "16": "474056082",
+  "17": "474056087",
+  "18": "474056097"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31573254323",
+ "note_carte": "Sur place, les départs portent un numéro : blanc = 63, jaune = 59, bleu = 56, rouge = 52, orange = 47."
+}

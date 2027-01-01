@@ -1,0 +1,41 @@
+{
+ "parcours": "renaissance",
+ "nom": "The Renaissance Club",
+ "lieu": "Dirleton (East Lothian), Écosse",
+ "site": "https://www.trcaa.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/22932-the-renaissance-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "blue",
+  "orange",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 396, "blue": 396, "orange": 363, "yellow": 363, "red": 352},
+  {"n": 2, "par": 4, "hcp": 3, "white": 406, "blue": 376, "orange": 376, "yellow": 376, "red": 333},
+  {"n": 3, "par": 5, "hcp": 5, "white": 511, "blue": 511, "orange": 468, "yellow": 468, "red": 417},
+  {"n": 4, "par": 4, "hcp": 13, "white": 351, "blue": 351, "orange": 351, "yellow": 315, "red": 277},
+  {"n": 5, "par": 4, "hcp": 15, "white": 300, "blue": 300, "orange": 300, "yellow": 294, "red": 266},
+  {"n": 6, "par": 3, "hcp": 17, "white": 127, "blue": 127, "orange": 127, "yellow": 115, "red": 86},
+  {"n": 7, "par": 5, "hcp": 9, "white": 506, "blue": 506, "orange": 458, "yellow": 458, "red": 363},
+  {"n": 8, "par": 4, "hcp": 1, "white": 434, "blue": 434, "orange": 384, "yellow": 384, "red": 345},
+  {"n": 9, "par": 3, "hcp": 11, "white": 179, "blue": 179, "orange": 179, "yellow": 167, "red": 125},
+  {"n": 10, "par": 4, "hcp": 10, "white": 350, "blue": 350, "orange": 350, "yellow": 333, "red": 247},
+  {"n": 11, "par": 3, "hcp": 18, "white": 142, "blue": 142, "orange": 142, "yellow": 125, "red": 109},
+  {"n": 12, "par": 4, "hcp": 6, "white": 406, "blue": 406, "orange": 364, "yellow": 364, "red": 336},
+  {"n": 13, "par": 5, "hcp": 14, "white": 462, "blue": 433, "orange": 433, "yellow": 433, "red": 405},
+  {"n": 14, "par": 4, "hcp": 2, "white": 383, "blue": 358, "orange": 358, "yellow": 358, "red": 324},
+  {"n": 15, "par": 3, "hcp": 8, "white": 175, "blue": 147, "orange": 147, "yellow": 147, "red": 126},
+  {"n": 16, "par": 5, "hcp": 16, "white": 462, "blue": 462, "orange": 426, "yellow": 426, "red": 397},
+  {"n": 17, "par": 3, "hcp": 12, "white": 177, "blue": 177, "orange": 177, "yellow": 153, "red": 112},
+  {"n": 18, "par": 4, "hcp": 4, "white": 420, "blue": 352, "orange": 352, "yellow": 352, "red": 302}
+ ]
+}

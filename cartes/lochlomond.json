@@ -1,0 +1,39 @@
+{
+ "parcours": "lochlomond",
+ "nom": "Loch Lomond Golf Club",
+ "lieu": "Luss (Argyll and Bute), Écosse",
+ "site": "https://www.lochlomond.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/17493-loch-lomond-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "blue": 366, "white": 343, "yellow": 329},
+  {"n": 2, "par": 4, "hcp": 5, "blue": 375, "white": 361, "yellow": 315},
+  {"n": 3, "par": 5, "hcp": 7, "blue": 425, "white": 425, "yellow": 370},
+  {"n": 4, "par": 4, "hcp": 11, "blue": 329, "white": 329, "yellow": 288},
+  {"n": 5, "par": 3, "hcp": 15, "blue": 160, "white": 137, "yellow": 101},
+  {"n": 6, "par": 5, "hcp": 1, "blue": 530, "white": 453, "yellow": 421},
+  {"n": 7, "par": 4, "hcp": 3, "blue": 402, "white": 375, "yellow": 334},
+  {"n": 8, "par": 3, "hcp": 17, "blue": 146, "white": 128, "yellow": 114},
+  {"n": 9, "par": 4, "hcp": 13, "blue": 297, "white": 279, "yellow": 265},
+  {"n": 10, "par": 4, "hcp": 2, "blue": 389, "white": 370, "yellow": 288},
+  {"n": 11, "par": 3, "hcp": 18, "blue": 197, "white": 197, "yellow": 137},
+  {"n": 12, "par": 4, "hcp": 8, "blue": 347, "white": 329, "yellow": 279},
+  {"n": 13, "par": 5, "hcp": 4, "blue": 494, "white": 475, "yellow": 402},
+  {"n": 14, "par": 4, "hcp": 14, "blue": 302, "white": 283, "yellow": 233},
+  {"n": 15, "par": 4, "hcp": 10, "blue": 352, "white": 329, "yellow": 306},
+  {"n": 16, "par": 5, "hcp": 12, "blue": 471, "white": 434, "yellow": 393},
+  {"n": 17, "par": 3, "hcp": 16, "blue": 169, "white": 155, "yellow": 128},
+  {"n": 18, "par": 4, "hcp": 6, "blue": 379, "white": 357, "yellow": 288}
+ ]
+}
