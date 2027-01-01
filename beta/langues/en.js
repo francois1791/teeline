@@ -788,7 +788,7 @@ TeeL.dico('en', {
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Shots arrive one by one on the line of their club. The bars grow and the distances get more precise.',
 'Statistiques': 'Statistics',
 'Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.': 'Every recorded shot finds its place: tee shots on the hole, approaches on the green.',
-'Touche un coup pour choisir son club : tes distances se précisent à chaque partie. Plus tu joues, plus les statistiques en disent.': 'Tap a shot to choose its club: your distances get more precise with every round. The more you play, the more the statistics tell you.',
+'Touche un coup pour choisir son club ; sur le green, le putter se note seul. Tes distances se précisent à chaque partie.': 'Tap a shot to choose its club; on the green, the putter is noted for you. Your distances get more precise with every round.',
 'Pas encore de partie ? « Voir un exemple » remplit la page au hasard.': 'No round yet? “See an example” fills the page at random.',
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Every course in the app appears on the map of Europe, then the view comes down to you: the three nearest go to the top of the list.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Nine holes, then the yellow tees are chosen, and “Tee off” begins the round.',

@@ -67,10 +67,10 @@ function bords(g,h,q,u,pas=1){let deb=null,best=null,bd=13;
   return best;}
 
 /* ---------- analyse d'un trou joué ---------- */
-// t = {g (parcours), h (trou), score, depart, coups:[{genre,club,pos}]}. Un coup se range d'après l'endroit d'où il part :
+// t = {g (parcours), h (trou), score, depart, vrai (la place du joueur au départ, vue par le GPS, sinon null), coups:[{genre,club,pos}]}. Un coup se range d'après l'endroit d'où il part :
 // dep = coup de départ d'un par 4 ou 5, app = de plus de 40 m du drapeau, aut = de 40 m ou moins (petit jeu), put = depuis le green
 function analyse(t){
-  const {g,h}=t,pin=h.pin,tee=h.tees[t.depart]||h.p[0],long=h.par>=4;
+  const {g,h}=t,pin=h.pin,tee=t.vrai||h.tees[t.depart]||h.p[0],long=h.par>=4;
   let pos=tee,cnt=0,gir=false,putts=0,pen=0,fw=null,drive=null,fin1=null,app=null,longPutt=null;
   const strokes=[],sect={dep:0,app:0,aut:0,put:0};
   for(const c of t.coups){
@@ -100,10 +100,12 @@ const enAttente=()=>{try{return Object.values(JSON.parse(localStorage.getItem('t
 // la partie se joue-t-elle encore ? Oui tant que ce téléphone la garde ; abandonnée, elle reste sur le serveur sans heure de fin
 const ici=id=>{try{return Object.keys(localStorage).some(k=>k.endsWith('.partie.v1')&&JSON.parse(localStorage.getItem(k))?.id===id);}catch(e){return false;}};
 export const oublier=id=>{delete STOCK.lignes[id];delete STOCK.coups[id];delete STOCK.trous[id];};
-const COLS='trou,numero,genre,lat,lon,club,metres,joue_le';
+const COLS='trou,numero,genre,lat,lon,club,metres,joue_le',DEP=',depart_lat,depart_lon';
+let dep=DEP; // vide si la base n'a pas encore ces deux colonnes : les statistiques s'ouvrent quand même
 // les coups d'une liste de parties, par paquets de huit (un paquet tient dans une réponse du serveur, mille lignes)
 async function lireCoups(c,ids){const R={};for(const id of ids)R[id]=[];const lots=[];for(let i=0;i<ids.length;i+=8)lots.push(ids.slice(i,i+8));
-  const un=async lot=>{for(let a=0;;a+=1000){const q=await c.from('coups').select('partie,'+COLS).in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);
+  const un=async lot=>{for(let a=0;;a+=1000){const k=dep,q=await c.from('coups').select('partie,'+COLS+k).in('partie',lot).order('partie').order('trou').order('numero').range(a,a+999);
+    if(q.error&&q.error.code==='42703'&&k){dep='';a-=1000;continue;}
     if(q.error)throw q.error;for(const {partie,...x} of q.data)(R[partie]=R[partie]||[]).push(x);if(q.data.length<1000)return;}};
   await Promise.all(Array.from({length:Math.min(6,lots.length)},async()=>{while(lots.length)await un(lots.shift());}));
   return R;}
@@ -116,7 +118,7 @@ export async function partie(p,coups,attente){
   if(!trous){trous=[];let g=null;if(COURSES[p.parcours])try{g=await geo(p.parcours);}catch(e){}
     if(g){const parT={};for(const c of coups||[])(parT[c.trou]=parT[c.trou]||[]).push(c);
       for(const {n:k,s} of finis){const h=g.holes[k];if(!parT[k]||!h)continue;
-        trous.push(analyse({g,h,cid:p.parcours,pid:p.id,date:p.debut,score:s,depart:p.depart||'white',
+        trous.push(analyse({g,h,cid:p.parcours,pid:p.id,date:p.debut,score:s,depart:p.depart||'white',vrai:(c=>c&&c.depart_lat!=null?local(g,c.depart_lat,c.depart_lon):null)(parT[k].find(c=>c.numero===1)),
           coups:parT[k].sort((a,b)=>a.numero-b.numero).map(c=>({genre:c.genre,club:c.club,pos:c.lat!=null?local(g,c.lat,c.lon):h.pin}))}));}
       if(!attente)STOCK.trous[p.id]=trous;}}
   const e=finis.reduce((a,x)=>a+x.e,0),enCours=!p.fin&&ici(p.id);

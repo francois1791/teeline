@@ -2314,6 +2314,23 @@ const TENU=30000;let ici=0,venu=0,absent=false;
 /* noté avec chaque coup (6e case), envoyé au compte (sur_place) : 1, le GPS suit le joueur sur le golf ; 0, il le voit ailleurs, la partie se joue à la main ; null, on ne sait pas
    (GPS refusé, muet, ou coup noté avant le lot 180). Pour qu'un classement ne compte pas les parties jouées de chez soi. */
 const surPlace=()=>demoOn?(absent?0:null):gpsFix?1:null;
+/* noté aussi avec chaque coup (7e case, precision_m) : à combien de mètres près le GPS donnait cette place. Vide quand la place ne vient pas d'un point GPS frais : balle posée ou
+   déplacée au doigt, signal perdu, balle dans le trou (c'est la place du drapeau), pénalité (c'est celle du coup d'avant). */
+const precis=()=>!demoOn&&gpsFix&&!gpsPerdu&&gpsAcc!=null?Math.round(gpsAcc):null;
+/* la vraie place du joueur au départ (lot 197). Il ne marque que l'arrivée de ses coups : tant que le trou n'en a aucun, on retient donc où le GPS le voit s'arrêter à moins de 30 m
+   d'un départ du trou (tee.depart, gardé si l'app se ferme). Au premier coup, departNote choisit : parmi les haltes de huit secondes et plus, la plus proche du départ de sa couleur
+   (il attend souvent à côté, ou sort du green d'avant) ; sinon, la plus proche. Rien vu, rien noté : la distance part alors du repère de la carte, comme avant. */
+const DEP='tee.depart',HALTE=8000;
+function departVu(x,z,a){if(mode!=='game'||!G||REV||!G.id||a>25)return;const n=curHole();if(shotsOf(n).length||G.done&&G.done[n])return;
+  const q=[x,z];if(!teeMs.some(m=>m.userData.hole===n&&metres(m.userData.p,q)<=30)&&metres(holeBy(n).p[0],q)>30)return;
+  let d=null;try{d=JSON.parse(localStorage.getItem(DEP));}catch(e){}if(!d||d.id!==G.id||d.n!==n)d={id:G.id,n,l:[]};
+  const t=Date.now(),w=1/Math.max(a,3)**2,h=d.l.at(-1);
+  if(h&&metres(h.p,q)<=6){const k=w/(h.w+w);h.p=[h.p[0]+(x-h.p[0])*k,h.p[1]+(z-h.p[1])*k];h.w+=w;h.a=Math.min(h.a,a);h.b=t;}else d.l=[...d.l.filter((e,i,L)=>L.length<12||e.b-e.t>=HALTE),{p:q,w,a,t,b:t}].slice(-12);
+  try{localStorage.setItem(DEP,JSON.stringify(d));}catch(e){}}
+function departNote(n){let d=null;try{d=JSON.parse(localStorage.getItem(DEP));localStorage.removeItem(DEP);}catch(e){}
+  if(demoOn||!d||d.id!==G.id||d.n!==n||!d.l.length)return;const L=d.l.filter(e=>e.b-e.t>=HALTE),T=teeOf(holeBy(n)),e=(L.length?L:d.l).reduce((a,b)=>metres(b.p,T)<metres(a.p,T)?b:a);
+  (G.dep=G.dep||{})[n]=[rnd1(e.p[0]),rnd1(e.p[1]),Math.round(e.a)];}
+const departDe=n=>G.dep&&G.dep[n]||teeOf(holeBy(n)); // d'où part le premier coup
 const chezSoi=(x,z)=>!surGolf(x,z)&&Date.now()-venu>600000,aLaMain=r=>{absent=true;reveil=0;demo(r);};
 let gpsFix=0,gpsPerdu=false; // heure du dernier bon point GPS (0 : aucun encore) ; perdu : la distance affichée est celle du dernier point, elle pâlit et le dit
 /* téléphone verrouillé (ou autre app devant) entre deux coups : le GPS s'arrête, le joueur marche. reveil : l'heure de son retour, tant qu'aucun point n'est arrivé depuis ;
@@ -2349,7 +2366,7 @@ function startGps(){
     reveil=0;
     if(dehors){const d=TeeU.k(metres([x,z],[XC,ZC])/1000);aLaMain(tt('hors du golf · {0} {1}',d<10?TeeL.dec(d.toFixed(1)):Math.round(d),TeeU.uk).replace(/ (\S+)$/,'\u00a0$1'));piste.reprend();return;}
     if(enJeu&&(absent&&auDoigt&&!sur||chezSoi(x,z))){if(!demoOn){P.x=x;P.z=z;}aLaMain(tt('hors du golf'));piste.reprend();return;} // demo() ramène alors la balle sur le trou
-    gpsFix=t;gpsPerdu=demoOn=auDoigt=absent=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');placePlayer(x,z,accuracy);piste.reprend();
+    gpsFix=t;gpsPerdu=demoOn=auDoigt=absent=false;gpsRaison='';gpsReg=false;gpsAcc=accuracy;gpsCell('live');departVu(x,z,accuracy);placePlayer(x,z,accuracy);piste.reprend();
   };
   const ko=err=>{
     if(reveil&&err.code!==1)return; // le GPS se remet en route : on lui laisse ses huit secondes
@@ -2519,7 +2536,7 @@ function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEven
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
-const load=()=>{const g=lirePartie(KEY);if(g&&g.ll){for(const n in g.shots)for(const e of g.shots[n])[e[0],e[1]]=toLocal(e[0],e[1]);delete g.ll;try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}return g;}; // ll : partie reprise du serveur (parties.js, duServeur)
+const load=()=>{const g=lirePartie(KEY);if(g&&g.ll){for(const n in g.shots)for(const e of g.shots[n])[e[0],e[1]]=toLocal(e[0],e[1]);for(const n in g.dep)[g.dep[n][0],g.dep[n][1]]=toLocal(g.dep[n][0],g.dep[n][1]);delete g.ll;try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}return g;}; // ll : partie reprise du serveur (parties.js, duServeur)
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();const f=G.fin;G.fin=allDone()?(f||Date.now()):null;if(G.fin&&!f)quitter(); // terminée : l'accueil ne propose plus « Jouer » avant la prochaine ouverture (ouverture.js)
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
   // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
@@ -2543,10 +2560,11 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
   const coups=[];let total=0,trous=0;
   const scores=D.holes.map(()=>null);
   for(const n of order()){const sh=G.shots[n]||[],done=!!(G.done&&G.done[n]);if(done){trous++;scores[n-1]=strokeCount(n);}
-    let pv=teeOf(holeBy(n));
+    const dp=G.dep&&G.dep[n],dl=dp&&toLL(dp[0],dp[1]);let pv=departDe(n);
     sh.forEach((e,i)=>{const k=KIND(e);if(k!=='d')total++;const [lon,lat]=toLL(e[0],e[1]);
       const m=k==='p'||k==='d'||k==='x'?null:Math.round(metres(e,pv));pv=e;
-      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5]});});}
+      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:clubDe(n,i)||null,metres:m,joue_le:iso(e[4]),sur_place:e[5]==null?null:!!e[5],precision_m:e[6]??null,
+        ...(dl&&!i?{depart_lat:dl[1],depart_lon:dl[0],depart_precision_m:dp[2]}:{})});});} // la vraie place au départ voyage avec le premier coup du trou
   if(!coups.length)return null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 24 h) */
@@ -2761,14 +2779,14 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!player.visible){toast(demoOn?tt('Touche la carte pour placer ta balle.'):tt('Position GPS pas encore trouvée.'));return;}
   if(!force&&!onHole()){toast(tt('Tu es hors du golf.'),tt('Enregistrer quand même'),()=>addShot(true));return;} // le joueur sait mieux que la carte où est sa balle
   const pos=[rnd1(P.x),rnd1(P.z)],sh=(G.shots[n]=G.shots[n]||[]);
-  if(G.drop===n){sh.push([...pos,'d',null,Date.now(),surPlace()]);G.drop=0;afterShots();toast(tt("Balle droppée. Joue, puis marque la balle là où elle s'arrête."));return;}
+  if(G.drop===n){sh.push([...pos,'d',null,Date.now(),surPlace(),precis()]);G.drop=0;afterShots();toast(tt("Balle droppée. Joue, puis marque la balle là où elle s'arrête."));return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
   if(demoOn&&!auDoigt&&!sh.length){toast(tt('Touche la carte pour placer ta balle.'));return;}
   if(!force&&!sh.length&&dd<10){toast(tt("Tu es encore au départ. Marque la balle là où elle s'est arrêtée."),tt('Enregistrer quand même'),()=>addShot(true));return;}
   // près du drapeau (la glissière dit « dans le trou » ou « encore un coup »), deux putts sont à moins de 5 m l'un de l'autre : la question ne se pose plus (25 déc.)
   if(!force&&sh.length&&dd<5&&!piste.pres){toast(tt('Une balle est déjà enregistrée ici.'),tt('Ajouter quand même'),()=>addShot(true));return;}
-  sh.push([...pos,'',null,Date.now(),surPlace()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
+  if(!sh.length)departNote(n);sh.push([...pos,'',null,Date.now(),surPlace(),precis()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   TRACE='last';afterShots();}
 /* le doigt qui se lève au bout de la piste ne doit pas compter comme un toucher sur ce qui apparaît sous lui (Trou suivant) */
 let LACHE=0,tLache=0;const lacher=()=>{LACHE=1;clearTimeout(tLache);tLache=setTimeout(()=>{LACHE=0;},400);};
@@ -2898,17 +2916,17 @@ document.getElementById('penX').onclick=()=>fermerFeuille(penDlg);
 penDlg.onclick=e=>{if(e.target===penDlg)fermerFeuille(penDlg);};
 function needPlayer(){if(player.visible&&onHole()&&!reveil)return true;fermerFeuille(penDlg);toast(demoOn?tt("Touche d'abord la carte pour placer ta balle."):tt('Position GPS pas encore trouvée.'));return false;}
 document.getElementById('penOB').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);fermerFeuille(penDlg);
-  const A=lastPos(n);const t=Date.now(),la=surPlace();sh.push([A[0],A[1],'x',null,t,la],[A[0],A[1],'p',null,t,la]);G.drop=0;
+  if(!sh.length)departNote(n);const A=sh.at(-1)||departDe(n);const t=Date.now(),la=surPlace();sh.push([A[0],A[1],'x',null,t,la],[A[0],A[1],'p',null,t,la]);G.drop=0;
   if(demoOn||!player.visible){P.x=A[0];P.z=A[1];P.acc=0;player.visible=true;updatePlayer();}
   afterShots();toast(demoOn?tt("Hors limites ou perdue : rejoue de l'endroit précédent."):tt("Hors limites ou perdue : retourne à l'endroit du coup précédent pour rejouer."),ANNULER(),def);};
 document.getElementById('penHZ').onclick=()=>{const def=avant(),n=curHole(),sh=(G.shots[n]=G.shots[n]||[]);if(!needPlayer())return;fermerFeuille(penDlg);
   const pos=[rnd1(P.x),rnd1(P.z)],ref=lastPos(n),k=KIND(sh.at(-1)||[]);
-  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k)sh.push([...pos,'',null,Date.now(),surPlace()]); // the shot that went into the hazard
+  if(!sh.length||Math.hypot(ref[0]-pos[0],ref[1]-pos[1])>5||'dpxq'.includes(k)&&k){if(!sh.length)departNote(n);sh.push([...pos,'',null,Date.now(),surPlace(),precis()]);} // the shot that went into the hazard
   const A=lastPos(n);sh.push([A[0],A[1],'p',null,Date.now(),surPlace()]);G.drop=n;afterShots();toast(tt('Va au point de drop, puis glisse pour dropper.'),ANNULER(),def);};
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   const def=avant();if(G.drop===n)G.drop=0;
-  const [px,pz]=pinOf(holeBy(n));const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now(),surPlace()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();toast(tt('Balle dans le trou'),ANNULER(),def);
+  const [px,pz]=pinOf(holeBy(n));const sh=(G.shots[n]=G.shots[n]||[]);if(!sh.length)departNote(n);sh.push([px,pz,'',null,Date.now(),surPlace()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();toast(tt('Balle dans le trou'),ANNULER(),def);
   setTimeout(teeTrou,matchMedia('(prefers-reduced-motion: reduce)').matches?120:380);}; // le tracé du trou arrive au drapeau
 const scoreWord=d=>({'-3':tt('Albatros'),'-2':tt('Eagle'),'-1':tt('Birdie'),'0':tt('Par'),'1':tt('Bogey'),'2':tt('Double bogey')}[d]||(d>0?`+${d}`:`${d}`));
 // le grand bouton du bas : le trou suivant, ou la fin de la partie
@@ -2974,7 +2992,7 @@ function renderShots(){
   shotHits.length=0;shotSegs.length=0;
   if(mode!=='game'||!G)return;gameCam();const n=curHole(),sh=shotsOf(n),done=G.done&&G.done[n];
   // each ball marks where a shot landed: tee -> ball 1 -> ball 2 ...; a thin line runs from the last ball to the player
-  const pts=[teeOf(holeBy(n)),...sh];const live=player.visible&&onHole()&&sh.length&&!done;if(live)pts.push([P.x,P.z]);const segs=[],marks=[];
+  const pts=[departDe(n),...sh];const live=player.visible&&onHole()&&sh.length&&!done;if(live)pts.push([P.x,P.z]);const segs=[],marks=[];
   for(let i=1;i<pts.length;i++){const [ax,az]=pts[i-1],[bx,bz]=pts[i];const d=Math.hypot(bx-ax,bz-az);if(d<3)continue;
     const cv=arc(ax,az,bx,bz);const isLive=live&&i===pts.length-1,k=isLive?'':KIND(pts[i]),thin=isLive||k==='d';
     const seg={i,len:d,m:[]};segs.push(seg);
@@ -3018,7 +3036,7 @@ function selectShot(i){if(!G)return;if(i>=0&&piste.note)noteOff();const was=selS
   teeEfface(toastEl); // un message laissé là (« Il manque un coup ici ? ») parlerait d'autre chose
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
   document.getElementById('shotT').textContent={p:tt('Pénalité'),x:tt('Balle perdue'),d:tt('Drop'),q:tt("Balle d'origine"),v:tt('Coup {0} (prov.)',num)}[k]||`${tt('Coup')} ${num}`;
-  const pv=i?sh[i-1]:teeOf(holeBy(curHole()));
+  const pv=i?sh[i-1]:departDe(curHole());
   document.getElementById('shotT').textContent+=' · '+(k==='p'||k==='x'?tt('+1 coup'):TeeU.f(metres(pv,sh[i])));
   clubGrid(i,canClub()&&(k===''||k==='v')); // 2C
   const auTrou=!!(G.done&&G.done[curHole()])&&i===sh.length-1;if(auTrou)document.getElementById('shotT').textContent=tt('Balle dans le trou');
@@ -3032,11 +3050,16 @@ document.getElementById('shotX').onclick=()=>selectShot(-1);
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
 const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Profil) : les clubs qu'on a, et celui déjà choisi
 const canClub=()=>peutChoisirClub(profilLocal());
+/* le putter se note seul (lot 197) : un coup sans club, joué depuis le green du trou, est un putt. Cela se lit sur la carte à chaque fois, sans rien écrire : une balle déplacée, un coup ajouté
+   ou effacé se corrigent d'eux-mêmes. '' dans la case du club : le joueur a retiré le putter, on ne le remet pas. Point à plus de 15 m près : on ne devine pas. */
+const surGreen=(n,p)=>{const V=D.areas.filter(a=>a.k==='green'),[x,z]=pinOf(holeBy(n)),de=V.filter(a=>inPoly(x,z,a.p));return (de.length?de:V.filter(a=>a.p.some(q=>metres(q,[x,z])<=25))).some(a=>inPoly(p[0],p[1],a.p));};
+function clubDe(n,i){const sh=shotsOf(n),e=sh[i],b=sh[i-1];if(!e||KIND(e)&&KIND(e)!=='v')return null;if(e[3]!=null||REV)return e[3]||null;
+  return b&&!(b[6]>15)&&surGreen(n,b)?'PT':null;}
 /* 2C : la grille des clubs du coup choisi (le sac en 3 rangées de 6) ; retoucher le club choisi l'enlève */
 function clubGrid(i,on){const box=document.getElementById('shotClubs'),g=box.querySelector('.g');box.hidden=!on;if(!on){g.innerHTML='';return;}
-  const cur=(shotsOf(curHole())[i]||[])[3]||null;
+  const cur=clubDe(curHole(),i);
   g.innerHTML=sac(CASC.flat(),cur).map(k=>`<button role="radio" aria-checked="${k===cur}" data-k="${k}" aria-label="${CLUB[k].nom}"${k===cur?' class="on"':''}>${court(k)}</button>`).join('');
-  g.onclick=e=>{const b=e.target.closest('[data-k]');const e2=shotsOf(curHole())[selShot];if(!b||!e2)return;while(e2.length<3)e2.push('');e2[3]=b.dataset.k===cur?null:b.dataset.k;save();renderShots();clubGrid(selShot,true);};}
+  g.onclick=e=>{const b=e.target.closest('[data-k]');const e2=shotsOf(curHole())[selShot];if(!b||!e2)return;while(e2.length<3)e2.push('');e2[3]=b.dataset.k===cur?'':b.dataset.k;save();renderShots();clubGrid(selShot,true);};}
 function clubUI(){document.body.classList.toggle('clubs',canClub()&&!REV);}
 addEventListener('tee:compte',clubUI);
 document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shotsOf(n);const i=selShot;if(i<0||i>=sh.length)return;const def=avant();
@@ -3056,7 +3079,7 @@ function oublie(x,z){const n=curHole(),q=[rnd1(x),rnd1(z)];toast(tt('Il manque u
 document.getElementById('shotAdd').onclick=()=>{const n=curHole(),sh=shotsOf(n),k=sh.length-1;if(REV||!(G.done&&G.done[n])||selShot!==k)return;
   const b=sh[k],a=k?sh[k-1]:teeOf(holeBy(n)),l=Math.hypot(a[0]-b[0],a[1]-b[1]),f=l>2?1/l:.5;ajouteCoup([rnd1(b[0]+(a[0]-b[0])*f),rnd1(b[1]+(a[1]-b[1])*f)],k);};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);};
-function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2)];
+function moveSel(x,z){if(!surGolf(x,z)){toast(tt('Hors du golf : touche un endroit du parcours.'));return;}const n=curHole(),sh=G.shots[n],e=sh[selShot],a=[rnd1(x),rnd1(z)];sh[selShot]=[...a,...e.slice(2,6)]; // placée au doigt : la précision du GPS ne dit plus rien d'elle
   for(let j=selShot+1;j<sh.length&&'xp'.includes(KIND(sh[j])||'-')&&sh[j][0]===e[0]&&sh[j][1]===e[1];j++)sh[j]=[...a,...sh[j].slice(2)]; // la balle perdue et la pénalité notées là suivent
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
@@ -3652,13 +3675,14 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
 function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));});}
-function enterReview(r){const shots={},done={},strokes={};
+function enterReview(r){const shots={},done={},strokes={},dep={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){
-    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;}
+    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;
+    if(c.depart_lat!=null)dep[c.trou]=toLocal(c.depart_lon,c.depart_lat);}
   for(const n in shots){const k=shots[n].filter(e=>KIND(e)!=='d').length;if(k)strokes[n]=k;}
   const start=r.trou_debut||1,o=Array.from({length:NH},(_,i)=>(start-1+i)%NH+1);
   REV={id:r.id,quand:new Date(r.debut).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'})};
-  G={start,i:Math.max(0,o.indexOf(r.trou||start)),strokes,shots,done,tee:TEES.includes(r.depart)?r.depart:CO.main,col:'#2b2a26'};
+  G={start,i:Math.max(0,o.indexOf(r.trou||start)),strokes,shots,done,dep,tee:TEES.includes(r.depart)?r.depart:CO.main,col:'#2b2a26'};
   enterGame();document.body.classList.add('review');}
 document.getElementById('revBack').onclick=()=>revBack();
 const RV=revoirData();

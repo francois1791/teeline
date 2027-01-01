@@ -736,7 +736,7 @@ TeeL.dico('es', {
 'Les coups arrivent un à un sur la ligne de leur club. Les barres grandissent et les distances se précisent.': 'Los golpes llegan uno a uno a la línea de su palo. Las barras crecen y las distancias se afinan.',
 'Statistiques': 'Estadísticas',
 'Chaque coup marqué trouve sa place : les départs sur le trou, les approches sur le green.': 'Cada golpe marcado encuentra su sitio: las salidas en el hoyo, los approaches en el green.',
-'Touche un coup pour choisir son club : tes distances se précisent à chaque partie. Plus tu joues, plus les statistiques en disent.': 'Toca un golpe para elegir su palo: tus distancias se afinan con cada vuelta. Cuanto más juegas, más te dicen las estadísticas.',
+'Touche un coup pour choisir son club ; sur le green, le putter se note seul. Tes distances se précisent à chaque partie.': 'Toca un golpe para elegir su palo; en el green, el putter se anota solo. Tus distancias se afinan con cada vuelta.',
 'Pas encore de partie ? « Voir un exemple » remplit la page au hasard.': '¿Aún no tienes ninguna vuelta? «Ver un ejemplo» rellena la página al azar.',
 'Tous les parcours de l’app apparaissent sur la carte d’Europe, puis la vue descend jusqu’à toi : les trois plus proches viennent en tête de liste.': 'Todos los campos de la app aparecen en el mapa de Europa y luego la vista baja hasta ti: los tres más cercanos encabezan la lista.',
 'On choisit neuf trous, puis les repères jaunes, et « Départ » lance la partie.': 'Se eligen nueve hoyos, luego las barras amarillas, y «Empezar» inicia la vuelta.',
