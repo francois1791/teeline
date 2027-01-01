@@ -1,0 +1,41 @@
+{
+ "parcours": "bergvliet",
+ "nom": "Golfbaan Landgoed Bergvliet",
+ "lieu": "Oosterhout (Brabant-Septentrional), Pays-Bas",
+ "site": "https://www.landgoedbergvliet.nl/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23603-landgoed-bergvliet-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 13, "white": 201, "yellow": 181, "blue": 173, "red": 159, "orange": 147},
+  {"n": 2, "par": 4, "hcp": 11, "white": 332, "yellow": 300, "blue": 291, "red": 256, "orange": 245},
+  {"n": 3, "par": 5, "hcp": 5, "white": 499, "yellow": 476, "blue": 406, "red": 401, "orange": 389},
+  {"n": 4, "par": 3, "hcp": 17, "white": 200, "yellow": 171, "blue": 171, "red": 148, "orange": 141},
+  {"n": 5, "par": 4, "hcp": 9, "white": 339, "yellow": 322, "blue": 313, "red": 282, "orange": 272},
+  {"n": 6, "par": 3, "hcp": 15, "white": 166, "yellow": 138, "blue": 129, "red": 119, "orange": 116},
+  {"n": 7, "par": 5, "hcp": 3, "white": 486, "yellow": 473, "blue": 411, "red": 406, "orange": 394},
+  {"n": 8, "par": 4, "hcp": 7, "white": 376, "yellow": 355, "blue": 350, "red": 303, "orange": 291},
+  {"n": 9, "par": 5, "hcp": 1, "white": 512, "yellow": 486, "blue": 410, "red": 404, "orange": 344},
+  {"n": 10, "par": 4, "hcp": 8, "white": 306, "yellow": 285, "blue": 290, "red": 231, "orange": 220},
+  {"n": 11, "par": 3, "hcp": 18, "white": 171, "yellow": 156, "blue": 156, "red": 132, "orange": 125},
+  {"n": 12, "par": 4, "hcp": 2, "white": 360, "yellow": 332, "blue": 286, "red": 281, "orange": 270},
+  {"n": 13, "par": 4, "hcp": 4, "white": 384, "yellow": 373, "blue": 321, "red": 316, "orange": 258},
+  {"n": 14, "par": 5, "hcp": 6, "white": 515, "yellow": 491, "blue": 414, "red": 406, "orange": 399},
+  {"n": 15, "par": 3, "hcp": 14, "white": 188, "yellow": 165, "blue": 157, "red": 144, "orange": 94},
+  {"n": 16, "par": 5, "hcp": 12, "white": 479, "yellow": 458, "blue": 386, "red": 380, "orange": 367},
+  {"n": 17, "par": 4, "hcp": 10, "white": 329, "yellow": 310, "blue": 310, "red": 259, "orange": 205},
+  {"n": 18, "par": 3, "hcp": 16, "white": 135, "yellow": 121, "blue": 121, "red": 95, "orange": 59}
+ ]
+}

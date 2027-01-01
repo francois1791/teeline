@@ -1,0 +1,40 @@
+{
+ "id": "wittem",
+ "nom": "De Zuid Limburgse Golf & Country Club Wittem",
+ "club_court": "Zuid Limburgse",
+ "court": "Wittem",
+ "ville": "Mechelen",
+ "zone": "Limbourg",
+ "pays": "Pays-Bas",
+ "region": "Limbourg",
+ "cle": "golfWittem",
+ "osm": {
+  "fichier": "de-zuid-limburgse-golf-country-club-wittem-r4459041.osm",
+  "rel": "4459041"
+ },
+ "trous": {
+  "1": "1301047225",
+  "2": "1301047223",
+  "3": "1301047224",
+  "4": "1301047228",
+  "5": "1301047229",
+  "6": "1301047230",
+  "7": "1301047231",
+  "8": "1301047232",
+  "9": "1301047233",
+  "10": "1301047218",
+  "11": "1301047216",
+  "12": "1301047217",
+  "13": "1301047219",
+  "14": "1301047220",
+  "15": "1301047221",
+  "16": "1301047222",
+  "17": "1301047227",
+  "18": "1301047226"
+ },
+ "relief": "nl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+31434552370",
+ "hors_contour": true
+}
