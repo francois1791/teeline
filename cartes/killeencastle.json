@@ -1,0 +1,41 @@
+{
+ "parcours": "killeencastle",
+ "nom": "Killeen Castle Golf Club",
+ "lieu": "Dunsany (Meath), Irlande",
+ "site": "https://www.killeencastle.com/golf.html",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/29122-killeen-castle-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "orange": 443, "blue": 393, "white": 368, "yellow": 324, "red": 301},
+  {"n": 2, "par": 5, "hcp": 7, "orange": 561, "blue": 528, "white": 486, "yellow": 470, "red": 428},
+  {"n": 3, "par": 4, "hcp": 15, "orange": 361, "blue": 314, "white": 294, "yellow": 272, "red": 244},
+  {"n": 4, "par": 4, "hcp": 9, "orange": 431, "blue": 397, "white": 336, "yellow": 318, "red": 290},
+  {"n": 5, "par": 4, "hcp": 5, "orange": 436, "blue": 396, "white": 378, "yellow": 330, "red": 325},
+  {"n": 6, "par": 3, "hcp": 11, "orange": 169, "blue": 159, "white": 149, "yellow": 132, "red": 120},
+  {"n": 7, "par": 5, "hcp": 13, "orange": 482, "blue": 475, "white": 421, "yellow": 411, "red": 366},
+  {"n": 8, "par": 3, "hcp": 17, "orange": 222, "blue": 181, "white": 166, "yellow": 134, "red": 134},
+  {"n": 9, "par": 4, "hcp": 1, "orange": 434, "blue": 428, "white": 379, "yellow": 366, "red": 314},
+  {"n": 10, "par": 4, "hcp": 10, "orange": 407, "blue": 401, "white": 369, "yellow": 357, "red": 304},
+  {"n": 11, "par": 4, "hcp": 4, "orange": 419, "blue": 387, "white": 375, "yellow": 342, "red": 307},
+  {"n": 12, "par": 5, "hcp": 14, "orange": 501, "blue": 462, "white": 423, "yellow": 415, "red": 346},
+  {"n": 13, "par": 4, "hcp": 8, "orange": 413, "blue": 358, "white": 353, "yellow": 329, "red": 288},
+  {"n": 14, "par": 3, "hcp": 16, "orange": 197, "blue": 172, "white": 165, "yellow": 147, "red": 108},
+  {"n": 15, "par": 5, "hcp": 18, "orange": 516, "blue": 511, "white": 457, "yellow": 440, "red": 375},
+  {"n": 16, "par": 3, "hcp": 6, "orange": 182, "blue": 171, "white": 166, "yellow": 148, "red": 126},
+  {"n": 17, "par": 4, "hcp": 2, "orange": 411, "blue": 391, "white": 343, "yellow": 327, "red": 266},
+  {"n": 18, "par": 4, "hcp": 12, "orange": 435, "blue": 407, "white": 348, "yellow": 333, "red": 291}
+ ]
+}

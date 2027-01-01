@@ -1,0 +1,39 @@
+{
+ "id": "mountjuliet",
+ "nom": "Mount Juliet Estate",
+ "club_court": "Mount Juliet",
+ "court": "Mount Juliet",
+ "ville": "Thomastown",
+ "zone": "Kilkenny",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfMountjuliet",
+ "osm": {
+  "fichier": "mountjuliet-r2106715.osm",
+  "rel": "2106715"
+ },
+ "trous": {
+  "1": "1377465878",
+  "2": "1377465879",
+  "3": "1377465880",
+  "4": "1377465881",
+  "5": "1377465882",
+  "6": "1377465883",
+  "7": "1377465884",
+  "8": "1377465885",
+  "9": "1377465886",
+  "10": "1248741165",
+  "11": "1377465889",
+  "12": "1377465890",
+  "13": "1377465891",
+  "14": "1377465892",
+  "15": "1377465893",
+  "16": "1377465894",
+  "17": "1377465895",
+  "18": "1377465896"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353567773000"
+}

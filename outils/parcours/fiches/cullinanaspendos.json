@@ -1,0 +1,41 @@
+{
+ "id": "cullinanaspendos",
+ "nom": "Cullinan Links Golf Club",
+ "parcours": "Aspendos Course",
+ "club_court": "Cullinan Links",
+ "court": "Cullinan Aspendos",
+ "ville": "Belek",
+ "zone": "Antalya",
+ "pays": "Turquie",
+ "region": "Antalya",
+ "cle": "golfCullinanaspendos",
+ "osm": {
+  "fichier": "cullinan-aspendos-r21054812.osm",
+  "rel": "21054812"
+ },
+ "trous": {
+  "1": "1594289616",
+  "2": "1594289630",
+  "3": "1594333436",
+  "4": "1594333443",
+  "5": "1594339380",
+  "6": "1594339387",
+  "7": "1594339403",
+  "8": "1594339414",
+  "9": "1594341870",
+  "10": "1594341883",
+  "11": "1594341890",
+  "12": "1594344935",
+  "13": "1594344946",
+  "14": "1594344956",
+  "15": "1594347592",
+  "16": "1594347603",
+  "17": "1594347611",
+  "18": "1594347618"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+902425050500",
+ "hors_contour": true
+}

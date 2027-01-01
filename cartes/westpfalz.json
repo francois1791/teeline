@@ -1,0 +1,40 @@
+{
+ "parcours": "westpfalz",
+ "nom": "Erster Golfclub Westpfalz Schwarzbachtal",
+ "lieu": "Rieschweiler-Mühlbach (Rhénanie-Palatinat), Allemagne",
+ "site": "https://www.gc-westpfalz.de/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/31593-erster-golf-club-westpfalz-schwarzbachtal/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 310, "yellow": 300, "blue": 300, "red": 274},
+  {"n": 2, "par": 4, "hcp": 5, "white": 348, "yellow": 310, "blue": 276, "red": 276},
+  {"n": 3, "par": 3, "hcp": 13, "white": 170, "yellow": 134, "blue": 124, "red": 124},
+  {"n": 4, "par": 5, "hcp": 1, "white": 529, "yellow": 512, "blue": 474, "red": 426},
+  {"n": 5, "par": 4, "hcp": 15, "white": 295, "yellow": 295, "blue": 268, "red": 254},
+  {"n": 6, "par": 5, "hcp": 7, "white": 505, "yellow": 505, "blue": 445, "red": 445},
+  {"n": 7, "par": 4, "hcp": 3, "white": 368, "yellow": 368, "blue": 343, "red": 317},
+  {"n": 8, "par": 3, "hcp": 9, "white": 198, "yellow": 184, "blue": 175, "red": 146},
+  {"n": 9, "par": 4, "hcp": 17, "white": 310, "yellow": 278, "blue": 249, "red": 249},
+  {"n": 10, "par": 4, "hcp": 4, "white": 340, "yellow": 331, "blue": 318, "red": 275},
+  {"n": 11, "par": 3, "hcp": 18, "white": 154, "yellow": 133, "blue": 133, "red": 117},
+  {"n": 12, "par": 5, "hcp": 16, "white": 433, "yellow": 433, "blue": 433, "red": 350},
+  {"n": 13, "par": 4, "hcp": 2, "white": 387, "yellow": 349, "blue": 304, "red": 304},
+  {"n": 14, "par": 4, "hcp": 6, "white": 328, "yellow": 322, "blue": 307, "red": 297},
+  {"n": 15, "par": 3, "hcp": 12, "white": 135, "yellow": 118, "blue": 106, "red": 106},
+  {"n": 16, "par": 5, "hcp": 8, "white": 479, "yellow": 479, "blue": 443, "red": 421},
+  {"n": 17, "par": 4, "hcp": 10, "white": 408, "yellow": 378, "blue": 337, "red": 327},
+  {"n": 18, "par": 4, "hcp": 14, "white": 361, "yellow": 361, "blue": 320, "red": 267}
+ ]
+}

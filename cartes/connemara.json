@@ -1,0 +1,40 @@
+{
+ "parcours": "connemara",
+ "nom": "Connemara Golf Links (Championship)",
+ "lieu": "Ballyconneely (Galway), Irlande",
+ "site": "https://www.connemaragolflinks.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20932-connemara-championship-golf-links-a-b-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "blue": 348, "white": 337, "yellow": 326, "red": 273},
+  {"n": 2, "par": 4, "hcp": 8, "blue": 378, "white": 367, "yellow": 347, "red": 342},
+  {"n": 3, "par": 3, "hcp": 18, "blue": 150, "white": 144, "yellow": 135, "red": 117},
+  {"n": 4, "par": 4, "hcp": 12, "blue": 349, "white": 325, "yellow": 313, "red": 272},
+  {"n": 5, "par": 4, "hcp": 14, "blue": 348, "white": 330, "yellow": 310, "red": 272},
+  {"n": 6, "par": 3, "hcp": 10, "blue": 186, "white": 171, "yellow": 158, "red": 133},
+  {"n": 7, "par": 5, "hcp": 16, "blue": 523, "white": 478, "yellow": 447, "red": 403},
+  {"n": 8, "par": 4, "hcp": 2, "blue": 425, "white": 411, "yellow": 369, "red": 326},
+  {"n": 9, "par": 4, "hcp": 4, "blue": 399, "white": 342, "yellow": 335, "red": 282},
+  {"n": 10, "par": 4, "hcp": 9, "blue": 390, "white": 382, "yellow": 372, "red": 308},
+  {"n": 11, "par": 3, "hcp": 17, "blue": 176, "white": 159, "yellow": 144, "red": 113},
+  {"n": 12, "par": 4, "hcp": 1, "blue": 407, "white": 392, "yellow": 348, "red": 308},
+  {"n": 13, "par": 3, "hcp": 5, "blue": 194, "white": 183, "yellow": 161, "red": 111},
+  {"n": 14, "par": 5, "hcp": 15, "blue": 469, "white": 455, "yellow": 416, "red": 355},
+  {"n": 15, "par": 4, "hcp": 7, "blue": 377, "white": 356, "yellow": 344, "red": 292},
+  {"n": 16, "par": 4, "hcp": 3, "blue": 394, "white": 360, "yellow": 330, "red": 324},
+  {"n": 17, "par": 5, "hcp": 11, "blue": 456, "white": 434, "yellow": 409, "red": 348},
+  {"n": 18, "par": 5, "hcp": 13, "blue": 481, "white": 468, "yellow": 436, "red": 414}
+ ]
+}

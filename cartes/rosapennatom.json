@@ -1,0 +1,40 @@
+{
+ "parcours": "rosapennatom",
+ "nom": "Rosapenna Hotel & Golf Resort (Old Tom Morris Links)",
+ "lieu": "Downings (Donegal), Irlande",
+ "site": "https://www.rosapenna.ie/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/19709-rosapenna-hotel-and-golf-links-old-tom-morris/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "orange": 376, "blue": 376, "white": 329, "red": 294},
+  {"n": 2, "par": 3, "hcp": 18, "orange": 138, "blue": 138, "white": 124, "red": 112},
+  {"n": 3, "par": 4, "hcp": 4, "orange": 398, "blue": 374, "white": 310, "red": 283},
+  {"n": 4, "par": 4, "hcp": 12, "orange": 379, "blue": 336, "white": 336, "red": 280},
+  {"n": 5, "par": 4, "hcp": 8, "orange": 371, "blue": 358, "white": 311, "red": 262},
+  {"n": 6, "par": 4, "hcp": 2, "orange": 367, "blue": 367, "white": 302, "red": 265},
+  {"n": 7, "par": 3, "hcp": 16, "orange": 156, "blue": 150, "white": 141, "red": 110},
+  {"n": 8, "par": 5, "hcp": 14, "orange": 486, "blue": 454, "white": 413, "red": 365},
+  {"n": 9, "par": 4, "hcp": 10, "orange": 378, "blue": 326, "white": 326, "red": 287},
+  {"n": 10, "par": 4, "hcp": 5, "orange": 399, "blue": 399, "white": 377, "red": 304},
+  {"n": 11, "par": 4, "hcp": 1, "orange": 392, "blue": 392, "white": 353, "red": 324},
+  {"n": 12, "par": 4, "hcp": 7, "orange": 367, "blue": 345, "white": 345, "red": 311},
+  {"n": 13, "par": 4, "hcp": 15, "orange": 315, "blue": 282, "white": 282, "red": 209},
+  {"n": 14, "par": 3, "hcp": 13, "orange": 176, "blue": 160, "white": 160, "red": 117},
+  {"n": 15, "par": 4, "hcp": 3, "orange": 381, "blue": 359, "white": 331, "red": 304},
+  {"n": 16, "par": 5, "hcp": 17, "orange": 458, "blue": 458, "white": 439, "red": 361},
+  {"n": 17, "par": 3, "hcp": 11, "orange": 192, "blue": 169, "white": 169, "red": 125},
+  {"n": 18, "par": 5, "hcp": 9, "orange": 550, "blue": 497, "white": 497, "red": 398}
+ ]
+}

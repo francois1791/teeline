@@ -1,0 +1,41 @@
+{
+ "parcours": "oudenaarde",
+ "nom": "Golf & Country Club Oudenaarde (Kasteel)",
+ "lieu": "Wortegem-Petegem (Flandre-Orientale), Belgique",
+ "site": "https://www.golfoudenaarde.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23709-golf-country-club-oudenaarde-the-kasteel-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 327, "yellow": 322, "blue": 315, "red": 292, "orange": 239},
+  {"n": 2, "par": 3, "hcp": 17, "white": 137, "yellow": 130, "blue": 125, "red": 114, "orange": 109},
+  {"n": 3, "par": 5, "hcp": 11, "white": 439, "yellow": 427, "blue": 409, "red": 394, "orange": 384},
+  {"n": 4, "par": 3, "hcp": 9, "white": 166, "yellow": 147, "blue": 143, "red": 122, "orange": 115},
+  {"n": 5, "par": 4, "hcp": 7, "white": 348, "yellow": 339, "blue": 302, "red": 289, "orange": 250},
+  {"n": 6, "par": 4, "hcp": 1, "white": 398, "yellow": 386, "blue": 342, "red": 331, "orange": 310},
+  {"n": 7, "par": 5, "hcp": 13, "white": 435, "yellow": 427, "blue": 410, "red": 355, "orange": 340},
+  {"n": 8, "par": 3, "hcp": 15, "white": 175, "yellow": 148, "blue": 145, "red": 129, "orange": 100},
+  {"n": 9, "par": 4, "hcp": 3, "white": 329, "yellow": 319, "blue": 310, "red": 265, "orange": 250},
+  {"n": 10, "par": 3, "hcp": 6, "white": 168, "yellow": 153, "blue": 145, "red": 137, "orange": 110},
+  {"n": 11, "par": 4, "hcp": 16, "white": 348, "yellow": 336, "blue": 294, "red": 286, "orange": 246},
+  {"n": 12, "par": 4, "hcp": 18, "white": 307, "yellow": 307, "blue": 284, "red": 284, "orange": 243},
+  {"n": 13, "par": 5, "hcp": 4, "white": 505, "yellow": 461, "blue": 417, "red": 399, "orange": 375},
+  {"n": 14, "par": 3, "hcp": 12, "white": 166, "yellow": 153, "blue": 145, "red": 136, "orange": 130},
+  {"n": 15, "par": 4, "hcp": 10, "white": 380, "yellow": 366, "blue": 334, "red": 325, "orange": 300},
+  {"n": 16, "par": 4, "hcp": 8, "white": 366, "yellow": 352, "blue": 341, "red": 321, "orange": 300},
+  {"n": 17, "par": 4, "hcp": 2, "white": 425, "yellow": 388, "blue": 362, "red": 328, "orange": 300},
+  {"n": 18, "par": 5, "hcp": 14, "white": 470, "yellow": 459, "blue": 411, "red": 400, "orange": 370}
+ ]
+}

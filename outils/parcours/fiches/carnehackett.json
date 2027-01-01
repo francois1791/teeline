@@ -1,0 +1,40 @@
+{
+ "id": "carnehackett",
+ "nom": "Carne Golf Links",
+ "parcours": "Hackett Course",
+ "club_court": "Carne",
+ "court": "Carne Hackett",
+ "ville": "Belmullet",
+ "zone": "Mayo",
+ "pays": "Irlande",
+ "region": "Connacht",
+ "cle": "golfCarnehackett",
+ "osm": {
+  "fichier": "carne-r5771092.osm",
+  "rel": "5771092"
+ },
+ "trous": {
+  "1": "1476419308",
+  "2": "1476419318",
+  "3": "1476419314",
+  "4": "1476419300",
+  "5": "1476419302",
+  "6": "1476419299",
+  "7": "1476419316",
+  "8": "1476419295",
+  "9": "1476419306",
+  "10": "1476419365",
+  "11": "1476419333",
+  "12": "1476419330",
+  "13": "1476419362",
+  "14": "1476419357",
+  "15": "1476419348",
+  "16": "1476419353",
+  "17": "1476419344",
+  "18": "1476419340"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3539782292"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "bunclody",
+ "nom": "Bunclody Golf & Fishing Club",
+ "club_court": "Bunclody",
+ "court": "Bunclody",
+ "ville": "Bunclody",
+ "zone": "Wexford",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfBunclody",
+ "osm": {
+  "fichier": "bunclody-r2202815.osm",
+  "rel": "2202815"
+ },
+ "trous": {
+  "1": "828974602",
+  "2": "828974603",
+  "3": "828974619",
+  "4": "828980955",
+  "5": "828980958",
+  "6": "829414961",
+  "7": "829414965",
+  "8": "829414966",
+  "9": "829414967",
+  "10": "784938685",
+  "11": "796564697",
+  "12": "796568203",
+  "13": "796562121",
+  "14": "802018992",
+  "15": "796653165",
+  "16": "829033482",
+  "17": "796653164",
+  "18": "796562122"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353539374444",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

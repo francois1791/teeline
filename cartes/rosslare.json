@@ -1,0 +1,40 @@
+{
+ "parcours": "rosslare",
+ "nom": "Rosslare Golf Links (Old Course)",
+ "lieu": "Rosslare Strand (Wexford), Irlande",
+ "site": "https://rosslaregolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20840-rosslare-golf-links-the-old-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "blue": 343, "white": 337, "yellow": 314, "red": 290},
+  {"n": 2, "par": 3, "hcp": 11, "blue": 176, "white": 172, "yellow": 151, "red": 138},
+  {"n": 3, "par": 5, "hcp": 13, "blue": 488, "white": 469, "yellow": 449, "red": 399},
+  {"n": 4, "par": 4, "hcp": 7, "blue": 369, "white": 346, "yellow": 336, "red": 336},
+  {"n": 5, "par": 4, "hcp": 1, "blue": 409, "white": 399, "yellow": 388, "red": 389},
+  {"n": 6, "par": 4, "hcp": 15, "blue": 302, "white": 298, "yellow": 292, "red": 244},
+  {"n": 7, "par": 5, "hcp": 5, "blue": 507, "white": 503, "yellow": 496, "red": 436},
+  {"n": 8, "par": 3, "hcp": 17, "blue": 157, "white": 155, "yellow": 144, "red": 136},
+  {"n": 9, "par": 4, "hcp": 3, "blue": 380, "white": 366, "yellow": 351, "red": 332},
+  {"n": 10, "par": 3, "hcp": 10, "blue": 155, "white": 154, "yellow": 145, "red": 142},
+  {"n": 11, "par": 4, "hcp": 2, "blue": 432, "white": 428, "yellow": 391, "red": 385},
+  {"n": 12, "par": 5, "hcp": 16, "blue": 453, "white": 429, "yellow": 419, "red": 339},
+  {"n": 13, "par": 4, "hcp": 14, "blue": 253, "white": 249, "yellow": 240, "red": 207},
+  {"n": 14, "par": 3, "hcp": 12, "blue": 155, "white": 151, "yellow": 140, "red": 134},
+  {"n": 15, "par": 4, "hcp": 6, "blue": 363, "white": 360, "yellow": 355, "red": 330},
+  {"n": 16, "par": 4, "hcp": 8, "blue": 365, "white": 344, "yellow": 302, "red": 289},
+  {"n": 17, "par": 4, "hcp": 4, "blue": 389, "white": 387, "yellow": 373, "red": 294},
+  {"n": 18, "par": 5, "hcp": 18, "blue": 433, "white": 430, "yellow": 415, "red": 353}
+ ]
+}

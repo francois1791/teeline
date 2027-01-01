@@ -1,0 +1,40 @@
+{
+ "id": "rosapennasandy",
+ "nom": "Rosapenna Hotel & Golf Resort",
+ "parcours": "Sandy Hills Links",
+ "club_court": "Rosapenna",
+ "court": "Rosapenna Sandy Hills",
+ "ville": "Downings",
+ "zone": "Donegal",
+ "pays": "Irlande",
+ "region": "Ulster",
+ "cle": "golfRosapennasandy",
+ "osm": {
+  "fichier": "rosapenna-golf-course-w455514544.osm",
+  "way": "455514544"
+ },
+ "trous": {
+  "1": "1189069729",
+  "2": "1189069730",
+  "3": "1189069731",
+  "4": "1189069732",
+  "5": "1189069733",
+  "6": "1189069734",
+  "7": "1189069735",
+  "8": "1189069736",
+  "9": "1189069737",
+  "10": "1189069944",
+  "11": "1189069945",
+  "12": "1189069946",
+  "13": "1189070657",
+  "14": "1189070658",
+  "15": "1189070659",
+  "16": "1189070660",
+  "17": "1189070661",
+  "18": "1189070662"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353749155000"
+}

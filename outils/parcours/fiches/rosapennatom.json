@@ -1,0 +1,40 @@
+{
+ "id": "rosapennatom",
+ "nom": "Rosapenna Hotel & Golf Resort",
+ "parcours": "Old Tom Morris Links",
+ "club_court": "Rosapenna",
+ "court": "Rosapenna Old Tom Morris",
+ "ville": "Downings",
+ "zone": "Donegal",
+ "pays": "Irlande",
+ "region": "Ulster",
+ "cle": "golfRosapennatom",
+ "osm": {
+  "fichier": "rosapenna-golf-course-w455514544.osm",
+  "way": "455514544"
+ },
+ "trous": {
+  "1": "1189068079",
+  "2": "1189068080",
+  "3": "1189068081",
+  "4": "1189068082",
+  "5": "1189068083",
+  "6": "1189068084",
+  "7": "1189068085",
+  "8": "1189068086",
+  "9": "1189068087",
+  "10": "1189068088",
+  "11": "1189068089",
+  "12": "1189068090",
+  "13": "1189068895",
+  "14": "1189068896",
+  "15": "1189068897",
+  "16": "1189068898",
+  "17": "1189068899",
+  "18": "1189068900"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+353749155000"
+}

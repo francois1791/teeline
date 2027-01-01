@@ -1,0 +1,40 @@
+{
+ "id": "killeencastle",
+ "nom": "Killeen Castle Golf Club",
+ "club_court": "Killeen Castle",
+ "court": "Killeen Castle",
+ "ville": "Dunsany",
+ "zone": "Meath",
+ "pays": "Irlande",
+ "region": "Leinster",
+ "cle": "golfKilleencastle",
+ "osm": {
+  "fichier": "killeencastle-r4560506.osm",
+  "rel": "4560506"
+ },
+ "trous": {
+  "1": "1335315690",
+  "2": "1335379721",
+  "3": "1335380523",
+  "4": "1335379492",
+  "5": "1335347535",
+  "6": "1335346262",
+  "7": "1335366945",
+  "8": "1335369599",
+  "9": "1335372549",
+  "10": "1354449184",
+  "11": "1335596918",
+  "12": "1335139344",
+  "13": "1335170744",
+  "14": "1335566227",
+  "15": "1335565408",
+  "16": "1335562184",
+  "17": "1335562179",
+  "18": "1335315167"
+ },
+ "relief": "plat",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+35316893000",
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+}

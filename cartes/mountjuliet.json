@@ -1,0 +1,41 @@
+{
+ "parcours": "mountjuliet",
+ "nom": "Mount Juliet Estate",
+ "lieu": "Thomastown (Kilkenny), Irlande",
+ "site": "https://www.mountjuliet.ie/golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/20810-mount-juliet-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "orange",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "blue": 333, "white": 315, "orange": 297, "yellow": 297, "red": 271},
+  {"n": 2, "par": 4, "hcp": 4, "blue": 392, "white": 383, "orange": 361, "yellow": 330, "red": 291},
+  {"n": 3, "par": 3, "hcp": 14, "blue": 166, "white": 159, "orange": 152, "yellow": 143, "red": 112},
+  {"n": 4, "par": 4, "hcp": 2, "blue": 369, "white": 354, "orange": 318, "yellow": 318, "red": 267},
+  {"n": 5, "par": 5, "hcp": 18, "blue": 510, "white": 494, "orange": 475, "yellow": 453, "red": 410},
+  {"n": 6, "par": 3, "hcp": 6, "blue": 209, "white": 185, "orange": 175, "yellow": 175, "red": 150},
+  {"n": 7, "par": 4, "hcp": 12, "blue": 401, "white": 383, "orange": 355, "yellow": 325, "red": 295},
+  {"n": 8, "par": 5, "hcp": 10, "blue": 551, "white": 526, "orange": 502, "yellow": 479, "red": 422},
+  {"n": 9, "par": 4, "hcp": 8, "blue": 390, "white": 354, "orange": 343, "yellow": 343, "red": 303},
+  {"n": 10, "par": 5, "hcp": 7, "blue": 520, "white": 506, "orange": 484, "yellow": 471, "red": 422},
+  {"n": 11, "par": 3, "hcp": 17, "blue": 155, "white": 139, "orange": 129, "yellow": 116, "red": 94},
+  {"n": 12, "par": 4, "hcp": 9, "blue": 392, "white": 376, "orange": 359, "yellow": 338, "red": 298},
+  {"n": 13, "par": 4, "hcp": 1, "blue": 396, "white": 376, "orange": 352, "yellow": 352, "red": 313},
+  {"n": 14, "par": 3, "hcp": 11, "blue": 178, "white": 161, "orange": 142, "yellow": 142, "red": 130},
+  {"n": 15, "par": 4, "hcp": 15, "blue": 338, "white": 322, "orange": 312, "yellow": 301, "red": 267},
+  {"n": 16, "par": 4, "hcp": 5, "blue": 413, "white": 396, "orange": 377, "yellow": 351, "red": 306},
+  {"n": 17, "par": 5, "hcp": 13, "blue": 488, "white": 472, "orange": 452, "yellow": 435, "red": 387},
+  {"n": 18, "par": 4, "hcp": 3, "blue": 439, "white": 433, "orange": 409, "yellow": 379, "red": 342}
+ ]
+}
