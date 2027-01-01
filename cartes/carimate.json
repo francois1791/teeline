@@ -1,0 +1,40 @@
+{
+ "parcours": "carimate",
+ "nom": "Golf Club Carimate",
+ "lieu": "Carimate (Lombardie), Italie",
+ "site": "https://www.golfcarimate.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23774-carimate-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 365, "yellow": 355, "blue": 345, "red": 330},
+  {"n": 2, "par": 3, "hcp": 16, "white": 140, "yellow": 130, "blue": 115, "red": 105},
+  {"n": 3, "par": 5, "hcp": 18, "white": 425, "yellow": 415, "blue": 400, "red": 380},
+  {"n": 4, "par": 4, "hcp": 6, "white": 350, "yellow": 335, "blue": 310, "red": 295},
+  {"n": 5, "par": 5, "hcp": 12, "white": 465, "yellow": 445, "blue": 410, "red": 390},
+  {"n": 6, "par": 3, "hcp": 10, "white": 165, "yellow": 150, "blue": 145, "red": 132},
+  {"n": 7, "par": 4, "hcp": 2, "white": 340, "yellow": 320, "blue": 290, "red": 268},
+  {"n": 8, "par": 4, "hcp": 8, "white": 320, "yellow": 300, "blue": 285, "red": 270},
+  {"n": 9, "par": 4, "hcp": 14, "white": 310, "yellow": 290, "blue": 275, "red": 263},
+  {"n": 10, "par": 4, "hcp": 3, "white": 345, "yellow": 325, "blue": 290, "red": 270},
+  {"n": 11, "par": 5, "hcp": 7, "white": 535, "yellow": 515, "blue": 475, "red": 460},
+  {"n": 12, "par": 4, "hcp": 13, "white": 355, "yellow": 340, "blue": 320, "red": 307},
+  {"n": 13, "par": 4, "hcp": 11, "white": 340, "yellow": 325, "blue": 300, "red": 280},
+  {"n": 14, "par": 4, "hcp": 5, "white": 365, "yellow": 350, "blue": 335, "red": 325},
+  {"n": 15, "par": 3, "hcp": 9, "white": 180, "yellow": 165, "blue": 150, "red": 135},
+  {"n": 16, "par": 4, "hcp": 1, "white": 370, "yellow": 355, "blue": 335, "red": 320},
+  {"n": 17, "par": 3, "hcp": 15, "white": 165, "yellow": 150, "blue": 140, "red": 110},
+  {"n": 18, "par": 4, "hcp": 17, "white": 315, "yellow": 295, "blue": 265, "red": 245}
+ ]
+}

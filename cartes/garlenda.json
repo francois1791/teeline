@@ -1,0 +1,40 @@
+{
+ "parcours": "garlenda",
+ "nom": "Garlenda Golf Club",
+ "lieu": "Garlenda (Ligurie), Italie",
+ "site": "https://www.garlendagolf.it/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23758-garlenda-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 14, "white": 295, "yellow": 288, "red": 265, "orange": 242},
+  {"n": 2, "par": 3, "hcp": 18, "white": 165, "yellow": 155, "red": 135, "orange": 128},
+  {"n": 3, "par": 5, "hcp": 6, "white": 464, "yellow": 460, "red": 358, "orange": 344},
+  {"n": 4, "par": 4, "hcp": 2, "white": 385, "yellow": 381, "red": 302, "orange": 260},
+  {"n": 5, "par": 5, "hcp": 8, "white": 490, "yellow": 480, "red": 452, "orange": 410},
+  {"n": 6, "par": 4, "hcp": 16, "white": 307, "yellow": 303, "red": 266, "orange": 259},
+  {"n": 7, "par": 3, "hcp": 12, "white": 146, "yellow": 142, "red": 132, "orange": 96},
+  {"n": 8, "par": 4, "hcp": 10, "white": 328, "yellow": 319, "red": 270, "orange": 235},
+  {"n": 9, "par": 4, "hcp": 4, "white": 370, "yellow": 365, "red": 353, "orange": 283},
+  {"n": 10, "par": 4, "hcp": 17, "white": 288, "yellow": 284, "red": 254, "orange": 257},
+  {"n": 11, "par": 4, "hcp": 5, "white": 395, "yellow": 381, "red": 345, "orange": 301},
+  {"n": 12, "par": 4, "hcp": 1, "white": 389, "yellow": 382, "red": 358, "orange": 315},
+  {"n": 13, "par": 3, "hcp": 13, "white": 199, "yellow": 189, "red": 146, "orange": 116},
+  {"n": 14, "par": 5, "hcp": 7, "white": 451, "yellow": 444, "red": 366, "orange": 316},
+  {"n": 15, "par": 3, "hcp": 15, "white": 152, "yellow": 149, "red": 135, "orange": 105},
+  {"n": 16, "par": 4, "hcp": 3, "white": 410, "yellow": 395, "red": 339, "orange": 311},
+  {"n": 17, "par": 5, "hcp": 9, "white": 461, "yellow": 454, "red": 411, "orange": 377},
+  {"n": 18, "par": 4, "hcp": 11, "white": 323, "yellow": 318, "red": 310, "orange": 217}
+ ]
+}

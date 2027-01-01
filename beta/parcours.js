@@ -505,5 +505,10 @@ export const PARCOURS={
   kikuoka:{nom:'Kikuoka',par:[4,5,3,4,4,5,3,4,4,3,4,3,5,4,4,4,4,5]},
   belenhaff:{nom:'Belenhaff',par:[4,5,4,3,4,4,4,5,3,5,3,5,3,3,4,5,4,4]},
   cubo:{nom:'CUBO Ljubljana',par:[3,4,5,4,3,5,3,4,5,4,5,3,4,4,3,5,5,3]},
+  garlenda:{nom:'Garlenda',par:[4,3,5,4,5,4,3,4,4,4,4,4,3,5,3,4,5,4]},
+  carimate:{nom:'Carimate',par:[4,3,5,4,5,3,4,4,4,4,5,4,4,4,3,4,3,4]},
+  albenza:{nom:'L\'Albenza',par:[4,3,4,5,4,5,3,4,4,5,3,4,4,4,3,5,4,4]},
+  antognolla:{nom:'Antognolla',par:[4,4,3,4,4,5,4,5,3,4,4,5,3,4,4,4,3,4]},
+  hulencourt:{nom:'Hulencourt',par:[4,3,5,4,3,4,4,4,5,5,3,4,5,4,4,4,3,4]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);

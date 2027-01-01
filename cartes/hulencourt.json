@@ -1,0 +1,40 @@
+{
+ "parcours": "hulencourt",
+ "nom": "Golf Club d'Hulencourt (Le Vallon)",
+ "lieu": "Genappe (Brabant wallon), Belgique",
+ "site": "http://www.hulencourt.eu/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23050-hulencourt-golf-club-le-vallon-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 408, "yellow": 381, "blue": 349, "red": 325},
+  {"n": 2, "par": 3, "hcp": 9, "white": 179, "yellow": 166, "blue": 149, "red": 132},
+  {"n": 3, "par": 5, "hcp": 3, "white": 519, "yellow": 458, "blue": 416, "red": 377},
+  {"n": 4, "par": 4, "hcp": 15, "white": 316, "yellow": 297, "blue": 277, "red": 265},
+  {"n": 5, "par": 3, "hcp": 11, "white": 160, "yellow": 142, "blue": 128, "red": 114},
+  {"n": 6, "par": 4, "hcp": 17, "white": 325, "yellow": 313, "blue": 261, "red": 245},
+  {"n": 7, "par": 4, "hcp": 1, "white": 392, "yellow": 356, "blue": 322, "red": 302},
+  {"n": 8, "par": 4, "hcp": 13, "white": 355, "yellow": 331, "blue": 302, "red": 281},
+  {"n": 9, "par": 5, "hcp": 7, "white": 477, "yellow": 437, "blue": 404, "red": 370},
+  {"n": 10, "par": 5, "hcp": 8, "white": 493, "yellow": 453, "blue": 422, "red": 393},
+  {"n": 11, "par": 3, "hcp": 14, "white": 179, "yellow": 169, "blue": 148, "red": 143},
+  {"n": 12, "par": 4, "hcp": 4, "white": 332, "yellow": 326, "blue": 307, "red": 284},
+  {"n": 13, "par": 5, "hcp": 2, "white": 477, "yellow": 472, "blue": 447, "red": 424},
+  {"n": 14, "par": 4, "hcp": 12, "white": 375, "yellow": 335, "blue": 284, "red": 257},
+  {"n": 15, "par": 4, "hcp": 16, "white": 275, "yellow": 250, "blue": 244, "red": 225},
+  {"n": 16, "par": 4, "hcp": 18, "white": 351, "yellow": 322, "blue": 286, "red": 264},
+  {"n": 17, "par": 3, "hcp": 10, "white": 170, "yellow": 139, "blue": 106, "red": 100},
+  {"n": 18, "par": 4, "hcp": 6, "white": 386, "yellow": 353, "blue": 307, "red": 301}
+ ]
+}

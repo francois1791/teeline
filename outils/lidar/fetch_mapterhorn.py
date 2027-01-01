@@ -15,7 +15,7 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
-GROS = {'cz'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
+GROS = {'cz', 'itbz'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
 PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
