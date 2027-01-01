@@ -1,0 +1,40 @@
+{
+ "id": "lasbrisas",
+ "nom": "Real Club de Golf Las Brisas",
+ "club_court": "Las Brisas",
+ "court": "Las Brisas",
+ "ville": "Marbella",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfLasbrisas",
+ "osm": {
+  "fichier": "real-club-de-golf-las-brisas-w97671239.osm",
+  "way": "97671239"
+ },
+ "trous": {
+  "1": "1331592563",
+  "2": "1331592587",
+  "3": "1331599034",
+  "4": "1331599043",
+  "5": "1331604347",
+  "6": "1331604348",
+  "7": "1331608294",
+  "8": "1331623950",
+  "9": "1331878641",
+  "10": "1331882185",
+  "11": "1331882191",
+  "12": "1331884978",
+  "13": "1331886826",
+  "14": "1331888868",
+  "15": "1331892384",
+  "16": "1331892393",
+  "17": "1331894512",
+  "18": "1331896005"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34952810875",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 65, jaunes = 61, bleus = 57, rouges = 52, orange = 48."
+}

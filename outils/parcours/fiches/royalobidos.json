@@ -1,0 +1,39 @@
+{
+ "id": "royalobidos",
+ "nom": "Royal Óbidos Spa & Golf Resort",
+ "club_court": "Royal Óbidos",
+ "court": "Royal Óbidos",
+ "ville": "Óbidos",
+ "zone": "Centre du Portugal",
+ "pays": "Portugal",
+ "region": "Centre du Portugal",
+ "cle": "golfRoyalobidos",
+ "osm": {
+  "fichier": "royal-obidos-golf-course-r4180716.osm",
+  "rel": "4180716"
+ },
+ "trous": {
+  "1": "260291437",
+  "2": "260291447",
+  "3": "260291448",
+  "4": "260291449",
+  "5": "260291450",
+  "6": "260291451",
+  "7": "260291452",
+  "8": "260291453",
+  "9": "260291454",
+  "10": "260291438",
+  "11": "260291439",
+  "12": "260291440",
+  "13": "260291441",
+  "14": "260291442",
+  "15": "260291443",
+  "16": "260291444",
+  "17": "260291445",
+  "18": "260291446"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351262965220"
+}

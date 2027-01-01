@@ -102,12 +102,13 @@ SOURCES = {
     'dk': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Klimadatastyrelsen, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : Danmarks Højdemodel (Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025, CC BY 4.0, données modifiées ; relief à la maille 0,4 m).",
                court='Danmarks Højdemodel (0,4 m)', nom_photo='relief laser du Danemark'),
-    'ch': dict(module='fetch_mapterhorn', photo='module',
+    # Photos (autorisées par francois le 27/12/2026) : SWISSIMAGE, usage libre, source obligatoire ; orthophoto de basemap.at, CC BY 4.0.
+    'ch': dict(module='fetch_mapterhorn', photo='https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · swisstopo', relief="Relief, courbes de niveau et talus des bunkers : swissALTI3D (source : Office fédéral de topographie swisstopo, données modifiées ; relief à la maille 0,5 m).",
-               court='swisstopo (swissALTI3D 0,5 m)', nom_photo='relief laser de swisstopo'),
-    'at': dict(module='fetch_mapterhorn', photo='module',
+               court='swisstopo (swissALTI3D 0,5 m)', nom_photo='photo aérienne de swisstopo (SWISSIMAGE)'),
+    'at': dict(module='fetch_mapterhorn', photo='tuiles', tuiles='https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', zoom=19,
                cr='© OpenStreetMap · BEV, Land Salzburg, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Bundesamt für Eich- und Vermessungswesen (BEV) et du Land Salzburg (CC BY 4.0, données modifiées ; relief à la maille 1 m).",
-               court='BEV (ALS-DGM 1 m)', nom_photo='relief laser du BEV'),
+               court='BEV (ALS-DGM 1 m)', nom_photo='photo aérienne de basemap.at'),
     # Norvège, Finlande, Tchéquie, Pologne, Slovaquie, Luxembourg, Estonie, Chypre : lus chez Mapterhorn (licences lues le 22/12/2026, commerce permis, source citée).
     'no': dict(module='fetch_mapterhorn', photo='module',
                cr='© OpenStreetMap · Kartverket, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : modèle de terrain de Kartverket (©Kartverket, CC BY 4.0, données modifiées ; relief à la maille 1 m).",
@@ -169,6 +170,31 @@ def de_la_fiche(cid):
 
 
 def photo(S, s, w, n, e, W, H):
-    """Pour une source sans WMS : la photo (BGR) lue par son module."""
+    """Pour une source sans WMS : la photo (BGR) lue par son module, ou recousue depuis des tuiles Web Mercator (`tuiles`)."""
+    if S.get('tuiles'): return photo_tuiles(S, s, w, n, e, W, H)
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     return __import__(S['module']).photo(s, w, n, e, W, H)
+
+
+def photo_tuiles(S, s, w, n, e, W, H):
+    """Photo (BGR) sur la grille lon/lat demandée, depuis des tuiles de 256 px en Web Mercator, gardées dans l'atelier."""
+    import math, subprocess, hashlib, numpy as np, cv2
+    from concurrent.futures import ThreadPoolExecutor
+    z = S['zoom']
+    while z > 12 and math.cos(math.radians(s)) * 156543.034 / 2 ** z < .8 * (n - s) * 111320 / H / 1.25: z -= 1
+    N = 256 * 2 ** z; px = lambda lon: (lon + 180) / 360 * N; py = lambda lat: (1 - np.arcsinh(np.tan(np.radians(lat))) / math.pi) / 2 * N
+    X = px(w + (np.arange(W) + .5) / W * (e - w)); Y = py(n - (np.arange(H) + .5) / H * (n - s))
+    x0, x1, y0, y1 = int(X[0] // 256), int(X[-1] // 256) + 1, int(Y[0] // 256), int(Y[-1] // 256) + 1
+    C = os.environ.get('TEE_ATELIER', '/home/user/w') + '/tuiles/' + hashlib.md5(S['tuiles'].encode()).hexdigest()[:8]; os.makedirs(C, exist_ok=True)
+    def une(t):
+        x, y = t; f = f'{C}/{z}_{x}_{y}.jpg'
+        for _ in range(3):
+            if os.path.exists(f) and (a := cv2.imread(f)) is not None: return t, a
+            p = f'{f}.{os.getpid()}'; subprocess.run(['curl', '-s', '-m', '40', '-o', p, S['tuiles'].format(z=z, x=x, y=y)]); os.path.exists(p) and os.replace(p, f)
+        return t, None
+    im = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256, 3), np.uint8)
+    with ThreadPoolExecutor(6) as ex:
+        for (x, y), a in ex.map(une, [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]):
+            if a is not None and a.shape[:2] == (256, 256): im[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = a
+    mx, my = np.meshgrid((X - x0 * 256 - .5).astype(np.float32), (Y - y0 * 256 - .5).astype(np.float32))
+    return cv2.remap(im, mx, my, cv2.INTER_LINEAR)

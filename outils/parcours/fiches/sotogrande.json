@@ -1,0 +1,40 @@
+{
+ "id": "sotogrande",
+ "nom": "Real Club de Golf Sotogrande",
+ "club_court": "Sotogrande",
+ "court": "Real Sotogrande",
+ "ville": "Sotogrande",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfSotogrande",
+ "osm": {
+  "fichier": "real-club-de-golf-de-sotogrande-w258648125.osm",
+  "way": "258648125"
+ },
+ "trous": {
+  "1": "258082489",
+  "2": "258091706",
+  "3": "258104848",
+  "4": "258120281",
+  "5": "258132216",
+  "6": "258648132",
+  "7": "258750849",
+  "8": "258751549",
+  "9": "258751550",
+  "10": "258751626",
+  "11": "258757272",
+  "12": "258757275",
+  "13": "258757276",
+  "14": "258757277",
+  "15": "258757278",
+  "16": "258757279",
+  "17": "258757280",
+  "18": "258757281"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34956785014",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 65, jaunes = 62, bleus = 58, rouges = 54, orange = 50."
+}

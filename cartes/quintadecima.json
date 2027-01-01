@@ -1,0 +1,40 @@
+{
+ "parcours": "quintadecima",
+ "nom": "Quinta da Ria Golf Club (Quinta de Cima)",
+ "lieu": "Vila Nova de Cacela (Algarve), Portugal",
+ "site": "https://www.quintadaria.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25202-quinta-da-ria-golf-club-quinta-de-cima-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 517, "yellow": 486, "blue": 455, "red": 400},
+  {"n": 2, "par": 3, "hcp": 18, "white": 142, "yellow": 132, "blue": 122, "red": 112},
+  {"n": 3, "par": 4, "hcp": 16, "white": 344, "yellow": 312, "blue": 298, "red": 283},
+  {"n": 4, "par": 4, "hcp": 8, "white": 339, "yellow": 329, "blue": 298, "red": 268},
+  {"n": 5, "par": 4, "hcp": 2, "white": 409, "yellow": 364, "blue": 319, "red": 312},
+  {"n": 6, "par": 5, "hcp": 6, "white": 501, "yellow": 496, "blue": 465, "red": 400},
+  {"n": 7, "par": 4, "hcp": 10, "white": 383, "yellow": 379, "blue": 354, "red": 314},
+  {"n": 8, "par": 3, "hcp": 14, "white": 187, "yellow": 159, "blue": 149, "red": 141},
+  {"n": 9, "par": 4, "hcp": 4, "white": 382, "yellow": 382, "blue": 349, "red": 309},
+  {"n": 10, "par": 4, "hcp": 9, "white": 383, "yellow": 383, "blue": 349, "red": 339},
+  {"n": 11, "par": 3, "hcp": 17, "white": 172, "yellow": 136, "blue": 115, "red": 108},
+  {"n": 12, "par": 5, "hcp": 15, "white": 463, "yellow": 455, "blue": 443, "red": 410},
+  {"n": 13, "par": 4, "hcp": 7, "white": 415, "yellow": 349, "blue": 287, "red": 278},
+  {"n": 14, "par": 4, "hcp": 1, "white": 390, "yellow": 379, "blue": 364, "red": 294},
+  {"n": 15, "par": 4, "hcp": 11, "white": 449, "yellow": 391, "blue": 339, "red": 263},
+  {"n": 16, "par": 5, "hcp": 5, "white": 517, "yellow": 465, "blue": 415, "red": 410},
+  {"n": 17, "par": 3, "hcp": 13, "white": 173, "yellow": 155, "blue": 122, "red": 99},
+  {"n": 18, "par": 4, "hcp": 3, "white": 420, "yellow": 395, "blue": 309, "red": 292}
+ ]
+}

@@ -24,7 +24,7 @@ def fetch(D,x0,z0,x1,z1,res,src):
             w=min(T,WP-x);h=min(T,HP-y)
             w0=lon(x0+x*res);e0=lon(x0+(x+w)*res);n0=lat(z0+y*res);s0=lat(z0+(y+h)*res)
             ua=f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox={w0},{s0},{e0},{n0}&bboxSR=4326&imageSR=4326&size={w},{h}&format=jpg&f=image'
-            if PH=='module' and src!='esri':im[y:y+h,x:x+w]=sources.photo(PHOTO['S'],s0,w0,n0,e0,w,h);continue
+            if PH in ('module','tuiles') and src!='esri':im[y:y+h,x:x+w]=sources.photo(PHOTO['S'],s0,w0,n0,e0,w,h);continue
             u=PH.format(s=s0,w=w0,n=n0,e=e0,W=w,H=h)
             t=None;tmp=f'{SOR}t{os.getpid()}.jpg'
             for k in range(4):

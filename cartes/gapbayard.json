@@ -1,0 +1,40 @@
+{
+ "parcours": "gapbayard",
+ "nom": "Golf de Gap-Bayard",
+ "lieu": "Gap (Hautes-Alpes), France",
+ "site": "https://www.gap-bayard.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/131b95fc-0a4a-4c84-b3ea-e980d85e1e3f",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 329, "yellow": 310, "blue": 277, "red": 253},
+  {"n": 2, "par": 5, "hcp": 3, "white": 475, "yellow": 444, "blue": 415, "red": 379},
+  {"n": 3, "par": 3, "hcp": 5, "white": 201, "yellow": 177, "blue": 167, "red": 159},
+  {"n": 4, "par": 4, "hcp": 17, "white": 283, "yellow": 270, "blue": 248, "red": 211},
+  {"n": 5, "par": 4, "hcp": 9, "white": 343, "yellow": 309, "blue": 265, "red": 232},
+  {"n": 6, "par": 4, "hcp": 1, "white": 387, "yellow": 359, "blue": 313, "red": 255},
+  {"n": 7, "par": 4, "hcp": 11, "white": 358, "yellow": 338, "blue": 318, "red": 296},
+  {"n": 8, "par": 5, "hcp": 13, "white": 519, "yellow": 494, "blue": 454, "red": 387},
+  {"n": 9, "par": 3, "hcp": 15, "white": 215, "yellow": 187, "blue": 152, "red": 152},
+  {"n": 10, "par": 4, "hcp": 16, "white": 233, "yellow": 212, "blue": 201, "red": 201},
+  {"n": 11, "par": 5, "hcp": 4, "white": 550, "yellow": 524, "blue": 490, "red": 397},
+  {"n": 12, "par": 4, "hcp": 10, "white": 302, "yellow": 281, "blue": 266, "red": 226},
+  {"n": 13, "par": 3, "hcp": 12, "white": 122, "yellow": 122, "blue": 102, "red": 102},
+  {"n": 14, "par": 4, "hcp": 2, "white": 366, "yellow": 342, "blue": 284, "red": 284},
+  {"n": 15, "par": 4, "hcp": 6, "white": 380, "yellow": 358, "blue": 329, "red": 329},
+  {"n": 16, "par": 5, "hcp": 18, "white": 476, "yellow": 464, "blue": 405, "red": 320},
+  {"n": 17, "par": 3, "hcp": 8, "white": 167, "yellow": 167, "blue": 158, "red": 139},
+  {"n": 18, "par": 4, "hcp": 14, "white": 342, "yellow": 315, "blue": 294, "red": 269}
+ ]
+}

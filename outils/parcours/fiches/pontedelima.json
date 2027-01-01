@@ -1,0 +1,40 @@
+{
+ "id": "pontedelima",
+ "nom": "Axis Golfe Ponte de Lima",
+ "club_court": "Ponte de Lima",
+ "court": "Ponte de Lima",
+ "ville": "Ponte de Lima",
+ "zone": "Nord du Portugal",
+ "pays": "Portugal",
+ "region": "Nord du Portugal",
+ "cle": "golfPontedelima",
+ "osm": {
+  "fichier": "axis-golfe-ponte-de-lima-w240183834.osm",
+  "way": "240183834"
+ },
+ "trous": {
+  "1": "1288753338",
+  "2": "1288760163",
+  "3": "1288760188",
+  "4": "1288760190",
+  "5": "1288765401",
+  "6": "1288760196",
+  "7": "1288760200",
+  "8": "1288760167",
+  "9": "1288760171",
+  "10": "1288760172",
+  "11": "1288753340",
+  "12": "1288753321",
+  "13": "1288753320",
+  "14": "1288753332",
+  "15": "1288753326",
+  "16": "1288753322",
+  "17": "1288753349",
+  "18": "1288760152"
+ },
+ "relief": "pt",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+351258743414",
+ "hors_contour": true
+}

@@ -1,0 +1,40 @@
+{
+ "id": "zagaletanew",
+ "nom": "La Zagaleta",
+ "parcours": "New Course",
+ "club_court": "La Zagaleta",
+ "court": "La Zagaleta New",
+ "ville": "Benahavís",
+ "zone": "Andalousie",
+ "pays": "Espagne",
+ "region": "Andalousie",
+ "cle": "golfZagaletanew",
+ "osm": {
+  "fichier": "zagaleta-new-course-w1562550930.osm",
+  "way": "1562550930"
+ },
+ "trous": {
+  "1": "1256890405",
+  "2": "1256893416",
+  "3": "1256897486",
+  "4": "1256900713",
+  "5": "1256907160",
+  "6": "1257149287",
+  "7": "1257152552",
+  "8": "1257155252",
+  "9": "1257160022",
+  "10": "1257163822",
+  "11": "1257171193",
+  "12": "1257172159",
+  "13": "1257174871",
+  "14": "1257212600",
+  "15": "1257218780",
+  "16": "1257221138",
+  "17": "1257223419",
+  "18": "1257227128"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34952855450"
+}

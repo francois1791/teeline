@@ -1,0 +1,40 @@
+{
+ "parcours": "sanroqueold",
+ "nom": "The San Roque Club (Old Course)",
+ "lieu": "San Roque (Andalousie), Espagne",
+ "site": "https://sanroqueclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23574-san-roque-club-the-old-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 13, "white": 479, "yellow": 452, "blue": 442, "red": 403},
+  {"n": 2, "par": 4, "hcp": 1, "white": 403, "yellow": 379, "blue": 372, "red": 326},
+  {"n": 3, "par": 4, "hcp": 5, "white": 363, "yellow": 341, "blue": 334, "red": 271},
+  {"n": 4, "par": 4, "hcp": 11, "white": 405, "yellow": 388, "blue": 382, "red": 287},
+  {"n": 5, "par": 3, "hcp": 7, "white": 161, "yellow": 155, "blue": 144, "red": 110},
+  {"n": 6, "par": 4, "hcp": 15, "white": 327, "yellow": 313, "blue": 303, "red": 262},
+  {"n": 7, "par": 3, "hcp": 17, "white": 156, "yellow": 148, "blue": 125, "red": 107},
+  {"n": 8, "par": 5, "hcp": 9, "white": 447, "yellow": 446, "blue": 389, "red": 389},
+  {"n": 9, "par": 4, "hcp": 3, "white": 390, "yellow": 367, "blue": 366, "red": 309},
+  {"n": 10, "par": 4, "hcp": 6, "white": 376, "yellow": 357, "blue": 343, "red": 287},
+  {"n": 11, "par": 4, "hcp": 8, "white": 418, "yellow": 397, "blue": 391, "red": 306},
+  {"n": 12, "par": 3, "hcp": 18, "white": 152, "yellow": 130, "blue": 116, "red": 92},
+  {"n": 13, "par": 4, "hcp": 14, "white": 343, "yellow": 317, "blue": 274, "red": 272},
+  {"n": 14, "par": 5, "hcp": 16, "white": 466, "yellow": 448, "blue": 408, "red": 407},
+  {"n": 15, "par": 4, "hcp": 2, "white": 399, "yellow": 390, "blue": 284, "red": 284},
+  {"n": 16, "par": 3, "hcp": 12, "white": 177, "yellow": 172, "blue": 155, "red": 102},
+  {"n": 17, "par": 5, "hcp": 10, "white": 446, "yellow": 441, "blue": 430, "red": 356},
+  {"n": 18, "par": 4, "hcp": 4, "white": 403, "yellow": 385, "blue": 304, "red": 304}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "alcanada",
+ "nom": "Club de Golf Alcanada",
+ "lieu": "Alcúdia (Majorque), Espagne",
+ "site": "https://www.golf-alcanada.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23254-alcanada-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "black",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 458, "yellow": 450, "black": 415, "blue": 401, "red": 373},
+  {"n": 2, "par": 4, "hcp": 4, "white": 387, "yellow": 368, "black": 352, "blue": 350, "red": 294},
+  {"n": 3, "par": 4, "hcp": 12, "white": 335, "yellow": 314, "black": 302, "blue": 299, "red": 280},
+  {"n": 4, "par": 3, "hcp": 16, "white": 188, "yellow": 160, "black": 146, "blue": 132, "red": 124},
+  {"n": 5, "par": 4, "hcp": 7, "white": 376, "yellow": 353, "black": 343, "blue": 323, "red": 289},
+  {"n": 6, "par": 3, "hcp": 17, "white": 156, "yellow": 137, "black": 128, "blue": 127, "red": 106},
+  {"n": 7, "par": 5, "hcp": 3, "white": 579, "yellow": 561, "black": 544, "blue": 542, "red": 523},
+  {"n": 8, "par": 4, "hcp": 1, "white": 416, "yellow": 398, "black": 384, "blue": 365, "red": 341},
+  {"n": 9, "par": 4, "hcp": 5, "white": 397, "yellow": 374, "black": 346, "blue": 346, "red": 324},
+  {"n": 10, "par": 4, "hcp": 10, "white": 363, "yellow": 348, "black": 333, "blue": 333, "red": 307},
+  {"n": 11, "par": 5, "hcp": 6, "white": 554, "yellow": 535, "black": 517, "blue": 516, "red": 494},
+  {"n": 12, "par": 4, "hcp": 8, "white": 347, "yellow": 324, "black": 294, "blue": 294, "red": 280},
+  {"n": 13, "par": 5, "hcp": 18, "white": 514, "yellow": 492, "black": 424, "blue": 410, "red": 389},
+  {"n": 14, "par": 3, "hcp": 14, "white": 167, "yellow": 145, "black": 142, "blue": 140, "red": 114},
+  {"n": 15, "par": 4, "hcp": 13, "white": 326, "yellow": 297, "black": 283, "blue": 264, "red": 244},
+  {"n": 16, "par": 4, "hcp": 2, "white": 435, "yellow": 418, "black": 395, "blue": 335, "red": 332},
+  {"n": 17, "par": 3, "hcp": 9, "white": 213, "yellow": 194, "black": 181, "blue": 164, "red": 157},
+  {"n": 18, "par": 4, "hcp": 15, "white": 348, "yellow": 325, "black": 315, "blue": 304, "red": 270}
+ ]
+}
