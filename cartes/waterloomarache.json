@@ -1,0 +1,40 @@
+{
+ "parcours": "waterloomarache",
+ "nom": "Royal Waterloo Golf Club (La Marache)",
+ "lieu": "Lasne (Brabant wallon), Belgique",
+ "site": "https://www.rwgc.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23067-royal-waterloo-golf-club-the-marache-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 365, "yellow": 340, "blue": 302, "red": 288},
+  {"n": 2, "par": 4, "hcp": 15, "white": 314, "yellow": 304, "blue": 304, "red": 281},
+  {"n": 3, "par": 5, "hcp": 17, "white": 479, "yellow": 469, "blue": 463, "red": 432},
+  {"n": 4, "par": 3, "hcp": 5, "white": 158, "yellow": 147, "blue": 137, "red": 112},
+  {"n": 5, "par": 5, "hcp": 9, "white": 471, "yellow": 409, "blue": 409, "red": 375},
+  {"n": 6, "par": 4, "hcp": 3, "white": 380, "yellow": 353, "blue": 326, "red": 304},
+  {"n": 7, "par": 3, "hcp": 11, "white": 139, "yellow": 131, "blue": 125, "red": 119},
+  {"n": 8, "par": 4, "hcp": 13, "white": 322, "yellow": 314, "blue": 307, "red": 300},
+  {"n": 9, "par": 4, "hcp": 1, "white": 392, "yellow": 352, "blue": 342, "red": 332},
+  {"n": 10, "par": 4, "hcp": 16, "white": 276, "yellow": 276, "blue": 235, "red": 235},
+  {"n": 11, "par": 4, "hcp": 2, "white": 375, "yellow": 342, "blue": 327, "red": 317},
+  {"n": 12, "par": 3, "hcp": 6, "white": 170, "yellow": 158, "blue": 142, "red": 123},
+  {"n": 13, "par": 4, "hcp": 8, "white": 365, "yellow": 351, "blue": 328, "red": 306},
+  {"n": 14, "par": 4, "hcp": 4, "white": 342, "yellow": 321, "blue": 307, "red": 289},
+  {"n": 15, "par": 3, "hcp": 10, "white": 146, "yellow": 133, "blue": 124, "red": 118},
+  {"n": 16, "par": 5, "hcp": 18, "white": 425, "yellow": 418, "blue": 372, "red": 363},
+  {"n": 17, "par": 5, "hcp": 14, "white": 446, "yellow": 421, "blue": 415, "red": 388},
+  {"n": 18, "par": 5, "hcp": 12, "white": 442, "yellow": 419, "blue": 405, "red": 366}
+ ]
+}

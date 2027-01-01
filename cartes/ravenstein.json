@@ -1,0 +1,40 @@
+{
+ "parcours": "ravenstein",
+ "nom": "Royal Golf Club of Belgium (Old Course)",
+ "lieu": "Tervuren (Brabant flamand), Belgique",
+ "site": "https://www.rgcb.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23111-royal-golf-club-of-belgium-arboretum-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 14, "white": 455, "yellow": 433, "blue": 419, "red": 401},
+  {"n": 2, "par": 4, "hcp": 4, "white": 378, "yellow": 345, "blue": 312, "red": 309},
+  {"n": 3, "par": 3, "hcp": 18, "white": 140, "yellow": 129, "blue": 124, "red": 112},
+  {"n": 4, "par": 4, "hcp": 2, "white": 383, "yellow": 372, "blue": 349, "red": 339},
+  {"n": 5, "par": 5, "hcp": 6, "white": 488, "yellow": 457, "blue": 440, "red": 411},
+  {"n": 6, "par": 3, "hcp": 12, "white": 186, "yellow": 170, "blue": 151, "red": 145},
+  {"n": 7, "par": 4, "hcp": 10, "white": 338, "yellow": 332, "blue": 308, "red": 296},
+  {"n": 8, "par": 4, "hcp": 8, "white": 329, "yellow": 320, "blue": 308, "red": 289},
+  {"n": 9, "par": 4, "hcp": 16, "white": 307, "yellow": 296, "blue": 295, "red": 266},
+  {"n": 10, "par": 4, "hcp": 9, "white": 317, "yellow": 312, "blue": 304, "red": 265},
+  {"n": 11, "par": 4, "hcp": 1, "white": 380, "yellow": 363, "blue": 338, "red": 333},
+  {"n": 12, "par": 3, "hcp": 15, "white": 173, "yellow": 150, "blue": 140, "red": 117},
+  {"n": 13, "par": 5, "hcp": 7, "white": 471, "yellow": 454, "blue": 398, "red": 389},
+  {"n": 14, "par": 4, "hcp": 13, "white": 302, "yellow": 295, "blue": 286, "red": 260},
+  {"n": 15, "par": 4, "hcp": 3, "white": 402, "yellow": 392, "blue": 392, "red": 350},
+  {"n": 16, "par": 4, "hcp": 11, "white": 334, "yellow": 297, "blue": 286, "red": 263},
+  {"n": 17, "par": 4, "hcp": 5, "white": 384, "yellow": 359, "blue": 319, "red": 312},
+  {"n": 18, "par": 4, "hcp": 17, "white": 278, "yellow": 270, "blue": 256, "red": 252}
+ ]
+}

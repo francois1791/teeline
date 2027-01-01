@@ -1,0 +1,41 @@
+{
+ "parcours": "sjobo",
+ "nom": "Sjöbo Golfklubb",
+ "lieu": "Sjöbo (Scanie), Suède",
+ "site": "https://sjobogk.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/37457-sjobo-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 377, "yellow": 336, "blue": 327, "red": 320, "orange": 289},
+  {"n": 2, "par": 4, "hcp": 3, "white": 377, "yellow": 344, "blue": 335, "red": 325, "orange": 290},
+  {"n": 3, "par": 4, "hcp": 11, "white": 367, "yellow": 358, "blue": 339, "red": 325, "orange": 291},
+  {"n": 4, "par": 4, "hcp": 7, "white": 283, "yellow": 283, "blue": 268, "red": 256, "orange": 215},
+  {"n": 5, "par": 3, "hcp": 15, "white": 175, "yellow": 158, "blue": 142, "red": 131, "orange": 128},
+  {"n": 6, "par": 5, "hcp": 13, "white": 480, "yellow": 475, "blue": 455, "red": 441, "orange": 386},
+  {"n": 7, "par": 5, "hcp": 5, "white": 474, "yellow": 474, "blue": 450, "red": 387, "orange": 387},
+  {"n": 8, "par": 3, "hcp": 17, "white": 184, "yellow": 173, "blue": 160, "red": 140, "orange": 128},
+  {"n": 9, "par": 4, "hcp": 1, "white": 389, "yellow": 359, "blue": 350, "red": 297, "orange": 297},
+  {"n": 10, "par": 5, "hcp": 6, "white": 565, "yellow": 503, "blue": 477, "red": 419, "orange": 419},
+  {"n": 11, "par": 4, "hcp": 10, "white": 378, "yellow": 327, "blue": 315, "red": 308, "orange": 263},
+  {"n": 12, "par": 4, "hcp": 14, "white": 342, "yellow": 342, "blue": 288, "red": 275, "orange": 236},
+  {"n": 13, "par": 3, "hcp": 16, "white": 177, "yellow": 177, "blue": 137, "red": 124, "orange": 114},
+  {"n": 14, "par": 4, "hcp": 4, "white": 388, "yellow": 344, "blue": 330, "red": 296, "orange": 296},
+  {"n": 15, "par": 3, "hcp": 18, "white": 169, "yellow": 155, "blue": 144, "red": 132, "orange": 119},
+  {"n": 16, "par": 4, "hcp": 2, "white": 412, "yellow": 368, "blue": 359, "red": 348, "orange": 285},
+  {"n": 17, "par": 4, "hcp": 12, "white": 370, "yellow": 312, "blue": 302, "red": 293, "orange": 257},
+  {"n": 18, "par": 5, "hcp": 8, "white": 531, "yellow": 473, "blue": 465, "red": 426, "orange": 377}
+ ]
+}

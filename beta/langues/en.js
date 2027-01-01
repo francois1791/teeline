@@ -631,6 +631,7 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "No relief: the readable public laser survey dates from before the course was built.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Hole 13: the public scorecard prints 307, 280 and 230 yards, about a hundred metres less than the layout and a second card; lengths corrected by 100 m.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (bare ground, ≈ 2 m grid), exaggerated ×2 for legibility.',
 'Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).': 'Copses between the holes (dark green areas): traced from the IGN aerial photo (± 2 to 3 m).',
@@ -1101,6 +1102,7 @@ motifs: [
    'Tees: {0} markers estimated on the line of play, at the scorecard distance (± 10 to 15 m).'],
 ],
 mots: {
+  oranges: 'orange',
   blancs: 'white', jaunes: 'yellow', bleus: 'blue', rouges: 'red', noirs: 'black', verts: 'green', dorés: 'gold', argentés: 'silver', gris: 'grey', marron: 'brown', violets: 'purple', bordeaux: 'burgundy', roses: 'pink',
   et: 'and', à: 'to', blanc: 'white', jaune: 'yellow', bleu: 'blue', rouge: 'red', orange: 'orange', noir: 'black',
   or: 'gold', vert: 'green', violet: 'purple', argent: 'silver', départs: 'tees', "obstacles d'eau": 'water hazards',
@@ -1115,6 +1117,10 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "Basse-Carniole": "Lower Carniola",
+  "Péloponnèse": "Peloponnese",
+  "Sarre": "Saarland",
+  "Slovénie du Sud-Est": "Southeast Slovenia",
   "Communauté de Madrid": "Community of Madrid",
   "Cantabrie": "Cantabria",
   "Nord du Portugal": "Northern Portugal",

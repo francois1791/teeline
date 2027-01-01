@@ -616,6 +616,7 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.": "Kein Relief: Die lesbare öffentliche Laservermessung stammt aus der Zeit vor dem Bau des Platzes.",
 "Trou 13 : la carte publique imprime 307, 280 et 230 yards, une centaine de mètres de moins que le tracé et qu’une seconde carte ; longueurs corrigées de 100 m.": "Loch 13: Die öffentliche Scorekarte nennt 307, 280 und 230 Yards, rund hundert Meter weniger als der Platzverlauf und eine zweite Karte; Längen um 100 m korrigiert.",
 'Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.': 'Relief: IGN RGE ALTI (Gelände ohne Bewuchs, Raster ≈ 2 m), zur besseren Lesbarkeit 2-fach überhöht.',
 'Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).': 'Gehölze zwischen den Löchern (dunkelgrüne Flächen): nach dem Luftbild des IGN umrissen (± 2 bis 3 m).',
@@ -1050,6 +1051,7 @@ motifs: [
    'Die Abschläge {0} des Clubs stehen hier unter {1}.'],
 ],
 mots: {
+  oranges: 'Orange',
   et: 'und', à: 'bis', blanc: 'Weiß', jaune: 'Gelb', bleu: 'Blau', rouge: 'Rot',
   orange: 'Orange', noir: 'Schwarz', blancs: 'Weiß', jaunes: 'Gelb', bleus: 'Blau', rouges: 'Rot',
   noirs: 'Schwarz', or: 'Gold', dorés: 'Gold', argent: 'Silber', argentés: 'Silber', vert: 'Grün',
@@ -1062,6 +1064,10 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "Basse-Carniole": "Unterkrain",
+  "Péloponnèse": "Peloponnes",
+  "Sarre": "Saarland",
+  "Slovénie du Sud-Est": "Südostslowenien",
   "Communauté de Madrid": "Autonome Gemeinschaft Madrid",
   "Cantabrie": "Kantabrien",
   "Nord du Portugal": "Nordportugal",

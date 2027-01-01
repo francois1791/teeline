@@ -489,5 +489,16 @@ export const PARCOURS={
   bonmont:{nom:'Bonmont',par:[4,4,3,4,4,5,3,5,4,4,3,5,4,4,4,3,4,4]},
   cullinanaspendos:{nom:'Cullinan Aspendos',par:[4,5,4,3,4,4,4,3,5,4,3,4,4,4,3,5,3,5]},
   cullinanolympos:{nom:'Cullinan Olympos',par:[4,3,5,3,4,4,5,3,4,4,4,3,4,5,4,3,4,5]},
+  bercuit:{nom:'Royal Bercuit',par:[4,5,4,5,3,4,4,3,5,3,4,4,5,3,4,3,5,4]},
+  waterloomarache:{nom:'Waterloo La Marache',par:[4,4,5,3,5,4,3,4,4,4,4,3,4,4,3,5,5,5]},
+  ravenstein:{nom:'Ravenstein',par:[5,4,3,4,5,3,4,4,4,4,4,3,5,4,4,4,4,4]},
+  sarttilman:{nom:'Sart Tilman',par:[4,3,4,4,4,3,5,4,5,3,4,4,3,5,4,5,3,5]},
+  empereur:{nom:'L\'Empereur',par:[5,4,3,4,4,5,4,3,4,4,3,5,4,4,4,5,3,4]},
+  sjobo:{nom:'Sjöbo',par:[4,4,4,4,3,5,5,3,4,5,4,4,3,4,3,4,4,5]},
+  isabergostra:{nom:'Isaberg Östra',par:[4,3,5,4,4,3,5,4,4,5,4,5,4,4,3,4,3,4]},
+  otocec:{nom:'Grad Otočec',par:[4,4,5,4,3,4,5,4,3,5,3,5,4,4,3,4,3,5]},
+  navarinodunes:{nom:'Navarino Dunes',par:[4,4,5,4,3,4,5,3,4,3,4,4,4,3,4,5,3,5]},
+  navarinohills:{nom:'Navarino Hills',par:[4,4,3,5,3,5,4,4,4,4,5,3,4,4,3,5,4,4]},
+  weiherhof:{nom:'Weiherhof',par:[5,3,4,5,3,4,4,4,3,4,3,5,3,5,3,4,5,4]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);
