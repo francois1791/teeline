@@ -1,0 +1,40 @@
+{
+ "parcours": "fagnes",
+ "nom": "Royal Golf Club des Fagnes",
+ "lieu": "Spa (Liège), Belgique",
+ "site": "https://www.golfdespa.be/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23654-royal-golf-club-des-fagnes/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 14, "white": 439, "yellow": 425, "blue": 417, "red": 406},
+  {"n": 2, "par": 3, "hcp": 18, "white": 138, "yellow": 129, "blue": 122, "red": 110},
+  {"n": 3, "par": 5, "hcp": 6, "white": 440, "yellow": 424, "blue": 392, "red": 377},
+  {"n": 4, "par": 4, "hcp": 12, "white": 319, "yellow": 305, "blue": 282, "red": 272},
+  {"n": 5, "par": 4, "hcp": 2, "white": 416, "yellow": 399, "blue": 364, "red": 360},
+  {"n": 6, "par": 3, "hcp": 16, "white": 122, "yellow": 107, "blue": 99, "red": 91},
+  {"n": 7, "par": 4, "hcp": 4, "white": 383, "yellow": 370, "blue": 345, "red": 310},
+  {"n": 8, "par": 3, "hcp": 8, "white": 172, "yellow": 158, "blue": 141, "red": 136},
+  {"n": 9, "par": 5, "hcp": 10, "white": 472, "yellow": 453, "blue": 410, "red": 396},
+  {"n": 10, "par": 4, "hcp": 15, "white": 305, "yellow": 298, "blue": 289, "red": 270},
+  {"n": 11, "par": 3, "hcp": 11, "white": 187, "yellow": 176, "blue": 156, "red": 147},
+  {"n": 12, "par": 4, "hcp": 1, "white": 427, "yellow": 392, "blue": 383, "red": 371},
+  {"n": 13, "par": 5, "hcp": 3, "white": 505, "yellow": 459, "blue": 451, "red": 401},
+  {"n": 14, "par": 3, "hcp": 13, "white": 164, "yellow": 156, "blue": 141, "red": 125},
+  {"n": 15, "par": 5, "hcp": 7, "white": 468, "yellow": 454, "blue": 417, "red": 403},
+  {"n": 16, "par": 4, "hcp": 9, "white": 338, "yellow": 320, "blue": 313, "red": 293},
+  {"n": 17, "par": 4, "hcp": 17, "white": 253, "yellow": 239, "blue": 208, "red": 186},
+  {"n": 18, "par": 4, "hcp": 5, "white": 380, "yellow": 334, "blue": 317, "red": 301}
+ ]
+}

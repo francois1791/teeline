@@ -1,0 +1,39 @@
+{
+ "id": "alicante",
+ "nom": "Alicante Golf",
+ "club_court": "Alicante Golf",
+ "court": "Alicante Golf",
+ "ville": "Alicante",
+ "zone": "Communauté valencienne",
+ "pays": "Espagne",
+ "region": "Communauté valencienne",
+ "cle": "golfAlicante",
+ "osm": {
+  "fichier": "club-de-golf-alicante-r3310307.osm",
+  "rel": "3310307"
+ },
+ "trous": {
+  "1": "1560770102",
+  "2": "1560770131",
+  "3": "1560770132",
+  "4": "1560770133",
+  "5": "1560770134",
+  "6": "1560770135",
+  "7": "1560770136",
+  "8": "1560770137",
+  "9": "1560770138",
+  "10": "1560770139",
+  "11": "1560770140",
+  "12": "1560770141",
+  "13": "1560770142",
+  "14": "1560770143",
+  "15": "1560770144",
+  "16": "1560770145",
+  "17": "1560770146",
+  "18": "1560770147"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34965153794"
+}

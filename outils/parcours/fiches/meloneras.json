@@ -1,0 +1,39 @@
+{
+ "id": "meloneras",
+ "nom": "Meloneras Golf",
+ "club_court": "Meloneras",
+ "court": "Meloneras",
+ "ville": "San Bartolomé de Tirajana",
+ "zone": "Îles Canaries",
+ "pays": "Espagne",
+ "region": "Îles Canaries",
+ "cle": "golfMeloneras",
+ "osm": {
+  "fichier": "lopesan-meloneras-golf-r4523052.osm",
+  "rel": "4523052"
+ },
+ "trous": {
+  "1": "1598141310",
+  "2": "1598146253",
+  "3": "1598146247",
+  "4": "1598146248",
+  "5": "1598146249",
+  "6": "1598146250",
+  "7": "1598146251",
+  "8": "1598146252",
+  "9": "1598141309",
+  "10": "1598146254",
+  "11": "1598146255",
+  "12": "1598146256",
+  "13": "1598146257",
+  "14": "1598146258",
+  "15": "1598146259",
+  "16": "1598146260",
+  "17": "1598146261",
+  "18": "1598146262"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34928145309"
+}
