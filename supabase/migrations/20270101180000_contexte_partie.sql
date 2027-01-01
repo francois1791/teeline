@@ -4,7 +4,7 @@
 -- parties.app : la version de l'app au départ de la partie.
 -- coups.cle : le numéro du coup, créé dans le téléphone, unique dans sa partie. coups.id change à chaque envoi (tous les coups sont réécrits), celui-ci jamais :
 -- c'est lui qu'il faudra citer pour attacher quelque chose à un coup (un swing de la montre).
--- Dans la fonction, seules ces quatre colonnes s'ajoutent par rapport à 20270101170000. Les parties déjà rangées ne sont pas touchées, une app d'avant reste servie.
+-- Dans la fonction, seules ces quatre colonnes s'ajoutent par rapport à 20270101175900. Les parties déjà rangées ne sont pas touchées, une app d'avant reste servie.
 -- Appliqué automatiquement à la fusion (GitHub Actions). Relançable sans risque.
 
 alter table public.parties

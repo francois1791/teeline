@@ -1269,7 +1269,7 @@ html:root body.review #shotAdd,html:root body.review #shotMove,html:root body.re
 @media (max-width:340px){html:root:not([lang=de],[lang=it]) body.game #shotAdd svg{display:none}} /* 320 points : « Ajouter un coup » passait sur deux lignes, le « + » lui laisse la place. En allemand et en italien, le bouton dit « + Schlag », « + Colpo » : le « + » reste toujours */
 html:root body.game #shotBar.moving #shotMove{background:var(--ik)!important;box-shadow:none!important;color:var(--cp)!important}
 html:root body #shotHint span{border:0!important;background:var(--gr)!important;font:500 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
-/* pénalité : un motif par touche, quatre touches (lot 199) */
+/* pénalité : un motif par touche, quatre touches (lot 200) */
 html:root body #penDlg .pTiles{border:0!important;gap:10px}html:root body #penDlg .pTiles .pTile,html:root body #penDlg .pTiles #penHZ{border:0!important;border-radius:22px!important;background:var(--bt)!important}
 html:root body #penDlg .pTiles .pTile b{font:600 15px/1.2 var(--sf)!important;letter-spacing:0!important;text-transform:none!important}
 /* le style de la carte */
@@ -2319,7 +2319,7 @@ const surPlace=()=>demoOn?(absent?0:null):gpsFix?1:null;
 /* noté aussi avec chaque coup (7e case, precision_m) : à combien de mètres près le GPS donnait cette place. Vide quand la place ne vient pas d'un point GPS frais : balle posée ou
    déplacée au doigt, signal perdu, balle dans le trou (c'est la place du drapeau), pénalité (c'est celle du coup d'avant). */
 const precis=()=>!demoOn&&gpsFix&&!gpsPerdu&&gpsAcc!=null?Math.round(gpsAcc):null;
-/* la vraie place du joueur au départ (lot 199). Il ne marque que l'arrivée de ses coups : tant que le trou n'en a aucun, on retient donc où le GPS le voit s'arrêter à moins de 30 m
+/* la vraie place du joueur au départ (lot 200). Il ne marque que l'arrivée de ses coups : tant que le trou n'en a aucun, on retient donc où le GPS le voit s'arrêter à moins de 30 m
    d'un départ du trou (tee.depart, gardé si l'app se ferme). Au premier coup, departNote choisit : parmi les haltes de huit secondes et plus, la plus proche du départ de sa couleur
    (il attend souvent à côté, ou sort du green d'avant) ; sinon, la plus proche. Rien vu, rien noté : la distance part alors du repère de la carte, comme avant. */
 const DEP='tee.depart',HALTE=8000;
@@ -3058,7 +3058,7 @@ document.getElementById('shotX').onclick=()=>selectShot(-1);
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
 const sac=(col,cur)=>{const S=monSac();return col.filter(k=>S.includes(k)||k===cur);}; // Mon sac (Profil) : les clubs qu'on a, et celui déjà choisi
 const canClub=()=>peutChoisirClub(profilLocal());
-/* le putter se note seul (lot 199) : un coup sans club, joué depuis le green du trou, est un putt. Cela se lit sur la carte à chaque fois, sans rien écrire : une balle déplacée, un coup ajouté
+/* le putter se note seul (lot 200) : un coup sans club, joué depuis le green du trou, est un putt. Cela se lit sur la carte à chaque fois, sans rien écrire : une balle déplacée, un coup ajouté
    ou effacé se corrigent d'eux-mêmes. '' dans la case du club : le joueur a retiré le putter, on ne le remet pas. Point à plus de 15 m près : on ne devine pas. */
 const surGreen=(n,p)=>{const V=D.areas.filter(a=>a.k==='green'),[x,z]=pinOf(holeBy(n)),de=V.filter(a=>inPoly(x,z,a.p));return (de.length?de:V.filter(a=>a.p.some(q=>metres(q,[x,z])<=25))).some(a=>inPoly(p[0],p[1],a.p));};
 function clubDe(n,i){const sh=shotsOf(n),e=sh[i],b=sh[i-1];if(!e||KIND(e)&&KIND(e)!=='v')return null;if(e[3]!=null||REV)return e[3]||null;
