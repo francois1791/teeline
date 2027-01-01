@@ -1,0 +1,41 @@
+{
+ "id": "royalzoute",
+ "nom": "Royal Zoute Golf Club",
+ "parcours": "Championship",
+ "club_court": "Royal Zoute",
+ "court": "Royal Zoute",
+ "ville": "Knokke",
+ "zone": "Flandre-Occidentale",
+ "pays": "Belgique",
+ "region": "Flandre-Occidentale",
+ "cle": "golfRoyalzoute",
+ "osm": {
+  "fichier": "royalzoute-w87967602.osm",
+  "way": "87967602"
+ },
+ "trous": {
+  "1": "816313045",
+  "2": "816313047",
+  "3": "816313050",
+  "4": "816313052",
+  "5": "816313054",
+  "6": "816313058",
+  "7": "816313059",
+  "8": "816313060",
+  "9": "816313061",
+  "10": "816322299",
+  "11": "816322300",
+  "12": "816322301",
+  "13": "816322302",
+  "14": "816322307",
+  "15": "816322308",
+  "16": "816322309",
+  "17": "816322312",
+  "18": "816323623"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3250601617",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 58, bleus = 53, rouges = 48."
+}

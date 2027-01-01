@@ -460,5 +460,17 @@ export const PARCOURS={
   silkeborg:{nom:'Silkeborg',par:[4,5,4,3,5,3,4,4,4,4,3,4,5,3,4,4,5,4]},
   hjarbaek:{nom:'Hjarbæk Fjord',par:[5,4,5,3,4,4,4,4,3,4,3,5,4,4,4,3,4,5]},
   nordvestjysk:{nom:'Nordvestjysk',par:[5,4,5,3,4,3,5,3,4,5,3,4,4,4,4,5,4,3]},
+  calvia:{nom:'T Golf Calvià',par:[4,5,4,4,5,3,4,4,3,4,5,3,4,4,3,4,4,5]},
+  ombria:{nom:'Ombria',par:[5,5,4,3,3,5,3,4,4,4,3,5,3,4,4,5,3,4]},
+  royalzoute:{nom:'Royal Zoute',par:[4,4,3,4,5,4,4,3,4,4,3,5,4,4,5,3,5,4]},
+  royalostend:{nom:'Royal Ostend',par:[4,5,3,4,4,3,5,3,4,4,3,4,3,5,4,4,3,5]},
+  koksijde:{nom:'Koksijde ter Hille',par:[5,3,4,4,5,4,4,3,4,4,4,5,4,4,3,4,3,5]},
+  luftenberg:{nom:'Linz Luftenberg',par:[4,5,4,3,4,4,3,5,4,4,4,5,3,4,3,4,3,5]},
+  achensee:{nom:'Achensee',par:[4,4,3,5,4,3,4,5,4,5,3,4,3,5,4,4,4,3]},
+  sterngartl:{nom:'SternGartl',par:[4,3,4,3,5,4,4,3,4,5,4,5,3,4,5,3,4,3]},
+  schladming:{nom:'Schladming-Dachstein',par:[4,4,5,3,5,3,4,3,4,4,3,5,4,4,3,5,3,5]},
+  wilderkaiser:{nom:'Wilder Kaiser',par:[4,5,4,4,4,3,4,4,3,5,3,5,4,3,5,3,4,5]},
+  seafordhead:{nom:'Seaford Head',par:[4,4,4,3,5,4,4,4,4,3,4,3,5,4,4,3,4,5]},
+  valelake:{nom:'Vale Resort (Lake)',par:[3,5,3,4,4,5,5,3,4,3,4,4,3,5,4,4,4,5]},
 };
 export const nomParcours=id=>TeeL.apos(PARCOURS[id]?.nom||id);

@@ -1,0 +1,40 @@
+{
+ "parcours": "achensee",
+ "nom": "Golf- und Landclub Achensee",
+ "lieu": "Pertisau (Tyrol), Autriche",
+ "site": "https://www.golfclub-achensee.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25435-achensee-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 282, "yellow": 271, "blue": 218, "red": 199},
+  {"n": 2, "par": 4, "hcp": 5, "white": 354, "yellow": 323, "blue": 323, "red": 294},
+  {"n": 3, "par": 3, "hcp": 13, "white": 148, "yellow": 135, "blue": 117, "red": 89},
+  {"n": 4, "par": 5, "hcp": 1, "white": 514, "yellow": 488, "blue": 454, "red": 427},
+  {"n": 5, "par": 4, "hcp": 11, "white": 357, "yellow": 339, "blue": 302, "red": 287},
+  {"n": 6, "par": 3, "hcp": 15, "white": 183, "yellow": 156, "blue": 149, "red": 131},
+  {"n": 7, "par": 4, "hcp": 7, "white": 406, "yellow": 379, "blue": 351, "red": 332},
+  {"n": 8, "par": 5, "hcp": 9, "white": 508, "yellow": 486, "blue": 465, "red": 427},
+  {"n": 9, "par": 4, "hcp": 3, "white": 363, "yellow": 342, "blue": 320, "red": 300},
+  {"n": 10, "par": 5, "hcp": 12, "white": 457, "yellow": 417, "blue": 389, "red": 363},
+  {"n": 11, "par": 3, "hcp": 14, "white": 183, "yellow": 170, "blue": 141, "red": 130},
+  {"n": 12, "par": 4, "hcp": 4, "white": 428, "yellow": 410, "blue": 385, "red": 363},
+  {"n": 13, "par": 3, "hcp": 18, "white": 151, "yellow": 128, "blue": 128, "red": 111},
+  {"n": 14, "par": 5, "hcp": 10, "white": 491, "yellow": 473, "blue": 434, "red": 434},
+  {"n": 15, "par": 4, "hcp": 8, "white": 382, "yellow": 359, "blue": 343, "red": 321},
+  {"n": 16, "par": 4, "hcp": 2, "white": 352, "yellow": 323, "blue": 304, "red": 283},
+  {"n": 17, "par": 4, "hcp": 6, "white": 358, "yellow": 346, "blue": 335, "red": 315},
+  {"n": 18, "par": 3, "hcp": 16, "white": 188, "yellow": 163, "blue": 163, "red": 136}
+ ]
+}

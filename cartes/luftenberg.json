@@ -1,0 +1,40 @@
+{
+ "parcours": "luftenberg",
+ "nom": "Linzer Golf-Club Luftenberg",
+ "lieu": "Luftenberg (Haute-Autriche), Autriche",
+ "site": "https://www.gclinz-luftenberg.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25363-linzer-luftenberg-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 315, "yellow": 315, "blue": 289, "red": 274},
+  {"n": 2, "par": 5, "hcp": 5, "white": 517, "yellow": 503, "blue": 447, "red": 435},
+  {"n": 3, "par": 4, "hcp": 1, "white": 363, "yellow": 356, "blue": 309, "red": 309},
+  {"n": 4, "par": 3, "hcp": 17, "white": 169, "yellow": 155, "blue": 143, "red": 143},
+  {"n": 5, "par": 4, "hcp": 11, "white": 359, "yellow": 351, "blue": 317, "red": 290},
+  {"n": 6, "par": 4, "hcp": 15, "white": 322, "yellow": 308, "blue": 282, "red": 282},
+  {"n": 7, "par": 3, "hcp": 13, "white": 161, "yellow": 148, "blue": 139, "red": 139},
+  {"n": 8, "par": 5, "hcp": 3, "white": 444, "yellow": 428, "blue": 390, "red": 368},
+  {"n": 9, "par": 4, "hcp": 7, "white": 334, "yellow": 320, "blue": 291, "red": 273},
+  {"n": 10, "par": 4, "hcp": 4, "white": 380, "yellow": 369, "blue": 348, "red": 333},
+  {"n": 11, "par": 4, "hcp": 6, "white": 382, "yellow": 367, "blue": 331, "red": 311},
+  {"n": 12, "par": 5, "hcp": 8, "white": 511, "yellow": 492, "blue": 453, "red": 433},
+  {"n": 13, "par": 3, "hcp": 14, "white": 185, "yellow": 166, "blue": 161, "red": 161},
+  {"n": 14, "par": 4, "hcp": 10, "white": 396, "yellow": 368, "blue": 337, "red": 337},
+  {"n": 15, "par": 3, "hcp": 16, "white": 149, "yellow": 149, "blue": 127, "red": 127},
+  {"n": 16, "par": 4, "hcp": 2, "white": 366, "yellow": 366, "blue": 354, "red": 291},
+  {"n": 17, "par": 3, "hcp": 18, "white": 178, "yellow": 168, "blue": 157, "red": 154},
+  {"n": 18, "par": 5, "hcp": 12, "white": 507, "yellow": 498, "blue": 429, "red": 410}
+ ]
+}

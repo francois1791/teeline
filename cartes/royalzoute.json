@@ -1,0 +1,40 @@
+{
+ "parcours": "royalzoute",
+ "nom": "Royal Zoute Golf Club (Championship)",
+ "lieu": "Knokke (Flandre-Occidentale), Belgique",
+ "site": "http://www.rzgc.be",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23718-royal-zoute-golf-club-the-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 396, "yellow": 377, "blue": 342, "red": 333},
+  {"n": 2, "par": 4, "hcp": 11, "white": 358, "yellow": 340, "blue": 297, "red": 271},
+  {"n": 3, "par": 3, "hcp": 17, "white": 135, "yellow": 122, "blue": 107, "red": 100},
+  {"n": 4, "par": 4, "hcp": 9, "white": 355, "yellow": 340, "blue": 309, "red": 301},
+  {"n": 5, "par": 5, "hcp": 15, "white": 435, "yellow": 415, "blue": 371, "red": 341},
+  {"n": 6, "par": 4, "hcp": 1, "white": 373, "yellow": 363, "blue": 344, "red": 290},
+  {"n": 7, "par": 4, "hcp": 7, "white": 346, "yellow": 320, "blue": 305, "red": 285},
+  {"n": 8, "par": 3, "hcp": 13, "white": 186, "yellow": 160, "blue": 139, "red": 120},
+  {"n": 9, "par": 4, "hcp": 5, "white": 389, "yellow": 367, "blue": 311, "red": 271},
+  {"n": 10, "par": 4, "hcp": 8, "white": 350, "yellow": 338, "blue": 304, "red": 274},
+  {"n": 11, "par": 3, "hcp": 16, "white": 160, "yellow": 151, "blue": 129, "red": 119},
+  {"n": 12, "par": 5, "hcp": 18, "white": 482, "yellow": 470, "blue": 427, "red": 367},
+  {"n": 13, "par": 4, "hcp": 2, "white": 433, "yellow": 409, "blue": 350, "red": 303},
+  {"n": 14, "par": 4, "hcp": 6, "white": 337, "yellow": 322, "blue": 300, "red": 270},
+  {"n": 15, "par": 5, "hcp": 12, "white": 461, "yellow": 431, "blue": 377, "red": 340},
+  {"n": 16, "par": 3, "hcp": 14, "white": 165, "yellow": 145, "blue": 121, "red": 105},
+  {"n": 17, "par": 5, "hcp": 10, "white": 501, "yellow": 465, "blue": 430, "red": 393},
+  {"n": 18, "par": 4, "hcp": 4, "white": 379, "yellow": 345, "blue": 322, "red": 312}
+ ]
+}
