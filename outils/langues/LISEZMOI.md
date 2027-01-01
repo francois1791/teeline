@@ -60,12 +60,14 @@ Règles :
 - Les balises fixes de `index.html` (textes, `aria-label`, `placeholder`, `title`, `alt`) s'écrivent en français,
   sans rien autour : `TeeL.page()` les traduit au démarrage. `translate="no"` met une balise à l'abri (le logo),
   `data-tc="sens"` donne le sens d'un mot qui en a plusieurs.
-- La table des parcours (`COURSES`) reste en français brut, dans toutes les langues : c'est avec elle que le code
+- La liste des golfs (`catalogue.json`, `COURSES` dans le code) reste en français brut, dans toutes les langues : c'est avec elle que le code
   range, compare et cherche (zone, région, pays, « 18 trous »). Ce qui s'affiche se traduit là où ça s'affiche :
   `TeeL.nom(c.zone)` pour un nom de lieu (« Île Maurice » → « Mauritius » ; seuls les noms de la liste `lieux`
   du fichier de langue changent), `TeeL.sous(c.sub)` pour le sous-titre (« 18 trous » → « 18 holes »). Les noms
   de golfs et de villes ne se traduisent pas. Les notes « Sources » sont traduites par `TeeL.parcours` avec des
-  modèles de phrase (`motifs` à la fin du fichier de langue) : garder les tournures de `outils/parcours/nouveau.py`.
+  modèles de phrase (`motifs` à la fin du fichier de langue) : garder les tournures de `outils/parcours/brancher.py`.
+  Après une traduction de note ou de lieu ajoutée ici : `node outils/catalogue.mjs`. La liste emporte ces traductions avec elle, pour les
+  apps déjà installées.
 
 ## Les outils
 

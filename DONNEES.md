@@ -44,10 +44,11 @@ Chaque fichier `data*.json` rappelle ses propres sources dans son champ `src`. D
 
 ## Pour ajouter un parcours
 
-1. Garder la mention des sources dans le champ `src` du fichier de données et dans les `notes` du parcours (`COURSES`, dans `index.html`).
-2. Si le parcours a d'autres sources que OpenStreetMap et l'IGN, donner sa ligne de crédit dans `COURSES` (champ `cr`).
+1. Garder la mention des sources dans le champ `src` du fichier de données et dans les `notes` du parcours (`catalogue.json`, écrit par `outils/parcours/brancher.py` d'après la fiche).
+2. Si le parcours a d'autres sources que OpenStreetMap et l'IGN, donner sa ligne de crédit dans `outils/lidar/sources.py` (champ `cr`).
 3. Noter la carte de score dans `cartes/` avec l'adresse de la page du club et la date du relevé.
 4. Ne pas copier de carte de score depuis un annuaire (GolfPass, 1golf.eu et autres) : demander la carte au club ou la relever sur son site.
 5. Ne pas télécharger d'images Esri par script : regarder la photo et tracer à la main est permis, l'extraction en masse ne l'est pas.
 6. Ajouter le parcours à la table du vent : `python3 outils/parcours/vent_sql.py` écrit la liste à coller dans une nouvelle migration (voir `supabase/LISEZMOI.md`).
 7. Faire sa petite carte, celle que l'accueil trace : `python3 outils/parcours/petite_carte.py <id>` écrit `lidar/<id>/trace.json`. À refaire quand ses fairways, ses greens, son eau ou ses lignes de jeu changent.
+8. Mettre la liste des golfs au propre, puis la vérifier : `node outils/catalogue.mjs`, `node outils/catalogue.mjs --controle`. Une fois `catalogue.json` en ligne, le golf est chez tous les joueurs, sans nouvelle version de l'app. Même chose après la correction d'un parcours.

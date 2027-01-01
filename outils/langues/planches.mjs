@@ -227,8 +227,7 @@ const autres = LANGUES.filter(l => l !== 'fr');
 const morceaux = t => t.split(/\s[·:–—]\s|[,:]\s|\s?[«»“”()]\s?/).map(m => m.replace(/[\d±+−.,%/]+/g, ' ').replace(/\s+/g, ' ').trim()).filter(m => /[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2}/.test(m));
 const PAREILS = new Set(), pareil = v => { PAREILS.add(v.trim().toLowerCase()); for (const m of morceaux(v)) PAREILS.add(m.toLowerCase()); };
 try { for (const l of fs.readFileSync(new URL('./planches-pareils.txt', import.meta.url), 'utf8').split('\n')) if (l.trim() && !l.startsWith('#')) pareil(l); } catch (e) {}
-for (const src of [INDEX, fs.readFileSync(path.join(DEPOT, 'beta', 'parcours.js'), 'utf8')])
-  for (const m of src.matchAll(/\b(?:short|name|full|zone|sub|nom):(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) for (const x of (m[1] ?? m[2]).replace(/\\(.)/g, '$1').split(' · ')) pareil(x);
+for (const c of Object.values(JSON.parse(fs.readFileSync(path.join(DEPOT, 'catalogue.json'), 'utf8')).parcours)) for (const k of ['short', 'name', 'full', 'zone', 'sub']) for (const x of c[k].split(' · ')) pareil(x);
 { const f = fauxServeur({ maintenant: MAINTENANT, golfs: GOLFS }); for (const t of Object.values(f.T)) for (const r of t) for (const v of Object.values(r)) if (typeof v === 'string' && /[A-Za-zÀ-ÿ]{2}/.test(v) && !/^\d{4}-\d\d-\d\dT/.test(v)) pareil(v); }
 // ce que le dictionnaire de la langue sait écrire : un texte de l'écran fait de ces morceaux est bien dans la langue, même s'il s'écrit comme en français (« Birdie », « Distance »)
 function ecrits(lg) { if (!ecrits[lg]) { const s = new Set(); try { const D = chargerLangue(path.join(DEPOT, 'beta'), lg).__dico?.textes || {};

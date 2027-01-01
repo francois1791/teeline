@@ -9,7 +9,7 @@
   3. repères        rattacher_reperes.py, quand OpenStreetMap a des repères de départ par couleur
   4. contour        elargir_contour.py : tous les trous dans la carte
   5. relief         fetch_lidar.py (MNT et MNH LiDAR HD de l'IGN, gardés dans l'atelier) puis prep_carte.py -> lidar/<id>/
-  6. branchement    brancher.py : le parcours entre dans la bêta (COURSES, tailles, parcours.js, statistiques.js, vip.js)
+  6. branchement    brancher.py : le parcours entre dans la liste des golfs (catalogue.json)
 
 --provisoire : pas encore de carte de score. Le par vient d'OpenStreetMap ou de la longueur du trou, les longueurs sont celles
 des lignes de jeu. Sert à préparer le tracé et le relief en attendant la carte du club ; rien n'est branché dans l'app.
@@ -103,7 +103,7 @@ def main():
             import prep_carte
             prep_carte.build(data, cid, f'{RAC}/lidar/{cid}')
     if not prov and '--sans-brancher' not in a:
-        etape('6. branchement dans la bêta')
+        etape('6. branchement dans la liste des golfs')
         subprocess.run([sys.executable, f'{ICI}/brancher.py', cid], check=True)
 
 

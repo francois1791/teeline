@@ -89,6 +89,8 @@ const css=()=>{const voir=L=>{for(const r of L||[]){if(r.cssRules)voir(r.cssRule
     if(k&&LETTRES.test(k)){const t=mot(k,null);if(t!=null)r.style.content=JSON.stringify(t);}}};
   for(const f of document.styleSheets){try{voir(f.cssRules);}catch(e){}}};
 
+const lisMotifs=L=>L.map(([fr,t])=>({re:new RegExp('^'+fr.split(/\{\d+\}/).map(echap).join('(.+?)')+'$'),t}));
+
 window.TeeL={
   get langue(){return lg;},                                  // 'fr', ou la langue chargée
   choisie,                                                   // vrai : la langue vient d'un choix du joueur ; faux : elle suit le téléphone
@@ -101,7 +103,7 @@ window.TeeL={
   // appelé par le fichier de langue : textes = { 'français': 'traduction' }, notes = { motifs:[[français, traduction]], mots:{}, lieux:{}, date:'', majuscules:true }
   dico(code,textes,notes){if(code!==voulue||D||!LANGUES[code])return;
     D=textes;lg=code;regle=new Intl.PluralRules(LANGUES[code]);SEP=(1.5).toLocaleString(LANGUES[code]).charAt(1);
-    N=notes||{};N.re=(N.motifs||[]).map(([fr,t])=>({re:new RegExp('^'+fr.split(/\{\d+\}/).map(echap).join('(.+?)')+'$'),t}));
+    N=notes||{};N.re=lisMotifs(N.motifs||[]);
     document.documentElement.lang=code;},
   // traduit, une fois, les textes fixes de la page : chaque texte entre deux balises et les attributs lus par le joueur.
   // data-tc="sens" sur une balise donne le sens d'un mot qui en a plusieurs ; translate="no" met une balise à l'abri.
@@ -126,6 +128,10 @@ window.TeeL={
   parcours(C){
     for(const id in C){const c=C[id];if(c.notes)c.notes=c.notes.map(note);for(const k of ['name','short','full','sub'])if(c[k])c[k]=apos(c[k]);}
     return C;},
+  // les notes et les lieux traduits que la liste des golfs apporte avec elle (catalogue.json) : un golf ajouté après la sortie de cette version de l'app
+  // est traduit aussi. x = { textes:{}, motifs:[], mots:{}, lieux:{}, date:'' }
+  completer(x){if(!D||!x)return;Object.assign(D,x.textes);N.mots={...N.mots,...x.mots};N.lieux={...N.lieux,...x.lieux};if(x.date)N.date=x.date;
+    if(x.motifs)N.re=[...lisMotifs(x.motifs),...N.re];},
   // un nom de lieu de la table (pays, région, département) dans la langue du joueur : « Île Maurice » → « Mauritius ».
   // La plupart ne changent pas : seuls ceux de la liste « lieux » du fichier de langue sont traduits. Les noms de golfs et de villes restent.
   nom:s=>{const t=N&&N.lieux?N.lieux[s]:null;return apos(typeof t==='string'?t:s);},
