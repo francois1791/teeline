@@ -1,0 +1,40 @@
+{
+ "parcours": "sterngartl",
+ "nom": "Golfclub SternGartl",
+ "lieu": "Oberneukirchen (Haute-Autriche), Autriche",
+ "site": "https://www.golf-sterngartl.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25361-sterngartl-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 366, "yellow": 332, "blue": 332, "red": 310},
+  {"n": 2, "par": 3, "hcp": 17, "white": 132, "yellow": 127, "blue": 121, "red": 116},
+  {"n": 3, "par": 4, "hcp": 7, "white": 293, "yellow": 286, "blue": 286, "red": 254},
+  {"n": 4, "par": 3, "hcp": 11, "white": 181, "yellow": 166, "blue": 166, "red": 152},
+  {"n": 5, "par": 5, "hcp": 1, "white": 556, "yellow": 524, "blue": 465, "red": 458},
+  {"n": 6, "par": 4, "hcp": 9, "white": 344, "yellow": 344, "blue": 304, "red": 298},
+  {"n": 7, "par": 4, "hcp": 3, "white": 384, "yellow": 373, "blue": 334, "red": 324},
+  {"n": 8, "par": 3, "hcp": 15, "white": 149, "yellow": 142, "blue": 142, "red": 121},
+  {"n": 9, "par": 4, "hcp": 13, "white": 306, "yellow": 296, "blue": 262, "red": 262},
+  {"n": 10, "par": 5, "hcp": 8, "white": 478, "yellow": 465, "blue": 452, "red": 415},
+  {"n": 11, "par": 4, "hcp": 6, "white": 367, "yellow": 322, "blue": 276, "red": 276},
+  {"n": 12, "par": 5, "hcp": 4, "white": 481, "yellow": 441, "blue": 370, "red": 360},
+  {"n": 13, "par": 3, "hcp": 12, "white": 175, "yellow": 143, "blue": 138, "red": 130},
+  {"n": 14, "par": 4, "hcp": 2, "white": 382, "yellow": 369, "blue": 369, "red": 337},
+  {"n": 15, "par": 5, "hcp": 10, "white": 436, "yellow": 426, "blue": 426, "red": 391},
+  {"n": 16, "par": 3, "hcp": 14, "white": 219, "yellow": 173, "blue": 173, "red": 150},
+  {"n": 17, "par": 4, "hcp": 16, "white": 345, "yellow": 335, "blue": 335, "red": 288},
+  {"n": 18, "par": 3, "hcp": 18, "white": 141, "yellow": 141, "blue": 125, "red": 125}
+ ]
+}

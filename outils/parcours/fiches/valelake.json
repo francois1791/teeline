@@ -1,0 +1,40 @@
+{
+ "id": "valelake",
+ "nom": "Vale Resort",
+ "parcours": "Lake",
+ "club_court": "Vale Resort",
+ "court": "Vale Resort (Lake)",
+ "ville": "Hensol",
+ "zone": "Vale of Glamorgan",
+ "pays": "Pays de Galles",
+ "region": "Galles du Sud",
+ "cle": "golfValelake",
+ "osm": {
+  "fichier": "vale-resort-w181286665.osm",
+  "way": "181286665"
+ },
+ "trous": {
+  "1": "984710717",
+  "2": "985568381",
+  "3": "985575628",
+  "4": "987003617",
+  "5": "987005461",
+  "6": "987009557",
+  "7": "987013293",
+  "8": "987013305",
+  "9": "987201962",
+  "10": "987201971",
+  "11": "987205000",
+  "12": "987201953",
+  "13": "987208294",
+  "14": "987212022",
+  "15": "987215263",
+  "16": "987218908",
+  "17": "987218920",
+  "18": "987220248"
+ },
+ "relief": "ga",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+441443667899"
+}

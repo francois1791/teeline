@@ -1,0 +1,40 @@
+{
+ "parcours": "wilderkaiser",
+ "nom": "Golfclub Wilder Kaiser (Wilder Kaiser-Ellmau)",
+ "lieu": "Ellmau (Tyrol), Autriche",
+ "site": "https://www.wilder-kaiser.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25467-wilder-golf-club-the-kaiser-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 275, "yellow": 261, "blue": 242, "red": 226},
+  {"n": 2, "par": 5, "hcp": 13, "white": 504, "yellow": 484, "blue": 457, "red": 442},
+  {"n": 3, "par": 4, "hcp": 1, "white": 396, "yellow": 367, "blue": 323, "red": 302},
+  {"n": 4, "par": 4, "hcp": 9, "white": 368, "yellow": 343, "blue": 328, "red": 297},
+  {"n": 5, "par": 4, "hcp": 3, "white": 405, "yellow": 391, "blue": 358, "red": 346},
+  {"n": 6, "par": 3, "hcp": 17, "white": 150, "yellow": 144, "blue": 126, "red": 122},
+  {"n": 7, "par": 4, "hcp": 7, "white": 353, "yellow": 345, "blue": 327, "red": 322},
+  {"n": 8, "par": 4, "hcp": 5, "white": 358, "yellow": 346, "blue": 335, "red": 319},
+  {"n": 9, "par": 3, "hcp": 11, "white": 173, "yellow": 161, "blue": 150, "red": 137},
+  {"n": 10, "par": 5, "hcp": 4, "white": 520, "yellow": 500, "blue": 476, "red": 454},
+  {"n": 11, "par": 3, "hcp": 16, "white": 154, "yellow": 140, "blue": 128, "red": 117},
+  {"n": 12, "par": 5, "hcp": 14, "white": 453, "yellow": 439, "blue": 395, "red": 384},
+  {"n": 13, "par": 4, "hcp": 8, "white": 373, "yellow": 357, "blue": 318, "red": 310},
+  {"n": 14, "par": 3, "hcp": 10, "white": 178, "yellow": 166, "blue": 155, "red": 143},
+  {"n": 15, "par": 5, "hcp": 12, "white": 444, "yellow": 434, "blue": 408, "red": 396},
+  {"n": 16, "par": 3, "hcp": 18, "white": 126, "yellow": 126, "blue": 108, "red": 108},
+  {"n": 17, "par": 4, "hcp": 6, "white": 364, "yellow": 333, "blue": 305, "red": 297},
+  {"n": 18, "par": 5, "hcp": 2, "white": 510, "yellow": 490, "blue": 461, "red": 445}
+ ]
+}

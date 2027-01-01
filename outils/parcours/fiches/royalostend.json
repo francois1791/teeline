@@ -1,0 +1,39 @@
+{
+ "id": "royalostend",
+ "nom": "Royal Ostend Golf Club",
+ "club_court": "Royal Ostend",
+ "court": "Royal Ostend",
+ "ville": "De Haan",
+ "zone": "Flandre-Occidentale",
+ "pays": "Belgique",
+ "region": "Flandre-Occidentale",
+ "cle": "golfRoyalostend",
+ "osm": {
+  "fichier": "royalostend-r9426552.osm",
+  "rel": "9426552"
+ },
+ "trous": {
+  "1": "217532112",
+  "2": "217532114",
+  "3": "217532126",
+  "4": "217532117",
+  "5": "217532107",
+  "6": "217532125",
+  "7": "217532110",
+  "8": "217532115",
+  "9": "217532118",
+  "10": "217532111",
+  "11": "217532120",
+  "12": "217532119",
+  "13": "217532113",
+  "14": "217532116",
+  "15": "217532121",
+  "16": "217532109",
+  "17": "217532122",
+  "18": "217532124"
+ },
+ "relief": "vl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+3259233283"
+}

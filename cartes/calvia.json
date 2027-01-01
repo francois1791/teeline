@@ -1,0 +1,40 @@
+{
+ "parcours": "calvia",
+ "nom": "T Golf Calvià",
+ "lieu": "Calvià (Majorque), Espagne",
+ "site": "http://www.t-golf.club/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23283-t-golf-calvia/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 401, "yellow": 379, "blue": 352, "red": 325},
+  {"n": 2, "par": 5, "hcp": 7, "white": 557, "yellow": 513, "blue": 482, "red": 425},
+  {"n": 3, "par": 4, "hcp": 1, "white": 397, "yellow": 376, "blue": 349, "red": 338},
+  {"n": 4, "par": 4, "hcp": 5, "white": 365, "yellow": 355, "blue": 337, "red": 314},
+  {"n": 5, "par": 5, "hcp": 13, "white": 438, "yellow": 413, "blue": 385, "red": 354},
+  {"n": 6, "par": 3, "hcp": 15, "white": 172, "yellow": 151, "blue": 130, "red": 114},
+  {"n": 7, "par": 4, "hcp": 3, "white": 325, "yellow": 299, "blue": 290, "red": 270},
+  {"n": 8, "par": 4, "hcp": 9, "white": 373, "yellow": 350, "blue": 324, "red": 308},
+  {"n": 9, "par": 3, "hcp": 11, "white": 184, "yellow": 175, "blue": 156, "red": 142},
+  {"n": 10, "par": 4, "hcp": 2, "white": 432, "yellow": 403, "blue": 366, "red": 340},
+  {"n": 11, "par": 5, "hcp": 6, "white": 508, "yellow": 488, "blue": 468, "red": 448},
+  {"n": 12, "par": 3, "hcp": 10, "white": 209, "yellow": 194, "blue": 146, "red": 135},
+  {"n": 13, "par": 4, "hcp": 14, "white": 371, "yellow": 364, "blue": 331, "red": 312},
+  {"n": 14, "par": 4, "hcp": 16, "white": 334, "yellow": 320, "blue": 300, "red": 280},
+  {"n": 15, "par": 3, "hcp": 18, "white": 154, "yellow": 137, "blue": 100, "red": 85},
+  {"n": 16, "par": 4, "hcp": 4, "white": 347, "yellow": 323, "blue": 303, "red": 285},
+  {"n": 17, "par": 4, "hcp": 8, "white": 373, "yellow": 358, "blue": 338, "red": 318},
+  {"n": 18, "par": 5, "hcp": 12, "white": 510, "yellow": 482, "blue": 463, "red": 402}
+ ]
+}

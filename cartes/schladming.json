@@ -1,0 +1,40 @@
+{
+ "parcours": "schladming",
+ "nom": "Golfclub Schladming-Dachstein",
+ "lieu": "Haus im Ennstal (Styrie), Autriche",
+ "site": "https://www.schladming-golf.at/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/25418-dachstein-tauern-golf-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 312, "yellow": 292, "blue": 249, "red": 238},
+  {"n": 2, "par": 4, "hcp": 16, "white": 270, "yellow": 270, "blue": 247, "red": 239},
+  {"n": 3, "par": 5, "hcp": 10, "white": 455, "yellow": 438, "blue": 427, "red": 410},
+  {"n": 4, "par": 3, "hcp": 18, "white": 161, "yellow": 142, "blue": 124, "red": 115},
+  {"n": 5, "par": 5, "hcp": 4, "white": 489, "yellow": 481, "blue": 458, "red": 446},
+  {"n": 6, "par": 3, "hcp": 14, "white": 139, "yellow": 127, "blue": 103, "red": 93},
+  {"n": 7, "par": 4, "hcp": 6, "white": 375, "yellow": 354, "blue": 341, "red": 321},
+  {"n": 8, "par": 3, "hcp": 12, "white": 195, "yellow": 171, "blue": 158, "red": 140},
+  {"n": 9, "par": 4, "hcp": 2, "white": 405, "yellow": 381, "blue": 333, "red": 275},
+  {"n": 10, "par": 4, "hcp": 5, "white": 384, "yellow": 355, "blue": 340, "red": 318},
+  {"n": 11, "par": 3, "hcp": 17, "white": 140, "yellow": 132, "blue": 119, "red": 111},
+  {"n": 12, "par": 5, "hcp": 7, "white": 517, "yellow": 477, "blue": 446, "red": 385},
+  {"n": 13, "par": 4, "hcp": 13, "white": 325, "yellow": 311, "blue": 303, "red": 292},
+  {"n": 14, "par": 4, "hcp": 3, "white": 381, "yellow": 357, "blue": 327, "red": 309},
+  {"n": 15, "par": 3, "hcp": 9, "white": 186, "yellow": 161, "blue": 133, "red": 102},
+  {"n": 16, "par": 5, "hcp": 11, "white": 479, "yellow": 458, "blue": 441, "red": 417},
+  {"n": 17, "par": 3, "hcp": 15, "white": 171, "yellow": 165, "blue": 143, "red": 116},
+  {"n": 18, "par": 5, "hcp": 1, "white": 504, "yellow": 461, "blue": 414, "red": 404}
+ ]
+}

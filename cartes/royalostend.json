@@ -1,0 +1,40 @@
+{
+ "parcours": "royalostend",
+ "nom": "Royal Ostend Golf Club",
+ "lieu": "De Haan (Flandre-Occidentale), Belgique",
+ "site": "http://www.royalostendgolfclub.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23722-royal-ostend-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 286, "yellow": 274, "blue": 258, "red": 251},
+  {"n": 2, "par": 5, "hcp": 5, "white": 449, "yellow": 419, "blue": 393, "red": 375},
+  {"n": 3, "par": 3, "hcp": 7, "white": 208, "yellow": 184, "blue": 161, "red": 143},
+  {"n": 4, "par": 4, "hcp": 9, "white": 335, "yellow": 318, "blue": 291, "red": 285},
+  {"n": 5, "par": 4, "hcp": 1, "white": 397, "yellow": 370, "blue": 331, "red": 315},
+  {"n": 6, "par": 3, "hcp": 17, "white": 133, "yellow": 128, "blue": 123, "red": 119},
+  {"n": 7, "par": 5, "hcp": 3, "white": 473, "yellow": 446, "blue": 423, "red": 388},
+  {"n": 8, "par": 3, "hcp": 13, "white": 150, "yellow": 131, "blue": 131, "red": 120},
+  {"n": 9, "par": 4, "hcp": 11, "white": 378, "yellow": 368, "blue": 338, "red": 313},
+  {"n": 10, "par": 4, "hcp": 2, "white": 398, "yellow": 379, "blue": 340, "red": 327},
+  {"n": 11, "par": 3, "hcp": 16, "white": 139, "yellow": 134, "blue": 123, "red": 117},
+  {"n": 12, "par": 4, "hcp": 12, "white": 299, "yellow": 289, "blue": 261, "red": 252},
+  {"n": 13, "par": 3, "hcp": 4, "white": 161, "yellow": 150, "blue": 134, "red": 131},
+  {"n": 14, "par": 5, "hcp": 8, "white": 446, "yellow": 424, "blue": 405, "red": 391},
+  {"n": 15, "par": 4, "hcp": 18, "white": 253, "yellow": 248, "blue": 235, "red": 227},
+  {"n": 16, "par": 4, "hcp": 6, "white": 329, "yellow": 312, "blue": 297, "red": 286},
+  {"n": 17, "par": 3, "hcp": 14, "white": 191, "yellow": 182, "blue": 178, "red": 126},
+  {"n": 18, "par": 5, "hcp": 10, "white": 507, "yellow": 463, "blue": 432, "red": 412}
+ ]
+}
