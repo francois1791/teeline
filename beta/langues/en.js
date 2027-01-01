@@ -178,6 +178,8 @@ TeeL.dico('en', {
 'Enregistrer quand même': 'Save anyway',
 'Une balle est déjà enregistrée ici.': 'A ball is already recorded here.',
 'Connexion perdue. Ta partie est gardée.': 'You were signed out. Your round is saved.',
+'Ta partie reprend au trou {0}.': 'Your round picks up at hole {0}.',
+'Cette partie est déjà terminée. Elle est dans tes statistiques.': 'This round is already finished. It is in your statistics.',
 'Me reconnecter': 'Sign in again',
 'Une partie gardée attend ta reconnexion (trou {0}, {n} coup). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.|Une partie gardée attend ta reconnexion (trou {0}, {n} coups). La remplacer par une nouvelle partie ? Tu ne pourras plus la reprendre.': ['A saved round is waiting for you to sign in again (hole {0}, {n} shot). Replace it with a new round? You won’t be able to resume it.', 'A saved round is waiting for you to sign in again (hole {0}, {n} shots). Replace it with a new round? You won’t be able to resume it.'],
 'Ajouter quand même': 'Add anyway',

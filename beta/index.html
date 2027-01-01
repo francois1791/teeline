@@ -1592,7 +1592,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,monSac,profilLocal,peutChoisirClub} from './clubs.js';
-import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite} from './parties.js';
+import {ranger,retirer,joueurConnecte,lirePartie,partieVisible,commencee,finieSeule,garderInvite,oublierInvite,SORTE} from './parties.js';
 import {ON as COMPTES,aAccueillir,bienvenue} from './compte.js';
 import {lance,lancement,quitter,quittee,position,garderPosition,demandee} from './ouverture.js'; // ce qui ne vaut que le temps d'une ouverture
 import {DOUX,calme,attends,sortir,rentrer,fleche,ouvrirPage,fermerPage,bout,LOGO,PETITE,RENTRE} from './fil.js'; // les gestes le long du trait
@@ -3557,7 +3557,7 @@ function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEven
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis l'espace membre : lecture seule, rien n'est enregistré
-const load=()=>lirePartie(KEY);
+const load=()=>{const g=lirePartie(KEY);if(g&&g.ll){for(const n in g.shots)for(const e of g.shots[n])[e[0],e[1]]=toLocal(e[0],e[1]);delete g.ll;try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}return g;}; // ll : partie reprise du serveur (parties.js, duServeur)
 const save=()=>{if(REV)return;if(G){G.vu=Date.now();const f=G.fin;G.fin=allDone()?(f||Date.now()):null;if(G.fin&&!f)quitter(); // terminée : l'accueil ne propose plus « Jouer » avant la prochaine ouverture (ouverture.js)
   if(!G.owner&&!G.mj){if(!G.fin)oublierInvite(G.id);else{const b=build();if(b)garderInvite(b[0],b[1],G.rendu);}}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite ; rouverte, sa copie s'en va
   // sans aucun coup, la partie n'est pas gardée (27 déc.) : elle ne vit que dans la mémoire de l'onglet, pour revenir si la page se recharge (reprise). Son seul coup annulé, elle quitte aussi le compte.
@@ -3614,6 +3614,11 @@ function majReprendre(){if(REV)return;suivre();
     return;}
   if(mode==='menu'){G=load();verser();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();direPerdu();});
+/* La même partie a continué sur un autre téléphone (parties.js, autreVersion) : celle d'ici vient d'être remplacée par la plus récente, ou a changé de numéro pour garder les deux. */
+addEventListener('tee:partie',({detail:d})=>{if(REV||!G||G.id!==d.id)return;if(d.nouveau){G.id=d.nouveau;return;}
+  if(mode==='menu'){majReprendre();return;}if(mode!=='game')return;
+  if(d.finie){G=null;sheet.hidden=sortieEl.hidden=true;showMenu();toast(tt('Cette partie est déjà terminée. Elle est dans tes statistiques.'));return;}
+  G=load();if(MES.on)mesCloseNow();showHole();if(!sheet.hidden)renderScore();toast(tt('Ta partie reprend au trou {0}.',curHole()));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(mode==='menu')majReprendre();else suivre();});
 addEventListener('storage',e=>{if(e.key!==KEY||REV)return;if(mode==='menu')majReprendre();
   else if(e.newValue===null){if(mode==='game'&&G){G=null;showMenu();}}else suivre();}); // null : la partie a été quittée dans l'autre fenêtre
@@ -4685,10 +4690,9 @@ function meRingPos(){let on=!reduce&&!TR.fd&&player.visible&&ring.visible&&avata
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
 function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));});}
-const KINDOF={coup:'',trou:'',penalite:'p',perdu:'x',drop:'d',originale:'q',provisoire:'v'};
 function enterReview(r){const shots={},done={},strokes={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){
-    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),KINDOF[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;}
+    (shots[c.trou]=shots[c.trou]||[]).push([...toLocal(c.lon,c.lat),SORTE[c.genre]||'',c.club||null]);if(c.genre==='trou')done[c.trou]=true;}
   for(const n in shots){const k=shots[n].filter(e=>KIND(e)!=='d').length;if(k)strokes[n]=k;}
   const start=r.trou_debut||1,o=Array.from({length:NH},(_,i)=>(start-1+i)%NH+1);
   REV={id:r.id,quand:new Date(r.debut).toLocaleDateString(TeeL.loc,{day:'numeric',month:'short'})};
