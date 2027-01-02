@@ -34,6 +34,7 @@
  "pays": "Espagne",
  "region": "Andalousie",
  "relief": "es",
+ "arbres": "chm",
  "hors_contour": true,
  "borner_departs": true
 }

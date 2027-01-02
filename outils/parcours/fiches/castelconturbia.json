@@ -325,6 +325,7 @@
  },
  "trous": {},
  "relief": "itpi",
+ "arbres": "chm",
  "borner_departs": true,
  "contour_trous": 75
 }
