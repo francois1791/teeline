@@ -1,0 +1,40 @@
+{
+ "parcours": "kscnorth",
+ "nom": "Jockey Club Kau Sai Chau (North Course)",
+ "lieu": "Sai Kung (Hong Kong), Hong Kong",
+ "site": "https://www.kscgolf.org.hk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/21876-the-jockey-clubs-kau-sai-chau-public-course-north-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "blue",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "blue": 512, "white": 478, "yellow": 457, "red": 384},
+  {"n": 2, "par": 4, "hcp": 11, "blue": 333, "white": 306, "yellow": 280, "red": 280},
+  {"n": 3, "par": 3, "hcp": 9, "blue": 159, "white": 152, "yellow": 139, "red": 120},
+  {"n": 4, "par": 4, "hcp": 3, "blue": 367, "white": 347, "yellow": 331, "red": 331},
+  {"n": 5, "par": 4, "hcp": 13, "blue": 318, "white": 302, "yellow": 297, "red": 246},
+  {"n": 6, "par": 4, "hcp": 15, "blue": 309, "white": 290, "yellow": 269, "red": 247},
+  {"n": 7, "par": 3, "hcp": 17, "blue": 135, "white": 131, "yellow": 113, "red": 104},
+  {"n": 8, "par": 5, "hcp": 7, "blue": 519, "white": 495, "yellow": 467, "red": 388},
+  {"n": 9, "par": 4, "hcp": 1, "blue": 424, "white": 413, "yellow": 358, "red": 356},
+  {"n": 10, "par": 4, "hcp": 4, "blue": 422, "white": 411, "yellow": 399, "red": 399},
+  {"n": 11, "par": 3, "hcp": 12, "blue": 192, "white": 152, "yellow": 129, "red": 115},
+  {"n": 12, "par": 5, "hcp": 2, "blue": 476, "white": 465, "yellow": 444, "red": 426},
+  {"n": 13, "par": 4, "hcp": 18, "blue": 282, "white": 277, "yellow": 268, "red": 192},
+  {"n": 14, "par": 3, "hcp": 6, "blue": 187, "white": 154, "yellow": 149, "red": 113},
+  {"n": 15, "par": 4, "hcp": 14, "blue": 315, "white": 315, "yellow": 302, "red": 284},
+  {"n": 16, "par": 4, "hcp": 16, "blue": 282, "white": 282, "yellow": 261, "red": 229},
+  {"n": 17, "par": 5, "hcp": 8, "blue": 521, "white": 504, "yellow": 502, "red": 439},
+  {"n": 18, "par": 4, "hcp": 10, "blue": 390, "white": 341, "yellow": 326, "red": 298}
+ ]
+}

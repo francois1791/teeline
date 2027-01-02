@@ -1,0 +1,40 @@
+{
+ "parcours": "saintfrancois",
+ "nom": "Golf International de Saint-François",
+ "lieu": "Saint-François (Guadeloupe), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22273-golf-international-of-saint-francois/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 12, "white": 499, "yellow": 478, "blue": 455, "red": 433},
+  {"n": 2, "par": 3, "hcp": 17, "white": 152, "yellow": 130, "blue": 113, "red": 90},
+  {"n": 3, "par": 4, "hcp": 1, "white": 356, "yellow": 335, "blue": 314, "red": 293},
+  {"n": 4, "par": 4, "hcp": 10, "white": 326, "yellow": 316, "blue": 306, "red": 296},
+  {"n": 5, "par": 3, "hcp": 16, "white": 172, "yellow": 154, "blue": 134, "red": 91},
+  {"n": 6, "par": 5, "hcp": 3, "white": 475, "yellow": 450, "blue": 425, "red": 410},
+  {"n": 7, "par": 4, "hcp": 18, "white": 333, "yellow": 319, "blue": 305, "red": 292},
+  {"n": 8, "par": 3, "hcp": 13, "white": 169, "yellow": 153, "blue": 130, "red": 108},
+  {"n": 9, "par": 4, "hcp": 7, "white": 360, "yellow": 344, "blue": 315, "red": 295},
+  {"n": 10, "par": 4, "hcp": 9, "white": 322, "yellow": 309, "blue": 296, "red": 283},
+  {"n": 11, "par": 3, "hcp": 15, "white": 151, "yellow": 132, "blue": 118, "red": 104},
+  {"n": 12, "par": 5, "hcp": 2, "white": 477, "yellow": 433, "blue": 394, "red": 378},
+  {"n": 13, "par": 4, "hcp": 6, "white": 386, "yellow": 371, "blue": 347, "red": 322},
+  {"n": 14, "par": 4, "hcp": 11, "white": 373, "yellow": 363, "blue": 353, "red": 342},
+  {"n": 15, "par": 4, "hcp": 5, "white": 380, "yellow": 366, "blue": 366, "red": 321},
+  {"n": 16, "par": 3, "hcp": 8, "white": 180, "yellow": 161, "blue": 141, "red": 95},
+  {"n": 17, "par": 5, "hcp": 14, "white": 456, "yellow": 415, "blue": 398, "red": 362},
+  {"n": 18, "par": 4, "hcp": 4, "white": 371, "yellow": 352, "blue": 336, "red": 320}
+ ]
+}

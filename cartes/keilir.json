@@ -1,0 +1,40 @@
+{
+ "parcours": "keilir",
+ "nom": "Golfklúbburinn Keilir (Hvaleyrarvöllur)",
+ "lieu": "Hafnarfjörður (Islande), Islande",
+ "site": "https://www.keilir.is/",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.keilir.is/hvaleyrarvollur/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "white": 516, "yellow": 478, "blue": 464, "red": 439},
+  {"n": 2, "par": 4, "hcp": 4, "white": 343, "yellow": 318, "blue": 313, "red": 247},
+  {"n": 3, "par": 4, "hcp": 12, "white": 259, "yellow": 250, "blue": 250, "red": 205},
+  {"n": 4, "par": 3, "hcp": 16, "white": 154, "yellow": 139, "blue": 128, "red": 118},
+  {"n": 5, "par": 4, "hcp": 2, "white": 411, "yellow": 359, "blue": 282, "red": 282},
+  {"n": 6, "par": 3, "hcp": 18, "white": 139, "yellow": 128, "blue": 118, "red": 110},
+  {"n": 7, "par": 5, "hcp": 14, "white": 466, "yellow": 424, "blue": 415, "red": 358},
+  {"n": 8, "par": 4, "hcp": 10, "white": 346, "yellow": 307, "blue": 293, "red": 281},
+  {"n": 9, "par": 4, "hcp": 6, "white": 398, "yellow": 357, "blue": 330, "red": 267},
+  {"n": 10, "par": 4, "hcp": 17, "white": 310, "yellow": 292, "blue": 277, "red": 241},
+  {"n": 11, "par": 4, "hcp": 9, "white": 421, "yellow": 351, "blue": 328, "red": 274},
+  {"n": 12, "par": 3, "hcp": 11, "white": 190, "yellow": 139, "blue": 127, "red": 108},
+  {"n": 13, "par": 5, "hcp": 3, "white": 447, "yellow": 433, "blue": 420, "red": 348},
+  {"n": 14, "par": 4, "hcp": 15, "white": 329, "yellow": 310, "blue": 276, "red": 276},
+  {"n": 15, "par": 4, "hcp": 5, "white": 398, "yellow": 350, "blue": 340, "red": 288},
+  {"n": 16, "par": 5, "hcp": 1, "white": 557, "yellow": 491, "blue": 461, "red": 417},
+  {"n": 17, "par": 3, "hcp": 13, "white": 187, "yellow": 148, "blue": 120, "red": 107},
+  {"n": 18, "par": 4, "hcp": 7, "white": 430, "yellow": 394, "blue": 358, "red": 346}
+ ]
+}

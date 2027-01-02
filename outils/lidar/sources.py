@@ -16,6 +16,8 @@ IGN = dict(module='fetch_lidar', photo='https://data.geopf.fr/wms-r/wms?SERVICE=
 SOURCES = {
     # France, là où le LiDAR HD n'est pas encore publié : RGE ALTI et modèle de surface de l'IGN, Licence Ouverte 2.0 (déjà aux Crédits).
     'rge': dict(IGN, module='fetch_rge', relief="Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).", court='IGN RGE ALTI'),
+    # Antilles (Guadeloupe, Martinique) : photo de l'IGN, et RGE ALTI 1 m de l'IGN lu chez Mapterhorn (frrgealti1caribbean), Licence Ouverte 2.0.
+    'ant': dict(IGN, module='fetch_mapterhorn', relief="Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).", court='IGN RGE ALTI'),
     # Rhénanie-du-Nord-Westphalie : Geobasis NRW, Datenlizenz Deutschland Zero 2.0 (aucune condition ; la source est citée quand même).
     'nrw': dict(module='fetch_nrw', photo='https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=nw_dop_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                 cr='© OpenStreetMap · Geobasis NRW', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).",
@@ -210,6 +212,15 @@ SOURCES = {
     'dko': dict(module='fetch_danemark', photo='module',
                 cr='© OpenStreetMap · Klimadatastyrelsen · GeoDanmark, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : Danmarks Højdemodel (Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025, CC BY 4.0, données modifiées ; relief à la maille 0,4 m).",
                 court='Danmarks Højdemodel (0,4 m)', nom_photo='photo aérienne de GeoDanmark (2026)'),
+    # Islande : ÍslandsDEM de Náttúrufræðistofnun, maille 10 m, lu chez Mapterhorn. CC BY 4.0. Pas de photo libre sur ces golfs (la mosaïque de 2025 ne couvre que l'est,
+    # vérifié le 2/1/2027) : tracé d'OpenStreetMap seul, contrôlé par les longueurs de la carte de score.
+    'isl': dict(module='fetch_mapterhorn', photo='module', large=True,
+                cr='© OpenStreetMap · Náttúrufræðistofnun, CC BY 4.0', relief="Relief et courbes de niveau : ÍslandsDEM, pentes générales seulement (Náttúrufræðistofnun, CC BY 4.0, données modifiées ; relief à la maille 10 m).",
+                court='ÍslandsDEM (Náttúrufræðistofnun, maille 10 m)', nom_photo='relief ÍslandsDEM (pas de photo libre)'),
+    # Hong Kong : photo du Lands Department et relevé laser 2020 du CEDD, portail CSDI (usage commercial permis si le Gouvernement et le portail sont cités ; conditions lues le 2/1/2027).
+    'hk': dict(module='fetch_hk', photo='tuiles', tuiles='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png', zoom=19,
+               cr='© OpenStreetMap · HKSAR Government, CSDI Portal', relief="Relief, courbes de niveau et talus des bunkers : relevé laser de 2020 du Civil Engineering and Development Department (Government of the Hong Kong SAR, CSDI Portal, data.gov.hk ; données modifiées, maille 0,5 m).",
+               court='CEDD, Government of the Hong Kong SAR, CSDI Portal (LiDAR 2020, 0,5 m)', nom_photo='photo aérienne du Lands Department (Hong Kong)'),
     # Maroc, Samanah : tracé d'après le carnet de parcours de Patrick F. Lacroix (Odobook), accord donné par téléphone à francois le 2/1/2027 ; terrain à plat.
     'odo': dict(module='fetch_plat', photo='module',
                 cr='© OpenStreetMap · Patrick F. Lacroix (Odobook)', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",

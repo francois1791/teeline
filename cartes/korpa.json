@@ -1,0 +1,40 @@
+{
+ "parcours": "korpa",
+ "nom": "Golfklúbbur Reykjavíkur (Korpúlfsstaðir, Sjórinn et Áin)",
+ "lieu": "Reykjavik (Islande), Islande",
+ "site": "https://www.grgolf.is/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/25952-reykjavik-golf-club-korpa-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 10, "white": 495, "yellow": 475, "blue": 398, "red": 393},
+  {"n": 2, "par": 5, "hcp": 14, "white": 479, "yellow": 442, "blue": 403, "red": 403},
+  {"n": 3, "par": 3, "hcp": 4, "white": 200, "yellow": 179, "blue": 161, "red": 161},
+  {"n": 4, "par": 4, "hcp": 6, "white": 404, "yellow": 381, "blue": 345, "red": 329},
+  {"n": 5, "par": 4, "hcp": 8, "white": 350, "yellow": 286, "blue": 276, "red": 265},
+  {"n": 6, "par": 3, "hcp": 18, "white": 136, "yellow": 128, "blue": 118, "red": 102},
+  {"n": 7, "par": 5, "hcp": 16, "white": 430, "yellow": 414, "blue": 393, "red": 354},
+  {"n": 8, "par": 4, "hcp": 2, "white": 370, "yellow": 335, "blue": 313, "red": 276},
+  {"n": 9, "par": 3, "hcp": 12, "white": 170, "yellow": 142, "blue": 142, "red": 107},
+  {"n": 10, "par": 4, "hcp": 15, "white": 311, "yellow": 301, "blue": 281, "red": 266},
+  {"n": 11, "par": 5, "hcp": 7, "white": 457, "yellow": 419, "blue": 408, "red": 342},
+  {"n": 12, "par": 4, "hcp": 5, "white": 345, "yellow": 304, "blue": 288, "red": 277},
+  {"n": 13, "par": 3, "hcp": 11, "white": 128, "yellow": 120, "blue": 112, "red": 105},
+  {"n": 14, "par": 4, "hcp": 3, "white": 377, "yellow": 352, "blue": 247, "red": 233},
+  {"n": 15, "par": 4, "hcp": 1, "white": 383, "yellow": 340, "blue": 291, "red": 268},
+  {"n": 16, "par": 4, "hcp": 13, "white": 421, "yellow": 421, "blue": 395, "red": 365},
+  {"n": 17, "par": 3, "hcp": 17, "white": 176, "yellow": 168, "blue": 161, "red": 161},
+  {"n": 18, "par": 4, "hcp": 9, "white": 371, "yellow": 329, "blue": 299, "red": 286}
+ ]
+}

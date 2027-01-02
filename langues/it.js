@@ -639,6 +639,10 @@ TeeL.dico('it', {
 'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 52, rouges = 46.": "Sul campo, le partenze portano un numero: bianche = 63, gialle = 57, blu = 52, rosse = 46.",
+"Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 53, rouges = 47.": "Sul campo, le partenze portano un numero: bianche = 63, gialle = 57, blu = 53, rosse = 47.",
+"Relief, courbes de niveau et talus des bunkers : relevé laser de 2020 du Civil Engineering and Development Department (Government of the Hong Kong SAR, CSDI Portal, data.gov.hk ; données modifiées, maille 0,5 m).": "Rilievo, curve di livello e scarpate dei bunker: rilievo laser del 2020 del Civil Engineering and Development Department (Government of the Hong Kong SAR, CSDI Portal, data.gov.hk; dati modificati, maglia di 0,5 m).",
+"Relief et courbes de niveau : ÍslandsDEM, pentes générales seulement (Náttúrufræðistofnun, CC BY 4.0, données modifiées ; relief à la maille 10 m).": "Rilievo e curve di livello: ÍslandsDEM, solo le pendenze generali (Náttúrufræðistofnun, CC BY 4.0, dati modificati; rilievo a maglia di 10 m).",
 "Greens, départs, fairways et bunkers de Samanah : d'après le carnet de parcours de Patrick Lacroix (Odobook), posé sur OpenStreetMap, à 10 ou 20 m près.": "Green, tee, fairway e bunker di Samanah: in base alla guida del percorso di Patrick Lacroix (Odobook), posizionata su OpenStreetMap, con una precisione di 10-20 m.",
 "Les départs noirs du golf ne sont pas affichés.": "I tee neri del golf non sono mostrati.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "Sul campo, le partenze portano un numero: bianche = I, gialle = II, blu = III, rosse = IV.",
@@ -1098,6 +1102,10 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "Martinique": "Martinica",
+  "Guadeloupe": "Guadalupa",
+  "Islande": "Islanda",
+  "Hong Kong": "Hong Kong",
   "Marrakech": "Marrakech",
   "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",

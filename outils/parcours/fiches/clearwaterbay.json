@@ -1,0 +1,40 @@
+{
+ "id": "clearwaterbay",
+ "nom": "Clearwater Bay Golf & Country Club",
+ "club_court": "Clearwater Bay",
+ "court": "Clearwater Bay",
+ "ville": "Clearwater Bay",
+ "zone": "Hong Kong",
+ "pays": "Hong Kong",
+ "region": "Hong Kong",
+ "cle": "golfClearwaterbay",
+ "osm": {
+  "fichier": "clearwaterbay-r13239299.osm",
+  "rel": "13239299"
+ },
+ "trous": {
+  "1": "1227247493",
+  "2": "1227247490",
+  "3": "1227247487",
+  "4": "1227247488",
+  "5": "1227247496",
+  "6": "1227253341",
+  "7": "1227253344",
+  "8": "1227247502",
+  "9": "1227253346",
+  "10": "1227253348",
+  "11": "1227253338",
+  "12": "1227253350",
+  "13": "1227253363",
+  "14": "1227253355",
+  "15": "1227253357",
+  "16": "1227253359",
+  "17": "1227253361",
+  "18": "1227253352"
+ },
+ "relief": "hk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+852 2335 3700",
+ "note_carte": "Sur place, les départs orange de cette carte sont noirs."
+}

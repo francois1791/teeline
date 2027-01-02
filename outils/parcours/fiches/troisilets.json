@@ -1,0 +1,39 @@
+{
+ "id": "troisilets",
+ "nom": "Golf de l'Espérance",
+ "club_court": "L'Espérance",
+ "court": "Trois-Îlets",
+ "ville": "Les Trois-Îlets",
+ "zone": "Martinique",
+ "pays": "France",
+ "region": "Martinique",
+ "cle": "golfTroisilets",
+ "osm": {
+  "fichier": "golf-de-lesperance-r9486736.osm",
+  "rel": "9486736"
+ },
+ "trous": {
+  "1": "548977214",
+  "2": "548977206",
+  "3": "548977201",
+  "4": "548977197",
+  "5": "548977188",
+  "6": "548977175",
+  "7": "548977154",
+  "8": "549148893",
+  "9": "549148890",
+  "10": "549148888",
+  "11": "549148886",
+  "12": "549148884",
+  "13": "549148882",
+  "14": "549148880",
+  "15": "549327330",
+  "16": "549327326",
+  "17": "549550082",
+  "18": "549550076"
+ },
+ "relief": "ant",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+596 596 68 32 81"
+}

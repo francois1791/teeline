@@ -1,0 +1,40 @@
+{
+ "id": "ismolas",
+ "nom": "Is Molas Golf Club",
+ "club_court": "Is Molas",
+ "court": "Is Molas",
+ "ville": "Pula",
+ "zone": "Sardaigne",
+ "pays": "Italie",
+ "region": "Sardaigne",
+ "cle": "golfIsmolas",
+ "osm": {
+  "fichier": "is-molas-golf-club-w27799788.osm",
+  "way": "27799788"
+ },
+ "trous": {
+  "1": "1493948368",
+  "2": "1493948369",
+  "3": "1493948370",
+  "4": "1493948371",
+  "5": "1493948372",
+  "6": "1493948373",
+  "7": "1493948374",
+  "8": "1493948375",
+  "9": "1493948376",
+  "10": "1493948377",
+  "11": "1493948378",
+  "12": "1493948379",
+  "13": "1493948380",
+  "14": "1493948381",
+  "15": "1493948382",
+  "16": "1493948383",
+  "17": "1493948384",
+  "18": "1493948385"
+ },
+ "relief": "itsar",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+39 070 924 1013",
+ "note_carte": "Sur place, les départs orange de cette carte sont noirs."
+}

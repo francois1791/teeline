@@ -1,0 +1,40 @@
+{
+ "parcours": "pevero",
+ "nom": "Pevero Golf Club",
+ "lieu": "Porto Cervo (Sardaigne), Italie",
+ "site": "www.peverogolfclub.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23977-pevero-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 419, "yellow": 373, "blue": 367, "red": 339},
+  {"n": 2, "par": 4, "hcp": 3, "white": 373, "yellow": 339, "blue": 337, "red": 312},
+  {"n": 3, "par": 5, "hcp": 1, "white": 500, "yellow": 467, "blue": 450, "red": 407},
+  {"n": 4, "par": 4, "hcp": 13, "white": 351, "yellow": 348, "blue": 315, "red": 313},
+  {"n": 5, "par": 3, "hcp": 15, "white": 187, "yellow": 169, "blue": 160, "red": 148},
+  {"n": 6, "par": 4, "hcp": 5, "white": 312, "yellow": 305, "blue": 297, "red": 261},
+  {"n": 7, "par": 3, "hcp": 11, "white": 195, "yellow": 156, "blue": 143, "red": 111},
+  {"n": 8, "par": 4, "hcp": 7, "white": 345, "yellow": 336, "blue": 320, "red": 304},
+  {"n": 9, "par": 5, "hcp": 17, "white": 453, "yellow": 440, "blue": 410, "red": 374},
+  {"n": 10, "par": 3, "hcp": 18, "white": 170, "yellow": 164, "blue": 139, "red": 135},
+  {"n": 11, "par": 5, "hcp": 10, "white": 521, "yellow": 480, "blue": 470, "red": 432},
+  {"n": 12, "par": 4, "hcp": 8, "white": 356, "yellow": 347, "blue": 310, "red": 302},
+  {"n": 13, "par": 4, "hcp": 2, "white": 368, "yellow": 351, "blue": 298, "red": 286},
+  {"n": 14, "par": 3, "hcp": 16, "white": 187, "yellow": 165, "blue": 162, "red": 142},
+  {"n": 15, "par": 5, "hcp": 6, "white": 480, "yellow": 470, "blue": 457, "red": 441},
+  {"n": 16, "par": 4, "hcp": 12, "white": 292, "yellow": 290, "blue": 271, "red": 269},
+  {"n": 17, "par": 3, "hcp": 14, "white": 166, "yellow": 130, "blue": 125, "red": 112},
+  {"n": 18, "par": 5, "hcp": 4, "white": 495, "yellow": 475, "blue": 466, "red": 411}
+ ]
+}

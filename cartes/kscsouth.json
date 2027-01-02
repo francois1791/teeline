@@ -1,0 +1,39 @@
+{
+ "parcours": "kscsouth",
+ "nom": "Jockey Club Kau Sai Chau (South Course)",
+ "lieu": "Sai Kung (Hong Kong), Hong Kong",
+ "site": "https://www.kscgolf.org.hk/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/21877-the-jockey-clubs-kau-sai-chau-public-course-south-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 312, "yellow": 290, "red": 270},
+  {"n": 2, "par": 3, "hcp": 11, "white": 136, "yellow": 119, "red": 106},
+  {"n": 3, "par": 4, "hcp": 1, "white": 392, "yellow": 367, "red": 334},
+  {"n": 4, "par": 4, "hcp": 17, "white": 261, "yellow": 238, "red": 224},
+  {"n": 5, "par": 3, "hcp": 7, "white": 123, "yellow": 120, "red": 112},
+  {"n": 6, "par": 4, "hcp": 15, "white": 275, "yellow": 263, "red": 227},
+  {"n": 7, "par": 4, "hcp": 9, "white": 281, "yellow": 252, "red": 198},
+  {"n": 8, "par": 4, "hcp": 13, "white": 288, "yellow": 267, "red": 247},
+  {"n": 9, "par": 4, "hcp": 3, "white": 331, "yellow": 312, "red": 247},
+  {"n": 10, "par": 4, "hcp": 16, "white": 290, "yellow": 262, "red": 241},
+  {"n": 11, "par": 3, "hcp": 14, "white": 145, "yellow": 127, "red": 107},
+  {"n": 12, "par": 4, "hcp": 4, "white": 381, "yellow": 360, "red": 315},
+  {"n": 13, "par": 4, "hcp": 10, "white": 345, "yellow": 264, "red": 259},
+  {"n": 14, "par": 4, "hcp": 2, "white": 424, "yellow": 389, "red": 360},
+  {"n": 15, "par": 5, "hcp": 8, "white": 528, "yellow": 473, "red": 403},
+  {"n": 16, "par": 3, "hcp": 6, "white": 181, "yellow": 165, "red": 101},
+  {"n": 17, "par": 4, "hcp": 18, "white": 343, "yellow": 326, "red": 309},
+  {"n": 18, "par": 4, "hcp": 12, "white": 365, "yellow": 355, "red": 270}
+ ]
+}

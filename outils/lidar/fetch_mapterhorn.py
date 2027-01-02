@@ -15,7 +15,7 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
-GROS = {'cz', 'itbz'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
+GROS = {'cz', 'itbz', 'isl'}  # pays dont le modèle public est à la maille 5 m (10 m en Islande) : le zoom 14 (12) suffit, sans talus de bunker
 PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
@@ -43,7 +43,7 @@ def _pixels(lon, lat, z):
 def lire(lon, lat):
     """Altitude aux points lon, lat (tableaux de même forme), au zoom le plus fin publié au centre ; NaN là où rien n'est publié à ce zoom."""
     c = (float(np.mean(lon)), float(np.mean(lat)))
-    for z in range(ZMAX, 12, -1):
+    for z in range(ZMAX, 11, -1):
         u, v = _pixels(np.float64(c[0]), np.float64(c[1]), z)
         if tuile(z, int(u // 512), int(v // 512)) is not None: break
     u, v = _pixels(np.asarray(lon, np.float64), np.asarray(lat, np.float64), z); m = 4
@@ -60,15 +60,15 @@ def lire(lon, lat):
 
 
 def fetch(data_path, cid, out='raw'):
-    D = json.load(open(data_path)); P = D['proj']; x0, z0, x1, z1 = D['ext']; crs = 25800 + int((P['lon0'] + 180) // 6) + 1
+    D = json.load(open(data_path)); P = D['proj']; x0, z0, x1, z1 = D['ext']; crs = (25800 if P['lon0'] >= -18 else 32600) + int((P['lon0'] + 180) // 6) + 1   # ETRS89 en Europe, WGS 84 en Islande et aux Antilles
     T = Transformer.from_crs(4326, crs, always_xy=True); R = Transformer.from_crs(crs, 4326, always_xy=True)
     EN = [T.transform(P['lon0'] + x / P['mx'], P['lat0'] - z / P['my']) for x in (x0, x1) for z in (z0, z1)]
     e0 = math.floor(min(e for e, n in EN) - 15); n0 = math.floor(min(n for e, n in EN) - 15); e1 = math.ceil(max(e for e, n in EN) + 15); n1 = math.ceil(max(n for e, n in EN) + 15)
     W, H = (e1 - e0) * 2, (n1 - n0) * 2
     sol, trou, z, pas = lire(*R.transform(*np.meshgrid(e0 + (np.arange(W) + .5) / 2, n1 - (np.arange(H) + .5) / 2)))
     fiche = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parcours', 'fiches', cid + '.json')
-    gros = os.path.exists(fiche) and json.load(open(fiche)).get('relief') in GROS
-    if z < (14 if gros else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
+    pays = json.load(open(fiche)).get('relief') if os.path.exists(fiche) else None
+    if z < (12 if pays == 'isl' else 14 if pays in GROS else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
     sol.astype('<f4').tofile(f'{out}/{cid}_mnt.f32'); np.zeros((H, W), '<f4').tofile(f'{out}/{cid}_mnh.f32')
     json.dump({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, open(f'{out}/{cid}.json', 'w'))
     print(cid, 'mnt', W, H, f'zoom {z}, pixel {pas:.2f} m', 'hors relevé %.1f %%' % (100 * trou.mean()), 'min %.1f max %.1f' % (sol.min(), sol.max()))

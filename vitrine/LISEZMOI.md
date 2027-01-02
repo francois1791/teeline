@@ -18,4 +18,4 @@ L'app web, elle, est dans `app.html` (teeline.eu/app) ; c'est `beta/bascule.py` 
 - Pas de logo Apple ni de badge avant la sortie. Ensuite, le badge officiel fourni par Apple, sans le modifier.
 - Changer la vitrine sur demande de François : écrire `[vitrine]` dans le message du commit, sinon le contrôle « Vitrine protégée » refuse la PR.
 - Agrandir un golf dans la console : `mur.ouvrir('Chiberta')`, puis `mur.fermer()`.
-- « Plus de 650 parcours » (670 le 2 janvier 2027) : `plus` dans `textes.js`, à relever quand un cap est passé.
+- « Plus de 650 parcours » (683 le 2 janvier 2027) : `plus` dans `textes.js`, à relever quand un cap est passé.
