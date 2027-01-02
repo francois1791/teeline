@@ -122,8 +122,8 @@ SCENES.finir=()=>{const H=150,h=HAUT-H,V=vue(m15(1,383),9.4,W/2,h/2+14),E=vue(m1
     doigt(t,[{t:3.4,h:.94,par:[[3.5,[W/2,h+101]],[4.3,[43,h+101]]]}]);if(t>9)doigt(t,[{t:10.3,x:170,y:h+101}],1);}};};
 
 // le cas le plus fréquent, en entier : la balle est injouable, on avance jusqu'au point de drop
-SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,238],V=vue(m15(-7,238),2.55,W/2,h/2+8),w2=(W-32)/2,T=14.6;
-  return {h:HAUT,T,fixe:11.4,alt:tt('La balle est injouable : le bouton « Zone à pénalité » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.'),
+SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,238],V=vue(m15(-7,238),2.55,W/2,h/2+8),w2=(W-32)/2,F=232,T=14.6;
+  return {h:HAUT,T,fixe:11.4,alt:tt('La balle est injouable : le bouton « Injouable » est touché, le joueur avance jusqu’au point de drop et glisse le bouton.'),
   dessin(t){const f0=ecran(V,m15(...O)),z=ecran(V,m15(...Z)),d=ecran(V,m15(...D)),re=va(t,12.9,14.1),mk=va(t,2,3.4,entre1),mk2=va(t,6.6,8,entre1),jo=re>0?mix(D,A,re):mix(mix(A,Z.map((q,i)=>q+[-3,-3.4][i]),mk),D,mk2),men=va(t,4,4.6,sort)*(1-va(t,5.9,6.5)),val=re>0?mix(rd(dist(D,PIN)),rd(dist(A,PIN)),re):mix(mix(rd(dist(A,PIN)),rd(dist(Z,PIN)),mk),rd(dist(D,PIN)),mk2),ap=1-re;
     cadre(0,0,W,h,()=>{carte(V);const g=toile();
       const l=va(t,1.7,2.2)*(1-va(t,12.9,13.4));trait(f0,z,l,{e:1.5});drapeau(ecran(V,m15(...PIN)),t);
@@ -134,9 +134,14 @@ SCENES.penalites=()=>{const H=150,h=HAUT-H,O=[0,0],A=[-9,206],Z=[7,250],D=[-8,23
       joueur(ecran(V,m15(...jo)),t,1);});
     etiquette(12,12,TI(15,4,GP));plus();
     panneau(h,H,val,u(),{gl:va(t,8.6,9.3)*(1-va(t,12.45,12.9,sort)),annule:va(t,9.5,9.85)*(1-va(t,12.35,12.6)),reste:1-va(t,9.6,12.35,droit),tab:TB(t>5.5&&t<12.9?2:0),T:t>6.2&&t<11?{...PT(),glisser:tt('Glisser pour dropper')}:PT()});
-    if(men>0)cadre(0,h,W,H,()=>{const y=h+(1-men)*H;arrondi(0,y,W,H+30,PP,null,22,0);mot(W/2,y+29,tt('Pénalité'),{s:16,w:600,f:'sf',m:1});const s=va(t,5.4,5.5);
-      [[12,tt('Hors limites'),tt('Balle perdue'),['#faf7f0']],[W/2+4,tt('Zone à pénalité'),tt('Injouable'),[AC,'#f2c230']]].forEach(([x,a,b,P],i)=>{const on=i&&s;arrondi(x,y+44,w2,94,on?IK:BT,null,18,0);P.forEach((col,j)=>piquet([x+w2/2+(j-(P.length-1)/2)*18,y+88],1,col));mot(x+w2/2,y+108,a,{s:13,w:600,f:'sf',m:1,col:on?PP:IK});mot(x+w2/2,y+124,b,{s:11,f:'sf',m:1,col:on?GRIS:MU});});});
-    doigt(t,[{t:3.8,x:W-29,y:27},{t:5.4,x:W/2+4+w2/2,y:h+90}]);doigt(t,[{t:8.5,h:.84,par:[[8.6,[43,h+101]],[9.3,[W-43,h+101]]]}]);}};};
+    // la feuille de l'app (lot 201) : quatre touches, un motif par touche
+    if(men>0)cadre(0,HAUT-F,W,F,()=>{const y=HAUT-F+(1-men)*F,g=toile(),s=va(t,5.4,5.5);arrondi(0,y,W,F+30,PP,null,22,0);mot(W/2,y+29,tt('Pénalité'),{s:16,w:600,f:'sf',m:1});
+      [tt('Hors limites'),tt('Balle perdue'),tt('Zone à pénalité'),tt('Injouable')].forEach((a,i)=>{const on=i===3&&s,x=i%2?W/2+4:12,c=x+w2/2,b=y+44+(i>1?92:0),sol=b+50,e=on?PP:IK;arrondi(x,b,w2,84,on?IK:BT,null,18,0);
+        if(i===0)piquet([c,sol+3],1,'#faf7f0');if(i===2){piquet([c-9,sol+3],1,AC);piquet([c+9,sol+3],1,'#f2c230');}
+        if(i===1){g.setLineDash([2.6,2.6]);rond(c,sol-8,6,null,e,1.1);g.setLineDash([]);[-19,-14,14,19].forEach(d=>trait([c+d,sol],[c+d*1.18,sol-13],1,{e:1.1,col:e}));}
+        if(i===3){[1,13].forEach(d=>trait([c+d,sol],[c+d,sol-30],1,{e:1.1,col:e}));rond(c-6,sol-7,5.5,'#faf7f0',e,1.1);}
+        mot(c,b+71,a,{s:13,w:600,f:'sf',m:1,col:e});});});
+    doigt(t,[{t:3.8,x:W-29,y:27},{t:5.4,x:W/2+4+w2/2,y:HAUT-F+178}]);doigt(t,[{t:8.5,h:.84,par:[[8.6,[43,h+101]],[9.3,[W-43,h+101]]]}]);}};};
 
 /* 2 · En jeu */
 // la carte se remplit trou après trou ; le score, les coups et l'heure suivent
