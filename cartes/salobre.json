@@ -1,0 +1,40 @@
+{
+ "parcours": "salobre",
+ "nom": "Salobre Golf, Old Course",
+ "lieu": "San Bartolomé de Tirajana (Îles Canaries), Espagne",
+ "site": "https://www.salobrehotel.com/golf-gran-canaria/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/3eabc841-6697-42e8-9af4-25eda833056d",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 319, "yellow": 308, "blue": 285, "red": 265},
+  {"n": 2, "par": 3, "hcp": 13, "white": 144, "yellow": 121, "blue": 121, "red": 101},
+  {"n": 3, "par": 4, "hcp": 9, "white": 310, "yellow": 288, "blue": 278, "red": 266},
+  {"n": 4, "par": 3, "hcp": 11, "white": 197, "yellow": 175, "blue": 162, "red": 133},
+  {"n": 5, "par": 5, "hcp": 1, "white": 505, "yellow": 483, "blue": 455, "red": 438},
+  {"n": 6, "par": 5, "hcp": 7, "white": 499, "yellow": 438, "blue": 406, "red": 398},
+  {"n": 7, "par": 4, "hcp": 17, "white": 280, "yellow": 255, "blue": 220, "red": 216},
+  {"n": 8, "par": 3, "hcp": 15, "white": 106, "yellow": 96, "blue": 85, "red": 71},
+  {"n": 9, "par": 4, "hcp": 3, "white": 320, "yellow": 299, "blue": 299, "red": 266},
+  {"n": 10, "par": 4, "hcp": 18, "white": 263, "yellow": 237, "blue": 237, "red": 222},
+  {"n": 11, "par": 3, "hcp": 10, "white": 183, "yellow": 168, "blue": 168, "red": 102},
+  {"n": 12, "par": 4, "hcp": 2, "white": 354, "yellow": 344, "blue": 335, "red": 254},
+  {"n": 13, "par": 4, "hcp": 6, "white": 391, "yellow": 366, "blue": 366, "red": 266},
+  {"n": 14, "par": 3, "hcp": 16, "white": 200, "yellow": 144, "blue": 118, "red": 94},
+  {"n": 15, "par": 5, "hcp": 8, "white": 529, "yellow": 504, "blue": 485, "red": 459},
+  {"n": 16, "par": 4, "hcp": 14, "white": 379, "yellow": 338, "blue": 304, "red": 282},
+  {"n": 17, "par": 4, "hcp": 4, "white": 398, "yellow": 370, "blue": 370, "red": 306},
+  {"n": 18, "par": 5, "hcp": 12, "white": 448, "yellow": 404, "blue": 387, "red": 363}
+ ]
+}
