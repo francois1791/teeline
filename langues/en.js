@@ -1111,6 +1111,7 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",
   "Ibiza": "Ibiza",
   "Minorque": "Menorca",

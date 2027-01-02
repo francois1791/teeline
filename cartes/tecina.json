@@ -1,0 +1,39 @@
+{
+ "parcours": "tecina",
+ "nom": "Tecina Golf",
+ "lieu": "San Sebastián de La Gomera (La Gomera), Espagne",
+ "site": "https://www.jardin-tecina.com/es/golf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.jardin-tecina.com/es/golf/el-campo/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 420, "yellow": 389, "red": 364},
+  {"n": 2, "par": 4, "hcp": 15, "white": 334, "yellow": 310, "red": 286},
+  {"n": 3, "par": 5, "hcp": 3, "white": 500, "yellow": 478, "red": 459},
+  {"n": 4, "par": 3, "hcp": 17, "white": 170, "yellow": 148, "red": 130},
+  {"n": 5, "par": 4, "hcp": 5, "white": 434, "yellow": 400, "red": 367},
+  {"n": 6, "par": 4, "hcp": 7, "white": 385, "yellow": 354, "red": 310},
+  {"n": 7, "par": 5, "hcp": 1, "white": 476, "yellow": 448, "red": 421},
+  {"n": 8, "par": 3, "hcp": 13, "white": 196, "yellow": 168, "red": 135},
+  {"n": 9, "par": 4, "hcp": 11, "white": 242, "yellow": 235, "red": 201},
+  {"n": 10, "par": 4, "hcp": 6, "white": 363, "yellow": 342, "red": 336},
+  {"n": 11, "par": 3, "hcp": 16, "white": 160, "yellow": 145, "red": 116},
+  {"n": 12, "par": 4, "hcp": 8, "white": 391, "yellow": 375, "red": 345},
+  {"n": 13, "par": 4, "hcp": 10, "white": 383, "yellow": 291, "red": 273},
+  {"n": 14, "par": 3, "hcp": 4, "white": 213, "yellow": 189, "red": 172},
+  {"n": 15, "par": 4, "hcp": 12, "white": 378, "yellow": 340, "red": 330},
+  {"n": 16, "par": 4, "hcp": 14, "white": 431, "yellow": 396, "red": 362},
+  {"n": 17, "par": 5, "hcp": 2, "white": 459, "yellow": 448, "red": 413},
+  {"n": 18, "par": 4, "hcp": 18, "white": 408, "yellow": 385, "red": 364}
+ ]
+}
