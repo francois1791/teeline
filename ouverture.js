@@ -2,12 +2,13 @@
 //   tee.lance    la bienvenue a eu sa réponse, ou ne viendra pas cette fois (compte.js)
 //   tee.quitte   une partie vient d'être abandonnée ou terminée : l'accueil ne propose plus « Jouer » (francois : il revient « la prochaine fois que le joueur réouvre l'application »)
 //   tee.geo      le téléphone a déjà posé sa question sur la position
+//   tee.annonce  « mets l'app à jour » a été dit (annonce.js)
 //   tee.pos      où était le joueur, et à quelle heure : au bout de 30 minutes, elle ne sert plus
 // Une ouverture, c'est une page neuve (cette mémoire est vide), l'accueil que le joueur recharge, un onglet que le navigateur avait gardé et rouvre, ou l'app retrouvée après une absence (en bas).
 // Quand c'est l'app qui se recharge (retour d'un parcours, langue choisie, page d'information dans l'app iPhone), elle le dit d'abord (teeSuite, index.html) : ce n'en est pas une.
 const lis=k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}},note=(k,v='1')=>{try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);}catch(e){}};
 const LONGUE=30*60e3; // une absence qui compte comme une fermeture, même si le téléphone a gardé l'app ouverte
-{const suite=lis('tee.suite');note('tee.suite',null);if(!suite&&!/[?&]golf=/.test(location.search))for(const k of ['tee.lance','tee.quitte','tee.geo'])note(k,null);}
+{const suite=lis('tee.suite');note('tee.suite',null);if(!suite&&!/[?&]golf=/.test(location.search))for(const k of ['tee.lance','tee.quitte','tee.geo','tee.annonce'])note(k,null);}
 
 // la bienvenue. Sans mémoire d'onglet, elle ne vient qu'une fois, au tout premier lancement
 export const lancement=()=>{try{return !sessionStorage.getItem('tee.lance');}catch(e){try{return !localStorage.getItem('tee.bienvenue');}catch(x){return false;}}};

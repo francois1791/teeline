@@ -5,19 +5,19 @@
 (()=>{
 const TEXTES={
 fr:{h1:'Le GPS de golf dessiné comme une carte.',mur:'Les parcours de Tee Line dessinés côte à côte. Touche un golf pour l’agrandir.',langue:'Langue',infos:'Informations',
-  store:'Bientôt sur l’App Store',plus:'Plus de 300 parcours',le:['Confidentialité','Conditions','Mentions légales','Crédits'],carte:'Carte',autres:'et autres sources',
+  store:'Bientôt sur l’App Store',plus:'Plus de 650 parcours',le:['Confidentialité','Conditions','Mentions légales','Crédits'],carte:'Carte',autres:'et autres sources',
   mots:{trous:'trous',par:'par'}},
 en:{h1:'The golf GPS drawn like a map.',mur:'Tee Line courses drawn side by side. Tap a course to enlarge it.',langue:'Language',infos:'Information',
-  store:'Coming soon to the App Store',plus:'Over 300 courses',le:['Privacy','Terms','Legal notice','Credits'],carte:'Map',autres:'and other sources',
+  store:'Coming soon to the App Store',plus:'Over 650 courses',le:['Privacy','Terms','Legal notice','Credits'],carte:'Map',autres:'and other sources',
   mots:{trous:'holes',par:'par'}},
 de:{h1:'Das Golf-GPS, gezeichnet wie eine Karte.',mur:'Die Plätze von Tee Line nebeneinander gezeichnet. Tippe auf einen Platz, um ihn zu vergrößern.',langue:'Sprache',infos:'Informationen',
-  store:'Bald im App Store',plus:'Über 300 Plätze',le:['Datenschutz','Bedingungen','Impressum','Credits'],carte:'Karte',autres:'und weitere Quellen',
+  store:'Bald im App Store',plus:'Über 650 Plätze',le:['Datenschutz','Bedingungen','Impressum','Credits'],carte:'Karte',autres:'und weitere Quellen',
   mots:{trous:'Löcher',par:'Par'}},
 es:{h1:'El GPS de golf dibujado como un mapa.',mur:'Los campos de Tee Line dibujados uno al lado del otro. Toca un campo para ampliarlo.',langue:'Idioma',infos:'Información',
-  store:'Próximamente en el App Store',plus:'Más de 300 campos',le:['Privacidad','Condiciones','Aviso legal','Créditos'],carte:'Mapa',autres:'y otras fuentes',
+  store:'Próximamente en el App Store',plus:'Más de 650 campos',le:['Privacidad','Condiciones','Aviso legal','Créditos'],carte:'Mapa',autres:'y otras fuentes',
   mots:{trous:'hoyos',par:'par'}},
 it:{h1:'Il GPS da golf disegnato come una mappa.',mur:'I campi di Tee Line disegnati uno accanto all’altro. Tocca un campo per ingrandirlo.',langue:'Lingua',infos:'Informazioni',
-  store:'Presto sull’App Store',plus:'Più di 300 campi',le:['Privacy','Condizioni','Note legali','Crediti'],carte:'Mappa',autres:'e altre fonti',
+  store:'Presto sull’App Store',plus:'Più di 650 campi',le:['Privacy','Condizioni','Note legali','Crediti'],carte:'Mappa',autres:'e altre fonti',
   mots:{trous:'buche',par:'par'}}};
 
 const CLE='tee.langue',$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];

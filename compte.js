@@ -36,7 +36,7 @@ function relireGarde(){try{const g=JSON.parse(sessionStorage.getItem(GARDE)||'nu
   if(x&&!x.owner&&!x.mj&&!x.fin===!!g.cours)return g;sessionStorage.removeItem(GARDE);}catch(e){}return null;}
 
 // la version de l'app, jointe à « Signaler un problème » : le nom du cache sur le site, version.txt dans l'app iPhone ou Android (outils/www.mjs)
-async function version(){
+export async function version(){
   const beta=location.pathname.includes('/beta/');
   try{const k=(await caches.keys()).find(k=>k.startsWith(beta?'tee-line-beta-':'golf-phare-'));if(k)return k;}catch(e){}
   if(window.Capacitor?.isNativePlatform?.())try{const r=await fetch(beta?'../version.txt':'version.txt');if(r.ok)return (await r.text()).trim().slice(0,80);}catch(e){}

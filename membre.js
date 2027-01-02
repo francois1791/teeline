@@ -9,6 +9,8 @@ import {profilLocal,CLUB} from './clubs.js';
 import {parDe,nomParcours} from './parcours.js';
 import {charger,oublier,garderExemple,stats,records,parClub,planTrou,lateral,LARGE,moy} from './statistiques.js';
 import {preparer,html as heures,poser} from './courbe.js';
+import {ouvrir as ouvrirCarte,PARTAGE} from './cartepartie.js';
+import {carteDe} from './mesparties.js';
 import {DOUX,calme,attends,sortir,fleche,ouvrirPage,fermerPage,RENTRE} from './fil.js';
 
 const $=id=>document.getElementById(id);
@@ -110,10 +112,10 @@ function parties(v){
   const G=v.G.slice().reverse(),R=V.toutes?G:G.slice(0,5);
   const cel=(p,s)=>`<span>${pc(s.fw)}</span><span>${pc(s.gir)}</span>`;
   const li=p=>{const s=stats(p.trous),o=V.partie===p.id,nom=nomParcours(p.cid),lg=Math.max(...nom.split(/[ -]/).map(x=>x.length)),n=p.finis.length;
-    const em=Math.min(1,Math.floor((L*83/317-5)/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
+    const em=Math.min(1,Math.floor((L*104/317-(D.exemple||innerWidth<=350?5:27))/(lg*.6*Math.max(11,Math.min(13,innerWidth*.033)))*100)/100); // un nom long se resserre plutôt que d'être coupé
     const suite=[p.enCours?`<em></em>${tt('Trou')} ${p.suivant}`:n&&n<p.n?tt('{0} trous',n):'',p.attente?tt('En attente'):''].filter(Boolean).join(' · '),sous=jour(p.date)+(suite?'<br>'+suite:'');
-    const po=o?'<i class="mbPo"></i>':'',l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
-    return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl">${l}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
+    const po=o?'<i class="mbPo"></i>':'',carte=carteDe(p),l=`<button type="button" class="mbR mbP" data-a="partie" data-v="${esc(p.id)}" aria-expanded="${o}"><span class="n"><b style="font-size:${em}em">${esc(nom)}</b><i>${sous}</i></span><span>${p.enCours?'—':n?p.s:p.total??'—'}</span><span>${n?sg(p.e):'–'}</span>${cel(p,s)}<span>${p.trous.length?nf(p.trous.reduce((a,t)=>a+t.putts,0)):'–'}</span></button>`;
+    return po+(D.exemple?`<div class="mbGl">${l}</div>`:`<div class="mbGl${carte?' av':''}">${l}${carte?`<button type="button" class="mbPc" data-a="carte" data-v="${esc(p.id)}" aria-label="${tt('Ma carte')}">${PARTAGE}</button>`:''}<button type="button" class="mbEf" data-a="effacer" data-v="${esc(p.id)}" tabindex="-1" aria-label="${tt('Supprimer cette partie')}">${POUB}</button></div>`)+(o?ouverte(p):'');};
   const s=stats(v.tw),W=v.W.filter(p=>p.e18!=null);
   return `<div class="mbTb"><div class="mbH mbP"><span></span><span>${ttc('colonne','Score')}</span><span>+/−</span><span>${tt('Fair.')}</span><span>${tt('Green')}</span><span>${tt('Putts')}</span></div>`
     +R.map(li).join('')
@@ -121,7 +123,7 @@ function parties(v){
     +(W.length>1?`<div class="mbR mbP mbS"><span class="n"><b>${tt('Moyenne')}</b><i>${surN()}</i></span><span>${sg(moy(W.map(e18)))}</span>${cel(0,s)}<span>${s.putts==null?'–':nf(s.putts*BASE)}</span></div>`:'')+'</div>'+lesRecords(v);}
 // une partie ouverte : la carte et la courbe de précision, au fil des heures ; sans coups datés, une barre par trou
 const HEURES=new WeakMap(),surHeures=p=>{if(!HEURES.has(p))HEURES.set(p,preparer(p));return HEURES.get(p);};
-const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)+(p.coups.filter(c=>c.genre==='coup').length<4?`<p class="mbV">${tt('La courbe de précision apparaît à partir de quatre longs coups marqués.')}</p>`:'')}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>`}</div></div>`;
+const ouverte=p=>`<div class="mbO mbTt">${surHeures(p)?heures():parTrous(p)+(p.coups.filter(c=>c.genre==='coup').length<4?`<p class="mbV">${tt('La courbe de précision apparaît à partir de quatre longs coups marqués.')}</p>`:'')}<div class="mbBx"><button type="button" class="p" data-a="coups" data-v="${esc(p.id)}">${tt('Voir les coups')}</button>${D.exemple?'':`<button type="button" class="s" data-a="effacer" data-v="${esc(p.id)}">${tt('Supprimer')}</button>${carteDe(p)?`<button type="button" class="c" data-a="carte" data-v="${esc(p.id)}" aria-label="${tt('Ma carte')}">${PARTAGE}</button>`:''}`}</div></div>`;
 // vers le haut un coup perdu, vers le bas un birdie
 function parTrous(p){
   const pas=L/p.n,lb=Math.min(12,pas-5),E=Object.fromEntries(p.finis.map(x=>[x.n,x.e])),hx=Math.max(2,...p.finis.map(x=>x.e)),bx=Math.max(1,...p.finis.map(x=>-x.e)),u=Math.min(19,70/hx),b=8+hx*u,h=b+bx*u+22;let c='';
@@ -301,6 +303,7 @@ const ACTES={
   effacer(v){const p=D.parties.find(p=>p.id===v);if(!p)return;
     const demander=t=>teeConfirme(tt('Supprimer cette partie'),t,tt('Supprimer'),async()=>{const {effacer}=await import('./mesparties.js');if(!await effacer(p))demander(tt('Suppression impossible (pas de réseau ?). Réessaie.'));});
     demander(tt('La partie, ses coups et ses statistiques seront effacés.'));},
+  carte(v,b){const p=D.parties.find(p=>p.id===v);if(p)ouvrirCarte(carteDe(p),b);},
   toutes(v,b){V.toutes=!V.toutes;dessiner(['pa'],V.toutes?null:b);},
   coups(v){import('./mesparties.js').then(m=>m.ouvrir(v));},
   jeu(v,b){const o=V.jeu===v;V.jeu=o?null:v;dessiner(['je'],b);if(!o)deplier($('mb-je').querySelector('.mbO'));},
@@ -324,7 +327,7 @@ function monterVers(l,o){if(!l||!o)return;const pk=$('pick'),y=l.getBoundingClie
 const replier=(e,fin)=>{if(calme())return fin();e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',paddingBottom:getComputedStyle(e).paddingBottom,opacity:1},{height:0,paddingBottom:0,opacity:0}],{duration:260,easing:DOUX,fill:'forwards'}).onfinish=fin;};
 // une partie glissée vers la gauche laisse voir la corbeille ; un toucher ailleurs, ou une autre ligne glissée, la referme
 const TIRE=76;let ouverteG=null;
-const placer=(w,x,anime)=>{const l=w.firstElementChild;l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';
+const placer=(w,x,anime)=>{for(const l of [...w.children].slice(0,-1)){l.style.transition=anime&&!calme()?'transform .24s cubic-bezier(.2,.8,.2,1)':'none';l.style.transform=x?`translateX(${x}px)`:'';} // la ligne et son icône, pas la corbeille
   clearTimeout(w._t);if(x)w.classList.add('gl');else w._t=setTimeout(()=>w.classList.remove('gl'),anime&&!calme()?260:0);}; // gl : le rouge n'est là que pendant le glissement, sinon il dépasse sous la ligne
 function refermer(sauf){if(!ouverteG||ouverteG===sauf)return;placer(ouverteG,0,true);ouverteG.lastElementChild.tabIndex=-1;ouverteG=null;}
 function glisser(d){let w=null,x0=0,y0=0,x=0,base=0,pris=false,avale=false;
@@ -438,7 +441,8 @@ function style(){
 .mbHe .pi{position:relative;height:52px;margin:22px 0 0;border-radius:26px;background:var(--gr);touch-action:none;cursor:grab;outline-offset:3px}
 .mbHe .pi b{position:absolute;top:4px;height:44px;border-radius:22px;background:var(--ik);color:var(--cp);font:600 16px/44px var(--sf);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
 .mbHe .pi.on{cursor:grabbing}.mbHe .pi.on b{transform:scale(1.1);box-shadow:0 6px 18px rgba(43,42,38,.3)}
-.mbBx{display:flex;gap:10px;padding:16px 0 4px}.home .hMb .mbBx button{height:46px;padding:0 20px;border-radius:23px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.home .hMb .mbBx .p{flex:1;background:var(--ik)!important;color:var(--cp)}.home .hMb .mbBx .s{color:var(--rg)}
+.mbBx{display:flex;gap:10px;padding:16px 0 4px}.home .hMb .mbBx button{height:46px;padding:0 20px;border-radius:23px!important;background:var(--gr);font:600 15px var(--sf);text-align:center}.home .hMb .mbBx .p{flex:1;background:var(--ik)!important;color:var(--cp)}.home .hMb .mbBx .s{color:var(--rg)}.home .hMb .mbBx:has(.c) button{padding:0 12px;white-space:nowrap}.home .hMb .mbBx button.c{flex:none;width:46px;padding:0;display:grid;place-items:center;background:var(--bt)!important;box-shadow:var(--ob)}
+@media(max-width:350px){.mbBx:has(.c){flex-wrap:wrap}.home .hMb .mbBx:has(.c) .p{flex-basis:100%}.home .hMb .mbBx:has(.c) .s{flex:1}}
 /* le point de la partie ouverte est posé sur le trait, à côté de la ligne : elle se glisse sans l'emporter, et le trait reste entier */
 .mbPo{position:relative;z-index:3;display:block;height:0}.mbPo::before{content:"";position:absolute;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 /* le grand chiffre */
@@ -458,7 +462,9 @@ function style(){
 .mbR .m,.mbH .m{color:var(--mu)}.mbR .r{color:var(--rg);font-weight:600}
 .home .hMb button.mbR:active{background:rgba(43,42,38,.06)}
 .home .hMb button.mbR[aria-expanded="true"]:not(.mbTo){border-bottom-color:transparent}
-.mbP{grid-template-columns:83fr 46fr 44fr 48fr 48fr 48fr}
+.mbP{grid-template-columns:104fr 42fr 38fr 45fr 45fr 43fr}
+/* l'icône de la carte de partie, dans la case du nom */
+.home .hMb .mbPc{position:absolute;z-index:2;left:calc(22px + (100% - 22px)*104/317 - 44px);top:0;width:44px;height:100%;min-height:0;display:grid;place-items:center;padding:0 0 0 16px;border:0;border-radius:0;background:none;color:var(--ik)}.mbPc svg{width:17px;height:17px;opacity:.72}.home .hMb .mbPc:active svg{opacity:1}.mbGl.av .n{padding-right:26px!important}@media(max-width:350px){.mbGl.av .n{padding-right:4px!important}.home .hMb .mbPc{padding-top:19px}.mbPc svg{width:15px;height:15px}} /* petit écran : l'icône à côté de la date, le nom garde sa place */
 .home .hMb .mbR.mbP{min-height:52px}
 .mbP .n{flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:4px;padding:6px 4px 6px 0;white-space:normal}
 .mbP .n b{font-weight:500;overflow-wrap:anywhere}.mbP .n i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.35}
