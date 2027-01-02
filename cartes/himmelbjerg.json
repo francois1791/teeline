@@ -1,0 +1,39 @@
+{
+ "parcours": "himmelbjerg",
+ "nom": "Himmelbjerg Golf Club",
+ "lieu": "Them (Jutland), Danemark",
+ "site": "https://www.himmelbjerggolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26147-himmelbjerg-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "yellow": 313, "blue": 313, "red": 283},
+  {"n": 2, "par": 3, "hcp": 15, "yellow": 146, "blue": 128, "red": 128},
+  {"n": 3, "par": 4, "hcp": 9, "yellow": 307, "blue": 273, "red": 273},
+  {"n": 4, "par": 5, "hcp": 7, "yellow": 439, "blue": 439, "red": 369},
+  {"n": 5, "par": 4, "hcp": 5, "yellow": 263, "blue": 263, "red": 220},
+  {"n": 6, "par": 5, "hcp": 1, "yellow": 471, "blue": 405, "red": 405},
+  {"n": 7, "par": 3, "hcp": 17, "yellow": 125, "blue": 125, "red": 125},
+  {"n": 8, "par": 4, "hcp": 3, "yellow": 374, "blue": 317, "red": 317},
+  {"n": 9, "par": 4, "hcp": 13, "yellow": 290, "blue": 290, "red": 256},
+  {"n": 10, "par": 5, "hcp": 2, "yellow": 482, "blue": 395, "red": 395},
+  {"n": 11, "par": 4, "hcp": 14, "yellow": 231, "blue": 231, "red": 188},
+  {"n": 12, "par": 3, "hcp": 16, "yellow": 135, "blue": 135, "red": 102},
+  {"n": 13, "par": 4, "hcp": 8, "yellow": 359, "blue": 275, "red": 275},
+  {"n": 14, "par": 4, "hcp": 6, "yellow": 342, "blue": 342, "red": 288},
+  {"n": 15, "par": 3, "hcp": 18, "yellow": 118, "blue": 118, "red": 95},
+  {"n": 16, "par": 5, "hcp": 4, "yellow": 501, "blue": 398, "red": 398},
+  {"n": 17, "par": 4, "hcp": 10, "yellow": 345, "blue": 345, "red": 315},
+  {"n": 18, "par": 3, "hcp": 12, "yellow": 154, "blue": 122, "red": 122}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "aalborg",
+ "nom": "Aalborg Golf Klub (Jaune / Rouge)",
+ "lieu": "Aalborg (Jutland), Danemark",
+ "site": "https://aalborggolfklub.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://aalborggolfklub.dk/banen/baneguide/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 358, "yellow": 340, "blue": 340, "red": 302},
+  {"n": 2, "par": 3, "hcp": 17, "white": 155, "yellow": 142, "blue": 142, "red": 129},
+  {"n": 3, "par": 4, "hcp": 13, "white": 357, "yellow": 348, "blue": 333, "red": 277},
+  {"n": 4, "par": 5, "hcp": 11, "white": 460, "yellow": 439, "blue": 439, "red": 371},
+  {"n": 5, "par": 4, "hcp": 7, "white": 363, "yellow": 339, "blue": 339, "red": 261},
+  {"n": 6, "par": 3, "hcp": 5, "white": 167, "yellow": 167, "blue": 150, "red": 150},
+  {"n": 7, "par": 4, "hcp": 3, "white": 410, "yellow": 341, "blue": 341, "red": 300},
+  {"n": 8, "par": 3, "hcp": 15, "white": 164, "yellow": 144, "blue": 144, "red": 135},
+  {"n": 9, "par": 5, "hcp": 1, "white": 521, "yellow": 468, "blue": 414, "red": 368},
+  {"n": 10, "par": 4, "hcp": 8, "white": 362, "yellow": 339, "blue": 339, "red": 282},
+  {"n": 11, "par": 4, "hcp": 2, "white": 408, "yellow": 368, "blue": 368, "red": 300},
+  {"n": 12, "par": 5, "hcp": 6, "white": 518, "yellow": 505, "blue": 417, "red": 417},
+  {"n": 13, "par": 4, "hcp": 10, "white": 366, "yellow": 354, "blue": 300, "red": 300},
+  {"n": 14, "par": 4, "hcp": 4, "white": 374, "yellow": 345, "blue": 345, "red": 297},
+  {"n": 15, "par": 3, "hcp": 14, "white": 134, "yellow": 124, "blue": 124, "red": 108},
+  {"n": 16, "par": 4, "hcp": 16, "white": 376, "yellow": 332, "blue": 332, "red": 302},
+  {"n": 17, "par": 3, "hcp": 18, "white": 164, "yellow": 134, "blue": 134, "red": 115},
+  {"n": 18, "par": 5, "hcp": 12, "white": 533, "yellow": 452, "blue": 412, "red": 360}
+ ]
+}

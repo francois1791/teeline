@@ -1,0 +1,40 @@
+{
+ "parcours": "royalgolfcenter",
+ "nom": "Royal Golf Club",
+ "lieu": "Copenhague (Seeland), Danemark",
+ "site": "https://www.royalgolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/29779-royal-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 477, "yellow": 402, "blue": 371, "red": 329},
+  {"n": 2, "par": 4, "hcp": 14, "white": 333, "yellow": 333, "blue": 318, "red": 241},
+  {"n": 3, "par": 5, "hcp": 8, "white": 527, "yellow": 496, "blue": 466, "red": 384},
+  {"n": 4, "par": 3, "hcp": 18, "white": 138, "yellow": 138, "blue": 119, "red": 99},
+  {"n": 5, "par": 4, "hcp": 12, "white": 359, "yellow": 338, "blue": 305, "red": 283},
+  {"n": 6, "par": 4, "hcp": 10, "white": 426, "yellow": 396, "blue": 363, "red": 319},
+  {"n": 7, "par": 3, "hcp": 16, "white": 150, "yellow": 150, "blue": 127, "red": 90},
+  {"n": 8, "par": 4, "hcp": 6, "white": 389, "yellow": 389, "blue": 354, "red": 303},
+  {"n": 9, "par": 4, "hcp": 2, "white": 396, "yellow": 396, "blue": 374, "red": 335},
+  {"n": 10, "par": 4, "hcp": 5, "white": 372, "yellow": 332, "blue": 300, "red": 284},
+  {"n": 11, "par": 4, "hcp": 7, "white": 366, "yellow": 366, "blue": 337, "red": 288},
+  {"n": 12, "par": 4, "hcp": 13, "white": 410, "yellow": 392, "blue": 362, "red": 332},
+  {"n": 13, "par": 3, "hcp": 17, "white": 150, "yellow": 150, "blue": 129, "red": 105},
+  {"n": 14, "par": 5, "hcp": 3, "white": 523, "yellow": 494, "blue": 431, "red": 383},
+  {"n": 15, "par": 4, "hcp": 11, "white": 428, "yellow": 428, "blue": 382, "red": 332},
+  {"n": 16, "par": 3, "hcp": 15, "white": 197, "yellow": 138, "blue": 124, "red": 104},
+  {"n": 17, "par": 5, "hcp": 1, "white": 494, "yellow": 445, "blue": 424, "red": 406},
+  {"n": 18, "par": 5, "hcp": 9, "white": 438, "yellow": 438, "blue": 404, "red": 368}
+ ]
+}

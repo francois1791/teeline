@@ -1,0 +1,40 @@
+{
+ "parcours": "helsingor",
+ "nom": "Helsingør Golf Club",
+ "lieu": "Helsingør (Seeland), Danemark",
+ "site": "https://helsingorgolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://helsingorgolf.dk/Banerne",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 293, "yellow": 283, "blue": 272, "red": 246},
+  {"n": 2, "par": 4, "hcp": 3, "white": 365, "yellow": 355, "blue": 287, "red": 280},
+  {"n": 3, "par": 4, "hcp": 15, "white": 338, "yellow": 301, "blue": 268, "red": 262},
+  {"n": 4, "par": 3, "hcp": 13, "white": 160, "yellow": 146, "blue": 141, "red": 133},
+  {"n": 5, "par": 5, "hcp": 5, "white": 504, "yellow": 493, "blue": 420, "red": 411},
+  {"n": 6, "par": 3, "hcp": 11, "white": 193, "yellow": 180, "blue": 160, "red": 149},
+  {"n": 7, "par": 4, "hcp": 9, "white": 343, "yellow": 321, "blue": 297, "red": 283},
+  {"n": 8, "par": 5, "hcp": 7, "white": 443, "yellow": 435, "blue": 395, "red": 381},
+  {"n": 9, "par": 4, "hcp": 1, "white": 363, "yellow": 351, "blue": 335, "red": 323},
+  {"n": 10, "par": 4, "hcp": 16, "white": 325, "yellow": 318, "blue": 301, "red": 286},
+  {"n": 11, "par": 3, "hcp": 12, "white": 164, "yellow": 155, "blue": 133, "red": 126},
+  {"n": 12, "par": 4, "hcp": 6, "white": 377, "yellow": 364, "blue": 330, "red": 318},
+  {"n": 13, "par": 3, "hcp": 14, "white": 160, "yellow": 138, "blue": 130, "red": 118},
+  {"n": 14, "par": 4, "hcp": 4, "white": 368, "yellow": 345, "blue": 315, "red": 298},
+  {"n": 15, "par": 4, "hcp": 2, "white": 410, "yellow": 390, "blue": 372, "red": 340},
+  {"n": 16, "par": 5, "hcp": 10, "white": 470, "yellow": 442, "blue": 428, "red": 374},
+  {"n": 17, "par": 3, "hcp": 18, "white": 139, "yellow": 129, "blue": 120, "red": 108},
+  {"n": 18, "par": 5, "hcp": 8, "white": 489, "yellow": 460, "blue": 406, "red": 400}
+ ]
+}

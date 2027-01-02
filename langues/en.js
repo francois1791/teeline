@@ -614,6 +614,8 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "On site, the tees carry a number: white = I, yellow = II, blue = III, red = IV.",
+"Sur place, les départs orange de cette carte sont noirs.": "On site, the orange tees on this map are black.",
 "Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relief, contour lines and bunker banks: IGN RGE ALTI (1 m grid).",
 "Pas de relief : aucun relevé laser public pour ce parcours.": "No relief: no public laser survey exists for this course.",
 "Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Relief and contour lines: 2013 terrain model of Tahiti, general slopes only (Direction des affaires foncières de la Polynésie française, CC BY, modified data; 5 m terrain grid).",

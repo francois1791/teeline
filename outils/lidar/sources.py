@@ -206,6 +206,10 @@ SOURCES = {
     'satel': dict(module='fetch_satellogic', photo='module',
                   cr='© OpenStreetMap · Satellogic EarthView, CC BY 4.0', relief="Pas de relief : aucun relevé laser public pour ce parcours.",
                   court='photo satellite Satellogic EarthView (2022, 1 m, CC BY 4.0)', nom_photo='photo satellite Satellogic (2022)'),
+    # Danemark avec photo : GeoDanmark, orthophoto de printemps 2026, CC BY 4.0 (fiche d391c4b396d14df1891c61143257aaae sur arcgis.com, lue le 2/1/2027).
+    'dko': dict(module='fetch_danemark', photo='module',
+                cr='© OpenStreetMap · Klimadatastyrelsen · GeoDanmark, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : Danmarks Højdemodel (Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025, CC BY 4.0, données modifiées ; relief à la maille 0,4 m).",
+                court='Danmarks Højdemodel (0,4 m)', nom_photo='photo aérienne de GeoDanmark (2026)'),
     # Aucun relevé laser public, ou relevé plus ancien que le parcours : terrain laissé à plat.
     'plat': dict(module='fetch_plat', photo='module',
                  cr='© OpenStreetMap', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",
