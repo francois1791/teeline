@@ -1,0 +1,40 @@
+{
+ "parcours": "lehavre",
+ "nom": "Golf du Havre",
+ "lieu": "Octeville-sur-Mer (Seine-Maritime), France",
+ "site": "https://www.golfduhavre.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfduhavre.com/nos-parcours/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 5, "white": 378, "yellow": 356, "blue": 341, "red": 328},
+  {"n": 2, "par": 4, "hcp": 3, "white": 361, "yellow": 339, "blue": 315, "red": 305},
+  {"n": 3, "par": 4, "hcp": 7, "white": 360, "yellow": 345, "blue": 335, "red": 324},
+  {"n": 4, "par": 3, "hcp": 13, "white": 178, "yellow": 163, "blue": 145, "red": 139},
+  {"n": 5, "par": 4, "hcp": 15, "white": 352, "yellow": 335, "blue": 311, "red": 311},
+  {"n": 6, "par": 4, "hcp": 1, "white": 381, "yellow": 337, "blue": 333, "red": 308},
+  {"n": 7, "par": 5, "hcp": 17, "white": 453, "yellow": 406, "blue": 399, "red": 371},
+  {"n": 8, "par": 3, "hcp": 11, "white": 132, "yellow": 117, "blue": 103, "red": 98},
+  {"n": 9, "par": 4, "hcp": 9, "white": 348, "yellow": 326, "blue": 308, "red": 284},
+  {"n": 10, "par": 3, "hcp": 14, "white": 159, "yellow": 148, "blue": 124, "red": 113},
+  {"n": 11, "par": 5, "hcp": 8, "white": 488, "yellow": 441, "blue": 401, "red": 366},
+  {"n": 12, "par": 3, "hcp": 10, "white": 165, "yellow": 157, "blue": 149, "red": 144},
+  {"n": 13, "par": 4, "hcp": 4, "white": 355, "yellow": 333, "blue": 310, "red": 304},
+  {"n": 14, "par": 4, "hcp": 12, "white": 297, "yellow": 283, "blue": 266, "red": 266},
+  {"n": 15, "par": 4, "hcp": 2, "white": 392, "yellow": 374, "blue": 306, "red": 287},
+  {"n": 16, "par": 5, "hcp": 16, "white": 439, "yellow": 409, "blue": 375, "red": 352},
+  {"n": 17, "par": 4, "hcp": 18, "white": 257, "yellow": 242, "blue": 214, "red": 207},
+  {"n": 18, "par": 4, "hcp": 6, "white": 316, "yellow": 307, "blue": 293, "red": 284}
+ ]
+}
