@@ -1,0 +1,40 @@
+{
+ "parcours": "sonmuntaner",
+ "nom": "Golf Son Muntaner",
+ "lieu": "Palma (Majorque), Espagne",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23453-son-muntaner-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 372, "yellow": 351, "blue": 324, "red": 291},
+  {"n": 2, "par": 5, "hcp": 3, "white": 487, "yellow": 478, "blue": 444, "red": 418},
+  {"n": 3, "par": 4, "hcp": 13, "white": 350, "yellow": 324, "blue": 308, "red": 292},
+  {"n": 4, "par": 4, "hcp": 5, "white": 407, "yellow": 377, "blue": 333, "red": 305},
+  {"n": 5, "par": 3, "hcp": 7, "white": 196, "yellow": 177, "blue": 160, "red": 150},
+  {"n": 6, "par": 4, "hcp": 15, "white": 416, "yellow": 381, "blue": 357, "red": 312},
+  {"n": 7, "par": 3, "hcp": 17, "white": 141, "yellow": 130, "blue": 126, "red": 122},
+  {"n": 8, "par": 5, "hcp": 1, "white": 502, "yellow": 488, "blue": 419, "red": 410},
+  {"n": 9, "par": 4, "hcp": 9, "white": 388, "yellow": 362, "blue": 338, "red": 311},
+  {"n": 10, "par": 4, "hcp": 4, "white": 382, "yellow": 365, "blue": 323, "red": 311},
+  {"n": 11, "par": 3, "hcp": 6, "white": 205, "yellow": 193, "blue": 172, "red": 153},
+  {"n": 12, "par": 4, "hcp": 10, "white": 359, "yellow": 348, "blue": 301, "red": 291},
+  {"n": 13, "par": 3, "hcp": 18, "white": 130, "yellow": 120, "blue": 101, "red": 94},
+  {"n": 14, "par": 4, "hcp": 14, "white": 315, "yellow": 292, "blue": 282, "red": 253},
+  {"n": 15, "par": 5, "hcp": 2, "white": 524, "yellow": 515, "blue": 459, "red": 435},
+  {"n": 16, "par": 5, "hcp": 16, "white": 442, "yellow": 429, "blue": 379, "red": 365},
+  {"n": 17, "par": 4, "hcp": 12, "white": 328, "yellow": 304, "blue": 285, "red": 275},
+  {"n": 18, "par": 4, "hcp": 8, "white": 361, "yellow": 351, "blue": 319, "red": 310}
+ ]
+}

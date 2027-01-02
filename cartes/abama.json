@@ -1,0 +1,40 @@
+{
+ "parcours": "abama",
+ "nom": "Abama Golf",
+ "lieu": "Guía de Isora (Ténérife), Espagne",
+ "site": "https://www.abamagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23190-abama-hotel-golf-resort-spa/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 319, "yellow": 293, "blue": 276, "red": 256},
+  {"n": 2, "par": 4, "hcp": 7, "white": 365, "yellow": 265, "blue": 262, "red": 238},
+  {"n": 3, "par": 5, "hcp": 11, "white": 525, "yellow": 502, "blue": 477, "red": 451},
+  {"n": 4, "par": 3, "hcp": 5, "white": 210, "yellow": 182, "blue": 173, "red": 142},
+  {"n": 5, "par": 4, "hcp": 13, "white": 307, "yellow": 300, "blue": 291, "red": 284},
+  {"n": 6, "par": 5, "hcp": 15, "white": 443, "yellow": 423, "blue": 395, "red": 370},
+  {"n": 7, "par": 3, "hcp": 17, "white": 141, "yellow": 130, "blue": 120, "red": 108},
+  {"n": 8, "par": 4, "hcp": 1, "white": 413, "yellow": 387, "blue": 351, "red": 326},
+  {"n": 9, "par": 4, "hcp": 3, "white": 413, "yellow": 390, "blue": 356, "red": 323},
+  {"n": 10, "par": 5, "hcp": 12, "white": 483, "yellow": 463, "blue": 444, "red": 422},
+  {"n": 11, "par": 4, "hcp": 10, "white": 343, "yellow": 324, "blue": 305, "red": 286},
+  {"n": 12, "par": 3, "hcp": 14, "white": 180, "yellow": 152, "blue": 135, "red": 103},
+  {"n": 13, "par": 4, "hcp": 16, "white": 279, "yellow": 276, "blue": 258, "red": 234},
+  {"n": 14, "par": 3, "hcp": 18, "white": 193, "yellow": 147, "blue": 127, "red": 124},
+  {"n": 15, "par": 4, "hcp": 4, "white": 378, "yellow": 349, "blue": 316, "red": 287},
+  {"n": 16, "par": 4, "hcp": 6, "white": 384, "yellow": 349, "blue": 327, "red": 298},
+  {"n": 17, "par": 5, "hcp": 8, "white": 502, "yellow": 452, "blue": 426, "red": 363},
+  {"n": 18, "par": 4, "hcp": 2, "white": 403, "yellow": 385, "blue": 369, "red": 334}
+ ]
+}

@@ -616,6 +616,7 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Les départs noirs du golf ne sont pas affichés.": "Die schwarzen Abschläge des Clubs werden nicht angezeigt.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "Vor Ort tragen die Abschläge eine Nummer: weiß = I, gelb = II, blau = III, rot = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "Vor Ort sind die orangen Abschläge dieser Karte schwarz.",
 "Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relief, Höhenlinien und Bunkerböschungen: RGE ALTI des IGN (1-m-Raster).",
@@ -1074,6 +1075,12 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "Grande Canarie": "Gran Canaria",
+  "Ibiza": "Ibiza",
+  "Minorque": "Menorca",
+  "Ténérife": "Teneriffa",
+  "Lanzarote": "Lanzarote",
+  "Fuerteventura": "Fuerteventura",
   "Pyrénées-Orientales": "Pyrénées-Orientales",
   "Maroc": "Marokko",
   "Rabat-Salé": "Rabat-Salé",

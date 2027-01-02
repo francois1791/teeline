@@ -1,0 +1,40 @@
+{
+ "id": "anfi",
+ "nom": "Anfi Tauro Golf",
+ "club_court": "Anfi Tauro",
+ "court": "Anfi Tauro",
+ "ville": "Mogán",
+ "zone": "Grande Canarie",
+ "pays": "Espagne",
+ "region": "Îles Canaries",
+ "cle": "golfAnfi",
+ "osm": {
+  "fichier": "anfi-tauro-golf-w437040736.osm",
+  "way": "437040736"
+ },
+ "trous": {
+  "1": "1036001637",
+  "2": "1036001638",
+  "3": "1036001639",
+  "4": "1036001640",
+  "5": "1036001641",
+  "6": "1036013043",
+  "7": "1036013047",
+  "8": "1036013048",
+  "9": "1036013049",
+  "10": "1036013052",
+  "11": "1036013053",
+  "12": "1036093329",
+  "13": "1036093331",
+  "14": "1036093332",
+  "15": "1036093334",
+  "16": "1036093335",
+  "17": "1036093336",
+  "18": "1036093337"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34928560462",
+ "note_carte": "Les départs noirs du golf ne sont pas affichés."
+}

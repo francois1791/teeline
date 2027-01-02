@@ -1,0 +1,39 @@
+{
+ "parcours": "laspalmas",
+ "nom": "Real Club de Golf de Las Palmas",
+ "lieu": "Santa Brígida (Grande Canarie), Espagne",
+ "site": "https://realclubdegolfdelaspalmas.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23548-real-club-de-golf-de-las-palmas/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "orange",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 18, "yellow": 223, "orange": 221, "red": 191},
+  {"n": 2, "par": 4, "hcp": 4, "yellow": 352, "orange": 330, "red": 303},
+  {"n": 3, "par": 3, "hcp": 15, "yellow": 141, "orange": 128, "red": 116},
+  {"n": 4, "par": 4, "hcp": 2, "yellow": 317, "orange": 307, "red": 286},
+  {"n": 5, "par": 4, "hcp": 5, "yellow": 374, "orange": 364, "red": 328},
+  {"n": 6, "par": 4, "hcp": 9, "yellow": 321, "orange": 299, "red": 278},
+  {"n": 7, "par": 4, "hcp": 11, "yellow": 312, "orange": 291, "red": 250},
+  {"n": 8, "par": 3, "hcp": 14, "yellow": 164, "orange": 148, "red": 144},
+  {"n": 9, "par": 5, "hcp": 7, "yellow": 466, "orange": 444, "red": 411},
+  {"n": 10, "par": 3, "hcp": 16, "yellow": 167, "orange": 152, "red": 143},
+  {"n": 11, "par": 4, "hcp": 3, "yellow": 398, "orange": 372, "red": 330},
+  {"n": 12, "par": 4, "hcp": 8, "yellow": 331, "orange": 315, "red": 297},
+  {"n": 13, "par": 4, "hcp": 13, "yellow": 291, "orange": 285, "red": 247},
+  {"n": 14, "par": 4, "hcp": 1, "yellow": 368, "orange": 358, "red": 323},
+  {"n": 15, "par": 3, "hcp": 17, "yellow": 195, "orange": 173, "red": 165},
+  {"n": 16, "par": 5, "hcp": 12, "yellow": 431, "orange": 417, "red": 405},
+  {"n": 17, "par": 4, "hcp": 10, "yellow": 303, "orange": 291, "red": 260},
+  {"n": 18, "par": 5, "hcp": 6, "yellow": 482, "orange": 454, "red": 428}
+ ]
+}

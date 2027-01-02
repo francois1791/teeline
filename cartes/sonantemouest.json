@@ -1,0 +1,40 @@
+{
+ "parcours": "sonantemouest",
+ "nom": "Golf Son Antem (Ouest)",
+ "lieu": "Llucmajor (Majorque), Espagne",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23363-son-antem-golf-club-west-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 364, "yellow": 338, "blue": 295, "red": 275},
+  {"n": 2, "par": 3, "hcp": 16, "white": 186, "yellow": 178, "blue": 146, "red": 133},
+  {"n": 3, "par": 5, "hcp": 10, "white": 482, "yellow": 449, "blue": 412, "red": 371},
+  {"n": 4, "par": 4, "hcp": 4, "white": 381, "yellow": 361, "blue": 347, "red": 314},
+  {"n": 5, "par": 4, "hcp": 8, "white": 377, "yellow": 351, "blue": 317, "red": 299},
+  {"n": 6, "par": 4, "hcp": 14, "white": 297, "yellow": 270, "blue": 246, "red": 226},
+  {"n": 7, "par": 5, "hcp": 6, "white": 483, "yellow": 454, "blue": 422, "red": 395},
+  {"n": 8, "par": 3, "hcp": 18, "white": 139, "yellow": 131, "blue": 110, "red": 100},
+  {"n": 9, "par": 4, "hcp": 2, "white": 357, "yellow": 340, "blue": 312, "red": 301},
+  {"n": 10, "par": 4, "hcp": 7, "white": 393, "yellow": 379, "blue": 332, "red": 314},
+  {"n": 11, "par": 3, "hcp": 17, "white": 153, "yellow": 139, "blue": 109, "red": 95},
+  {"n": 12, "par": 4, "hcp": 9, "white": 367, "yellow": 342, "blue": 321, "red": 296},
+  {"n": 13, "par": 5, "hcp": 13, "white": 471, "yellow": 444, "blue": 403, "red": 380},
+  {"n": 14, "par": 4, "hcp": 5, "white": 374, "yellow": 356, "blue": 325, "red": 295},
+  {"n": 15, "par": 4, "hcp": 11, "white": 384, "yellow": 364, "blue": 334, "red": 314},
+  {"n": 16, "par": 5, "hcp": 3, "white": 495, "yellow": 465, "blue": 448, "red": 425},
+  {"n": 17, "par": 3, "hcp": 15, "white": 190, "yellow": 182, "blue": 164, "red": 148},
+  {"n": 18, "par": 4, "hcp": 1, "white": 400, "yellow": 370, "blue": 353, "red": 326}
+ ]
+}

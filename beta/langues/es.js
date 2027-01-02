@@ -638,6 +638,7 @@ TeeL.dico('es', {
 'En partie : menu « ··· », puis Édition.': 'Durante la vuelta: menú «···» y luego Edición.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Les départs noirs du golf ne sont pas affichés.": "Las salidas negras del club no se muestran.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "En el campo, las salidas llevan un número: blancas = I, amarillas = II, azules = III, rojas = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "En el campo, las salidas naranjas de este mapa son negras.",
 "Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relieve, curvas de nivel y taludes de los bunkers: RGE ALTI del IGN (malla de 1 m).",
@@ -1094,6 +1095,12 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom espagnol. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Portugal », « Surrey ».
 lieux: {
+  "Grande Canarie": "Gran Canaria",
+  "Ibiza": "Ibiza",
+  "Minorque": "Menorca",
+  "Ténérife": "Tenerife",
+  "Lanzarote": "Lanzarote",
+  "Fuerteventura": "Fuerteventura",
   "Pyrénées-Orientales": "Pirineos Orientales",
   "Maroc": "Marruecos",
   "Rabat-Salé": "Rabat-Salé",

@@ -1,0 +1,40 @@
+{
+ "parcours": "palma",
+ "nom": "T Golf Palma",
+ "lieu": "Palma (Majorque), Espagne",
+ "site": "https://t-golf.club/palma/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23441-t-golf-palma/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 342, "yellow": 313, "blue": 284, "red": 242},
+  {"n": 2, "par": 3, "hcp": 12, "white": 180, "yellow": 155, "blue": 124, "red": 108},
+  {"n": 3, "par": 4, "hcp": 3, "white": 376, "yellow": 347, "blue": 319, "red": 289},
+  {"n": 4, "par": 5, "hcp": 9, "white": 520, "yellow": 494, "blue": 462, "red": 433},
+  {"n": 5, "par": 4, "hcp": 1, "white": 364, "yellow": 336, "blue": 307, "red": 285},
+  {"n": 6, "par": 3, "hcp": 17, "white": 172, "yellow": 139, "blue": 139, "red": 101},
+  {"n": 7, "par": 4, "hcp": 13, "white": 314, "yellow": 287, "blue": 255, "red": 224},
+  {"n": 8, "par": 4, "hcp": 6, "white": 334, "yellow": 310, "blue": 289, "red": 250},
+  {"n": 9, "par": 4, "hcp": 14, "white": 339, "yellow": 307, "blue": 274, "red": 252},
+  {"n": 10, "par": 4, "hcp": 10, "white": 340, "yellow": 316, "blue": 288, "red": 253},
+  {"n": 11, "par": 5, "hcp": 11, "white": 447, "yellow": 445, "blue": 421, "red": 385},
+  {"n": 12, "par": 4, "hcp": 5, "white": 392, "yellow": 357, "blue": 330, "red": 298},
+  {"n": 13, "par": 3, "hcp": 18, "white": 169, "yellow": 135, "blue": 115, "red": 92},
+  {"n": 14, "par": 5, "hcp": 16, "white": 472, "yellow": 442, "blue": 409, "red": 366},
+  {"n": 15, "par": 4, "hcp": 2, "white": 369, "yellow": 328, "blue": 300, "red": 280},
+  {"n": 16, "par": 3, "hcp": 8, "white": 172, "yellow": 148, "blue": 124, "red": 99},
+  {"n": 17, "par": 4, "hcp": 15, "white": 346, "yellow": 330, "blue": 304, "red": 276},
+  {"n": 18, "par": 4, "hcp": 4, "white": 379, "yellow": 357, "blue": 330, "red": 297}
+ ]
+}
