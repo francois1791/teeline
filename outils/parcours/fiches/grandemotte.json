@@ -1,0 +1,38 @@
+{
+ "id": "grandemotte",
+ "nom": "Golf de la Grande Motte",
+ "parcours": "Les Flamants Roses",
+ "club_court": "La Grande Motte",
+ "court": "La Grande Motte",
+ "ville": "La Grande-Motte",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfGrandemotte",
+ "osm": {
+  "fichier": "golf-de-la-grande-motte-r19272175.osm",
+  "rel": "19272175"
+ },
+ "trous": {
+  "1": "375073066",
+  "2": "473604156",
+  "3": "473604162",
+  "4": "473604177",
+  "5": "473604181",
+  "6": "473769989",
+  "7": "473604170",
+  "8": "473769999",
+  "9": "473770000",
+  "10": "473770006",
+  "11": "474403346",
+  "12": "474406771",
+  "13": "474406779",
+  "14": "474406786",
+  "15": "474406790",
+  "16": "474406795",
+  "17": "474406801",
+  "18": "375073067"
+ },
+ "borner_departs": true,
+ "contour_trous": 75
+}

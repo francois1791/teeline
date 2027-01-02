@@ -1,0 +1,38 @@
+{
+ "id": "fontcaude",
+ "nom": "Golf de Montpellier Fontcaude",
+ "parcours": "International",
+ "club_court": "Fontcaude",
+ "court": "Fontcaude",
+ "ville": "Juvignac",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfFontcaude",
+ "osm": {
+  "fichier": "golf-resort-montpellier-fontcaude-r19244519.osm",
+  "rel": "19244519"
+ },
+ "trous": {
+  "1": "470212632",
+  "2": "470242178",
+  "3": "470242187",
+  "4": "470242194",
+  "5": "470242208",
+  "6": "470661291",
+  "7": "470661299",
+  "8": "470661313",
+  "9": "470661331",
+  "10": "471021526",
+  "11": "471035115",
+  "12": "471505103",
+  "13": "471505112",
+  "14": "471505123",
+  "15": "471809674",
+  "16": "471809682",
+  "17": "471809696",
+  "18": "471809708"
+ },
+ "borner_departs": true,
+ "contour_trous": 75
+}

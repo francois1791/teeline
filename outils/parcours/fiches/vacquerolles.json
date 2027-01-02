@@ -1,0 +1,38 @@
+{
+ "id": "vacquerolles",
+ "nom": "Golf de Nîmes Vacquerolles",
+ "club_court": "Nîmes Vacquerolles",
+ "court": "Nîmes Vacquerolles",
+ "ville": "Nîmes",
+ "zone": "Gard",
+ "pays": "France",
+ "region": null,
+ "cle": "golfVacquerolles",
+ "osm": {
+  "fichier": "golf-de-nimes-vacquerolles-w40924785.osm",
+  "way": "40924785"
+ },
+ "trous": {
+  "1": "242460362",
+  "2": "242460372",
+  "3": "242455252",
+  "4": "242455253",
+  "5": "242375470",
+  "6": "242373303",
+  "7": "242375095",
+  "8": "242375096",
+  "9": "242455254",
+  "10": "242460363",
+  "11": "242460364",
+  "12": "242460365",
+  "13": "242460366",
+  "14": "242460367",
+  "15": "242460368",
+  "16": "242460369",
+  "17": "242460370",
+  "18": "242460371"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33466233333"
+}

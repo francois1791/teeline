@@ -1,0 +1,40 @@
+{
+ "parcours": "beziers",
+ "nom": "Golf Saint-Thomas de Béziers",
+ "lieu": "Béziers (Hérault), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24800-saint-thomas-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 505, "yellow": 483, "blue": 432, "red": 421},
+  {"n": 2, "par": 4, "hcp": 13, "white": 332, "yellow": 305, "blue": 294, "red": 286},
+  {"n": 3, "par": 3, "hcp": 17, "white": 124, "yellow": 124, "blue": 86, "red": 85},
+  {"n": 4, "par": 4, "hcp": 15, "white": 290, "yellow": 276, "blue": 254, "red": 232},
+  {"n": 5, "par": 4, "hcp": 9, "white": 307, "yellow": 302, "blue": 256, "red": 236},
+  {"n": 6, "par": 3, "hcp": 3, "white": 201, "yellow": 176, "blue": 149, "red": 141},
+  {"n": 7, "par": 4, "hcp": 1, "white": 432, "yellow": 379, "blue": 332, "red": 302},
+  {"n": 8, "par": 4, "hcp": 5, "white": 417, "yellow": 384, "blue": 352, "red": 322},
+  {"n": 9, "par": 5, "hcp": 7, "white": 490, "yellow": 480, "blue": 394, "red": 367},
+  {"n": 10, "par": 4, "hcp": 10, "white": 302, "yellow": 282, "blue": 228, "red": 221},
+  {"n": 11, "par": 4, "hcp": 4, "white": 408, "yellow": 353, "blue": 338, "red": 317},
+  {"n": 12, "par": 4, "hcp": 18, "white": 350, "yellow": 345, "blue": 301, "red": 301},
+  {"n": 13, "par": 3, "hcp": 6, "white": 204, "yellow": 177, "blue": 142, "red": 142},
+  {"n": 14, "par": 5, "hcp": 16, "white": 467, "yellow": 443, "blue": 390, "red": 390},
+  {"n": 15, "par": 4, "hcp": 12, "white": 309, "yellow": 276, "blue": 256, "red": 251},
+  {"n": 16, "par": 3, "hcp": 8, "white": 162, "yellow": 157, "blue": 103, "red": 103},
+  {"n": 17, "par": 4, "hcp": 2, "white": 364, "yellow": 351, "blue": 293, "red": 251},
+  {"n": 18, "par": 5, "hcp": 14, "white": 467, "yellow": 431, "blue": 372, "red": 369}
+ ]
+}

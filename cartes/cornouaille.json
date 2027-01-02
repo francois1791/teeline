@@ -1,0 +1,40 @@
+{
+ "parcours": "cornouaille",
+ "nom": "Golf de Cornouaille",
+ "lieu": "La Forêt-Fouesnant (Finistère), France",
+ "site": "https://www.golfdecornouaille.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24243-cornouaille-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 394, "yellow": 389, "blue": 358, "red": 347},
+  {"n": 2, "par": 4, "hcp": 6, "white": 355, "yellow": 346, "blue": 314, "red": 305},
+  {"n": 3, "par": 4, "hcp": 4, "white": 359, "yellow": 347, "blue": 327, "red": 311},
+  {"n": 4, "par": 5, "hcp": 10, "white": 485, "yellow": 472, "blue": 453, "red": 415},
+  {"n": 5, "par": 3, "hcp": 8, "white": 183, "yellow": 162, "blue": 129, "red": 122},
+  {"n": 6, "par": 4, "hcp": 15, "white": 303, "yellow": 303, "blue": 278, "red": 265},
+  {"n": 7, "par": 3, "hcp": 17, "white": 144, "yellow": 136, "blue": 126, "red": 120},
+  {"n": 8, "par": 4, "hcp": 2, "white": 388, "yellow": 367, "blue": 358, "red": 339},
+  {"n": 9, "par": 4, "hcp": 11, "white": 307, "yellow": 296, "blue": 280, "red": 273},
+  {"n": 10, "par": 3, "hcp": 18, "white": 125, "yellow": 118, "blue": 103, "red": 95},
+  {"n": 11, "par": 5, "hcp": 14, "white": 494, "yellow": 462, "blue": 419, "red": 419},
+  {"n": 12, "par": 4, "hcp": 5, "white": 313, "yellow": 313, "blue": 294, "red": 272},
+  {"n": 13, "par": 4, "hcp": 13, "white": 249, "yellow": 249, "blue": 239, "red": 218},
+  {"n": 14, "par": 4, "hcp": 1, "white": 356, "yellow": 332, "blue": 318, "red": 318},
+  {"n": 15, "par": 3, "hcp": 16, "white": 139, "yellow": 139, "blue": 101, "red": 91},
+  {"n": 16, "par": 5, "hcp": 12, "white": 480, "yellow": 480, "blue": 455, "red": 433},
+  {"n": 17, "par": 4, "hcp": 7, "white": 326, "yellow": 292, "blue": 275, "red": 262},
+  {"n": 18, "par": 4, "hcp": 9, "white": 284, "yellow": 275, "blue": 266, "red": 228}
+ ]
+}

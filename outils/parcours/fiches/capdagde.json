@@ -1,0 +1,38 @@
+{
+ "id": "capdagde",
+ "nom": "Golf International du Cap d'Agde",
+ "parcours": "Volcan et Azur",
+ "club_court": "Cap d'Agde",
+ "court": "Cap d'Agde",
+ "ville": "Agde",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfCapdagde",
+ "osm": {
+  "fichier": "golf-du-cap-d-agde-r13007665.osm",
+  "rel": "13007665"
+ },
+ "trous": {
+  "1": "1183766764",
+  "2": "1183766766",
+  "3": "1394071203",
+  "4": "1394071202",
+  "5": "1394071201",
+  "6": "1394071200",
+  "7": "1394071204",
+  "8": "1183766765",
+  "9": "1183767177",
+  "10": "1394071199",
+  "11": "1394071198",
+  "12": "1394071197",
+  "13": "1183766763",
+  "14": "1183766762",
+  "15": "1183766761",
+  "16": "1394071196",
+  "17": "1183766760",
+  "18": "1394071195"
+ },
+ "borner_departs": true,
+ "contour_trous": 75
+}
