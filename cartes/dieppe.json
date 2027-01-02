@@ -1,0 +1,40 @@
+{
+ "parcours": "dieppe",
+ "nom": "Golf de Dieppe-Pourville",
+ "lieu": "Dieppe (Seine-Maritime), France",
+ "site": "https://www.golf-dieppe-normandie.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golf-dieppe-normandie.com/fr/parcours/parcours",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 280, "yellow": 275, "blue": 265, "red": 258},
+  {"n": 2, "par": 3, "hcp": 13, "white": 156, "yellow": 149, "blue": 123, "red": 117},
+  {"n": 3, "par": 5, "hcp": 15, "white": 440, "yellow": 429, "blue": 392, "red": 381},
+  {"n": 4, "par": 4, "hcp": 1, "white": 422, "yellow": 413, "blue": 367, "red": 328},
+  {"n": 5, "par": 4, "hcp": 3, "white": 362, "yellow": 350, "blue": 333, "red": 314},
+  {"n": 6, "par": 3, "hcp": 9, "white": 179, "yellow": 171, "blue": 135, "red": 135},
+  {"n": 7, "par": 4, "hcp": 7, "white": 354, "yellow": 345, "blue": 283, "red": 283},
+  {"n": 8, "par": 4, "hcp": 5, "white": 378, "yellow": 370, "blue": 352, "red": 322},
+  {"n": 9, "par": 4, "hcp": 11, "white": 373, "yellow": 359, "blue": 327, "red": 319},
+  {"n": 10, "par": 3, "hcp": 18, "white": 163, "yellow": 153, "blue": 113, "red": 108},
+  {"n": 11, "par": 4, "hcp": 8, "white": 341, "yellow": 320, "blue": 306, "red": 294},
+  {"n": 12, "par": 4, "hcp": 6, "white": 320, "yellow": 308, "blue": 297, "red": 293},
+  {"n": 13, "par": 4, "hcp": 2, "white": 416, "yellow": 402, "blue": 361, "red": 315},
+  {"n": 14, "par": 5, "hcp": 10, "white": 440, "yellow": 419, "blue": 388, "red": 388},
+  {"n": 15, "par": 3, "hcp": 16, "white": 146, "yellow": 140, "blue": 124, "red": 119},
+  {"n": 16, "par": 5, "hcp": 4, "white": 468, "yellow": 422, "blue": 357, "red": 351},
+  {"n": 17, "par": 3, "hcp": 12, "white": 148, "yellow": 142, "blue": 121, "red": 115},
+  {"n": 18, "par": 4, "hcp": 14, "white": 309, "yellow": 304, "blue": 265, "red": 255}
+ ]
+}

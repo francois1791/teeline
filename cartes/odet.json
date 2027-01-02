@@ -1,0 +1,40 @@
+{
+ "parcours": "odet",
+ "nom": "Golf Blue Green de l'Odet",
+ "lieu": "Clohars-Fouesnant (Finistère), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24321-golf-bluegreen-lodet-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 16, "white": 429, "yellow": 407, "blue": 398, "red": 389},
+  {"n": 2, "par": 5, "hcp": 8, "white": 471, "yellow": 454, "blue": 381, "red": 381},
+  {"n": 3, "par": 3, "hcp": 10, "white": 160, "yellow": 160, "blue": 141, "red": 133},
+  {"n": 4, "par": 4, "hcp": 12, "white": 294, "yellow": 283, "blue": 276, "red": 255},
+  {"n": 5, "par": 4, "hcp": 18, "white": 230, "yellow": 230, "blue": 218, "red": 218},
+  {"n": 6, "par": 4, "hcp": 2, "white": 370, "yellow": 356, "blue": 312, "red": 304},
+  {"n": 7, "par": 4, "hcp": 6, "white": 347, "yellow": 335, "blue": 315, "red": 305},
+  {"n": 8, "par": 3, "hcp": 14, "white": 161, "yellow": 143, "blue": 143, "red": 133},
+  {"n": 9, "par": 4, "hcp": 4, "white": 360, "yellow": 347, "blue": 315, "red": 315},
+  {"n": 10, "par": 4, "hcp": 1, "white": 393, "yellow": 379, "blue": 315, "red": 315},
+  {"n": 11, "par": 4, "hcp": 11, "white": 310, "yellow": 287, "blue": 287, "red": 259},
+  {"n": 12, "par": 3, "hcp": 15, "white": 159, "yellow": 151, "blue": 129, "red": 129},
+  {"n": 13, "par": 5, "hcp": 13, "white": 463, "yellow": 426, "blue": 409, "red": 385},
+  {"n": 14, "par": 5, "hcp": 9, "white": 465, "yellow": 442, "blue": 392, "red": 346},
+  {"n": 15, "par": 3, "hcp": 17, "white": 143, "yellow": 135, "blue": 126, "red": 126},
+  {"n": 16, "par": 4, "hcp": 3, "white": 364, "yellow": 305, "blue": 295, "red": 295},
+  {"n": 17, "par": 4, "hcp": 7, "white": 359, "yellow": 350, "blue": 322, "red": 290},
+  {"n": 18, "par": 4, "hcp": 5, "white": 372, "yellow": 307, "blue": 295, "red": 259}
+ ]
+}

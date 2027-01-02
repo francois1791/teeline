@@ -1,0 +1,40 @@
+{
+ "parcours": "saintsaens",
+ "nom": "Golf de Saint-Saëns",
+ "lieu": "Saint-Saëns (Seine-Maritime), France",
+ "site": "https://www.golf-de-saint-saens.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24590-saint-saens-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 312, "yellow": 279, "blue": 262, "red": 197},
+  {"n": 2, "par": 4, "hcp": 7, "white": 345, "yellow": 333, "blue": 315, "red": 315},
+  {"n": 3, "par": 5, "hcp": 13, "white": 431, "yellow": 422, "blue": 390, "red": 383},
+  {"n": 4, "par": 3, "hcp": 11, "white": 200, "yellow": 154, "blue": 131, "red": 124},
+  {"n": 5, "par": 4, "hcp": 1, "white": 339, "yellow": 303, "blue": 285, "red": 270},
+  {"n": 6, "par": 3, "hcp": 17, "white": 184, "yellow": 161, "blue": 161, "red": 158},
+  {"n": 7, "par": 5, "hcp": 3, "white": 484, "yellow": 473, "blue": 422, "red": 415},
+  {"n": 8, "par": 4, "hcp": 5, "white": 338, "yellow": 325, "blue": 296, "red": 290},
+  {"n": 9, "par": 3, "hcp": 9, "white": 179, "yellow": 164, "blue": 118, "red": 108},
+  {"n": 10, "par": 4, "hcp": 16, "white": 276, "yellow": 262, "blue": 238, "red": 223},
+  {"n": 11, "par": 3, "hcp": 18, "white": 167, "yellow": 148, "blue": 123, "red": 115},
+  {"n": 12, "par": 5, "hcp": 8, "white": 501, "yellow": 476, "blue": 429, "red": 421},
+  {"n": 13, "par": 5, "hcp": 12, "white": 480, "yellow": 464, "blue": 425, "red": 415},
+  {"n": 14, "par": 4, "hcp": 6, "white": 357, "yellow": 343, "blue": 294, "red": 286},
+  {"n": 15, "par": 4, "hcp": 2, "white": 392, "yellow": 357, "blue": 307, "red": 307},
+  {"n": 16, "par": 4, "hcp": 14, "white": 360, "yellow": 339, "blue": 297, "red": 288},
+  {"n": 17, "par": 3, "hcp": 10, "white": 139, "yellow": 118, "blue": 104, "red": 85},
+  {"n": 18, "par": 4, "hcp": 4, "white": 365, "yellow": 348, "blue": 336, "red": 328}
+ ]
+}

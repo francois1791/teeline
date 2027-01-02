@@ -1,0 +1,40 @@
+{
+ "parcours": "saintcyprien",
+ "nom": "Golf de Saint-Cyprien Canigou Étang",
+ "lieu": "Saint-Cyprien (Pyrénées-Orientales), France",
+ "site": "https://www.golf-saint-cyprien.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golf-saint-cyprien.com/fr/etang-canigou-18",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 380, "yellow": 359, "blue": 321, "red": 303},
+  {"n": 2, "par": 3, "hcp": 12, "white": 136, "yellow": 122, "blue": 113, "red": 98},
+  {"n": 3, "par": 4, "hcp": 2, "white": 392, "yellow": 359, "blue": 337, "red": 330},
+  {"n": 4, "par": 5, "hcp": 16, "white": 486, "yellow": 444, "blue": 403, "red": 378},
+  {"n": 5, "par": 4, "hcp": 6, "white": 394, "yellow": 368, "blue": 337, "red": 286},
+  {"n": 6, "par": 3, "hcp": 10, "white": 183, "yellow": 167, "blue": 155, "red": 139},
+  {"n": 7, "par": 4, "hcp": 18, "white": 286, "yellow": 272, "blue": 249, "red": 225},
+  {"n": 8, "par": 5, "hcp": 8, "white": 550, "yellow": 524, "blue": 483, "red": 422},
+  {"n": 9, "par": 4, "hcp": 14, "white": 323, "yellow": 303, "blue": 285, "red": 270},
+  {"n": 10, "par": 4, "hcp": 3, "white": 401, "yellow": 377, "blue": 340, "red": 331},
+  {"n": 11, "par": 5, "hcp": 9, "white": 464, "yellow": 445, "blue": 413, "red": 404},
+  {"n": 12, "par": 3, "hcp": 13, "white": 175, "yellow": 156, "blue": 123, "red": 115},
+  {"n": 13, "par": 4, "hcp": 5, "white": 422, "yellow": 398, "blue": 365, "red": 321},
+  {"n": 14, "par": 5, "hcp": 17, "white": 432, "yellow": 404, "blue": 399, "red": 384},
+  {"n": 15, "par": 3, "hcp": 7, "white": 165, "yellow": 150, "blue": 136, "red": 129},
+  {"n": 16, "par": 5, "hcp": 15, "white": 451, "yellow": 422, "blue": 401, "red": 393},
+  {"n": 17, "par": 4, "hcp": 11, "white": 339, "yellow": 307, "blue": 296, "red": 281},
+  {"n": 18, "par": 4, "hcp": 1, "white": 409, "yellow": 390, "blue": 347, "red": 337}
+ ]
+}

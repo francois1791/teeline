@@ -1,0 +1,40 @@
+{
+ "parcours": "utahbeach",
+ "nom": "Golf d'Utah Beach",
+ "lieu": "Fontenay-sur-Mer (Manche), France",
+ "site": "https://golf-utahbeach.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://golf-utahbeach.fr/fr/carnet-carte-de-score/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 10, "white": 365, "yellow": 365, "blue": 330, "red": 323},
+  {"n": 2, "par": 4, "hcp": 14, "white": 319, "yellow": 309, "blue": 278, "red": 278},
+  {"n": 3, "par": 5, "hcp": 2, "white": 509, "yellow": 485, "blue": 456, "red": 420},
+  {"n": 4, "par": 3, "hcp": 6, "white": 163, "yellow": 158, "blue": 138, "red": 138},
+  {"n": 5, "par": 4, "hcp": 8, "white": 363, "yellow": 363, "blue": 310, "red": 288},
+  {"n": 6, "par": 4, "hcp": 12, "white": 302, "yellow": 294, "blue": 262, "red": 243},
+  {"n": 7, "par": 3, "hcp": 18, "white": 125, "yellow": 125, "blue": 106, "red": 106},
+  {"n": 8, "par": 4, "hcp": 16, "white": 251, "yellow": 251, "blue": 236, "red": 207},
+  {"n": 9, "par": 5, "hcp": 4, "white": 463, "yellow": 443, "blue": 401, "red": 379},
+  {"n": 10, "par": 5, "hcp": 7, "white": 508, "yellow": 499, "blue": 455, "red": 443},
+  {"n": 11, "par": 3, "hcp": 15, "white": 170, "yellow": 170, "blue": 149, "red": 117},
+  {"n": 12, "par": 5, "hcp": 9, "white": 464, "yellow": 450, "blue": 374, "red": 374},
+  {"n": 13, "par": 4, "hcp": 3, "white": 357, "yellow": 336, "blue": 293, "red": 267},
+  {"n": 14, "par": 4, "hcp": 13, "white": 262, "yellow": 262, "blue": 251, "red": 227},
+  {"n": 15, "par": 3, "hcp": 17, "white": 125, "yellow": 125, "blue": 125, "red": 125},
+  {"n": 16, "par": 4, "hcp": 1, "white": 359, "yellow": 325, "blue": 287, "red": 287},
+  {"n": 17, "par": 4, "hcp": 5, "white": 372, "yellow": 360, "blue": 336, "red": 306},
+  {"n": 18, "par": 4, "hcp": 11, "white": 331, "yellow": 322, "blue": 270, "red": 234}
+ ]
+}
