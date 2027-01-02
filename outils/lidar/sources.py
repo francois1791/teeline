@@ -210,6 +210,10 @@ SOURCES = {
     'dko': dict(module='fetch_danemark', photo='module',
                 cr='© OpenStreetMap · Klimadatastyrelsen · GeoDanmark, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : Danmarks Højdemodel (Indeholder data fra Klimadatastyrelsen, Danmarks Højdemodel, 2025, CC BY 4.0, données modifiées ; relief à la maille 0,4 m).",
                 court='Danmarks Højdemodel (0,4 m)', nom_photo='photo aérienne de GeoDanmark (2026)'),
+    # Maroc, Samanah : tracé d'après le carnet de parcours de Patrick F. Lacroix (Odobook), accord donné par téléphone à francois le 2/1/2027 ; terrain à plat.
+    'odo': dict(module='fetch_plat', photo='module',
+                cr='© OpenStreetMap · Patrick F. Lacroix (Odobook)', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",
+                court='aucun relevé laser public à jour', nom_photo='fond uni, pas de photo libre'),
     # Aucun relevé laser public, ou relevé plus ancien que le parcours : terrain laissé à plat.
     'plat': dict(module='fetch_plat', photo='module',
                  cr='© OpenStreetMap', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",

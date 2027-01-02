@@ -614,6 +614,7 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Greens, départs, fairways et bunkers de Samanah : d'après le carnet de parcours de Patrick Lacroix (Odobook), posé sur OpenStreetMap, à 10 ou 20 m près.": "Greens, tees, fairways and bunkers at Samanah: from the course guide by Patrick Lacroix (Odobook), placed on OpenStreetMap, accurate to 10 or 20 m.",
 "Les départs noirs du golf ne sont pas affichés.": "The club’s black tees are not shown.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "On site, the tees carry a number: white = I, yellow = II, blue = III, red = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "On site, the orange tees on this map are black.",
@@ -1111,6 +1112,7 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "Marrakech": "Marrakesh",
   "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",
   "Ibiza": "Ibiza",
