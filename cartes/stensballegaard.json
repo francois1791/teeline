@@ -1,0 +1,40 @@
+{
+ "parcours": "stensballegaard",
+ "nom": "Stensballegaard Golfklub (Brakør / Elbæk)",
+ "lieu": "Horsens (Jutland), Danemark",
+ "site": "https://stensballegaardgolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://stensballegaardgolf.dk/p/banen/baneguide",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 1, "white": 555, "yellow": 523, "blue": 495, "red": 476},
+  {"n": 2, "par": 4, "hcp": 7, "white": 434, "yellow": 377, "blue": 345, "red": 312},
+  {"n": 3, "par": 4, "hcp": 11, "white": 356, "yellow": 340, "blue": 312, "red": 285},
+  {"n": 4, "par": 4, "hcp": 3, "white": 398, "yellow": 368, "blue": 338, "red": 296},
+  {"n": 5, "par": 3, "hcp": 17, "white": 160, "yellow": 143, "blue": 123, "red": 102},
+  {"n": 6, "par": 4, "hcp": 13, "white": 352, "yellow": 340, "blue": 304, "red": 243},
+  {"n": 7, "par": 4, "hcp": 9, "white": 365, "yellow": 356, "blue": 330, "red": 295},
+  {"n": 8, "par": 3, "hcp": 15, "white": 182, "yellow": 162, "blue": 155, "red": 134},
+  {"n": 9, "par": 5, "hcp": 5, "white": 504, "yellow": 479, "blue": 446, "red": 419},
+  {"n": 10, "par": 5, "hcp": 12, "white": 462, "yellow": 432, "blue": 432, "red": 368},
+  {"n": 11, "par": 4, "hcp": 10, "white": 350, "yellow": 315, "blue": 303, "red": 274},
+  {"n": 12, "par": 3, "hcp": 16, "white": 190, "yellow": 158, "blue": 136, "red": 90},
+  {"n": 13, "par": 4, "hcp": 14, "white": 330, "yellow": 314, "blue": 294, "red": 280},
+  {"n": 14, "par": 4, "hcp": 4, "white": 402, "yellow": 374, "blue": 343, "red": 317},
+  {"n": 15, "par": 5, "hcp": 8, "white": 530, "yellow": 483, "blue": 448, "red": 398},
+  {"n": 16, "par": 4, "hcp": 2, "white": 400, "yellow": 392, "blue": 362, "red": 322},
+  {"n": 17, "par": 3, "hcp": 18, "white": 170, "yellow": 150, "blue": 139, "red": 113},
+  {"n": 18, "par": 4, "hcp": 6, "white": 382, "yellow": 342, "blue": 302, "red": 275}
+ ]
+}

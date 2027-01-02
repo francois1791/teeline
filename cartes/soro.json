@@ -1,0 +1,40 @@
+{
+ "parcours": "soro",
+ "nom": "Sorø Golfklub",
+ "lieu": "Sorø (Seeland), Danemark",
+ "site": "https://soroegolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://soroegolf.dk/banen/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 475, "yellow": 450, "blue": 368, "red": 368},
+  {"n": 2, "par": 3, "hcp": 15, "white": 173, "yellow": 153, "blue": 153, "red": 133},
+  {"n": 3, "par": 4, "hcp": 1, "white": 368, "yellow": 368, "blue": 316, "red": 316},
+  {"n": 4, "par": 4, "hcp": 11, "white": 359, "yellow": 337, "blue": 337, "red": 292},
+  {"n": 5, "par": 5, "hcp": 13, "white": 494, "yellow": 462, "blue": 403, "red": 403},
+  {"n": 6, "par": 4, "hcp": 3, "white": 375, "yellow": 327, "blue": 327, "red": 291},
+  {"n": 7, "par": 3, "hcp": 17, "white": 160, "yellow": 123, "blue": 123, "red": 109},
+  {"n": 8, "par": 4, "hcp": 5, "white": 339, "yellow": 339, "blue": 297, "red": 297},
+  {"n": 9, "par": 4, "hcp": 7, "white": 427, "yellow": 378, "blue": 331, "red": 331},
+  {"n": 10, "par": 5, "hcp": 4, "white": 497, "yellow": 480, "blue": 480, "red": 385},
+  {"n": 11, "par": 4, "hcp": 12, "white": 269, "yellow": 269, "blue": 269, "red": 239},
+  {"n": 12, "par": 3, "hcp": 18, "white": 163, "yellow": 153, "blue": 140, "red": 140},
+  {"n": 13, "par": 4, "hcp": 10, "white": 357, "yellow": 332, "blue": 332, "red": 292},
+  {"n": 14, "par": 3, "hcp": 14, "white": 164, "yellow": 154, "blue": 154, "red": 137},
+  {"n": 15, "par": 4, "hcp": 6, "white": 375, "yellow": 351, "blue": 351, "red": 299},
+  {"n": 16, "par": 5, "hcp": 2, "white": 526, "yellow": 499, "blue": 426, "red": 426},
+  {"n": 17, "par": 4, "hcp": 8, "white": 401, "yellow": 367, "blue": 311, "red": 311},
+  {"n": 18, "par": 3, "hcp": 16, "white": 176, "yellow": 141, "blue": 141, "red": 141}
+ ]
+}
