@@ -1,0 +1,40 @@
+{
+ "parcours": "sonservera",
+ "nom": "Club de Golf Son Servera",
+ "lieu": "Son Servera (Majorque), Espagne",
+ "site": "https://www.golfsonservera.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfsonservera.com/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 339, "yellow": 323, "blue": 301, "red": 281},
+  {"n": 2, "par": 4, "hcp": 6, "white": 371, "yellow": 349, "blue": 338, "red": 322},
+  {"n": 3, "par": 3, "hcp": 12, "white": 122, "yellow": 115, "blue": 102, "red": 97},
+  {"n": 4, "par": 4, "hcp": 7, "white": 354, "yellow": 344, "blue": 309, "red": 294},
+  {"n": 5, "par": 5, "hcp": 1, "white": 506, "yellow": 457, "blue": 440, "red": 382},
+  {"n": 6, "par": 4, "hcp": 5, "white": 312, "yellow": 305, "blue": 268, "red": 260},
+  {"n": 7, "par": 4, "hcp": 3, "white": 357, "yellow": 351, "blue": 310, "red": 301},
+  {"n": 8, "par": 3, "hcp": 15, "white": 176, "yellow": 158, "blue": 143, "red": 130},
+  {"n": 9, "par": 5, "hcp": 13, "white": 452, "yellow": 432, "blue": 416, "red": 352},
+  {"n": 10, "par": 4, "hcp": 10, "white": 338, "yellow": 330, "blue": 310, "red": 272},
+  {"n": 11, "par": 4, "hcp": 17, "white": 291, "yellow": 278, "blue": 261, "red": 222},
+  {"n": 12, "par": 4, "hcp": 4, "white": 375, "yellow": 367, "blue": 326, "red": 320},
+  {"n": 13, "par": 3, "hcp": 18, "white": 149, "yellow": 141, "blue": 130, "red": 114},
+  {"n": 14, "par": 4, "hcp": 8, "white": 344, "yellow": 337, "blue": 310, "red": 286},
+  {"n": 15, "par": 5, "hcp": 9, "white": 462, "yellow": 430, "blue": 405, "red": 394},
+  {"n": 16, "par": 5, "hcp": 14, "white": 503, "yellow": 475, "blue": 425, "red": 398},
+  {"n": 17, "par": 4, "hcp": 2, "white": 417, "yellow": 397, "blue": 375, "red": 314},
+  {"n": 18, "par": 3, "hcp": 16, "white": 182, "yellow": 167, "blue": 140, "red": 123}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "lasamericas",
+ "nom": "Golf Las Américas",
+ "lieu": "Arona (Ténérife), Espagne",
+ "site": "https://www.golflasamericas.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golflasamericas.com/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 449, "yellow": 440, "blue": 396, "red": 390},
+  {"n": 2, "par": 4, "hcp": 3, "white": 381, "yellow": 373, "blue": 329, "red": 318},
+  {"n": 3, "par": 4, "hcp": 5, "white": 390, "yellow": 381, "blue": 320, "red": 315},
+  {"n": 4, "par": 4, "hcp": 15, "white": 255, "yellow": 248, "blue": 215, "red": 203},
+  {"n": 5, "par": 3, "hcp": 9, "white": 194, "yellow": 178, "blue": 149, "red": 146},
+  {"n": 6, "par": 4, "hcp": 1, "white": 431, "yellow": 414, "blue": 365, "red": 363},
+  {"n": 7, "par": 5, "hcp": 13, "white": 456, "yellow": 444, "blue": 404, "red": 396},
+  {"n": 8, "par": 3, "hcp": 17, "white": 168, "yellow": 161, "blue": 139, "red": 131},
+  {"n": 9, "par": 4, "hcp": 11, "white": 355, "yellow": 353, "blue": 318, "red": 315},
+  {"n": 10, "par": 4, "hcp": 4, "white": 434, "yellow": 418, "blue": 365, "red": 358},
+  {"n": 11, "par": 3, "hcp": 18, "white": 166, "yellow": 150, "blue": 121, "red": 110},
+  {"n": 12, "par": 4, "hcp": 6, "white": 320, "yellow": 307, "blue": 280, "red": 272},
+  {"n": 13, "par": 3, "hcp": 16, "white": 140, "yellow": 132, "blue": 126, "red": 113},
+  {"n": 14, "par": 4, "hcp": 14, "white": 258, "yellow": 251, "blue": 219, "red": 207},
+  {"n": 15, "par": 4, "hcp": 2, "white": 410, "yellow": 400, "blue": 365, "red": 354},
+  {"n": 16, "par": 5, "hcp": 12, "white": 449, "yellow": 442, "blue": 395, "red": 387},
+  {"n": 17, "par": 4, "hcp": 8, "white": 314, "yellow": 308, "blue": 269, "red": 266},
+  {"n": 18, "par": 5, "hcp": 10, "white": 469, "yellow": 460, "blue": 398, "red": 382}
+ ]
+}

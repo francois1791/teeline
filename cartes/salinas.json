@@ -1,0 +1,40 @@
+{
+ "parcours": "salinas",
+ "nom": "Golf Club Salinas de Antigua",
+ "lieu": "Antigua (Fuerteventura), Espagne",
+ "site": "https://www.salinasgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.salinasgolf.com/index.php/es/campo/slope-tarjeta-de-recorrido",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 438, "yellow": 434, "blue": 392, "red": 351},
+  {"n": 2, "par": 4, "hcp": 9, "white": 311, "yellow": 301, "blue": 273, "red": 264},
+  {"n": 3, "par": 4, "hcp": 15, "white": 281, "yellow": 265, "blue": 246, "red": 226},
+  {"n": 4, "par": 4, "hcp": 1, "white": 314, "yellow": 299, "blue": 279, "red": 243},
+  {"n": 5, "par": 3, "hcp": 5, "white": 158, "yellow": 136, "blue": 118, "red": 105},
+  {"n": 6, "par": 4, "hcp": 7, "white": 333, "yellow": 303, "blue": 278, "red": 264},
+  {"n": 7, "par": 4, "hcp": 3, "white": 360, "yellow": 341, "blue": 307, "red": 287},
+  {"n": 8, "par": 3, "hcp": 11, "white": 180, "yellow": 161, "blue": 129, "red": 112},
+  {"n": 9, "par": 4, "hcp": 13, "white": 336, "yellow": 317, "blue": 296, "red": 278},
+  {"n": 10, "par": 4, "hcp": 14, "white": 288, "yellow": 278, "blue": 256, "red": 234},
+  {"n": 11, "par": 4, "hcp": 6, "white": 308, "yellow": 291, "blue": 270, "red": 251},
+  {"n": 12, "par": 3, "hcp": 8, "white": 144, "yellow": 126, "blue": 98, "red": 79},
+  {"n": 13, "par": 5, "hcp": 2, "white": 485, "yellow": 464, "blue": 443, "red": 425},
+  {"n": 14, "par": 3, "hcp": 10, "white": 121, "yellow": 114, "blue": 98, "red": 87},
+  {"n": 15, "par": 4, "hcp": 4, "white": 366, "yellow": 354, "blue": 324, "red": 301},
+  {"n": 16, "par": 3, "hcp": 12, "white": 186, "yellow": 153, "blue": 125, "red": 109},
+  {"n": 17, "par": 5, "hcp": 18, "white": 447, "yellow": 434, "blue": 402, "red": 382},
+  {"n": 18, "par": 4, "hcp": 16, "white": 353, "yellow": 334, "blue": 318, "red": 294}
+ ]
+}
