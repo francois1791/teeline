@@ -1,0 +1,40 @@
+{
+ "parcours": "ismolas",
+ "nom": "Is Molas Golf Club",
+ "lieu": "Pula (Sardaigne), Italie",
+ "site": "www.ismolas.it",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23871-is-molas-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "orange": 460, "white": 438, "yellow": 426, "red": 373},
+  {"n": 2, "par": 4, "hcp": 5, "orange": 394, "white": 385, "yellow": 347, "red": 323},
+  {"n": 3, "par": 3, "hcp": 17, "orange": 196, "white": 181, "yellow": 155, "red": 101},
+  {"n": 4, "par": 4, "hcp": 7, "orange": 411, "white": 381, "yellow": 352, "red": 300},
+  {"n": 5, "par": 4, "hcp": 1, "orange": 373, "white": 347, "yellow": 311, "red": 268},
+  {"n": 6, "par": 4, "hcp": 13, "orange": 331, "white": 274, "yellow": 237, "red": 216},
+  {"n": 7, "par": 3, "hcp": 15, "orange": 202, "white": 188, "yellow": 172, "red": 156},
+  {"n": 8, "par": 4, "hcp": 9, "orange": 382, "white": 366, "yellow": 352, "red": 296},
+  {"n": 9, "par": 4, "hcp": 3, "orange": 356, "white": 329, "yellow": 294, "red": 255},
+  {"n": 10, "par": 3, "hcp": 16, "orange": 178, "white": 158, "yellow": 137, "red": 97},
+  {"n": 11, "par": 4, "hcp": 14, "orange": 358, "white": 329, "yellow": 300, "red": 237},
+  {"n": 12, "par": 5, "hcp": 6, "orange": 463, "white": 439, "yellow": 411, "red": 365},
+  {"n": 13, "par": 4, "hcp": 4, "orange": 364, "white": 347, "yellow": 325, "red": 228},
+  {"n": 14, "par": 3, "hcp": 18, "orange": 153, "white": 142, "yellow": 93, "red": 48},
+  {"n": 15, "par": 5, "hcp": 10, "orange": 464, "white": 409, "yellow": 387, "red": 357},
+  {"n": 16, "par": 5, "hcp": 8, "orange": 453, "white": 431, "yellow": 402, "red": 352},
+  {"n": 17, "par": 4, "hcp": 12, "orange": 373, "white": 357, "yellow": 331, "red": 299},
+  {"n": 18, "par": 4, "hcp": 2, "orange": 407, "white": 375, "yellow": 346, "red": 302}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "isarenas",
+ "nom": "Is Arenas Golf Club",
+ "lieu": "Narbolia (Sardaigne), Italie",
+ "site": "www.isarenas.it",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/23884-is-arena-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "white": 350, "yellow": 335, "blue": 295, "red": 263},
+  {"n": 2, "par": 5, "hcp": 14, "white": 445, "yellow": 437, "blue": 416, "red": 390},
+  {"n": 3, "par": 4, "hcp": 2, "white": 375, "yellow": 335, "blue": 318, "red": 281},
+  {"n": 4, "par": 4, "hcp": 8, "white": 385, "yellow": 364, "blue": 337, "red": 303},
+  {"n": 5, "par": 5, "hcp": 4, "white": 519, "yellow": 479, "blue": 458, "red": 424},
+  {"n": 6, "par": 3, "hcp": 10, "white": 183, "yellow": 150, "blue": 131, "red": 116},
+  {"n": 7, "par": 4, "hcp": 6, "white": 370, "yellow": 350, "blue": 325, "red": 262},
+  {"n": 8, "par": 4, "hcp": 12, "white": 314, "yellow": 299, "blue": 262, "red": 242},
+  {"n": 9, "par": 3, "hcp": 18, "white": 155, "yellow": 137, "blue": 128, "red": 110},
+  {"n": 10, "par": 5, "hcp": 7, "white": 547, "yellow": 528, "blue": 488, "red": 460},
+  {"n": 11, "par": 4, "hcp": 13, "white": 306, "yellow": 293, "blue": 249, "red": 221},
+  {"n": 12, "par": 4, "hcp": 3, "white": 374, "yellow": 359, "blue": 328, "red": 299},
+  {"n": 13, "par": 5, "hcp": 9, "white": 495, "yellow": 470, "blue": 444, "red": 397},
+  {"n": 14, "par": 4, "hcp": 1, "white": 422, "yellow": 390, "blue": 358, "red": 334},
+  {"n": 15, "par": 3, "hcp": 15, "white": 186, "yellow": 173, "blue": 145, "red": 120},
+  {"n": 16, "par": 4, "hcp": 11, "white": 343, "yellow": 332, "blue": 301, "red": 269},
+  {"n": 17, "par": 4, "hcp": 5, "white": 386, "yellow": 370, "blue": 348, "red": 292},
+  {"n": 18, "par": 3, "hcp": 17, "white": 162, "yellow": 146, "blue": 129, "red": 106}
+ ]
+}

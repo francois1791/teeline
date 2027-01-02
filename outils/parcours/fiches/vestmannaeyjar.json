@@ -1,0 +1,40 @@
+{
+ "id": "vestmannaeyjar",
+ "nom": "Golfklúbbur Vestmannaeyja",
+ "club_court": "Vestmannaeyjar",
+ "court": "Vestmannaeyjar",
+ "ville": "Vestmannaeyjar",
+ "zone": "Islande",
+ "pays": "Islande",
+ "region": "Islande",
+ "cle": "golfVestmannaeyjar",
+ "osm": {
+  "fichier": "vestmannaeyjar-w37918401.osm",
+  "way": "37918401"
+ },
+ "trous": {
+  "1": "1023471558",
+  "2": "1023471559",
+  "3": "1023471560",
+  "4": "1023471561",
+  "5": "1023471562",
+  "6": "1023471563",
+  "7": "1023471564",
+  "8": "1023471565",
+  "9": "1023471566",
+  "10": "1023577135",
+  "11": "1023577136",
+  "12": "1023577137",
+  "13": "1023577138",
+  "14": "1023577139",
+  "15": "1023577140",
+  "16": "1023577141",
+  "17": "1023577142",
+  "18": "1023577143"
+ },
+ "relief": "isl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+354 481 2363",
+ "greens_departs": true
+}

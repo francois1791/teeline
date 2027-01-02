@@ -1,0 +1,40 @@
+{
+ "parcours": "clearwaterbay",
+ "nom": "Clearwater Bay Golf & Country Club",
+ "lieu": "Clearwater Bay (Hong Kong), Hong Kong",
+ "site": "https://www.cwbgolf.org/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/21880-clearwater-bay-golf-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "blue",
+  "white",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 11, "orange": 206, "blue": 197, "white": 176, "red": 165},
+  {"n": 2, "par": 5, "hcp": 3, "orange": 524, "blue": 513, "white": 492, "red": 466},
+  {"n": 3, "par": 4, "hcp": 1, "orange": 391, "blue": 368, "white": 338, "red": 309},
+  {"n": 4, "par": 3, "hcp": 17, "orange": 168, "blue": 146, "white": 130, "red": 112},
+  {"n": 5, "par": 5, "hcp": 5, "orange": 524, "blue": 493, "white": 471, "red": 443},
+  {"n": 6, "par": 3, "hcp": 7, "orange": 193, "blue": 176, "white": 163, "red": 149},
+  {"n": 7, "par": 4, "hcp": 15, "orange": 351, "blue": 318, "white": 259, "red": 230},
+  {"n": 8, "par": 4, "hcp": 9, "orange": 313, "blue": 303, "white": 293, "red": 275},
+  {"n": 9, "par": 4, "hcp": 13, "orange": 311, "blue": 291, "white": 270, "red": 224},
+  {"n": 10, "par": 4, "hcp": 4, "orange": 428, "blue": 405, "white": 387, "red": 369},
+  {"n": 11, "par": 3, "hcp": 16, "orange": 187, "blue": 147, "white": 130, "red": 107},
+  {"n": 12, "par": 4, "hcp": 8, "orange": 421, "blue": 395, "white": 365, "red": 337},
+  {"n": 13, "par": 4, "hcp": 2, "orange": 425, "blue": 391, "white": 358, "red": 310},
+  {"n": 14, "par": 3, "hcp": 18, "orange": 150, "blue": 139, "white": 125, "red": 114},
+  {"n": 15, "par": 5, "hcp": 12, "orange": 509, "blue": 456, "white": 438, "red": 409},
+  {"n": 16, "par": 3, "hcp": 14, "orange": 166, "blue": 152, "white": 132, "red": 122},
+  {"n": 17, "par": 4, "hcp": 6, "orange": 383, "blue": 329, "white": 309, "red": 294},
+  {"n": 18, "par": 5, "hcp": 10, "orange": 503, "blue": 471, "white": 448, "red": 418}
+ ]
+}

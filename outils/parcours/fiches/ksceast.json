@@ -1,0 +1,44 @@
+{
+ "id": "ksceast",
+ "nom": "Jockey Club Kau Sai Chau",
+ "parcours": "East Course",
+ "club_court": "Kau Sai Chau",
+ "court": "Kau Sai Chau East",
+ "ville": "Sai Kung",
+ "zone": "Hong Kong",
+ "pays": "Hong Kong",
+ "region": "Hong Kong",
+ "cle": "golfKsceast",
+ "osm": {
+  "fichier": "kausaichau-r4247980.osm",
+  "rel": "4247980"
+ },
+ "trous": {
+  "1": "1230732423",
+  "2": "1230722511",
+  "3": "1230722510",
+  "4": "1230722512",
+  "5": "1230722513",
+  "6": "1230722514",
+  "7": "1230722515",
+  "8": "1230722516",
+  "9": "1230722522",
+  "10": "1230722523",
+  "11": "1230722524",
+  "12": "1230722518",
+  "13": "1230722517",
+  "14": "1230722520",
+  "15": "1230722521",
+  "16": "1230722525",
+  "17": "1230722526",
+  "18": "1230722527"
+ },
+ "relief": "hk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+852 2791 3388",
+ "garder_sens": [
+  17,
+  18
+ ]
+}

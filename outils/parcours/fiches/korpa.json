@@ -1,0 +1,44 @@
+{
+ "id": "korpa",
+ "nom": "Golfklúbbur Reykjavíkur",
+ "parcours": "Korpúlfsstaðir, Sjórinn et Áin",
+ "club_court": "Reykjavik GC",
+ "court": "Korpa",
+ "ville": "Reykjavik",
+ "zone": "Islande",
+ "pays": "Islande",
+ "region": "Islande",
+ "cle": "golfKorpa",
+ "osm": {
+  "fichier": "korpa-r8439815.osm",
+  "rel": "8439815"
+ },
+ "trous": {
+  "1": "1490670751",
+  "2": "1490670744",
+  "3": "1490670736",
+  "4": "1490670728",
+  "5": "1490670721",
+  "6": "1490670716",
+  "7": "1490670711",
+  "8": "1490673037",
+  "9": "1490673032",
+  "10": "1597427692",
+  "11": "1597427689",
+  "12": "1597427690",
+  "13": "1597427685",
+  "14": "1597427686",
+  "15": "1597427691",
+  "16": "1597427687",
+  "17": "1597427688",
+  "18": "1597427693"
+ },
+ "relief": "isl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+354 585 0200",
+ "hors_contour": true,
+ "garder_sens": [
+  13
+ ]
+}
