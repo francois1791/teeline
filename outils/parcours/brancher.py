@@ -18,6 +18,8 @@ sys.path.insert(0, RAC + '/outils/lidar'); import sources
 FR = dict(white='blanc', yellow='jaune', blue='bleu', red='rouge', orange='orange', black='noir')
 FRP = dict(white='blancs', yellow='jaunes', blue='bleus', red='rouges', orange='orange')
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+ARBRES = ("Arbres : carte mondiale de la hauteur de la végétation (CHMv2, Meta et World Resources Institute, CC BY 4.0, images satellite © Vantor, données modifiées), "
+          "à quelques mètres près.")
 REPERE = 'heritage'   # les nouveaux parcours se rangent avant l'île Maurice
 
 
@@ -45,6 +47,7 @@ def entree(cid):
     quoi = ['Greens'] + [n for k, n in (('tee', 'départs'), ('bunker', 'bunkers'), ('fairway', 'fairways'), ('water', "obstacles d'eau")) if k in kinds]
     S = sources.SOURCES.get(F.get('relief'), sources.IGN)
     notes = [S['relief']]
+    if F.get('arbres') == 'chm': notes.append(ARBRES)   # posés par outils/lidar/arbres_chm.py
     notes.append(f"{', '.join(quoi)} et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL)." + (' ' + F['note_trace'] if F.get('note_trace') else ''))
     coul = ', '.join(FR[c] for c in tees)
     a, m, j = K['source']['releve_le'].split('-'); date = f'{int(j)} {MOIS[int(m) - 1]} {a}'

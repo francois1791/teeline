@@ -8,7 +8,7 @@ import leger
 from scipy import ndimage as ndi
 from skimage import measure
 from PIL import Image
-import sources
+import feuillages, sources
 
 def r2(v): return round(float(v), 2)
 def build(data_path, cid, OUT):
@@ -91,22 +91,7 @@ def build(data_path, cid, OUT):
     lac = G.mask([a['p'] for a in D['areas'] if a['k'] == 'water']) & ~G.mask([h for a in D['areas'] if a['k'] == 'water' for h in a.get('h', [])], 2.0)
     lac = ndi.binary_erosion(lac, iterations=max(1, int(round(3 / px))))
     veg = ndi.binary_opening((G.mnh > 2.2) & ~bld & ~lac, iterations=1)
-    vs = (cv2.GaussianBlur((veg & course).astype(np.float32), (0, 0), 1.0) > .5).astype(np.uint8)
-    # contours extérieurs ET clairières : une clairière entourée d'arbres (un fairway en forêt) est un anneau en sens inverse,
-    # que le remplissage du canvas (règle « non nul ») laisse vide
-    cnts, hier = cv2.findContours(vs, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); cvec = []; canopy = np.zeros((G.GH, G.GW), np.uint8)
-    for c, hr in zip(cnts, hier[0] if hier is not None else []):
-        trou = hr[3] >= 0; ar = cv2.contourArea(c) * px * G.pz
-        if ar < (30 if trou else 3): continue
-        if not trou and cnts[0] is not None: pass
-        q = measure.approximate_polygon(c[:, 0, :].astype(float), tolerance=0.6)
-        if len(q) < 4: continue
-        q = q[:-1]; sg = sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))
-        if (sg > 0) == trou: q = q[::-1]   # extérieur dans un sens, clairière dans l'autre
-        cvec.append([[r2(x0 + a * px), r2(z0 + b * G.pz)] for a, b in q])
-        cv2.drawContours(canopy, [c], -1, 0 if trou else 255, -1)
-    # les clairières d'un contour écarté (trop petit) n'existent pas : on ne garde un trou que s'il est dans du feuillage
-    canopy = canopy > 0
+    vs = (cv2.GaussianBlur((veg & course).astype(np.float32), (0, 0), 1.0) > .5).astype(np.uint8); cvec, canopy = feuillages.vectoriser(vs, x0, z0, px, G.pz)
     W('canopy_vec.json', cvec); info['feuillages'] = [len(cvec), round(canopy.sum() * px * G.pz / 1e4, 1)]
     # ---- 6. carnet des greens (greenbook.json) ----
     gz3, gx3 = np.gradient(s3, G.pz, px); slope3 = np.hypot(gx3, gz3) * 100; book = []
