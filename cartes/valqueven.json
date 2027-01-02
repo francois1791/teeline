@@ -1,0 +1,40 @@
+{
+ "parcours": "valqueven",
+ "nom": "Golf de Val Quéven",
+ "lieu": "Quéven (Morbihan), France",
+ "site": "https://bluegreen.fr/val-queven/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24342-golf-bluegreen-val-queven/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 323, "yellow": 303, "blue": 287, "red": 266},
+  {"n": 2, "par": 4, "hcp": 14, "white": 321, "yellow": 300, "blue": 289, "red": 267},
+  {"n": 3, "par": 3, "hcp": 4, "white": 194, "yellow": 183, "blue": 168, "red": 152},
+  {"n": 4, "par": 4, "hcp": 12, "white": 368, "yellow": 315, "blue": 301, "red": 275},
+  {"n": 5, "par": 5, "hcp": 18, "white": 507, "yellow": 475, "blue": 455, "red": 430},
+  {"n": 6, "par": 4, "hcp": 6, "white": 281, "yellow": 250, "blue": 243, "red": 214},
+  {"n": 7, "par": 5, "hcp": 16, "white": 489, "yellow": 461, "blue": 435, "red": 413},
+  {"n": 8, "par": 3, "hcp": 2, "white": 163, "yellow": 150, "blue": 131, "red": 120},
+  {"n": 9, "par": 4, "hcp": 10, "white": 386, "yellow": 354, "blue": 341, "red": 320},
+  {"n": 10, "par": 4, "hcp": 7, "white": 336, "yellow": 306, "blue": 293, "red": 272},
+  {"n": 11, "par": 4, "hcp": 13, "white": 397, "yellow": 381, "blue": 350, "red": 339},
+  {"n": 12, "par": 3, "hcp": 3, "white": 143, "yellow": 133, "blue": 117, "red": 109},
+  {"n": 13, "par": 5, "hcp": 11, "white": 512, "yellow": 490, "blue": 444, "red": 411},
+  {"n": 14, "par": 3, "hcp": 17, "white": 165, "yellow": 142, "blue": 127, "red": 127},
+  {"n": 15, "par": 5, "hcp": 5, "white": 502, "yellow": 475, "blue": 443, "red": 421},
+  {"n": 16, "par": 4, "hcp": 15, "white": 331, "yellow": 299, "blue": 287, "red": 265},
+  {"n": 17, "par": 4, "hcp": 1, "white": 305, "yellow": 283, "blue": 258, "red": 240},
+  {"n": 18, "par": 4, "hcp": 9, "white": 379, "yellow": 359, "blue": 346, "red": 322}
+ ]
+}

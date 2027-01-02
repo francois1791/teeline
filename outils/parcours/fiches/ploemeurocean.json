@@ -1,0 +1,38 @@
+{
+ "id": "ploemeurocean",
+ "nom": "Golf de Ploemeur Océan",
+ "club_court": "Ploemeur Océan",
+ "court": "Ploemeur Océan",
+ "ville": "Ploemeur",
+ "zone": "Morbihan",
+ "pays": "France",
+ "region": null,
+ "cle": "golfPloemeurocean",
+ "osm": {
+  "fichier": "golf-de-ploemeur-ocean-r19211221.osm",
+  "rel": "19211221"
+ },
+ "trous": {
+  "1": "169459697",
+  "2": "169459695",
+  "3": "169459693",
+  "4": "169459691",
+  "5": "169762849",
+  "6": "169459690",
+  "7": "169459698",
+  "8": "169459696",
+  "9": "169459699",
+  "10": "169459636",
+  "11": "169460027",
+  "12": "169460030",
+  "13": "169460028",
+  "14": "169460029",
+  "15": "169460026",
+  "16": "169460024",
+  "17": "169460025",
+  "18": "169460031"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33297328182"
+}

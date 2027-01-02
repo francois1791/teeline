@@ -1,0 +1,40 @@
+{
+ "parcours": "saintmalo",
+ "nom": "Saint-Malo Golf Resort (Surcouf)",
+ "lieu": "Le Tronchet (Ille-et-Vilaine), France",
+ "site": "https://www.saintmalogolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24338-saint-malo-golf-club-surcouf-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 467, "yellow": 436, "blue": 399, "red": 383},
+  {"n": 2, "par": 4, "hcp": 13, "white": 307, "yellow": 307, "blue": 262, "red": 262},
+  {"n": 3, "par": 4, "hcp": 9, "white": 328, "yellow": 313, "blue": 275, "red": 252},
+  {"n": 4, "par": 3, "hcp": 7, "white": 158, "yellow": 147, "blue": 132, "red": 132},
+  {"n": 5, "par": 4, "hcp": 1, "white": 397, "yellow": 371, "blue": 357, "red": 304},
+  {"n": 6, "par": 3, "hcp": 11, "white": 157, "yellow": 134, "blue": 116, "red": 116},
+  {"n": 7, "par": 5, "hcp": 17, "white": 436, "yellow": 436, "blue": 371, "red": 371},
+  {"n": 8, "par": 4, "hcp": 5, "white": 278, "yellow": 278, "blue": 261, "red": 254},
+  {"n": 9, "par": 4, "hcp": 3, "white": 382, "yellow": 369, "blue": 323, "red": 272},
+  {"n": 10, "par": 4, "hcp": 4, "white": 352, "yellow": 339, "blue": 305, "red": 281},
+  {"n": 11, "par": 3, "hcp": 10, "white": 140, "yellow": 130, "blue": 123, "red": 92},
+  {"n": 12, "par": 4, "hcp": 6, "white": 367, "yellow": 342, "blue": 319, "red": 310},
+  {"n": 13, "par": 4, "hcp": 8, "white": 357, "yellow": 345, "blue": 327, "red": 319},
+  {"n": 14, "par": 3, "hcp": 12, "white": 178, "yellow": 143, "blue": 134, "red": 134},
+  {"n": 15, "par": 5, "hcp": 18, "white": 471, "yellow": 435, "blue": 382, "red": 368},
+  {"n": 16, "par": 4, "hcp": 2, "white": 367, "yellow": 329, "blue": 287, "red": 265},
+  {"n": 17, "par": 4, "hcp": 14, "white": 344, "yellow": 308, "blue": 283, "red": 255},
+  {"n": 18, "par": 5, "hcp": 16, "white": 471, "yellow": 416, "blue": 379, "red": 352}
+ ]
+}

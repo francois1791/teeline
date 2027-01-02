@@ -1,0 +1,40 @@
+{
+ "parcours": "freslonniere",
+ "nom": "Golf de la Freslonnière",
+ "lieu": "Le Rheu (Ille-et-Vilaine), France",
+ "site": "https://www.golfdelafreslonniere.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24326-freslonniere-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 454, "yellow": 394, "blue": 383, "red": 354},
+  {"n": 2, "par": 3, "hcp": 16, "white": 153, "yellow": 145, "blue": 122, "red": 112},
+  {"n": 3, "par": 4, "hcp": 5, "white": 280, "yellow": 267, "blue": 256, "red": 256},
+  {"n": 4, "par": 4, "hcp": 13, "white": 358, "yellow": 320, "blue": 275, "red": 268},
+  {"n": 5, "par": 4, "hcp": 7, "white": 365, "yellow": 354, "blue": 316, "red": 307},
+  {"n": 6, "par": 4, "hcp": 11, "white": 300, "yellow": 294, "blue": 283, "red": 277},
+  {"n": 7, "par": 4, "hcp": 18, "white": 231, "yellow": 231, "blue": 226, "red": 185},
+  {"n": 8, "par": 3, "hcp": 9, "white": 108, "yellow": 108, "blue": 95, "red": 95},
+  {"n": 9, "par": 4, "hcp": 3, "white": 364, "yellow": 354, "blue": 343, "red": 277},
+  {"n": 10, "par": 5, "hcp": 6, "white": 434, "yellow": 427, "blue": 387, "red": 377},
+  {"n": 11, "par": 3, "hcp": 10, "white": 190, "yellow": 183, "blue": 166, "red": 157},
+  {"n": 12, "par": 5, "hcp": 8, "white": 495, "yellow": 466, "blue": 424, "red": 417},
+  {"n": 13, "par": 4, "hcp": 12, "white": 270, "yellow": 270, "blue": 259, "red": 235},
+  {"n": 14, "par": 5, "hcp": 2, "white": 525, "yellow": 512, "blue": 484, "red": 454},
+  {"n": 15, "par": 3, "hcp": 17, "white": 96, "yellow": 96, "blue": 87, "red": 76},
+  {"n": 16, "par": 4, "hcp": 1, "white": 276, "yellow": 268, "blue": 256, "red": 216},
+  {"n": 17, "par": 4, "hcp": 4, "white": 396, "yellow": 378, "blue": 343, "red": 306},
+  {"n": 18, "par": 4, "hcp": 14, "white": 300, "yellow": 280, "blue": 253, "red": 234}
+ ]
+}

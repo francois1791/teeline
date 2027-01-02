@@ -1,0 +1,39 @@
+{
+ "id": "rhuyskerver",
+ "nom": "Golf de Rhuys-Kerver",
+ "club_court": "Rhuys-Kerver",
+ "court": "Rhuys-Kerver",
+ "ville": "Saint-Gildas-de-Rhuys",
+ "zone": "Morbihan",
+ "pays": "France",
+ "region": null,
+ "cle": "golfRhuyskerver",
+ "osm": {
+  "fichier": "golf-de-rhuys-kerver-w170237528.osm",
+  "way": "170237528"
+ },
+ "trous": {
+  "1": "862838120",
+  "2": "862838123",
+  "3": "862838127",
+  "4": "862861132",
+  "5": "862861135",
+  "6": "862838114",
+  "7": "862838116",
+  "8": "862861142",
+  "9": "862861138",
+  "10": "862272420",
+  "11": "862272430",
+  "12": "862838112",
+  "13": "862838113",
+  "14": "862838098",
+  "15": "862838092",
+  "16": "862272433",
+  "17": "862838083",
+  "18": "862861139"
+ },
+ "relief": "rge",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33297453009"
+}

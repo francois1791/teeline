@@ -614,6 +614,7 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relief, contour lines and bunker banks: IGN RGE ALTI (1 m grid).",
 "Pas de relief : aucun relevé laser public pour ce parcours.": "No relief: no public laser survey exists for this course.",
 "Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Relief and contour lines: 2013 terrain model of Tahiti, general slopes only (Direction des affaires foncières de la Polynésie française, CC BY, modified data; 5 m terrain grid).",
 "Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).": "Relief, contour lines and bunker banks: 2015 laser survey of Moorea (Direction des affaires foncières de la Polynésie française, CC BY, modified data; 1 m terrain grid).",
@@ -1107,6 +1108,7 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "Pyrénées-Orientales": "Pyrénées-Orientales",
   "Maroc": "Morocco",
   "Rabat-Salé": "Rabat-Salé",
   "Casablanca": "Casablanca",

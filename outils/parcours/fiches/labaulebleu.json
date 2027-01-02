@@ -1,0 +1,39 @@
+{
+ "id": "labaulebleu",
+ "nom": "Golf International Barrière La Baule",
+ "parcours": "Bleu",
+ "club_court": "La Baule",
+ "court": "La Baule Bleu",
+ "ville": "Saint-André-des-Eaux",
+ "zone": "Loire-Atlantique",
+ "pays": "France",
+ "region": null,
+ "cle": "golfLabaulebleu",
+ "osm": {
+  "fichier": "golf-international-barriere-la-baule-r3789061.osm",
+  "rel": "3789061"
+ },
+ "trous": {
+  "1": "799240189",
+  "2": "799164192",
+  "3": "799164193",
+  "4": "799240190",
+  "5": "799151232",
+  "6": "799151233",
+  "7": "798502045",
+  "8": "799151227",
+  "9": "799151228",
+  "10": "799151225",
+  "11": "799151229",
+  "12": "799151230",
+  "13": "799151231",
+  "14": "799151234",
+  "15": "799151235",
+  "16": "799151236",
+  "17": "799151237",
+  "18": "799151238"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33240604618"
+}

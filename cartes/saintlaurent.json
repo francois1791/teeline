@@ -1,0 +1,40 @@
+{
+ "parcours": "saintlaurent",
+ "nom": "Golf de Saint-Laurent",
+ "lieu": "Ploemel (Morbihan), France",
+ "site": "https://bluegreen.fr/saint-laurent/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24337-golf-bluegreen-saint-laurent-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 264, "yellow": 253, "blue": 210, "red": 202},
+  {"n": 2, "par": 4, "hcp": 7, "white": 323, "yellow": 316, "blue": 274, "red": 262},
+  {"n": 3, "par": 4, "hcp": 1, "white": 443, "yellow": 402, "blue": 401, "red": 347},
+  {"n": 4, "par": 3, "hcp": 11, "white": 173, "yellow": 153, "blue": 151, "red": 141},
+  {"n": 5, "par": 4, "hcp": 5, "white": 372, "yellow": 331, "blue": 331, "red": 279},
+  {"n": 6, "par": 4, "hcp": 3, "white": 434, "yellow": 394, "blue": 385, "red": 348},
+  {"n": 7, "par": 3, "hcp": 15, "white": 189, "yellow": 179, "blue": 171, "red": 161},
+  {"n": 8, "par": 5, "hcp": 13, "white": 460, "yellow": 437, "blue": 411, "red": 370},
+  {"n": 9, "par": 4, "hcp": 9, "white": 243, "yellow": 228, "blue": 212, "red": 207},
+  {"n": 10, "par": 4, "hcp": 2, "white": 374, "yellow": 365, "blue": 324, "red": 315},
+  {"n": 11, "par": 3, "hcp": 16, "white": 160, "yellow": 153, "blue": 150, "red": 145},
+  {"n": 12, "par": 5, "hcp": 6, "white": 502, "yellow": 480, "blue": 415, "red": 411},
+  {"n": 13, "par": 4, "hcp": 10, "white": 334, "yellow": 321, "blue": 290, "red": 285},
+  {"n": 14, "par": 3, "hcp": 12, "white": 206, "yellow": 183, "blue": 134, "red": 124},
+  {"n": 15, "par": 4, "hcp": 18, "white": 356, "yellow": 311, "blue": 294, "red": 260},
+  {"n": 16, "par": 5, "hcp": 14, "white": 475, "yellow": 437, "blue": 424, "red": 376},
+  {"n": 17, "par": 4, "hcp": 4, "white": 355, "yellow": 345, "blue": 297, "red": 290},
+  {"n": 18, "par": 5, "hcp": 8, "white": 465, "yellow": 452, "blue": 394, "red": 385}
+ ]
+}

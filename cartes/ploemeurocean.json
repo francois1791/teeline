@@ -1,0 +1,40 @@
+{
+ "parcours": "ploemeurocean",
+ "nom": "Golf de Ploemeur Océan",
+ "lieu": "Ploemeur (Morbihan), France",
+ "site": "https://bluegreen.fr/ploemeur/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24330-golf-bluegreen-ploemeur-ocean/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 16, "white": 302, "yellow": 292, "blue": 266, "red": 254},
+  {"n": 2, "par": 3, "hcp": 6, "white": 173, "yellow": 163, "blue": 151, "red": 141},
+  {"n": 3, "par": 5, "hcp": 13, "white": 438, "yellow": 428, "blue": 396, "red": 385},
+  {"n": 4, "par": 4, "hcp": 18, "white": 309, "yellow": 299, "blue": 283, "red": 272},
+  {"n": 5, "par": 3, "hcp": 7, "white": 153, "yellow": 142, "blue": 136, "red": 125},
+  {"n": 6, "par": 4, "hcp": 2, "white": 364, "yellow": 324, "blue": 314, "red": 252},
+  {"n": 7, "par": 4, "hcp": 12, "white": 302, "yellow": 283, "blue": 264, "red": 253},
+  {"n": 8, "par": 4, "hcp": 3, "white": 372, "yellow": 361, "blue": 332, "red": 321},
+  {"n": 9, "par": 5, "hcp": 9, "white": 438, "yellow": 393, "blue": 381, "red": 370},
+  {"n": 10, "par": 4, "hcp": 1, "white": 364, "yellow": 352, "blue": 319, "red": 308},
+  {"n": 11, "par": 3, "hcp": 5, "white": 177, "yellow": 167, "blue": 150, "red": 116},
+  {"n": 12, "par": 5, "hcp": 8, "white": 475, "yellow": 464, "blue": 419, "red": 408},
+  {"n": 13, "par": 4, "hcp": 17, "white": 321, "yellow": 311, "blue": 283, "red": 272},
+  {"n": 14, "par": 5, "hcp": 4, "white": 504, "yellow": 493, "blue": 443, "red": 433},
+  {"n": 15, "par": 3, "hcp": 14, "white": 144, "yellow": 134, "blue": 123, "red": 113},
+  {"n": 16, "par": 4, "hcp": 10, "white": 335, "yellow": 324, "blue": 292, "red": 281},
+  {"n": 17, "par": 4, "hcp": 11, "white": 342, "yellow": 331, "blue": 270, "red": 260},
+  {"n": 18, "par": 4, "hcp": 15, "white": 292, "yellow": 280, "blue": 256, "red": 244}
+ ]
+}

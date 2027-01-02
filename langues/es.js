@@ -617,6 +617,7 @@ TeeL.dico('es', {
 'En partie : menu « ··· », puis Édition.': 'Durante la vuelta: menú «···» y luego Edición.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relieve, curvas de nivel y taludes de los bunkers: RGE ALTI del IGN (malla de 1 m).",
 "Pas de relief : aucun relevé laser public pour ce parcours.": "Sin relieve: no existe ningún levantamiento láser público de este recorrido.",
 "Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Relieve y curvas de nivel: modelo del terreno de Tahití de 2013, solo pendientes generales (Direction des affaires foncières de la Polynésie française, CC BY, datos modificados; relieve con malla de 5 m).",
 "Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).": "Relieve, curvas de nivel y taludes de los búnkeres: levantamiento láser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, datos modificados; relieve con malla de 1 m).",
@@ -1070,6 +1071,7 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom espagnol. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Portugal », « Surrey ».
 lieux: {
+  "Pyrénées-Orientales": "Pirineos Orientales",
   "Maroc": "Marruecos",
   "Rabat-Salé": "Rabat-Salé",
   "Casablanca": "Casablanca",

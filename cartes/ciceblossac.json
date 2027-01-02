@@ -1,0 +1,40 @@
+{
+ "parcours": "ciceblossac",
+ "nom": "Golf de Cicé-Blossac",
+ "lieu": "Bruz (Ille-et-Vilaine), France",
+ "site": "https://jouer.golf/golf/ugolf-domaine-de-cice-blossac/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24319-cice-blossac-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 347, "yellow": 336, "blue": 282, "red": 272},
+  {"n": 2, "par": 5, "hcp": 3, "white": 489, "yellow": 478, "blue": 404, "red": 391},
+  {"n": 3, "par": 3, "hcp": 15, "white": 176, "yellow": 161, "blue": 150, "red": 107},
+  {"n": 4, "par": 4, "hcp": 17, "white": 341, "yellow": 330, "blue": 289, "red": 280},
+  {"n": 5, "par": 4, "hcp": 5, "white": 380, "yellow": 372, "blue": 318, "red": 309},
+  {"n": 6, "par": 3, "hcp": 11, "white": 179, "yellow": 169, "blue": 159, "red": 149},
+  {"n": 7, "par": 5, "hcp": 9, "white": 485, "yellow": 474, "blue": 403, "red": 392},
+  {"n": 8, "par": 4, "hcp": 13, "white": 307, "yellow": 298, "blue": 263, "red": 258},
+  {"n": 9, "par": 4, "hcp": 1, "white": 372, "yellow": 302, "blue": 294, "red": 273},
+  {"n": 10, "par": 4, "hcp": 10, "white": 320, "yellow": 311, "blue": 271, "red": 258},
+  {"n": 11, "par": 3, "hcp": 8, "white": 143, "yellow": 137, "blue": 133, "red": 67},
+  {"n": 12, "par": 4, "hcp": 16, "white": 318, "yellow": 305, "blue": 268, "red": 261},
+  {"n": 13, "par": 5, "hcp": 18, "white": 446, "yellow": 436, "blue": 366, "red": 356},
+  {"n": 14, "par": 3, "hcp": 14, "white": 189, "yellow": 172, "blue": 162, "red": 138},
+  {"n": 15, "par": 4, "hcp": 12, "white": 353, "yellow": 343, "blue": 298, "red": 286},
+  {"n": 16, "par": 5, "hcp": 4, "white": 518, "yellow": 505, "blue": 443, "red": 428},
+  {"n": 17, "par": 4, "hcp": 6, "white": 394, "yellow": 383, "blue": 337, "red": 327},
+  {"n": 18, "par": 4, "hcp": 2, "white": 360, "yellow": 313, "blue": 285, "red": 276}
+ ]
+}

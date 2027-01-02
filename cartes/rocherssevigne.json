@@ -1,0 +1,40 @@
+{
+ "parcours": "rocherssevigne",
+ "nom": "Golf des Rochers Sévigné",
+ "lieu": "Vitré (Ille-et-Vilaine), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24351-golf-du-bois-des-rochers/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 282, "yellow": 282, "blue": 269, "red": 221},
+  {"n": 2, "par": 4, "hcp": 16, "white": 327, "yellow": 316, "blue": 316, "red": 292},
+  {"n": 3, "par": 5, "hcp": 14, "white": 454, "yellow": 442, "blue": 371, "red": 364},
+  {"n": 4, "par": 4, "hcp": 8, "white": 354, "yellow": 329, "blue": 318, "red": 318},
+  {"n": 5, "par": 4, "hcp": 12, "white": 257, "yellow": 257, "blue": 248, "red": 248},
+  {"n": 6, "par": 3, "hcp": 4, "white": 133, "yellow": 133, "blue": 128, "red": 104},
+  {"n": 7, "par": 4, "hcp": 10, "white": 325, "yellow": 301, "blue": 290, "red": 290},
+  {"n": 8, "par": 3, "hcp": 2, "white": 158, "yellow": 134, "blue": 134, "red": 123},
+  {"n": 9, "par": 5, "hcp": 18, "white": 489, "yellow": 465, "blue": 399, "red": 390},
+  {"n": 10, "par": 3, "hcp": 5, "white": 179, "yellow": 169, "blue": 152, "red": 132},
+  {"n": 11, "par": 4, "hcp": 15, "white": 391, "yellow": 379, "blue": 309, "red": 309},
+  {"n": 12, "par": 4, "hcp": 13, "white": 347, "yellow": 334, "blue": 272, "red": 272},
+  {"n": 13, "par": 5, "hcp": 7, "white": 471, "yellow": 437, "blue": 368, "red": 368},
+  {"n": 14, "par": 5, "hcp": 11, "white": 529, "yellow": 504, "blue": 457, "red": 381},
+  {"n": 15, "par": 4, "hcp": 3, "white": 331, "yellow": 292, "blue": 260, "red": 260},
+  {"n": 16, "par": 4, "hcp": 9, "white": 379, "yellow": 369, "blue": 304, "red": 304},
+  {"n": 17, "par": 4, "hcp": 1, "white": 357, "yellow": 338, "blue": 298, "red": 284},
+  {"n": 18, "par": 3, "hcp": 17, "white": 151, "yellow": 151, "blue": 126, "red": 126}
+ ]
+}

@@ -616,6 +616,7 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relief, Höhenlinien und Bunkerböschungen: RGE ALTI des IGN (1-m-Raster).",
 "Pas de relief : aucun relevé laser public pour ce parcours.": "Kein Relief: Für diesen Platz gibt es keine öffentliche Laservermessung.",
 "Relief et courbes de niveau : modèle de terrain de Tahiti de 2013, pentes générales seulement (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 5 m).": "Relief und Höhenlinien: Geländemodell von Tahiti aus dem Jahr 2013, nur die allgemeinen Neigungen (Direction des affaires foncières de la Polynésie française, CC BY, veränderte Daten; Relief im 5-m-Raster).",
 "Relief, courbes de niveau et talus des bunkers : relevé laser de Moorea de 2015 (Direction des affaires foncières de la Polynésie française, CC BY, données modifiées ; relief à la maille 1 m).": "Relief, Höhenlinien und Bunkerböschungen: Laservermessung von Moorea aus dem Jahr 2015 (Direction des affaires foncières de la Polynésie française, CC BY, veränderte Daten; Relief im 1-m-Raster).",
@@ -1071,6 +1072,7 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "Pyrénées-Orientales": "Pyrénées-Orientales",
   "Maroc": "Marokko",
   "Rabat-Salé": "Rabat-Salé",
   "Casablanca": "Casablanca",

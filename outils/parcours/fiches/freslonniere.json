@@ -1,0 +1,38 @@
+{
+ "id": "freslonniere",
+ "nom": "Golf de la Freslonnière",
+ "club_court": "La Freslonnière",
+ "court": "La Freslonnière",
+ "ville": "Le Rheu",
+ "zone": "Ille-et-Vilaine",
+ "pays": "France",
+ "region": null,
+ "cle": "golfFreslonniere",
+ "osm": {
+  "fichier": "golf-de-la-freslonniere-w44168505.osm",
+  "way": "44168505"
+ },
+ "trous": {
+  "1": "787307468",
+  "2": "788063914",
+  "3": "788063937",
+  "4": "788063951",
+  "5": "788063977",
+  "6": "788063978",
+  "7": "788702762",
+  "8": "788702772",
+  "9": "788702779",
+  "10": "788702796",
+  "11": "788702808",
+  "12": "789044772",
+  "13": "789044778",
+  "14": "789051707",
+  "15": "789051719",
+  "16": "789051730",
+  "17": "789057320",
+  "18": "789057329"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33299148409"
+}

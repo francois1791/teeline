@@ -1,0 +1,40 @@
+{
+ "parcours": "bretesche",
+ "nom": "Golf de la Bretesche",
+ "lieu": "Missillac (Loire-Atlantique), France",
+ "site": "https://www.bretesche.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24356-bretesche-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 347, "yellow": 339, "blue": 301, "red": 280},
+  {"n": 2, "par": 4, "hcp": 5, "white": 366, "yellow": 356, "blue": 309, "red": 306},
+  {"n": 3, "par": 3, "hcp": 17, "white": 150, "yellow": 144, "blue": 134, "red": 130},
+  {"n": 4, "par": 5, "hcp": 9, "white": 443, "yellow": 428, "blue": 375, "red": 371},
+  {"n": 5, "par": 4, "hcp": 11, "white": 384, "yellow": 315, "blue": 297, "red": 286},
+  {"n": 6, "par": 3, "hcp": 13, "white": 201, "yellow": 190, "blue": 158, "red": 144},
+  {"n": 7, "par": 4, "hcp": 1, "white": 401, "yellow": 375, "blue": 304, "red": 294},
+  {"n": 8, "par": 4, "hcp": 3, "white": 384, "yellow": 383, "blue": 357, "red": 315},
+  {"n": 9, "par": 5, "hcp": 7, "white": 444, "yellow": 433, "blue": 386, "red": 384},
+  {"n": 10, "par": 4, "hcp": 14, "white": 329, "yellow": 320, "blue": 288, "red": 269},
+  {"n": 11, "par": 4, "hcp": 2, "white": 379, "yellow": 362, "blue": 281, "red": 271},
+  {"n": 12, "par": 4, "hcp": 6, "white": 358, "yellow": 351, "blue": 311, "red": 301},
+  {"n": 13, "par": 5, "hcp": 4, "white": 479, "yellow": 459, "blue": 424, "red": 389},
+  {"n": 14, "par": 4, "hcp": 16, "white": 320, "yellow": 311, "blue": 286, "red": 252},
+  {"n": 15, "par": 3, "hcp": 12, "white": 160, "yellow": 154, "blue": 141, "red": 134},
+  {"n": 16, "par": 5, "hcp": 8, "white": 452, "yellow": 438, "blue": 397, "red": 369},
+  {"n": 17, "par": 3, "hcp": 10, "white": 160, "yellow": 150, "blue": 137, "red": 131},
+  {"n": 18, "par": 4, "hcp": 18, "white": 258, "yellow": 247, "blue": 227, "red": 219}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "rennes",
+ "nom": "Golf de Rennes Saint-Jacques",
+ "parcours": "Armor",
+ "club_court": "Rennes Saint-Jacques",
+ "court": "Rennes",
+ "ville": "Saint-Jacques-de-la-Lande",
+ "zone": "Ille-et-Vilaine",
+ "pays": "France",
+ "region": null,
+ "cle": "golfRennes",
+ "osm": {
+  "fichier": "golf-de-rennes-saint-jacques-w168168951.osm",
+  "way": "168168951"
+ },
+ "trous": {
+  "1": "291916927",
+  "2": "291878056",
+  "3": "291878904",
+  "4": "291879188",
+  "5": "292044813",
+  "6": "292045922",
+  "7": "292046714",
+  "8": "292055583",
+  "9": "292056162",
+  "10": "292063543",
+  "11": "292064146",
+  "12": "292099405",
+  "13": "292099730",
+  "14": "292100367",
+  "15": "291879717",
+  "16": "292100901",
+  "17": "292101086",
+  "18": "292102007"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33299301818"
+}
