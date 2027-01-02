@@ -1,0 +1,40 @@
+{
+ "parcours": "fuerteventura",
+ "nom": "Fuerteventura Golf Club",
+ "lieu": "Antigua (Fuerteventura), Espagne",
+ "site": "https://www.fuerteventuragolfclub.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.fuerteventuragolfclub.com/el-campo",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 336, "yellow": 315, "blue": 296, "red": 263},
+  {"n": 2, "par": 5, "hcp": 15, "white": 461, "yellow": 450, "blue": 410, "red": 392},
+  {"n": 3, "par": 4, "hcp": 3, "white": 374, "yellow": 355, "blue": 330, "red": 276},
+  {"n": 4, "par": 3, "hcp": 9, "white": 167, "yellow": 154, "blue": 131, "red": 120},
+  {"n": 5, "par": 5, "hcp": 17, "white": 476, "yellow": 460, "blue": 415, "red": 389},
+  {"n": 6, "par": 4, "hcp": 5, "white": 367, "yellow": 347, "blue": 319, "red": 281},
+  {"n": 7, "par": 3, "hcp": 11, "white": 191, "yellow": 158, "blue": 146, "red": 131},
+  {"n": 8, "par": 4, "hcp": 1, "white": 368, "yellow": 350, "blue": 317, "red": 279},
+  {"n": 9, "par": 4, "hcp": 13, "white": 336, "yellow": 314, "blue": 291, "red": 248},
+  {"n": 10, "par": 5, "hcp": 16, "white": 430, "yellow": 419, "blue": 395, "red": 383},
+  {"n": 11, "par": 4, "hcp": 12, "white": 328, "yellow": 317, "blue": 282, "red": 277},
+  {"n": 12, "par": 3, "hcp": 4, "white": 195, "yellow": 177, "blue": 160, "red": 134},
+  {"n": 13, "par": 4, "hcp": 2, "white": 392, "yellow": 383, "blue": 358, "red": 310},
+  {"n": 14, "par": 4, "hcp": 8, "white": 354, "yellow": 344, "blue": 311, "red": 287},
+  {"n": 15, "par": 3, "hcp": 6, "white": 196, "yellow": 186, "blue": 156, "red": 134},
+  {"n": 16, "par": 4, "hcp": 18, "white": 319, "yellow": 311, "blue": 289, "red": 255},
+  {"n": 17, "par": 5, "hcp": 14, "white": 459, "yellow": 440, "blue": 408, "red": 384},
+  {"n": 18, "par": 4, "hcp": 10, "white": 372, "yellow": 364, "blue": 330, "red": 302}
+ ]
+}

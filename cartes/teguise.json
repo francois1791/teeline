@@ -1,0 +1,40 @@
+{
+ "parcours": "teguise",
+ "nom": "Golf Costa Teguise",
+ "lieu": "Teguise (Lanzarote), Espagne",
+ "site": "https://www.lanzarote-golf.com/en/index.asp",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.lanzarote-golf.com/en/index.asp",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 384, "yellow": 379, "blue": 340, "red": 326},
+  {"n": 2, "par": 3, "hcp": 17, "white": 204, "yellow": 196, "blue": 155, "red": 140},
+  {"n": 3, "par": 5, "hcp": 3, "white": 455, "yellow": 433, "blue": 386, "red": 373},
+  {"n": 4, "par": 4, "hcp": 1, "white": 392, "yellow": 379, "blue": 368, "red": 338},
+  {"n": 5, "par": 5, "hcp": 7, "white": 523, "yellow": 467, "blue": 437, "red": 424},
+  {"n": 6, "par": 3, "hcp": 15, "white": 170, "yellow": 163, "blue": 137, "red": 125},
+  {"n": 7, "par": 4, "hcp": 5, "white": 386, "yellow": 375, "blue": 339, "red": 306},
+  {"n": 8, "par": 4, "hcp": 9, "white": 362, "yellow": 356, "blue": 326, "red": 310},
+  {"n": 9, "par": 4, "hcp": 13, "white": 373, "yellow": 358, "blue": 331, "red": 313},
+  {"n": 10, "par": 4, "hcp": 8, "white": 391, "yellow": 376, "blue": 348, "red": 319},
+  {"n": 11, "par": 4, "hcp": 10, "white": 335, "yellow": 321, "blue": 280, "red": 274},
+  {"n": 12, "par": 3, "hcp": 16, "white": 175, "yellow": 172, "blue": 147, "red": 135},
+  {"n": 13, "par": 5, "hcp": 4, "white": 554, "yellow": 510, "blue": 473, "red": 465},
+  {"n": 14, "par": 4, "hcp": 2, "white": 364, "yellow": 352, "blue": 331, "red": 283},
+  {"n": 15, "par": 3, "hcp": 12, "white": 199, "yellow": 197, "blue": 183, "red": 171},
+  {"n": 16, "par": 4, "hcp": 14, "white": 345, "yellow": 337, "blue": 313, "red": 302},
+  {"n": 17, "par": 4, "hcp": 6, "white": 390, "yellow": 348, "blue": 336, "red": 288},
+  {"n": 18, "par": 5, "hcp": 18, "white": 474, "yellow": 444, "blue": 422, "red": 418}
+ ]
+}
