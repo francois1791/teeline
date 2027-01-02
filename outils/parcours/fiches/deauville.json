@@ -1,0 +1,39 @@
+{
+ "id": "deauville",
+ "nom": "Golf Barrière de Deauville",
+ "parcours": "Rouge et Blanc",
+ "club_court": "Deauville",
+ "court": "Deauville",
+ "ville": "Saint-Arnoult",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfDeauville",
+ "osm": {
+  "fichier": "golf-barriere-deauville-w168956104.osm",
+  "way": "168956104"
+ },
+ "trous": {
+  "1": "739892125",
+  "2": "739900442",
+  "3": "739904718",
+  "4": "739906112",
+  "5": "739908524",
+  "6": "739910136",
+  "7": "739911867",
+  "8": "739914914",
+  "9": "739914931",
+  "10": "739919630",
+  "11": "739922096",
+  "12": "739924686",
+  "13": "739941657",
+  "14": "739944884",
+  "15": "739945921",
+  "16": "739949629",
+  "17": "739950768",
+  "18": "740004181"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231142424"
+}

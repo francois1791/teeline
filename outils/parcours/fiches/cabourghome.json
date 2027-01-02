@@ -1,0 +1,38 @@
+{
+ "id": "cabourghome",
+ "nom": "Golf Public de Cabourg Le Hôme",
+ "club_court": "Cabourg Le Hôme",
+ "court": "Cabourg Le Hôme",
+ "ville": "Varaville",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfCabourghome",
+ "osm": {
+  "fichier": "golf-de-cabourg-le-home-w111722012.osm",
+  "way": "111722012"
+ },
+ "trous": {
+  "1": "246297028",
+  "2": "246297029",
+  "3": "246298410",
+  "4": "246298413",
+  "5": "246299246",
+  "6": "246299939",
+  "7": "246299940",
+  "8": "246299941",
+  "9": "246299942",
+  "10": "246299948",
+  "11": "246791651",
+  "12": "246791652",
+  "13": "246791653",
+  "14": "246791654",
+  "15": "246791655",
+  "16": "246791656",
+  "17": "246791912",
+  "18": "246791913"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231912556"
+}

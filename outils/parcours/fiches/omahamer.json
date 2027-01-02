@@ -1,0 +1,39 @@
+{
+ "id": "omahamer",
+ "nom": "Omaha Beach Golf Club",
+ "parcours": "La Mer",
+ "club_court": "Omaha Beach",
+ "court": "Omaha La Mer",
+ "ville": "Port-en-Bessin-Huppain",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfOmahamer",
+ "osm": {
+  "fichier": "golf-omaha-beach-r14140658.osm",
+  "rel": "14140658"
+ },
+ "trous": {
+  "1": "226572757",
+  "2": "226572764",
+  "3": "226572763",
+  "4": "226572759",
+  "5": "226572760",
+  "6": "226572762",
+  "7": "226572761",
+  "8": "226572765",
+  "9": "226572758",
+  "10": "226584838",
+  "11": "226584839",
+  "12": "226584846",
+  "13": "226584840",
+  "14": "226584845",
+  "15": "226584844",
+  "16": "226584843",
+  "17": "226584842",
+  "18": "226584841"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231221212"
+}

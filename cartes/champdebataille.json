@@ -1,0 +1,40 @@
+{
+ "parcours": "champdebataille",
+ "nom": "Golf du Champ de Bataille",
+ "lieu": "Sainte-Opportune-du-Bosc (Eure), France",
+ "site": "https://www.golf-champdebataille.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24603-champ-de-bataille-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 1, "white": 352, "yellow": 334, "blue": 260, "red": 247},
+  {"n": 2, "par": 3, "hcp": 13, "white": 150, "yellow": 140, "blue": 133, "red": 78},
+  {"n": 3, "par": 4, "hcp": 5, "white": 325, "yellow": 295, "blue": 276, "red": 200},
+  {"n": 4, "par": 5, "hcp": 11, "white": 505, "yellow": 486, "blue": 438, "red": 428},
+  {"n": 5, "par": 3, "hcp": 3, "white": 139, "yellow": 123, "blue": 115, "red": 104},
+  {"n": 6, "par": 4, "hcp": 15, "white": 305, "yellow": 294, "blue": 274, "red": 241},
+  {"n": 7, "par": 4, "hcp": 17, "white": 347, "yellow": 310, "blue": 234, "red": 227},
+  {"n": 8, "par": 5, "hcp": 7, "white": 440, "yellow": 423, "blue": 409, "red": 395},
+  {"n": 9, "par": 4, "hcp": 9, "white": 377, "yellow": 353, "blue": 277, "red": 268},
+  {"n": 10, "par": 5, "hcp": 16, "white": 471, "yellow": 451, "blue": 431, "red": 381},
+  {"n": 11, "par": 4, "hcp": 18, "white": 338, "yellow": 302, "blue": 292, "red": 282},
+  {"n": 12, "par": 3, "hcp": 12, "white": 175, "yellow": 160, "blue": 136, "red": 128},
+  {"n": 13, "par": 4, "hcp": 6, "white": 353, "yellow": 343, "blue": 289, "red": 250},
+  {"n": 14, "par": 4, "hcp": 8, "white": 351, "yellow": 304, "blue": 220, "red": 214},
+  {"n": 15, "par": 4, "hcp": 2, "white": 402, "yellow": 375, "blue": 306, "red": 298},
+  {"n": 16, "par": 5, "hcp": 4, "white": 460, "yellow": 448, "blue": 424, "red": 365},
+  {"n": 17, "par": 3, "hcp": 10, "white": 141, "yellow": 128, "blue": 104, "red": 104},
+  {"n": 18, "par": 4, "hcp": 14, "white": 356, "yellow": 346, "blue": 265, "red": 255}
+ ]
+}

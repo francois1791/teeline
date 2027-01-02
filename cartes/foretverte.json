@@ -1,0 +1,40 @@
+{
+ "parcours": "foretverte",
+ "nom": "Golf de Rouen La Forêt Verte",
+ "lieu": "Bosc-Guérard-Saint-Adrien (Seine-Maritime), France",
+ "site": "https://jouer.golf/golf/ugolf-rouen-la-foret-verte/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24586-foret-verte-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 372, "yellow": 330, "blue": 319, "red": 310},
+  {"n": 2, "par": 5, "hcp": 3, "white": 545, "yellow": 500, "blue": 450, "red": 404},
+  {"n": 3, "par": 4, "hcp": 8, "white": 364, "yellow": 353, "blue": 315, "red": 309},
+  {"n": 4, "par": 3, "hcp": 11, "white": 158, "yellow": 150, "blue": 135, "red": 113},
+  {"n": 5, "par": 4, "hcp": 16, "white": 303, "yellow": 291, "blue": 268, "red": 264},
+  {"n": 6, "par": 4, "hcp": 14, "white": 288, "yellow": 285, "blue": 256, "red": 243},
+  {"n": 7, "par": 3, "hcp": 17, "white": 151, "yellow": 149, "blue": 141, "red": 98},
+  {"n": 8, "par": 5, "hcp": 5, "white": 470, "yellow": 438, "blue": 412, "red": 404},
+  {"n": 9, "par": 4, "hcp": 2, "white": 385, "yellow": 349, "blue": 336, "red": 280},
+  {"n": 10, "par": 4, "hcp": 12, "white": 319, "yellow": 304, "blue": 278, "red": 268},
+  {"n": 11, "par": 4, "hcp": 15, "white": 298, "yellow": 293, "blue": 242, "red": 227},
+  {"n": 12, "par": 3, "hcp": 6, "white": 173, "yellow": 163, "blue": 141, "red": 131},
+  {"n": 13, "par": 4, "hcp": 1, "white": 435, "yellow": 401, "blue": 361, "red": 357},
+  {"n": 14, "par": 5, "hcp": 4, "white": 501, "yellow": 459, "blue": 450, "red": 445},
+  {"n": 15, "par": 3, "hcp": 18, "white": 178, "yellow": 152, "blue": 125, "red": 100},
+  {"n": 16, "par": 5, "hcp": 10, "white": 452, "yellow": 442, "blue": 403, "red": 395},
+  {"n": 17, "par": 4, "hcp": 13, "white": 295, "yellow": 290, "blue": 276, "red": 270},
+  {"n": 18, "par": 4, "hcp": 7, "white": 313, "yellow": 308, "blue": 247, "red": 224}
+ ]
+}

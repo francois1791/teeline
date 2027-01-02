@@ -1,0 +1,40 @@
+{
+ "parcours": "leryposes",
+ "nom": "Golf de Léry-Poses",
+ "lieu": "Poses (Eure), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24598-lery-poses-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 474, "yellow": 464, "blue": 402, "red": 377},
+  {"n": 2, "par": 4, "hcp": 11, "white": 359, "yellow": 352, "blue": 301, "red": 296},
+  {"n": 3, "par": 3, "hcp": 17, "white": 140, "yellow": 134, "blue": 129, "red": 116},
+  {"n": 4, "par": 4, "hcp": 3, "white": 400, "yellow": 382, "blue": 337, "red": 321},
+  {"n": 5, "par": 4, "hcp": 7, "white": 341, "yellow": 316, "blue": 269, "red": 255},
+  {"n": 6, "par": 4, "hcp": 5, "white": 375, "yellow": 321, "blue": 311, "red": 268},
+  {"n": 7, "par": 3, "hcp": 15, "white": 151, "yellow": 142, "blue": 130, "red": 121},
+  {"n": 8, "par": 4, "hcp": 1, "white": 401, "yellow": 349, "blue": 337, "red": 306},
+  {"n": 9, "par": 5, "hcp": 13, "white": 457, "yellow": 457, "blue": 413, "red": 388},
+  {"n": 10, "par": 4, "hcp": 6, "white": 368, "yellow": 356, "blue": 310, "red": 280},
+  {"n": 11, "par": 4, "hcp": 10, "white": 373, "yellow": 312, "blue": 302, "red": 270},
+  {"n": 12, "par": 4, "hcp": 16, "white": 301, "yellow": 293, "blue": 266, "red": 255},
+  {"n": 13, "par": 3, "hcp": 18, "white": 197, "yellow": 160, "blue": 147, "red": 123},
+  {"n": 14, "par": 5, "hcp": 14, "white": 468, "yellow": 458, "blue": 402, "red": 358},
+  {"n": 15, "par": 3, "hcp": 8, "white": 169, "yellow": 158, "blue": 153, "red": 149},
+  {"n": 16, "par": 4, "hcp": 2, "white": 382, "yellow": 328, "blue": 323, "red": 280},
+  {"n": 17, "par": 5, "hcp": 4, "white": 492, "yellow": 486, "blue": 452, "red": 437},
+  {"n": 18, "par": 4, "hcp": 12, "white": 356, "yellow": 345, "blue": 271, "red": 358}
+ ]
+}

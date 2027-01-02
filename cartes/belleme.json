@@ -1,0 +1,40 @@
+{
+ "parcours": "belleme",
+ "nom": "Golf de Bellême",
+ "lieu": "Bellême (Orne), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24552-belleme-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 14, "white": 485, "yellow": 451, "blue": 427, "red": 408},
+  {"n": 2, "par": 4, "hcp": 18, "white": 310, "yellow": 257, "blue": 202, "red": 177},
+  {"n": 3, "par": 3, "hcp": 4, "white": 181, "yellow": 159, "blue": 159, "red": 114},
+  {"n": 4, "par": 4, "hcp": 2, "white": 363, "yellow": 340, "blue": 298, "red": 270},
+  {"n": 5, "par": 5, "hcp": 16, "white": 450, "yellow": 445, "blue": 415, "red": 398},
+  {"n": 6, "par": 3, "hcp": 6, "white": 154, "yellow": 147, "blue": 140, "red": 132},
+  {"n": 7, "par": 4, "hcp": 8, "white": 329, "yellow": 324, "blue": 297, "red": 297},
+  {"n": 8, "par": 4, "hcp": 12, "white": 264, "yellow": 241, "blue": 186, "red": 186},
+  {"n": 9, "par": 5, "hcp": 10, "white": 486, "yellow": 472, "blue": 445, "red": 407},
+  {"n": 10, "par": 4, "hcp": 1, "white": 370, "yellow": 342, "blue": 333, "red": 333},
+  {"n": 11, "par": 4, "hcp": 3, "white": 382, "yellow": 364, "blue": 290, "red": 290},
+  {"n": 12, "par": 5, "hcp": 17, "white": 483, "yellow": 445, "blue": 388, "red": 354},
+  {"n": 13, "par": 4, "hcp": 9, "white": 343, "yellow": 309, "blue": 290, "red": 257},
+  {"n": 14, "par": 3, "hcp": 7, "white": 198, "yellow": 175, "blue": 149, "red": 125},
+  {"n": 15, "par": 4, "hcp": 15, "white": 324, "yellow": 313, "blue": 291, "red": 291},
+  {"n": 16, "par": 3, "hcp": 5, "white": 150, "yellow": 128, "blue": 116, "red": 96},
+  {"n": 17, "par": 4, "hcp": 11, "white": 348, "yellow": 292, "blue": 252, "red": 252},
+  {"n": 18, "par": 4, "hcp": 13, "white": 322, "yellow": 289, "blue": 229, "red": 209}
+ ]
+}

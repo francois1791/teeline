@@ -1,0 +1,40 @@
+{
+ "parcours": "montsaintaignan",
+ "nom": "Golf de Rouen Mont-Saint-Aignan",
+ "lieu": "Mont-Saint-Aignan (Seine-Maritime), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24589-rouen-mont-saint-aignan-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 339, "yellow": 322, "blue": 288, "red": 283},
+  {"n": 2, "par": 4, "hcp": 18, "white": 274, "yellow": 256, "blue": 233, "red": 202},
+  {"n": 3, "par": 4, "hcp": 2, "white": 385, "yellow": 369, "blue": 335, "red": 326},
+  {"n": 4, "par": 3, "hcp": 16, "white": 127, "yellow": 112, "blue": 109, "red": 104},
+  {"n": 5, "par": 4, "hcp": 14, "white": 274, "yellow": 247, "blue": 221, "red": 214},
+  {"n": 6, "par": 4, "hcp": 10, "white": 309, "yellow": 292, "blue": 273, "red": 264},
+  {"n": 7, "par": 3, "hcp": 12, "white": 161, "yellow": 144, "blue": 136, "red": 118},
+  {"n": 8, "par": 4, "hcp": 6, "white": 368, "yellow": 348, "blue": 338, "red": 327},
+  {"n": 9, "par": 4, "hcp": 4, "white": 329, "yellow": 303, "blue": 287, "red": 273},
+  {"n": 10, "par": 3, "hcp": 9, "white": 153, "yellow": 140, "blue": 131, "red": 121},
+  {"n": 11, "par": 5, "hcp": 13, "white": 454, "yellow": 398, "blue": 380, "red": 320},
+  {"n": 12, "par": 4, "hcp": 7, "white": 308, "yellow": 285, "blue": 278, "red": 268},
+  {"n": 13, "par": 4, "hcp": 1, "white": 415, "yellow": 365, "blue": 330, "red": 321},
+  {"n": 14, "par": 5, "hcp": 3, "white": 524, "yellow": 452, "blue": 442, "red": 349},
+  {"n": 15, "par": 3, "hcp": 17, "white": 179, "yellow": 156, "blue": 146, "red": 124},
+  {"n": 16, "par": 5, "hcp": 11, "white": 517, "yellow": 435, "blue": 417, "red": 376},
+  {"n": 17, "par": 3, "hcp": 15, "white": 175, "yellow": 158, "blue": 123, "red": 116},
+  {"n": 18, "par": 4, "hcp": 5, "white": 350, "yellow": 334, "blue": 324, "red": 307}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "omahamanoir",
+ "nom": "Omaha Beach Golf Club",
+ "parcours": "Le Manoir",
+ "club_court": "Omaha Beach",
+ "court": "Omaha Le Manoir",
+ "ville": "Port-en-Bessin-Huppain",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfOmahamanoir",
+ "osm": {
+  "fichier": "golf-omaha-beach-r14140658.osm",
+  "rel": "14140658"
+ },
+ "trous": {
+  "1": "225686691",
+  "2": "225684215",
+  "3": "225684220",
+  "4": "225686692",
+  "5": "225686695",
+  "6": "225686693",
+  "7": "225686826",
+  "8": "225686825",
+  "9": "225687133",
+  "10": "225681769",
+  "11": "225684219",
+  "12": "225684216",
+  "13": "225684221",
+  "14": "225684222",
+  "15": "225684217",
+  "16": "225684214",
+  "17": "225684224",
+  "18": "225684554"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231221212"
+}

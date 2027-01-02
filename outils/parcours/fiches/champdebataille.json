@@ -1,0 +1,38 @@
+{
+ "id": "champdebataille",
+ "nom": "Golf du Champ de Bataille",
+ "club_court": "Champ de Bataille",
+ "court": "Champ de Bataille",
+ "ville": "Sainte-Opportune-du-Bosc",
+ "zone": "Eure",
+ "pays": "France",
+ "region": null,
+ "cle": "golfChampdebataille",
+ "osm": {
+  "fichier": "golf-du-champ-de-bataille-w1408118674.osm",
+  "way": "1408118674"
+ },
+ "trous": {
+  "1": "1385901296",
+  "2": "1385901315",
+  "3": "1408118673",
+  "4": "1385901325",
+  "5": "1385901333",
+  "6": "1385901343",
+  "7": "1385920427",
+  "8": "1385920438",
+  "9": "1385920448",
+  "10": "1385920461",
+  "11": "1385920468",
+  "12": "1385920476",
+  "13": "1385920488",
+  "14": "1385920496",
+  "15": "1385943910",
+  "16": "1385943921",
+  "17": "1385943930",
+  "18": "1385943938"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33232350372"
+}

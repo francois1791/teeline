@@ -1,0 +1,40 @@
+{
+ "parcours": "vaudreuil",
+ "nom": "Golf PGA France du Vaudreuil",
+ "lieu": "Le Vaudreuil (Eure), France",
+ "site": "http://www.golfduvaudreuil.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24631-golf-pga-france-du-vaudreuil/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 351, "yellow": 338, "blue": 326, "red": 281},
+  {"n": 2, "par": 4, "hcp": 1, "white": 421, "yellow": 409, "blue": 397, "red": 365},
+  {"n": 3, "par": 3, "hcp": 13, "white": 134, "yellow": 134, "blue": 119, "red": 103},
+  {"n": 4, "par": 4, "hcp": 7, "white": 373, "yellow": 360, "blue": 338, "red": 299},
+  {"n": 5, "par": 3, "hcp": 17, "white": 120, "yellow": 120, "blue": 115, "red": 105},
+  {"n": 6, "par": 4, "hcp": 3, "white": 349, "yellow": 339, "blue": 324, "red": 262},
+  {"n": 7, "par": 4, "hcp": 15, "white": 322, "yellow": 311, "blue": 301, "red": 262},
+  {"n": 8, "par": 5, "hcp": 11, "white": 479, "yellow": 479, "blue": 445, "red": 362},
+  {"n": 9, "par": 4, "hcp": 5, "white": 358, "yellow": 334, "blue": 334, "red": 305},
+  {"n": 10, "par": 3, "hcp": 10, "white": 177, "yellow": 177, "blue": 144, "red": 110},
+  {"n": 11, "par": 4, "hcp": 4, "white": 377, "yellow": 377, "blue": 325, "red": 290},
+  {"n": 12, "par": 5, "hcp": 12, "white": 483, "yellow": 473, "blue": 422, "red": 364},
+  {"n": 13, "par": 4, "hcp": 2, "white": 396, "yellow": 396, "blue": 350, "red": 309},
+  {"n": 14, "par": 4, "hcp": 8, "white": 362, "yellow": 320, "blue": 305, "red": 244},
+  {"n": 15, "par": 5, "hcp": 18, "white": 478, "yellow": 432, "blue": 403, "red": 377},
+  {"n": 16, "par": 3, "hcp": 14, "white": 158, "yellow": 146, "blue": 134, "red": 123},
+  {"n": 17, "par": 4, "hcp": 6, "white": 413, "yellow": 363, "blue": 349, "red": 330},
+  {"n": 18, "par": 5, "hcp": 16, "white": 478, "yellow": 478, "blue": 422, "red": 390}
+ ]
+}

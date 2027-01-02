@@ -1,0 +1,39 @@
+{
+ "id": "coutainville",
+ "nom": "Golf de Coutainville",
+ "club_court": "Coutainville",
+ "court": "Coutainville",
+ "ville": "Agon-Coutainville",
+ "zone": "Manche",
+ "pays": "France",
+ "region": null,
+ "cle": "golfCoutainville",
+ "osm": {
+  "fichier": "golf-de-coutainville-w46618416.osm",
+  "way": "46618416"
+ },
+ "trous": {
+  "1": "240941531",
+  "2": "240943304",
+  "3": "241099498",
+  "4": "241099499",
+  "5": "241099494",
+  "6": "241099496",
+  "7": "241099497",
+  "8": "241100125",
+  "9": "241100123",
+  "10": "241240746",
+  "11": "241240754",
+  "12": "241240752",
+  "13": "241240750",
+  "14": "241240751",
+  "15": "241240747",
+  "16": "241240748",
+  "17": "241240749",
+  "18": "241240753"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33233470331",
+ "hors_contour": true
+}

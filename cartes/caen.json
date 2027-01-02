@@ -1,0 +1,40 @@
+{
+ "parcours": "caen",
+ "nom": "Golf de Caen la Mer (Plaine et Vallon)",
+ "lieu": "Biéville-Beuville (Calvados), France",
+ "site": "https://golf-caenlamer.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24569-caen-la-mer-golf-club-plaine-vallon-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 348, "yellow": 308, "blue": 297, "red": 245},
+  {"n": 2, "par": 4, "hcp": 8, "white": 309, "yellow": 289, "blue": 289, "red": 280},
+  {"n": 3, "par": 3, "hcp": 17, "white": 173, "yellow": 160, "blue": 152, "red": 145},
+  {"n": 4, "par": 4, "hcp": 7, "white": 357, "yellow": 337, "blue": 312, "red": 305},
+  {"n": 5, "par": 5, "hcp": 12, "white": 495, "yellow": 449, "blue": 381, "red": 368},
+  {"n": 6, "par": 3, "hcp": 15, "white": 178, "yellow": 157, "blue": 130, "red": 122},
+  {"n": 7, "par": 4, "hcp": 1, "white": 401, "yellow": 386, "blue": 357, "red": 349},
+  {"n": 8, "par": 4, "hcp": 3, "white": 392, "yellow": 375, "blue": 353, "red": 347},
+  {"n": 9, "par": 5, "hcp": 13, "white": 436, "yellow": 436, "blue": 392, "red": 371},
+  {"n": 10, "par": 4, "hcp": 5, "white": 352, "yellow": 330, "blue": 315, "red": 239},
+  {"n": 11, "par": 5, "hcp": 14, "white": 459, "yellow": 439, "blue": 382, "red": 377},
+  {"n": 12, "par": 3, "hcp": 9, "white": 156, "yellow": 144, "blue": 135, "red": 125},
+  {"n": 13, "par": 4, "hcp": 2, "white": 387, "yellow": 361, "blue": 359, "red": 304},
+  {"n": 14, "par": 3, "hcp": 10, "white": 174, "yellow": 162, "blue": 154, "red": 139},
+  {"n": 15, "par": 4, "hcp": 11, "white": 361, "yellow": 346, "blue": 290, "red": 278},
+  {"n": 16, "par": 5, "hcp": 16, "white": 476, "yellow": 451, "blue": 399, "red": 365},
+  {"n": 17, "par": 3, "hcp": 18, "white": 166, "yellow": 128, "blue": 116, "red": 80},
+  {"n": 18, "par": 4, "hcp": 4, "white": 366, "yellow": 308, "blue": 285, "red": 278}
+ ]
+}

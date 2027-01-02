@@ -1,0 +1,40 @@
+{
+ "parcours": "omahamer",
+ "nom": "Omaha Beach Golf Club (La Mer)",
+ "lieu": "Port-en-Bessin-Huppain (Calvados), France",
+ "site": "https://www.golfomahabeach.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24636-omaha-beach-memorial-golf-club-patton-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 9, "white": 517, "yellow": 492, "blue": 454, "red": 406},
+  {"n": 2, "par": 3, "hcp": 18, "white": 149, "yellow": 129, "blue": 120, "red": 120},
+  {"n": 3, "par": 4, "hcp": 8, "white": 322, "yellow": 307, "blue": 278, "red": 278},
+  {"n": 4, "par": 4, "hcp": 7, "white": 277, "yellow": 248, "blue": 225, "red": 225},
+  {"n": 5, "par": 5, "hcp": 5, "white": 518, "yellow": 490, "blue": 437, "red": 397},
+  {"n": 6, "par": 4, "hcp": 3, "white": 401, "yellow": 374, "blue": 324, "red": 277},
+  {"n": 7, "par": 4, "hcp": 6, "white": 366, "yellow": 340, "blue": 312, "red": 273},
+  {"n": 8, "par": 3, "hcp": 15, "white": 167, "yellow": 155, "blue": 148, "red": 148},
+  {"n": 9, "par": 4, "hcp": 13, "white": 280, "yellow": 272, "blue": 243, "red": 243},
+  {"n": 10, "par": 3, "hcp": 14, "white": 167, "yellow": 155, "blue": 145, "red": 138},
+  {"n": 11, "par": 5, "hcp": 2, "white": 472, "yellow": 434, "blue": 407, "red": 367},
+  {"n": 12, "par": 4, "hcp": 11, "white": 326, "yellow": 313, "blue": 306, "red": 281},
+  {"n": 13, "par": 5, "hcp": 10, "white": 469, "yellow": 435, "blue": 385, "red": 385},
+  {"n": 14, "par": 4, "hcp": 12, "white": 314, "yellow": 292, "blue": 264, "red": 264},
+  {"n": 15, "par": 3, "hcp": 17, "white": 139, "yellow": 132, "blue": 126, "red": 111},
+  {"n": 16, "par": 4, "hcp": 1, "white": 406, "yellow": 368, "blue": 314, "red": 303},
+  {"n": 17, "par": 4, "hcp": 4, "white": 386, "yellow": 362, "blue": 318, "red": 285},
+  {"n": 18, "par": 4, "hcp": 16, "white": 316, "yellow": 301, "blue": 272, "red": 272}
+ ]
+}

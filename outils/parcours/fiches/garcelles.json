@@ -1,0 +1,39 @@
+{
+ "id": "garcelles",
+ "nom": "Golf de Garcelles",
+ "parcours": "Clos Neuf et Bois",
+ "club_court": "Garcelles",
+ "court": "Garcelles",
+ "ville": "Garcelles-Secqueville",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfGarcelles",
+ "osm": {
+  "fichier": "golf-de-garcelles-r15917657.osm",
+  "rel": "15917657"
+ },
+ "trous": {
+  "1": "242473328",
+  "2": "242473981",
+  "3": "242473980",
+  "4": "242588682",
+  "5": "242588686",
+  "6": "242588684",
+  "7": "242588683",
+  "8": "242588689",
+  "9": "242588905",
+  "10": "242932228",
+  "11": "242932227",
+  "12": "242932225",
+  "13": "242932226",
+  "14": "242932230",
+  "15": "242932909",
+  "16": "242932913",
+  "17": "242932922",
+  "18": "242932926"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231390909"
+}
