@@ -1,0 +1,40 @@
+{
+ "parcours": "andratx",
+ "nom": "Golf de Andratx",
+ "lieu": "Andratx (Majorque), Espagne",
+ "site": "https://www.golfdeandratx.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfdeandratx.com/hoyos",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 352, "yellow": 328, "blue": 309, "red": 274},
+  {"n": 2, "par": 3, "hcp": 7, "white": 161, "yellow": 148, "blue": 139, "red": 126},
+  {"n": 3, "par": 4, "hcp": 17, "white": 310, "yellow": 278, "blue": 274, "red": 251},
+  {"n": 4, "par": 3, "hcp": 9, "white": 161, "yellow": 151, "blue": 143, "red": 132},
+  {"n": 5, "par": 5, "hcp": 5, "white": 485, "yellow": 448, "blue": 395, "red": 373},
+  {"n": 6, "par": 5, "hcp": 1, "white": 609, "yellow": 532, "blue": 476, "red": 454},
+  {"n": 7, "par": 4, "hcp": 15, "white": 242, "yellow": 229, "blue": 209, "red": 193},
+  {"n": 8, "par": 4, "hcp": 3, "white": 405, "yellow": 391, "blue": 382, "red": 364},
+  {"n": 9, "par": 3, "hcp": 13, "white": 158, "yellow": 121, "blue": 111, "red": 91},
+  {"n": 10, "par": 5, "hcp": 8, "white": 484, "yellow": 465, "blue": 439, "red": 414},
+  {"n": 11, "par": 4, "hcp": 2, "white": 426, "yellow": 403, "blue": 356, "red": 346},
+  {"n": 12, "par": 4, "hcp": 6, "white": 346, "yellow": 336, "blue": 257, "red": 251},
+  {"n": 13, "par": 4, "hcp": 10, "white": 371, "yellow": 343, "blue": 337, "red": 328},
+  {"n": 14, "par": 4, "hcp": 18, "white": 279, "yellow": 273, "blue": 258, "red": 232},
+  {"n": 15, "par": 3, "hcp": 16, "white": 186, "yellow": 174, "blue": 169, "red": 162},
+  {"n": 16, "par": 4, "hcp": 14, "white": 315, "yellow": 304, "blue": 291, "red": 265},
+  {"n": 17, "par": 4, "hcp": 12, "white": 344, "yellow": 324, "blue": 297, "red": 279},
+  {"n": 18, "par": 5, "hcp": 4, "white": 455, "yellow": 435, "blue": 426, "red": 378}
+ ]
+}

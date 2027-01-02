@@ -1,0 +1,40 @@
+{
+ "parcours": "capdepera",
+ "nom": "Capdepera Golf",
+ "lieu": "Artà (Majorque), Espagne",
+ "site": "https://www.golfcapdepera.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfcapdepera.com/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 8, "white": 470, "yellow": 452, "blue": 395, "red": 384},
+  {"n": 2, "par": 3, "hcp": 14, "white": 182, "yellow": 173, "blue": 150, "red": 136},
+  {"n": 3, "par": 5, "hcp": 2, "white": 512, "yellow": 504, "blue": 483, "red": 470},
+  {"n": 4, "par": 3, "hcp": 18, "white": 115, "yellow": 108, "blue": 101, "red": 93},
+  {"n": 5, "par": 4, "hcp": 12, "white": 346, "yellow": 337, "blue": 329, "red": 318},
+  {"n": 6, "par": 4, "hcp": 10, "white": 307, "yellow": 298, "blue": 279, "red": 259},
+  {"n": 7, "par": 3, "hcp": 4, "white": 212, "yellow": 205, "blue": 183, "red": 171},
+  {"n": 8, "par": 5, "hcp": 16, "white": 417, "yellow": 387, "blue": 361, "red": 342},
+  {"n": 9, "par": 4, "hcp": 6, "white": 346, "yellow": 336, "blue": 328, "red": 319},
+  {"n": 10, "par": 4, "hcp": 17, "white": 256, "yellow": 237, "blue": 227, "red": 227},
+  {"n": 11, "par": 3, "hcp": 5, "white": 208, "yellow": 191, "blue": 170, "red": 115},
+  {"n": 12, "par": 5, "hcp": 1, "white": 543, "yellow": 532, "blue": 461, "red": 452},
+  {"n": 13, "par": 4, "hcp": 13, "white": 311, "yellow": 291, "blue": 264, "red": 247},
+  {"n": 14, "par": 4, "hcp": 3, "white": 331, "yellow": 318, "blue": 293, "red": 255},
+  {"n": 15, "par": 3, "hcp": 11, "white": 181, "yellow": 147, "blue": 108, "red": 102},
+  {"n": 16, "par": 4, "hcp": 15, "white": 360, "yellow": 348, "blue": 307, "red": 297},
+  {"n": 17, "par": 4, "hcp": 9, "white": 310, "yellow": 297, "blue": 250, "red": 239},
+  {"n": 18, "par": 5, "hcp": 7, "white": 440, "yellow": 428, "blue": 377, "red": 347}
+ ]
+}
