@@ -1,0 +1,40 @@
+{
+ "parcours": "ibiza",
+ "nom": "Golf Ibiza (Ibiza I)",
+ "lieu": "Santa Eulària des Riu (Ibiza), Espagne",
+ "site": "https://www.golfibiza.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23422-ibiza-golf-club-1st-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 7, "white": 453, "yellow": 445, "blue": 398, "red": 378},
+  {"n": 2, "par": 5, "hcp": 3, "white": 433, "yellow": 403, "blue": 364, "red": 338},
+  {"n": 3, "par": 3, "hcp": 15, "white": 150, "yellow": 145, "blue": 141, "red": 117},
+  {"n": 4, "par": 4, "hcp": 9, "white": 367, "yellow": 354, "blue": 333, "red": 311},
+  {"n": 5, "par": 4, "hcp": 11, "white": 298, "yellow": 283, "blue": 275, "red": 262},
+  {"n": 6, "par": 3, "hcp": 17, "white": 169, "yellow": 154, "blue": 149, "red": 137},
+  {"n": 7, "par": 4, "hcp": 1, "white": 351, "yellow": 322, "blue": 314, "red": 261},
+  {"n": 8, "par": 5, "hcp": 13, "white": 458, "yellow": 436, "blue": 426, "red": 414},
+  {"n": 9, "par": 3, "hcp": 5, "white": 193, "yellow": 189, "blue": 180, "red": 158},
+  {"n": 10, "par": 5, "hcp": 6, "white": 458, "yellow": 450, "blue": 420, "red": 397},
+  {"n": 11, "par": 4, "hcp": 14, "white": 367, "yellow": 360, "blue": 353, "red": 335},
+  {"n": 12, "par": 3, "hcp": 8, "white": 187, "yellow": 178, "blue": 160, "red": 127},
+  {"n": 13, "par": 5, "hcp": 18, "white": 451, "yellow": 445, "blue": 415, "red": 374},
+  {"n": 14, "par": 4, "hcp": 16, "white": 361, "yellow": 340, "blue": 336, "red": 317},
+  {"n": 15, "par": 4, "hcp": 10, "white": 354, "yellow": 341, "blue": 302, "red": 268},
+  {"n": 16, "par": 3, "hcp": 12, "white": 211, "yellow": 202, "blue": 175, "red": 147},
+  {"n": 17, "par": 4, "hcp": 2, "white": 425, "yellow": 415, "blue": 397, "red": 328},
+  {"n": 18, "par": 4, "hcp": 4, "white": 397, "yellow": 380, "blue": 340, "red": 311}
+ ]
+}

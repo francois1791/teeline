@@ -635,6 +635,7 @@ TeeL.dico('en', {
 'En partie : menu « ··· », puis Édition.': 'During a round: “···” menu, then Edit.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Les départs noirs du golf ne sont pas affichés.": "The club’s black tees are not shown.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "On site, the tees carry a number: white = I, yellow = II, blue = III, red = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "On site, the orange tees on this map are black.",
 "Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Relief, contour lines and bunker banks: IGN RGE ALTI (1 m grid).",
@@ -1131,6 +1132,12 @@ mots: {
 // « Pays basque » garde son nom français, avec la majuscule anglaise : les Britanniques le lisent ainsi à Biarritz, et
 // « Basque Country », plus long, était coupé sous le nom des golfs (« BIARRITZ · BASQUE COUNTR… »).
 lieux: {
+  "Grande Canarie": "Gran Canaria",
+  "Ibiza": "Ibiza",
+  "Minorque": "Menorca",
+  "Ténérife": "Tenerife",
+  "Lanzarote": "Lanzarote",
+  "Fuerteventura": "Fuerteventura",
   "Pyrénées-Orientales": "Pyrénées-Orientales",
   "Maroc": "Morocco",
   "Rabat-Salé": "Rabat-Salé",

@@ -1,0 +1,40 @@
+{
+ "parcours": "maspalomas",
+ "nom": "Maspalomas Golf",
+ "lieu": "San Bartolomé de Tirajana (Grande Canarie), Espagne",
+ "site": "https://www.maspalomasgolf.net/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23225-maspalomas-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 361, "yellow": 347, "blue": 326, "red": 310},
+  {"n": 2, "par": 4, "hcp": 3, "white": 360, "yellow": 346, "blue": 335, "red": 312},
+  {"n": 3, "par": 3, "hcp": 18, "white": 154, "yellow": 141, "blue": 129, "red": 106},
+  {"n": 4, "par": 5, "hcp": 7, "white": 482, "yellow": 415, "blue": 400, "red": 370},
+  {"n": 5, "par": 4, "hcp": 16, "white": 328, "yellow": 313, "blue": 284, "red": 265},
+  {"n": 6, "par": 4, "hcp": 1, "white": 397, "yellow": 375, "blue": 345, "red": 319},
+  {"n": 7, "par": 5, "hcp": 9, "white": 495, "yellow": 486, "blue": 464, "red": 445},
+  {"n": 8, "par": 3, "hcp": 11, "white": 189, "yellow": 164, "blue": 132, "red": 105},
+  {"n": 9, "par": 4, "hcp": 4, "white": 393, "yellow": 369, "blue": 350, "red": 318},
+  {"n": 10, "par": 4, "hcp": 5, "white": 378, "yellow": 365, "blue": 346, "red": 300},
+  {"n": 11, "par": 5, "hcp": 17, "white": 432, "yellow": 414, "blue": 405, "red": 372},
+  {"n": 12, "par": 4, "hcp": 13, "white": 316, "yellow": 303, "blue": 274, "red": 220},
+  {"n": 13, "par": 4, "hcp": 6, "white": 381, "yellow": 364, "blue": 327, "red": 306},
+  {"n": 14, "par": 4, "hcp": 2, "white": 373, "yellow": 367, "blue": 344, "red": 304},
+  {"n": 15, "par": 4, "hcp": 12, "white": 322, "yellow": 310, "blue": 293, "red": 279},
+  {"n": 16, "par": 3, "hcp": 15, "white": 140, "yellow": 125, "blue": 120, "red": 102},
+  {"n": 17, "par": 4, "hcp": 10, "white": 340, "yellow": 329, "blue": 315, "red": 285},
+  {"n": 18, "par": 5, "hcp": 14, "white": 446, "yellow": 438, "blue": 420, "red": 382}
+ ]
+}

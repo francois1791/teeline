@@ -1,0 +1,41 @@
+{
+ "parcours": "anfi",
+ "nom": "Anfi Tauro Golf",
+ "lieu": "Mogán (Grande Canarie), Espagne",
+ "site": "https://www.anfi.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23202-anfi-tauro-golf-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 300, "yellow": 277, "blue": 266, "red": 244, "orange": 244},
+  {"n": 2, "par": 5, "hcp": 3, "white": 500, "yellow": 471, "blue": 455, "red": 443, "orange": 405},
+  {"n": 3, "par": 3, "hcp": 15, "white": 173, "yellow": 157, "blue": 139, "red": 120, "orange": 120},
+  {"n": 4, "par": 4, "hcp": 9, "white": 375, "yellow": 355, "blue": 326, "red": 299, "orange": 281},
+  {"n": 5, "par": 4, "hcp": 5, "white": 343, "yellow": 302, "blue": 277, "red": 250, "orange": 250},
+  {"n": 6, "par": 3, "hcp": 7, "white": 183, "yellow": 174, "blue": 147, "red": 127, "orange": 112},
+  {"n": 7, "par": 4, "hcp": 1, "white": 381, "yellow": 355, "blue": 322, "red": 313, "orange": 289},
+  {"n": 8, "par": 4, "hcp": 13, "white": 316, "yellow": 288, "blue": 274, "red": 257, "orange": 257},
+  {"n": 9, "par": 5, "hcp": 11, "white": 466, "yellow": 466, "blue": 412, "red": 383, "orange": 383},
+  {"n": 10, "par": 4, "hcp": 4, "white": 323, "yellow": 294, "blue": 271, "red": 215, "orange": 215},
+  {"n": 11, "par": 3, "hcp": 12, "white": 169, "yellow": 145, "blue": 132, "red": 113, "orange": 85},
+  {"n": 12, "par": 5, "hcp": 2, "white": 455, "yellow": 441, "blue": 417, "red": 406, "orange": 406},
+  {"n": 13, "par": 3, "hcp": 14, "white": 151, "yellow": 125, "blue": 110, "red": 90, "orange": 70},
+  {"n": 14, "par": 5, "hcp": 16, "white": 479, "yellow": 461, "blue": 441, "red": 417, "orange": 400},
+  {"n": 15, "par": 3, "hcp": 18, "white": 136, "yellow": 111, "blue": 104, "red": 75, "orange": 75},
+  {"n": 16, "par": 4, "hcp": 8, "white": 293, "yellow": 274, "blue": 261, "red": 235, "orange": 235},
+  {"n": 17, "par": 4, "hcp": 6, "white": 304, "yellow": 274, "blue": 274, "red": 263, "orange": 263},
+  {"n": 18, "par": 5, "hcp": 10, "white": 451, "yellow": 429, "blue": 405, "red": 375, "orange": 314}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "parcours": "pula",
+ "nom": "Pula Golf",
+ "lieu": "Son Servera (Majorque), Espagne",
+ "site": "https://www.pulagolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23535-pula-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 385, "yellow": 373, "blue": 358, "red": 342},
+  {"n": 2, "par": 3, "hcp": 16, "white": 161, "yellow": 156, "blue": 144, "red": 130},
+  {"n": 3, "par": 4, "hcp": 4, "white": 379, "yellow": 332, "blue": 299, "red": 268},
+  {"n": 4, "par": 4, "hcp": 18, "white": 359, "yellow": 348, "blue": 334, "red": 322},
+  {"n": 5, "par": 4, "hcp": 14, "white": 325, "yellow": 304, "blue": 290, "red": 266},
+  {"n": 6, "par": 5, "hcp": 12, "white": 494, "yellow": 465, "blue": 448, "red": 425},
+  {"n": 7, "par": 4, "hcp": 10, "white": 397, "yellow": 375, "blue": 366, "red": 355},
+  {"n": 8, "par": 3, "hcp": 8, "white": 197, "yellow": 174, "blue": 149, "red": 131},
+  {"n": 9, "par": 5, "hcp": 2, "white": 450, "yellow": 427, "blue": 413, "red": 387},
+  {"n": 10, "par": 5, "hcp": 13, "white": 519, "yellow": 449, "blue": 431, "red": 387},
+  {"n": 11, "par": 4, "hcp": 9, "white": 286, "yellow": 278, "blue": 253, "red": 243},
+  {"n": 12, "par": 5, "hcp": 17, "white": 431, "yellow": 431, "blue": 398, "red": 391},
+  {"n": 13, "par": 3, "hcp": 7, "white": 163, "yellow": 153, "blue": 142, "red": 122},
+  {"n": 14, "par": 4, "hcp": 11, "white": 361, "yellow": 304, "blue": 279, "red": 273},
+  {"n": 15, "par": 4, "hcp": 3, "white": 407, "yellow": 395, "blue": 346, "red": 339},
+  {"n": 16, "par": 4, "hcp": 5, "white": 398, "yellow": 365, "blue": 341, "red": 323},
+  {"n": 17, "par": 4, "hcp": 1, "white": 405, "yellow": 389, "blue": 334, "red": 284},
+  {"n": 18, "par": 3, "hcp": 15, "white": 180, "yellow": 151, "blue": 127, "red": 119}
+ ]
+}

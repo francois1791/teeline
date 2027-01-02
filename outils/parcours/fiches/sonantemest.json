@@ -1,0 +1,40 @@
+{
+ "id": "sonantemest",
+ "nom": "Golf Son Antem",
+ "parcours": "Est",
+ "club_court": "Son Antem Est",
+ "court": "Son Antem Est",
+ "ville": "Llucmajor",
+ "zone": "Majorque",
+ "pays": "Espagne",
+ "region": "Îles Baléares",
+ "cle": "golfSonantemest",
+ "osm": {
+  "fichier": "golf-de-son-antem-r3977168.osm",
+  "rel": "3977168"
+ },
+ "trous": {
+  "1": "399522339",
+  "2": "399522318",
+  "3": "399522337",
+  "4": "399522314",
+  "5": "399522315",
+  "6": "399522328",
+  "7": "399522329",
+  "8": "399522325",
+  "9": "399522320",
+  "10": "399522340",
+  "11": "399522334",
+  "12": "399522330",
+  "13": "399522319",
+  "14": "399522324",
+  "15": "399522336",
+  "16": "399522313",
+  "17": "399522332",
+  "18": "399522322"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "hors_contour": true
+}

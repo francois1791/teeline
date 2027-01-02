@@ -1,0 +1,39 @@
+{
+ "id": "maspalomas",
+ "nom": "Maspalomas Golf",
+ "club_court": "Maspalomas",
+ "court": "Maspalomas",
+ "ville": "San Bartolomé de Tirajana",
+ "zone": "Grande Canarie",
+ "pays": "Espagne",
+ "region": "Îles Canaries",
+ "cle": "golfMaspalomas",
+ "osm": {
+  "fichier": "maspalomas-golf-w27509187.osm",
+  "way": "27509187"
+ },
+ "trous": {
+  "1": "1598149061",
+  "2": "1598149062",
+  "3": "1598149063",
+  "4": "1598149064",
+  "5": "1598149065",
+  "6": "1598149066",
+  "7": "1598149067",
+  "8": "1598149068",
+  "9": "1598149069",
+  "10": "1598149070",
+  "11": "1598149071",
+  "12": "1598149072",
+  "13": "1598149073",
+  "14": "1598149074",
+  "15": "1598149075",
+  "16": "1598149076",
+  "17": "1598149077",
+  "18": "1598149078"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+34928762581"
+}

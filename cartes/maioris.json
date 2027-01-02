@@ -1,0 +1,40 @@
+{
+ "parcours": "maioris",
+ "nom": "Golf Maioris",
+ "lieu": "Llucmajor (Majorque), Espagne",
+ "site": "https://www.golfmaioris.es/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/29476-golf-maioris/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 12, "white": 353, "yellow": 337, "blue": 322, "red": 298},
+  {"n": 2, "par": 4, "hcp": 8, "white": 384, "yellow": 358, "blue": 342, "red": 318},
+  {"n": 3, "par": 3, "hcp": 18, "white": 131, "yellow": 125, "blue": 118, "red": 111},
+  {"n": 4, "par": 5, "hcp": 2, "white": 457, "yellow": 437, "blue": 410, "red": 390},
+  {"n": 5, "par": 5, "hcp": 14, "white": 483, "yellow": 461, "blue": 415, "red": 390},
+  {"n": 6, "par": 4, "hcp": 6, "white": 371, "yellow": 350, "blue": 329, "red": 306},
+  {"n": 7, "par": 4, "hcp": 4, "white": 346, "yellow": 331, "blue": 309, "red": 288},
+  {"n": 8, "par": 3, "hcp": 16, "white": 208, "yellow": 196, "blue": 183, "red": 172},
+  {"n": 9, "par": 4, "hcp": 10, "white": 389, "yellow": 360, "blue": 343, "red": 324},
+  {"n": 10, "par": 5, "hcp": 1, "white": 537, "yellow": 512, "blue": 482, "red": 451},
+  {"n": 11, "par": 3, "hcp": 17, "white": 156, "yellow": 149, "blue": 141, "red": 132},
+  {"n": 12, "par": 4, "hcp": 9, "white": 344, "yellow": 310, "blue": 294, "red": 278},
+  {"n": 13, "par": 3, "hcp": 15, "white": 155, "yellow": 142, "blue": 116, "red": 103},
+  {"n": 14, "par": 5, "hcp": 13, "white": 479, "yellow": 467, "blue": 453, "red": 442},
+  {"n": 15, "par": 4, "hcp": 7, "white": 430, "yellow": 421, "blue": 365, "red": 349},
+  {"n": 16, "par": 4, "hcp": 11, "white": 335, "yellow": 318, "blue": 296, "red": 279},
+  {"n": 17, "par": 4, "hcp": 5, "white": 387, "yellow": 368, "blue": 347, "red": 328},
+  {"n": 18, "par": 4, "hcp": 3, "white": 402, "yellow": 384, "blue": 360, "red": 342}
+ ]
+}

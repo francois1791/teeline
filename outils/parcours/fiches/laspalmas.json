@@ -1,0 +1,38 @@
+{
+ "id": "laspalmas",
+ "nom": "Real Club de Golf de Las Palmas",
+ "club_court": "Las Palmas",
+ "court": "Las Palmas",
+ "ville": "Santa Brígida",
+ "zone": "Grande Canarie",
+ "pays": "Espagne",
+ "region": "Îles Canaries",
+ "cle": "golfLaspalmas",
+ "osm": {
+  "fichier": "real-club-de-golf-las-palmas-w138316442.osm",
+  "way": "138316442"
+ },
+ "trous": {
+  "1": "1315756102",
+  "2": "1315758635",
+  "3": "1315758644",
+  "4": "1476572835",
+  "5": "1476572830",
+  "6": "1476572857",
+  "7": "1476572839",
+  "8": "1475405246",
+  "9": "1476584668",
+  "10": "1476572823",
+  "11": "1474405118",
+  "12": "1476584680",
+  "13": "1474808875",
+  "14": "1474393439",
+  "15": "1474401015",
+  "16": "1474397900",
+  "17": "1475309319",
+  "18": "1476584669"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75
+}

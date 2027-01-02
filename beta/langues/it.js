@@ -639,6 +639,7 @@ TeeL.dico('it', {
 'En partie : menu « ··· », puis Édition.': 'Durante il giro: menu «···», poi Modifica.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Les départs noirs du golf ne sont pas affichés.": "I tee neri del golf non sono mostrati.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "Sul campo, le partenze portano un numero: bianche = I, gialle = II, blu = III, rosse = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "Sul campo, le partenze arancioni di questa mappa sono nere.",
 "Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).": "Rilievo, curve di livello e scarpate dei bunker: RGE ALTI dell’IGN (maglia di 1 m).",
@@ -1096,6 +1097,12 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "Grande Canarie": "Gran Canaria",
+  "Ibiza": "Ibiza",
+  "Minorque": "Minorca",
+  "Ténérife": "Tenerife",
+  "Lanzarote": "Lanzarote",
+  "Fuerteventura": "Fuerteventura",
   "Pyrénées-Orientales": "Pirenei Orientali",
   "Maroc": "Marocco",
   "Rabat-Salé": "Rabat-Salé",

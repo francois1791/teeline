@@ -1,0 +1,39 @@
+{
+ "parcours": "amarilla",
+ "nom": "Amarilla Golf",
+ "lieu": "San Miguel de Abona (Ténérife), Espagne",
+ "site": "https://www.amarillagolf.es/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23201-amarilla-golf-country-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 4, "white": 510, "yellow": 463, "red": 402},
+  {"n": 2, "par": 4, "hcp": 14, "white": 325, "yellow": 300, "red": 270},
+  {"n": 3, "par": 3, "hcp": 10, "white": 177, "yellow": 155, "red": 130},
+  {"n": 4, "par": 4, "hcp": 6, "white": 379, "yellow": 360, "red": 341},
+  {"n": 5, "par": 3, "hcp": 18, "white": 140, "yellow": 118, "red": 108},
+  {"n": 6, "par": 5, "hcp": 8, "white": 501, "yellow": 478, "red": 437},
+  {"n": 7, "par": 4, "hcp": 12, "white": 351, "yellow": 331, "red": 246},
+  {"n": 8, "par": 3, "hcp": 16, "white": 115, "yellow": 100, "red": 81},
+  {"n": 9, "par": 4, "hcp": 2, "white": 354, "yellow": 345, "red": 245},
+  {"n": 10, "par": 5, "hcp": 7, "white": 484, "yellow": 450, "red": 382},
+  {"n": 11, "par": 4, "hcp": 5, "white": 368, "yellow": 348, "red": 279},
+  {"n": 12, "par": 4, "hcp": 13, "white": 387, "yellow": 363, "red": 340},
+  {"n": 13, "par": 4, "hcp": 3, "white": 375, "yellow": 344, "red": 315},
+  {"n": 14, "par": 4, "hcp": 1, "white": 412, "yellow": 388, "red": 320},
+  {"n": 15, "par": 3, "hcp": 17, "white": 137, "yellow": 121, "red": 108},
+  {"n": 16, "par": 4, "hcp": 9, "white": 358, "yellow": 335, "red": 302},
+  {"n": 17, "par": 3, "hcp": 11, "white": 157, "yellow": 140, "red": 118},
+  {"n": 18, "par": 5, "hcp": 15, "white": 475, "yellow": 450, "red": 440}
+ ]
+}

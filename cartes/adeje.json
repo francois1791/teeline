@@ -1,0 +1,40 @@
+{
+ "parcours": "adeje",
+ "nom": "Golf Costa Adeje",
+ "lieu": "Adeje (Ténérife), Espagne",
+ "site": "https://www.golfcostaadeje.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/23417-costa-adeje-golf-club-championship-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 5, "white": 493, "yellow": 477, "blue": 460, "red": 372},
+  {"n": 2, "par": 3, "hcp": 17, "white": 130, "yellow": 113, "blue": 105, "red": 90},
+  {"n": 3, "par": 5, "hcp": 13, "white": 523, "yellow": 512, "blue": 472, "red": 420},
+  {"n": 4, "par": 4, "hcp": 7, "white": 420, "yellow": 406, "blue": 360, "red": 320},
+  {"n": 5, "par": 3, "hcp": 15, "white": 131, "yellow": 124, "blue": 90, "red": 85},
+  {"n": 6, "par": 4, "hcp": 9, "white": 343, "yellow": 324, "blue": 295, "red": 275},
+  {"n": 7, "par": 3, "hcp": 3, "white": 157, "yellow": 147, "blue": 121, "red": 92},
+  {"n": 8, "par": 5, "hcp": 11, "white": 513, "yellow": 482, "blue": 447, "red": 411},
+  {"n": 9, "par": 4, "hcp": 1, "white": 391, "yellow": 372, "blue": 352, "red": 301},
+  {"n": 10, "par": 3, "hcp": 4, "white": 220, "yellow": 198, "blue": 188, "red": 166},
+  {"n": 11, "par": 5, "hcp": 12, "white": 477, "yellow": 461, "blue": 390, "red": 350},
+  {"n": 12, "par": 4, "hcp": 8, "white": 367, "yellow": 317, "blue": 300, "red": 259},
+  {"n": 13, "par": 5, "hcp": 14, "white": 474, "yellow": 467, "blue": 410, "red": 381},
+  {"n": 14, "par": 3, "hcp": 10, "white": 154, "yellow": 141, "blue": 136, "red": 110},
+  {"n": 15, "par": 4, "hcp": 6, "white": 380, "yellow": 364, "blue": 343, "red": 305},
+  {"n": 16, "par": 3, "hcp": 18, "white": 173, "yellow": 154, "blue": 140, "red": 126},
+  {"n": 17, "par": 4, "hcp": 2, "white": 408, "yellow": 401, "blue": 344, "red": 320},
+  {"n": 18, "par": 5, "hcp": 16, "white": 501, "yellow": 470, "blue": 450, "red": 436}
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "sontermens",
+ "nom": "Golf Son Termens",
+ "club_court": "Son Termens",
+ "court": "Son Termens",
+ "ville": "Bunyola",
+ "zone": "Majorque",
+ "pays": "Espagne",
+ "region": "Îles Baléares",
+ "cle": "golfSontermens",
+ "osm": {
+  "fichier": "golf-de-son-termens-w81397943.osm",
+  "way": "81397943"
+ },
+ "trous": {
+  "1": "399506748",
+  "2": "399506749",
+  "3": "399506750",
+  "4": "399506751",
+  "5": "399506752",
+  "6": "399506753",
+  "7": "399506754",
+  "8": "399506755",
+  "9": "399506756",
+  "10": "399506733",
+  "11": "399506735",
+  "12": "399506736",
+  "13": "399506739",
+  "14": "399506741",
+  "15": "399506743",
+  "16": "399506744",
+  "17": "399506746",
+  "18": "399506747"
+ },
+ "relief": "esm",
+ "borner_departs": true,
+ "contour_trous": 75
+}
