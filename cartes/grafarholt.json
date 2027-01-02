@@ -1,0 +1,40 @@
+{
+ "parcours": "grafarholt",
+ "nom": "Golfklúbbur Reykjavíkur (Grafarholt)",
+ "lieu": "Reykjavik (Islande), Islande",
+ "site": "https://www.grgolf.is/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/25951-reykjavik-golf-club-grafarholt-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 299, "yellow": 296, "blue": 296, "red": 264},
+  {"n": 2, "par": 3, "hcp": 17, "white": 149, "yellow": 136, "blue": 129, "red": 121},
+  {"n": 3, "par": 4, "hcp": 3, "white": 389, "yellow": 360, "blue": 300, "red": 300},
+  {"n": 4, "par": 5, "hcp": 11, "white": 439, "yellow": 420, "blue": 388, "red": 380},
+  {"n": 5, "par": 4, "hcp": 1, "white": 324, "yellow": 317, "blue": 256, "red": 256},
+  {"n": 6, "par": 3, "hcp": 5, "white": 188, "yellow": 176, "blue": 151, "red": 151},
+  {"n": 7, "par": 4, "hcp": 13, "white": 322, "yellow": 310, "blue": 299, "red": 231},
+  {"n": 8, "par": 4, "hcp": 9, "white": 353, "yellow": 283, "blue": 283, "red": 250},
+  {"n": 9, "par": 4, "hcp": 7, "white": 348, "yellow": 335, "blue": 294, "red": 294},
+  {"n": 10, "par": 4, "hcp": 8, "white": 390, "yellow": 353, "blue": 353, "red": 309},
+  {"n": 11, "par": 3, "hcp": 6, "white": 163, "yellow": 145, "blue": 145, "red": 99},
+  {"n": 12, "par": 5, "hcp": 12, "white": 490, "yellow": 433, "blue": 425, "red": 391},
+  {"n": 13, "par": 4, "hcp": 16, "white": 332, "yellow": 282, "blue": 272, "red": 265},
+  {"n": 14, "par": 4, "hcp": 18, "white": 382, "yellow": 306, "blue": 306, "red": 275},
+  {"n": 15, "par": 5, "hcp": 2, "white": 527, "yellow": 494, "blue": 442, "red": 379},
+  {"n": 16, "par": 4, "hcp": 4, "white": 386, "yellow": 333, "blue": 278, "red": 278},
+  {"n": 17, "par": 3, "hcp": 10, "white": 174, "yellow": 160, "blue": 160, "red": 151},
+  {"n": 18, "par": 4, "hcp": 14, "white": 371, "yellow": 339, "blue": 275, "red": 275}
+ ]
+}

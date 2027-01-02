@@ -616,6 +616,10 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 52, rouges = 46.": "Vor Ort tragen die Abschläge eine Nummer: weiß = 63, gelb = 57, blau = 52, rot = 46.",
+"Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 53, rouges = 47.": "Vor Ort tragen die Abschläge eine Nummer: weiß = 63, gelb = 57, blau = 53, rot = 47.",
+"Relief, courbes de niveau et talus des bunkers : relevé laser de 2020 du Civil Engineering and Development Department (Government of the Hong Kong SAR, CSDI Portal, data.gov.hk ; données modifiées, maille 0,5 m).": "Relief, Höhenlinien und Bunkerböschungen: Laservermessung 2020 des Civil Engineering and Development Department (Government of the Hong Kong SAR, CSDI Portal, data.gov.hk; Daten verändert, 0,5-m-Raster).",
+"Relief et courbes de niveau : ÍslandsDEM, pentes générales seulement (Náttúrufræðistofnun, CC BY 4.0, données modifiées ; relief à la maille 10 m).": "Relief und Höhenlinien: ÍslandsDEM, nur die allgemeinen Neigungen (Náttúrufræðistofnun, CC BY 4.0, Daten verändert; Relief im 10-m-Raster).",
 "Greens, départs, fairways et bunkers de Samanah : d'après le carnet de parcours de Patrick Lacroix (Odobook), posé sur OpenStreetMap, à 10 ou 20 m près.": "Grüns, Abschläge, Fairways und Bunker in Samanah: nach dem Platzführer von Patrick Lacroix (Odobook), auf OpenStreetMap gelegt, auf 10 bis 20 m genau.",
 "Les départs noirs du golf ne sont pas affichés.": "Die schwarzen Abschläge des Clubs werden nicht angezeigt.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "Vor Ort tragen die Abschläge eine Nummer: weiß = I, gelb = II, blau = III, rot = IV.",
@@ -1076,6 +1080,10 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "Martinique": "Martinique",
+  "Guadeloupe": "Guadeloupe",
+  "Islande": "Island",
+  "Hong Kong": "Hongkong",
   "Marrakech": "Marrakesch",
   "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",

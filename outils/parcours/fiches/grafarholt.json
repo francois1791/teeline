@@ -1,0 +1,41 @@
+{
+ "id": "grafarholt",
+ "nom": "Golfklúbbur Reykjavíkur",
+ "parcours": "Grafarholt",
+ "club_court": "Reykjavik GC",
+ "court": "Grafarholt",
+ "ville": "Reykjavik",
+ "zone": "Islande",
+ "pays": "Islande",
+ "region": "Islande",
+ "cle": "golfGrafarholt",
+ "osm": {
+  "fichier": "grafarholt-w23570281.osm",
+  "way": "23570281"
+ },
+ "trous": {
+  "1": "788166708",
+  "2": "798866819",
+  "3": "798866820",
+  "4": "798866821",
+  "5": "798866822",
+  "6": "798866823",
+  "7": "798866824",
+  "8": "798866825",
+  "9": "798866826",
+  "10": "798866827",
+  "11": "798866828",
+  "12": "798866829",
+  "13": "798866830",
+  "14": "798866831",
+  "15": "798866832",
+  "16": "798866833",
+  "17": "798866834",
+  "18": "798866835"
+ },
+ "relief": "isl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+354 585 0200",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 52, rouges = 46."
+}

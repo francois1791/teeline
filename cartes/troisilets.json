@@ -1,0 +1,40 @@
+{
+ "parcours": "troisilets",
+ "nom": "Golf de l'Espérance",
+ "lieu": "Les Trois-Îlets (Martinique), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/22270-martinique-golf-country-club-empress-josephine-golf-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 1, "white": 460, "yellow": 433, "blue": 396, "red": 373},
+  {"n": 2, "par": 4, "hcp": 11, "white": 336, "yellow": 315, "blue": 294, "red": 284},
+  {"n": 3, "par": 3, "hcp": 15, "white": 181, "yellow": 158, "blue": 137, "red": 131},
+  {"n": 4, "par": 4, "hcp": 5, "white": 383, "yellow": 363, "blue": 340, "red": 326},
+  {"n": 5, "par": 4, "hcp": 13, "white": 309, "yellow": 281, "blue": 265, "red": 228},
+  {"n": 6, "par": 4, "hcp": 7, "white": 354, "yellow": 334, "blue": 312, "red": 275},
+  {"n": 7, "par": 3, "hcp": 17, "white": 150, "yellow": 140, "blue": 120, "red": 100},
+  {"n": 8, "par": 4, "hcp": 9, "white": 324, "yellow": 306, "blue": 281, "red": 246},
+  {"n": 9, "par": 4, "hcp": 3, "white": 411, "yellow": 380, "blue": 359, "red": 329},
+  {"n": 10, "par": 4, "hcp": 12, "white": 349, "yellow": 330, "blue": 290, "red": 270},
+  {"n": 11, "par": 3, "hcp": 10, "white": 184, "yellow": 170, "blue": 136, "red": 109},
+  {"n": 12, "par": 5, "hcp": 2, "white": 492, "yellow": 474, "blue": 427, "red": 412},
+  {"n": 13, "par": 4, "hcp": 18, "white": 354, "yellow": 310, "blue": 280, "red": 266},
+  {"n": 14, "par": 5, "hcp": 6, "white": 453, "yellow": 430, "blue": 398, "red": 348},
+  {"n": 15, "par": 3, "hcp": 16, "white": 170, "yellow": 136, "blue": 109, "red": 100},
+  {"n": 16, "par": 5, "hcp": 4, "white": 438, "yellow": 421, "blue": 384, "red": 368},
+  {"n": 17, "par": 3, "hcp": 14, "white": 200, "yellow": 174, "blue": 138, "red": 111},
+  {"n": 18, "par": 4, "hcp": 8, "white": 395, "yellow": 375, "blue": 342, "red": 330}
+ ]
+}

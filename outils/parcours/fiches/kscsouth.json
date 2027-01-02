@@ -1,0 +1,50 @@
+{
+ "id": "kscsouth",
+ "nom": "Jockey Club Kau Sai Chau",
+ "parcours": "South Course",
+ "club_court": "Kau Sai Chau",
+ "court": "Kau Sai Chau South",
+ "ville": "Sai Kung",
+ "zone": "Hong Kong",
+ "pays": "Hong Kong",
+ "region": "Hong Kong",
+ "cle": "golfKscsouth",
+ "osm": {
+  "fichier": "kausaichau-r4247980.osm",
+  "rel": "4247980"
+ },
+ "trous": {
+  "1": "1147822746",
+  "2": "1147822747",
+  "3": "1147822748",
+  "4": "1147822749",
+  "5": "1147822750",
+  "6": "1147822751",
+  "7": "1147822752",
+  "8": "1147822753",
+  "9": "1147822754",
+  "10": "1147822755",
+  "11": "1147822756",
+  "12": "1147822757",
+  "13": "1147822758",
+  "14": "1147822759",
+  "15": "1147822760",
+  "16": "1147822761",
+  "17": "1147822762",
+  "18": "1147822763"
+ },
+ "relief": "hk",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+852 2791 3388",
+ "garder_sens": [
+  10,
+  11,
+  12,
+  13,
+  15,
+  16,
+  17,
+  18
+ ]
+}

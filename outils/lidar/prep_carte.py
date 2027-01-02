@@ -8,6 +8,7 @@ import leger
 from scipy import ndimage as ndi
 from skimage import measure
 from PIL import Image
+import sources
 
 def r2(v): return round(float(v), 2)
 def build(data_path, cid, OUT):
@@ -47,7 +48,7 @@ def build(data_path, cid, OUT):
             levels.append({'z': r2(Lv), 'k': kk, 'lines': lines}); raw[r2(Lv)] = (kk, cs)
     greens = [(i, a) for i, a in enumerate(D['areas']) if a['k'] == 'green']
     gmask = G.mask([a['p'] for _, a in greens], 4.0); gm = np.where(gmask, s2, np.nan); nG = 0
-    if greens:
+    if greens and not sources.de_la_fiche(cid).get('large'):   # relief à 10 m (Islande) : pas de courbes de green, elles seraient inventées
         for Lv in np.arange(math.floor(np.nanmin(gm) * 10) / 10, np.nanmax(gm) + 0.001, 0.1):
             lines = [xy(c, 0.12) for c in measure.find_contours(gm, Lv) if len(c) >= 5]; nG += len(lines)
             if lines: levels.append({'z': r2(Lv), 'k': 'green', 'lines': lines})

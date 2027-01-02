@@ -1,0 +1,41 @@
+{
+ "id": "keilir",
+ "nom": "Golfklúbburinn Keilir",
+ "parcours": "Hvaleyrarvöllur",
+ "club_court": "Keilir",
+ "court": "Keilir",
+ "ville": "Hafnarfjörður",
+ "zone": "Islande",
+ "pays": "Islande",
+ "region": "Islande",
+ "cle": "golfKeilir",
+ "osm": {
+  "fichier": "keilir-r8315260.osm",
+  "rel": "8315260"
+ },
+ "trous": {
+  "1": "867052678",
+  "2": "874871147",
+  "3": "874916242",
+  "4": "874916247",
+  "5": "874917808",
+  "6": "874919510",
+  "7": "874928793",
+  "8": "874928800",
+  "9": "874435293",
+  "10": "875217376",
+  "11": "875272069",
+  "12": "875272078",
+  "13": "875305387",
+  "14": "875305403",
+  "15": "875305413",
+  "16": "875114206",
+  "17": "875211715",
+  "18": "875211723"
+ },
+ "relief": "isl",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+354 565 3360",
+ "note_carte": "Sur place, les départs portent un numéro : blancs = 63, jaunes = 57, bleus = 53, rouges = 47."
+}
