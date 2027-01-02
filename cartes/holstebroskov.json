@@ -1,0 +1,40 @@
+{
+ "parcours": "holstebroskov",
+ "nom": "Holstebro Golfklub (Skovbanen)",
+ "lieu": "Vemb (Jutland), Danemark",
+ "site": "https://holstebro-golfklub.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/26116-holstebro-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 3, "white": 402, "yellow": 380, "blue": 315, "red": 315},
+  {"n": 2, "par": 5, "hcp": 7, "white": 494, "yellow": 450, "blue": 450, "red": 428},
+  {"n": 3, "par": 3, "hcp": 15, "white": 168, "yellow": 154, "blue": 142, "red": 125},
+  {"n": 4, "par": 4, "hcp": 9, "white": 383, "yellow": 344, "blue": 314, "red": 314},
+  {"n": 5, "par": 4, "hcp": 13, "white": 380, "yellow": 316, "blue": 316, "red": 279},
+  {"n": 6, "par": 5, "hcp": 11, "white": 489, "yellow": 456, "blue": 456, "red": 382},
+  {"n": 7, "par": 4, "hcp": 5, "white": 375, "yellow": 328, "blue": 328, "red": 283},
+  {"n": 8, "par": 3, "hcp": 17, "white": 165, "yellow": 141, "blue": 141, "red": 114},
+  {"n": 9, "par": 4, "hcp": 1, "white": 395, "yellow": 352, "blue": 306, "red": 306},
+  {"n": 10, "par": 4, "hcp": 12, "white": 365, "yellow": 335, "blue": 335, "red": 317},
+  {"n": 11, "par": 3, "hcp": 16, "white": 154, "yellow": 146, "blue": 134, "red": 85},
+  {"n": 12, "par": 4, "hcp": 10, "white": 375, "yellow": 355, "blue": 322, "red": 322},
+  {"n": 13, "par": 5, "hcp": 4, "white": 521, "yellow": 511, "blue": 461, "red": 422},
+  {"n": 14, "par": 4, "hcp": 18, "white": 294, "yellow": 236, "blue": 220, "red": 214},
+  {"n": 15, "par": 4, "hcp": 2, "white": 425, "yellow": 402, "blue": 349, "red": 349},
+  {"n": 16, "par": 5, "hcp": 8, "white": 522, "yellow": 500, "blue": 420, "red": 420},
+  {"n": 17, "par": 3, "hcp": 14, "white": 193, "yellow": 149, "blue": 121, "red": 106},
+  {"n": 18, "par": 4, "hcp": 6, "white": 374, "yellow": 320, "blue": 308, "red": 270}
+ ]
+}

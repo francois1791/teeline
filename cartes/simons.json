@@ -1,0 +1,41 @@
+{
+ "parcours": "simons",
+ "nom": "Simon's Golf Club (A / B)",
+ "lieu": "Kvistgård (Seeland), Danemark",
+ "site": "https://simonsgolf.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://simonsgolf.dk/banen/scorecard/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "orange": 345, "white": 315, "yellow": 298, "blue": 267, "red": 259},
+  {"n": 2, "par": 3, "hcp": 15, "orange": 162, "white": 162, "yellow": 152, "blue": 142, "red": 107},
+  {"n": 3, "par": 4, "hcp": 7, "orange": 374, "white": 345, "yellow": 345, "blue": 322, "red": 294},
+  {"n": 4, "par": 4, "hcp": 9, "orange": 363, "white": 320, "yellow": 320, "blue": 302, "red": 263},
+  {"n": 5, "par": 4, "hcp": 1, "orange": 409, "white": 385, "yellow": 385, "blue": 366, "red": 340},
+  {"n": 6, "par": 3, "hcp": 17, "orange": 123, "white": 123, "yellow": 113, "blue": 113, "red": 80},
+  {"n": 7, "par": 5, "hcp": 5, "orange": 522, "white": 481, "yellow": 481, "blue": 451, "red": 400},
+  {"n": 8, "par": 4, "hcp": 13, "orange": 349, "white": 349, "yellow": 311, "blue": 275, "red": 275},
+  {"n": 9, "par": 4, "hcp": 3, "orange": 368, "white": 358, "yellow": 344, "blue": 302, "red": 302},
+  {"n": 10, "par": 3, "hcp": 14, "orange": 181, "white": 169, "yellow": 155, "blue": 143, "red": 128},
+  {"n": 11, "par": 4, "hcp": 8, "orange": 377, "white": 354, "yellow": 330, "blue": 307, "red": 290},
+  {"n": 12, "par": 5, "hcp": 12, "orange": 472, "white": 447, "yellow": 434, "blue": 391, "red": 391},
+  {"n": 13, "par": 4, "hcp": 4, "orange": 390, "white": 360, "yellow": 340, "blue": 330, "red": 294},
+  {"n": 14, "par": 3, "hcp": 16, "orange": 203, "white": 160, "yellow": 149, "blue": 149, "red": 124},
+  {"n": 15, "par": 4, "hcp": 2, "orange": 445, "white": 402, "yellow": 383, "blue": 375, "red": 325},
+  {"n": 16, "par": 4, "hcp": 18, "orange": 342, "white": 342, "yellow": 313, "blue": 313, "red": 286},
+  {"n": 17, "par": 5, "hcp": 10, "orange": 524, "white": 499, "yellow": 469, "blue": 426, "red": 426},
+  {"n": 18, "par": 5, "hcp": 6, "orange": 508, "white": 464, "yellow": 464, "blue": 443, "red": 407}
+ ]
+}

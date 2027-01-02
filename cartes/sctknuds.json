@@ -1,0 +1,40 @@
+{
+ "parcours": "sctknuds",
+ "nom": "Sct. Knuds Golfklub",
+ "lieu": "Nyborg (Fionie), Danemark",
+ "site": "https://sct-knuds.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://sct-knuds.dk/baneguide",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 17, "white": 302, "yellow": 288, "blue": 265, "red": 236},
+  {"n": 2, "par": 4, "hcp": 3, "white": 380, "yellow": 372, "blue": 330, "red": 284},
+  {"n": 3, "par": 3, "hcp": 9, "white": 194, "yellow": 184, "blue": 157, "red": 148},
+  {"n": 4, "par": 4, "hcp": 7, "white": 373, "yellow": 360, "blue": 299, "red": 274},
+  {"n": 5, "par": 4, "hcp": 1, "white": 374, "yellow": 353, "blue": 341, "red": 305},
+  {"n": 6, "par": 3, "hcp": 15, "white": 142, "yellow": 138, "blue": 127, "red": 120},
+  {"n": 7, "par": 5, "hcp": 5, "white": 446, "yellow": 435, "blue": 403, "red": 382},
+  {"n": 8, "par": 5, "hcp": 13, "white": 452, "yellow": 443, "blue": 418, "red": 410},
+  {"n": 9, "par": 4, "hcp": 11, "white": 297, "yellow": 289, "blue": 289, "red": 235},
+  {"n": 10, "par": 4, "hcp": 2, "white": 401, "yellow": 379, "blue": 363, "red": 325},
+  {"n": 11, "par": 4, "hcp": 10, "white": 359, "yellow": 316, "blue": 312, "red": 292},
+  {"n": 12, "par": 4, "hcp": 6, "white": 335, "yellow": 320, "blue": 292, "red": 256},
+  {"n": 13, "par": 3, "hcp": 18, "white": 114, "yellow": 111, "blue": 106, "red": 98},
+  {"n": 14, "par": 4, "hcp": 4, "white": 350, "yellow": 338, "blue": 326, "red": 316},
+  {"n": 15, "par": 3, "hcp": 8, "white": 185, "yellow": 179, "blue": 167, "red": 158},
+  {"n": 16, "par": 5, "hcp": 14, "white": 478, "yellow": 441, "blue": 409, "red": 371},
+  {"n": 17, "par": 5, "hcp": 16, "white": 450, "yellow": 434, "blue": 402, "red": 367},
+  {"n": 18, "par": 4, "hcp": 12, "white": 363, "yellow": 349, "blue": 335, "red": 276}
+ ]
+}

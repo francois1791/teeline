@@ -1,0 +1,40 @@
+{
+ "parcours": "esbjerg",
+ "nom": "Esbjerg Golfklub (Marbæk)",
+ "lieu": "Esbjerg (Jutland), Danemark",
+ "site": "https://www.esbjerggolfklub.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/29812-esbjerg-golf-club-marbaek-course/scorecard-and-layout",
+  "releve_le": "2027-01-01",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 361, "yellow": 309, "blue": 293, "red": 276},
+  {"n": 2, "par": 3, "hcp": 13, "white": 159, "yellow": 159, "blue": 130, "red": 115},
+  {"n": 3, "par": 4, "hcp": 7, "white": 345, "yellow": 331, "blue": 312, "red": 294},
+  {"n": 4, "par": 5, "hcp": 3, "white": 480, "yellow": 480, "blue": 422, "red": 406},
+  {"n": 5, "par": 4, "hcp": 1, "white": 353, "yellow": 353, "blue": 336, "red": 320},
+  {"n": 6, "par": 4, "hcp": 17, "white": 275, "yellow": 275, "blue": 261, "red": 243},
+  {"n": 7, "par": 5, "hcp": 11, "white": 479, "yellow": 440, "blue": 398, "red": 381},
+  {"n": 8, "par": 4, "hcp": 5, "white": 364, "yellow": 345, "blue": 306, "red": 289},
+  {"n": 9, "par": 3, "hcp": 15, "white": 162, "yellow": 162, "blue": 129, "red": 114},
+  {"n": 10, "par": 4, "hcp": 14, "white": 352, "yellow": 332, "blue": 286, "red": 268},
+  {"n": 11, "par": 4, "hcp": 4, "white": 394, "yellow": 377, "blue": 364, "red": 351},
+  {"n": 12, "par": 4, "hcp": 8, "white": 358, "yellow": 339, "blue": 319, "red": 300},
+  {"n": 13, "par": 3, "hcp": 18, "white": 167, "yellow": 118, "blue": 106, "red": 88},
+  {"n": 14, "par": 5, "hcp": 12, "white": 498, "yellow": 455, "blue": 441, "red": 402},
+  {"n": 15, "par": 4, "hcp": 2, "white": 408, "yellow": 358, "blue": 340, "red": 325},
+  {"n": 16, "par": 4, "hcp": 10, "white": 327, "yellow": 327, "blue": 310, "red": 293},
+  {"n": 17, "par": 3, "hcp": 16, "white": 161, "yellow": 148, "blue": 148, "red": 97},
+  {"n": 18, "par": 4, "hcp": 6, "white": 345, "yellow": 345, "blue": 330, "red": 315}
+ ]
+}

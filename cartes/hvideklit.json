@@ -1,0 +1,40 @@
+{
+ "parcours": "hvideklit",
+ "nom": "Golfklubben Hvide Klit",
+ "lieu": "Ålbæk (Jutland), Danemark",
+ "site": "https://www.hvideklit.dk",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.hvideklit.dk/banen/baneguide/",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 8, "white": 355, "yellow": 335, "blue": 290, "red": 280},
+  {"n": 2, "par": 4, "hcp": 2, "white": 395, "yellow": 355, "blue": 315, "red": 290},
+  {"n": 3, "par": 5, "hcp": 12, "white": 480, "yellow": 460, "blue": 420, "red": 400},
+  {"n": 4, "par": 3, "hcp": 18, "white": 135, "yellow": 125, "blue": 110, "red": 105},
+  {"n": 5, "par": 4, "hcp": 6, "white": 345, "yellow": 325, "blue": 305, "red": 290},
+  {"n": 6, "par": 3, "hcp": 14, "white": 175, "yellow": 155, "blue": 135, "red": 120},
+  {"n": 7, "par": 5, "hcp": 4, "white": 540, "yellow": 500, "blue": 420, "red": 395},
+  {"n": 8, "par": 4, "hcp": 10, "white": 365, "yellow": 335, "blue": 290, "red": 270},
+  {"n": 9, "par": 4, "hcp": 16, "white": 305, "yellow": 285, "blue": 270, "red": 255},
+  {"n": 10, "par": 5, "hcp": 11, "white": 480, "yellow": 460, "blue": 410, "red": 380},
+  {"n": 11, "par": 4, "hcp": 3, "white": 365, "yellow": 350, "blue": 305, "red": 280},
+  {"n": 12, "par": 4, "hcp": 7, "white": 405, "yellow": 385, "blue": 330, "red": 305},
+  {"n": 13, "par": 3, "hcp": 13, "white": 170, "yellow": 152, "blue": 137, "red": 98},
+  {"n": 14, "par": 4, "hcp": 1, "white": 400, "yellow": 380, "blue": 340, "red": 310},
+  {"n": 15, "par": 5, "hcp": 9, "white": 475, "yellow": 445, "blue": 400, "red": 380},
+  {"n": 16, "par": 3, "hcp": 15, "white": 174, "yellow": 163, "blue": 140, "red": 125},
+  {"n": 17, "par": 4, "hcp": 5, "white": 385, "yellow": 365, "blue": 310, "red": 290},
+  {"n": 18, "par": 4, "hcp": 17, "white": 335, "yellow": 300, "blue": 252, "red": 245}
+ ]
+}
