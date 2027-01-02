@@ -1,0 +1,41 @@
+{
+ "parcours": "picsaintloup",
+ "nom": "Golf du Pic Saint-Loup (Puech)",
+ "lieu": "Saint-Gély-du-Fesc (Hérault), France",
+ "site": "https://www.golf-pic-saint-loup.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24676-pic-saint-loup-golf-club-18-hole-puech-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 369, "yellow": 342, "blue": 315, "red": 294, "orange": 258},
+  {"n": 2, "par": 3, "hcp": 8, "white": 172, "yellow": 157, "blue": 134, "red": 106, "orange": 84},
+  {"n": 3, "par": 4, "hcp": 14, "white": 355, "yellow": 327, "blue": 303, "red": 277, "orange": 257},
+  {"n": 4, "par": 4, "hcp": 12, "white": 306, "yellow": 277, "blue": 260, "red": 238, "orange": 211},
+  {"n": 5, "par": 4, "hcp": 10, "white": 336, "yellow": 318, "blue": 300, "red": 283, "orange": 232},
+  {"n": 6, "par": 3, "hcp": 4, "white": 180, "yellow": 174, "blue": 153, "red": 134, "orange": 110},
+  {"n": 7, "par": 4, "hcp": 2, "white": 390, "yellow": 355, "blue": 322, "red": 291, "orange": 254},
+  {"n": 8, "par": 4, "hcp": 16, "white": 335, "yellow": 320, "blue": 295, "red": 275, "orange": 251},
+  {"n": 9, "par": 5, "hcp": 18, "white": 424, "yellow": 406, "blue": 376, "red": 334, "orange": 302},
+  {"n": 10, "par": 4, "hcp": 5, "white": 327, "yellow": 308, "blue": 283, "red": 270, "orange": 196},
+  {"n": 11, "par": 3, "hcp": 17, "white": 144, "yellow": 130, "blue": 130, "red": 112, "orange": 108},
+  {"n": 12, "par": 4, "hcp": 9, "white": 371, "yellow": 320, "blue": 301, "red": 268, "orange": 223},
+  {"n": 13, "par": 3, "hcp": 13, "white": 130, "yellow": 124, "blue": 116, "red": 79, "orange": 78},
+  {"n": 14, "par": 5, "hcp": 11, "white": 504, "yellow": 457, "blue": 404, "red": 399, "orange": 343},
+  {"n": 15, "par": 4, "hcp": 1, "white": 355, "yellow": 337, "blue": 316, "red": 294, "orange": 266},
+  {"n": 16, "par": 4, "hcp": 3, "white": 355, "yellow": 307, "blue": 284, "red": 253, "orange": 226},
+  {"n": 17, "par": 3, "hcp": 15, "white": 131, "yellow": 107, "blue": 99, "red": 80, "orange": 79},
+  {"n": 18, "par": 4, "hcp": 7, "white": 338, "yellow": 296, "blue": 292, "red": 285, "orange": 264}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "picsaintloup",
+ "nom": "Golf du Pic Saint-Loup",
+ "parcours": "Puech",
+ "club_court": "Pic Saint-Loup",
+ "court": "Pic Saint-Loup",
+ "ville": "Saint-Gély-du-Fesc",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfPicsaintloup",
+ "osm": {
+  "fichier": "golf-du-pic-saint-loup-r19271844.osm",
+  "rel": "19271844"
+ },
+ "trous": {
+  "1": "475040581",
+  "2": "475877892",
+  "3": "475877904",
+  "4": "475877909",
+  "5": "475881254",
+  "6": "475881257",
+  "7": "476090822",
+  "8": "475039615",
+  "9": "475040561",
+  "10": "476090836",
+  "11": "476090837",
+  "12": "1117351470",
+  "13": "476090849",
+  "14": "476090857",
+  "15": "476090863",
+  "16": "475039588",
+  "17": "475039594",
+  "18": "475039601"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33467841375"
+}

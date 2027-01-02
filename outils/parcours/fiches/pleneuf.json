@@ -1,0 +1,39 @@
+{
+ "id": "pleneuf",
+ "nom": "Golf Blue Green Pléneuf-Val-André",
+ "club_court": "Pléneuf-Val-André",
+ "court": "Pléneuf-Val-André",
+ "ville": "Pléneuf-Val-André",
+ "zone": "Côtes-d'Armor",
+ "pays": "France",
+ "region": null,
+ "cle": "golfPleneuf",
+ "osm": {
+  "fichier": "golf-de-pleneuf-val-andre-w26674205.osm",
+  "way": "26674205"
+ },
+ "trous": {
+  "1": "168285902",
+  "2": "168285901",
+  "3": "168286068",
+  "4": "168286069",
+  "5": "168286064",
+  "6": "168286066",
+  "7": "168286065",
+  "8": "168286067",
+  "9": "168286115",
+  "10": "168286681",
+  "11": "168286682",
+  "12": "168286683",
+  "13": "168286684",
+  "14": "168286837",
+  "15": "168286836",
+  "16": "168286839",
+  "17": "168286838",
+  "18": "168286840"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33296630112",
+ "hors_contour": true
+}

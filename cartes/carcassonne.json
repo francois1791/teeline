@@ -1,0 +1,41 @@
+{
+ "parcours": "carcassonne",
+ "nom": "Golf de Carcassonne",
+ "lieu": "Carcassonne (Aude), France",
+ "site": "https://www.golf-de-carcassonne.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24803-carcassonne-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 294, "yellow": 257, "blue": 237, "red": 230, "orange": 157},
+  {"n": 2, "par": 5, "hcp": 7, "white": 519, "yellow": 507, "blue": 481, "red": 471, "orange": 400},
+  {"n": 3, "par": 3, "hcp": 18, "white": 138, "yellow": 131, "blue": 124, "red": 124, "orange": 100},
+  {"n": 4, "par": 5, "hcp": 4, "white": 496, "yellow": 487, "blue": 460, "red": 460, "orange": 400},
+  {"n": 5, "par": 4, "hcp": 6, "white": 294, "yellow": 287, "blue": 261, "red": 256, "orange": 207},
+  {"n": 6, "par": 4, "hcp": 13, "white": 341, "yellow": 334, "blue": 299, "red": 292, "orange": 287},
+  {"n": 7, "par": 4, "hcp": 16, "white": 294, "yellow": 285, "blue": 261, "red": 254, "orange": 200},
+  {"n": 8, "par": 4, "hcp": 3, "white": 404, "yellow": 381, "blue": 354, "red": 330, "orange": 280},
+  {"n": 9, "par": 3, "hcp": 10, "white": 119, "yellow": 119, "blue": 105, "red": 105, "orange": 45},
+  {"n": 10, "par": 4, "hcp": 1, "white": 334, "yellow": 326, "blue": 317, "red": 317, "orange": 200},
+  {"n": 11, "par": 4, "hcp": 2, "white": 404, "yellow": 355, "blue": 329, "red": 326, "orange": 260},
+  {"n": 12, "par": 4, "hcp": 8, "white": 305, "yellow": 296, "blue": 251, "red": 251, "orange": 230},
+  {"n": 13, "par": 5, "hcp": 15, "white": 465, "yellow": 450, "blue": 411, "red": 360, "orange": 360},
+  {"n": 14, "par": 3, "hcp": 9, "white": 153, "yellow": 148, "blue": 144, "red": 139, "orange": 115},
+  {"n": 15, "par": 4, "hcp": 14, "white": 330, "yellow": 322, "blue": 276, "red": 269, "orange": 255},
+  {"n": 16, "par": 4, "hcp": 12, "white": 312, "yellow": 304, "blue": 282, "red": 276, "orange": 250},
+  {"n": 17, "par": 4, "hcp": 5, "white": 373, "yellow": 366, "blue": 336, "red": 329, "orange": 285},
+  {"n": 18, "par": 3, "hcp": 17, "white": 144, "yellow": 132, "blue": 122, "red": 122, "orange": 121}
+ ]
+}

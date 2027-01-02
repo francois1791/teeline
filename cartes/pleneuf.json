@@ -1,0 +1,40 @@
+{
+ "parcours": "pleneuf",
+ "nom": "Golf Blue Green Pléneuf-Val-André",
+ "lieu": "Pléneuf-Val-André (Côtes-d'Armor), France",
+ "site": "https://bluegreen.fr/pleneuf/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfingrecord.com/golf-scorecard/028a91ec-28db-4a3d-aecd-82ad9795389e",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 15, "white": 445, "yellow": 415, "blue": 391, "red": 350},
+  {"n": 2, "par": 4, "hcp": 1, "white": 400, "yellow": 370, "blue": 340, "red": 301},
+  {"n": 3, "par": 3, "hcp": 11, "white": 183, "yellow": 171, "blue": 155, "red": 155},
+  {"n": 4, "par": 4, "hcp": 9, "white": 325, "yellow": 313, "blue": 275, "red": 242},
+  {"n": 5, "par": 4, "hcp": 7, "white": 346, "yellow": 324, "blue": 276, "red": 253},
+  {"n": 6, "par": 4, "hcp": 3, "white": 383, "yellow": 365, "blue": 338, "red": 317},
+  {"n": 7, "par": 5, "hcp": 13, "white": 465, "yellow": 425, "blue": 394, "red": 354},
+  {"n": 8, "par": 3, "hcp": 17, "white": 146, "yellow": 146, "blue": 118, "red": 118},
+  {"n": 9, "par": 4, "hcp": 5, "white": 371, "yellow": 347, "blue": 339, "red": 315},
+  {"n": 10, "par": 4, "hcp": 12, "white": 289, "yellow": 258, "blue": 258, "red": 227},
+  {"n": 11, "par": 5, "hcp": 18, "white": 478, "yellow": 443, "blue": 396, "red": 368},
+  {"n": 12, "par": 4, "hcp": 2, "white": 326, "yellow": 326, "blue": 270, "red": 253},
+  {"n": 13, "par": 3, "hcp": 8, "white": 149, "yellow": 137, "blue": 128, "red": 101},
+  {"n": 14, "par": 5, "hcp": 10, "white": 412, "yellow": 365, "blue": 353, "red": 329},
+  {"n": 15, "par": 3, "hcp": 16, "white": 108, "yellow": 108, "blue": 91, "red": 91},
+  {"n": 16, "par": 4, "hcp": 6, "white": 348, "yellow": 334, "blue": 304, "red": 287},
+  {"n": 17, "par": 4, "hcp": 14, "white": 322, "yellow": 304, "blue": 273, "red": 198},
+  {"n": 18, "par": 4, "hcp": 4, "white": 359, "yellow": 348, "blue": 315, "red": 315}
+ ]
+}

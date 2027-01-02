@@ -1,0 +1,40 @@
+{
+ "parcours": "massane",
+ "nom": "Golf de Montpellier Massane",
+ "lieu": "Baillargues (Hérault), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24876-montpellier-massane-golf-club-18-hole-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 11, "white": 360, "yellow": 345, "blue": 291, "red": 291},
+  {"n": 2, "par": 5, "hcp": 4, "white": 524, "yellow": 485, "blue": 448, "red": 424},
+  {"n": 3, "par": 3, "hcp": 18, "white": 146, "yellow": 126, "blue": 119, "red": 100},
+  {"n": 4, "par": 4, "hcp": 7, "white": 341, "yellow": 314, "blue": 279, "red": 257},
+  {"n": 5, "par": 5, "hcp": 8, "white": 493, "yellow": 457, "blue": 422, "red": 401},
+  {"n": 6, "par": 4, "hcp": 10, "white": 326, "yellow": 305, "blue": 294, "red": 272},
+  {"n": 7, "par": 4, "hcp": 13, "white": 359, "yellow": 317, "blue": 285, "red": 285},
+  {"n": 8, "par": 3, "hcp": 14, "white": 163, "yellow": 140, "blue": 121, "red": 121},
+  {"n": 9, "par": 5, "hcp": 5, "white": 462, "yellow": 404, "blue": 379, "red": 349},
+  {"n": 10, "par": 4, "hcp": 6, "white": 354, "yellow": 333, "blue": 303, "red": 281},
+  {"n": 11, "par": 3, "hcp": 9, "white": 163, "yellow": 140, "blue": 123, "red": 117},
+  {"n": 12, "par": 4, "hcp": 12, "white": 353, "yellow": 329, "blue": 304, "red": 304},
+  {"n": 13, "par": 4, "hcp": 16, "white": 392, "yellow": 370, "blue": 338, "red": 307},
+  {"n": 14, "par": 5, "hcp": 1, "white": 495, "yellow": 469, "blue": 430, "red": 397},
+  {"n": 15, "par": 3, "hcp": 15, "white": 187, "yellow": 166, "blue": 139, "red": 139},
+  {"n": 16, "par": 4, "hcp": 3, "white": 392, "yellow": 383, "blue": 318, "red": 293},
+  {"n": 17, "par": 4, "hcp": 17, "white": 305, "yellow": 272, "blue": 248, "red": 248},
+  {"n": 18, "par": 4, "hcp": 2, "white": 422, "yellow": 392, "blue": 360, "red": 336}
+ ]
+}

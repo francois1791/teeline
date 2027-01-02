@@ -1,0 +1,37 @@
+{
+ "id": "beziers",
+ "nom": "Golf Saint-Thomas de Béziers",
+ "club_court": "Béziers Saint-Thomas",
+ "court": "Béziers Saint-Thomas",
+ "ville": "Béziers",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfBeziers",
+ "osm": {
+  "fichier": "golf-de-beziers-saint-thomas-w38864002.osm",
+  "way": "38864002"
+ },
+ "trous": {
+  "1": "1499903493",
+  "2": "1499903495",
+  "3": "1499903498",
+  "4": "1499903500",
+  "5": "1499903505",
+  "6": "1499903514",
+  "7": "1499903540",
+  "8": "1499903535",
+  "9": "1500163989",
+  "10": "1500163996",
+  "11": "1499903536",
+  "12": "1500164001",
+  "13": "1500164008",
+  "14": "1500164018",
+  "15": "1500164030",
+  "16": "1500164036",
+  "17": "1499903534",
+  "18": "1500164041"
+ },
+ "borner_departs": true,
+ "contour_trous": 75
+}

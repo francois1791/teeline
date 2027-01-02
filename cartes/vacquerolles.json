@@ -1,0 +1,40 @@
+{
+ "parcours": "vacquerolles",
+ "nom": "Golf de Nîmes Vacquerolles",
+ "lieu": "Nîmes (Gard), France",
+ "site": "https://www.golf-nimes.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24885-nimes-vacquerolles-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 529, "yellow": 509, "blue": 476, "red": 431},
+  {"n": 2, "par": 4, "hcp": 17, "white": 356, "yellow": 328, "blue": 263, "red": 258},
+  {"n": 3, "par": 4, "hcp": 5, "white": 349, "yellow": 316, "blue": 286, "red": 248},
+  {"n": 4, "par": 3, "hcp": 15, "white": 136, "yellow": 120, "blue": 116, "red": 112},
+  {"n": 5, "par": 5, "hcp": 13, "white": 486, "yellow": 464, "blue": 414, "red": 407},
+  {"n": 6, "par": 4, "hcp": 7, "white": 340, "yellow": 340, "blue": 293, "red": 260},
+  {"n": 7, "par": 3, "hcp": 3, "white": 171, "yellow": 153, "blue": 141, "red": 139},
+  {"n": 8, "par": 4, "hcp": 1, "white": 364, "yellow": 358, "blue": 299, "red": 248},
+  {"n": 9, "par": 4, "hcp": 9, "white": 393, "yellow": 374, "blue": 311, "red": 302},
+  {"n": 10, "par": 4, "hcp": 8, "white": 396, "yellow": 373, "blue": 326, "red": 321},
+  {"n": 11, "par": 5, "hcp": 4, "white": 480, "yellow": 447, "blue": 326, "red": 321},
+  {"n": 12, "par": 4, "hcp": 14, "white": 322, "yellow": 302, "blue": 289, "red": 287},
+  {"n": 13, "par": 3, "hcp": 18, "white": 169, "yellow": 153, "blue": 131, "red": 111},
+  {"n": 14, "par": 4, "hcp": 2, "white": 369, "yellow": 357, "blue": 333, "red": 306},
+  {"n": 15, "par": 3, "hcp": 6, "white": 197, "yellow": 176, "blue": 132, "red": 129},
+  {"n": 16, "par": 4, "hcp": 16, "white": 351, "yellow": 339, "blue": 318, "red": 312},
+  {"n": 17, "par": 5, "hcp": 10, "white": 479, "yellow": 460, "blue": 426, "red": 418},
+  {"n": 18, "par": 4, "hcp": 12, "white": 373, "yellow": 353, "blue": 337, "red": 302}
+ ]
+}

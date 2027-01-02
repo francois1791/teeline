@@ -1,0 +1,40 @@
+{
+ "parcours": "grandemotte",
+ "nom": "Golf de la Grande Motte (Les Flamants Roses)",
+ "lieu": "La Grande-Motte (Hérault), France",
+ "site": "https://www.golflagrandemotte.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/travel-advisor/courses/24837-la-grande-motte-golf-club-flamants-roses-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 7, "white": 372, "yellow": 350, "blue": 334, "red": 311},
+  {"n": 2, "par": 4, "hcp": 13, "white": 376, "yellow": 342, "blue": 327, "red": 319},
+  {"n": 3, "par": 5, "hcp": 11, "white": 472, "yellow": 446, "blue": 411, "red": 387},
+  {"n": 4, "par": 4, "hcp": 9, "white": 322, "yellow": 298, "blue": 270, "red": 231},
+  {"n": 5, "par": 3, "hcp": 15, "white": 123, "yellow": 120, "blue": 123, "red": 91},
+  {"n": 6, "par": 4, "hcp": 3, "white": 425, "yellow": 408, "blue": 425, "red": 344},
+  {"n": 7, "par": 5, "hcp": 1, "white": 510, "yellow": 491, "blue": 442, "red": 424},
+  {"n": 8, "par": 3, "hcp": 17, "white": 159, "yellow": 121, "blue": 108, "red": 90},
+  {"n": 9, "par": 4, "hcp": 5, "white": 393, "yellow": 376, "blue": 364, "red": 335},
+  {"n": 10, "par": 5, "hcp": 18, "white": 455, "yellow": 437, "blue": 389, "red": 367},
+  {"n": 11, "par": 4, "hcp": 2, "white": 383, "yellow": 360, "blue": 327, "red": 306},
+  {"n": 12, "par": 4, "hcp": 6, "white": 310, "yellow": 277, "blue": 223, "red": 198},
+  {"n": 13, "par": 3, "hcp": 16, "white": 166, "yellow": 151, "blue": 128, "red": 107},
+  {"n": 14, "par": 4, "hcp": 4, "white": 365, "yellow": 341, "blue": 325, "red": 303},
+  {"n": 15, "par": 4, "hcp": 8, "white": 375, "yellow": 358, "blue": 329, "red": 306},
+  {"n": 16, "par": 3, "hcp": 12, "white": 138, "yellow": 109, "blue": 100, "red": 101},
+  {"n": 17, "par": 5, "hcp": 14, "white": 452, "yellow": 446, "blue": 390, "red": 375},
+  {"n": 18, "par": 4, "hcp": 10, "white": 365, "yellow": 337, "blue": 302, "red": 279}
+ ]
+}

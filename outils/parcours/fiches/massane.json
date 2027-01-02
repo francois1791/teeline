@@ -1,0 +1,37 @@
+{
+ "id": "massane",
+ "nom": "Golf de Montpellier Massane",
+ "club_court": "Massane",
+ "court": "Massane",
+ "ville": "Baillargues",
+ "zone": "Hérault",
+ "pays": "France",
+ "region": null,
+ "cle": "golfMassane",
+ "osm": {
+  "fichier": "golf-de-montpellier-massane-w26295220.osm",
+  "way": "26295220"
+ },
+ "trous": {
+  "1": "464944986",
+  "2": "464944999",
+  "3": "465202470",
+  "4": "465202503",
+  "5": "467457046",
+  "6": "467458398",
+  "7": "468706006",
+  "8": "468706013",
+  "9": "468707237",
+  "10": "461385142",
+  "11": "461385160",
+  "12": "461385189",
+  "13": "461387576",
+  "14": "463676844",
+  "15": "463879796",
+  "16": "463879809",
+  "17": "464692504",
+  "18": "460900319"
+ },
+ "borner_departs": true,
+ "contour_trous": 75
+}
