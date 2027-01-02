@@ -59,7 +59,7 @@ def fiche(cid):
     de = F.get('couleurs', {})
     card = {t['n']: (t['par'], t['hcp']) + tuple(t[de.get(c, c)] for c in cols) for t in K['trous']}
     j, m, a = K['source']['releve_le'][8:], K['source']['releve_le'][5:7], K['source']['releve_le'][:4]
-    site = K['site'].replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
+    site = (K.get('site') or '').replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
     carte = "par, handicaps et distances relevés dans OpenStreetMap" if K['source'].get('genre') == 'OpenStreetMap' else f"carte de score publique, à confirmer (relevée le {j}/{m}/{a})" if K['source'].get('genre') == 'page publique' else f"carte de score du club ({K['nom']}, {site}, relevée le {j}/{m}/{a})"
     sys.path.insert(0, RAC + '/outils/lidar'); import sources
     src = F.get('src') or f"OSM (© contributeurs OpenStreetMap, ODbL) + {sources.SOURCES.get(F.get('relief'), sources.IGN)['court']} + {carte}"

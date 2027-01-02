@@ -1,0 +1,38 @@
+{
+ "id": "rocherssevigne",
+ "nom": "Golf des Rochers Sévigné",
+ "club_court": "Rochers Sévigné",
+ "court": "Rochers Sévigné",
+ "ville": "Vitré",
+ "zone": "Ille-et-Vilaine",
+ "pays": "France",
+ "region": null,
+ "cle": "golfRocherssevigne",
+ "osm": {
+  "fichier": "golf-des-rochers-sevigne-w500728192.osm",
+  "way": "500728192"
+ },
+ "trous": {
+  "1": "798078882",
+  "2": "798078894",
+  "3": "798092612",
+  "4": "798092617",
+  "5": "798161488",
+  "6": "798161499",
+  "7": "798161495",
+  "8": "1559902508",
+  "9": "798161508",
+  "10": "798092607",
+  "11": "798164868",
+  "12": "798155154",
+  "13": "798155161",
+  "14": "798155172",
+  "15": "798155179",
+  "16": "798155165",
+  "17": "798164875",
+  "18": "798092599"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33221230015"
+}

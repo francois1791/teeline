@@ -1,0 +1,40 @@
+{
+ "parcours": "rhuyskerver",
+ "nom": "Golf de Rhuys-Kerver",
+ "lieu": "Saint-Gildas-de-Rhuys (Morbihan), France",
+ "site": "https://bluegreen.fr/rhuys/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24335-golf-bluegreen-rhuys-kerver/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 3, "white": 499, "yellow": 480, "blue": 452, "red": 441},
+  {"n": 2, "par": 3, "hcp": 15, "white": 166, "yellow": 144, "blue": 139, "red": 135},
+  {"n": 3, "par": 4, "hcp": 1, "white": 367, "yellow": 355, "blue": 335, "red": 301},
+  {"n": 4, "par": 3, "hcp": 17, "white": 160, "yellow": 152, "blue": 135, "red": 128},
+  {"n": 5, "par": 5, "hcp": 11, "white": 463, "yellow": 430, "blue": 366, "red": 359},
+  {"n": 6, "par": 4, "hcp": 5, "white": 350, "yellow": 313, "blue": 313, "red": 294},
+  {"n": 7, "par": 4, "hcp": 9, "white": 379, "yellow": 355, "blue": 316, "red": 310},
+  {"n": 8, "par": 4, "hcp": 13, "white": 330, "yellow": 321, "blue": 269, "red": 269},
+  {"n": 9, "par": 4, "hcp": 7, "white": 405, "yellow": 376, "blue": 328, "red": 320},
+  {"n": 10, "par": 5, "hcp": 4, "white": 462, "yellow": 452, "blue": 384, "red": 377},
+  {"n": 11, "par": 3, "hcp": 16, "white": 177, "yellow": 170, "blue": 143, "red": 138},
+  {"n": 12, "par": 5, "hcp": 6, "white": 446, "yellow": 424, "blue": 403, "red": 372},
+  {"n": 13, "par": 4, "hcp": 10, "white": 350, "yellow": 342, "blue": 321, "red": 290},
+  {"n": 14, "par": 3, "hcp": 18, "white": 153, "yellow": 145, "blue": 125, "red": 125},
+  {"n": 15, "par": 4, "hcp": 2, "white": 315, "yellow": 315, "blue": 247, "red": 247},
+  {"n": 16, "par": 4, "hcp": 8, "white": 367, "yellow": 353, "blue": 328, "red": 310},
+  {"n": 17, "par": 3, "hcp": 12, "white": 182, "yellow": 174, "blue": 153, "red": 145},
+  {"n": 18, "par": 5, "hcp": 14, "white": 454, "yellow": 441, "blue": 389, "red": 379}
+ ]
+}

@@ -48,7 +48,7 @@ def entree(cid):
     notes.append(f"{', '.join(quoi)} et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL)." + (' ' + F['note_trace'] if F.get('note_trace') else ''))
     coul = ', '.join(FR[c] for c in tees)
     a, m, j = K['source']['releve_le'].split('-'); date = f'{int(j)} {MOIS[int(m) - 1]} {a}'
-    site = re.sub(r'^https?://(www[.])?|/$', '', K['site'])
+    site = re.sub(r'^https?://(www[.])?|/$', '', K.get('site') or '')
     if K['source'].get('genre') == 'OpenStreetMap':
         notes.append(f"Par, handicaps et distances ({coul}) : relevés dans OpenStreetMap, à confirmer avec la carte de score du club.")
     elif K['source'].get('genre') == 'page publique':

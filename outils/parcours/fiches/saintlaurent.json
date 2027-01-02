@@ -1,0 +1,39 @@
+{
+ "id": "saintlaurent",
+ "nom": "Golf de Saint-Laurent",
+ "club_court": "Saint-Laurent",
+ "court": "Saint-Laurent",
+ "ville": "Ploemel",
+ "zone": "Morbihan",
+ "pays": "France",
+ "region": null,
+ "cle": "golfSaintlaurent",
+ "osm": {
+  "fichier": "golf-bluegreen-saint-laurent-w895702039.osm",
+  "way": "895702039"
+ },
+ "trous": {
+  "1": "1009114680",
+  "2": "1009114682",
+  "3": "1009114683",
+  "4": "1009114684",
+  "5": "1009114685",
+  "6": "1009114686",
+  "7": "1009114688",
+  "8": "1009114689",
+  "9": "1009114690",
+  "10": "1009114691",
+  "11": "1009114692",
+  "12": "1009114694",
+  "13": "1009114696",
+  "14": "1009114697",
+  "15": "1009114698",
+  "16": "1009114699",
+  "17": "1009114701",
+  "18": "1009114702"
+ },
+ "relief": "rge",
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33297568518"
+}

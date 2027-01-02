@@ -1,0 +1,40 @@
+{
+ "parcours": "labaulerouge",
+ "nom": "Golf International Barrière La Baule (Rouge)",
+ "lieu": "Saint-André-des-Eaux (Loire-Atlantique), France",
+ "site": "https://www.hotelsbarriere.com/fr/la-baule/golf-international-barriere-la-baule.html",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24939-barriere-de-la-baule-international-golf-club-lucien-barriere-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 17, "white": 146, "yellow": 121, "blue": 115, "red": 96},
+  {"n": 2, "par": 5, "hcp": 7, "white": 433, "yellow": 433, "blue": 368, "red": 368},
+  {"n": 3, "par": 4, "hcp": 9, "white": 379, "yellow": 339, "blue": 316, "red": 294},
+  {"n": 4, "par": 5, "hcp": 1, "white": 449, "yellow": 449, "blue": 423, "red": 411},
+  {"n": 5, "par": 4, "hcp": 5, "white": 369, "yellow": 347, "blue": 306, "red": 291},
+  {"n": 6, "par": 4, "hcp": 11, "white": 326, "yellow": 312, "blue": 268, "red": 246},
+  {"n": 7, "par": 3, "hcp": 15, "white": 179, "yellow": 155, "blue": 134, "red": 111},
+  {"n": 8, "par": 5, "hcp": 3, "white": 480, "yellow": 461, "blue": 406, "red": 395},
+  {"n": 9, "par": 3, "hcp": 13, "white": 164, "yellow": 154, "blue": 130, "red": 118},
+  {"n": 10, "par": 4, "hcp": 14, "white": 348, "yellow": 330, "blue": 280, "red": 265},
+  {"n": 11, "par": 5, "hcp": 2, "white": 524, "yellow": 500, "blue": 432, "red": 381},
+  {"n": 12, "par": 3, "hcp": 16, "white": 161, "yellow": 146, "blue": 136, "red": 121},
+  {"n": 13, "par": 5, "hcp": 8, "white": 457, "yellow": 439, "blue": 394, "red": 370},
+  {"n": 14, "par": 4, "hcp": 10, "white": 360, "yellow": 345, "blue": 317, "red": 307},
+  {"n": 15, "par": 4, "hcp": 6, "white": 342, "yellow": 342, "blue": 295, "red": 295},
+  {"n": 16, "par": 4, "hcp": 4, "white": 353, "yellow": 338, "blue": 318, "red": 304},
+  {"n": 17, "par": 3, "hcp": 18, "white": 162, "yellow": 148, "blue": 134, "red": 110},
+  {"n": 18, "par": 4, "hcp": 12, "white": 403, "yellow": 334, "blue": 315, "red": 285}
+ ]
+}

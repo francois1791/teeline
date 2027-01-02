@@ -1,0 +1,38 @@
+{
+ "id": "bretesche",
+ "nom": "Golf de la Bretesche",
+ "club_court": "La Bretesche",
+ "court": "La Bretesche",
+ "ville": "Missillac",
+ "zone": "Loire-Atlantique",
+ "pays": "France",
+ "region": null,
+ "cle": "golfBretesche",
+ "osm": {
+  "fichier": "golf-de-la-bretesche-w128139128.osm",
+  "way": "128139128"
+ },
+ "trous": {
+  "1": "516187730",
+  "2": "516238963",
+  "3": "516238951",
+  "4": "516238945",
+  "5": "516238941",
+  "6": "516238937",
+  "7": "516238932",
+  "8": "516238925",
+  "9": "516238921",
+  "10": "516477728",
+  "11": "516477727",
+  "12": "516477726",
+  "13": "516477725",
+  "14": "516477724",
+  "15": "516477723",
+  "16": "516477722",
+  "17": "516477721",
+  "18": "516477720"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33251768686"
+}

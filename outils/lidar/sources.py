@@ -14,6 +14,8 @@ import json, os
 IGN = dict(module='fetch_lidar', photo='https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
            cr=None, relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés LiDAR HD de l'IGN (maille 0,5 m).", court='IGN LiDAR HD', nom_photo="photo IGN (BD ORTHO)")
 SOURCES = {
+    # France, là où le LiDAR HD n'est pas encore publié : RGE ALTI et modèle de surface de l'IGN, Licence Ouverte 2.0 (déjà aux Crédits).
+    'rge': dict(IGN, module='fetch_rge', relief="Relief, courbes de niveau et talus des bunkers : RGE ALTI de l'IGN (maille 1 m).", court='IGN RGE ALTI'),
     # Rhénanie-du-Nord-Westphalie : Geobasis NRW, Datenlizenz Deutschland Zero 2.0 (aucune condition ; la source est citée quand même).
     'nrw': dict(module='fetch_nrw', photo='https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=nw_dop_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                 cr='© OpenStreetMap · Geobasis NRW', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevés laser de Geobasis NRW (maille 1 m, données ouvertes dl-de/zero-2-0).",

@@ -1,0 +1,40 @@
+{
+ "parcours": "dinard",
+ "nom": "Dinard Golf",
+ "lieu": "Saint-Briac-sur-Mer (Ille-et-Vilaine), France",
+ "site": "https://dinardgolf.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24244-dinard-golf/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 366, "yellow": 351, "blue": 339, "red": 339},
+  {"n": 2, "par": 4, "hcp": 1, "white": 446, "yellow": 432, "blue": 415, "red": 386},
+  {"n": 3, "par": 4, "hcp": 5, "white": 343, "yellow": 319, "blue": 304, "red": 276},
+  {"n": 4, "par": 5, "hcp": 15, "white": 477, "yellow": 461, "blue": 457, "red": 413},
+  {"n": 5, "par": 4, "hcp": 3, "white": 363, "yellow": 352, "blue": 325, "red": 325},
+  {"n": 6, "par": 4, "hcp": 11, "white": 310, "yellow": 300, "blue": 289, "red": 249},
+  {"n": 7, "par": 3, "hcp": 17, "white": 135, "yellow": 102, "blue": 95, "red": 95},
+  {"n": 8, "par": 4, "hcp": 13, "white": 326, "yellow": 323, "blue": 323, "red": 297},
+  {"n": 9, "par": 3, "hcp": 7, "white": 158, "yellow": 142, "blue": 142, "red": 130},
+  {"n": 10, "par": 4, "hcp": 6, "white": 348, "yellow": 313, "blue": 313, "red": 287},
+  {"n": 11, "par": 4, "hcp": 8, "white": 304, "yellow": 304, "blue": 271, "red": 271},
+  {"n": 12, "par": 3, "hcp": 4, "white": 149, "yellow": 125, "blue": 114, "red": 114},
+  {"n": 13, "par": 3, "hcp": 10, "white": 152, "yellow": 148, "blue": 130, "red": 130},
+  {"n": 14, "par": 4, "hcp": 12, "white": 324, "yellow": 324, "blue": 266, "red": 266},
+  {"n": 15, "par": 4, "hcp": 16, "white": 286, "yellow": 286, "blue": 248, "red": 248},
+  {"n": 16, "par": 4, "hcp": 2, "white": 423, "yellow": 352, "blue": 338, "red": 338},
+  {"n": 17, "par": 3, "hcp": 18, "white": 91, "yellow": 91, "blue": 91, "red": 91},
+  {"n": 18, "par": 4, "hcp": 14, "white": 333, "yellow": 326, "blue": 310, "red": 303}
+ ]
+}
