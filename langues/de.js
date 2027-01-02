@@ -616,6 +616,7 @@ TeeL.dico('de', {
 'En partie : menu « ··· », puis Édition.': 'Während der Runde: Menü „···“, dann Bearbeiten.',
 
 /* ---------- les parcours : phrases des notes (« Sources ») qui ne suivent pas un motif. Les noms de lieux sont à la fin (« lieux ») ---------- */
+"Greens, départs, fairways et bunkers de Samanah : d'après le carnet de parcours de Patrick Lacroix (Odobook), posé sur OpenStreetMap, à 10 ou 20 m près.": "Grüns, Abschläge, Fairways und Bunker in Samanah: nach dem Platzführer von Patrick Lacroix (Odobook), auf OpenStreetMap gelegt, auf 10 bis 20 m genau.",
 "Les départs noirs du golf ne sont pas affichés.": "Die schwarzen Abschläge des Clubs werden nicht angezeigt.",
 "Sur place, les départs portent un numéro : blancs = I, jaunes = II, bleus = III, rouges = IV.": "Vor Ort tragen die Abschläge eine Nummer: weiß = I, gelb = II, blau = III, rot = IV.",
 "Sur place, les départs orange de cette carte sont noirs.": "Vor Ort sind die orangen Abschläge dieser Karte schwarz.",
@@ -1075,6 +1076,7 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom allemand. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Nouvelle-Aquitaine », « Landes », « Portugal ».
 lieux: {
+  "Marrakech": "Marrakesch",
   "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",
   "Ibiza": "Ibiza",

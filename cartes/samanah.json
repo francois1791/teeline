@@ -1,0 +1,41 @@
+{
+ "parcours": "samanah",
+ "nom": "Samanah Golf Club",
+ "lieu": "Marrakech (Marrakech), Maroc",
+ "site": "https://www.mysamanah.com",
+ "etat": "officielle",
+ "source": {
+  "genre": "site du club",
+  "page": "https://www.mysamanah.com/parcours",
+  "releve_le": "2027-01-01",
+  "note": "Carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "orange",
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "orange": 356, "white": 336, "yellow": 330, "blue": 325, "red": 258},
+  {"n": 2, "par": 4, "hcp": 3, "orange": 411, "white": 398, "yellow": 387, "blue": 337, "red": 337},
+  {"n": 3, "par": 3, "hcp": 5, "orange": 215, "white": 192, "yellow": 186, "blue": 180, "red": 142},
+  {"n": 4, "par": 4, "hcp": 7, "orange": 383, "white": 358, "yellow": 351, "blue": 345, "red": 306},
+  {"n": 5, "par": 5, "hcp": 9, "orange": 529, "white": 496, "yellow": 470, "blue": 454, "red": 408},
+  {"n": 6, "par": 4, "hcp": 15, "orange": 332, "white": 332, "yellow": 309, "blue": 299, "red": 273},
+  {"n": 7, "par": 4, "hcp": 1, "orange": 422, "white": 391, "yellow": 380, "blue": 335, "red": 331},
+  {"n": 8, "par": 3, "hcp": 11, "orange": 171, "white": 154, "yellow": 147, "blue": 141, "red": 111},
+  {"n": 9, "par": 5, "hcp": 17, "orange": 491, "white": 478, "yellow": 425, "blue": 420, "red": 420},
+  {"n": 10, "par": 4, "hcp": 8, "orange": 400, "white": 377, "yellow": 371, "blue": 366, "red": 321},
+  {"n": 11, "par": 4, "hcp": 16, "orange": 387, "white": 358, "yellow": 351, "blue": 347, "red": 297},
+  {"n": 12, "par": 5, "hcp": 18, "orange": 502, "white": 480, "yellow": 467, "blue": 401, "red": 401},
+  {"n": 13, "par": 4, "hcp": 4, "orange": 411, "white": 383, "yellow": 370, "blue": 316, "red": 316},
+  {"n": 14, "par": 3, "hcp": 14, "orange": 199, "white": 175, "yellow": 168, "blue": 162, "red": 142},
+  {"n": 15, "par": 4, "hcp": 6, "orange": 403, "white": 379, "yellow": 368, "blue": 314, "red": 304},
+  {"n": 16, "par": 5, "hcp": 10, "orange": 507, "white": 489, "yellow": 465, "blue": 456, "red": 433},
+  {"n": 17, "par": 3, "hcp": 12, "orange": 189, "white": 167, "yellow": 162, "blue": 155, "red": 118},
+  {"n": 18, "par": 4, "hcp": 2, "orange": 427, "white": 399, "yellow": 385, "blue": 343, "red": 343}
+ ]
+}
