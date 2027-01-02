@@ -1,0 +1,38 @@
+{
+ "parcours": "sonvida",
+ "nom": "Golf Son Vida",
+ "lieu": "Palma de Majorque (Majorque), Espagne",
+ "site": "https://arabellagolfmallorca.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://arabellagolfmallorca.com/campos-de-golf/golf-son-vida/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "yellow",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 13, "yellow": 258, "red": 237},
+  {"n": 2, "par": 4, "hcp": 3, "yellow": 259, "red": 233},
+  {"n": 3, "par": 4, "hcp": 1, "yellow": 332, "red": 295},
+  {"n": 4, "par": 3, "hcp": 15, "yellow": 139, "red": 116},
+  {"n": 5, "par": 4, "hcp": 5, "yellow": 362, "red": 332},
+  {"n": 6, "par": 5, "hcp": 7, "yellow": 449, "red": 404},
+  {"n": 7, "par": 4, "hcp": 9, "yellow": 298, "red": 230},
+  {"n": 8, "par": 3, "hcp": 17, "yellow": 132, "red": 107},
+  {"n": 9, "par": 4, "hcp": 11, "yellow": 309, "red": 256},
+  {"n": 10, "par": 3, "hcp": 14, "yellow": 198, "red": 165},
+  {"n": 11, "par": 5, "hcp": 2, "yellow": 483, "red": 389},
+  {"n": 12, "par": 3, "hcp": 16, "yellow": 137, "red": 109},
+  {"n": 13, "par": 5, "hcp": 12, "yellow": 502, "red": 412},
+  {"n": 14, "par": 4, "hcp": 10, "yellow": 327, "red": 296},
+  {"n": 15, "par": 4, "hcp": 6, "yellow": 368, "red": 302},
+  {"n": 16, "par": 3, "hcp": 18, "yellow": 125, "red": 100},
+  {"n": 17, "par": 4, "hcp": 4, "yellow": 400, "red": 314},
+  {"n": 18, "par": 5, "hcp": 8, "yellow": 460, "red": 414}
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parcours": "sonquint",
+ "nom": "Golf Son Quint",
+ "lieu": "Palma de Majorque (Majorque), Espagne",
+ "site": "https://arabellagolfmallorca.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://arabellagolfmallorca.com/campos-de-golf/golf-son-quint/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red",
+  "orange"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 9, "white": 351, "yellow": 334, "blue": 307, "red": 284, "orange": 196},
+  {"n": 2, "par": 4, "hcp": 4, "white": 360, "yellow": 347, "blue": 316, "red": 293, "orange": 223},
+  {"n": 3, "par": 3, "hcp": 17, "white": 165, "yellow": 160, "blue": 151, "red": 139, "orange": 78},
+  {"n": 4, "par": 4, "hcp": 8, "white": 372, "yellow": 356, "blue": 333, "red": 319, "orange": 254},
+  {"n": 5, "par": 4, "hcp": 11, "white": 338, "yellow": 328, "blue": 318, "red": 308, "orange": 254},
+  {"n": 6, "par": 4, "hcp": 3, "white": 326, "yellow": 313, "blue": 290, "red": 263, "orange": 175},
+  {"n": 7, "par": 5, "hcp": 12, "white": 446, "yellow": 436, "blue": 410, "red": 390, "orange": 310},
+  {"n": 8, "par": 4, "hcp": 13, "white": 362, "yellow": 350, "blue": 330, "red": 300, "orange": 240},
+  {"n": 9, "par": 3, "hcp": 14, "white": 157, "yellow": 139, "blue": 131, "red": 121, "orange": 74},
+  {"n": 10, "par": 4, "hcp": 16, "white": 340, "yellow": 316, "blue": 290, "red": 268, "orange": 170},
+  {"n": 11, "par": 4, "hcp": 6, "white": 346, "yellow": 334, "blue": 303, "red": 288, "orange": 238},
+  {"n": 12, "par": 3, "hcp": 5, "white": 195, "yellow": 177, "blue": 166, "red": 151, "orange": 85},
+  {"n": 13, "par": 5, "hcp": 1, "white": 476, "yellow": 452, "blue": 423, "red": 402, "orange": 201},
+  {"n": 14, "par": 3, "hcp": 18, "white": 120, "yellow": 117, "blue": 113, "red": 106, "orange": 58},
+  {"n": 15, "par": 4, "hcp": 15, "white": 374, "yellow": 351, "blue": 324, "red": 298, "orange": 224},
+  {"n": 16, "par": 4, "hcp": 2, "white": 396, "yellow": 383, "blue": 339, "red": 326, "orange": 269},
+  {"n": 17, "par": 5, "hcp": 10, "white": 501, "yellow": 483, "blue": 435, "red": 418, "orange": 363},
+  {"n": 18, "par": 4, "hcp": 7, "white": 396, "yellow": 374, "blue": 346, "red": 313, "orange": 260}
+ ]
+}
