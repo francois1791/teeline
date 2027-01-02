@@ -180,6 +180,10 @@ SOURCES = {
     'wa': dict(module='fetch_mapterhorn', photo='https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_LAST/MapServer/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=0&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).",
                court='Service public de Wallonie (MNT 0,5 m)', nom_photo='photo aérienne du Service public de Wallonie'),
+    # Parcours ouvert après le relevé de la Wallonie (Bois d'Arlon) : pentes adoucies, ni courbes de green ni talus.
+    'wal': dict(module='fetch_mapterhorn', large=True, lisse=10, photo='https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_LAST/MapServer/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=0&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0', relief="Relief et courbes de niveau : pentes générales seulement, car le relevé laser date d'avant la construction du parcours (Service public de Wallonie, CC BY 4.0, données modifiées).",
+               court='Service public de Wallonie (MNT 0,5 m, avant la construction du parcours)', nom_photo='photo aérienne du Service public de Wallonie'),
     # Golfs wallons dont la photo d'été de la Flandre (OMZ 2024, qui déborde sur le Brabant wallon) a servi au tracé.
     'wav': dict(module='fetch_mapterhorn', photo='https://geo.api.vlaanderen.be/omz/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OMZRGB24VL&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · Service public de Wallonie, CC BY 4.0 · Digitaal Vlaanderen', relief="Relief, courbes de niveau et talus des bunkers : relevés laser du Service public de Wallonie (CC BY 4.0, données modifiées ; relief à la maille 0,5 m).",
@@ -188,6 +192,10 @@ SOURCES = {
     'slp': dict(module='fetch_plat', photo='https://geoportal.saarland.de/freewms/truedop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sl_dop20_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
                cr='© OpenStreetMap · GeoBasis DE/LVGL-SL (2026)', relief="Pas de relief : le relevé laser public lisible date d'avant la construction du parcours.",
                court='photo aérienne du LVGL Saarland (GeoBasis DE/LVGL-SL (2026), dl-de/by-2-0)', nom_photo='photo aérienne du LVGL Saarland'),
+    # Le même, avec les pentes générales du relevé de 2016 (modèle à 1 m du LVGL, lu chez Mapterhorn, dl-de/by-2-0) : les collines n'ont pas bougé.
+    'sll': dict(module='fetch_mapterhorn', large=True, lisse=10, photo='https://geoportal.saarland.de/freewms/truedop?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=sl_dop20_rgb&STYLES=&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={W}&HEIGHT={H}&FORMAT=image/jpeg',
+               cr='© OpenStreetMap · GeoBasis DE/LVGL-SL (2026)', relief="Relief et courbes de niveau : pentes générales seulement, car le relevé laser de 2016 date d'avant la construction du parcours (© GeoBasis DE/LVGL-SL (2026), dl-de/by-2-0, données modifiées).",
+               court='relief (relevé de 2016, avant la construction du parcours) et photo aérienne du LVGL Saarland (GeoBasis DE/LVGL-SL (2026), dl-de/by-2-0)', nom_photo='photo aérienne du LVGL Saarland'),
     # Canada : modèle numérique d'élévation à haute résolution (MNEHR), Licence du gouvernement ouvert - Canada.
     'ca': dict(module='fetch_ca', photo='module',
                cr='© OpenStreetMap · Gouvernement du Canada', relief="Relief, courbes de niveau, arbres et talus des bunkers : modèle numérique d'élévation à haute résolution du Canada (Ressources naturelles Canada, Licence du gouvernement ouvert – Canada ; relief à la maille 1 m).",
@@ -225,6 +233,36 @@ SOURCES = {
     'odo': dict(module='fetch_plat', photo='module',
                 cr='© OpenStreetMap · Patrick F. Lacroix (Odobook)', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",
                 court='aucun relevé laser public à jour', nom_photo='fond uni, pas de photo libre'),
+    # Littoral d'Irlande du Nord : nuage de points du même levé de 2021 que la photo (NI 3D Coastal Survey). Licence lue sur la fiche du service, arcgis.com : Open Government Licence v3.0.
+    'nic': dict(module='fetch_nicote', photo='tuiles', tuiles='https://tiles-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lot1_Ortho_NI/MapServer/tile/{z}/{y}/{x}', zoom=20,
+               cr='© OpenStreetMap · DAERA, Bluesky (OGL v3.0)', relief="Relief, courbes de niveau, arbres et talus des bunkers : relevé laser du littoral de 2021 (NI 3D Coastal Survey, DAERA et Bluesky, Open Government Licence v3.0, données modifiées ; relief à la maille 0,5 m).",
+               court='relevé laser du littoral 2021, DAERA / Bluesky (Open Government Licence v3.0)', nom_photo='photo aérienne du DAERA (NI 3D Coastal Survey 2021)'),
+    # Slovénie, parcours refait après le relevé laser (Royal Bled, 2016-2017) : pentes adoucies, ni courbes de green ni talus.
+    'siv': dict(module='fetch_mapterhorn', photo='module', large=True, lisse=10,
+               cr='© OpenStreetMap · ARSO, CC BY 4.0', relief="Relief et courbes de niveau : pentes générales seulement, car le relevé laser de la Slovénie date d'avant la rénovation du parcours (Agencija Republike Slovenije za okolje, modèle numérique du relief, relevé de 2011 à 2015, CC BY 4.0, données modifiées).",
+               court='Agencija RS za okolje (DMR 1 m, avant la rénovation du parcours)', nom_photo='relief laser de Slovénie (ARSO)'),
+    # Italie, modèles régionaux à 5 m (Lombardie, Piémont) et modèle national TINITALY à 10 m, lus chez Mapterhorn. CC BY 4.0 (attribution.json de Mapterhorn et tinitaly.pi.ingv.it, lus le 2/1/2027) : pentes générales seulement.
+    'itlo': dict(module='fetch_mapterhorn', large=True, lisse=3, photo='tuiles', tuiles='https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/tile/{z}/{y}/{x}', zoom=18,
+               cr='© OpenStreetMap · Reg. Lombardia · AGEA, CC BY 4.0', relief="Relief et courbes de niveau : modèle de terrain de la Lombardie, pentes générales seulement (Regione Lombardia, DTM 5X5 2015, CC BY 4.0, données modifiées ; relief à la maille 5 m).",
+               court='Regione Lombardia (DTM 5X5 2015, maille 5 m) et photo aérienne AGEA 2024', nom_photo="photo aérienne de l'AGEA (2024, CC BY 4.0)"),
+    'itpi': dict(module='fetch_mapterhorn', large=True, lisse=3, photo='tuiles', tuiles='https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/tile/{z}/{y}/{x}', zoom=18,
+               cr='© OpenStreetMap · Regione Piemonte · AGEA, CC BY 4.0', relief="Relief et courbes de niveau : modèle de terrain du Piémont, pentes générales seulement (Regione Piemonte, DTM 5 ICE 2009-2011, CC BY 4.0, données modifiées ; relief à la maille 5 m).",
+               court='Regione Piemonte (DTM 5 ICE 2009-2011, maille 5 m) et photo aérienne AGEA 2024', nom_photo="photo aérienne de l'AGEA (2024, CC BY 4.0)"),
+    'itt22': dict(module='fetch_mapterhorn', large=True, lisse=8, photo='tuiles', tuiles='https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2022/ImageServer/tile/{z}/{y}/{x}', zoom=18,
+               cr='© OpenStreetMap · INGV (TINITALY) · AGEA, CC BY 4.0', relief="Relief et courbes de niveau : TINITALY, pentes générales seulement (Istituto Nazionale di Geofisica e Vulcanologia, CC BY 4.0, données modifiées ; relief à la maille 10 m).",
+               court='TINITALY (INGV, maille 10 m) et photo aérienne AGEA 2022', nom_photo="photo aérienne de l'AGEA (2022, CC BY 4.0)"),
+    'itt23': dict(module='fetch_mapterhorn', large=True, lisse=8, photo='tuiles', tuiles='https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2023/ImageServer/tile/{z}/{y}/{x}', zoom=18,
+               cr='© OpenStreetMap · INGV (TINITALY) · AGEA, CC BY 4.0', relief="Relief et courbes de niveau : TINITALY, pentes générales seulement (Istituto Nazionale di Geofisica e Vulcanologia, CC BY 4.0, données modifiées ; relief à la maille 10 m).",
+               court='TINITALY (INGV, maille 10 m) et photo aérienne AGEA 2023', nom_photo="photo aérienne de l'AGEA (2023, CC BY 4.0)"),
+    'itlop': dict(module='fetch_mapterhorn', large=True, lisse=3, photo='module',
+               cr='© OpenStreetMap · Regione Lombardia, CC BY 4.0', relief="Relief et courbes de niveau : modèle de terrain de la Lombardie, pentes générales seulement (Regione Lombardia, DTM 5X5 2015, CC BY 4.0, données modifiées ; relief à la maille 5 m).",
+               court='Regione Lombardia (DTM 5X5 2015, maille 5 m)', nom_photo='relief ombré, pas de photo libre'),
+    'itpip': dict(module='fetch_mapterhorn', large=True, lisse=3, photo='module',
+               cr='© OpenStreetMap · Regione Piemonte, CC BY 4.0', relief="Relief et courbes de niveau : modèle de terrain du Piémont, pentes générales seulement (Regione Piemonte, DTM 5 ICE 2009-2011, CC BY 4.0, données modifiées ; relief à la maille 5 m).",
+               court='Regione Piemonte (DTM 5 ICE 2009-2011, maille 5 m)', nom_photo='relief ombré, pas de photo libre'),
+    'ittp': dict(module='fetch_mapterhorn', large=True, lisse=8, photo='module',
+               cr='© OpenStreetMap · INGV (TINITALY), CC BY 4.0', relief="Relief et courbes de niveau : TINITALY, pentes générales seulement (Istituto Nazionale di Geofisica e Vulcanologia, CC BY 4.0, données modifiées ; relief à la maille 10 m).",
+               court='TINITALY (INGV, maille 10 m)', nom_photo='relief ombré, pas de photo libre'),
     # Aucun relevé laser public, ou relevé plus ancien que le parcours : terrain laissé à plat.
     'plat': dict(module='fetch_plat', photo='module',
                  cr='© OpenStreetMap', relief="Pas de relief : aucun relevé laser public et à jour pour ce parcours.",
