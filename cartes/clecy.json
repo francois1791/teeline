@@ -1,0 +1,40 @@
+{
+ "parcours": "clecy",
+ "nom": "Golf de Clécy-Cantelou (Le Chamois)",
+ "lieu": "Clécy (Calvados), France",
+ "site": "https://www.golf-de-clecy.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24576-clecy-golf-club-the-chamois-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 2, "white": 334, "yellow": 309, "blue": 274, "red": 254},
+  {"n": 2, "par": 4, "hcp": 8, "white": 356, "yellow": 330, "blue": 316, "red": 264},
+  {"n": 3, "par": 5, "hcp": 6, "white": 451, "yellow": 436, "blue": 394, "red": 389},
+  {"n": 4, "par": 3, "hcp": 17, "white": 135, "yellow": 127, "blue": 121, "red": 113},
+  {"n": 5, "par": 4, "hcp": 10, "white": 305, "yellow": 290, "blue": 280, "red": 255},
+  {"n": 6, "par": 3, "hcp": 4, "white": 175, "yellow": 165, "blue": 131, "red": 128},
+  {"n": 7, "par": 5, "hcp": 11, "white": 450, "yellow": 433, "blue": 405, "red": 366},
+  {"n": 8, "par": 4, "hcp": 13, "white": 314, "yellow": 302, "blue": 284, "red": 259},
+  {"n": 9, "par": 5, "hcp": 15, "white": 523, "yellow": 482, "blue": 457, "red": 437},
+  {"n": 10, "par": 4, "hcp": 12, "white": 291, "yellow": 271, "blue": 213, "red": 211},
+  {"n": 11, "par": 3, "hcp": 14, "white": 150, "yellow": 140, "blue": 119, "red": 116},
+  {"n": 12, "par": 5, "hcp": 7, "white": 508, "yellow": 488, "blue": 443, "red": 378},
+  {"n": 13, "par": 4, "hcp": 5, "white": 402, "yellow": 362, "blue": 324, "red": 278},
+  {"n": 14, "par": 4, "hcp": 9, "white": 356, "yellow": 335, "blue": 308, "red": 284},
+  {"n": 15, "par": 5, "hcp": 18, "white": 460, "yellow": 440, "blue": 420, "red": 390},
+  {"n": 16, "par": 4, "hcp": 1, "white": 381, "yellow": 361, "blue": 311, "red": 291},
+  {"n": 17, "par": 3, "hcp": 16, "white": 150, "yellow": 145, "blue": 143, "red": 140},
+  {"n": 18, "par": 4, "hcp": 3, "white": 366, "yellow": 346, "blue": 311, "red": 306}
+ ]
+}

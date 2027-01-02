@@ -1,0 +1,40 @@
+{
+ "parcours": "garcelles",
+ "nom": "Golf de Garcelles (Clos Neuf et Bois)",
+ "lieu": "Garcelles-Secqueville (Calvados), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24577-garcelles-golf-country-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 17, "white": 497, "yellow": 486, "blue": 440, "red": 383},
+  {"n": 2, "par": 4, "hcp": 7, "white": 375, "yellow": 370, "blue": 345, "red": 300},
+  {"n": 3, "par": 3, "hcp": 3, "white": 191, "yellow": 166, "blue": 154, "red": 138},
+  {"n": 4, "par": 4, "hcp": 15, "white": 362, "yellow": 350, "blue": 330, "red": 307},
+  {"n": 5, "par": 3, "hcp": 1, "white": 165, "yellow": 161, "blue": 159, "red": 122},
+  {"n": 6, "par": 4, "hcp": 5, "white": 359, "yellow": 349, "blue": 323, "red": 301},
+  {"n": 7, "par": 5, "hcp": 9, "white": 535, "yellow": 508, "blue": 493, "red": 465},
+  {"n": 8, "par": 3, "hcp": 11, "white": 167, "yellow": 144, "blue": 136, "red": 123},
+  {"n": 9, "par": 4, "hcp": 13, "white": 323, "yellow": 316, "blue": 309, "red": 254},
+  {"n": 10, "par": 5, "hcp": 14, "white": 491, "yellow": 445, "blue": 427, "red": 376},
+  {"n": 11, "par": 3, "hcp": 12, "white": 154, "yellow": 148, "blue": 132, "red": 126},
+  {"n": 12, "par": 4, "hcp": 6, "white": 367, "yellow": 346, "blue": 210, "red": 283},
+  {"n": 13, "par": 4, "hcp": 18, "white": 225, "yellow": 233, "blue": 217, "red": 183},
+  {"n": 14, "par": 4, "hcp": 4, "white": 362, "yellow": 357, "blue": 241, "red": 284},
+  {"n": 15, "par": 3, "hcp": 16, "white": 123, "yellow": 118, "blue": 99, "red": 80},
+  {"n": 16, "par": 4, "hcp": 2, "white": 390, "yellow": 367, "blue": 334, "red": 314},
+  {"n": 17, "par": 3, "hcp": 10, "white": 156, "yellow": 144, "blue": 135, "red": 123},
+  {"n": 18, "par": 5, "hcp": 8, "white": 448, "yellow": 431, "blue": 409, "red": 379}
+ ]
+}

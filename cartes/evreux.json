@@ -1,0 +1,40 @@
+{
+ "parcours": "evreux",
+ "nom": "Golf d'Évreux",
+ "lieu": "Évreux (Eure), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24540-evreux-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 344, "yellow": 319, "blue": 319, "red": 284},
+  {"n": 2, "par": 5, "hcp": 11, "white": 485, "yellow": 448, "blue": 419, "red": 393},
+  {"n": 3, "par": 4, "hcp": 12, "white": 357, "yellow": 316, "blue": 287, "red": 287},
+  {"n": 4, "par": 4, "hcp": 4, "white": 425, "yellow": 384, "blue": 357, "red": 324},
+  {"n": 5, "par": 3, "hcp": 16, "white": 160, "yellow": 138, "blue": 138, "red": 116},
+  {"n": 6, "par": 5, "hcp": 13, "white": 513, "yellow": 471, "blue": 438, "red": 396},
+  {"n": 7, "par": 3, "hcp": 15, "white": 176, "yellow": 148, "blue": 148, "red": 126},
+  {"n": 8, "par": 4, "hcp": 5, "white": 363, "yellow": 346, "blue": 330, "red": 314},
+  {"n": 9, "par": 4, "hcp": 1, "white": 388, "yellow": 352, "blue": 320, "red": 300},
+  {"n": 10, "par": 4, "hcp": 17, "white": 303, "yellow": 278, "blue": 253, "red": 234},
+  {"n": 11, "par": 4, "hcp": 18, "white": 301, "yellow": 291, "blue": 260, "red": 248},
+  {"n": 12, "par": 5, "hcp": 9, "white": 464, "yellow": 420, "blue": 377, "red": 349},
+  {"n": 13, "par": 3, "hcp": 7, "white": 175, "yellow": 163, "blue": 133, "red": 125},
+  {"n": 14, "par": 4, "hcp": 3, "white": 389, "yellow": 365, "blue": 327, "red": 290},
+  {"n": 15, "par": 5, "hcp": 14, "white": 523, "yellow": 478, "blue": 444, "red": 404},
+  {"n": 16, "par": 3, "hcp": 8, "white": 195, "yellow": 153, "blue": 126, "red": 108},
+  {"n": 17, "par": 4, "hcp": 10, "white": 348, "yellow": 297, "blue": 289, "red": 266},
+  {"n": 18, "par": 4, "hcp": 2, "white": 382, "yellow": 345, "blue": 332, "red": 276}
+ ]
+}

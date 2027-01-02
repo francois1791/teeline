@@ -1,0 +1,40 @@
+{
+ "parcours": "granville",
+ "nom": "Golf de Granville (Les Links)",
+ "lieu": "Bréville-sur-Mer (Manche), France",
+ "site": "https://www.golfdegranville.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24580-granville-golf-club-the-links-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 18, "white": 443, "yellow": 436, "blue": 374, "red": 367},
+  {"n": 2, "par": 3, "hcp": 13, "white": 159, "yellow": 146, "blue": 126, "red": 118},
+  {"n": 3, "par": 4, "hcp": 6, "white": 305, "yellow": 296, "blue": 253, "red": 242},
+  {"n": 4, "par": 4, "hcp": 12, "white": 354, "yellow": 326, "blue": 318, "red": 288},
+  {"n": 5, "par": 4, "hcp": 4, "white": 341, "yellow": 341, "blue": 306, "red": 292},
+  {"n": 6, "par": 4, "hcp": 14, "white": 348, "yellow": 341, "blue": 307, "red": 280},
+  {"n": 7, "par": 4, "hcp": 17, "white": 317, "yellow": 302, "blue": 249, "red": 244},
+  {"n": 8, "par": 4, "hcp": 16, "white": 344, "yellow": 336, "blue": 281, "red": 255},
+  {"n": 9, "par": 5, "hcp": 7, "white": 484, "yellow": 472, "blue": 460, "red": 396},
+  {"n": 10, "par": 3, "hcp": 3, "white": 158, "yellow": 145, "blue": 132, "red": 124},
+  {"n": 11, "par": 5, "hcp": 9, "white": 499, "yellow": 435, "blue": 435, "red": 397},
+  {"n": 12, "par": 3, "hcp": 10, "white": 183, "yellow": 176, "blue": 139, "red": 133},
+  {"n": 13, "par": 4, "hcp": 1, "white": 403, "yellow": 350, "blue": 339, "red": 329},
+  {"n": 14, "par": 5, "hcp": 8, "white": 460, "yellow": 425, "blue": 385, "red": 369},
+  {"n": 15, "par": 4, "hcp": 2, "white": 387, "yellow": 348, "blue": 333, "red": 304},
+  {"n": 16, "par": 3, "hcp": 11, "white": 126, "yellow": 119, "blue": 111, "red": 104},
+  {"n": 17, "par": 4, "hcp": 5, "white": 357, "yellow": 348, "blue": 305, "red": 293},
+  {"n": 18, "par": 4, "hcp": 15, "white": 316, "yellow": 306, "blue": 265, "red": 258}
+ ]
+}

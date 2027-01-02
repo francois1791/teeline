@@ -1,0 +1,40 @@
+{
+ "parcours": "deauville",
+ "nom": "Golf Barrière de Deauville (Rouge et Blanc)",
+ "lieu": "Saint-Arnoult (Calvados), France",
+ "site": "https://www.hotelsbarriere.com/deauville/golf-barriere-deauville.html",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24973-barriere-de-deauville-golf-club-diane-barriere-course/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 6, "white": 354, "yellow": 336, "blue": 308, "red": 297},
+  {"n": 2, "par": 5, "hcp": 14, "white": 438, "yellow": 418, "blue": 409, "red": 396},
+  {"n": 3, "par": 3, "hcp": 8, "white": 200, "yellow": 188, "blue": 164, "red": 105},
+  {"n": 4, "par": 4, "hcp": 10, "white": 351, "yellow": 343, "blue": 331, "red": 299},
+  {"n": 5, "par": 3, "hcp": 12, "white": 139, "yellow": 116, "blue": 116, "red": 107},
+  {"n": 6, "par": 4, "hcp": 4, "white": 399, "yellow": 388, "blue": 353, "red": 325},
+  {"n": 7, "par": 4, "hcp": 2, "white": 404, "yellow": 375, "blue": 361, "red": 341},
+  {"n": 8, "par": 3, "hcp": 16, "white": 132, "yellow": 132, "blue": 122, "red": 122},
+  {"n": 9, "par": 5, "hcp": 18, "white": 460, "yellow": 449, "blue": 436, "red": 405},
+  {"n": 10, "par": 5, "hcp": 17, "white": 448, "yellow": 448, "blue": 407, "red": 407},
+  {"n": 11, "par": 4, "hcp": 5, "white": 383, "yellow": 374, "blue": 361, "red": 265},
+  {"n": 12, "par": 4, "hcp": 3, "white": 384, "yellow": 326, "blue": 314, "red": 285},
+  {"n": 13, "par": 4, "hcp": 1, "white": 366, "yellow": 335, "blue": 309, "red": 309},
+  {"n": 14, "par": 4, "hcp": 7, "white": 403, "yellow": 388, "blue": 375, "red": 348},
+  {"n": 15, "par": 3, "hcp": 15, "white": 123, "yellow": 123, "blue": 114, "red": 114},
+  {"n": 16, "par": 5, "hcp": 9, "white": 483, "yellow": 483, "blue": 433, "red": 419},
+  {"n": 17, "par": 3, "hcp": 11, "white": 170, "yellow": 143, "blue": 133, "red": 121},
+  {"n": 18, "par": 4, "hcp": 13, "white": 331, "yellow": 321, "blue": 293, "red": 293}
+ ]
+}

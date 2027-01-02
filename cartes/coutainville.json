@@ -1,0 +1,40 @@
+{
+ "parcours": "coutainville",
+ "nom": "Golf de Coutainville",
+ "lieu": "Agon-Coutainville (Manche), France",
+ "site": null,
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.golfpass.com/courses/24574-coutainville-golf-club/scorecard-and-layout",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique, en yards convertis en mètres. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 3, "hcp": 16, "white": 122, "yellow": 122, "blue": 122, "red": 101},
+  {"n": 2, "par": 5, "hcp": 2, "white": 440, "yellow": 432, "blue": 410, "red": 380},
+  {"n": 3, "par": 3, "hcp": 10, "white": 124, "yellow": 124, "blue": 113, "red": 104},
+  {"n": 4, "par": 4, "hcp": 12, "white": 364, "yellow": 358, "blue": 358, "red": 282},
+  {"n": 5, "par": 4, "hcp": 6, "white": 377, "yellow": 377, "blue": 323, "red": 318},
+  {"n": 6, "par": 3, "hcp": 18, "white": 109, "yellow": 109, "blue": 109, "red": 109},
+  {"n": 7, "par": 5, "hcp": 4, "white": 435, "yellow": 388, "blue": 383, "red": 310},
+  {"n": 8, "par": 3, "hcp": 8, "white": 155, "yellow": 147, "blue": 132, "red": 123},
+  {"n": 9, "par": 3, "hcp": 14, "white": 137, "yellow": 137, "blue": 116, "red": 116},
+  {"n": 10, "par": 4, "hcp": 13, "white": 276, "yellow": 272, "blue": 262, "red": 243},
+  {"n": 11, "par": 4, "hcp": 3, "white": 371, "yellow": 363, "blue": 319, "red": 319},
+  {"n": 12, "par": 4, "hcp": 5, "white": 323, "yellow": 323, "blue": 281, "red": 281},
+  {"n": 13, "par": 3, "hcp": 17, "white": 154, "yellow": 130, "blue": 117, "red": 117},
+  {"n": 14, "par": 4, "hcp": 7, "white": 291, "yellow": 272, "blue": 272, "red": 244},
+  {"n": 15, "par": 5, "hcp": 1, "white": 486, "yellow": 482, "blue": 438, "red": 438},
+  {"n": 16, "par": 3, "hcp": 15, "white": 141, "yellow": 141, "blue": 105, "red": 105},
+  {"n": 17, "par": 4, "hcp": 11, "white": 294, "yellow": 286, "blue": 286, "red": 257},
+  {"n": 18, "par": 4, "hcp": 9, "white": 319, "yellow": 312, "blue": 312, "red": 280}
+ ]
+}

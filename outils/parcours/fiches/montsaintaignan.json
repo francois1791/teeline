@@ -1,0 +1,38 @@
+{
+ "id": "montsaintaignan",
+ "nom": "Golf de Rouen Mont-Saint-Aignan",
+ "club_court": "Rouen Mont-Saint-Aignan",
+ "court": "Mont-Saint-Aignan",
+ "ville": "Mont-Saint-Aignan",
+ "zone": "Seine-Maritime",
+ "pays": "France",
+ "region": null,
+ "cle": "golfMontsaintaignan",
+ "osm": {
+  "fichier": "golf-de-rouen-mont-saint-aignan-w169121312.osm",
+  "way": "169121312"
+ },
+ "trous": {
+  "1": "211255030",
+  "2": "211255054",
+  "3": "211255056",
+  "4": "211255058",
+  "5": "211255060",
+  "6": "211255063",
+  "7": "211255066",
+  "8": "211255068",
+  "9": "211255070",
+  "10": "211255033",
+  "11": "211255036",
+  "12": "211255038",
+  "13": "211255041",
+  "14": "211255043",
+  "15": "211255046",
+  "16": "211255047",
+  "17": "211255049",
+  "18": "211255053"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33235763865"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "amiraute",
+ "nom": "Golf de l'Amirauté",
+ "parcours": "Les Arts",
+ "club_court": "Amirauté",
+ "court": "Amirauté",
+ "ville": "Tourgéville",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfAmiraute",
+ "osm": {
+  "fichier": "golf-de-l-amiraute-deauville-r10992145.osm",
+  "rel": "10992145"
+ },
+ "trous": {
+  "1": "248225786",
+  "2": "248229621",
+  "3": "248229622",
+  "4": "248229623",
+  "5": "248229624",
+  "6": "248231350",
+  "7": "248231352",
+  "8": "248231354",
+  "9": "248231356",
+  "10": "248446414",
+  "11": "248446415",
+  "12": "248446416",
+  "13": "248446417",
+  "14": "248446418",
+  "15": "248446419",
+  "16": "248446420",
+  "17": "248446422",
+  "18": "248446424"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231144200"
+}

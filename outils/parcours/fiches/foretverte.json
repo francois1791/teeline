@@ -1,0 +1,38 @@
+{
+ "id": "foretverte",
+ "nom": "Golf de Rouen La Forêt Verte",
+ "club_court": "Rouen Forêt Verte",
+ "court": "Forêt Verte",
+ "ville": "Bosc-Guérard-Saint-Adrien",
+ "zone": "Seine-Maritime",
+ "pays": "France",
+ "region": null,
+ "cle": "golfForetverte",
+ "osm": {
+  "fichier": "golf-de-rouen-la-foret-verte-r13716027.osm",
+  "rel": "13716027"
+ },
+ "trous": {
+  "1": "1546504704",
+  "2": "211255055",
+  "3": "1546494304",
+  "4": "1546496936",
+  "5": "1546512675",
+  "6": "211255061",
+  "7": "211255062",
+  "8": "1546523903",
+  "9": "211255069",
+  "10": "211255034",
+  "11": "211255035",
+  "12": "211255037",
+  "13": "211255039",
+  "14": "211255042",
+  "15": "211255044",
+  "16": "211255048",
+  "17": "211255050",
+  "18": "211255052"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33235336294"
+}
