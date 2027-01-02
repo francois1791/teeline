@@ -14,10 +14,13 @@ def r2(v): return round(float(v), 2)
 def build(data_path, cid, OUT):
     os.makedirs(OUT, exist_ok=True)
     G = Grid(data_path, cid); D = G.D; px = G.px; x0, z0 = G.x0, G.z0; mnt = G.mnt
+    S = sources.de_la_fiche(cid); large = S.get('large')   # large : relief à 10 m, ou plus vieux que le parcours ; ni courbes de green ni talus de bunker, ils seraient inventés
+    if S.get('lisse'): mnt = G.mnt = cv2.GaussianBlur(mnt, (0, 0), S['lisse'] / px)   # écart type en mètres
     W = lambda n, o: json.dump(o, open(f'{OUT}/{n}', 'w'), separators=(',', ':'))
     xy = lambda c, tol: [[r2(x0 + q[1] * px), r2(z0 + q[0] * G.pz)] for q in measure.approximate_polygon(c, tolerance=tol)]
     course = G.mask(G.areas('course'), 2)
     if not course.any(): course[:] = True
+    if G.hors is not None: course &= ~G.hors   # pas de courbe ni de hachure là où le relevé s'arrête
     # ---- 1. relief du maillage 3D ----
     dw, dh = D['dem']['w'], D['dem']['h']
     m2 = cv2.GaussianBlur(mnt, (0, 0), 1.6)
@@ -47,8 +50,8 @@ def build(data_path, cid, OUT):
             if step == 2: kk = 'major' if int(round(Lv)) % 10 == 0 else 'minor'
             levels.append({'z': r2(Lv), 'k': kk, 'lines': lines}); raw[r2(Lv)] = (kk, cs)
     greens = [(i, a) for i, a in enumerate(D['areas']) if a['k'] == 'green']
-    gmask = G.mask([a['p'] for _, a in greens], 4.0); gm = np.where(gmask, s2, np.nan); nG = 0
-    if greens and not sources.de_la_fiche(cid).get('large'):   # relief à 10 m (Islande) : pas de courbes de green, elles seraient inventées
+    gmask = G.mask([a['p'] for _, a in greens], 4.0) & (True if G.hors is None else ~G.hors); gm = np.where(gmask, s2, np.nan); nG = 0
+    if greens and not large:
         for Lv in np.arange(math.floor(np.nanmin(gm) * 10) / 10, np.nanmax(gm) + 0.001, 0.1):
             lines = [xy(c, 0.12) for c in measure.find_contours(gm, Lv) if len(c) >= 5]; nG += len(lines)
             if lines: levels.append({'z': r2(Lv), 'k': 'green', 'lines': lines})
@@ -130,7 +133,7 @@ def build(data_path, cid, OUT):
                      'hi': [r2(G.gx[ii[kh]]), r2(G.gz[jj[kh]]), r2(al[kh])], 'lo': [r2(G.gx[ii[kl]]), r2(G.gz[jj[kl]]), r2(al[kl])], 'grid': grid})
     W('greenbook.json', book); info['greens'] = [len(book), sum(1 for b in book if b['hole'])]
     # ---- 7. bunkers : rebord, fond, profondeur, lèvres, courbes de 20 cm ----
-    sb = cv2.GaussianBlur(mnt, (0, 0), 1.0); bunk = []
+    sb = np.zeros_like(mnt) if large else cv2.GaussianBlur(mnt, (0, 0), 1.0); bunk = []
     for i, a in enumerate(D['areas']):
         if a['k'] != 'bunker' or len(a['p']) < 3: continue
         P = np.array(a['p'], np.float64)

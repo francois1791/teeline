@@ -7,7 +7,8 @@ from pyproj import Transformer
 from fetch_nrw import boucher
 
 
-def fetch(sol, surface, data_path, cid, out='raw'):
+def fetch(sol, surface, data_path, cid, out='raw', hors=None):
+    """hors(lon, lat), facultatif : vrai là où le relevé s'arrête dans le parcours ; prep_carte n'y trace ni courbe ni hachure."""
     D = json.load(open(data_path)); P = D['proj']; x0, z0, x1, z1 = D['ext']
     zone = int((P['lon0'] + 180) // 6) + 1; crs = 25800 + zone if 28 <= zone <= 38 and P['lat0'] > 0 else (32600 if P['lat0'] > 0 else 32700) + zone
     T = Transformer.from_crs(4326, crs, always_xy=True); R = Transformer.from_crs(crs, 4326, always_xy=True)
@@ -18,7 +19,8 @@ def fetch(sol, surface, data_path, cid, out='raw'):
     brut = sol(*ll); mnt, trou = boucher(brut); mnt = mnt.astype('<f4')
     mnh = np.clip(np.nan_to_num(surface(*ll) - mnt, nan=0.0), 0, 80); mnh[(mnh < .5) | trou] = 0; mnh = mnh.astype('<f4')
     mnt.tofile(f'{out}/{cid}_mnt.f32'); mnh.tofile(f'{out}/{cid}_mnh.f32')
-    json.dump({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, open(f'{out}/{cid}.json', 'w'))
+    if hors is not None: trou = hors(*ll); trou.astype(np.uint8).tofile(f'{out}/{cid}_hors.u8')
+    json.dump(dict({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, **({'hors': 1} if hors is not None else {})), open(f'{out}/{cid}.json', 'w'))
     print(cid, 'mnt', W, H, 'hors relevé %.1f %%' % (100 * trou.mean()), 'min %.1f max %.1f' % (mnt.min(), mnt.max()), '| arbres max %.1f' % mnh.max())
 
 

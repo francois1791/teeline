@@ -15,7 +15,8 @@ from fetch_nrw import boucher
 URL = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 CACHE = os.environ.get('TEE_ATELIER', '/home/user/w') + '/mapterhorn'
 ZMAX = 17
-GROS = {'cz', 'itbz', 'isl'}  # pays dont le modèle public est à la maille 5 m (10 m en Islande) : le zoom 14 (12) suffit, sans talus de bunker
+GROS = {'cz', 'itbz', 'itlo', 'itlop', 'itpi', 'itpip'}  # pays dont le modèle public est à la maille 5 m : le zoom 14 suffit, sans talus de bunker
+DIX = {'isl', 'itt22', 'itt23', 'ittp'}  # maille 10 m (Islande, TINITALY) : le zoom 12 suffit
 PART = f'.part{os.getpid()}'  # deux parcours voisins peuvent se faire en même temps
 _LU = {}
 
@@ -68,7 +69,7 @@ def fetch(data_path, cid, out='raw'):
     sol, trou, z, pas = lire(*R.transform(*np.meshgrid(e0 + (np.arange(W) + .5) / 2, n1 - (np.arange(H) + .5) / 2)))
     fiche = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parcours', 'fiches', cid + '.json')
     pays = json.load(open(fiche)).get('relief') if os.path.exists(fiche) else None
-    if z < (12 if pays == 'isl' else 14 if pays in GROS else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
+    if z < (12 if pays in DIX else 14 if pays in GROS else 15): raise SystemExit(f'{cid} : Mapterhorn ne publie ici que le zoom {z} ({pas:.1f} m), trop grossier')
     sol.astype('<f4').tofile(f'{out}/{cid}_mnt.f32'); np.zeros((H, W), '<f4').tofile(f'{out}/{cid}_mnh.f32')
     json.dump({'bb': [e0, n0, e1, n1], 'W': W, 'H': H, 'crs': crs}, open(f'{out}/{cid}.json', 'w'))
     print(cid, 'mnt', W, H, f'zoom {z}, pixel {pas:.2f} m', 'hors relevé %.1f %%' % (100 * trou.mean()), 'min %.1f max %.1f' % (sol.min(), sol.max()))

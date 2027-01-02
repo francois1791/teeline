@@ -32,9 +32,12 @@
   "17": "1313843359",
   "18": "1313582476"
  },
- "relief": "plat",
+ "relief": "nic",
  "borner_departs": true,
  "contour_trous": 75,
  "tel": "+442844841219",
- "note_carte": "Sur place, les départs jaunes de cette carte sont verts."
+ "note_carte": "Sur place, les départs jaunes de cette carte sont verts.",
+ "notes_plus": [
+  "Le relevé laser suit la côte : au milieu du parcours, il s'arrête et la carte n'a ni courbe ni pente."
+ ]
 }

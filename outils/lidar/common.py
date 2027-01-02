@@ -22,6 +22,7 @@ class Grid:
         if np.isnan(s.mnt).any():
             s.nodata = np.isnan(s.mnt); s.mnt[s.nodata] = 0
         else: s.nodata = None
+        s.hors = cv2.remap(np.fromfile(f'{raw}/{cid}_hors.u8', np.uint8).reshape(M['H'], M['W']), mapx, mapy, cv2.INTER_NEAREST, borderValue=1) > 0 if M.get('hors') else None   # le relevé s'arrête là
     def mask(s, polys, grow=0.0):
         m = np.zeros((s.GH, s.GW), np.uint8)
         for p in polys:
