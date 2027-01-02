@@ -1,0 +1,40 @@
+{
+ "parcours": "iroise",
+ "nom": "Golf de Brest Iroise",
+ "lieu": "Saint-Urbain (Finistère), France",
+ "site": "https://www.assogolfbrestiroise.fr/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://www.assogolfbrestiroise.fr/carte-de-score",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 15, "white": 326, "yellow": 316, "blue": 306, "red": 297},
+  {"n": 2, "par": 3, "hcp": 18, "white": 166, "yellow": 156, "blue": 132, "red": 132},
+  {"n": 3, "par": 4, "hcp": 5, "white": 328, "yellow": 290, "blue": 283, "red": 255},
+  {"n": 4, "par": 5, "hcp": 4, "white": 535, "yellow": 489, "blue": 463, "red": 463},
+  {"n": 5, "par": 4, "hcp": 12, "white": 298, "yellow": 267, "blue": 267, "red": 238},
+  {"n": 6, "par": 5, "hcp": 3, "white": 456, "yellow": 408, "blue": 401, "red": 374},
+  {"n": 7, "par": 4, "hcp": 2, "white": 360, "yellow": 349, "blue": 304, "red": 255},
+  {"n": 8, "par": 3, "hcp": 13, "white": 182, "yellow": 144, "blue": 139, "red": 114},
+  {"n": 9, "par": 4, "hcp": 14, "white": 291, "yellow": 291, "blue": 260, "red": 260},
+  {"n": 10, "par": 4, "hcp": 10, "white": 352, "yellow": 312, "blue": 282, "red": 282},
+  {"n": 11, "par": 5, "hcp": 11, "white": 473, "yellow": 426, "blue": 420, "red": 388},
+  {"n": 12, "par": 4, "hcp": 6, "white": 364, "yellow": 332, "blue": 332, "red": 254},
+  {"n": 13, "par": 4, "hcp": 17, "white": 255, "yellow": 250, "blue": 203, "red": 203},
+  {"n": 14, "par": 4, "hcp": 1, "white": 352, "yellow": 310, "blue": 270, "red": 266},
+  {"n": 15, "par": 3, "hcp": 16, "white": 144, "yellow": 144, "blue": 136, "red": 101},
+  {"n": 16, "par": 5, "hcp": 9, "white": 479, "yellow": 423, "blue": 423, "red": 388},
+  {"n": 17, "par": 4, "hcp": 7, "white": 365, "yellow": 330, "blue": 330, "red": 284},
+  {"n": 18, "par": 4, "hcp": 8, "white": 332, "yellow": 293, "blue": 287, "red": 249}
+ ]
+}

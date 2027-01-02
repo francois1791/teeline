@@ -1,0 +1,40 @@
+{
+ "parcours": "sonparc",
+ "nom": "Golf Son Parc Menorca",
+ "lieu": "Es Mercadal (Minorque), Espagne",
+ "site": "https://golfsonparcmenorca.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://golfsonparcmenorca.com/el-campo/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 5, "hcp": 11, "white": 489, "yellow": 452, "blue": 424, "red": 406},
+  {"n": 2, "par": 4, "hcp": 15, "white": 345, "yellow": 329, "blue": 309, "red": 286},
+  {"n": 3, "par": 3, "hcp": 9, "white": 152, "yellow": 132, "blue": 117, "red": 93},
+  {"n": 4, "par": 4, "hcp": 1, "white": 298, "yellow": 277, "blue": 276, "red": 266},
+  {"n": 5, "par": 5, "hcp": 3, "white": 452, "yellow": 435, "blue": 410, "red": 380},
+  {"n": 6, "par": 3, "hcp": 17, "white": 138, "yellow": 131, "blue": 127, "red": 116},
+  {"n": 7, "par": 4, "hcp": 13, "white": 298, "yellow": 283, "blue": 278, "red": 256},
+  {"n": 8, "par": 3, "hcp": 7, "white": 137, "yellow": 128, "blue": 119, "red": 105},
+  {"n": 9, "par": 4, "hcp": 5, "white": 316, "yellow": 291, "blue": 262, "red": 247},
+  {"n": 10, "par": 4, "hcp": 10, "white": 277, "yellow": 268, "blue": 261, "red": 254},
+  {"n": 11, "par": 4, "hcp": 2, "white": 352, "yellow": 329, "blue": 318, "red": 307},
+  {"n": 12, "par": 5, "hcp": 16, "white": 425, "yellow": 411, "blue": 379, "red": 355},
+  {"n": 13, "par": 4, "hcp": 12, "white": 315, "yellow": 304, "blue": 278, "red": 258},
+  {"n": 14, "par": 4, "hcp": 6, "white": 310, "yellow": 299, "blue": 276, "red": 259},
+  {"n": 15, "par": 4, "hcp": 18, "white": 271, "yellow": 260, "blue": 246, "red": 227},
+  {"n": 16, "par": 3, "hcp": 8, "white": 164, "yellow": 137, "blue": 106, "red": 95},
+  {"n": 17, "par": 4, "hcp": 4, "white": 393, "yellow": 372, "blue": 335, "red": 312},
+  {"n": 18, "par": 4, "hcp": 14, "white": 323, "yellow": 306, "blue": 265, "red": 249}
+ ]
+}

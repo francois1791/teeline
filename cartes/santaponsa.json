@@ -1,0 +1,40 @@
+{
+ "parcours": "santaponsa",
+ "nom": "Golf Santa Ponsa I",
+ "lieu": "Calvià (Majorque), Espagne",
+ "site": "https://www.golf-santaponsa.com/",
+ "etat": "officielle",
+ "source": {
+  "genre": "page publique",
+  "page": "https://golf-santaponsa.com/recorrido/golf-santa-ponsa-i/",
+  "releve_le": "2027-01-02",
+  "note": "Carte relevée sur une page publique. À confirmer avec la carte du club."
+ },
+ "unite": "m",
+ "reperes": [
+  "white",
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "trous": [
+  {"n": 1, "par": 4, "hcp": 4, "white": 433, "yellow": 410, "blue": 314, "red": 314},
+  {"n": 2, "par": 5, "hcp": 2, "white": 520, "yellow": 500, "blue": 439, "red": 400},
+  {"n": 3, "par": 3, "hcp": 18, "white": 160, "yellow": 150, "blue": 130, "red": 130},
+  {"n": 4, "par": 4, "hcp": 6, "white": 420, "yellow": 400, "blue": 370, "red": 300},
+  {"n": 5, "par": 4, "hcp": 14, "white": 310, "yellow": 300, "blue": 270, "red": 270},
+  {"n": 6, "par": 5, "hcp": 12, "white": 450, "yellow": 440, "blue": 400, "red": 390},
+  {"n": 7, "par": 3, "hcp": 16, "white": 170, "yellow": 160, "blue": 140, "red": 140},
+  {"n": 8, "par": 4, "hcp": 10, "white": 360, "yellow": 350, "blue": 310, "red": 310},
+  {"n": 9, "par": 4, "hcp": 8, "white": 400, "yellow": 380, "blue": 350, "red": 350},
+  {"n": 10, "par": 5, "hcp": 1, "white": 590, "yellow": 560, "blue": 530, "red": 470},
+  {"n": 11, "par": 4, "hcp": 15, "white": 360, "yellow": 343, "blue": 310, "red": 219},
+  {"n": 12, "par": 3, "hcp": 7, "white": 220, "yellow": 200, "blue": 170, "red": 170},
+  {"n": 13, "par": 5, "hcp": 11, "white": 460, "yellow": 440, "blue": 410, "red": 390},
+  {"n": 14, "par": 4, "hcp": 9, "white": 380, "yellow": 350, "blue": 330, "red": 330},
+  {"n": 15, "par": 3, "hcp": 17, "white": 170, "yellow": 150, "blue": 140, "red": 140},
+  {"n": 16, "par": 4, "hcp": 3, "white": 400, "yellow": 394, "blue": 364, "red": 337},
+  {"n": 17, "par": 4, "hcp": 13, "white": 320, "yellow": 300, "blue": 280, "red": 280},
+  {"n": 18, "par": 4, "hcp": 5, "white": 420, "yellow": 392, "blue": 360, "red": 310}
+ ]
+}

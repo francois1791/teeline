@@ -1,0 +1,38 @@
+{
+ "id": "saintgatien",
+ "nom": "Golf de Deauville Saint-Gatien",
+ "club_court": "Saint-Gatien",
+ "court": "Saint-Gatien",
+ "ville": "Saint-Gatien-des-Bois",
+ "zone": "Calvados",
+ "pays": "France",
+ "region": null,
+ "cle": "golfSaintgatien",
+ "osm": {
+  "fichier": "golf-de-saint-gatien-w176967019.osm",
+  "way": "176967019"
+ },
+ "trous": {
+  "1": "737342325",
+  "2": "737345858",
+  "3": "737348688",
+  "4": "737349844",
+  "5": "737360699",
+  "6": "737362543",
+  "7": "737363979",
+  "8": "737366142",
+  "9": "737368978",
+  "10": "737371815",
+  "11": "737373607",
+  "12": "737375136",
+  "13": "737379236",
+  "14": "737379256",
+  "15": "737379723",
+  "16": "737380734",
+  "17": "737383036",
+  "18": "737384266"
+ },
+ "borner_departs": true,
+ "contour_trous": 75,
+ "tel": "+33231651999"
+}
