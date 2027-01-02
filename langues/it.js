@@ -1076,6 +1076,7 @@ mots: {
 // Noms de lieux de la table des parcours (pays, régions, départements) qui ont un nom italien. Tous les autres restent tels
 // quels, comme les noms de golfs et de villes : « Landes », « Algarve », « Surrey ».
 lieux: {
+  "La Gomera": "La Gomera",
   "Grande Canarie": "Gran Canaria",
   "Ibiza": "Ibiza",
   "Minorque": "Minorca",
